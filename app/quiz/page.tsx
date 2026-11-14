@@ -78,9 +78,10 @@ export default function QuizPage() {
   const { data: session } = useSession();
   const router = useRouter();
 
-  const requireLoginForQuiz = () => {
+  const requireLoginForQuiz = (customMsg?: string) => {
     toast.error(
-      "কুইজ টেস্ট দিতে অনুগ্রহ করে আগে লগইন করুন (ফ্রি ও পেইড উভয় টেস্টের জন্যই লগইন আবশ্যক)",
+      customMsg ||
+        "কুইজ টেস্ট দিতে অনুগ্রহ করে আগে লগইন করুন (ফ্রি ও পেইড উভয় টেস্টের জন্যই লগইন আবশ্যক)",
     );
     router.push("/login?callbackUrl=/quiz");
   };
@@ -1861,6 +1862,12 @@ export default function QuizPage() {
                     <button
                       type="button"
                       onClick={() => {
+                        if (!session?.user) {
+                          requireLoginForQuiz(
+                            "প্যাকেজ কিনতে অনুগ্রহ করে আগে আপনার অ্যাকাউন্টে লগইন করুন!",
+                          );
+                          return;
+                        }
                         setPaymentPackageName(pkg.title);
                         setPaymentAmount(pkg.price);
                         setSelectedPackageScope(pkg.unlockScope);

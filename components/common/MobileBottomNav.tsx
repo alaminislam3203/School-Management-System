@@ -238,7 +238,7 @@ export default function MobileBottomNav() {
                           <span className="text-[11px] font-black text-white">
                             {session?.user?.name
                               ? session.user.name.charAt(0)
-                              : "🎓"}
+                              : "S"}
                           </span>
                         )}
                       </div>
@@ -371,7 +371,7 @@ export default function MobileBottomNav() {
                       <span className="text-2xl font-black text-white">
                         {session?.user?.name
                           ? session.user.name.charAt(0)
-                          : "🎓"}
+                          : "S"}
                       </span>
                     )}
                   </div>

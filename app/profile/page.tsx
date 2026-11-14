@@ -96,7 +96,7 @@ export default function ProfilePage() {
                 />
               ) : (
                 <span className="text-3xl sm:text-4xl font-black text-white">
-                  {session.user.name ? session.user.name.charAt(0) : '🎓'}
+                  {session.user.name ? session.user.name.charAt(0) : 'S'}
                 </span>
               )}
             </div>

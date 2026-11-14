@@ -12,20 +12,26 @@ export function getAllBanglaGrammar8ChapterTests(): ChapterTest[] {
     return cachedClass8GrammarTests;
   }
 
-  const cachePath = path.join(process.cwd(), 'data', 'bangla_grammar_8_chapter_tests.json');
+  const candidatePaths = [
+    path.join(process.cwd(), 'data', 'class_8', 'bangla_grammar.json'),
+    path.join(process.cwd(), 'data', 'chapter_tests', 'class8_bangla_grammar.json'),
+    path.join(process.cwd(), 'data', 'bangla_grammar_8_chapter_tests.json'),
+  ];
 
   // 1. Try reading from pre-generated cache
-  try {
-    if (fs.existsSync(cachePath)) {
-      const content = fs.readFileSync(cachePath, 'utf-8');
-      const parsed = JSON.parse(content);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        cachedClass8GrammarTests = parsed;
-        return cachedClass8GrammarTests;
+  for (const cachePath of candidatePaths) {
+    try {
+      if (fs.existsSync(cachePath)) {
+        const content = fs.readFileSync(cachePath, 'utf-8');
+        const parsed = JSON.parse(content);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          cachedClass8GrammarTests = parsed;
+          return cachedClass8GrammarTests;
+        }
       }
+    } catch (err) {
+      console.error(`Error loading ${cachePath}:`, err);
     }
-  } catch (err) {
-    console.error('Error loading bangla_grammar_8_chapter_tests.json:', err);
   }
 
   // 2. If cache not present, extract from Bangla_Grammar_৮ম বাংলা ব্যাকরণ.html

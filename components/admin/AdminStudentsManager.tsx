@@ -1282,7 +1282,13 @@ export default function AdminStudentsManager() {
             <div className="flex items-center gap-2 pt-1">
               <button
                 type="button"
-                onClick={() => window.print()}
+                onClick={() => {
+                  document.body.classList.add("id-card-printing");
+                  window.print();
+                  setTimeout(() => {
+                    document.body.classList.remove("id-card-printing");
+                  }, 1500);
+                }}
                 className="w-1/2 py-2.5 rounded-xl bg-slate-900 hover:bg-black text-white font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer shadow-xs active:scale-95"
               >
                 <FaPrint className="w-3.5 h-3.5 text-amber-400" />

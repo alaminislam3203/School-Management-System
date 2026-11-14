@@ -96,7 +96,10 @@ const exo2 = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXTAUTH_URL || "https://shikkhanova.com"),
+  metadataBase: new URL("https://shikkhanova.com"),
+  alternates: {
+    canonical: "https://shikkhanova.com",
+  },
   title:
     "শিক্ষানোভা (shikkhanova) - শিখবো, জিতবো | শ্রেণি ৫-১০ শিক্ষা ব্যবস্থাপনা",
   description:
@@ -121,6 +124,12 @@ export const metadata: Metadata = {
     ],
     locale: "bn_BD",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "শিক্ষানোভা (shikkhanova) - শিখবো, জিতবো",
+    description: "৫ম থেকে ১০ম শ্রেণির রোল ভিত্তিক হাজিরা, ফলাফল, শিট ও ভিডিও ক্লাস প্ল্যাটফর্ম।",
+    images: ["/logo.svg"],
   },
 };
 

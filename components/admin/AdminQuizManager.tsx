@@ -48,6 +48,17 @@ import {
   FaBookOpen,
   FaCircleCheck,
   FaArrowUpRightFromSquare,
+  FaAtom,
+  FaLandmark,
+  FaBriefcase,
+  FaGlobe,
+  FaBolt,
+  FaFolderOpen,
+  FaEye,
+  FaCheck,
+  FaLightbulb,
+  FaClipboardList,
+  FaFolder,
   FaRotateLeft,
   FaCheck,
   FaXmark,
@@ -385,7 +396,7 @@ export default function AdminQuizManager() {
       },
     );
     setMsg({
-      text: '🔄 কুইজের মূল্য ডিফল্ট অবস্থায় ফিরিয়ে আনা হয়েছে। সংরক্ষণ করতে "সব মূল্য সংরক্ষণ করুন" বাটনে ক্লিক করুন।',
+      text: 'কুইজের মূল্য ডিফল্ট অবস্থায় ফিরিয়ে আনা হয়েছে। সংরক্ষণ করতে "সব মূল্য সংরক্ষণ করুন" বাটনে ক্লিক করুন।',
       type: "success",
     });
   };
@@ -753,7 +764,7 @@ export default function AdminQuizManager() {
         const updated = questions.filter((_, i) => i !== index);
         persistQuestions(updated);
         toast.success("প্রশ্ন মুছে ফেলা হয়েছে।");
-        setMsg({ text: "🗑️ প্রশ্ন মুছে ফেলা হয়েছে।", type: "success" });
+        setMsg({ text: "প্রশ্ন মুছে ফেলা হয়েছে।", type: "success" });
       },
     });
   };
@@ -779,7 +790,7 @@ export default function AdminQuizManager() {
         persistQuestions(defaults);
         toast.success("ডিফল্ট প্রশ্ন সফলভাবে রিস্টোর হয়েছে।");
         setMsg({
-          text: "🔄 ডিফল্ট প্রশ্ন সফলভাবে রিস্টোর হয়েছে।",
+          text: "ডিফল্ট প্রশ্ন সফলভাবে রিস্টোর হয়েছে।",
           type: "success",
         });
       },
@@ -950,7 +961,7 @@ export default function AdminQuizManager() {
       const allQs = extractQuestionsFromAny(data);
       const matchedIcon =
         importAvailableSubjects.find((s) => s.name === singleSubjName)?.icon ||
-        "📚";
+        "";
 
       return {
         totalQuestions: allQs.length,
@@ -992,7 +1003,7 @@ export default function AdminQuizManager() {
           subjectsSummary.push({
             key,
             name: platformName,
-            icon: iconMap[key.toLowerCase()] || "📚",
+            icon: iconMap[key.toLowerCase()] || "",
             count: subQuestions.length,
             testsCount,
             questions: subQuestions,
@@ -1006,7 +1017,7 @@ export default function AdminQuizManager() {
         subjectsSummary.push({
           key: "single",
           name: singleSubjName,
-          icon: "📚",
+          icon: "",
           count: subQuestions.length,
           testsCount: 1,
           questions: subQuestions,
@@ -1220,8 +1231,8 @@ export default function AdminQuizManager() {
         setMsg({
           text:
             importScope === "single"
-              ? `🎉 অভিনন্দন! ${toBengaliClass(importTargetClass)} শ্রেণির "${importTargetSubject}" বিষয়ে মোট ${jsonImportPreview.totalQuestions.toLocaleString("bn-BD")}টি প্রশ্ন সফলভাবে সেভ করা হয়েছে!`
-              : `🎉 অভিনন্দন! ${toBengaliClass(importTargetClass)} শ্রেণির মোট ${jsonImportPreview.totalQuestions.toLocaleString("bn-BD")}টি প্রশ্ন স্বয়ংক্রিয়ভাবে বিষয়ভিত্তিক সেভ করা হয়েছে!`,
+              ? `অভিনন্দন! ${toBengaliClass(importTargetClass)} শ্রেণির "${importTargetSubject}" বিষয়ে মোট ${jsonImportPreview.totalQuestions.toLocaleString("bn-BD")}টি প্রশ্ন সফলভাবে সেভ করা হয়েছে!`
+              : `অভিনন্দন! ${toBengaliClass(importTargetClass)} শ্রেণির মোট ${jsonImportPreview.totalQuestions.toLocaleString("bn-BD")}টি প্রশ্ন স্বয়ংক্রিয়ভাবে বিষয়ভিত্তিক সেভ করা হয়েছে!`,
           type: "success",
         });
         setSelectedClass(importTargetClass);
@@ -1274,7 +1285,7 @@ export default function AdminQuizManager() {
               { id: importToastId, duration: 5000 },
             );
             setMsg({
-              text: `🎉 ${toBengaliClass(importTargetClass)} শ্রেণির সকল বিষয়ের প্রশ্ন সফলভাবে ইমপোর্ট সম্পন্ন হয়েছে! (মোট: ${data.totalImported?.toLocaleString("bn-BD")}টি প্রশ্ন)`,
+              text: `${toBengaliClass(importTargetClass)} শ্রেণির সকল বিষয়ের প্রশ্ন সফলভাবে ইমপোর্ট সম্পন্ন হয়েছে! (মোট: ${data.totalImported?.toLocaleString("bn-BD")}টি প্রশ্ন)`,
               type: "success",
             });
             loadCurrentQuestions();
@@ -1469,7 +1480,7 @@ export default function AdminQuizManager() {
                         : "bg-white text-slate-700 hover:bg-blue-50 hover:border-blue-200 border-slate-200"
                     }`}
                   >
-                    <span className="text-base">⚛️</span>
+                    <FaAtom className="w-4 h-4 text-purple-600 inline" />
                     <span>বিজ্ঞান বিভাগ</span>
                   </button>
 
@@ -1482,7 +1493,7 @@ export default function AdminQuizManager() {
                         : "bg-white text-slate-700 hover:bg-amber-50 hover:border-amber-200 border-slate-200"
                     }`}
                   >
-                    <span className="text-base">📜</span>
+                    <FaLandmark className="w-4 h-4 text-amber-600 inline" />
                     <span>মানবিক বিভাগ</span>
                   </button>
 
@@ -1495,7 +1506,7 @@ export default function AdminQuizManager() {
                         : "bg-white text-slate-700 hover:bg-emerald-50 hover:border-emerald-200 border-slate-200"
                     }`}
                   >
-                    <span className="text-base">💼</span>
+                    <FaBriefcase className="w-4 h-4 text-emerald-600 inline" />
                     <span>ব্যবসায় শিক্ষা</span>
                   </button>
 
@@ -1508,7 +1519,7 @@ export default function AdminQuizManager() {
                         : "bg-white text-slate-700 hover:bg-slate-100 hover:border-slate-300 border-slate-200"
                     }`}
                   >
-                    <span className="text-base">🌐</span>
+                    <FaGlobe className="w-4 h-4 text-blue-600 inline" />
                     <span>আবশ্যিক বিষয়</span>
                   </button>
                 </div>
@@ -2668,12 +2679,12 @@ export default function AdminQuizManager() {
                     }`}
                   >
                     {g === "science"
-                      ? "⚛️ বিজ্ঞান"
+                      ? "বিজ্ঞান"
                       : g === "humanities"
-                        ? "📜 মানবিক"
+                        ? "মানবিক"
                         : g === "commerce"
-                          ? "💼 ব্যবসায়"
-                          : "🌐 আবশ্যিক"}
+                          ? "ব্যবসায় শিক্ষা"
+                          : "আবশ্যিক"}
                   </button>
                 ))}
               </div>
@@ -2843,7 +2854,7 @@ export default function AdminQuizManager() {
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
-                <span>🌐</span>
+                <FaGlobe className="w-3.5 h-3.5 inline mr-1 text-blue-600" />
                 <span>সকল বিষয় একসাথে</span>
               </button>
               <button
@@ -2908,7 +2919,7 @@ export default function AdminQuizManager() {
               </div>
             ) : (
               <div className="text-xs font-bold text-teal-800 bg-teal-100/60 px-3 py-1.5 rounded-xl border border-teal-200">
-                ✓ সকল বিষয়ের কী (bangla, math, science ইত্যাদি) স্বয়ংক্রিয়ভাবে
+                সকল বিষয়ের কী (bangla, math, science ইত্যাদি) স্বয়ংক্রিয়ভাবে
                 শনাক্ত হবে
               </div>
             )}
@@ -2938,20 +2949,20 @@ export default function AdminQuizManager() {
 
               <div className="bg-white/80 p-3.5 rounded-2xl border border-teal-200/80 text-xs text-slate-600 space-y-1.5 leading-relaxed">
                 <div className="flex items-center gap-1.5 text-teal-800 font-bold">
-                  <span>✓</span>
+                  <FaCheck className="w-3 h-3 text-emerald-600 inline" />
                   <span>
                     কম্পিউটার বা ফোন থেকে আলাদা ফাইল সিলেক্ট করার প্রয়োজন নেই।
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5 text-teal-800 font-bold">
-                  <span>✓</span>
+                  <FaCheck className="w-3 h-3 text-emerald-600 inline" />
                   <span>
                     ৭টি বিষয়ের প্রায় ৭,০০০+ প্রশ্ন সেকেন্ডের মধ্যে অটো-ম্যাপ হয়ে
                     সার্ভারে সেভ হবে।
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5 text-teal-800 font-bold">
-                  <span>✓</span>
+                  <FaCheck className="w-3 h-3 text-emerald-600 inline" />
                   <span>
                     টার্গেট: {toBengaliClass(importTargetClass)} শ্রেণির সকল
                     বিষয়ের প্রশ্নব্যাংক।
@@ -2973,7 +2984,7 @@ export default function AdminQuizManager() {
                 ) : (
                   <>
                     <span>
-                      ⚡ সার্ভারের mcq_questions.json থেকে সব বিষয়ে অটো-ইমপোর্ট
+                      সার্ভারের mcq_questions.json থেকে সব বিষয়ে অটো-ইমপোর্ট
                       করুন
                     </span>
                   </>
@@ -3060,7 +3071,7 @@ export default function AdminQuizManager() {
                         <span>
                           {importAvailableSubjects.find(
                             (s) => s.name === importTargetSubject,
-                          )?.icon || "📚"}
+                          )?.icon || ""}
                         </span>
                         <span>{importTargetSubject}</span>
                         <span className="text-emerald-400 font-mono text-sm">
@@ -3124,7 +3135,7 @@ export default function AdminQuizManager() {
                   <div className="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200 space-y-3">
                     <div className="flex items-center justify-between text-xs font-black text-slate-700 border-b border-slate-200 pb-2">
                       <span className="flex items-center gap-1.5">
-                        <span>👁️</span>
+                        <FaEye className="w-3.5 h-3.5 inline mr-1" />
                         <span>
                           শনাক্তকৃত প্রশ্নের নমুনা প্রিভিউ (প্রথম ৩টি প্রশ্ন):
                         </span>
@@ -3166,7 +3177,7 @@ export default function AdminQuizManager() {
                                   </span>
                                   {oIdx === q.ans && (
                                     <span className="text-[10px] text-emerald-700 font-bold">
-                                      ✓ সঠিক
+                                      সঠিক
                                     </span>
                                   )}
                                 </div>
@@ -3174,7 +3185,7 @@ export default function AdminQuizManager() {
                             </div>
                             {q.explanation && (
                               <p className="text-[10px] text-slate-500 italic bg-amber-50/60 p-1.5 rounded border border-amber-200/50 line-clamp-2">
-                                💡 {q.explanation}
+                                {q.explanation}
                               </p>
                             )}
                           </div>
@@ -3223,7 +3234,7 @@ export default function AdminQuizManager() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
               <div className="space-y-0.5">
                 <h4 className="text-sm sm:text-base font-black text-slate-900 flex items-center gap-2">
-                  <span>💡</span>
+                  <FaLightbulb className="w-3.5 h-3.5 inline text-amber-500" />
                   <span>JSON ফাইল তৈরির নিয়মাবলী ও ফরম্যাট নির্দেশিকা</span>
                 </h4>
                 <p className="text-xs text-slate-500 font-medium">
@@ -3355,7 +3366,7 @@ export default function AdminQuizManager() {
             {/* FIELD DICTIONARY / RULES TABLE */}
             <div className="bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
               <h5 className="text-xs font-black text-slate-800 uppercase tracking-wider text-slate-500">
-                📋 ফিল্ডগুলোর বিবরণ ও প্রয়োজনীয় শর্তাবলী:
+                ফিল্ডগুলোর বিবরণ ও প্রয়োজনীয় শর্তাবলী:
               </h5>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
                 <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">

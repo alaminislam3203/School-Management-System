@@ -392,12 +392,8 @@ export default function AdminStudentsManager() {
                     }
                     className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white"
                   >
-                    <option value="coaching">
-                      কোচিং শিক্ষার্থী (Coaching Student)
-                    </option>
-                    <option value="school">
-                      স্কুল শিক্ষার্থী (School Student)
-                    </option>
+                    <option value="coaching">কোচিং শিক্ষার্থী</option>
+                    <option value="school">স্কুল শিক্ষার্থী</option>
                   </select>
                 </div>
 

@@ -309,210 +309,220 @@ export default function AdminStudentsManager() {
         <AdminAttendanceManager />
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Left 4 Cols: Add / Edit Student Form */}
-          <div className="lg:col-span-4 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-5 lg:sticky lg:top-24">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-              <div>
-                <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-[#C8102E] bg-red-50 px-2.5 py-0.5 rounded-full mb-1">
-                  <FaUserPlus /> {editingId ? 'শিক্ষার্থী এডিট মোড' : 'নতুন শিক্ষার্থী ভর্তি'}
-                </span>
-                <h3 className="text-base sm:text-lg font-black text-[#0A1E3C]">
-                  {editingId ? 'শিক্ষার্থীর তথ্য আপডেট করুন' : 'নতুন শিক্ষার্থী যোগ করুন'}
-                </h3>
-              </div>
+          {/* Left 4 Cols: Add / Edit Student Form (Opens only on click) */}
+          {showAddForm && (
+            <div className="lg:col-span-4 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-5 lg:sticky lg:top-24 animate-in fade-in zoom-in-95 duration-200">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-[#C8102E] bg-red-50 px-2.5 py-0.5 rounded-full mb-1">
+                    <FaUserPlus /> {editingId ? 'শিক্ষার্থী এডিট মোড' : 'নতুন শিক্ষার্থী ভর্তি'}
+                  </span>
+                  <h3 className="text-base sm:text-lg font-black text-[#0A1E3C]">
+                    {editingId ? 'শিক্ষার্থীর তথ্য আপডেট করুন' : 'নতুন শিক্ষার্থী যোগ করুন'}
+                  </h3>
+                </div>
 
-              {editingId && (
                 <button
                   type="button"
-                  onClick={resetForm}
-                  className="text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 rounded-xl flex items-center gap-1"
+                  onClick={handleCloseForm}
+                  className="text-xs font-bold text-slate-500 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-xl flex items-center gap-1 transition cursor-pointer"
+                  title="ফর্ম বন্ধ করুন"
                 >
-                  <FaXmark /> বাতিল
+                  <FaXmark /> বন্ধ করুন
                 </button>
-              )}
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-4 text-xs sm:text-sm">
-              <div>
-                <label className="block font-bold text-slate-700 mb-1">
-                  শিক্ষার্থীর পূর্ণ নাম <span className="text-rose-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  placeholder="যেমন: মো: তানভীর হাসান"
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white"
-                />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <form onSubmit={handleSubmit} className="space-y-4 text-xs sm:text-sm">
                 <div>
                   <label className="block font-bold text-slate-700 mb-1">
-                    শ্রেণি (Class 5–10) <span className="text-rose-500">*</span>
-                  </label>
-                  <select
-                    value={formData.classGrade}
-                    onChange={(e) =>
-                      setFormData({ ...formData, classGrade: Number(e.target.value) })
-                    }
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white"
-                  >
-                    {[5, 6, 7, 8, 9, 10].map((cls) => (
-                      <option key={cls} value={cls}>
-                        {CLASS_LABELS[cls]} (Class {cls})
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block font-bold text-slate-700 mb-1">
-                    রোল নম্বর <span className="text-rose-500">*</span>
+                    শিক্ষার্থীর পূর্ণ নাম <span className="text-rose-500">*</span>
                   </label>
                   <input
-                    type="number"
-                    min="1"
+                    type="text"
                     required
-                    value={formData.rollNumber}
-                    onChange={(e) =>
-                      setFormData({ ...formData, rollNumber: e.target.value })
-                    }
-                    placeholder="যেমন: 1"
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-black text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    placeholder="যেমন: মো: তানভীর হাসান"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white"
                   />
                 </div>
-              </div>
 
-              {/* Parents Name */}
-              <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block font-bold text-slate-700 mb-1">
+                      শ্রেণি (Class 5–10) <span className="text-rose-500">*</span>
+                    </label>
+                    <select
+                      value={formData.classGrade}
+                      onChange={(e) =>
+                        setFormData({ ...formData, classGrade: Number(e.target.value) })
+                      }
+                      className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white"
+                    >
+                      {[5, 6, 7, 8, 9, 10].map((cls) => (
+                        <option key={cls} value={cls}>
+                          {CLASS_LABELS[cls]} (Class {cls})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block font-bold text-slate-700 mb-1">
+                      রোল নম্বর <span className="text-rose-500">*</span>
+                    </label>
+                    <input
+                      type="number"
+                      min="1"
+                      required
+                      value={formData.rollNumber}
+                      onChange={(e) =>
+                        setFormData({ ...formData, rollNumber: e.target.value })
+                      }
+                      placeholder="যেমন: 1"
+                      className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-black text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white"
+                    />
+                  </div>
+                </div>
+
+                {/* Parents Name */}
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block font-bold text-slate-700 mb-1">
+                      পিতার নাম (Father's Name)
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.fatherName}
+                      onChange={(e) => setFormData({ ...formData, fatherName: e.target.value })}
+                      placeholder="যেমন: মো: রফিকুল ইসলাম"
+                      className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white text-xs"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block font-bold text-slate-700 mb-1">
+                      মাতার নাম (Mother's Name)
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.motherName}
+                      onChange={(e) => setFormData({ ...formData, motherName: e.target.value })}
+                      placeholder="যেমন: মোসা: রোকেয়া বেগম"
+                      className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white text-xs"
+                    />
+                  </div>
+                </div>
+
+                {/* School Name & Date of Birth */}
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block font-bold text-slate-700 mb-1">
+                      বিদ্যালয়ের নাম (School)
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.schoolName}
+                      onChange={(e) => setFormData({ ...formData, schoolName: e.target.value })}
+                      placeholder="যেমন: নীলফামারী সরকারি উচ্চ বিদ্যালয়"
+                      className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white text-xs"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block font-bold text-slate-700 mb-1">
+                      জন্ম তারিখ (DOB)
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.dateOfBirth}
+                      onChange={(e) => setFormData({ ...formData, dateOfBirth: e.target.value })}
+                      placeholder="DD/MM/YYYY"
+                      className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white text-xs"
+                    />
+                  </div>
+                </div>
+
                 <div>
                   <label className="block font-bold text-slate-700 mb-1">
-                    পিতার নাম (Father's Name)
+                    মোবাইল নম্বর (শিক্ষার্থী / অভিভাবক)
                   </label>
                   <input
                     type="text"
-                    value={formData.fatherName}
-                    onChange={(e) => setFormData({ ...formData, fatherName: e.target.value })}
-                    placeholder="যেমন: মো: রফিকুল ইসলাম"
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white text-xs"
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    placeholder="যেমন: 01712XXXXXX"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-mono font-bold text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white"
                   />
                 </div>
 
                 <div>
                   <label className="block font-bold text-slate-700 mb-1">
-                    মাতার নাম (Mother's Name)
+                    ইমেইল আইডি <span className="text-[11px] font-normal text-slate-400">(ঐচ্ছিক)</span>
                   </label>
                   <input
-                    type="text"
-                    value={formData.motherName}
-                    onChange={(e) => setFormData({ ...formData, motherName: e.target.value })}
-                    placeholder="যেমন: মোসা: রোকেয়া বেগম"
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white text-xs"
-                  />
-                </div>
-              </div>
-
-              {/* School Name & Date of Birth */}
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block font-bold text-slate-700 mb-1">
-                    বিদ্যালয়ের নাম (School)
-                  </label>
-                  <input
-                    type="text"
-                    value={formData.schoolName}
-                    onChange={(e) => setFormData({ ...formData, schoolName: e.target.value })}
-                    placeholder="যেমন: নীলফামারী সরকারি উচ্চ বিদ্যালয়"
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white text-xs"
+                    type="email"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    placeholder="ফাঁকা রাখলে অটো জেনারেট হবে"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 font-mono text-xs text-slate-700 focus:outline-none focus:border-[#C8102E] focus:bg-white"
                   />
                 </div>
 
                 <div>
                   <label className="block font-bold text-slate-700 mb-1">
-                    জন্ম তারিখ (DOB)
+                    লগইন পাসওয়ার্ড{' '}
+                    <span className="text-[11px] font-normal text-slate-400">
+                      ({editingId ? 'পরিবর্তন করতে চাইলে লিখুন' : 'ডিফল্ট: 123456'})
+                    </span>
                   </label>
                   <input
                     type="text"
-                    value={formData.dateOfBirth}
-                    onChange={(e) => setFormData({ ...formData, dateOfBirth: e.target.value })}
-                    placeholder="DD/MM/YYYY"
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white text-xs"
+                    value={formData.password}
+                    onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                    placeholder={editingId ? 'অপরিবর্তিত রাখতে ফাঁকা রাখুন' : '123456'}
+                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 font-mono text-xs text-slate-700 focus:outline-none focus:border-[#C8102E] focus:bg-white"
                   />
                 </div>
-              </div>
 
-              <div>
-                <label className="block font-bold text-slate-700 mb-1">
-                  মোবাইল নম্বর (শিক্ষার্থী / অভিভাবক)
-                </label>
-                <input
-                  type="text"
-                  value={formData.phone}
-                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  placeholder="যেমন: 01712XXXXXX"
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-mono font-bold text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white"
-                />
-              </div>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCloseForm}
+                    className="w-1/3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 px-3 rounded-xl transition text-center cursor-pointer"
+                  >
+                    বাতিল
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={saving}
+                    className="flex-1 bg-[#C8102E] hover:bg-[#A50D26] text-white font-black py-3 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+                  >
+                    {saving ? (
+                      <>
+                        <FaClock className="w-4 h-4 animate-spin" />
+                        <span>সংরক্ষণ হচ্ছে...</span>
+                      </>
+                    ) : editingId ? (
+                      <>
+                        <FaCheck className="w-4 h-4" />
+                        <span>আপডেট করুন</span>
+                      </>
+                    ) : (
+                      <>
+                        <FaUserPlus className="w-4 h-4" />
+                        <span>শিক্ষার্থী যোগ করুন</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </form>
+            </div>
+          )}
 
-              <div>
-                <label className="block font-bold text-slate-700 mb-1">
-                  ইমেইল আইডি <span className="text-[11px] font-normal text-slate-400">(ঐচ্ছিক)</span>
-                </label>
-                <input
-                  type="email"
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  placeholder="ফাঁকা রাখলে অটো জেনারেট হবে"
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 font-mono text-xs text-slate-700 focus:outline-none focus:border-[#C8102E] focus:bg-white"
-                />
-              </div>
-
-              <div>
-                <label className="block font-bold text-slate-700 mb-1">
-                  লগইন পাসওয়ার্ড{' '}
-                  <span className="text-[11px] font-normal text-slate-400">
-                    ({editingId ? 'পরিবর্তন করতে চাইলে লিখুন' : 'ডিফল্ট: 123456'})
-                  </span>
-                </label>
-                <input
-                  type="text"
-                  value={formData.password}
-                  onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                  placeholder={editingId ? 'অপরিবর্তিত রাখতে ফাঁকা রাখুন' : '123456'}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 font-mono text-xs text-slate-700 focus:outline-none focus:border-[#C8102E] focus:bg-white"
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={saving}
-                className="w-full bg-[#C8102E] hover:bg-[#A50D26] text-white font-black py-3 px-5 rounded-xl shadow-sm transition flex items-center justify-center gap-2 disabled:opacity-60"
-              >
-                {saving ? (
-                  <>
-                    <FaClock className="w-4 h-4 animate-spin" />
-                    <span>সংরক্ষণ হচ্ছে...</span>
-                  </>
-                ) : editingId ? (
-                  <>
-                    <FaCheck className="w-4 h-4" />
-                    <span>শিক্ষার্থীর তথ্য আপডেট করুন</span>
-                  </>
-                ) : (
-                  <>
-                    <FaUserPlus className="w-4 h-4" />
-                    <span>শিক্ষার্থী যোগ করুন</span>
-                  </>
-                )}
-              </button>
-            </form>
-          </div>
-
-          {/* Right 8 Cols: Student List & Class Filters */}
-          <div className="lg:col-span-8 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-5">
-            {/* Class Filter Pills */}
+          {/* Student List & Class Filters */}
+          <div className={`${showAddForm ? 'lg:col-span-8' : 'lg:col-span-12'} bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-5 transition-all duration-300`}>
+            {/* Header: Title, Add Student Button & Search */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
               <div>
                 <h3 className="text-base sm:text-lg font-black text-[#0A1E3C]">
@@ -523,15 +533,37 @@ export default function AdminStudentsManager() {
                 </p>
               </div>
 
-              <div className="relative w-full sm:w-64">
-                <FaMagnifyingGlass className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 w-3.5 h-3.5" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="নাম, রোল বা ফোন দিয়ে খুঁজুন..."
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl pl-9 pr-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white"
-                />
+              <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (showAddForm && !editingId) {
+                      handleCloseForm();
+                    } else {
+                      resetForm();
+                      setShowAddForm(true);
+                    }
+                  }}
+                  className={`px-4 py-2 rounded-xl text-xs font-black transition flex items-center gap-2 cursor-pointer shadow-xs shrink-0 ${
+                    showAddForm
+                      ? 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                      : 'bg-[#C8102E] hover:bg-[#A50D26] text-white shadow-md active:scale-95'
+                  }`}
+                >
+                  <FaUserPlus className="w-3.5 h-3.5" />
+                  <span>{showAddForm ? '✕ ফর্ম লুকান' : '+ নতুন শিক্ষার্থী যোগ করুন'}</span>
+                </button>
+
+                <div className="relative flex-1 sm:w-64">
+                  <FaMagnifyingGlass className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 w-3.5 h-3.5" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="নাম, রোল বা ফোন দিয়ে খুঁজুন..."
+                    className="w-full bg-slate-50 border border-slate-300 rounded-xl pl-9 pr-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white"
+                  />
+                </div>
               </div>
             </div>
 
@@ -576,14 +608,27 @@ export default function AdminStudentsManager() {
                 </p>
               </div>
             ) : filteredStudents.length === 0 ? (
-              <div className="py-12 text-center bg-slate-50 rounded-2xl border border-dashed border-slate-200 space-y-2">
+              <div className="py-12 text-center bg-slate-50 rounded-2xl border border-dashed border-slate-200 space-y-3">
                 <FaGraduationCap className="w-8 h-8 text-slate-300 mx-auto" />
-                <p className="text-sm font-bold text-slate-700">
-                  এই শ্রেণিতে কোনো শিক্ষার্থী পাওয়া যায়নি
-                </p>
-                <p className="text-xs text-slate-500">
-                  বাম পাশের ফর্ম থেকে নতুন শিক্ষার্থী যোগ করুন।
-                </p>
+                <div className="space-y-1">
+                  <p className="text-sm font-bold text-slate-700">
+                    এই শ্রেণিতে কোনো শিক্ষার্থী পাওয়া যায়নি
+                  </p>
+                  <p className="text-xs text-slate-500">
+                    নতুন শিক্ষার্থী ভর্তি করাতে নিচের বাটনে ক্লিক করুন।
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetForm();
+                    setShowAddForm(true);
+                  }}
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-[#C8102E] hover:bg-[#A50D26] text-white text-xs font-black rounded-xl shadow-xs transition cursor-pointer"
+                >
+                  <FaUserPlus className="w-3.5 h-3.5" />
+                  <span>নতুন শিক্ষার্থী যোগ করুন</span>
+                </button>
               </div>
             ) : (
               <div className="overflow-x-auto rounded-2xl border border-slate-200">

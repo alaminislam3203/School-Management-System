@@ -561,7 +561,14 @@ export default function AdminBannersManager() {
                                 : 'bg-slate-200 text-slate-600 hover:bg-slate-300'
                             }`}
                           >
-                            {banner.isActive ? '✓ সক্রিয় (Active)' : 'নিষ্ক্রিয় (Hidden)'}
+                            {banner.isActive ? (
+                              <span className="inline-flex items-center gap-1">
+                                <FaCheck className="w-2.5 h-2.5" />
+                                <span>সক্রিয় (Active)</span>
+                              </span>
+                            ) : (
+                              <span>নিষ্ক্রিয় (Hidden)</span>
+                            )}
                           </button>
                         </div>
 

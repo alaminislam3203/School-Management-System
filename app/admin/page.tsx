@@ -34,6 +34,7 @@ import {
   FaCamera,
   FaCloudArrowUp,
   FaCheck,
+  FaXmark,
   FaUserShield,
 } from "react-icons/fa6";
 
@@ -607,9 +608,9 @@ export default function AdminPage() {
             </div>
             <button
               onClick={() => setMsg(null)}
-              className="text-xs opacity-70 hover:opacity-100"
+              className="text-xs opacity-70 hover:opacity-100 p-0.5 cursor-pointer"
             >
-              ✕
+              <FaXmark className="w-3.5 h-3.5" />
             </button>
           </div>
         )}

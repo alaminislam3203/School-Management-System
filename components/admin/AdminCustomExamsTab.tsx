@@ -477,7 +477,8 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
       <div className="bg-gradient-to-r from-[#0A1E3C] via-[#0F2C59] to-[#200A18] text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C8102E] text-white text-xs font-bold">
-            <span>🎯 কাস্টম MCQ এক্সাম কন্ট্রোল</span>
+            <FaBullseye className="w-3.5 h-3.5" />
+            <span>কাস্টম MCQ এক্সাম কন্ট্রোল</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-black">
             ব্যাচ ও শিক্ষার্থীদের জন্য কাস্টম পরীক্ষা
@@ -515,8 +516,8 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
             <div className="text-xs text-slate-500 font-bold">মোট পরীক্ষা তৈরি</div>
             <div className="text-2xl font-black text-slate-800">{exams.length}টি</div>
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl">
-            📝
+          <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
+            <FaClipboardList className="w-6 h-6" />
           </div>
         </div>
 
@@ -525,8 +526,8 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
             <div className="text-xs text-slate-500 font-bold">বর্তমানে সক্রিয় টেস্ট</div>
             <div className="text-2xl font-black text-emerald-600">{activeCount}টি</div>
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
-            🟢
+          <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <FaCircleCheck className="w-6 h-6" />
           </div>
         </div>
 
@@ -535,8 +536,8 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
             <div className="text-xs text-slate-500 font-bold">মোট শিক্ষার্থী সাবমিশন</div>
             <div className="text-2xl font-black text-[#C8102E]">{totalSubmissions}টি</div>
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-red-50 text-[#C8102E] flex items-center justify-center text-xl">
-            👥
+          <div className="w-12 h-12 rounded-2xl bg-red-50 text-[#C8102E] flex items-center justify-center">
+            <FaUsers className="w-6 h-6" />
           </div>
         </div>
       </div>

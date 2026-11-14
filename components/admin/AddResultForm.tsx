@@ -19,6 +19,8 @@ import {
   FaPercent,
   FaCalculator,
   FaXmark,
+  FaStar,
+  FaTriangleExclamation,
 } from 'react-icons/fa6';
 import { DEFAULT_NCTB_SUBJECTS, NctbSubjectItem } from '@/lib/nctbSubjects';
 import {
@@ -425,8 +427,8 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
             )}
             <span>{msg.text}</span>
           </div>
-          <button onClick={() => setMsg(null)} className="text-xs opacity-70 hover:opacity-100">
-            ✕
+          <button onClick={() => setMsg(null)} className="text-xs opacity-70 hover:opacity-100 p-0.5">
+            <FaXmark className="w-3.5 h-3.5" />
           </button>
         </div>
       )}
@@ -671,11 +673,13 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-bold px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
-              ✓ ৩৩% এ পাস
+            <span className="text-[11px] font-bold px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 inline-flex items-center gap-1">
+              <FaCheck className="w-2.5 h-2.5" />
+              <span>৩৩% এ পাস</span>
             </span>
-            <span className="text-[11px] font-bold px-2.5 py-1 rounded-md bg-amber-50 text-amber-800 border border-amber-200">
-              ★ ৮০% এ A+ (5.00)
+            <span className="text-[11px] font-bold px-2.5 py-1 rounded-md bg-amber-50 text-amber-800 border border-amber-200 inline-flex items-center gap-1">
+              <FaStar className="w-2.5 h-2.5 text-amber-500" />
+              <span>৮০% এ A+ (5.00)</span>
             </span>
           </div>
         </div>
@@ -862,8 +866,9 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
               </div>
 
               {summary.hasFailedSubject ? (
-                <p className="text-xs text-rose-700 font-semibold">
-                  ⚠️ {summary.failedCount}টি আবশ্যিক বিষয়ে ৩৩ নম্বরের নিচে পাওয়ার কারণে ওভারঅল গ্রেড F (০.০০) নির্ধারিত হয়েছে।
+                <p className="text-xs text-rose-700 font-semibold flex items-center gap-1.5">
+                  <FaTriangleExclamation className="w-3.5 h-3.5 text-rose-600 shrink-0" />
+                  <span>{summary.failedCount}টি আবশ্যিক বিষয়ে ৩৩ নম্বরের নিচে পাওয়ার কারণে ওভারঅল গ্রেড F (০.০০) নির্ধারিত হয়েছে।</span>
                 </p>
               ) : (
                 <p className="text-xs text-blue-200">

@@ -1224,7 +1224,9 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
 
                 {examQuestions.length === 0 ? (
                   <div className="p-8 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-1">
-                    <div className="text-2xl">📋</div>
+                    <div className="flex justify-center text-slate-300">
+                      <FaClipboardList className="w-8 h-8" />
+                    </div>
                     <p className="text-xs font-bold text-slate-600">বর্তমানে কোনো প্রশ্ন যোগ করা হয়নি</p>
                     <p className="text-[11px] text-slate-400">
                       উপরে JSON ফাইল আপলোড করুন অথবা নিজে এক এক করে প্রশ্ন যোগ করুন।

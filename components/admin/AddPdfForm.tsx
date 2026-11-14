@@ -341,8 +341,8 @@ export default function AddPdfForm({
             />
             <span>{localMsg.text}</span>
           </div>
-          <button onClick={() => setLocalMsg(null)} className="text-xs opacity-70 hover:opacity-100">
-            ✕
+          <button onClick={() => setLocalMsg(null)} className="text-xs opacity-70 hover:opacity-100 p-0.5">
+            <FaXmark className="w-3.5 h-3.5" />
           </button>
         </div>
       )}
@@ -429,7 +429,8 @@ export default function AddPdfForm({
                     ) : (
                       <FaFilePdf className="text-rose-600 shrink-0" />
                     )}
-                    ✓ আপলোডকৃত ফাইল: {uploadedFileName}
+                    <FaCheck className="w-2.5 h-2.5 text-emerald-600 shrink-0" />
+                    <span>আপলোডকৃত ফাইল: {uploadedFileName}</span>
                   </span>
                   {formData.fileUrl && (
                     <a
@@ -461,7 +462,10 @@ export default function AddPdfForm({
                   (formData.fileUrl.includes('drive.google.com') ||
                     formData.fileUrl.includes('docs.google.com')) && (
                     <div className="flex items-center justify-between bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl text-[11px] font-bold text-emerald-800">
-                      <span>✓ Google Drive পিডিএফ লিংক শনাক্ত হয়েছে (পেমেন্ট সফল হলে সরাসরি ডাউনলোড হবে)</span>
+                      <span className="flex items-center gap-1.5">
+                        <FaCheck className="w-3 h-3 text-emerald-600 shrink-0" />
+                        <span>Google Drive পিডিএফ লিংক শনাক্ত হয়েছে (পেমেন্ট সফল হলে সরাসরি ডাউনলোড হবে)</span>
+                      </span>
                       <a
                         href={formData.fileUrl}
                         target="_blank"

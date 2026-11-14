@@ -13,8 +13,9 @@ export function getAllBanglaGrammar7ChapterTests(): ChapterTest[] {
   }
 
   const cachePaths = [
-    path.join(process.cwd(), 'data', 'bangla_grammar_7_chapter_tests.json'),
+    path.join(process.cwd(), 'data', 'class_7', 'bangla_grammar.json'),
     path.join(process.cwd(), 'data', 'chapter_tests', 'class7_bangla_grammar.json'),
+    path.join(process.cwd(), 'data', 'bangla_grammar_7_chapter_tests.json'),
   ];
 
   for (const cachePath of cachePaths) {

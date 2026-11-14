@@ -191,11 +191,15 @@ export function getTestsBySubjectKey(key: string, classGrade?: number | null): C
 
   let tests: ChapterTest[] = [];
 
-  // 1. Try class-specific load from data/chapter_tests/class{grade}_{key}.json (for Junior Classes: 6, 7, 8)
+  // 1. Try class-specific load from data/class_{grade}/{key}.json
   if (classGrade) {
     const gradeNum = Number(classGrade);
+    const subKey = actualKey.replace(/_\d+$/, ''); // e.g. bdwp_6 -> bdwp, bangla_grammar_6 -> bangla_grammar
     const candidatePaths = [
+      path.join(process.cwd(), 'data', `class_${gradeNum}`, `${subKey}.json`),
+      path.join(process.cwd(), 'data', `class_${gradeNum}`, `${actualKey}.json`),
       path.join(process.cwd(), 'data', 'chapter_tests', `class${gradeNum}_${actualKey}.json`),
+      path.join(process.cwd(), 'data', 'chapter_tests', `class${gradeNum}_${subKey}.json`),
       path.join(process.cwd(), 'data', `${actualKey}_${gradeNum}_chapter_tests.json`),
       path.join(process.cwd(), 'data', `science_${gradeNum}_chapter_tests.json`),
       path.join(process.cwd(), 'data', `general_math_${gradeNum}_chapter_tests.json`),
@@ -256,20 +260,25 @@ export function getTestsBySubjectKey(key: string, classGrade?: number | null): C
     return tests;
   }
 
-  // 3. Dynamic load from data/chapter_tests/{key}.json
-  try {
-    const jsonPath = path.join(process.cwd(), 'data', 'chapter_tests', `${actualKey}.json`);
-    if (fs.existsSync(jsonPath)) {
-      const content = fs.readFileSync(jsonPath, 'utf-8');
-      const parsed = JSON.parse(content);
-      if (Array.isArray(parsed)) {
-        tests = parsed;
-        subjectCache.set(cacheKey, tests);
-        return tests;
+  // 3. Dynamic load from data/class_9_10/{key}.json or data/chapter_tests/{key}.json
+  const candidateSecondaryPaths = [
+    path.join(process.cwd(), 'data', 'class_9_10', `${actualKey}.json`),
+    path.join(process.cwd(), 'data', 'chapter_tests', `${actualKey}.json`),
+  ];
+  for (const jsonPath of candidateSecondaryPaths) {
+    try {
+      if (fs.existsSync(jsonPath)) {
+        const content = fs.readFileSync(jsonPath, 'utf-8');
+        const parsed = JSON.parse(content);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          tests = parsed;
+          subjectCache.set(cacheKey, tests);
+          return tests;
+        }
       }
+    } catch (err) {
+      console.error(`Error loading chapter tests from ${jsonPath}:`, err);
     }
-  } catch (err) {
-    console.error(`Error loading chapter tests for ${actualKey}:`, err);
   }
 
   return [];

@@ -107,20 +107,26 @@ export function getAllBdwp7ChapterTests(): ChapterTest[] {
     return cachedClass7BdwpTests;
   }
 
-  const cachePath = path.join(process.cwd(), 'data', 'bdwp_7_chapter_tests.json');
+  const candidatePaths = [
+    path.join(process.cwd(), 'data', 'class_7', 'bdwp.json'),
+    path.join(process.cwd(), 'data', 'chapter_tests', 'class7_bdwp.json'),
+    path.join(process.cwd(), 'data', 'bdwp_7_chapter_tests.json'),
+  ];
 
   // 1. Try reading from pre-generated cache
-  try {
-    if (fs.existsSync(cachePath)) {
-      const content = fs.readFileSync(cachePath, 'utf-8');
-      const parsed = JSON.parse(content);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        cachedClass7BdwpTests = parsed;
-        return cachedClass7BdwpTests;
+  for (const cachePath of candidatePaths) {
+    try {
+      if (fs.existsSync(cachePath)) {
+        const content = fs.readFileSync(cachePath, 'utf-8');
+        const parsed = JSON.parse(content);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          cachedClass7BdwpTests = parsed;
+          return cachedClass7BdwpTests;
+        }
       }
+    } catch (err) {
+      console.error(`Error loading ${cachePath}:`, err);
     }
-  } catch (err) {
-    console.error('Error loading bdwp_7_chapter_tests.json:', err);
   }
 
   // 2. If cache not present, extract from HTML file

@@ -47,20 +47,25 @@ export function getAllBdwpChapterTests(): BdwpChapterTest[] {
     return cachedBdwpTests;
   }
 
-  const cachePath = path.join(process.cwd(), 'data', 'bdwp_chapter_tests.json');
+  const candidatePaths = [
+    path.join(process.cwd(), 'data', 'class_9_10', 'bdwp.json'),
+    path.join(process.cwd(), 'data', 'bdwp_chapter_tests.json'),
+  ];
 
   // 1. Try reading from pre-generated cache
-  try {
-    if (fs.existsSync(cachePath)) {
-      const content = fs.readFileSync(cachePath, 'utf-8');
-      const parsed = JSON.parse(content);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        cachedBdwpTests = parsed;
-        return cachedBdwpTests;
+  for (const cachePath of candidatePaths) {
+    try {
+      if (fs.existsSync(cachePath)) {
+        const content = fs.readFileSync(cachePath, 'utf-8');
+        const parsed = JSON.parse(content);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          cachedBdwpTests = parsed;
+          return cachedBdwpTests;
+        }
       }
+    } catch (err) {
+      console.error(`Error loading ${cachePath}:`, err);
     }
-  } catch (err) {
-    console.error('Error loading bdwp_chapter_tests.json:', err);
   }
 
   // 2. If cache not present, extract from bdwp_model_test_app (2) বাবি.html

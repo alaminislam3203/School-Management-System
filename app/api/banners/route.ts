@@ -1,8 +1,18 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/lib/auth';
 import { DEFAULT_BANNERS, BannerItem } from '@/lib/defaultBanners';
 import fs from 'fs';
 import path from 'path';
+
+async function checkIsAdmin(): Promise<boolean> {
+  const session = await getServerSession(authOptions);
+  const adminEmail = (process.env.ADMIN_EMAIL || 'robiulnil101@gmail.com').toLowerCase().trim();
+  const userRole = String(session?.user?.role || '').toUpperCase().trim();
+  const userEmail = String(session?.user?.email || '').toLowerCase().trim();
+  return userRole === 'ADMIN' || userEmail === adminEmail;
+}
 
 const DATA_FILE = path.join(process.cwd(), 'data', 'banners.json');
 
@@ -105,6 +115,13 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
+    if (!(await checkIsAdmin())) {
+      return NextResponse.json(
+        { error: 'অননুমোদিত: শুধুমাত্র অ্যাডমিন ব্যানার যুক্ত করতে পারেন।' },
+        { status: 403 }
+      );
+    }
+
     const body = await req.json();
     const title = (body.title || 'শিক্ষানোভা একাডেমি ব্যানার').trim();
     const imageUrl = (body.imageUrl || '').trim();
@@ -169,6 +186,13 @@ export async function POST(req: Request) {
 
 export async function PATCH(req: Request) {
   try {
+    if (!(await checkIsAdmin())) {
+      return NextResponse.json(
+        { error: 'অননুমোদিত: শুধুমাত্র অ্যাডমিন ব্যানার পরিবর্তন করতে পারেন।' },
+        { status: 403 }
+      );
+    }
+
     const body = await req.json();
     const id = (body.id || '').trim();
     const title = (body.title || 'শিক্ষানোভা একাডেমি ব্যানার').trim();
@@ -237,6 +261,13 @@ export async function PATCH(req: Request) {
 
 export async function DELETE(req: Request) {
   try {
+    if (!(await checkIsAdmin())) {
+      return NextResponse.json(
+        { error: 'অননুমোদিত: শুধুমাত্র অ্যাডমিন ব্যানার মুছে ফেলতে পারেন।' },
+        { status: 403 }
+      );
+    }
+
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
 

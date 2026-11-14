@@ -30,6 +30,20 @@ export async function POST(req: Request) {
     }
 
     const cleanEmail = email.trim().toLowerCase();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(cleanEmail)) {
+      return NextResponse.json(
+        { error: 'অনুগ্রহ করে একটি সঠিক ইমেইল এড্রেস প্রদান করুন' },
+        { status: 400 }
+      );
+    }
+
+    if (password.length < 6) {
+      return NextResponse.json(
+        { error: 'নিরাপত্তার স্বার্থে পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে' },
+        { status: 400 }
+      );
+    }
 
     // Check if user already exists
     const existing = await prisma.user.findUnique({

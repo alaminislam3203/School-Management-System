@@ -11,6 +11,18 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'লগইন করা আবশ্যক' }, { status: 401 });
     }
 
+    const adminEmail = (process.env.ADMIN_EMAIL || 'robiulnil101@gmail.com').toLowerCase().trim();
+    const userRole = String(session.user.role || '').toUpperCase().trim();
+    const userEmail = String(session.user.email || '').toLowerCase().trim();
+    const isAuthorized = userRole === 'ADMIN' || userRole === 'TEACHER' || userEmail === adminEmail;
+
+    if (!isAuthorized) {
+      return NextResponse.json(
+        { error: 'অননুমোদিত: শুধুমাত্র শিক্ষক বা অ্যাডমিন ফাইল আপলোড করতে পারেন।' },
+        { status: 403 }
+      );
+    }
+
     const contentType = req.headers.get('content-type') || '';
 
     if (!contentType.includes('multipart/form-data')) {

@@ -98,10 +98,17 @@ export async function GET(req: Request) {
   return NextResponse.json({ subjects: filtered });
 }
 
+async function checkIsAdmin(): Promise<boolean> {
+  const session = await getServerSession(authOptions);
+  const adminEmail = (process.env.ADMIN_EMAIL || 'robiulnil101@gmail.com').toLowerCase().trim();
+  const userRole = String(session?.user?.role || '').toUpperCase().trim();
+  const userEmail = String(session?.user?.email || '').toLowerCase().trim();
+  return userRole === 'ADMIN' || userEmail === adminEmail;
+}
+
 export async function POST(req: Request) {
   try {
-    const session = await getServerSession(authOptions);
-    if (!session || session.user.role !== 'ADMIN') {
+    if (!(await checkIsAdmin())) {
       return NextResponse.json({ error: 'শুধুমাত্র অ্যাডমিন বিষয় যুক্ত করতে পারবেন' }, { status: 403 });
     }
 
@@ -161,9 +168,8 @@ export async function POST(req: Request) {
 
 export async function PATCH(req: Request) {
   try {
-    const session = await getServerSession(authOptions);
-    if (!session || session.user.role !== 'ADMIN') {
-      return NextResponse.json({ error: 'অনুমতি নেই' }, { status: 403 });
+    if (!(await checkIsAdmin())) {
+      return NextResponse.json({ error: 'অনুমতি নেই: শুধুমাত্র অ্যাডমিন বিষয় সম্পাদনা করতে পারবেন' }, { status: 403 });
     }
 
     const body = await req.json();
@@ -227,9 +233,8 @@ export async function PATCH(req: Request) {
 
 export async function DELETE(req: Request) {
   try {
-    const session = await getServerSession(authOptions);
-    if (!session || session.user.role !== 'ADMIN') {
-      return NextResponse.json({ error: 'অনুমতি নেই' }, { status: 403 });
+    if (!(await checkIsAdmin())) {
+      return NextResponse.json({ error: 'অনুমতি নেই: শুধুমাত্র অ্যাডমিন বিষয় মুছে ফেলতে পারবেন' }, { status: 403 });
     }
 
     const { searchParams } = new URL(req.url);

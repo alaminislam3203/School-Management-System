@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import AdminSidebar, {
   AdminTab,
@@ -55,8 +56,22 @@ const VALID_ADMIN_TABS: AdminTab[] = [
 ];
 
 export default function AdminPage() {
-  const { data: session, update } = useSession();
+  const router = useRouter();
+  const { data: session, status, update } = useSession();
   const photoInputRef = useRef<HTMLInputElement>(null);
+
+  // Client-side Admin Security Guard
+  useEffect(() => {
+    if (status === "loading") return;
+    const adminEmail = "robiulnil101@gmail.com";
+    const userRole = String(session?.user?.role || "").toUpperCase().trim();
+    const userEmail = String(session?.user?.email || "").toLowerCase().trim();
+    const isAdmin = userRole === "ADMIN" || userEmail === adminEmail;
+
+    if (!session || !isAdmin) {
+      router.replace("/login?callbackUrl=/admin");
+    }
+  }, [session, status, router]);
 
   // Initialize with deterministic default for SSR to prevent hydration mismatch
   const [activeTab, setActiveTab] = useState<AdminTab>("dashboard");
@@ -390,6 +405,24 @@ export default function AdminPage() {
     (acc, curr) => acc + curr.amount,
     0,
   );
+
+  const adminEmail = "robiulnil101@gmail.com";
+  const userRole = String(session?.user?.role || "").toUpperCase().trim();
+  const userEmail = String(session?.user?.email || "").toLowerCase().trim();
+  const isAdmin = userRole === "ADMIN" || userEmail === adminEmail;
+
+  if (status === "loading" || !session || !isAdmin) {
+    return (
+      <div className="min-h-screen bg-slate-100 flex items-center justify-center p-4">
+        <div className="text-center space-y-3">
+          <div className="w-10 h-10 border-4 border-[#C8102E] border-t-transparent rounded-full animate-spin mx-auto" />
+          <p className="text-sm font-bold text-slate-700">
+            অ্যাডমিন অনুমতি যাচাই করা হচ্ছে...
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div suppressHydrationWarning className="min-h-screen bg-slate-100/80 flex flex-col lg:flex-row items-start">

@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/lib/auth';
 import {
   getCustomExamsFromDb,
   saveCustomExamsToDb,
@@ -7,6 +9,14 @@ import {
 } from '@/lib/quizExamStorage';
 
 export const dynamic = 'force-dynamic';
+
+async function checkIsAdmin(): Promise<boolean> {
+  const session = await getServerSession(authOptions);
+  const adminEmail = (process.env.ADMIN_EMAIL || 'robiulnil101@gmail.com').toLowerCase().trim();
+  const userRole = String(session?.user?.role || '').toUpperCase().trim();
+  const userEmail = String(session?.user?.email || '').toLowerCase().trim();
+  return userRole === 'ADMIN' || userEmail === adminEmail;
+}
 
 export async function GET(req: NextRequest) {
   try {
@@ -53,6 +63,13 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
+    if (!(await checkIsAdmin())) {
+      return NextResponse.json(
+        { error: 'অননুমোদিত: শুধুমাত্র অ্যাডমিন পরীক্ষা তৈরি বা পরিবর্তন করতে পারেন।' },
+        { status: 403 }
+      );
+    }
+
     const body = await req.json();
     const {
       id,
@@ -130,6 +147,13 @@ export async function POST(req: NextRequest) {
 
 export async function DELETE(req: NextRequest) {
   try {
+    if (!(await checkIsAdmin())) {
+      return NextResponse.json(
+        { error: 'অননুমোদিত: শুধুমাত্র অ্যাডমিন পরীক্ষা মুছে ফেলতে পারেন।' },
+        { status: 403 }
+      );
+    }
+
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
 

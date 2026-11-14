@@ -1262,9 +1262,16 @@ export default function AdminStudentsManager() {
                     <FaBarcode className="w-14 h-5 text-slate-700" />
                     <span className="text-[8px] text-slate-400">SN-{idCardStudent.classGrade}-{idCardStudent.rollNumber}</span>
                   </div>
-                  <div className="text-right">
-                    <div className="w-16 border-b border-slate-800 mb-0.5 ml-auto"></div>
-                    <span className="text-[9px] font-bold text-slate-600">পরিচালকের স্বাক্ষর</span>
+                  <div className="text-right flex flex-col items-end">
+                    <div className="h-8 flex items-end justify-center">
+                      <img
+                        src="/signature.png"
+                        alt="পরিচালকের স্বাক্ষর"
+                        className="h-8 w-auto max-w-[100px] object-contain drop-shadow-xs"
+                      />
+                    </div>
+                    <div className="w-20 border-b border-slate-800 mb-0.5 ml-auto"></div>
+                    <span className="text-[9px] font-bold text-slate-700">পরিচালকের স্বাক্ষর</span>
                   </div>
                 </div>
               </div>

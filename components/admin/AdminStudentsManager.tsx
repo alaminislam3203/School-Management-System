@@ -636,12 +636,17 @@ export default function AdminStudentsManager() {
                       : "bg-[#C8102E] hover:bg-[#A50D26] text-white shadow-md active:scale-95"
                   }`}
                 >
-                  <FaUserPlus className="w-3.5 h-3.5" />
-                  <span>
-                    {showAddForm
-                      ? "✕ ফর্ম লুকান"
-                      : "+ নতুন শিক্ষার্থী যোগ করুন"}
-                  </span>
+                  {showAddForm ? (
+                    <>
+                      <FaXmark className="w-3.5 h-3.5" />
+                      <span>ফর্ম লুকান</span>
+                    </>
+                  ) : (
+                    <>
+                      <FaPlus className="w-3.5 h-3.5" />
+                      <span>নতুন শিক্ষার্থী যোগ করুন</span>
+                    </>
+                  )}
                 </button>
 
                 <div className="relative flex-1 sm:w-64">
@@ -682,6 +687,7 @@ export default function AdminStudentsManager() {
                     : "bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
                 }`}
               >
+                <FaGraduationCap className="w-3.5 h-3.5" />
                 <span>কোচিং শিক্ষার্থী</span>
                 <span
                   className={`text-[10px] px-1.5 py-0.5 rounded-full ${selectedTypeFilter === "coaching" ? "bg-white/25 text-white" : "bg-emerald-200/70 text-emerald-800"}`}
@@ -702,6 +708,7 @@ export default function AdminStudentsManager() {
                     : "bg-blue-50 text-blue-700 hover:bg-blue-100"
                 }`}
               >
+                <FaSchool className="w-3.5 h-3.5" />
                 <span>স্কুল শিক্ষার্থী</span>
                 <span
                   className={`text-[10px] px-1.5 py-0.5 rounded-full ${selectedTypeFilter === "school" ? "bg-white/25 text-white" : "bg-blue-200/70 text-blue-800"}`}

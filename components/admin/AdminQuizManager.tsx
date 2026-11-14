@@ -1667,9 +1667,9 @@ export default function AdminQuizManager() {
           <button
             type="button"
             onClick={() => setMsg(null)}
-            className="text-xs font-black"
+            className="text-xs font-black p-0.5 opacity-70 hover:opacity-100"
           >
-            ✕
+            <FaXmark className="w-3.5 h-3.5" />
           </button>
         </div>
       )}
@@ -2927,11 +2927,11 @@ export default function AdminQuizManager() {
 
           {/* TWO MAIN UPLOAD TILES */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {/* OPTION 1: ⚡ DIRECT IMPORT FROM SERVER FILE */}
+            {/* OPTION 1: DIRECT IMPORT FROM SERVER FILE */}
             <div className="bg-gradient-to-br from-teal-50/70 via-emerald-50/50 to-white border-2 border-teal-200 rounded-3xl p-6 space-y-4 shadow-sm hover:shadow-md transition">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-2xl bg-teal-600 text-white flex items-center justify-center text-xl shadow-md shrink-0">
-                  ⚡
+                  <FaBolt className="w-5 h-5 text-white" />
                 </div>
                 <div>
                   <h4 className="text-sm sm:text-base font-black text-teal-950">

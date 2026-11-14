@@ -28,6 +28,11 @@ import {
   FaDownload,
   FaListCheck,
   FaCircleCheck,
+  FaBullseye,
+  FaClipboardList,
+  FaBuildingColumns,
+  FaWandMagicSparkles,
+  FaStar,
 } from "react-icons/fa6";
 
 interface AdminCustomExamsTabProps {
@@ -375,7 +380,7 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
         }
 
         setExamQuestions((prev) => [...prev, ...extracted]);
-        toast.success(`🎉 ফাইল থেকে মোট ${extracted.length}টি প্রশ্ন সফলভাবে যোগ করা হয়েছে!`);
+        toast.success(`ফাইল থেকে মোট ${extracted.length}টি প্রশ্ন সফলভাবে যোগ করা হয়েছে!`);
       } catch {
         toast.error("JSON ফাইল রিড বা পার্স করতে সমস্যা হয়েছে। ফাইলের সিনট্যাক্স চেক করুন।");
       }
@@ -450,7 +455,7 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
 
       const data = await res.json();
       if (res.ok) {
-        toast.success(`🎉 "${questionModalExam.title}"-এ মোট ${examQuestions.length}টি প্রশ্ন সফলভাবে সংরক্ষিত হয়েছে!`);
+        toast.success(`"${questionModalExam.title}"-এ মোট ${examQuestions.length}টি প্রশ্ন সফলভাবে সংরক্ষিত হয়েছে!`);
         setQuestionModalExam(null);
         loadData();
       } else {

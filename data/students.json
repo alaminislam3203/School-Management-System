@@ -10,7 +10,8 @@
     "motherName": "মোসা: রোকেয়া বেগম",
     "schoolName": "নীলফামারী সরকারি প্রাথমিক বিদ্যালয়",
     "dateOfBirth": "12/03/2015",
-    "createdAt": "2026-01-10T10:00:00.000Z"
+    "createdAt": "2026-01-10T10:00:00.000Z",
+    "studentType": "coaching"
   },
   {
     "id": "std-c5-r2",
@@ -23,7 +24,8 @@
     "motherName": "মোসা: শাহানাজ বেগম",
     "schoolName": "নীলফামারী মডেল স্কুল",
     "dateOfBirth": "05/07/2015",
-    "createdAt": "2026-01-10T10:05:00.000Z"
+    "createdAt": "2026-01-10T10:05:00.000Z",
+    "studentType": "school"
   },
   {
     "id": "std-c5-r3",
@@ -37,7 +39,8 @@
     "schoolName": "কালেক্টরেট পাবলিক স্কুল",
     "dateOfBirth": "18/09/2015",
     "religion": "হিন্দু",
-    "createdAt": "2026-01-10T10:10:00.000Z"
+    "createdAt": "2026-01-10T10:10:00.000Z",
+    "studentType": "coaching"
   },
   {
     "id": "std-c5-r4",
@@ -50,7 +53,8 @@
     "motherName": "মোসা: নাছিমা খাতুন",
     "schoolName": "নীলফামারী সরকারি প্রাথমিক বিদ্যালয়",
     "dateOfBirth": "22/11/2015",
-    "createdAt": "2026-01-10T10:15:00.000Z"
+    "createdAt": "2026-01-10T10:15:00.000Z",
+    "studentType": "school"
   },
   {
     "id": "std-c5-r5",
@@ -63,7 +67,8 @@
     "motherName": "মোসা: ফরিদা ইয়াসমিন",
     "schoolName": "উদয়ন কিন্ডারগার্টেন",
     "dateOfBirth": "08/01/2015",
-    "createdAt": "2026-01-10T10:20:00.000Z"
+    "createdAt": "2026-01-10T10:20:00.000Z",
+    "studentType": "coaching"
   },
   {
     "id": "std-c6-r1",
@@ -76,7 +81,8 @@
     "motherName": "মোসা: রেহানা সুলতানা",
     "schoolName": "নীলফামারী সরকারি উচ্চ বিদ্যালয়",
     "dateOfBirth": "14/02/2014",
-    "createdAt": "2026-01-11T10:00:00.000Z"
+    "createdAt": "2026-01-11T10:00:00.000Z",
+    "studentType": "coaching"
   },
   {
     "id": "std-c6-r2",
@@ -89,7 +95,8 @@
     "motherName": "মোসা: মমতাজ বেগম",
     "schoolName": "নীলফামারী সরকারি বালিকা উচ্চ বিদ্যালয়",
     "dateOfBirth": "20/04/2014",
-    "createdAt": "2026-01-11T10:05:00.000Z"
+    "createdAt": "2026-01-11T10:05:00.000Z",
+    "studentType": "school"
   },
   {
     "id": "std-c6-r3",
@@ -103,7 +110,8 @@
     "schoolName": "নীলফামারী সরকারি বালিকা উচ্চ বিদ্যালয়",
     "dateOfBirth": "09/08/2014",
     "religion": "হিন্দু",
-    "createdAt": "2026-01-11T10:10:00.000Z"
+    "createdAt": "2026-01-11T10:10:00.000Z",
+    "studentType": "coaching"
   },
   {
     "id": "std-c6-r4",
@@ -116,7 +124,8 @@
     "motherName": "মোসা: জাহানারা বেগম",
     "schoolName": "কালেক্টরেট পাবলিক স্কুল ও কলেজ",
     "dateOfBirth": "16/10/2014",
-    "createdAt": "2026-01-11T10:15:00.000Z"
+    "createdAt": "2026-01-11T10:15:00.000Z",
+    "studentType": "school"
   },
   {
     "id": "std-c6-r5",
@@ -129,7 +138,8 @@
     "motherName": "মোসা: রাশেদা পারভীন",
     "schoolName": "নীলফামারী সরকারি উচ্চ বিদ্যালয়",
     "dateOfBirth": "03/12/2014",
-    "createdAt": "2026-01-11T10:20:00.000Z"
+    "createdAt": "2026-01-11T10:20:00.000Z",
+    "studentType": "coaching"
   },
   {
     "id": "std-c7-r1",
@@ -142,7 +152,8 @@
     "motherName": "মোসা: কোহিনুর বেগম",
     "schoolName": "নীলফামারী সরকারি উচ্চ বিদ্যালয়",
     "dateOfBirth": "11/01/2013",
-    "createdAt": "2026-01-12T10:00:00.000Z"
+    "createdAt": "2026-01-12T10:00:00.000Z",
+    "studentType": "coaching"
   },
   {
     "id": "std-c7-r2",
@@ -155,7 +166,8 @@
     "motherName": "মোসা: নাসিমা আক্তার",
     "schoolName": "নীলফামারী সরকারি বালিকা উচ্চ বিদ্যালয়",
     "dateOfBirth": "25/03/2013",
-    "createdAt": "2026-01-12T10:05:00.000Z"
+    "createdAt": "2026-01-12T10:05:00.000Z",
+    "studentType": "school"
   },
   {
     "id": "std-c7-r3",
@@ -169,7 +181,8 @@
     "schoolName": "নীলফামারী মডেল হাই স্কুল",
     "dateOfBirth": "19/06/2013",
     "religion": "হিন্দু",
-    "createdAt": "2026-01-12T10:10:00.000Z"
+    "createdAt": "2026-01-12T10:10:00.000Z",
+    "studentType": "coaching"
   },
   {
     "id": "std-c7-r4",
@@ -182,7 +195,8 @@
     "motherName": "মোসা: কামরুন্নাহার",
     "schoolName": "কালেক্টরেট পাবলিক স্কুল ও কলেজ",
     "dateOfBirth": "04/09/2013",
-    "createdAt": "2026-01-12T10:15:00.000Z"
+    "createdAt": "2026-01-12T10:15:00.000Z",
+    "studentType": "school"
   },
   {
     "id": "std-c7-r5",
@@ -195,7 +209,8 @@
     "motherName": "মোসা: বিলকিস বেগম",
     "schoolName": "নীলফামারী সরকারি উচ্চ বিদ্যালয়",
     "dateOfBirth": "15/11/2013",
-    "createdAt": "2026-01-12T10:20:00.000Z"
+    "createdAt": "2026-01-12T10:20:00.000Z",
+    "studentType": "coaching"
   },
   {
     "id": "std-c8-r1",
@@ -208,7 +223,8 @@
     "motherName": "মোসা: আকলিমা বেগম",
     "schoolName": "নীলফামারী সরকারি উচ্চ বিদ্যালয়",
     "dateOfBirth": "08/02/2012",
-    "createdAt": "2026-01-13T10:00:00.000Z"
+    "createdAt": "2026-01-13T10:00:00.000Z",
+    "studentType": "coaching"
   },
   {
     "id": "std-c8-r2",
@@ -221,7 +237,8 @@
     "motherName": "মোসা: শিরিন আক্তার",
     "schoolName": "নীলফামারী সরকারি বালিকা উচ্চ বিদ্যালয়",
     "dateOfBirth": "17/05/2012",
-    "createdAt": "2026-01-13T10:05:00.000Z"
+    "createdAt": "2026-01-13T10:05:00.000Z",
+    "studentType": "school"
   },
   {
     "id": "std-c8-r3",
@@ -235,7 +252,8 @@
     "schoolName": "নীলফামারী সরকারি বালিকা উচ্চ বিদ্যালয়",
     "dateOfBirth": "29/07/2012",
     "religion": "হিন্দু",
-    "createdAt": "2026-01-13T10:10:00.000Z"
+    "createdAt": "2026-01-13T10:10:00.000Z",
+    "studentType": "coaching"
   },
   {
     "id": "std-c8-r4",
@@ -248,7 +266,8 @@
     "motherName": "মোসা: নূরজাহান বেগম",
     "schoolName": "কালেক্টরেট পাবলিক স্কুল ও কলেজ",
     "dateOfBirth": "12/10/2012",
-    "createdAt": "2026-01-13T10:15:00.000Z"
+    "createdAt": "2026-01-13T10:15:00.000Z",
+    "studentType": "school"
   },
   {
     "id": "std-c8-r5",
@@ -261,7 +280,8 @@
     "motherName": "মোসা: রাবেয়া বসরী",
     "schoolName": "নীলফামারী সরকারি উচ্চ বিদ্যালয়",
     "dateOfBirth": "01/12/2012",
-    "createdAt": "2026-01-13T10:20:00.000Z"
+    "createdAt": "2026-01-13T10:20:00.000Z",
+    "studentType": "coaching"
   },
   {
     "id": "std-c9-r1",
@@ -274,7 +294,8 @@
     "motherName": "মোসা: তহুরা বেগম",
     "schoolName": "নীলফামারী সরকারি উচ্চ বিদ্যালয়",
     "dateOfBirth": "10/03/2011",
-    "createdAt": "2026-01-14T10:00:00.000Z"
+    "createdAt": "2026-01-14T10:00:00.000Z",
+    "studentType": "coaching"
   },
   {
     "id": "std-c9-r2",
@@ -287,7 +308,8 @@
     "motherName": "মোসা: লতিফা পারভীন",
     "schoolName": "নীলফামারী সরকারি বালিকা উচ্চ বিদ্যালয়",
     "dateOfBirth": "23/06/2011",
-    "createdAt": "2026-01-14T10:05:00.000Z"
+    "createdAt": "2026-01-14T10:05:00.000Z",
+    "studentType": "school"
   },
   {
     "id": "std-c9-r3",
@@ -300,7 +322,8 @@
     "motherName": "মোসা: রুনা লায়লা",
     "schoolName": "নীলফামারী মডেল হাই স্কুল",
     "dateOfBirth": "14/08/2011",
-    "createdAt": "2026-01-14T10:10:00.000Z"
+    "createdAt": "2026-01-14T10:10:00.000Z",
+    "studentType": "coaching"
   },
   {
     "id": "std-c9-r4",
@@ -313,7 +336,8 @@
     "motherName": "মোসা: হাসনা হেনা",
     "schoolName": "কালেক্টরেট পাবলিক স্কুল ও কলেজ",
     "dateOfBirth": "05/11/2011",
-    "createdAt": "2026-01-14T10:15:00.000Z"
+    "createdAt": "2026-01-14T10:15:00.000Z",
+    "studentType": "school"
   },
   {
     "id": "std-c9-r5",
@@ -326,7 +350,8 @@
     "motherName": "মোসা: মেহেরুন্নেসা",
     "schoolName": "নীলফামারী সরকারি উচ্চ বিদ্যালয়",
     "dateOfBirth": "28/12/2011",
-    "createdAt": "2026-01-14T10:20:00.000Z"
+    "createdAt": "2026-01-14T10:20:00.000Z",
+    "studentType": "coaching"
   },
   {
     "id": "std-c10-r1",
@@ -339,7 +364,8 @@
     "motherName": "মোসা: সেলিনা আক্তার",
     "schoolName": "নীলফামারী সরকারি উচ্চ বিদ্যালয়",
     "dateOfBirth": "15/01/2010",
-    "createdAt": "2026-01-15T10:00:00.000Z"
+    "createdAt": "2026-01-15T10:00:00.000Z",
+    "studentType": "coaching"
   },
   {
     "id": "std-c10-r2",
@@ -352,7 +378,8 @@
     "motherName": "মোসা: খাদিজা বেগম",
     "schoolName": "নীলফামারী সরকারি বালিকা উচ্চ বিদ্যালয়",
     "dateOfBirth": "19/04/2010",
-    "createdAt": "2026-01-15T10:05:00.000Z"
+    "createdAt": "2026-01-15T10:05:00.000Z",
+    "studentType": "school"
   },
   {
     "id": "std-c10-r3",
@@ -365,7 +392,8 @@
     "motherName": "মোসা: মারুফা বেগম",
     "schoolName": "নীলফামারী মডেল হাই স্কুল",
     "dateOfBirth": "27/07/2010",
-    "createdAt": "2026-01-15T10:10:00.000Z"
+    "createdAt": "2026-01-15T10:10:00.000Z",
+    "studentType": "coaching"
   },
   {
     "id": "std-c10-r4",
@@ -378,7 +406,8 @@
     "motherName": "মোসা: আনোয়ারা বেগম",
     "schoolName": "কালেক্টরেট পাবলিক স্কুল ও কলেজ",
     "dateOfBirth": "11/09/2010",
-    "createdAt": "2026-01-15T10:15:00.000Z"
+    "createdAt": "2026-01-15T10:15:00.000Z",
+    "studentType": "school"
   },
   {
     "id": "std-c10-r5",
@@ -391,7 +420,7 @@
     "motherName": "মোসা: তাহমিনা আক্তার",
     "schoolName": "নীলফামারী সরকারি উচ্চ বিদ্যালয়",
     "dateOfBirth": "02/11/2010",
-    "createdAt": "2026-01-15T10:20:00.000Z"
+    "createdAt": "2026-01-15T10:20:00.000Z",
+    "studentType": "coaching"
   }
 ]
-

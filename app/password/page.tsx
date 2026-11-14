@@ -140,7 +140,9 @@ export default function PasswordPage() {
             )}
             <span>{msg.text}</span>
           </div>
-          <button onClick={() => setMsg(null)} className="text-xs opacity-70 hover:opacity-100">✕</button>
+          <button onClick={() => setMsg(null)} className="text-xs opacity-70 hover:opacity-100 p-1 cursor-pointer">
+            <FaXmark className="w-3.5 h-3.5" />
+          </button>
         </div>
       )}
 
@@ -246,7 +248,7 @@ export default function PasswordPage() {
           href="/my-notes"
           className="p-3.5 rounded-2xl bg-white border border-slate-200 hover:border-brand-500 shadow-xs flex items-center gap-2.5 transition text-xs font-bold text-slate-700 hover:text-brand-700"
         >
-          <span className="shrink-0">📄</span>
+          <FaFileLines className="text-brand-600 shrink-0 w-3.5 h-3.5" />
           <span>সংগৃহীত শিট ও নোট</span>
         </Link>
       </div>

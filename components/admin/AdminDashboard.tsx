@@ -28,7 +28,6 @@ import {
   FaArrowTrendUp,
   FaCircleInfo,
 } from 'react-icons/fa6';
-import { TbCashBanknote } from 'react-icons/tb';
 import { TbCashBanknote as TbCash } from 'react-icons/tb';
 
 interface AdminDashboardProps {

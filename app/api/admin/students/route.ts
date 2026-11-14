@@ -262,8 +262,9 @@ export async function POST(req: Request) {
     const motherName = (body.motherName || '').trim();
     const schoolName = (body.schoolName || '').trim();
     const dateOfBirth = (body.dateOfBirth || '').trim();
+    const studentType = (body.studentType || 'coaching').trim();
 
-    saveStudentProfile(classGrade, rollNumber, { fatherName, motherName, schoolName, dateOfBirth }, email);
+    saveStudentProfile(classGrade, rollNumber, { fatherName, motherName, schoolName, dateOfBirth, studentType }, email);
 
     try {
       const existingEmail = await prisma.user.findUnique({ where: { email } });
@@ -300,6 +301,7 @@ export async function POST(req: Request) {
           phone: created.phone || '',
           classGrade: created.classGrade || classGrade,
           rollNumber: created.rollNumber || rollNumber,
+          studentType,
         },
         message: 'নতুন শিক্ষার্থী সফলভাবে যোগ করা হয়েছে',
       });
@@ -315,6 +317,11 @@ export async function POST(req: Request) {
       phone,
       classGrade,
       rollNumber,
+      studentType,
+      fatherName,
+      motherName,
+      schoolName,
+      dateOfBirth,
     };
     local.push(newStudent);
     writeLocalStudents(local);
@@ -360,8 +367,9 @@ export async function PATCH(req: Request) {
     const motherName = body.motherName !== undefined ? (body.motherName || '').trim() : undefined;
     const schoolName = body.schoolName !== undefined ? (body.schoolName || '').trim() : undefined;
     const dateOfBirth = body.dateOfBirth !== undefined ? (body.dateOfBirth || '').trim() : undefined;
+    const studentType = body.studentType !== undefined ? (body.studentType || 'coaching').trim() : undefined;
 
-    saveStudentProfile(classGrade, rollNumber, { fatherName, motherName, schoolName, dateOfBirth }, email);
+    saveStudentProfile(classGrade, rollNumber, { fatherName, motherName, schoolName, dateOfBirth, studentType }, email);
 
     try {
       const updateData: any = {
@@ -398,6 +406,7 @@ export async function PATCH(req: Request) {
           phone: updated.phone || '',
           classGrade: updated.classGrade || classGrade,
           rollNumber: updated.rollNumber || rollNumber,
+          studentType: studentType || 'coaching',
         },
         message: 'শিক্ষার্থীর তথ্য সফলভাবে আপডেট হয়েছে',
       });
@@ -417,6 +426,11 @@ export async function PATCH(req: Request) {
       rollNumber,
       phone,
       email: email || local[idx].email,
+      studentType: studentType !== undefined ? studentType : local[idx].studentType,
+      fatherName: fatherName !== undefined ? fatherName : local[idx].fatherName,
+      motherName: motherName !== undefined ? motherName : local[idx].motherName,
+      schoolName: schoolName !== undefined ? schoolName : local[idx].schoolName,
+      dateOfBirth: dateOfBirth !== undefined ? dateOfBirth : local[idx].dateOfBirth,
     };
     writeLocalStudents(local);
 

@@ -13,6 +13,8 @@ import {
   FaArrowLeft,
   FaUser,
   FaKey,
+  FaFileLines,
+  FaXmark,
 } from 'react-icons/fa6';
 import { HiSparkles } from 'react-icons/hi2';
 
@@ -66,7 +68,7 @@ export default function PasswordPage() {
         throw new Error(data.error || 'পাসওয়ার্ড পরিবর্তন ব্যর্থ হয়েছে');
       }
 
-      setMsg({ text: 'পাসওয়ার্ড সফলভাবে পরিবর্তিত হয়েছে! 🎉', type: 'success' });
+      setMsg({ text: 'পাসওয়ার্ড সফলভাবে পরিবর্তিত হয়েছে!', type: 'success' });
       setPasswords({ currentPassword: '', newPassword: '', confirmPassword: '' });
     } catch (err: any) {
       setMsg({ text: err.message || 'পাসওয়ার্ড পরিবর্তন ব্যর্থ হয়েছে', type: 'error' });

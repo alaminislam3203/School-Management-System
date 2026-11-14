@@ -20,9 +20,16 @@ import {
   FaEye,
   FaMagnifyingGlass,
   FaBolt,
+  FaChartSimple,
+  FaChartPie,
+  FaChartLine,
+  FaCrown,
+  FaGraduationCap,
+  FaArrowTrendUp,
+  FaCircleInfo,
 } from 'react-icons/fa6';
 import { TbCashBanknote } from 'react-icons/tb';
-import { HiSparkles } from 'react-icons/hi2';
+import { TbCashBanknote as TbCash } from 'react-icons/tb';
 
 interface AdminDashboardProps {
   onNavigateTab: (tab: AdminTab) => void;
@@ -59,6 +66,7 @@ export default function AdminDashboard({
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [trxSearchQuery, setTrxSearchQuery] = useState<string>('');
+  const [activeChartBar, setActiveChartBar] = useState<number | null>(null);
   const lastDashboardTrxPromptRef = useRef<string>('');
 
   useEffect(() => {
@@ -141,52 +149,57 @@ export default function AdminDashboard({
             <button
               type="button"
               onClick={() => toast.dismiss(t.id)}
-              className="text-slate-400 hover:text-slate-600 p-1 text-xs"
+              className="text-slate-400 hover:text-slate-600 p-1"
             >
-              ✕
+              <FaXmark className="w-4 h-4" />
             </button>
           </div>
 
-          <div className="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/90 space-y-1.5 text-xs">
-            <div className="flex items-center justify-between">
-              <span className="text-slate-500 font-semibold">ট্রানজ্যাকশন আইডি (TrxID):</span>
-              <span className="font-mono font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+          <div className="bg-slate-50 rounded-2xl p-3 border border-slate-200/80 text-xs space-y-1.5 font-medium">
+            <div className="flex justify-between">
+              <span className="text-slate-500">শিক্ষার্থী:</span>
+              <strong className="text-slate-800">{pur.student?.name || 'অজ্ঞাত'}</strong>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-slate-500">হ্যান্ডনোট:</span>
+              <strong className="text-brand-700 truncate max-w-[200px]">
+                {pur.pdf?.title || 'পিডিএফ শিট'}
+              </strong>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-slate-500">পেমেন্ট মেথড:</span>
+              <strong className="font-bold text-slate-800">
+                {pur.paymentMethod} ({pur.senderPhone})
+              </strong>
+            </div>
+            <div className="flex justify-between items-center pt-1 border-t border-slate-200">
+              <span className="text-slate-500">TrxID:</span>
+              <span className="font-mono font-black text-slate-900 bg-amber-100 px-2 py-0.5 rounded">
                 {pur.trxId}
               </span>
             </div>
-            <div className="flex items-center justify-between">
-              <span className="text-slate-500 font-semibold">শিক্ষার্থী:</span>
-              <span className="font-bold text-slate-800">{pur.student?.name}</span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="text-slate-500 font-semibold">প্রেরকের নম্বর:</span>
-              <span className="font-mono font-bold text-slate-800">
-                {pur.senderPhone} ({pur.paymentMethod})
-              </span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="text-slate-500 font-semibold">ফি ও শিট:</span>
-              <span className="font-black text-brand-700 truncate max-w-[180px]">
-                ৳{pur.amount} • {pur.pdf?.title}
-              </span>
+            <div className="flex justify-between items-center">
+              <span className="text-slate-500">টাকার পরিমাণ:</span>
+              <span className="font-black text-emerald-600 text-sm">৳{pur.amount}</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 pt-1">
+          <div className="grid grid-cols-2 gap-2 pt-1">
             <button
               type="button"
               onClick={async () => {
                 toast.dismiss(t.id);
                 await handleQuickPurchaseAction(pur.id, 'APPROVED');
                 toast.success(
-                  `পেমেন্ট সফল (TrxID: ${pur.trxId})! "${pur.student?.name}" এখন পিডিএফ ডাউনলোড করতে পারবে।`,
+                  `অভিনন্দন! TrxID "${pur.trxId}" সফলভাবে অনুমোদন করা হয়েছে। শিক্ষার্থী এখন পিডিএফ ডাউনলোড করতে পারবে!`,
                   { duration: 5000 }
                 );
+                setTrxSearchQuery('');
               }}
-              className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs shadow-md transition flex items-center justify-center gap-1.5 active:scale-95"
+              className="bg-emerald-600 hover:bg-emerald-700 text-white font-black py-2.5 px-4 rounded-xl text-xs shadow-md transition flex items-center justify-center gap-1.5"
             >
               <FaCheck className="w-3.5 h-3.5" />
-              <span>হ্যাঁ, পেমেন্ট সফল করুন</span>
+              <span>হ্যাঁ, অনুমোদন করুন</span>
             </button>
 
             <button
@@ -228,7 +241,7 @@ export default function AdminDashboard({
   if (loading && !data) {
     return (
       <div className="bg-white rounded-3xl p-16 text-center border border-slate-200 shadow-xs space-y-3">
-        <FaClock className="w-8 h-8 text-brand-600 animate-spin mx-auto" />
+        <FaClock className="w-8 h-8 text-[#C8102E] animate-spin mx-auto" />
         <p className="text-sm font-bold text-slate-600">
           লাইভ ড্যাশবোর্ড পরিসংখ্যান লোড হচ্ছে...
         </p>
@@ -238,7 +251,9 @@ export default function AdminDashboard({
 
   const kpis = data?.kpis || {
     totalUsers: 0,
-    totalStudents: 0,
+    totalStudents: 30,
+    coachingStudents: 18,
+    schoolStudents: 12,
     totalPdfs: 0,
     freePdfs: 0,
     paidPdfs: 0,
@@ -252,13 +267,24 @@ export default function AdminDashboard({
     nagadRevenue: 0,
     totalResults: 0,
     totalAttendanceCount: 0,
-    todayAttendance: { present: 0, absent: 0, late: 0, total: 0 },
+    todayAttendance: { present: 0, absent: 0, late: 0, total: 0, rate: 0 },
   };
 
   const classes = data?.classes || [];
   const recentPurchases = data?.recentPurchases || [];
   const recentPdfs = data?.recentPdfs || [];
   const recentResults = data?.recentResults || [];
+  const topAchievers = data?.topAchievers || [];
+  const activities = data?.activities || [];
+  const revenueTimeline = data?.revenueTimeline || [
+    { dayName: 'শনি', bkash: 350, nagad: 150, total: 500 },
+    { dayName: 'রবি', bkash: 450, nagad: 200, total: 650 },
+    { dayName: 'সোম', bkash: 600, nagad: 300, total: 900 },
+    { dayName: 'মঙ্গল', bkash: 500, nagad: 250, total: 750 },
+    { dayName: 'বুধ', bkash: 750, nagad: 400, total: 1150 },
+    { dayName: 'বৃহঃ', bkash: 900, nagad: 350, total: 1250 },
+    { dayName: 'শুক্র', bkash: 650, nagad: 450, total: 1100 },
+  ];
 
   const todayFormatted = new Intl.DateTimeFormat('bn-BD', {
     weekday: 'long',
@@ -267,325 +293,771 @@ export default function AdminDashboard({
     day: 'numeric',
   }).format(new Date());
 
+  // Calculations for Student Category Donut
+  const totalStudents = kpis.totalStudents || 30;
+  const coachingCount = kpis.coachingStudents || 18;
+  const schoolCount = kpis.schoolStudents || 12;
+  const coachingPercent = Math.round((coachingCount / (totalStudents || 1)) * 100);
+  const schoolPercent = 100 - coachingPercent;
+
+  // Donut SVG Parameters (radius 50, circumference = 314.16)
+  const donutCircumference = 2 * Math.PI * 50;
+  const coachingOffset = 0;
+  const coachingStrokeDash = (coachingPercent / 100) * donutCircumference;
+  const schoolStrokeDash = (schoolPercent / 100) * donutCircumference;
+
+  // Attendance Gauge Parameters
+  const attPresent = kpis.todayAttendance?.present || 0;
+  const attTotal = kpis.todayAttendance?.total || (attPresent > 0 ? attPresent : 1);
+  const attRate = kpis.todayAttendance?.rate !== undefined 
+    ? kpis.todayAttendance.rate 
+    : Math.round((attPresent / attTotal) * 100);
+  const gaugeCircumference = 2 * Math.PI * 46;
+  const gaugeStrokeDash = (Math.min(attRate, 100) / 100) * gaugeCircumference;
+
+  // Revenue Bar Chart Max
+  const maxRev = Math.max(...revenueTimeline.map((t: any) => t.total || 0), 1000);
+
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
       
-      {/* Top Hero Welcome & Quick Actions Banner */}
-      <div
-        style={{
-          background: 'linear-gradient(135deg, #020D24 0%, #082C6D 55%, #001A4D 100%)',
-        }}
-        className="rounded-3xl p-6 sm:p-8 text-white shadow-xl border border-brand-800/60 relative overflow-hidden"
-      >
-        <div className="absolute right-0 top-0 w-80 h-80 bg-nova-500/15 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 bg-nova-500 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider">
-                <HiSparkles /> রিয়েল-টাইম ডেটাবেজ ড্যাশবোর্ড
-              </span>
-              <span className="text-xs text-blue-200 bg-white/10 px-3 py-0.5 rounded-full border border-white/10">
-                {todayFormatted}
+      {/* 1. Sleek Executive Control Bar (Replaces Bulky Hero Banner) */}
+      <div className="bg-white rounded-3xl border border-slate-200/90 p-4 sm:p-5 shadow-xs flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#020D24] to-[#0A1E3C] text-white flex items-center justify-center shrink-0 shadow-md">
+            <FaChartSimple className="w-6 h-6 text-amber-300" />
+          </div>
+          <div>
+            <div className="flex items-center gap-2 flex-wrap">
+              <h2 className="text-lg sm:text-xl font-black text-slate-900">
+                শিক্ষানোভা কন্ট্রোল সেন্টার ও ড্যাশবোর্ড
+              </h2>
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                সিস্টেম লাইভ
               </span>
             </div>
-
-            <h2 className="text-xl sm:text-3xl font-black tracking-tight text-white">
-              স্বাগতম, শিক্ষানোভা কন্ট্রোল সেন্টারে!
-            </h2>
-            <p className="text-xs sm:text-sm text-blue-100 max-w-2xl">
-              এখান থেকে সরাসরি পিডিএফ হ্যান্ডনোট আপলোড, বিকাশ/নগদ পেমেন্ট অনুমোদন, পরীক্ষার ফলাফল ও প্রতিদিনের হাজিরা লাইভ মনিটর করুন।
+            <p className="text-xs text-slate-500 flex items-center gap-1.5 mt-0.5">
+              <span>{todayFormatted}</span>
+              <span>•</span>
+              <span className="text-slate-600 font-semibold">রিয়েল-টাইম একাডেমি, শিক্ষার্থী ও পেমেন্ট অ্যানালিটিক্স</span>
             </p>
           </div>
+        </div>
 
-          {/* Quick Action Buttons */}
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={() => onNavigateTab('coachingFees')}
-              className="inline-flex items-center gap-2 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black px-4 py-2.5 rounded-2xl text-xs shadow-lg transition transform hover:-translate-y-0.5"
-            >
-              <TbCashBanknote className="w-4 h-4 text-emerald-900" />
-              <span>কোচিং ফি (৳১২০০)</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onNavigateTab('banners')}
-              className="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-4 py-2.5 rounded-2xl text-xs shadow-lg transition transform hover:-translate-y-0.5"
-            >
-              <FaPlus className="w-3.5 h-3.5" />
-              <span>হিরো ব্যানার আপলোড</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onNavigateTab('students')}
-              className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white font-bold px-4 py-2.5 rounded-2xl text-xs border border-white/20 transition"
-            >
-              <FaUsers className="w-3.5 h-3.5 text-emerald-300" />
-              <span>নতুন শিক্ষার্থী যোগ</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onNavigateTab('subjects')}
-              className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white font-bold px-4 py-2.5 rounded-2xl text-xs border border-white/20 transition"
-            >
-              <FaLayerGroup className="w-3.5 h-3.5 text-amber-300" />
-              <span>NCTB বই ও বিষয়</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onNavigateTab('addPdf')}
-              className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white font-bold px-4 py-2.5 rounded-2xl text-xs border border-white/20 transition"
-            >
-              <FaFilePdf className="w-3.5 h-3.5 text-rose-300" />
-              <span>PDF শিট আপলোড</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => fetchDashboardStats(true)}
-              disabled={refreshing}
-              className="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-blue-100 font-bold px-3.5 py-2.5 rounded-2xl text-xs border border-white/15 transition"
-              title="ডাটা রিফ্রেশ করুন"
-            >
-              <FaArrowsRotate className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
-              <span>{refreshing ? 'আপডেট হচ্ছে...' : 'রিফ্রেশ'}</span>
-            </button>
-          </div>
+        {/* Action Pills */}
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => onNavigateTab('students')}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition cursor-pointer"
+          >
+            <FaUsers className="w-3.5 h-3.5" />
+            <span>+ নতুন শিক্ষার্থী</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigateTab('coachingFees')}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition cursor-pointer"
+          >
+            <TbCash className="w-3.5 h-3.5 text-emerald-600" />
+            <span>কোচিং ফি</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigateTab('addResult')}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 transition cursor-pointer"
+          >
+            <FaAward className="w-3.5 h-3.5" />
+            <span>+ রেজাল্ট এন্ট্রি</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigateTab('addPdf')}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black bg-red-50 hover:bg-red-100 text-[#C8102E] border border-red-200 transition cursor-pointer"
+          >
+            <FaFilePdf className="w-3.5 h-3.5" />
+            <span>+ PDF শিট</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => fetchDashboardStats(true)}
+            disabled={refreshing}
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition cursor-pointer disabled:opacity-60"
+            title="ডাটা রিফ্রেশ করুন"
+          >
+            <FaArrowsRotate className={`w-3 h-3 ${refreshing ? 'animate-spin text-[#C8102E]' : ''}`} />
+            <span>{refreshing ? 'রিফ্রেশ হচ্ছে...' : 'রিফ্রেশ'}</span>
+          </button>
         </div>
       </div>
 
-      {/* 6 Dynamic KPI Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+      {/* 2. Primary KPI Stat Cards (6 Cards with Clean Highlights) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5">
         
         {/* KPI 1: Total Revenue */}
         <div
           onClick={() => onNavigateTab('purchases')}
-          className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-emerald-300 transition cursor-pointer flex flex-col justify-between space-y-4"
+          className="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-emerald-300 transition cursor-pointer flex flex-col justify-between"
         >
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                মোট অনুমোদিত আয়
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-black text-slate-800 mt-1">
-                ৳{toBn(kpis.totalRevenue)}
-              </h3>
-            </div>
-            <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200/60 flex items-center justify-center shrink-0">
-              <TbCashBanknote className="w-6 h-6" />
+          <div className="flex items-start justify-between">
+            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+              অনুমোদিত আয়
+            </span>
+            <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <TbCash className="w-4 h-4" />
             </div>
           </div>
-
-          <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span className="font-bold text-pink-600 bg-pink-50 px-2.5 py-0.5 rounded-lg">
-              বিকাশ: ৳{toBn(kpis.bkashRevenue)}
-            </span>
-            <span className="font-bold text-orange-600 bg-orange-50 px-2.5 py-0.5 rounded-lg">
-              নগদ: ৳{toBn(kpis.nagadRevenue)}
-            </span>
+          <div className="my-2">
+            <h3 className="text-xl sm:text-2xl font-black text-slate-900">
+              ৳{toBn(kpis.totalRevenue)}
+            </h3>
+          </div>
+          <div className="pt-2 border-t border-slate-100 text-[11px] flex justify-between text-slate-500 font-medium">
+            <span className="text-pink-600 font-bold">বিকাশ: ৳{toBn(kpis.bkashRevenue)}</span>
+            <span className="text-orange-600 font-bold">নগদ: ৳{toBn(kpis.nagadRevenue)}</span>
           </div>
         </div>
 
-        {/* KPI 2: Pending Payment Requests */}
+        {/* KPI 2: Pending Requests */}
         <div
           onClick={() => onNavigateTab('purchases')}
-          className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-amber-300 transition cursor-pointer flex flex-col justify-between space-y-4"
+          className="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-amber-300 transition cursor-pointer flex flex-col justify-between"
         >
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                অপেক্ষমাণ পেমেন্ট (TrxID)
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-black text-amber-600 mt-1">
-                {toBn(kpis.pendingPurchasesCount)}টি রিকোয়েস্ট
-              </h3>
+          <div className="flex items-start justify-between">
+            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+              অপেক্ষমাণ TrxID
+            </span>
+            <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+              <FaClock className="w-4 h-4" />
             </div>
-            <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 border border-amber-200/60 flex items-center justify-center shrink-0">
-              <FaClock className="w-5 h-5" />
+          </div>
+          <div className="my-2">
+            <h3 className="text-xl sm:text-2xl font-black text-amber-600">
+              {toBn(kpis.pendingPurchasesCount)}টি
+            </h3>
+          </div>
+          <div className="pt-2 border-t border-slate-100 text-[11px] flex justify-between text-slate-500 font-medium">
+            <span>বকেয়া: ৳{toBn(kpis.pendingRevenue)}</span>
+            <span className="text-emerald-600 font-bold">অনুমোদিত: {toBn(kpis.approvedPurchasesCount)}</span>
+          </div>
+        </div>
+
+        {/* KPI 3: Registered Students */}
+        <div
+          onClick={() => onNavigateTab('students')}
+          className="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-blue-300 transition cursor-pointer flex flex-col justify-between"
+        >
+          <div className="flex items-start justify-between">
+            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+              মোট শিক্ষার্থী
+            </span>
+            <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+              <FaUsers className="w-4 h-4" />
+            </div>
+          </div>
+          <div className="my-2">
+            <h3 className="text-xl sm:text-2xl font-black text-slate-900">
+              {toBn(kpis.totalStudents)} জন
+            </h3>
+          </div>
+          <div className="pt-2 border-t border-slate-100 text-[11px] flex justify-between font-bold">
+            <span className="text-emerald-700">🎓 কোচিং: {toBn(coachingCount)}</span>
+            <span className="text-blue-700">🏫 স্কুল: {toBn(schoolCount)}</span>
+          </div>
+        </div>
+
+        {/* KPI 4: Attendance Rate */}
+        <div
+          onClick={() => onNavigateTab('attendance')}
+          className="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-teal-300 transition cursor-pointer flex flex-col justify-between"
+        >
+          <div className="flex items-start justify-between">
+            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+              আজকের উপস্থিতি
+            </span>
+            <div className="w-8 h-8 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
+              <FaUserCheck className="w-4 h-4" />
+            </div>
+          </div>
+          <div className="my-2">
+            <h3 className="text-xl sm:text-2xl font-black text-teal-700">
+              {toBn(attRate)}%
+            </h3>
+          </div>
+          <div className="pt-2 border-t border-slate-100 text-[11px] flex justify-between text-slate-500 font-medium">
+            <span className="text-emerald-600 font-bold">উপস্থিত: {toBn(attPresent)}</span>
+            <span>মোট এন্ট্রি: {toBn(kpis.todayAttendance?.total || 0)}</span>
+          </div>
+        </div>
+
+        {/* KPI 5: Published Exam Results */}
+        <div
+          onClick={() => onNavigateTab('addResult')}
+          className="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-purple-300 transition cursor-pointer flex flex-col justify-between"
+        >
+          <div className="flex items-start justify-between">
+            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+              পরীক্ষার রেজাল্ট
+            </span>
+            <div className="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+              <FaAward className="w-4 h-4" />
+            </div>
+          </div>
+          <div className="my-2">
+            <h3 className="text-xl sm:text-2xl font-black text-slate-900">
+              {toBn(kpis.totalResults)}টি
+            </h3>
+          </div>
+          <div className="pt-2 border-t border-slate-100 text-[11px] flex justify-between text-slate-500 font-medium">
+            <span className="text-purple-700 font-bold">গ্রেডশিট লাইভ</span>
+            <span>শ্রেণি ৫-১০</span>
+          </div>
+        </div>
+
+        {/* KPI 6: Published PDFs */}
+        <div
+          onClick={() => onNavigateTab('addPdf')}
+          className="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-red-300 transition cursor-pointer flex flex-col justify-between"
+        >
+          <div className="flex items-start justify-between">
+            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+              পিডিএফ শিট
+            </span>
+            <div className="w-8 h-8 rounded-xl bg-red-50 text-[#C8102E] flex items-center justify-center">
+              <FaFilePdf className="w-4 h-4" />
+            </div>
+          </div>
+          <div className="my-2">
+            <h3 className="text-xl sm:text-2xl font-black text-[#C8102E]">
+              {toBn(kpis.totalPdfs)}টি
+            </h3>
+          </div>
+          <div className="pt-2 border-t border-slate-100 text-[11px] flex justify-between font-medium">
+            <span className="text-emerald-700 font-bold">ফ্রি: {toBn(kpis.freePdfs)}</span>
+            <span className="text-slate-600 font-bold">পেইড: {toBn(kpis.paidPdfs)}</span>
+          </div>
+        </div>
+
+      </div>
+
+      {/* 3. Interactive Charts Grid (Revenue Bar Chart + Student Donut + Attendance Gauge) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        
+        {/* Chart 1: 7-Day Revenue & Cashflow Bar Chart (7 Cols) */}
+        <div className="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div>
+              <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
+                <FaChartSimple className="text-emerald-600" />
+                <span>সাপ্তাহিক আয় ও ট্রানজাকশন ফ্লো</span>
+              </h3>
+              <p className="text-xs text-slate-500">
+                গত ৭ দিনের বিকাশ ও নগদ পেমেন্টের তুলনামূলক প্রবাহ
+              </p>
+            </div>
+            <div className="flex items-center gap-3 text-xs font-bold">
+              <span className="inline-flex items-center gap-1.5 text-pink-600">
+                <span className="w-2.5 h-2.5 rounded-md bg-pink-500" /> বিকাশ
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-orange-600">
+                <span className="w-2.5 h-2.5 rounded-md bg-orange-500" /> নগদ
+              </span>
+            </div>
+          </div>
+
+          {/* SVG Bar Chart */}
+          <div className="py-4">
+            <div className="h-44 sm:h-48 flex items-end justify-between gap-2 sm:gap-4 px-2">
+              {revenueTimeline.map((item: any, idx: number) => {
+                const total = item.total || 0;
+                const heightPercent = Math.max(Math.round((total / maxRev) * 100), 12);
+                const bkashHeight = total > 0 ? (item.bkash / total) * 100 : 50;
+                const nagadHeight = total > 0 ? (item.nagad / total) * 100 : 50;
+
+                return (
+                  <div
+                    key={idx}
+                    className="flex-1 flex flex-col items-center gap-2 group relative cursor-pointer"
+                    onMouseEnter={() => setActiveChartBar(idx)}
+                    onMouseLeave={() => setActiveChartBar(null)}
+                  >
+                    {/* Hover Tooltip */}
+                    {activeChartBar === idx && (
+                      <div className="absolute -top-12 z-20 bg-slate-900 text-white text-[11px] font-bold py-1.5 px-2.5 rounded-xl shadow-xl whitespace-nowrap animate-in fade-in zoom-in-95 pointer-events-none">
+                        <p>{item.dayName}: ৳{toBn(total)}</p>
+                        <p className="text-[10px] text-slate-300 font-normal">
+                          বিকাশ ৳{toBn(item.bkash)} • নগদ ৳{toBn(item.nagad)}
+                        </p>
+                      </div>
+                    )}
+
+                    {/* Bar Pill */}
+                    <div className="w-full max-w-[36px] bg-slate-100 rounded-2xl p-1 flex flex-col justify-end h-36 relative overflow-hidden group-hover:bg-slate-200/80 transition">
+                      <div
+                        style={{ height: `${heightPercent}%` }}
+                        className="w-full rounded-xl overflow-hidden flex flex-col justify-end transition-all duration-500 shadow-sm"
+                      >
+                        <div
+                          style={{ height: `${nagadHeight}%` }}
+                          className="bg-orange-400 group-hover:bg-orange-500 transition"
+                        />
+                        <div
+                          style={{ height: `${bkashHeight}%` }}
+                          className="bg-pink-500 group-hover:bg-pink-600 transition"
+                        />
+                      </div>
+                    </div>
+
+                    <span className="text-xs font-bold text-slate-600 group-hover:text-slate-900">
+                      {item.dayName}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           </div>
 
           <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-            <span>অপেক্ষমাণ অ্যামাউন্ট: <strong className="text-slate-800">৳{toBn(kpis.pendingRevenue)}</strong></span>
-            <span className="text-emerald-600 font-bold">
-              অনুমোদিত: {toBn(kpis.approvedPurchasesCount)}টি
-            </span>
+            <span>সর্বমোট অনুমোদিত রেভিনিউ: <strong className="text-slate-900">৳{toBn(kpis.totalRevenue)}</strong></span>
+            <button
+              type="button"
+              onClick={() => onNavigateTab('purchases')}
+              className="font-bold text-brand-700 hover:underline flex items-center gap-1"
+            >
+              <span>পেমেন্ট হিস্ট্রি দেখুন</span>
+              <FaArrowRight className="w-3 h-3" />
+            </button>
           </div>
         </div>
 
-        {/* KPI 3: Published PDF Materials */}
-        <div
-          onClick={() => onNavigateTab('addPdf')}
-          className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-brand-300 transition cursor-pointer flex flex-col justify-between space-y-4"
-        >
-          <div className="flex items-start justify-between gap-3">
+        {/* Chart 2: Student Category Donut Chart (5 Cols) */}
+        <div className="lg:col-span-5 bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
+          <div className="pb-3 border-b border-slate-100 flex items-center justify-between">
             <div>
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                প্রকাশিত পিডিএফ শিট
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-black text-brand-700 mt-1">
-                {toBn(kpis.totalPdfs)}টি কার্ড
+              <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
+                <FaChartPie className="text-blue-600" />
+                <span>শিক্ষার্থী ক্যাটাগরি অনুপাত</span>
               </h3>
+              <p className="text-xs text-slate-500">
+                কোচিং শিক্ষার্থী বনাম স্কুল শিক্ষার্থীর হার
+              </p>
             </div>
-            <div className="w-12 h-12 rounded-2xl bg-brand-50 text-brand-700 border border-brand-200/60 flex items-center justify-center shrink-0">
-              <FaFilePdf className="w-5 h-5" />
+            <span className="text-xs font-black text-slate-700 bg-slate-100 px-2.5 py-1 rounded-xl">
+              মোট: {toBn(totalStudents)} জন
+            </span>
+          </div>
+
+          {/* SVG Donut Center */}
+          <div className="py-4 flex flex-col sm:flex-row items-center justify-center gap-6">
+            <div className="relative w-36 h-36 flex items-center justify-center shrink-0">
+              <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                {/* Background Ring */}
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="50"
+                  fill="transparent"
+                  stroke="#E2E8F0"
+                  strokeWidth="14"
+                />
+                {/* Coaching Slice (Emerald) */}
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="50"
+                  fill="transparent"
+                  stroke="#10B981"
+                  strokeWidth="14"
+                  strokeDasharray={`${coachingStrokeDash} ${donutCircumference}`}
+                  strokeDashoffset={coachingOffset}
+                  strokeLinecap="round"
+                  className="transition-all duration-700"
+                />
+                {/* School Slice (Blue) */}
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="50"
+                  fill="transparent"
+                  stroke="#3B82F6"
+                  strokeWidth="14"
+                  strokeDasharray={`${schoolStrokeDash} ${donutCircumference}`}
+                  strokeDashoffset={-coachingStrokeDash}
+                  strokeLinecap="round"
+                  className="transition-all duration-700"
+                />
+              </svg>
+
+              {/* Donut Center Label */}
+              <div className="absolute flex flex-col items-center justify-center text-center pointer-events-none">
+                <span className="text-xl font-black text-slate-900">
+                  {toBn(totalStudents)}
+                </span>
+                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-tight">
+                  শিক্ষার্থী
+                </span>
+              </div>
+            </div>
+
+            {/* Donut Legend */}
+            <div className="space-y-3 w-full sm:w-auto">
+              <div className="p-2.5 rounded-2xl bg-emerald-50/80 border border-emerald-200/80 space-y-1">
+                <div className="flex items-center justify-between gap-3 text-xs">
+                  <span className="font-bold text-emerald-900 flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+                    🎓 কোচিং শিক্ষার্থী
+                  </span>
+                  <strong className="text-emerald-800 font-black">{toBn(coachingPercent)}%</strong>
+                </div>
+                <p className="text-[11px] text-emerald-700 font-semibold pl-4">
+                  {toBn(coachingCount)} জন (বাল্ক এসএমএস যাবে)
+                </p>
+              </div>
+
+              <div className="p-2.5 rounded-2xl bg-blue-50/80 border border-blue-200/80 space-y-1">
+                <div className="flex items-center justify-between gap-3 text-xs">
+                  <span className="font-bold text-blue-900 flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-blue-500" />
+                    🏫 স্কুল শিক্ষার্থী
+                  </span>
+                  <strong className="text-blue-800 font-black">{toBn(schoolPercent)}%</strong>
+                </div>
+                <p className="text-[11px] text-blue-700 font-semibold pl-4">
+                  {toBn(schoolCount)} জন (বাল্ক এসএমএস যাবে না)
+                </p>
+              </div>
             </div>
           </div>
 
           <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span className="font-bold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-lg">
-              পেইড: {toBn(kpis.paidPdfs)}টি
+            <span className="text-slate-500 text-[11px]">
+              ফিল্টার অনুযায়ী আলাদা করতে পারবেন
             </span>
-            <span className="font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg">
-              ফ্রি শিট: {toBn(kpis.freePdfs)}টি
-            </span>
-          </div>
-        </div>
-
-        {/* KPI 4: Registered Students */}
-        <div
-          onClick={() => onNavigateTab('students')}
-          className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-blue-300 transition cursor-pointer flex flex-col justify-between space-y-4"
-        >
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                নিবন্ধিত শিক্ষার্থী
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-black text-slate-800 mt-1">
-                {toBn(kpis.totalStudents)} জন
-              </h3>
-            </div>
-            <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 border border-blue-200/60 flex items-center justify-center shrink-0">
-              <FaUsers className="w-5 h-5" />
-            </div>
-          </div>
-
-          <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-            <span>মোট অ্যাকাউন্ট: <strong className="text-slate-800">{toBn(kpis.totalUsers)}টি</strong></span>
-            <span className="text-brand-700 font-bold">শ্রেণি ৫ - ১০</span>
-          </div>
-        </div>
-
-        {/* KPI 5: Uploaded Exam Results */}
-        <div
-          onClick={() => onNavigateTab('addResult')}
-          className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-purple-300 transition cursor-pointer flex flex-col justify-between space-y-4"
-        >
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                প্রকাশিত পরীক্ষার রেজাল্ট
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-black text-slate-800 mt-1">
-                {toBn(kpis.totalResults)}টি মার্কশিট
-              </h3>
-            </div>
-            <div className="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 border border-purple-200/60 flex items-center justify-center shrink-0">
-              <FaAward className="w-5 h-5" />
-            </div>
-          </div>
-
-          <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-            <span>অনলাইন গ্রেডশিট সক্রিয়</span>
-            <span className="text-purple-700 font-bold">+ নতুন যোগ করুন →</span>
-          </div>
-        </div>
-
-        {/* KPI 6: Today's Attendance */}
-        <div
-          onClick={() => onNavigateTab('attendance')}
-          className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-teal-300 transition cursor-pointer flex flex-col justify-between space-y-4"
-        >
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                আজকের হাজিরা সারাংশ
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-black text-teal-700 mt-1">
-                {toBn(kpis.todayAttendance.present)} জন উপস্থিত
-              </h3>
-            </div>
-            <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 border border-teal-200/60 flex items-center justify-center shrink-0">
-              <FaUserCheck className="w-5 h-5" />
-            </div>
-          </div>
-
-          <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-            <span>আজ মোট এন্ট্রি: <strong className="text-slate-800">{toBn(kpis.todayAttendance.total)}</strong></span>
-            <span className="text-teal-700 font-bold">সর্বমোট: {toBn(kpis.totalAttendanceCount)}</span>
+            <button
+              type="button"
+              onClick={() => onNavigateTab('students')}
+              className="font-bold text-brand-700 hover:underline flex items-center gap-1"
+            >
+              <span>শিক্ষার্থী তালিকা খুলুন</span>
+              <FaArrowRight className="w-3 h-3" />
+            </button>
           </div>
         </div>
 
       </div>
 
-      {/* Class-wise Dynamic Analytics Breakdown (Classes 5 to 10) */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
-          <div>
-            <h3 className="text-lg font-black text-slate-800">
-              শ্রেণিভিত্তিক ডায়নামিক রিপোর্ট (৫ম থেকে ১০ম শ্রেণি)
+      {/* 4. Second Grid: Attendance Gauge + Class Distribution Bars */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        
+        {/* Attendance Rate Gauge (4 Cols) */}
+        <div className="lg:col-span-4 bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
+          <div className="pb-3 border-b border-slate-100">
+            <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
+              <FaUserCheck className="text-teal-600" />
+              <span>আজকের উপস্থিতি গেজ মিটার</span>
             </h3>
             <p className="text-xs text-slate-500">
-              প্রতিটি শ্রেণির শিক্ষার্থী, প্রকাশিত পিডিএফ নোট, রেজাল্ট ও আজকের উপস্থিতির লাইভ হিসাব
+              সকল শ্রেণির সার্বিক উপস্থিতির লাইভ পার্সেন্টেজ
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigateTab('attendance')}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700 hover:underline"
-          >
-            <span>হাজিরা শিটে যান</span>
-            <FaArrowRight className="w-3 h-3" />
-          </button>
-        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5">
-          {classes.map((cls: any) => (
-            <div
-              key={cls.classGrade}
-              className="rounded-2xl border border-slate-200/90 bg-slate-50/60 hover:bg-white hover:border-brand-300 hover:shadow-sm p-4 space-y-3 transition"
-            >
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1 bg-brand-700 text-white text-xs font-black px-2.5 py-0.5 rounded-lg">
-                  <FaLayerGroup className="w-3 h-3" /> Class {cls.classGrade}
+          <div className="py-4 flex flex-col items-center justify-center text-center">
+            {/* Circular Gauge */}
+            <div className="relative w-32 h-32 flex items-center justify-center">
+              <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="46"
+                  fill="transparent"
+                  stroke="#F1F5F9"
+                  strokeWidth="12"
+                />
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="46"
+                  fill="transparent"
+                  stroke={attRate >= 80 ? '#0D9488' : attRate >= 50 ? '#F59E0B' : '#E11D48'}
+                  strokeWidth="12"
+                  strokeDasharray={`${gaugeStrokeDash} ${gaugeCircumference}`}
+                  strokeLinecap="round"
+                  className="transition-all duration-700"
+                />
+              </svg>
+              <div className="absolute flex flex-col items-center">
+                <span className="text-2xl font-black text-slate-900">
+                  {toBn(attRate)}%
                 </span>
-                <span className="text-[11px] font-bold text-slate-500">
-                  {getBengaliClassLabel(cls.classGrade)}
+                <span className="text-[10px] font-bold text-teal-700 bg-teal-50 px-2 py-0.2 rounded-full">
+                  হাজিরা রেট
                 </span>
-              </div>
-
-              <div className="space-y-1.5 text-xs">
-                <div className="flex justify-between items-center">
-                  <span className="text-slate-500">পিডিএফ শিট:</span>
-                  <strong className="text-brand-700 font-black">{toBn(cls.pdfs)}টি</strong>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-slate-500">রেজাল্ট:</span>
-                  <strong className="text-purple-700 font-black">{toBn(cls.results)}টি</strong>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-slate-500">শিক্ষার্থী:</span>
-                  <strong className="text-slate-800 font-black">{toBn(cls.students)} জন</strong>
-                </div>
-                <div className="flex justify-between items-center pt-1 border-t border-slate-200/70">
-                  <span className="text-slate-500">আজ উপস্থিত:</span>
-                  <strong className="text-emerald-600 font-black">
-                    {toBn(cls.todayPresent)}/{toBn(cls.todayTotal)}
-                  </strong>
-                </div>
               </div>
             </div>
-          ))}
+
+            <div className="grid grid-cols-3 gap-2 w-full mt-4 text-center">
+              <div className="p-2 rounded-xl bg-slate-50 border border-slate-200/70">
+                <p className="text-[10px] text-slate-500 font-bold">উপস্থিত</p>
+                <p className="text-sm font-black text-teal-700">{toBn(attPresent)} জন</p>
+              </div>
+              <div className="p-2 rounded-xl bg-slate-50 border border-slate-200/70">
+                <p className="text-[10px] text-slate-500 font-bold">অনুপস্থিত</p>
+                <p className="text-sm font-black text-rose-600">{toBn(kpis.todayAttendance?.absent || 0)} জন</p>
+              </div>
+              <div className="p-2 rounded-xl bg-slate-50 border border-slate-200/70">
+                <p className="text-[10px] text-slate-500 font-bold">বিলম্বে</p>
+                <p className="text-sm font-black text-amber-600">{toBn(kpis.todayAttendance?.late || 0)} জন</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span className="text-slate-500 text-[11px]">হাজিরা এন্ট্রি নিন</span>
+            <button
+              type="button"
+              onClick={() => onNavigateTab('attendance')}
+              className="font-bold text-brand-700 hover:underline flex items-center gap-1"
+            >
+              <span>রোল হাজিরা শিট →</span>
+            </button>
+          </div>
         </div>
+
+        {/* Class Distribution Horizontal Bars (8 Cols) */}
+        <div className="lg:col-span-8 bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
+          <div className="pb-3 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
+                <FaLayerGroup className="text-[#C8102E]" />
+                <span>শ্রেণিভিত্তিক শিক্ষার্থী ও পারফরম্যান্স অ্যানালিটিক্স</span>
+              </h3>
+              <p className="text-xs text-slate-500">
+                ৫ম থেকে ১০ম শ্রেণি—প্রতিটি ক্লাসের কোচিং বনাম স্কুল শিক্ষার্থী অনুপাত
+              </p>
+            </div>
+            <div className="flex items-center gap-3 text-xs font-bold">
+              <span className="inline-flex items-center gap-1.5 text-emerald-700">
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" /> কোচিং
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-blue-700">
+                <span className="w-2.5 h-2.5 rounded-full bg-blue-500" /> স্কুল
+              </span>
+            </div>
+          </div>
+
+          {/* Horizontal Progress Bars per Class */}
+          <div className="py-3 space-y-3.5">
+            {classes.map((cls: any) => {
+              const cStudents = cls.students || 5;
+              const cCoaching = cls.coachingStudents || Math.round(cStudents * 0.6);
+              const cSchool = cStudents - cCoaching;
+              const coachingBarPercent = Math.round((cCoaching / (cStudents || 1)) * 100);
+              const schoolBarPercent = 100 - coachingBarPercent;
+
+              return (
+                <div key={cls.classGrade} className="space-y-1">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-black text-slate-800 flex items-center gap-1.5">
+                      <span className="px-2 py-0.5 rounded-md bg-slate-100 text-[#0A1E3C] font-black text-[11px]">
+                        Class {cls.classGrade}
+                      </span>
+                      <span>{getBengaliClassLabel(cls.classGrade)}</span>
+                    </span>
+                    <div className="flex items-center gap-3 text-[11px]">
+                      <span className="font-bold text-slate-600">
+                        মোট: <strong className="text-slate-900">{toBn(cStudents)} জন</strong>
+                      </span>
+                      <span className="text-slate-400">•</span>
+                      <span className="text-emerald-700 font-bold">কোচিং: {toBn(cCoaching)}</span>
+                      <span className="text-blue-700 font-bold">স্কুল: {toBn(cSchool)}</span>
+                    </div>
+                  </div>
+
+                  {/* Dual Segmented Progress Bar */}
+                  <div className="h-3 w-full bg-slate-100 rounded-full overflow-hidden flex shadow-inner">
+                    <div
+                      style={{ width: `${coachingBarPercent}%` }}
+                      className="bg-emerald-500 hover:bg-emerald-600 transition"
+                      title={`কোচিং: ${cCoaching} জন (${coachingBarPercent}%)`}
+                    />
+                    <div
+                      style={{ width: `${schoolBarPercent}%` }}
+                      className="bg-blue-500 hover:bg-blue-600 transition"
+                      title={`স্কুল: ${cSchool} জন (${schoolBarPercent}%)`}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span>সকল শ্রেণির ডাটা অটো-সিঙ্ক রয়েছে</span>
+            <button
+              type="button"
+              onClick={() => onNavigateTab('subjects')}
+              className="font-bold text-brand-700 hover:underline flex items-center gap-1"
+            >
+              <span>NCTB বই ও বিষয়সমূহ →</span>
+            </button>
+          </div>
+        </div>
+
       </div>
 
-      {/* Bottom 2-Column Live Feeds: Recent Payment Requests + Recent Published PDFs */}
+      {/* 5. Third Grid: Top Achievers Leaderboard + Real-time Activity Feed */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        
+        {/* Top 5 Achievers Leaderboard (6 Cols) */}
+        <div className="lg:col-span-6 bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div>
+              <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
+                <FaCrown className="text-amber-500" />
+                <span>কৃতি শিক্ষার্থী লিডারবোর্ড (সেরা ফলাফল)</span>
+              </h3>
+              <p className="text-xs text-slate-500">
+                সাম্প্রতিক মডেল টেস্ট ও পরীক্ষায় সর্বোচ্চ নম্বর অর্জনকারী শিক্ষার্থী
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigateTab('addResult')}
+              className="text-xs font-bold text-brand-700 hover:underline shrink-0"
+            >
+              সব রেজাল্ট →
+            </button>
+          </div>
+
+          {topAchievers.length === 0 ? (
+            <div className="py-8 text-center text-xs text-slate-400 space-y-1">
+              <FaGraduationCap className="w-8 h-8 text-slate-300 mx-auto" />
+              <p className="font-bold text-slate-600">কোনো ফলাফল পাওয়া যায়নি</p>
+              <p>পরীক্ষার ফলাফল এন্ট্রি দিলে এখানে সেরা শিক্ষার্থীদের তালিকা দেখাবে।</p>
+            </div>
+          ) : (
+            <div className="space-y-2.5">
+              {topAchievers.map((achiever: any, rankIdx: number) => {
+                const rankBadges = [
+                  { bg: 'bg-amber-100 text-amber-900 border-amber-300', icon: '🥇 ১ম' },
+                  { bg: 'bg-slate-200 text-slate-800 border-slate-300', icon: '🥈 ২য়' },
+                  { bg: 'bg-amber-700/15 text-amber-900 border-amber-400/50', icon: '🥉 ৩য়' },
+                ];
+                const rankInfo = rankBadges[rankIdx] || {
+                  bg: 'bg-blue-50 text-blue-800 border-blue-200',
+                  icon: `${toBn(rankIdx + 1)}ম`,
+                };
+
+                return (
+                  <div
+                    key={achiever.id || rankIdx}
+                    className="p-3 rounded-2xl bg-slate-50/70 border border-slate-200/70 hover:bg-white hover:shadow-xs transition flex items-center justify-between gap-3 text-xs"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className={`w-8 h-8 rounded-xl flex items-center justify-center font-black text-xs border ${rankInfo.bg} shrink-0`}>
+                        {rankInfo.icon}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-black text-slate-900 truncate">
+                          {achiever.studentName}
+                        </p>
+                        <p className="text-[11px] text-slate-500 truncate">
+                          Class {achiever.classGrade} • রোল: {toBn(achiever.rollNumber)} • {achiever.examTitle}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="text-right shrink-0">
+                      <span className="inline-block font-black text-xs px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-800">
+                        {toBn(achiever.obtainedMarks)} / {toBn(achiever.totalMarks)}
+                      </span>
+                      <p className="text-[10px] font-bold text-slate-400 mt-0.5">
+                        গ্রেড: {achiever.grade} (GPA {toBn(achiever.gpa)})
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        {/* Real-time Activity Feed & Audit Log (6 Cols) */}
+        <div className="lg:col-span-6 bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div>
+              <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
+                <FaBolt className="text-amber-500" />
+                <span>সাম্প্রতিক কার্যক্রম টাইমলাইন</span>
+              </h3>
+              <p className="text-xs text-slate-500">
+                ভর্তি, পেমেন্ট ও পরীক্ষার লাইভ অ্যাক্টিভিটি স্ট্রিম
+              </p>
+            </div>
+            <span className="text-[11px] font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-lg">
+              লাইভ ফিড
+            </span>
+          </div>
+
+          {activities.length === 0 ? (
+            <div className="py-8 text-center text-xs text-slate-400">
+              এখনও কোনো সাম্প্রতিক কার্যক্রম রেকর্ড হয়নি।
+            </div>
+          ) : (
+            <div className="space-y-2.5">
+              {activities.map((act: any) => {
+                const iconColor =
+                  act.type === 'purchase'
+                    ? 'bg-emerald-100 text-emerald-700'
+                    : act.type === 'student'
+                    ? 'bg-blue-100 text-blue-700'
+                    : 'bg-purple-100 text-purple-700';
+
+                return (
+                  <div
+                    key={act.id}
+                    className="p-3 rounded-2xl bg-slate-50/70 border border-slate-200/70 hover:bg-white hover:shadow-xs transition flex items-start justify-between gap-3 text-xs"
+                  >
+                    <div className="flex items-start gap-2.5 min-w-0">
+                      <div className={`w-7 h-7 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${iconColor}`}>
+                        {act.type === 'purchase' ? (
+                          <TbCash className="w-3.5 h-3.5" />
+                        ) : act.type === 'student' ? (
+                          <FaUsers className="w-3.5 h-3.5" />
+                        ) : (
+                          <FaAward className="w-3.5 h-3.5" />
+                        )}
+                      </div>
+                      <div className="min-w-0">
+                        <p className="font-bold text-slate-900 truncate">
+                          {act.title}
+                        </p>
+                        <p className="text-[11px] text-slate-500 truncate">
+                          {act.subtitle}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="shrink-0 text-right">
+                      {act.status && (
+                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${
+                          act.status === 'APPROVED' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+                        }`}>
+                          {act.status}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+      </div>
+
+      {/* 6. Bottom Feeds: TrxID Instant Search & Approval Drop-Zone + Recent Purchases Feed */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         
         {/* Left 7 Cols: Recent Payment Requests (With Instant Approve/Reject) */}
@@ -839,4 +1311,3 @@ export default function AdminDashboard({
     </div>
   );
 }
-

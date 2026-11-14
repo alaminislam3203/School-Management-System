@@ -50,6 +50,7 @@ export default function AdminStudentsManager() {
   const [selectedClassFilter, setSelectedClassFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [showAddForm, setShowAddForm] = useState<boolean>(false);
 
   const [formData, setFormData] = useState({
     name: '',
@@ -162,6 +163,7 @@ export default function AdminStudentsManager() {
 
       await fetchStudents();
       resetForm();
+      setShowAddForm(false);
     } catch (err: any) {
       toast.error(err.message || 'সমস্যা হয়েছে');
     } finally {
@@ -169,8 +171,14 @@ export default function AdminStudentsManager() {
     }
   };
 
+  const handleCloseForm = () => {
+    resetForm();
+    setShowAddForm(false);
+  };
+
   const handleStartEdit = (student: StudentItem) => {
     setEditingId(student.id);
+    setShowAddForm(true);
     setFormData({
       name: student.name,
       classGrade: Number(student.classGrade),

@@ -945,13 +945,14 @@ export default function AdminDashboard({
             <div className="space-y-2.5">
               {topAchievers.map((achiever: any, rankIdx: number) => {
                 const rankBadges = [
-                  { bg: 'bg-amber-100 text-amber-900 border-amber-300', icon: '🥇 ১ম' },
-                  { bg: 'bg-slate-200 text-slate-800 border-slate-300', icon: '🥈 ২য়' },
-                  { bg: 'bg-amber-700/15 text-amber-900 border-amber-400/50', icon: '🥉 ৩য়' },
+                  { bg: 'bg-amber-100 text-amber-900 border-amber-300', text: '১ম', icon: <FaCrown className="w-3.5 h-3.5 text-amber-600" /> },
+                  { bg: 'bg-slate-200 text-slate-800 border-slate-300', text: '২য়', icon: <FaMedal className="w-3.5 h-3.5 text-slate-600" /> },
+                  { bg: 'bg-amber-700/15 text-amber-900 border-amber-400/50', text: '৩য়', icon: <FaMedal className="w-3.5 h-3.5 text-amber-700" /> },
                 ];
                 const rankInfo = rankBadges[rankIdx] || {
                   bg: 'bg-blue-50 text-blue-800 border-blue-200',
-                  icon: `${toBn(rankIdx + 1)}ম`,
+                  text: `${toBn(rankIdx + 1)}ম`,
+                  icon: <FaAward className="w-3.5 h-3.5 text-blue-600" />,
                 };
 
                 return (
@@ -960,8 +961,9 @@ export default function AdminDashboard({
                     className="p-3 rounded-2xl bg-slate-50/70 border border-slate-200/70 hover:bg-white hover:shadow-xs transition flex items-center justify-between gap-3 text-xs"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className={`w-8 h-8 rounded-xl flex items-center justify-center font-black text-xs border ${rankInfo.bg} shrink-0`}>
+                      <span className={`px-2.5 py-1.5 rounded-xl flex items-center justify-center font-black text-xs border ${rankInfo.bg} shrink-0 gap-1.5`}>
                         {rankInfo.icon}
+                        <span>{rankInfo.text}</span>
                       </span>
                       <div className="min-w-0">
                         <p className="font-black text-slate-900 truncate">
@@ -1104,7 +1106,7 @@ export default function AdminDashboard({
                 }}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold"
               >
-                ✕
+                <FaXmark className="w-3.5 h-3.5" />
               </button>
             )}
           </div>
@@ -1185,13 +1187,23 @@ export default function AdminDashboard({
                       </>
                     ) : (
                       <span
-                        className={`text-[11px] font-black px-2.5 py-1 rounded-xl ${
+                        className={`text-[11px] font-black px-2.5 py-1 rounded-xl inline-flex items-center gap-1 ${
                           pur.status === 'APPROVED'
                             ? 'bg-emerald-100 text-emerald-800'
                             : 'bg-rose-100 text-rose-700'
                         }`}
                       >
-                        {pur.status === 'APPROVED' ? '✓ অনুমোদিত' : '✕ বাতিল'}
+                        {pur.status === 'APPROVED' ? (
+                          <>
+                            <FaCheck className="w-3 h-3" />
+                            <span>অনুমোদিত</span>
+                          </>
+                        ) : (
+                          <>
+                            <FaXmark className="w-3 h-3" />
+                            <span>বাতিল</span>
+                          </>
+                        )}
                       </span>
                     )}
                   </div>

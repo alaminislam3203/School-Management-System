@@ -2,7 +2,12 @@ import fs from 'fs';
 import path from 'path';
 import { getAllBanglaChapterTests } from './banglaChapterTests';
 import { getAllBanglaGrammarChapterTests } from './banglaGrammarChapterTests';
+import { getAllBanglaGrammar6ChapterTests } from './banglaGrammar6ChapterTests';
+import { getAllBanglaGrammar7ChapterTests } from './banglaGrammar7ChapterTests';
+import { getAllBanglaGrammar8ChapterTests } from './banglaGrammar8ChapterTests';
 import { getAllBdwpChapterTests } from './bdwpChapterTests';
+import { getAllBdwp6ChapterTests } from './bdwp6ChapterTests';
+import { getAllBdwp7ChapterTests } from './bdwp7ChapterTests';
 
 export interface ChapterQuestion {
   id: string;
@@ -35,7 +40,11 @@ const subjectCache = new Map<string, ChapterTest[]>();
 /**
  * Maps subject name and paper parameter to a canonical subject key
  */
-export function resolveSubjectKey(subjectName: string = '', paperParam?: string | null): string {
+export function resolveSubjectKey(
+  subjectName: string = '',
+  paperParam?: string | null,
+  classGrade?: number | null
+): string {
   const s = (subjectName || '').trim().toLowerCase();
   const p = (paperParam || '').trim();
 
@@ -45,6 +54,15 @@ export function resolveSubjectKey(subjectName: string = '', paperParam?: string 
     s.includes('ব্যাকরণ') ||
     (s.includes('বাংলা') && (s.includes('২') || s.includes('2') || s.includes('দ্বিতীয়') || s.includes('দ্বিতীয়')))
   ) {
+    if (classGrade === 6) {
+      return 'bangla_grammar_6';
+    }
+    if (classGrade === 7) {
+      return 'bangla_grammar_7';
+    }
+    if (classGrade === 8) {
+      return 'bangla_grammar_8';
+    }
     return 'bangla_grammar';
   }
 
@@ -63,6 +81,12 @@ export function resolveSubjectKey(subjectName: string = '', paperParam?: string 
     s.includes('বাবি') ||
     s.includes('bdwp')
   ) {
+    if (classGrade === 6) {
+      return 'bdwp_6';
+    }
+    if (classGrade === 7) {
+      return 'bdwp_7';
+    }
     return 'bdwp';
   }
 
@@ -142,47 +166,110 @@ export function resolveSubjectKey(subjectName: string = '', paperParam?: string 
 /**
  * Load all tests for a given canonical subject key
  */
-export function getTestsBySubjectKey(key: string): ChapterTest[] {
+export function getTestsBySubjectKey(key: string, classGrade?: number | null): ChapterTest[] {
   if (!key) return [];
 
+  let actualKey = key;
+  if (key === 'bangla_grammar' && classGrade === 6) {
+    actualKey = 'bangla_grammar_6';
+  } else if (key === 'bangla_grammar' && classGrade === 7) {
+    actualKey = 'bangla_grammar_7';
+  } else if (key === 'bangla_grammar' && classGrade === 8) {
+    actualKey = 'bangla_grammar_8';
+  } else if (key === 'bdwp' && classGrade === 6) {
+    actualKey = 'bdwp_6';
+  } else if (key === 'bdwp' && classGrade === 7) {
+    actualKey = 'bdwp_7';
+  }
+
+  const cacheKey = classGrade ? `${actualKey}_${classGrade}` : actualKey;
+
   // Check cache first
-  if (subjectCache.has(key)) {
-    return subjectCache.get(key) || [];
+  if (subjectCache.has(cacheKey)) {
+    return subjectCache.get(cacheKey) || [];
   }
 
   let tests: ChapterTest[] = [];
 
-  // Pre-existing subjects with specialized loaders
-  if (key === 'bangla_1st') {
+  // 1. Try class-specific load from data/chapter_tests/class{grade}_{key}.json (for Junior Classes: 6, 7, 8)
+  if (classGrade) {
+    const gradeNum = Number(classGrade);
+    const candidatePaths = [
+      path.join(process.cwd(), 'data', 'chapter_tests', `class${gradeNum}_${actualKey}.json`),
+      path.join(process.cwd(), 'data', `${actualKey}_${gradeNum}_chapter_tests.json`),
+      path.join(process.cwd(), 'data', `science_${gradeNum}_chapter_tests.json`),
+      path.join(process.cwd(), 'data', `general_math_${gradeNum}_chapter_tests.json`),
+    ];
+    for (const cp of candidatePaths) {
+      try {
+        if (fs.existsSync(cp)) {
+          const content = fs.readFileSync(cp, 'utf-8');
+          const parsed = JSON.parse(content);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            subjectCache.set(cacheKey, parsed);
+            return parsed;
+          }
+        }
+      } catch {}
+    }
+  }
+
+  // 2. Pre-existing subjects with specialized loaders (primarily Secondary / Class 9-10)
+  if (actualKey === 'bangla_1st') {
     tests = getAllBanglaChapterTests() as ChapterTest[];
-    subjectCache.set(key, tests);
+    subjectCache.set(actualKey, tests);
     return tests;
   }
-  if (key === 'bangla_grammar') {
+  if (actualKey === 'bangla_grammar_6') {
+    tests = getAllBanglaGrammar6ChapterTests() as ChapterTest[];
+    subjectCache.set(actualKey, tests);
+    return tests;
+  }
+  if (actualKey === 'bangla_grammar_7') {
+    tests = getAllBanglaGrammar7ChapterTests() as ChapterTest[];
+    subjectCache.set(actualKey, tests);
+    return tests;
+  }
+  if (actualKey === 'bangla_grammar_8') {
+    tests = getAllBanglaGrammar8ChapterTests() as ChapterTest[];
+    subjectCache.set(actualKey, tests);
+    return tests;
+  }
+  if (actualKey === 'bangla_grammar') {
     tests = getAllBanglaGrammarChapterTests() as ChapterTest[];
-    subjectCache.set(key, tests);
+    subjectCache.set(actualKey, tests);
     return tests;
   }
-  if (key === 'bdwp') {
+  if (actualKey === 'bdwp_6') {
+    tests = getAllBdwp6ChapterTests() as ChapterTest[];
+    subjectCache.set(actualKey, tests);
+    return tests;
+  }
+  if (actualKey === 'bdwp_7') {
+    tests = getAllBdwp7ChapterTests() as ChapterTest[];
+    subjectCache.set(actualKey, tests);
+    return tests;
+  }
+  if (actualKey === 'bdwp') {
     tests = getAllBdwpChapterTests() as ChapterTest[];
-    subjectCache.set(key, tests);
+    subjectCache.set(actualKey, tests);
     return tests;
   }
 
-  // Dynamic load from data/chapter_tests/{key}.json
+  // 3. Dynamic load from data/chapter_tests/{key}.json
   try {
-    const jsonPath = path.join(process.cwd(), 'data', 'chapter_tests', `${key}.json`);
+    const jsonPath = path.join(process.cwd(), 'data', 'chapter_tests', `${actualKey}.json`);
     if (fs.existsSync(jsonPath)) {
       const content = fs.readFileSync(jsonPath, 'utf-8');
       const parsed = JSON.parse(content);
       if (Array.isArray(parsed)) {
         tests = parsed;
-        subjectCache.set(key, tests);
+        subjectCache.set(cacheKey, tests);
         return tests;
       }
     }
   } catch (err) {
-    console.error(`Error loading chapter tests for ${key}:`, err);
+    console.error(`Error loading chapter tests for ${actualKey}:`, err);
   }
 
   return [];
@@ -196,14 +283,29 @@ export function findChapterTestById(testId: string): ChapterTest | null {
 
   // Check already cached subjects first
   for (const [, tests] of subjectCache.entries()) {
-    const found = tests.find((t) => t.id === testId);
+    const found = tests.find(
+      (t) =>
+        t.id === testId ||
+        t.id === `c6-bn2-${testId}` ||
+        t.id === `c7-bn2-${testId}` ||
+        t.id === `c8-bn2-${testId}` ||
+        t.id === `c6-bgs-${testId}` ||
+        t.id === `c7-bgs-${testId}` ||
+        testId.endsWith(t.id) ||
+        t.id.endsWith(testId)
+    );
     if (found) return found;
   }
 
   // Check standard subject keys
   const allKeys = [
     'bangla_1st',
+    'bangla_grammar_6',
+    'bangla_grammar_7',
+    'bangla_grammar_8',
     'bangla_grammar',
+    'bdwp_6',
+    'bdwp_7',
     'bdwp',
     'chemistry',
     'physics',
@@ -221,10 +323,32 @@ export function findChapterTestById(testId: string): ChapterTest | null {
     'hindu',
   ];
 
-  for (const k of allKeys) {
-    const tests = getTestsBySubjectKey(k);
-    const found = tests.find((t) => t.id === testId);
-    if (found) return found;
+  // Check by class grades if not in top-level cache
+  const gradesToSearch: (number | null)[] = [null, 6, 7, 8];
+  if (testId.includes('c6') || testId.includes('class6')) {
+    gradesToSearch.unshift(6);
+  } else if (testId.includes('c7') || testId.includes('class7')) {
+    gradesToSearch.unshift(7);
+  } else if (testId.includes('c8') || testId.includes('class8')) {
+    gradesToSearch.unshift(8);
+  }
+
+  for (const g of Array.from(new Set(gradesToSearch))) {
+    for (const k of allKeys) {
+      const tests = getTestsBySubjectKey(k, g);
+      const found = tests.find(
+        (t) =>
+          t.id === testId ||
+          t.id === `c6-bn2-${testId}` ||
+          t.id === `c7-bn2-${testId}` ||
+          t.id === `c8-bn2-${testId}` ||
+          t.id === `c6-bgs-${testId}` ||
+          t.id === `c7-bgs-${testId}` ||
+          testId.endsWith(t.id) ||
+          t.id.endsWith(testId)
+      );
+      if (found) return found;
+    }
   }
 
   return null;
@@ -233,7 +357,11 @@ export function findChapterTestById(testId: string): ChapterTest | null {
 /**
  * Returns whether a given subject name has chapter tests available
  */
-export function hasChapterTests(subjectName: string, paperParam?: string | null): boolean {
-  const key = resolveSubjectKey(subjectName, paperParam);
+export function hasChapterTests(
+  subjectName: string,
+  paperParam?: string | null,
+  classGrade?: number | null
+): boolean {
+  const key = resolveSubjectKey(subjectName, paperParam, classGrade);
   return Boolean(key);
 }

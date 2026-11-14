@@ -5,10 +5,24 @@ import {
   findChapterTestById,
   ChapterTest,
 } from '@/lib/allChapterTestsLoader';
+import { getAllBdwp6ChapterTests } from '@/lib/bdwp6ChapterTests';
+import { getAllBdwp7ChapterTests } from '@/lib/bdwp7ChapterTests';
 import fs from 'fs';
 import path from 'path';
 
 export const dynamic = 'force-dynamic';
+
+// Pre-extract Class 6 and Class 7 BGS tests if HTML files exist and caches don't
+try {
+  getAllBdwp6ChapterTests();
+} catch (e) {
+  console.error('Error auto-extracting BGS 6:', e);
+}
+try {
+  getAllBdwp7ChapterTests();
+} catch (e) {
+  console.error('Error auto-extracting BGS 7:', e);
+}
 
 // Cleanup legacy HTML files and MCQ-MODEL-TEST DATA folder if cached data exists
 try {
@@ -27,6 +41,39 @@ try {
   const cachePath3 = path.join(process.cwd(), 'data', 'bdwp_chapter_tests.json');
   if (fs.existsSync(legacyHtml3) && fs.existsSync(cachePath3)) {
     fs.unlinkSync(legacyHtml3);
+  }
+} catch {}
+try {
+  const legacyHtml8_1 = path.join(process.cwd(), 'MCQ-DATA-FILE', 'Bangla_Grammar_৮ম বাংলা ব্যাকরণ.html');
+  const legacyHtml8_2 = path.join(process.cwd(), 'Bangla_Grammar_৮ম বাংলা ব্যাকরণ.html');
+  const cachePath8 = path.join(process.cwd(), 'data', 'bangla_grammar_8_chapter_tests.json');
+  if (fs.existsSync(cachePath8)) {
+    if (fs.existsSync(legacyHtml8_1)) fs.unlinkSync(legacyHtml8_1);
+    if (fs.existsSync(legacyHtml8_2)) fs.unlinkSync(legacyHtml8_2);
+  }
+} catch {}
+try {
+  const legacyHtml6_1 = path.join(process.cwd(), 'MCQ-DATA-FILE', 'BGS6_Unified_Model_ ৬ষ্ঠ বাংলাদেশ ও বিশ্বপরিচয় (1).html');
+  const legacyHtml6_2 = path.join(process.cwd(), 'BGS6_Unified_Model_ ৬ষ্ঠ বাংলাদেশ ও বিশ্বপরিচয় (1).html');
+  const cachePath6 = path.join(process.cwd(), 'data', 'bdwp_6_chapter_tests.json');
+  if (fs.existsSync(cachePath6)) {
+    if (fs.existsSync(legacyHtml6_1)) fs.unlinkSync(legacyHtml6_1);
+    if (fs.existsSync(legacyHtml6_2)) fs.unlinkSync(legacyHtml6_2);
+  }
+} catch {}
+try {
+  const legacyHtml7_1 = path.join(process.cwd(), 'MCQ-DATA-FILE', 'bgs7_unified_model_ ৭ম বাংলাদেশ ও বিশ্বপরিচয়.html');
+  const legacyHtml7_2 = path.join(process.cwd(), 'bgs7_unified_model_ ৭ম বাংলাদেশ ও বিশ্বপরিচয়.html');
+  const cachePath7 = path.join(process.cwd(), 'data', 'bdwp_7_chapter_tests.json');
+  if (fs.existsSync(cachePath7)) {
+    if (fs.existsSync(legacyHtml7_1)) fs.unlinkSync(legacyHtml7_1);
+    if (fs.existsSync(legacyHtml7_2)) fs.unlinkSync(legacyHtml7_2);
+  }
+} catch {}
+try {
+  const mcqDataDir = path.join(process.cwd(), 'MCQ-DATA-FILE');
+  if (fs.existsSync(mcqDataDir) && fs.readdirSync(mcqDataDir).length === 0) {
+    fs.rmdirSync(mcqDataDir);
   }
 } catch {}
 
@@ -76,6 +123,8 @@ export async function GET(req: Request) {
     const searchQuery = (searchParams.get('q') || '').trim().toLowerCase();
     const subjectParam = searchParams.get('subject') || '';
     const paperParam = searchParams.get('paper');
+    const classGradeParam = searchParams.get('classGrade') || searchParams.get('class');
+    const classGrade = classGradeParam ? parseInt(classGradeParam, 10) : null;
 
     // 1. Single Test by ID (with full questions)
     if (action === 'test' && testId) {
@@ -87,8 +136,8 @@ export async function GET(req: Request) {
     }
 
     // Resolve subject key
-    const subjectKey = resolveSubjectKey(subjectParam, paperParam);
-    const allTests: ChapterTest[] = getTestsBySubjectKey(subjectKey);
+    const subjectKey = resolveSubjectKey(subjectParam, paperParam, classGrade);
+    const allTests: ChapterTest[] = getTestsBySubjectKey(subjectKey, classGrade);
 
     // 2. Chapters List with Summary
     if (action === 'chapters') {

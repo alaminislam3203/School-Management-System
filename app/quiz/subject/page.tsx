@@ -92,6 +92,7 @@ function SubjectDetailsContent() {
 
   const classParam = searchParams.get("class");
   const subjectParam = searchParams.get("subject") || "বাংলা";
+  const tabParam = searchParams.get("tab");
 
   const selectedClass = classParam ? parseInt(classParam, 10) || 5 : 5;
   const selectedSubject = subjectParam;
@@ -99,7 +100,7 @@ function SubjectDetailsContent() {
   // Active Tab Filter: 'all' | 'free' | 'paid' | 'chapters'
   const [filterType, setFilterType] = useState<
     "all" | "free" | "paid" | "chapters"
-  >("all");
+  >(tabParam === "chapters" || tabParam === "chapter" ? "chapters" : "all");
 
   // Chapter-wise data states
   const [chapterGroups, setChapterGroups] = useState<
@@ -317,9 +318,11 @@ function SubjectDetailsContent() {
           .then((r) => r.json())
           .catch(() => ({ covers: DEFAULT_QUIZ_COVERS }));
 
-        // 4. Fetch Chapter Tests (from Bangla 1st & 2nd Paper Unified Database)
+        // 4. Fetch Chapter Tests (from Unified Chapter Tests Database)
         const chaptersPromise = fetch(
-          `/api/quiz/chapter-tests?action=chapters&subject=${encodeURIComponent(selectedSubject)}`,
+          `/api/quiz/chapter-tests?action=chapters&subject=${encodeURIComponent(
+            selectedSubject,
+          )}&classGrade=${selectedClass}`,
           { cache: "no-store" },
         )
           .then((r) => r.json())
@@ -340,6 +343,16 @@ function SubjectDetailsContent() {
 
         if (chaptersRes?.success && Array.isArray(chaptersRes.chapters)) {
           setChapterGroups(chaptersRes.chapters);
+          if (chaptersRes.chapters.length > 0) {
+            const currentTab = searchParams.get("tab");
+            if (
+              currentTab === "chapters" ||
+              currentTab === "chapter" ||
+              !currentTab
+            ) {
+              setFilterType("chapters");
+            }
+          }
         } else {
           setChapterGroups([]);
         }

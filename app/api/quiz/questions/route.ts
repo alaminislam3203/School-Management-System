@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { RawQuestion, JUNIOR_SUBJECTS_5_8 } from '@/lib/defaultQuizData';
+import { resolveSubjectKey, getTestsBySubjectKey } from '@/lib/allChapterTestsLoader';
 import fs from 'fs';
 import path from 'path';
 
@@ -120,21 +121,67 @@ export async function GET(req: Request) {
     // Summary of question counts across subjects for a class
     if (action === 'summary') {
       const summary: Record<string, number> = {};
-      const files = fs.readdirSync(QUESTIONS_DIR);
+      try {
+        const files = fs.readdirSync(QUESTIONS_DIR);
 
-      files.forEach((file) => {
-        if (file.startsWith(`class_${classGrade}_sub_`) && file.endsWith('.json')) {
-          try {
-            const raw = fs.readFileSync(path.join(QUESTIONS_DIR, file), 'utf-8');
-            const data = JSON.parse(raw);
-            const subName = data?.subject;
-            const count = Array.isArray(data?.questions) ? data.questions.length : 0;
-            if (subName) {
-              summary[subName] = count;
+        files.forEach((file) => {
+          if (file.startsWith(`class_${classGrade}_sub_`) && file.endsWith('.json')) {
+            try {
+              const raw = fs.readFileSync(path.join(QUESTIONS_DIR, file), 'utf-8');
+              const data = JSON.parse(raw);
+              const subName = data?.subject;
+              const count = Array.isArray(data?.questions) ? data.questions.length : 0;
+              if (subName) {
+                summary[subName] = count;
+              }
+            } catch {}
+          }
+        });
+      } catch {}
+
+      // Supplement with Chapter Test questions if not already present or 0
+      try {
+        const checkSubjects = [
+          'বাংলা ১ম পত্র',
+          'বাংলা ২য় পত্র',
+          'বাংলা',
+          'বাংলাদেশ ও বিশ্বপরিচয়',
+          'রসায়ন',
+          'পদার্থবিজ্ঞান',
+          'জীববিজ্ঞান',
+          'উচ্চতর গণিত',
+          'সাধারণ গণিত',
+          'গণিত',
+          'ভূগোল ও পরিবেশ',
+          'বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা',
+          'অর্থনীতি',
+          'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)',
+          'ICT',
+          'সাধারণ বিজ্ঞান',
+          'বিজ্ঞান',
+          'কৃষিশিক্ষা',
+          'গার্হস্থ্য বিজ্ঞান',
+          'ইসলাম ও নৈতিক শিক্ষা',
+          'হিন্দুধর্ম ও নৈতিক শিক্ষা',
+        ];
+        for (const sub of checkSubjects) {
+          if (!summary[sub] || summary[sub] === 0) {
+            const key = resolveSubjectKey(sub, null, classGrade);
+            if (key) {
+              const tests = getTestsBySubjectKey(key, classGrade);
+              if (tests && tests.length > 0) {
+                const totalQ = tests.reduce(
+                  (acc, t) => acc + (t.questions?.length || 0),
+                  0
+                );
+                if (totalQ > 0) {
+                  summary[sub] = totalQ;
+                }
+              }
             }
-          } catch {}
+          }
         }
-      });
+      } catch {}
 
       return NextResponse.json({ summary, classGrade });
     }

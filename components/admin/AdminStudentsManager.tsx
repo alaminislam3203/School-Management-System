@@ -704,7 +704,7 @@ export default function AdminStudentsManager() {
                     : "bg-blue-50 text-blue-700 hover:bg-blue-100"
                 }`}
               >
-                <span>🏫 স্কুল শিক্ষার্থী</span>
+                <span>স্কুল শিক্ষার্থী</span>
                 <span
                   className={`text-[10px] px-1.5 py-0.5 rounded-full ${selectedTypeFilter === "school" ? "bg-white/25 text-white" : "bg-blue-200/70 text-blue-800"}`}
                 >

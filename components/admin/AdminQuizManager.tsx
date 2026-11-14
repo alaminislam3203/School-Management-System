@@ -2992,11 +2992,11 @@ export default function AdminQuizManager() {
               </button>
             </div>
 
-            {/* OPTION 2: 📁 UPLOAD CUSTOM JSON FILE FROM DEVICE */}
+            {/* OPTION 2: UPLOAD CUSTOM JSON FILE FROM DEVICE */}
             <div className="bg-gradient-to-br from-slate-50 via-red-50/20 to-white border border-slate-200 rounded-3xl p-6 space-y-4 shadow-sm hover:shadow-md transition">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-2xl bg-[#0A1E3C] text-white flex items-center justify-center text-xl shadow-md shrink-0">
-                  📁
+                  <FaFolderOpen className="w-5 h-5 text-white" />
                 </div>
                 <div>
                   <h4 className="text-sm sm:text-base font-black text-slate-800">
@@ -3020,8 +3020,8 @@ export default function AdminQuizManager() {
                   className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                 />
                 <div className="space-y-1.5 pointer-events-none">
-                  <div className="text-2xl text-slate-400 group-hover:text-[#C8102E] transition">
-                    📂
+                  <div className="text-slate-400 group-hover:text-[#C8102E] transition flex justify-center">
+                    <FaFolderOpen className="w-8 h-8" />
                   </div>
                   <p className="text-xs font-bold text-slate-700">
                     {jsonImportFile

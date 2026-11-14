@@ -1152,17 +1152,17 @@ export default function QuizPage() {
 
             {/* Results Score Banner & Mistakes Filter Bar (Visible after Submission) */}
             {isSubmitted && (
-              <div className="space-y-4">
-                <div className="p-6 rounded-2xl bg-gradient-to-r from-slate-900 to-[#0A1E3C] text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
+              <div className="space-y-3 sm:space-y-4">
+                <div className="p-4 sm:p-6 rounded-2xl bg-gradient-to-r from-slate-900 to-[#0A1E3C] text-white flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-6 shadow-xl">
                   <div className="space-y-1 text-center sm:text-left">
-                    <div className="inline-flex items-center gap-1.5 text-xs text-amber-300 font-bold bg-white/10 px-3 py-0.5 rounded-full">
+                    <div className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs text-amber-300 font-bold bg-white/10 px-2.5 sm:px-3 py-0.5 rounded-full">
                       <FaAward /> পরীক্ষার ফলাফল ও মূল্যায়ন
                     </div>
-                    <h4 className="text-2xl font-black">
+                    <h4 className="text-lg sm:text-2xl font-black">
                       আপনার স্কোর: {quizScore} / {activeQuestions.length} (
                       {Math.round((quizScore / activeQuestions.length) * 100)}%)
                     </h4>
-                    <p className="text-xs text-slate-300">
+                    <p className="text-[11px] sm:text-xs text-slate-300">
                       {quizScore === activeQuestions.length
                         ? "🎉 অসাধারণ! আপনি ১০০% সঠিক উত্তর দিয়ে গোল্ড মেডেল অর্জন করেছেন!"
                         : quizScore >= activeQuestions.length * 0.8
@@ -1171,7 +1171,7 @@ export default function QuizPage() {
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-3 shrink-0">
+                  <div className="flex items-center gap-2 sm:gap-3 shrink-0">
                     <button
                       type="button"
                       onClick={() => {
@@ -1183,16 +1183,16 @@ export default function QuizPage() {
                         setTimeLeft(secs);
                         setTotalTime(secs);
                       }}
-                      className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
+                      className="px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[11px] sm:text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
                     >
-                      <FaRotateRight className="w-3.5 h-3.5" /> পুনরায় পরীক্ষা
+                      <FaRotateRight className="w-3.5 h-3.5" /> পুনরায় পরীক্ষা
                       দিন
                     </button>
 
                     <button
                       type="button"
                       onClick={() => scrollTo(resultsRef)}
-                      className="px-5 py-2.5 rounded-xl bg-[#C8102E] hover:bg-[#A50D26] text-white text-xs font-black shadow-lg transition cursor-pointer"
+                      className="px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-[#C8102E] hover:bg-[#A50D26] text-white text-[11px] sm:text-xs font-black shadow-lg transition cursor-pointer"
                     >
                       লিডারবোর্ড দেখুন
                     </button>
@@ -1811,17 +1811,17 @@ export default function QuizPage() {
       <section
         ref={resultsRef}
         id="leaderboard"
-        className="space-y-5 scroll-mt-24"
+        className="space-y-3 sm:space-y-5 scroll-mt-24"
       >
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-3">
+        <div className="flex flex-row items-center sm:items-end justify-between gap-2 border-b border-slate-200 pb-2.5 sm:pb-3">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 bg-amber-50 px-3 py-0.5 rounded-full border border-amber-200 mb-1">
-              <FaAward /> মেধা তালিকা ও র‍্যাঙ্কিং
+            <div className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-bold text-amber-700 bg-amber-50 px-2 sm:px-3 py-0.5 rounded-full border border-amber-200 mb-0.5 sm:mb-1">
+              <FaAward className="w-2.5 h-2.5 sm:w-3 sm:h-3" /> মেধা তালিকা ও র‍্যাঙ্কিং
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-[#0A1E3C]">
+            <h2 className="text-base sm:text-2xl font-black text-[#0A1E3C]">
               Result Board (লিডারবোর্ড)
             </h2>
-            <p className="text-xs text-slate-500 font-medium">
+            <p className="text-[10px] sm:text-xs text-slate-500 font-medium">
               সাম্প্রতিক পরীক্ষার ফলাফল ও সেরা শিক্ষার্থীদের মেডেল তালিকা
             </p>
           </div>
@@ -1830,7 +1830,7 @@ export default function QuizPage() {
             <button
               type="button"
               onClick={handleClearResults}
-              className="text-xs font-bold text-rose-600 hover:text-rose-800 hover:underline"
+              className="text-[10px] sm:text-xs font-bold text-rose-600 hover:text-rose-800 hover:underline shrink-0"
             >
               ফলাফল পরিষ্কার করুন
             </button>
@@ -1838,59 +1838,59 @@ export default function QuizPage() {
         </div>
 
         {/* 4 Medals Highlights */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="bg-white p-4 rounded-2xl border border-amber-200/80 shadow-2xs text-center space-y-1.5">
+        <div className="grid grid-cols-4 gap-1.5 sm:gap-3">
+          <div className="bg-white p-1.5 sm:p-4 rounded-xl sm:rounded-2xl border border-amber-200/80 shadow-2xs text-center space-y-0.5 sm:space-y-1.5">
             <div className="flex justify-center text-amber-500">
-              <FaTrophy className="w-7 h-7 text-amber-500" />
+              <FaTrophy className="w-4 h-4 sm:w-7 sm:h-7 text-amber-500" />
             </div>
-            <h4 className="text-xs sm:text-sm font-black text-slate-800">
+            <h4 className="text-[10px] sm:text-sm font-black text-slate-800 truncate">
               Gold Rank
             </h4>
-            <p className="text-[10px] text-slate-500">১ম স্থান (১০০% স্কোর)</p>
+            <p className="text-[8px] sm:text-[10px] text-slate-500 truncate">১ম (১০০% স্কোর)</p>
           </div>
-          <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs text-center space-y-1.5">
+          <div className="bg-white p-1.5 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-200 shadow-2xs text-center space-y-0.5 sm:space-y-1.5">
             <div className="flex justify-center text-slate-400">
-              <FaAward className="w-7 h-7 text-slate-400" />
+              <FaAward className="w-4 h-4 sm:w-7 sm:h-7 text-slate-400" />
             </div>
-            <h4 className="text-xs sm:text-sm font-black text-slate-800">
+            <h4 className="text-[10px] sm:text-sm font-black text-slate-800 truncate">
               Silver Rank
             </h4>
-            <p className="text-[10px] text-slate-500">২য় স্থান (৮০%+ স্কোর)</p>
+            <p className="text-[8px] sm:text-[10px] text-slate-500 truncate">২য় (৮০%+ স্কোর)</p>
           </div>
-          <div className="bg-white p-4 rounded-2xl border border-orange-200/80 shadow-2xs text-center space-y-1.5">
+          <div className="bg-white p-1.5 sm:p-4 rounded-xl sm:rounded-2xl border border-orange-200/80 shadow-2xs text-center space-y-0.5 sm:space-y-1.5">
             <div className="flex justify-center text-amber-700">
-              <FaMedal className="w-7 h-7 text-amber-700" />
+              <FaMedal className="w-4 h-4 sm:w-7 sm:h-7 text-amber-700" />
             </div>
-            <h4 className="text-xs sm:text-sm font-black text-slate-800">
+            <h4 className="text-[10px] sm:text-sm font-black text-slate-800 truncate">
               Bronze Rank
             </h4>
-            <p className="text-[10px] text-slate-500">৩য় স্থান (৬০%+ স্কোর)</p>
+            <p className="text-[8px] sm:text-[10px] text-slate-500 truncate">৩য় (৬০%+ স্কোর)</p>
           </div>
-          <div className="bg-white p-4 rounded-2xl border border-blue-200/80 shadow-2xs text-center space-y-1.5">
+          <div className="bg-white p-1.5 sm:p-4 rounded-xl sm:rounded-2xl border border-blue-200/80 shadow-2xs text-center space-y-0.5 sm:space-y-1.5">
             <div className="flex justify-center text-yellow-500">
-              <FaStar className="w-7 h-7 text-yellow-500" />
+              <FaStar className="w-4 h-4 sm:w-7 sm:h-7 text-yellow-500" />
             </div>
-            <h4 className="text-xs sm:text-sm font-black text-slate-800">
+            <h4 className="text-[10px] sm:text-sm font-black text-slate-800 truncate">
               Top 10
             </h4>
-            <p className="text-[10px] text-slate-500">সেরা অংশগ্রহণকারী</p>
+            <p className="text-[8px] sm:text-[10px] text-slate-500 truncate">সেরা প্রতিযোগী</p>
           </div>
         </div>
 
         {/* Result Table */}
-        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs border-collapse">
+            <table className="w-full min-w-[560px] sm:min-w-full text-left text-[10px] sm:text-xs border-collapse">
               <thead>
-                <tr className="bg-slate-50 text-slate-700 font-bold border-b border-slate-200 uppercase text-[11px]">
-                  <th className="py-3 px-4 w-14">Rank</th>
-                  <th className="py-3 px-4">শিক্ষার্থী</th>
-                  <th className="py-3 px-4">ক্লাস</th>
-                  <th className="py-3 px-4">বিষয়/টেস্ট</th>
-                  <th className="py-3 px-4 text-center">স্কোর</th>
-                  <th className="py-3 px-4 text-center">Percentage</th>
-                  <th className="py-3 px-4">মেডেল</th>
-                  <th className="py-3 px-4">তারিখ</th>
+                <tr className="bg-slate-50 text-slate-700 font-bold border-b border-slate-200 uppercase text-[9px] sm:text-[11px]">
+                  <th className="py-2 px-2 sm:py-3 sm:px-4 w-10 sm:w-14">Rank</th>
+                  <th className="py-2 px-2 sm:py-3 sm:px-4 min-w-[100px] sm:min-w-0">শিক্ষার্থী</th>
+                  <th className="py-2 px-2 sm:py-3 sm:px-4 min-w-[65px] sm:min-w-0">ক্লাস</th>
+                  <th className="py-2 px-2 sm:py-3 sm:px-4 min-w-[90px] sm:min-w-0">বিষয়/টেস্ট</th>
+                  <th className="py-2 px-2 sm:py-3 sm:px-4 text-center">স্কোর</th>
+                  <th className="py-2 px-2 sm:py-3 sm:px-4 text-center">Percentage</th>
+                  <th className="py-2 px-2 sm:py-3 sm:px-4">মেডেল</th>
+                  <th className="py-2 px-2 sm:py-3 sm:px-4">তারিখ</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -1898,7 +1898,7 @@ export default function QuizPage() {
                   <tr>
                     <td
                       colSpan={8}
-                      className="py-8 text-center text-slate-400 font-medium"
+                      className="py-6 sm:py-8 text-center text-slate-400 font-medium text-[11px] sm:text-xs"
                     >
                       এখনও কোনো ফলাফল জমা পড়েনি। উপরে টেস্ট দিয়ে সবার আগে
                       লিডারবোর্ডে যুক্ত হোন!
@@ -1910,49 +1910,51 @@ export default function QuizPage() {
                       key={res.id || i}
                       className="hover:bg-slate-50/60 transition"
                     >
-                      <td className="py-3 px-4 font-black text-slate-800">
+                      <td className="py-2 px-2 sm:py-3 sm:px-4 font-black text-slate-800 whitespace-nowrap">
                         {i === 0 ? (
-                          <span className="inline-flex items-center gap-1 text-amber-600">
-                            <FaTrophy className="w-3 h-3 text-amber-500" /> ১
+                          <span className="inline-flex items-center gap-0.5 sm:gap-1 text-amber-600">
+                            <FaTrophy className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-500" /> ১
                           </span>
                         ) : i === 1 ? (
-                          <span className="inline-flex items-center gap-1 text-slate-500">
-                            <FaAward className="w-3 h-3 text-slate-400" /> ২
+                          <span className="inline-flex items-center gap-0.5 sm:gap-1 text-slate-500">
+                            <FaAward className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-slate-400" /> ২
                           </span>
                         ) : i === 2 ? (
-                          <span className="inline-flex items-center gap-1 text-amber-700">
-                            <FaMedal className="w-3 h-3 text-amber-700" /> ৩
+                          <span className="inline-flex items-center gap-0.5 sm:gap-1 text-amber-700">
+                            <FaMedal className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-700" /> ৩
                           </span>
                         ) : (
                           toBengaliNumber(i + 1)
                         )}
                       </td>
-                      <td className="py-3 px-4 font-bold text-slate-900">
+                      <td className="py-2 px-2 sm:py-3 sm:px-4 font-bold text-slate-900 whitespace-nowrap">
                         {res.name}
                       </td>
-                      <td className="py-3 px-4 text-slate-600">
+                      <td className="py-2 px-2 sm:py-3 sm:px-4 text-slate-600 whitespace-nowrap">
                         {toBengaliClass(res.classGrade)} শ্রেণি
                       </td>
-                      <td className="py-3 px-4 font-semibold text-slate-700">
+                      <td className="py-2 px-2 sm:py-3 sm:px-4 font-semibold text-slate-700 max-w-[120px] sm:max-w-xs truncate">
                         {res.subject}
                       </td>
-                      <td className="py-3 px-4 text-center font-black text-[#C8102E]">
+                      <td className="py-2 px-2 sm:py-3 sm:px-4 text-center font-black text-[#C8102E] whitespace-nowrap">
                         {toBengaliNumber(res.score)}/{toBengaliNumber(res.total)}
                       </td>
-                      <td className="py-3 px-4 text-center font-bold text-emerald-700">
+                      <td className="py-2 px-2 sm:py-3 sm:px-4 text-center font-bold text-emerald-700 whitespace-nowrap">
                         {toBengaliNumber(res.percentage)}%
                       </td>
-                      <td className="py-3 px-4">
-                        <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
-                          res.percentage === 100
-                            ? "bg-amber-50 text-amber-800 border-amber-300"
-                            : res.percentage >= 80
-                            ? "bg-slate-100 text-slate-800 border-slate-300"
-                            : res.percentage >= 60
-                            ? "bg-orange-50 text-orange-800 border-orange-200"
-                            : "bg-blue-50 text-blue-800 border-blue-200"
-                        }`}>
-                          <FaAward className="w-2.5 h-2.5" />
+                      <td className="py-2 px-2 sm:py-3 sm:px-4 whitespace-nowrap">
+                        <span
+                          className={`inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold border ${
+                            res.percentage === 100
+                              ? "bg-amber-50 text-amber-800 border-amber-300"
+                              : res.percentage >= 80
+                              ? "bg-slate-100 text-slate-800 border-slate-300"
+                              : res.percentage >= 60
+                              ? "bg-orange-50 text-orange-800 border-orange-200"
+                              : "bg-blue-50 text-blue-800 border-blue-200"
+                          }`}
+                        >
+                          <FaAward className="w-2 h-2 sm:w-2.5 sm:h-2.5" />
                           <span>
                             {res.percentage === 100
                               ? "গোল্ড"
@@ -1964,7 +1966,7 @@ export default function QuizPage() {
                           </span>
                         </span>
                       </td>
-                      <td className="py-3 px-4 text-slate-500 text-[11px]">
+                      <td className="py-2 px-2 sm:py-3 sm:px-4 text-slate-500 text-[9px] sm:text-[11px] whitespace-nowrap">
                         {res.date}
                       </td>
                     </tr>

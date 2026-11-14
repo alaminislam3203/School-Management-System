@@ -146,6 +146,7 @@ function SubjectDetailsContent() {
   const [quizPrices, setQuizPrices] = useState<QuizPrices>(DEFAULT_QUIZ_PRICES);
   const [loading, setLoading] = useState<boolean>(true);
   const [unlockedClasses, setUnlockedClasses] = useState<number[]>([]);
+  const [unlockedSubjects, setUnlockedSubjects] = useState<string[]>([]);
   const [subjectLeaderboard, setSubjectLeaderboard] = useState<any[]>([]);
   const [loadingLeaderboard, setLoadingLeaderboard] = useState<boolean>(false);
 
@@ -242,12 +243,16 @@ function SubjectDetailsContent() {
     } catch {}
   }, [session]);
 
-  // Load Unlocked Classes from local storage
+  // Load Unlocked Classes and Subjects from local storage
   useEffect(() => {
     try {
       const saved = localStorage.getItem("sn_unlocked_classes");
       if (saved) {
         setUnlockedClasses(JSON.parse(saved));
+      }
+      const savedSubs = localStorage.getItem("sn_unlocked_subjects");
+      if (savedSubs) {
+        setUnlockedSubjects(JSON.parse(savedSubs));
       }
       if (session?.user?.id) {
         const userSaved = localStorage.getItem(
@@ -255,6 +260,12 @@ function SubjectDetailsContent() {
         );
         if (userSaved) {
           setUnlockedClasses(JSON.parse(userSaved));
+        }
+        const userSavedSubs = localStorage.getItem(
+          `sn_unlocked_subjects_${session.user.id}`,
+        );
+        if (userSavedSubs) {
+          setUnlockedSubjects(JSON.parse(userSavedSubs));
         }
       }
     } catch {}
@@ -521,9 +532,14 @@ function SubjectDetailsContent() {
     }
 
     // Check Paid lock
+    const isSubjectUnlocked =
+      unlockedSubjects.includes(`${exam.classGrade}_${exam.subject}`) ||
+      unlockedSubjects.includes(`${selectedClass}_${selectedSubject}`);
+
     const isUnlocked =
       !exam.isPaid ||
       unlockedClasses.includes(exam.classGrade) ||
+      isSubjectUnlocked ||
       session?.user?.role === "ADMIN";
 
     if (!isUnlocked) {
@@ -668,47 +684,44 @@ function SubjectDetailsContent() {
     launchExam(examToStart);
   };
 
-  // Verify Unlock Paid Test via TrxID or Promo Code
+  // Verify Unlock Paid Test via TrxID
   const handleVerifyUnlock = (e: React.FormEvent) => {
     e.preventDefault();
     const code = accessCodeInput.trim().toUpperCase();
-    const validCodes = [
-      "NOVA50",
-      "SHIKKHA2026",
-      "shikkhanova",
-      "ADMIN100",
-      "FREE2026",
-    ];
-    const isCodeValid = validCodes.includes(code);
-    const isTrxValid = code.length >= 6;
 
-    if (isCodeValid || isTrxValid) {
-      const updated = Array.from(new Set([...unlockedClasses, selectedClass]));
-      setUnlockedClasses(updated);
-      try {
-        localStorage.setItem("sn_unlocked_classes", JSON.stringify(updated));
-        if (session?.user?.id) {
-          localStorage.setItem(
-            `sn_unlocked_classes_${session.user.id}`,
-            JSON.stringify(updated),
-          );
-        }
-      } catch {}
-
-      setUnlockSuccessMsg(
-        `🎉 অভিনন্দন! ${toBengaliClass(selectedClass)} শ্রেণির মডেল টেস্ট আনলক হয়েছে!`,
+    // Valid TrxID check (minimum 6 characters)
+    if (code.length < 6) {
+      toast.error(
+        "অনুগ্রহ করে বিকাশ/নগদ/রকেট/উপায় থেকে পাওয়া সঠিক TrxID লিখুন (কমপক্ষে ৬ অক্ষর)।",
       );
-      toast.success("পেইড মডেল টেস্ট সফলভাবে আনলক হয়েছে!");
-
-      setTimeout(() => {
-        setPaymentModalOpen(false);
-        if (targetPaidExam) {
-          launchExam(targetPaidExam);
-        }
-      }, 1200);
-    } else {
-      toast.error("অনুগ্রহ করে সঠিক অ্যাক্সেস কোড অথবা TrxID প্রদান করুন।");
+      return;
     }
+
+    const subjectKey = `${selectedClass}_${selectedSubject}`;
+    const updatedSubs = Array.from(new Set([...unlockedSubjects, subjectKey]));
+    setUnlockedSubjects(updatedSubs);
+
+    try {
+      localStorage.setItem("sn_unlocked_subjects", JSON.stringify(updatedSubs));
+      if (session?.user?.id) {
+        localStorage.setItem(
+          `sn_unlocked_subjects_${session.user.id}`,
+          JSON.stringify(updatedSubs),
+        );
+      }
+    } catch {}
+
+    setUnlockSuccessMsg(
+      `🎉 অভিনন্দন! ${toBengaliClass(selectedClass)} শ্রেণির "${selectedSubject}" বিষয়ের মডেল টেস্ট আনলক হয়েছে!`,
+    );
+    toast.success("পেইড মডেল টেস্ট সফলভাবে আনলক হয়েছে!");
+
+    setTimeout(() => {
+      setPaymentModalOpen(false);
+      if (targetPaidExam) {
+        launchExam(targetPaidExam);
+      }
+    }, 1200);
   };
 
   // Copy helper
@@ -1800,9 +1813,18 @@ function SubjectDetailsContent() {
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
               {displayedModelTests.map((exam) => {
+                const isSubjectUnlocked =
+                  unlockedSubjects.includes(
+                    `${exam.classGrade}_${exam.subject}`,
+                  ) ||
+                  unlockedSubjects.includes(
+                    `${selectedClass}_${selectedSubject}`,
+                  );
+
                 const isUnlocked =
                   !exam.isPaid ||
                   unlockedClasses.includes(exam.classGrade) ||
+                  isSubjectUnlocked ||
                   session?.user?.role === "ADMIN";
 
                 const cardImage =
@@ -2260,7 +2282,7 @@ function SubjectDetailsContent() {
               <form onSubmit={handleVerifyUnlock} className="space-y-3 pt-1">
                 <div>
                   <label className="text-xs font-bold text-slate-700 block mb-1">
-                    TrxID অথবা অ্যাক্সেস কোড লিখুন
+                    TrxID (Transaction ID) লিখুন
                   </label>
                   <div className="relative">
                     <input
@@ -2268,17 +2290,13 @@ function SubjectDetailsContent() {
                       required
                       value={accessCodeInput}
                       onChange={(e) => setAccessCodeInput(e.target.value)}
-                      placeholder="যেমন: NOVA50 বা TrxID"
-                      className="w-full bg-slate-50 border border-slate-300 focus:border-[#C8102E] rounded-xl px-3.5 py-2.5 text-xs text-slate-800 outline-none font-mono font-bold"
+                      placeholder="যেমন: B10XYZ23A (TrxID)"
+                      className="w-full bg-slate-50 border border-slate-300 focus:border-[#C8102E] rounded-xl px-3.5 py-2.5 text-xs text-slate-800 outline-none font-mono font-bold uppercase"
                     />
                     <FaKey className="absolute right-3.5 top-3 text-slate-400 w-3.5 h-3.5" />
                   </div>
-                  <p className="text-[10px] text-slate-400 mt-1">
-                    💡 ডেমো কোড:{" "}
-                    <code className="font-bold text-[#C8102E]">NOVA50</code> বা{" "}
-                    <code className="font-bold text-[#C8102E]">
-                      SHIKKHA2026
-                    </code>
+                  <p className="text-[10px] text-slate-500 mt-1">
+                    টাকা পাঠানোর পর প্রাপ্ত Transaction ID (TrxID) টি হুবহু এখানে লিখুন।
                   </p>
                 </div>
 

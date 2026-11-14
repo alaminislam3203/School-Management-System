@@ -794,7 +794,7 @@ export default function QuizPage() {
     return { correct, wrong, unanswered, total: activeQuestions.length };
   }, [activeQuestions, selectedAnswers]);
 
-  // Unlock paid test with access code or TrxID (scoped strictly to this logged-in user)
+  // Unlock paid test with TrxID (scoped strictly to this logged-in user)
   const handleVerifyUnlock = (e: React.FormEvent) => {
     e.preventDefault();
     if (!session?.user) {
@@ -804,18 +804,43 @@ export default function QuizPage() {
 
     const code = accessCodeInput.trim().toUpperCase();
 
-    // Universal promo access codes or valid TrxID (>= 6 chars)
-    const validCodes = [
-      "NOVA50",
-      "SHIKKHA2026",
-      "shikkhanova",
-      "ADMIN100",
-      "FREE2026",
-    ];
-    const isCodeValid = validCodes.includes(code);
-    const isTrxValid = code.length >= 6;
+    // Valid TrxID check (minimum 6 characters)
+    if (code.length < 6) {
+      toast.error(
+        "অনুগ্রহ করে বিকাশ/নগদ/রকেট/উপায় থেকে পাওয়া সঠিক TrxID লিখুন (কমপক্ষে ৬ অক্ষর)।",
+      );
+      return;
+    }
 
-    if (isCodeValid || isTrxValid) {
+    if (selectedPackageScope === "single_subject") {
+      const subjectKey = `${paymentTargetClass}_${paymentTargetSubject}`;
+      const updated = Array.from(new Set([...unlockedSubjects, subjectKey]));
+      setUnlockedSubjects(updated);
+
+      try {
+        localStorage.setItem("sn_unlocked_subjects", JSON.stringify(updated));
+        if (session?.user?.id) {
+          localStorage.setItem(
+            `sn_unlocked_subjects_${session.user.id}`,
+            JSON.stringify(updated),
+          );
+        }
+      } catch {}
+
+      setUnlockSuccessMsg(
+        `🎉 অভিনন্দন! ${toBengaliClass(paymentTargetClass)} শ্রেণির "${paymentTargetSubject}" বিষয়ের পেইড মডেল টেস্ট সফলভাবে আনলক হয়েছে!`,
+      );
+      toast.success(
+        `${paymentTargetSubject} বিষয়ের প্রিমিয়াম টেস্ট সফলভাবে আনলক হয়েছে!`,
+      );
+
+      setTimeout(() => {
+        setPaymentModalOpen(false);
+        router.push(
+          `/quiz/subject?class=${paymentTargetClass}&subject=${encodeURIComponent(paymentTargetSubject)}`,
+        );
+      }, 1400);
+    } else {
       const classesToUnlock =
         selectedPackageScope === "all_classes"
           ? [5, 6, 7, 8, 9, 10]
@@ -826,6 +851,7 @@ export default function QuizPage() {
       );
       setUnlockedClasses(updated);
       try {
+        localStorage.setItem("sn_unlocked_classes", JSON.stringify(updated));
         if (session?.user?.id) {
           localStorage.setItem(
             `sn_unlocked_classes_${session.user.id}`,
@@ -843,10 +869,6 @@ export default function QuizPage() {
         setPaymentModalOpen(false);
         handleStartPaidAfterUnlock(paymentTargetClass);
       }, 1400);
-    } else {
-      toast.error(
-        "অনুগ্রহ করে সঠিক অ্যাক্সেস কোড অথবা বিকাশ/নগদ/রকেট/উপায় TrxID প্রদান করুন।",
-      );
     }
   };
 
@@ -1842,7 +1864,18 @@ export default function QuizPage() {
                         setPaymentPackageName(pkg.title);
                         setPaymentAmount(pkg.price);
                         setSelectedPackageScope(pkg.unlockScope);
-                        setPaymentTargetClass(selectedClass);
+                        const targetCls = selectedClass || 6;
+                        setPaymentTargetClass(targetCls);
+                        try {
+                          const subs = getSubjectsForClassAndGroup(
+                            targetCls,
+                            "all",
+                          );
+                          if (subs.length > 0) {
+                            setPaymentTargetSubject(subs[0].name);
+                          }
+                        } catch {}
+                        setAccessCodeInput("");
                         setUnlockSuccessMsg("");
                         setPaymentModalOpen(true);
                       }}
@@ -2130,12 +2163,12 @@ export default function QuizPage() {
                 </span>
               </div>
               <p className="text-[11px] text-slate-500">
-                যেকোনো মাধ্যম থেকে Send Money করে পাওয়া TrxID অথবা অ্যাডমিন
-                অ্যাক্সেস কোড নিচে লিখুন।
+                যেকোনো মাধ্যম থেকে Send Money করে পাওয়া Transaction ID (TrxID)
+                নিচে লিখুন।
               </p>
             </div>
 
-            {/* Scope / Class Target Selection */}
+            {/* Scope / Class / Subject Target Selection */}
             {selectedPackageScope === "all_classes" ? (
               <div className="bg-gradient-to-r from-purple-50 to-indigo-50 border border-purple-200 p-3 rounded-xl text-xs text-purple-900 font-bold flex items-center gap-2">
                 <span className="text-base">🌟</span>
@@ -2145,31 +2178,67 @@ export default function QuizPage() {
                 </span>
               </div>
             ) : (
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-xs">
-                  <label className="font-bold text-slate-700">
-                    কোন শ্রেণির জন্য আনলক করতে চান?
-                  </label>
-                  <span className="font-black text-[#C8102E]">
-                    {toBengaliClass(paymentTargetClass)} শ্রেণি
-                  </span>
+              <div className="space-y-3">
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-xs">
+                    <label className="font-bold text-slate-700">
+                      কোন শ্রেণির জন্য আনলক করতে চান?
+                    </label>
+                    <span className="font-black text-[#C8102E]">
+                      {toBengaliClass(paymentTargetClass)} শ্রেণি
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-6 gap-1.5">
+                    {[5, 6, 7, 8, 9, 10].map((cls) => (
+                      <button
+                        key={cls}
+                        type="button"
+                        onClick={() => setPaymentTargetClass(cls)}
+                        className={`py-1.5 rounded-xl text-xs font-black transition border ${
+                          paymentTargetClass === cls
+                            ? "bg-[#C8102E] text-white border-[#C8102E] shadow-xs"
+                            : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                        }`}
+                      >
+                        {toBengaliClass(cls)}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-                <div className="grid grid-cols-6 gap-1.5">
-                  {[5, 6, 7, 8, 9, 10].map((cls) => (
-                    <button
-                      key={cls}
-                      type="button"
-                      onClick={() => setPaymentTargetClass(cls)}
-                      className={`py-1.5 rounded-xl text-xs font-black transition border ${
-                        paymentTargetClass === cls
-                          ? "bg-[#C8102E] text-white border-[#C8102E] shadow-xs"
-                          : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
-                      }`}
-                    >
-                      {toBengaliClass(cls)}
-                    </button>
-                  ))}
-                </div>
+
+                {/* Single Subject Selection - shown below class selection */}
+                {selectedPackageScope === "single_subject" && (
+                  <div className="space-y-1.5 pt-2 border-t border-slate-100">
+                    <div className="flex items-center justify-between text-xs">
+                      <label className="font-bold text-slate-700">
+                        কোন বিষয়টি আনলক করতে চান?
+                      </label>
+                      <span className="font-black text-[#C8102E] truncate max-w-[160px]">
+                        {paymentTargetSubject}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-44 overflow-y-auto pr-1">
+                      {targetClassSubjects.map((sub) => {
+                        const isSelected = paymentTargetSubject === sub.name;
+                        return (
+                          <button
+                            key={sub.name}
+                            type="button"
+                            onClick={() => setPaymentTargetSubject(sub.name)}
+                            className={`p-2 rounded-xl text-left text-xs font-bold transition border flex items-center gap-1.5 ${
+                              isSelected
+                                ? "bg-[#0A1E3C] text-white border-[#0A1E3C] shadow-xs"
+                                : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                            }`}
+                          >
+                            <span className="text-sm shrink-0">{sub.icon}</span>
+                            <span className="truncate">{sub.name}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
               </div>
             )}
 
@@ -2177,7 +2246,7 @@ export default function QuizPage() {
             <form onSubmit={handleVerifyUnlock} className="space-y-3">
               <div>
                 <label className="text-xs font-bold text-slate-700 block mb-1">
-                  TrxID অথবা অ্যাক্সেস কোড লিখুন
+                  TrxID (Transaction ID) লিখুন
                 </label>
                 <div className="relative">
                   <input
@@ -2185,15 +2254,13 @@ export default function QuizPage() {
                     required
                     value={accessCodeInput}
                     onChange={(e) => setAccessCodeInput(e.target.value)}
-                    placeholder="যেমন: NOVA50 বা TrxID"
-                    className="w-full bg-slate-50 border border-slate-300 focus:border-[#C8102E] rounded-xl px-3.5 py-2.5 text-xs text-slate-800 outline-none font-mono"
+                    placeholder="যেমন: B10XYZ23A (TrxID)"
+                    className="w-full bg-slate-50 border border-slate-300 focus:border-[#C8102E] rounded-xl px-3.5 py-2.5 text-xs text-slate-800 outline-none font-mono uppercase"
                   />
                   <FaKey className="absolute right-3.5 top-3 text-slate-400 w-3.5 h-3.5" />
                 </div>
-                <p className="text-[10px] text-slate-400 mt-1">
-                  💡 ডেমো অ্যাক্সেস কোড:{" "}
-                  <code className="font-bold text-[#C8102E]">NOVA50</code> বা{" "}
-                  <code className="font-bold text-[#C8102E]">SHIKKHA2026</code>
+                <p className="text-[10px] text-slate-500 mt-1">
+                  টাকা পাঠানোর পর প্রাপ্ত Transaction ID (TrxID) টি হুবহু এখানে লিখুন।
                 </p>
               </div>
 

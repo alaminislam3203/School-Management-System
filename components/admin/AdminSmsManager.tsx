@@ -545,7 +545,7 @@ export default function AdminSmsManager() {
 
               <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold shadow-xs">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>🎯 প্রাপক: শুধুমাত্র 🎓 কোচিং শিক্ষার্থী (স্কুল শিক্ষার্থীরা বাদ)</span>
+                <span>প্রাপক: শুধুমাত্র কোচিং শিক্ষার্থী</span>
               </div>
             </div>
           </div>
@@ -680,7 +680,7 @@ export default function AdminSmsManager() {
             <div className="text-xs text-slate-500 flex items-center gap-1.5">
               <FaCircleInfo className="text-emerald-600" />
               <span>
-                বাল্ক নোটিশ শুধুমাত্র 🎓 কোচিং শিক্ষার্থীদের নম্বরে পাঠানো হবে (স্কুল শিক্ষার্থীদের বাদ রাখা হবে)।
+                বাল্ক নোটিশ শুধুমাত্র কোচিং শিক্ষার্থীদের নম্বরে পাঠানো হবে।
               </span>
             </div>
 
@@ -800,12 +800,12 @@ export default function AdminSmsManager() {
             </h2>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <p className="text-xs text-slate-500">
-                মাসিক টিউশন ফি ও কোচিং বকেয়া ফি সংগ্রহের জন্য এক ক্লিকে সংশ্লিষ্ট
-                শ্রেণির অভিভাবককে নোটিফিকেশন পাঠান।
+                মাসিক টিউশন ফি ও কোচিং বকেয়া ফি সংগ্রহের জন্য এক ক্লিকে
+                সংশ্লিষ্ট শ্রেণির অভিভাবককে নোটিফিকেশন পাঠান।
               </p>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold shrink-0">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>🎯 প্রাপক: শুধুমাত্র 🎓 কোচিং শিক্ষার্থী (স্কুল শিক্ষার্থীরা বাদ)</span>
+                <span>প্রাপক: শুধুমাত্র কোচিং শিক্ষার্থী</span>
               </div>
             </div>
           </div>

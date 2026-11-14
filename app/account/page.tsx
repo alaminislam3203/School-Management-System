@@ -30,6 +30,7 @@ import {
   FaGear,
   FaTrophy,
   FaCopy,
+  FaXmark,
 } from 'react-icons/fa6';
 import { TbCashBanknote } from 'react-icons/tb';
 import { HiSparkles } from 'react-icons/hi2';
@@ -544,7 +545,9 @@ export default function AccountPage() {
                 )}
                 <span>{msg.text}</span>
               </div>
-              <button onClick={() => setMsg(null)} className="text-xs opacity-70 hover:opacity-100">✕</button>
+              <button onClick={() => setMsg(null)} className="text-xs opacity-70 hover:opacity-100 p-1 cursor-pointer">
+                <FaXmark className="w-3.5 h-3.5" />
+              </button>
             </div>
           )}
 

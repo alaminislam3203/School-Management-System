@@ -27,6 +27,7 @@ export interface StudentRecord {
   schoolName?: string;
   dateOfBirth?: string;
   religion?: string;
+  studentType?: 'coaching' | 'school' | string;
   image?: string | null;
   createdAt?: string;
 }
@@ -195,6 +196,7 @@ export async function GET(req: Request) {
           schoolName: prof.schoolName,
           dateOfBirth: prof.dateOfBirth,
           religion: prof.religion || 'ইসলাম',
+          studentType: prof.studentType || 'coaching',
           image: u.image,
           createdAt: u.createdAt.toISOString(),
         };
@@ -219,6 +221,7 @@ export async function GET(req: Request) {
       schoolName: s.schoolName || prof.schoolName,
       dateOfBirth: s.dateOfBirth || prof.dateOfBirth,
       religion: s.religion || prof.religion || 'ইসলাম',
+      studentType: s.studentType || prof.studentType || 'coaching',
     };
   });
   local.sort((a, b) => a.classGrade - b.classGrade || a.rollNumber - b.rollNumber);

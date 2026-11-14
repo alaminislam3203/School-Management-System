@@ -9,6 +9,7 @@ export interface StudentProfileExtra {
   dateOfBirth?: string;
   religion?: 'ইসলাম' | 'হিন্দু' | string;
   fourthSubject?: 'উচ্চতর গণিত' | 'কৃষিশিক্ষা' | 'গার্হস্থ্য বিজ্ঞান' | string;
+  studentType?: 'coaching' | 'school' | string;
 }
 
 const PROFILES_PATH = path.join(process.cwd(), 'data', 'student_profiles.json');

@@ -15,6 +15,8 @@ import {
   FaPrint,
   FaPhone,
   FaArrowLeft,
+  FaArrowRight,
+  FaXmark,
   FaMagnifyingGlass,
   FaFileInvoiceDollar,
   FaCalendarDays,
@@ -743,7 +745,7 @@ export default function PayFeePage() {
                           className="text-xs font-bold text-blue-600 hover:underline flex items-center gap-1 cursor-pointer"
                         >
                           <span>ডিজিটাল রসিদ দেখুন ও প্রিন্ট করুন</span>
-                          <span>➔</span>
+                          <FaArrowRight className="w-3 h-3" />
                         </button>
                       </div>
                     </div>
@@ -932,10 +934,10 @@ export default function PayFeePage() {
                       }`}
                     >
                       {submittedReceipt.status === "APPROVED"
-                        ? "✅ অনুমোদিত (APPROVED)"
+                        ? "অনুমোদিত (APPROVED)"
                         : submittedReceipt.status === "PENDING"
-                          ? "🟡 অপেক্ষমান (PENDING)"
-                          : "❌ বাতিল (REJECTED)"}
+                          ? "অপেক্ষমান (PENDING)"
+                          : "বাতিল (REJECTED)"}
                     </span>
                   </div>
                 </div>

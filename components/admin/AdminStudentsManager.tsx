@@ -1013,7 +1013,12 @@ export default function AdminStudentsManager() {
 
       {/* 360° Student Profile Slide-Over Drawer */}
       {selectedDrawerStudent && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex justify-end">
+        <div
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSelectedDrawerStudent(null);
+          }}
+          className="fixed inset-0 z-40 bg-slate-950/50 backdrop-blur-sm flex justify-end"
+        >
           <div className="w-full max-w-md bg-white h-full shadow-2xl overflow-y-auto p-6 space-y-6 animate-in slide-in-from-right duration-300 flex flex-col justify-between">
             <div className="space-y-6">
               {/* Drawer Top Header */}
@@ -1121,7 +1126,9 @@ export default function AdminStudentsManager() {
               <button
                 type="button"
                 onClick={() => {
-                  setIdCardStudent(selectedDrawerStudent);
+                  const s = selectedDrawerStudent;
+                  setSelectedDrawerStudent(null);
+                  setIdCardStudent(s);
                 }}
                 className="w-full py-3 rounded-2xl bg-[#0A1E3C] hover:bg-slate-900 text-white font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-95"
               >
@@ -1156,8 +1163,16 @@ export default function AdminStudentsManager() {
 
       {/* Student ID Card Printable Modal */}
       {idCardStudent && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-sm w-full p-6 space-y-5 shadow-2xl border border-slate-200 animate-in zoom-in-95 duration-200">
+        <div
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIdCardStudent(null);
+          }}
+          className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+        >
+          <div
+            className="bg-white rounded-3xl max-w-sm w-full p-5 sm:p-6 space-y-4 shadow-2xl border border-slate-200 my-auto animate-in zoom-in-95 duration-150 relative text-slate-900"
+            style={{ backgroundColor: "#ffffff" }}
+          >
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-3 border-b border-slate-200">
               <div className="flex items-center gap-2">
@@ -1182,9 +1197,13 @@ export default function AdminStudentsManager() {
             <div
               id="student-id-card-print"
               className="w-full bg-white rounded-2xl border-2 border-slate-800 shadow-md overflow-hidden text-center relative flex flex-col justify-between"
+              style={{ backgroundColor: "#ffffff", color: "#0f172a" }}
             >
               {/* Card Top Brand Banner */}
-              <div className="bg-[#0A1E3C] text-white p-3.5 space-y-0.5">
+              <div
+                className="bg-[#0A1E3C] text-white p-3.5 space-y-0.5"
+                style={{ backgroundColor: "#0A1E3C", color: "#ffffff" }}
+              >
                 <h2 className="text-sm font-black tracking-wide uppercase">শিক্ষানোভা একাডেমি</h2>
                 <p className="text-[9px] text-amber-300 font-bold uppercase tracking-wider">
                   STUDENT IDENTITY CARD
@@ -1192,7 +1211,7 @@ export default function AdminStudentsManager() {
               </div>
 
               {/* Card Main Info */}
-              <div className="p-4 space-y-3">
+              <div className="p-4 space-y-3 bg-white" style={{ backgroundColor: "#ffffff" }}>
                 {/* Photo / Avatar Box */}
                 <div className="w-20 h-20 mx-auto rounded-2xl border-2 border-slate-300 bg-slate-100 flex items-center justify-center text-3xl font-black text-[#0A1E3C] shadow-inner">
                   {idCardStudent.name.charAt(0) || "S"}
@@ -1205,7 +1224,10 @@ export default function AdminStudentsManager() {
                   </p>
                 </div>
 
-                <div className="bg-slate-50 rounded-xl p-2.5 border border-slate-200 text-left text-[11px] space-y-1.5">
+                <div
+                  className="bg-slate-50 rounded-xl p-2.5 border border-slate-200 text-left text-[11px] space-y-1.5 text-slate-900"
+                  style={{ backgroundColor: "#f8fafc", color: "#0f172a" }}
+                >
                   <div className="flex justify-between">
                     <span className="text-slate-500 font-semibold">রোল নম্বর:</span>
                     <span className="font-mono font-black text-slate-900 bg-white px-2 py-0.5 rounded border border-slate-200">
@@ -1235,7 +1257,7 @@ export default function AdminStudentsManager() {
                 </div>
 
                 {/* Barcode & Signature */}
-                <div className="pt-2 flex items-end justify-between border-t border-dashed border-slate-200 text-[10px]">
+                <div className="pt-2 flex items-end justify-between border-t border-dashed border-slate-200 text-[10px] bg-white">
                   <div className="text-left font-mono">
                     <FaBarcode className="w-14 h-5 text-slate-700" />
                     <span className="text-[8px] text-slate-400">SN-{idCardStudent.classGrade}-{idCardStudent.rollNumber}</span>
@@ -1248,7 +1270,10 @@ export default function AdminStudentsManager() {
               </div>
 
               {/* Bottom Strip */}
-              <div className="bg-[#C8102E] py-1 text-[9px] font-bold text-white tracking-wider">
+              <div
+                className="bg-[#C8102E] py-1 text-[9px] font-bold text-white tracking-wider"
+                style={{ backgroundColor: "#C8102E", color: "#ffffff" }}
+              >
                 SHIKKHA NOVA ACADEMY • নীলফামারী
               </div>
             </div>

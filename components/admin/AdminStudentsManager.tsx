@@ -115,6 +115,7 @@ export default function AdminStudentsManager() {
       name: '',
       classGrade: 7,
       rollNumber: String(maxRoll + 1),
+      studentType: 'coaching',
       phone: '',
       email: '',
       password: '',
@@ -143,6 +144,7 @@ export default function AdminStudentsManager() {
           name: formData.name.trim(),
           classGrade: Number(formData.classGrade),
           rollNumber: Number(formData.rollNumber) || 1,
+          studentType: formData.studentType || 'coaching',
           phone: formData.phone.trim(),
           email: formData.email.trim(),
           password: formData.password.trim(),
@@ -161,7 +163,7 @@ export default function AdminStudentsManager() {
       toast.success(
         isEditing
           ? `"${formData.name}" এর তথ্য সফলভাবে আপডেট করা হয়েছে!`
-          : `নতুন শিক্ষার্থী "${formData.name}" (শ্রেণি ${formData.classGrade}, রোল ${formData.rollNumber}) সফলভাবে যোগ হয়েছে!`
+          : `নতুন শিক্ষার্থী "${formData.name}" (${formData.studentType === 'school' ? '🏫 স্কুল' : '🎓 কোচিং'}, শ্রেণি ${formData.classGrade}, রোল ${formData.rollNumber}) সফলভাবে যোগ হয়েছে!`
       );
 
       await fetchStudents();
@@ -186,6 +188,7 @@ export default function AdminStudentsManager() {
       name: student.name,
       classGrade: Number(student.classGrade),
       rollNumber: String(student.rollNumber),
+      studentType: (student.studentType as 'coaching' | 'school') || 'coaching',
       phone: student.phone || '',
       email: student.email || '',
       password: '',
@@ -252,6 +255,9 @@ export default function AdminStudentsManager() {
     const matchClass =
       selectedClassFilter === 'all' ||
       Number(s.classGrade) === Number(selectedClassFilter);
+    const matchType =
+      selectedTypeFilter === 'all' ||
+      (s.studentType || 'coaching') === selectedTypeFilter;
     const q = searchQuery.trim().toLowerCase();
     const matchSearch =
       !q ||
@@ -259,7 +265,7 @@ export default function AdminStudentsManager() {
       String(s.rollNumber).includes(q) ||
       (s.phone && s.phone.toLowerCase().includes(q)) ||
       (s.email && s.email.toLowerCase().includes(q));
-    return matchClass && matchSearch;
+    return matchClass && matchType && matchSearch;
   });
 
   return (
@@ -348,6 +354,22 @@ export default function AdminStudentsManager() {
                     placeholder="যেমন: মো: তানভীর হাসান"
                     className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white"
                   />
+                </div>
+
+                <div>
+                  <label className="block font-bold text-slate-700 mb-1">
+                    শিক্ষার্থীর ধরন (ক্যাটাগরি) <span className="text-rose-500">*</span>
+                  </label>
+                  <select
+                    value={formData.studentType}
+                    onChange={(e) =>
+                      setFormData({ ...formData, studentType: e.target.value as 'coaching' | 'school' })
+                    }
+                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white"
+                  >
+                    <option value="coaching">🎓 কোচিং শিক্ষার্থী (Coaching Student)</option>
+                    <option value="school">🏫 স্কুল শিক্ষার্থী (School Student)</option>
+                  </select>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
@@ -570,6 +592,50 @@ export default function AdminStudentsManager() {
               </div>
             </div>
 
+            {/* Category Filter Tabs */}
+            <div className="flex flex-wrap items-center gap-2 pt-1 pb-1">
+              <span className="text-xs font-bold text-slate-500 mr-1">ক্যাটাগরি:</span>
+              <button
+                type="button"
+                onClick={() => setSelectedTypeFilter('all')}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+                  selectedTypeFilter === 'all'
+                    ? 'bg-[#0A1E3C] text-white shadow-xs'
+                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                }`}
+              >
+                সকল শিক্ষার্থী ({students.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setSelectedTypeFilter('coaching')}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
+                  selectedTypeFilter === 'coaching'
+                    ? 'bg-emerald-600 text-white shadow-xs'
+                    : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                }`}
+              >
+                <span>🎓 কোচিং শিক্ষার্থী</span>
+                <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${selectedTypeFilter === 'coaching' ? 'bg-white/25 text-white' : 'bg-emerald-200/70 text-emerald-800'}`}>
+                  {students.filter((s) => (s.studentType || 'coaching') === 'coaching').length}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setSelectedTypeFilter('school')}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
+                  selectedTypeFilter === 'school'
+                    ? 'bg-blue-600 text-white shadow-xs'
+                    : 'bg-blue-50 text-blue-700 hover:bg-blue-100'
+                }`}
+              >
+                <span>🏫 স্কুল শিক্ষার্থী</span>
+                <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${selectedTypeFilter === 'school' ? 'bg-white/25 text-white' : 'bg-blue-200/70 text-blue-800'}`}>
+                  {students.filter((s) => s.studentType === 'school').length}
+                </span>
+              </button>
+            </div>
+
             {/* Class Tabs */}
             <div className="flex items-center gap-2 overflow-x-auto pb-1">
               <button
@@ -661,9 +727,20 @@ export default function AdminStudentsManager() {
                           </span>
                         </td>
                         <td className="py-3 px-4">
-                          <p className="font-black text-slate-800">{student.name}</p>
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <p className="font-black text-slate-800">{student.name}</p>
+                            {student.studentType === 'school' ? (
+                              <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                                🏫 স্কুল
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                🎓 কোচিং
+                              </span>
+                            )}
+                          </div>
                           {(student.schoolName || student.fatherName) && (
-                            <p className="text-[11px] text-slate-500 font-semibold truncate max-w-xs">
+                            <p className="text-[11px] text-slate-500 font-semibold truncate max-w-xs mt-0.5">
                               {student.schoolName || ''}{student.schoolName && student.fatherName ? ' • ' : ''}{student.fatherName ? `পিতা: ${student.fatherName}` : ''}
                             </p>
                           )}

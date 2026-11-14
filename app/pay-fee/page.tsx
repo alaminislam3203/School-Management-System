@@ -10,6 +10,7 @@ import {
   FaCopy,
   FaCheck,
   FaCircleCheck,
+  FaCircleXmark,
   FaClock,
   FaPrint,
   FaPhone,
@@ -186,7 +187,7 @@ export default function PayFeePage() {
       toast.dismiss(loadingToastId);
 
       if (res.ok) {
-        toast.success("🎉 কোচিং ফি সফলভাবে জমা দেওয়া হয়েছে!");
+        toast.success("কোচিং ফি সফলভাবে জমা দেওয়া হয়েছে!");
         setSubmittedReceipt(data.record);
         setTrxId("");
       } else {
@@ -693,10 +694,10 @@ export default function PayFeePage() {
                           }`}
                         >
                           {trackedRecord.status === "APPROVED"
-                            ? "✅ অনুমোদিত"
+                            ? "অনুমোদিত"
                             : trackedRecord.status === "PENDING"
-                              ? "🟡 অপেক্ষমান"
-                              : "❌ বাতিল"}
+                              ? "অপেক্ষমান"
+                              : "বাতিল"}
                         </span>
                       </div>
 

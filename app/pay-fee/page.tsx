@@ -826,7 +826,7 @@ export default function PayFeePage() {
                   onClick={() => setSubmittedReceipt(null)}
                   className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 text-xs cursor-pointer"
                 >
-                  ✕
+                  <FaXmark className="w-3.5 h-3.5" />
                 </button>
               </div>
 

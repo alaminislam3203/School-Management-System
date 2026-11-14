@@ -819,11 +819,13 @@ export default function AdminStudentsManager() {
                             </p>
                             {student.studentType === "school" ? (
                               <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
-                                স্কুল
+                                <FaSchool className="w-2.5 h-2.5 text-blue-600" />
+                                <span>স্কুল</span>
                               </span>
                             ) : (
                               <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                কোচিং
+                                <FaGraduationCap className="w-2.5 h-2.5 text-emerald-600" />
+                                <span>কোচিং</span>
                               </span>
                             )}
                           </div>

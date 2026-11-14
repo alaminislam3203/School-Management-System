@@ -2,6 +2,7 @@
   "name": "shikkha-nova",
   "version": "1.0.0",
   "private": true,
+  "homepage": "https://shikkhanova.com",
   "description": "শিক্ষানোভা (shikkhanova) - Premium Next.js Educational Platform (Classes 5-10)",
   "scripts": {
     "dev": "next dev",

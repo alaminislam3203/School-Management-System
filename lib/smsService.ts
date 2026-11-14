@@ -381,7 +381,7 @@ export const SMS_TEMPLATES = {
     dueDate: string;
     amount?: number | string;
   }) =>
-    `সম্মানিত অভিভাবক, ${opts.studentName}-এর ${opts.month} মাসের মাসিক টিউশন ফি ${opts.amount ? '৳' + opts.amount + ' ' : ''}বকেয়া রয়েছে। অনুগ্রহ করে ${opts.dueDate}-এর মধ্যে পরিশোধ করুন। হেল্পলাইন: 01712592519 — শিক্ষানোভা একাডেমি`,
+    `সম্মানিত অভিভাবক, ${opts.studentName}-এর ${opts.month} মাসের মাসিক টিউশন ফি ${opts.amount ? '৳' + opts.amount + ' ' : ''}বকেয়া রয়েছে। অনুগ্রহ করে ${opts.dueDate}-এর মধ্যে পরিশোধ করুন (shikkhanova.com/pay-fee)। হেল্পলাইন: 01712592519 — শিক্ষানোভা একাডেমি`,
 
   announcement: (opts: { title: string; details: string }) =>
     `জরুরি বিজ্ঞপ্তি: ${opts.title}। ${opts.details} — পরিচালক, শিক্ষানোভা একাডেমি`,

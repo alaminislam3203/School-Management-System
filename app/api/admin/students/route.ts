@@ -1,9 +1,19 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/lib/auth';
 import bcrypt from 'bcryptjs';
 import fs from 'fs';
 import path from 'path';
 import { getStudentProfile, saveStudentProfile } from '@/lib/studentProfiles';
+
+async function checkIsAdmin(): Promise<boolean> {
+  const session = await getServerSession(authOptions);
+  const adminEmail = (process.env.ADMIN_EMAIL || 'robiulnil101@gmail.com').toLowerCase().trim();
+  const userRole = String(session?.user?.role || '').toUpperCase().trim();
+  const userEmail = String(session?.user?.email || '').toLowerCase().trim();
+  return userRole === 'ADMIN' || userEmail === adminEmail;
+}
 
 export interface StudentRecord {
   id: string;
@@ -136,6 +146,13 @@ async function ensureSeedStudents() {
 }
 
 export async function GET(req: Request) {
+  if (!(await checkIsAdmin())) {
+    return NextResponse.json(
+      { error: 'অননুমোদিত: শুধুমাত্র অ্যাডমিন শিক্ষার্থীদের তালিকা দেখতে পারেন।' },
+      { status: 403 }
+    );
+  }
+
   const { searchParams } = new URL(req.url);
   const classGradeParam = searchParams.get('classGrade');
   const filterClass =
@@ -210,6 +227,13 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
   try {
+    if (!(await checkIsAdmin())) {
+      return NextResponse.json(
+        { error: 'অননুমোদিত: শুধুমাত্র অ্যাডমিন নতুন শিক্ষার্থী যুক্ত করতে পারেন।' },
+        { status: 403 }
+      );
+    }
+
     const body = await req.json();
     const name = (body.name || '').trim();
     const classGrade = Number(body.classGrade) || 7;
@@ -306,6 +330,13 @@ export async function POST(req: Request) {
 
 export async function PATCH(req: Request) {
   try {
+    if (!(await checkIsAdmin())) {
+      return NextResponse.json(
+        { error: 'অননুমোদিত: শুধুমাত্র অ্যাডমিন শিক্ষার্থীর তথ্য পরিবর্তন করতে পারেন।' },
+        { status: 403 }
+      );
+    }
+
     const body = await req.json();
     const id = (body.id || '').trim();
     const name = (body.name || '').trim();
@@ -400,6 +431,13 @@ export async function PATCH(req: Request) {
 
 export async function DELETE(req: Request) {
   try {
+    if (!(await checkIsAdmin())) {
+      return NextResponse.json(
+        { error: 'অননুমোদিত: শুধুমাত্র অ্যাডমিন শিক্ষার্থী মুছে ফেলতে পারেন।' },
+        { status: 403 }
+      );
+    }
+
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
 

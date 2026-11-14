@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/lib/auth';
 import {
   getCoachingFeesFromDb,
   saveCoachingFeeToDb,
@@ -10,21 +12,58 @@ import {
 
 export const dynamic = 'force-dynamic';
 
+async function checkIsAdmin(): Promise<boolean> {
+  const session = await getServerSession(authOptions);
+  const adminEmail = (process.env.ADMIN_EMAIL || 'robiulnil101@gmail.com').toLowerCase().trim();
+  const userRole = String(session?.user?.role || '').toUpperCase().trim();
+  const userEmail = String(session?.user?.email || '').toLowerCase().trim();
+  return userRole === 'ADMIN' || userEmail === adminEmail;
+}
+
 export async function GET(req: NextRequest) {
   try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user) {
+      return NextResponse.json({ error: 'লগইন করা আবশ্যক' }, { status: 401 });
+    }
+
+    const adminEmail = (process.env.ADMIN_EMAIL || 'robiulnil101@gmail.com').toLowerCase().trim();
+    const isAdmin = session.user.role === 'ADMIN' || session.user.email?.toLowerCase().trim() === adminEmail;
+
     const { searchParams } = new URL(req.url);
     const status = searchParams.get('status') || undefined;
     const classGradeParam = searchParams.get('classGrade');
     const month = searchParams.get('month') || undefined;
     const search = searchParams.get('search') || undefined;
 
-    const classGrade = classGradeParam ? parseInt(classGradeParam, 10) : undefined;
+    let classGrade = classGradeParam ? parseInt(classGradeParam, 10) : undefined;
+    let effectiveSearch = search;
+
+    // Non-admin can only see their own class & roll's coaching fees
+    if (!isAdmin) {
+      classGrade = session.user.classGrade || undefined;
+      const userRoll = session.user.rollNumber ? String(session.user.rollNumber) : undefined;
+      if (!classGrade || !userRoll) {
+        return NextResponse.json({
+          fees: [],
+          stats: {
+            totalRecords: 0,
+            pendingCount: 0,
+            approvedCount: 0,
+            rejectedCount: 0,
+            approvedAmount: 0,
+            totalAmount: 0,
+          },
+        });
+      }
+      effectiveSearch = userRoll;
+    }
 
     const fees = await getCoachingFeesFromDb({
       status,
       classGrade,
       month,
-      search,
+      search: effectiveSearch,
     });
 
     // Summary calculations
@@ -112,6 +151,13 @@ export async function POST(req: NextRequest) {
 
 export async function PATCH(req: NextRequest) {
   try {
+    if (!(await checkIsAdmin())) {
+      return NextResponse.json(
+        { error: 'অননুমোদিত: শুধুমাত্র অ্যাডমিন পেমেন্ট স্ট্যাটাস পরিবর্তন করতে পারেন।' },
+        { status: 403 }
+      );
+    }
+
     const body = await req.json();
     const { id, status, note } = body;
 
@@ -145,6 +191,13 @@ export async function PATCH(req: NextRequest) {
 
 export async function DELETE(req: NextRequest) {
   try {
+    if (!(await checkIsAdmin())) {
+      return NextResponse.json(
+        { error: 'অননুমোদিত: শুধুমাত্র অ্যাডমিন ফি রেকর্ড মুছে ফেলতে পারেন।' },
+        { status: 403 }
+      );
+    }
+
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
 

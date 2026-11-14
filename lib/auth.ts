@@ -7,6 +7,25 @@ import { Role } from '@prisma/client';
 export const authOptions: NextAuthOptions = {
   session: {
     strategy: 'jwt',
+    maxAge: 7 * 24 * 60 * 60, // 7 days session lifetime
+    updateAge: 24 * 60 * 60, // automatically refresh session token every 24 hours
+  },
+  jwt: {
+    maxAge: 7 * 24 * 60 * 60,
+  },
+  cookies: {
+    sessionToken: {
+      name:
+        process.env.NODE_ENV === 'production'
+          ? '__Secure-next-auth.session-token'
+          : 'next-auth.session-token',
+      options: {
+        httpOnly: true,
+        sameSite: 'lax',
+        path: '/',
+        secure: process.env.NODE_ENV === 'production',
+      },
+    },
   },
   pages: {
     signIn: '/login',
@@ -26,11 +45,11 @@ export const authOptions: NextAuthOptions = {
         const email = credentials.email.trim().toLowerCase();
         const password = credentials.password;
 
-        // 1. Check Master Admin Credentials
-        const adminEmail = (process.env.ADMIN_EMAIL || 'robiulnil101@gmail.com').toLowerCase();
-        const adminPassword = process.env.ADMIN_PASSWORD || 'RABIUL@20';
+        // 1. Check Master Admin Credentials strictly from Environment Variables
+        const adminEmail = (process.env.ADMIN_EMAIL || 'robiulnil101@gmail.com').toLowerCase().trim();
+        const adminPassword = process.env.ADMIN_PASSWORD;
 
-        if (email === adminEmail && password === adminPassword) {
+        if (adminPassword && email === adminEmail && password === adminPassword) {
           let adminImage: string | null = null;
           try {
             const dbAdmin = await prisma.user.findUnique({ where: { email: adminEmail } });

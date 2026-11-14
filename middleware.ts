@@ -1,0 +1,49 @@
+import { withAuth } from 'next-auth/middleware';
+import { NextResponse } from 'next/server';
+
+export default withAuth(
+  function middleware(req) {
+    const token = req.nextauth.token;
+    const pathname = req.nextUrl.pathname;
+    const adminEmail = (process.env.ADMIN_EMAIL || 'robiulnil101@gmail.com').toLowerCase().trim();
+    const userRole = String(token?.role || '').toUpperCase().trim();
+    const userEmail = String(token?.email || '').toLowerCase().trim();
+    const isAdmin = userRole === 'ADMIN' || userEmail === adminEmail;
+
+    // Protect all /admin web pages
+    if (pathname.startsWith('/admin') && !isAdmin) {
+      const loginUrl = new URL('/login', req.url);
+      loginUrl.searchParams.set('callbackUrl', pathname);
+      return NextResponse.redirect(loginUrl);
+    }
+
+    // Protect all /api/admin endpoints
+    if (pathname.startsWith('/api/admin') && !isAdmin) {
+      return NextResponse.json(
+        { error: 'অননুমোদিত: শুধুমাত্র অ্যাডমিন অ্যাক্সেস করতে পারেন' },
+        { status: 403 }
+      );
+    }
+
+    return NextResponse.next();
+  },
+  {
+    callbacks: {
+      authorized: ({ token, req }) => {
+        const pathname = req.nextUrl.pathname;
+        // Require login token for /admin and /api/admin
+        if (pathname.startsWith('/admin') || pathname.startsWith('/api/admin')) {
+          return !!token;
+        }
+        return true;
+      },
+    },
+    pages: {
+      signIn: '/login',
+    },
+  }
+);
+
+export const config = {
+  matcher: ['/admin/:path*', '/api/admin/:path*'],
+};

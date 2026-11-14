@@ -14,8 +14,8 @@
 | **সেন্টার লোকেশন**        | **জুম্মাপাড়া, নীলফামারী সদর, নীলফামারী**                            |
 | **মোবাইল / হেল্পলাইন**    | **`01712592519`** (কল ও হোয়াটসঅ্যাপ)                                 |
 | **অফিশিয়াল ইমেইল**        | `robiulnil101@gmail.com`                                             |
-| **ইউটিউব চ্যানেল**        | [https://youtube.com/@ShikkhaNova](https://youtube.com/@ShikkhaNova) |
-| **ফেসবুক পেজ**            | [https://facebook.com/ShikkhaNova](https://facebook.com/ShikkhaNova) |
+| **ইউটিউব চ্যানেল**        | [https://youtube.com/@shikkhanova](https://youtube.com/@shikkhanova) |
+| **ফেসবুক পেজ**            | [https://facebook.com/shikkhanova](https://facebook.com/shikkhanova) |
 | **মাস্টার অ্যাডমিন লগইন** | ইমেইল: `robiulnil101@gmail.com` \| পাসওয়ার্ড: `RABIUL@20`            |
 
 ---
@@ -86,7 +86,7 @@ d:\MY-PROJECT\Shikkha Nova\
 │   ├── attendance/page.tsx            # ক্লাস ৫-১০ রোল ভিত্তিক হাজিরা
 │   ├── results/page.tsx               # কোচিং রেজাল্ট ও মার্কশিট অনুসন্ধান
 │   ├── pdfs/page.tsx                  # পিডিএফ হ্যান্ডনোট শপ ও TrxID সাবমিট
-│   ├── videos/page.tsx                # @ShikkhaNova ইউটিউব ক্লাস প্লেয়ার
+│   ├── videos/page.tsx                # @shikkhanova ইউটিউব ক্লাস প্লেয়ার
 │   ├── admin/page.tsx                 # অ্যাডমিন প্যানেল (TrxID অ্যাপ্রুভাল ও রেজাল্ট এন্ট্রি)
 │   └── api/                           # নেক্সটজেএস ব্যাকএন্ড রুট হ্যান্ডলারসমূহ
 ├── push-to-github.bat                 # গিটহাবে পুশ করার স্ক্রিপ্ট

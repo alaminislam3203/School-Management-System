@@ -53,7 +53,7 @@ export async function POST(req: Request) {
         subject,
         youtubeUrl,
         youtubeId: videoId,
-        channel: '@ShikkhaNova',
+        channel: '@shikkhanova',
       },
     });
 

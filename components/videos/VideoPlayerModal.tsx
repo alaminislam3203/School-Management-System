@@ -1,14 +1,17 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { VideoItem } from '@/types';
+import React from "react";
+import { VideoItem } from "@/types";
 
 interface VideoPlayerModalProps {
   video: VideoItem | null;
   onClose: () => void;
 }
 
-export default function VideoPlayerModal({ video, onClose }: VideoPlayerModalProps) {
+export default function VideoPlayerModal({
+  video,
+  onClose,
+}: VideoPlayerModalProps) {
   if (!video) return null;
 
   return (
@@ -32,11 +35,10 @@ export default function VideoPlayerModal({ video, onClose }: VideoPlayerModalPro
         <div className="p-5 text-white space-y-1">
           <h3 className="text-base font-bold">{video.title}</h3>
           <p className="text-xs text-slate-400">
-            ইউটিউব চ্যানেল: <strong className="text-white">@ShikkhaNova</strong>
+            ইউটিউব চ্যানেল: <strong className="text-white">@shikkhanova</strong>
           </p>
         </div>
       </div>
     </div>
   );
 }
-

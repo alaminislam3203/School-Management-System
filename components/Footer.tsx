@@ -86,7 +86,7 @@ export default function Footer() {
                 যুক্ত থাকুন:
               </span>
               <a
-                href="https://facebook.com/ShikkhaNova"
+                href="https://facebook.com/shikkhanova"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-xl bg-blue-50 hover:bg-[#1877F2] text-[#1877F2] hover:text-white flex items-center justify-center transition border border-blue-100 shadow-2xs"
@@ -95,7 +95,7 @@ export default function Footer() {
                 <FaFacebook className="w-4 h-4" />
               </a>
               <a
-                href="https://youtube.com/@ShikkhaNova"
+                href="https://youtube.com/@shikkhanova"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-xl bg-red-50 hover:bg-[#FF0000] text-[#FF0000] hover:text-white flex items-center justify-center transition border border-red-100 shadow-2xs"
@@ -307,28 +307,40 @@ export default function Footer() {
                 </button>
               </div>
               <div className="grid grid-cols-4 gap-1.5 bg-slate-50 p-2 rounded-xl border border-slate-200/90 shadow-2xs">
-                <div className="bg-white px-1.5 py-1 rounded-lg border border-slate-200 shadow-2xs flex items-center justify-center h-7" title="bKash">
+                <div
+                  className="bg-white px-1.5 py-1 rounded-lg border border-slate-200 shadow-2xs flex items-center justify-center h-7"
+                  title="bKash"
+                >
                   <img
                     src="/assets/images/bkash.png"
                     alt="bKash"
                     className="h-4 w-auto object-contain"
                   />
                 </div>
-                <div className="bg-white px-1.5 py-1 rounded-lg border border-slate-200 shadow-2xs flex items-center justify-center h-7" title="Nagad">
+                <div
+                  className="bg-white px-1.5 py-1 rounded-lg border border-slate-200 shadow-2xs flex items-center justify-center h-7"
+                  title="Nagad"
+                >
                   <img
                     src="/assets/images/nagad.png"
                     alt="Nagad"
                     className="h-4 w-auto object-contain"
                   />
                 </div>
-                <div className="bg-white px-1.5 py-1 rounded-lg border border-slate-200 shadow-2xs flex items-center justify-center h-7" title="Rocket">
+                <div
+                  className="bg-white px-1.5 py-1 rounded-lg border border-slate-200 shadow-2xs flex items-center justify-center h-7"
+                  title="Rocket"
+                >
                   <img
                     src="/assets/images/rocket.png"
                     alt="Rocket"
                     className="h-4 w-auto object-contain"
                   />
                 </div>
-                <div className="bg-white px-1.5 py-1 rounded-lg border border-slate-200 shadow-2xs flex items-center justify-center h-7" title="Upay">
+                <div
+                  className="bg-white px-1.5 py-1 rounded-lg border border-slate-200 shadow-2xs flex items-center justify-center h-7"
+                  title="Upay"
+                >
                   <img
                     src="/assets/images/upay.png"
                     alt="Upay"

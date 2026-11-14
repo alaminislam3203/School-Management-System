@@ -32,7 +32,7 @@ try {
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log('Seeding ShikkhaNova database...');
+  console.log('Seeding shikkhanova database...');
 
   // 1. Seed Master Admin
   const adminPassword = await bcrypt.hash('RABIUL@20', 10);

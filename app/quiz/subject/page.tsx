@@ -1,6 +1,13 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useMemo, useCallback, Suspense } from "react";
+import React, {
+  useState,
+  useEffect,
+  useRef,
+  useMemo,
+  useCallback,
+  Suspense,
+} from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
@@ -90,17 +97,21 @@ function SubjectDetailsContent() {
   const selectedSubject = subjectParam;
 
   // Active Tab Filter: 'all' | 'free' | 'paid' | 'chapters'
-  const [filterType, setFilterType] = useState<"all" | "free" | "paid" | "chapters">("all");
+  const [filterType, setFilterType] = useState<
+    "all" | "free" | "paid" | "chapters"
+  >("all");
 
   // Chapter-wise data states
-  const [chapterGroups, setChapterGroups] = useState<{
-    name: string;
-    type: string;
-    author?: string;
-    testCount: number;
-    totalQuestions: number;
-    tests: { id: string; name: string; min: number; questionCount: number }[];
-  }[]>([]);
+  const [chapterGroups, setChapterGroups] = useState<
+    {
+      name: string;
+      type: string;
+      author?: string;
+      testCount: number;
+      totalQuestions: number;
+      tests: { id: string; name: string; min: number; questionCount: number }[];
+    }[]
+  >([]);
   const [chapterTypeFilter, setChapterTypeFilter] = useState<string>("all");
   const [chapterSearch, setChapterSearch] = useState<string>("");
   const [expandedChapter, setExpandedChapter] = useState<string | null>(null);
@@ -298,7 +309,7 @@ function SubjectDetailsContent() {
         // 4. Fetch Chapter Tests (from Bangla 1st & 2nd Paper Unified Database)
         const chaptersPromise = fetch(
           `/api/quiz/chapter-tests?action=chapters&subject=${encodeURIComponent(selectedSubject)}`,
-          { cache: "no-store" }
+          { cache: "no-store" },
         )
           .then((r) => r.json())
           .catch(() => ({ success: false, chapters: [] }));
@@ -604,7 +615,7 @@ function SubjectDetailsContent() {
         const examItem: SubjectExamItem = {
           id: t.id,
           title: `${t.ch} — ${t.name}`,
-          subtitle: `${t.type}${t.author ? ' • ' + t.author : ''} • ${
+          subtitle: `${t.type}${t.author ? " • " + t.author : ""} • ${
             mode === "practice"
               ? "অনুশীলন মোড (তাৎক্ষণিক সঠিক উত্তর ও ব্যাখ্যা)"
               : "পূর্ণাঙ্গ পরীক্ষা মোড"
@@ -664,7 +675,7 @@ function SubjectDetailsContent() {
     const validCodes = [
       "NOVA50",
       "SHIKKHA2026",
-      "SHIKKHANOVA",
+      "shikkhanova",
       "ADMIN100",
       "FREE2026",
     ];
@@ -770,10 +781,13 @@ function SubjectDetailsContent() {
         savedExam: currentExam,
       });
 
-      toast("⏰ সময় সমাপ্ত! আপনার উত্তরপত্র স্বয়ংক্রিয়ভাবে জমা নিয়ে পরীক্ষা ক্লোজ করা হয়েছে।", {
-        icon: "⏳",
-        duration: 5000,
-      });
+      toast(
+        "⏰ সময় সমাপ্ত! আপনার উত্তরপত্র স্বয়ংক্রিয়ভাবে জমা নিয়ে পরীক্ষা ক্লোজ করা হয়েছে।",
+        {
+          icon: "⏳",
+          duration: 5000,
+        },
+      );
     } else {
       toast.success("🎉 আপনার মডেল টেস্ট সফলভাবে সাবমিট হয়েছে!");
     }
@@ -930,9 +944,7 @@ function SubjectDetailsContent() {
               <div className="flex items-center gap-1.5 sm:gap-3 pt-1 text-[10px] sm:text-xs font-bold text-slate-300 flex-wrap">
                 <div className="flex items-center gap-1 sm:gap-1.5 bg-white/10 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl border border-white/10">
                   <FaLayerGroup className="text-amber-400 text-xs sm:text-sm" />
-                  <span>
-                    মোট: {toBengaliNumber(allModelTests.length)}টি
-                  </span>
+                  <span>মোট: {toBengaliNumber(allModelTests.length)}টি</span>
                 </div>
                 <div className="flex items-center gap-1 sm:gap-1.5 bg-white/10 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl border border-white/10">
                   <FaGift className="text-emerald-400 text-xs sm:text-sm" />
@@ -1167,9 +1179,14 @@ function SubjectDetailsContent() {
               <div className="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold flex items-center justify-between gap-2">
                 <span className="flex items-center gap-1.5">
                   <FaLightbulb className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                  <span>অনুশীলন মোড: প্রতিটি প্রশ্নে ক্লিক করলেই সঙ্গে সঙ্গে সঠিক উত্তর ও পাঠ্যবইয়ের ব্যাখ্যা দেখতে পাবেন।</span>
+                  <span>
+                    অনুশীলন মোড: প্রতিটি প্রশ্নে ক্লিক করলেই সঙ্গে সঙ্গে সঠিক
+                    উত্তর ও পাঠ্যবইয়ের ব্যাখ্যা দেখতে পাবেন।
+                  </span>
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 text-[10px] shrink-0 font-bold">তাৎক্ষণিক উত্তর</span>
+                <span className="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 text-[10px] shrink-0 font-bold">
+                  তাৎক্ষণিক উত্তর
+                </span>
               </div>
             )}
 
@@ -1296,7 +1313,9 @@ function SubjectDetailsContent() {
                           <button
                             key={optIdx}
                             type="button"
-                            disabled={isSubmitted || (isPracticeMode && isAnswered)}
+                            disabled={
+                              isSubmitted || (isPracticeMode && isAnswered)
+                            }
                             onClick={() => handleSelectOption(idx, optIdx)}
                             className={`p-2.5 rounded-xl border text-xs text-left transition flex items-center gap-2 cursor-pointer disabled:cursor-default ${btnStyle}`}
                           >
@@ -1373,11 +1392,12 @@ function SubjectDetailsContent() {
                   {isGrammarSubject
                     ? `${toBengaliClass(selectedClass)} শ্রেণির ${selectedSubject} — ব্যাকরণ ও নির্মিতির অধ্যায়ভিত্তিক প্রস্তুতি`
                     : isBangla1st
-                    ? `${toBengaliClass(selectedClass)} শ্রেণির বাংলা — কবিতা ও গদ্যের অধ্যায়ভিত্তিক পরীক্ষা`
-                    : `${toBengaliClass(selectedClass)} শ্রেণির ${selectedSubject} — অধ্যায়ভিত্তিক মডেল টেস্ট ও অনুশীলন`}
+                      ? `${toBengaliClass(selectedClass)} শ্রেণির বাংলা — কবিতা ও গদ্যের অধ্যায়ভিত্তিক পরীক্ষা`
+                      : `${toBengaliClass(selectedClass)} শ্রেণির ${selectedSubject} — অধ্যায়ভিত্তিক মডেল টেস্ট ও অনুশীলন`}
                 </h3>
                 <p className="text-xs text-blue-200/90 leading-relaxed">
-                  পাঠ্যবইয়ের প্রতিটি অধ্যায়ের ওপর আলাদা আলাদা পরীক্ষা দিন এবং অনুশীলন মোডে তাৎক্ষণিক সঠিক উত্তর ও ব্যাখ্যা জেনে নিন।
+                  পাঠ্যবইয়ের প্রতিটি অধ্যায়ের ওপর আলাদা আলাদা পরীক্ষা দিন এবং
+                  অনুশীলন মোডে তাৎক্ষণিক সঠিক উত্তর ও ব্যাখ্যা জেনে নিন।
                 </p>
               </div>
               <button
@@ -1385,7 +1405,10 @@ function SubjectDetailsContent() {
                 onClick={() => setFilterType("chapters")}
                 className="px-5 py-3 rounded-2xl bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-black text-xs transition active:scale-95 shadow-md flex items-center gap-2 self-start sm:self-auto shrink-0 cursor-pointer"
               >
-                <span>অধ্যায়সমূহ দেখুন ({toBengaliNumber(chapterGroups.length)}টি অধ্যায়)</span>
+                <span>
+                  অধ্যায়সমূহ দেখুন ({toBengaliNumber(chapterGroups.length)}টি
+                  অধ্যায়)
+                </span>
                 <FaChevronRight className="w-3 h-3" />
               </button>
             </div>
@@ -1394,7 +1417,11 @@ function SubjectDetailsContent() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h2 className="text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2">
-                <span>{filterType === "chapters" ? "অধ্যায়ভিত্তিক মডেল টেস্ট" : "মডেল টেস্টসমূহ"}</span>
+                <span>
+                  {filterType === "chapters"
+                    ? "অধ্যায়ভিত্তিক মডেল টেস্ট"
+                    : "মডেল টেস্টসমূহ"}
+                </span>
                 <span className="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 font-bold">
                   {filterType === "chapters"
                     ? `${toBengaliNumber(filteredChapters.length)}টি অধ্যায়`
@@ -1501,13 +1528,31 @@ function SubjectDetailsContent() {
                         </span>
                       </button>
                       {availableChapterTypes.map((tName) => {
-                        let icon = <FaBookOpen className="w-3 h-3 text-blue-500" />;
-                        if (tName === "কবিতা") icon = <FaFeatherPointed className="w-3 h-3 text-rose-500" />;
-                        else if (tName === "নির্মিতি") icon = <FaPenToSquare className="w-3 h-3 text-amber-500" />;
-                        else if (tName === "ইতিহাস ও রাষ্ট্র") icon = <FaLandmark className="w-3 h-3 text-amber-500" />;
-                        else if (tName === "ভূগোল ও পরিবেশ") icon = <FaGlobe className="w-3 h-3 text-emerald-500" />;
-                        else if (tName === "অর্থনীতি") icon = <FaCoins className="w-3 h-3 text-cyan-500" />;
-                        else if (tName === "সমাজবিজ্ঞান") icon = <FaUsers className="w-3 h-3 text-purple-500" />;
+                        let icon = (
+                          <FaBookOpen className="w-3 h-3 text-blue-500" />
+                        );
+                        if (tName === "কবিতা")
+                          icon = (
+                            <FaFeatherPointed className="w-3 h-3 text-rose-500" />
+                          );
+                        else if (tName === "নির্মিতি")
+                          icon = (
+                            <FaPenToSquare className="w-3 h-3 text-amber-500" />
+                          );
+                        else if (tName === "ইতিহাস ও রাষ্ট্র")
+                          icon = (
+                            <FaLandmark className="w-3 h-3 text-amber-500" />
+                          );
+                        else if (tName === "ভূগোল ও পরিবেশ")
+                          icon = (
+                            <FaGlobe className="w-3 h-3 text-emerald-500" />
+                          );
+                        else if (tName === "অর্থনীতি")
+                          icon = <FaCoins className="w-3 h-3 text-cyan-500" />;
+                        else if (tName === "সমাজবিজ্ঞান")
+                          icon = (
+                            <FaUsers className="w-3 h-3 text-purple-500" />
+                          );
 
                         return (
                           <button
@@ -1539,10 +1584,10 @@ function SubjectDetailsContent() {
                         isBdwpSubject
                           ? "অধ্যায়ের নাম খুঁজুন (যেমন: মুক্তিযুদ্ধ, নদ-নদী, অর্থনীতি)..."
                           : isGrammarSubject
-                          ? "অধ্যায়ের নাম খুঁজুন (যেমন: ধ্বনি, সমাস, কারক)..."
-                          : isBangla1st
-                          ? "অধ্যায় বা লেখকের নাম খুঁজুন..."
-                          : `${selectedSubject} বিষয়ের অধ্যায় খুঁজুন...`
+                            ? "অধ্যায়ের নাম খুঁজুন (যেমন: ধ্বনি, সমাস, কারক)..."
+                            : isBangla1st
+                              ? "অধ্যায় বা লেখকের নাম খুঁজুন..."
+                              : `${selectedSubject} বিষয়ের অধ্যায় খুঁজুন...`
                       }
                       className="w-full bg-slate-50 border border-slate-200 rounded-2xl pl-9 pr-4 py-2 text-xs font-bold text-slate-800 outline-none focus:border-indigo-600 focus:bg-white transition"
                     />
@@ -1551,7 +1596,11 @@ function SubjectDetailsContent() {
 
                 <div className="text-xs text-slate-500 font-medium flex items-center gap-2">
                   <FaLightbulb className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                  <span>টিপস: <b>"পরীক্ষা"</b> মোডে টাইমারসহ টেস্ট দিন অথবা <b>"অনুশীলন"</b> মোডে তাৎক্ষণিক সঠিক উত্তর ও পৃষ্ঠা নম্বরসহ ব্যাখ্যা জানুন।</span>
+                  <span>
+                    টিপস: <b>"পরীক্ষা"</b> মোডে টাইমারসহ টেস্ট দিন অথবা{" "}
+                    <b>"অনুশীলন"</b> মোডে তাৎক্ষণিক সঠিক উত্তর ও পৃষ্ঠা নম্বরসহ
+                    ব্যাখ্যা জানুন।
+                  </span>
                 </div>
               </div>
 
@@ -1559,8 +1608,12 @@ function SubjectDetailsContent() {
               {filteredChapters.length === 0 ? (
                 <div className="bg-white rounded-3xl p-12 text-center border border-dashed border-slate-300 space-y-2">
                   <FaBookOpen className="w-10 h-10 text-indigo-300 mx-auto" />
-                  <h4 className="text-sm font-bold text-slate-700">কোনো অধ্যায় পাওয়া যায়নি</h4>
-                  <p className="text-xs text-slate-500">অনুসন্ধান বা ফিল্টার পরিবর্তন করে পুনরায় চেষ্টা করুন।</p>
+                  <h4 className="text-sm font-bold text-slate-700">
+                    কোনো অধ্যায় পাওয়া যায়নি
+                  </h4>
+                  <p className="text-xs text-slate-500">
+                    অনুসন্ধান বা ফিল্টার পরিবর্তন করে পুনরায় চেষ্টা করুন।
+                  </p>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1583,16 +1636,16 @@ function SubjectDetailsContent() {
                                   ch.type === "কবিতা"
                                     ? "bg-rose-50 text-rose-700 border-rose-200"
                                     : ch.type === "নির্মিতি"
-                                    ? "bg-amber-50 text-amber-700 border-amber-200"
-                                    : ch.type === "ভূগোল ও পরিবেশ"
-                                    ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                                    : ch.type === "অর্থনীতি"
-                                    ? "bg-cyan-50 text-cyan-700 border-cyan-200"
-                                    : ch.type === "সমাজবিজ্ঞান"
-                                    ? "bg-purple-50 text-purple-700 border-purple-200"
-                                    : ch.type === "ইতিহাস ও রাষ্ট্র"
-                                    ? "bg-amber-50 text-amber-700 border-amber-200"
-                                    : "bg-blue-50 text-blue-700 border-blue-200"
+                                      ? "bg-amber-50 text-amber-700 border-amber-200"
+                                      : ch.type === "ভূগোল ও পরিবেশ"
+                                        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                                        : ch.type === "অর্থনীতি"
+                                          ? "bg-cyan-50 text-cyan-700 border-cyan-200"
+                                          : ch.type === "সমাজবিজ্ঞান"
+                                            ? "bg-purple-50 text-purple-700 border-purple-200"
+                                            : ch.type === "ইতিহাস ও রাষ্ট্র"
+                                              ? "bg-amber-50 text-amber-700 border-amber-200"
+                                              : "bg-blue-50 text-blue-700 border-blue-200"
                                 }`}
                               >
                                 {ch.type === "কবিতা" ? (
@@ -1642,7 +1695,9 @@ function SubjectDetailsContent() {
                               {ch.name}
                             </h3>
                             <p className="text-xs text-slate-500">
-                              {toBengaliNumber(ch.testCount)}টি মডেল টেস্ট • {toBengaliNumber(ch.totalQuestions)}টি বহুনির্বাচনী প্রশ্ন
+                              {toBengaliNumber(ch.testCount)}টি মডেল টেস্ট •{" "}
+                              {toBengaliNumber(ch.totalQuestions)}টি
+                              বহুনির্বাচনী প্রশ্ন
                             </p>
                           </div>
 
@@ -1682,14 +1737,17 @@ function SubjectDetailsContent() {
                                     {t.name}
                                   </div>
                                   <div className="text-[10px] sm:text-[11px] text-slate-500">
-                                    {toBengaliNumber(t.questionCount)}টি প্রশ্ন • {toBengaliNumber(t.min)} মিনিট
+                                    {toBengaliNumber(t.questionCount)}টি প্রশ্ন
+                                    • {toBengaliNumber(t.min)} মিনিট
                                   </div>
                                 </div>
 
                                 <div className="grid grid-cols-2 gap-1 sm:gap-1.5 pt-1 border-t border-slate-200/60">
                                   <button
                                     type="button"
-                                    onClick={() => handleStartChapterTest(t.id, "exam")}
+                                    onClick={() =>
+                                      handleStartChapterTest(t.id, "exam")
+                                    }
                                     className="w-full py-1 sm:py-1.5 px-1 rounded-lg sm:rounded-xl bg-[#0A1E3C] hover:bg-[#102A54] text-white text-[10px] sm:text-xs font-black transition active:scale-95 cursor-pointer shadow-xs flex items-center justify-center gap-1"
                                   >
                                     <FaPenToSquare className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-cyan-300" />
@@ -1697,7 +1755,9 @@ function SubjectDetailsContent() {
                                   </button>
                                   <button
                                     type="button"
-                                    onClick={() => handleStartChapterTest(t.id, "practice")}
+                                    onClick={() =>
+                                      handleStartChapterTest(t.id, "practice")
+                                    }
                                     className="w-full py-1 sm:py-1.5 px-1 rounded-lg sm:rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-[10px] sm:text-xs font-black transition active:scale-95 cursor-pointer shadow-xs flex items-center justify-center gap-1"
                                   >
                                     <FaLightbulb className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-200" />
@@ -1714,9 +1774,8 @@ function SubjectDetailsContent() {
                 </div>
               )}
             </div>
-          ) : (
-            /* Model Tests Cards Grid */
-            loading ? (
+          ) : /* Model Tests Cards Grid */
+          loading ? (
             <div className="py-16 text-center text-slate-400 font-bold text-sm">
               মডেল টেস্টসমূহ লোড হচ্ছে...
             </div>
@@ -1850,9 +1909,7 @@ function SubjectDetailsContent() {
                         >
                           <FaPlay className="w-2.5 sm:w-3 h-2.5 sm:h-3" />
                           <span>
-                            {exam.isPaid
-                              ? "প্রিমিয়াম টেস্ট"
-                              : "ফ্রি টেস্ট"}
+                            {exam.isPaid ? "প্রিমিয়াম টেস্ট" : "ফ্রি টেস্ট"}
                           </span>
                         </button>
                       ) : (
@@ -1870,7 +1927,7 @@ function SubjectDetailsContent() {
                 );
               })}
             </div>
-          ))}
+          )}
         </div>
 
         {/* ─────────────────────────────────────────────────────────────
@@ -1926,7 +1983,10 @@ function SubjectDetailsContent() {
         {/* ─────────────────────────────────────────────────────────────
             5. 🏆 SUBJECT LEADERBOARD / মেধা তালিকা
         ───────────────────────────────────────────────────────────── */}
-        <section id="subject-leaderboard" className="space-y-4 pt-6 border-t border-slate-200 scroll-mt-24">
+        <section
+          id="subject-leaderboard"
+          className="space-y-4 pt-6 border-t border-slate-200 scroll-mt-24"
+        >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-[11px] font-bold border border-amber-200 mb-1">
@@ -1940,7 +2000,8 @@ function SubjectDetailsContent() {
                 </span>
               </h3>
               <p className="text-xs text-slate-500 font-medium">
-                {toBengaliClass(selectedClass)} শ্রেণির {selectedSubject} বিষয়ে মডেল টেস্ট সম্পন্নকারী সেরা শিক্ষার্থীদের র‍্যাঙ্কিং
+                {toBengaliClass(selectedClass)} শ্রেণির {selectedSubject} বিষয়ে
+                মডেল টেস্ট সম্পন্নকারী সেরা শিক্ষার্থীদের র‍্যাঙ্কিং
               </p>
             </div>
 
@@ -1966,7 +2027,8 @@ function SubjectDetailsContent() {
                   এখনও এই বিষয়ে কোনো ফলাফল জমা পড়েনি
                 </h4>
                 <p className="text-[11px] text-slate-400">
-                  উপরের যেকোনো অধ্যায়ের পরীক্ষা সম্পন্ন করে সবার আগে লিডারবোর্ডে নিজের নাম যুক্ত করুন!
+                  উপরের যেকোনো অধ্যায়ের পরীক্ষা সম্পন্ন করে সবার আগে লিডারবোর্ডে
+                  নিজের নাম যুক্ত করুন!
                 </p>
               </div>
             ) : (
@@ -1985,22 +2047,30 @@ function SubjectDetailsContent() {
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {subjectLeaderboard.map((item, idx) => (
-                      <tr key={item.id || idx} className="hover:bg-slate-50/70 transition">
+                      <tr
+                        key={item.id || idx}
+                        className="hover:bg-slate-50/70 transition"
+                      >
                         <td className="py-3 px-4 font-black">
                           {idx === 0 ? (
                             <span className="inline-flex items-center gap-1 text-amber-600">
-                              <FaTrophy className="w-3.5 h-3.5 text-amber-500" /> ১
+                              <FaTrophy className="w-3.5 h-3.5 text-amber-500" />{" "}
+                              ১
                             </span>
                           ) : idx === 1 ? (
                             <span className="inline-flex items-center gap-1 text-slate-500">
-                              <FaAward className="w-3.5 h-3.5 text-slate-400" /> ২
+                              <FaAward className="w-3.5 h-3.5 text-slate-400" />{" "}
+                              ২
                             </span>
                           ) : idx === 2 ? (
                             <span className="inline-flex items-center gap-1 text-amber-700">
-                              <FaMedal className="w-3.5 h-3.5 text-amber-700" /> ৩
+                              <FaMedal className="w-3.5 h-3.5 text-amber-700" />{" "}
+                              ৩
                             </span>
                           ) : (
-                            <span className="text-slate-600 pl-1">{toBengaliNumber(idx + 1)}</span>
+                            <span className="text-slate-600 pl-1">
+                              {toBengaliNumber(idx + 1)}
+                            </span>
                           )}
                         </td>
                         <td className="py-3 px-4">
@@ -2018,7 +2088,8 @@ function SubjectDetailsContent() {
                           {item.examTitle || selectedSubject}
                         </td>
                         <td className="py-3 px-4 text-center font-black text-[#C8102E]">
-                          {toBengaliNumber(item.score)}/{toBengaliNumber(item.total)}
+                          {toBengaliNumber(item.score)}/
+                          {toBengaliNumber(item.total)}
                         </td>
                         <td className="py-3 px-4 text-center font-bold text-emerald-700">
                           {toBengaliNumber(item.percentage)}%
@@ -2039,10 +2110,10 @@ function SubjectDetailsContent() {
                               item.percentage === 100
                                 ? "bg-amber-50 text-amber-800 border-amber-300"
                                 : item.percentage >= 80
-                                ? "bg-slate-100 text-slate-800 border-slate-300"
-                                : item.percentage >= 60
-                                ? "bg-orange-50 text-orange-800 border-orange-200"
-                                : "bg-blue-50 text-blue-800 border-blue-200"
+                                  ? "bg-slate-100 text-slate-800 border-slate-300"
+                                  : item.percentage >= 60
+                                    ? "bg-orange-50 text-orange-800 border-orange-200"
+                                    : "bg-blue-50 text-blue-800 border-blue-200"
                             }`}
                           >
                             <FaAward className="w-2.5 h-2.5" />
@@ -2050,10 +2121,10 @@ function SubjectDetailsContent() {
                               {item.percentage === 100
                                 ? "গোল্ড"
                                 : item.percentage >= 80
-                                ? "সিলভার"
-                                : item.percentage >= 60
-                                ? "ব্রোঞ্জ"
-                                : "শীর্ষ ১০"}
+                                  ? "সিলভার"
+                                  : item.percentage >= 60
+                                    ? "ব্রোঞ্জ"
+                                    : "শীর্ষ ১০"}
                             </span>
                           </span>
                         </td>

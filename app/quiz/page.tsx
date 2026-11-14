@@ -637,10 +637,13 @@ export default function QuizPage() {
       toast.success(`পরীক্ষা জমা দেওয়া হয়েছে! আপনার স্কোর: ${score}/${total}`);
     } else {
       setIsTestActive(false);
-      toast("⏰ সময় সমাপ্ত! আপনার উত্তরপত্র স্বয়ংক্রিয়ভাবে জমা নিয়ে পরীক্ষা ক্লোজ করা হয়েছে।", {
-        icon: "⏳",
-        duration: 5000,
-      });
+      toast(
+        "⏰ সময় সমাপ্ত! আপনার উত্তরপত্র স্বয়ংক্রিয়ভাবে জমা নিয়ে পরীক্ষা ক্লোজ করা হয়েছে।",
+        {
+          icon: "⏳",
+          duration: 5000,
+        },
+      );
     }
   };
 
@@ -767,7 +770,7 @@ export default function QuizPage() {
     const validCodes = [
       "NOVA50",
       "SHIKKHA2026",
-      "SHIKKHANOVA",
+      "shikkhanova",
       "ADMIN100",
       "FREE2026",
     ];
@@ -897,7 +900,8 @@ export default function QuizPage() {
               </h1>
 
               <p className="text-[10px] sm:text-xs md:text-sm text-slate-300 font-medium max-w-xl leading-relaxed">
-                ৫ম থেকে ১০ম শ্রেণির অধ্যায়ভিত্তিক প্রস্তুতি, ইনস্ট্যান্ট অটো রেজাল্ট, সঠিক উত্তরের ব্যাখ্যা ও রিয়েলটাইম মেধা মূল্যায়ন।
+                ৫ম থেকে ১০ম শ্রেণির অধ্যায়ভিত্তিক প্রস্তুতি, ইনস্ট্যান্ট অটো
+                রেজাল্ট, সঠিক উত্তরের ব্যাখ্যা ও রিয়েলটাইম মেধা মূল্যায়ন।
               </p>
             </div>
 
@@ -965,7 +969,9 @@ export default function QuizPage() {
                 {toBengaliNumber(totalQuestionsInClass)}+
               </div>
               <div className="text-[9px] sm:text-xs font-bold text-slate-500 mt-0.5 truncate">
-                {selectedClass ? `${toBengaliClass(selectedClass)} শ্রেণির প্রশ্ন` : "প্রশ্ন ব্যাংক"}
+                {selectedClass
+                  ? `${toBengaliClass(selectedClass)} শ্রেণির প্রশ্ন`
+                  : "প্রশ্ন ব্যাংক"}
               </div>
             </div>
           </div>
@@ -982,7 +988,9 @@ export default function QuizPage() {
             </div>
             <div>
               <div className="text-xs sm:text-2xl font-black text-slate-800 tracking-tight truncate">
-                {selectedClass ? `${toBengaliNumber(currentSubjects.length)}টি বিষয়` : "সকল বিষয়"}
+                {selectedClass
+                  ? `${toBengaliNumber(currentSubjects.length)}টি বিষয়`
+                  : "সকল বিষয়"}
               </div>
               <div className="text-[9px] sm:text-xs font-bold text-slate-500 mt-0.5 truncate">
                 {selectedClass ? "মডেল টেস্ট" : "সিলেবাস ভিত্তিক"}
@@ -1002,7 +1010,8 @@ export default function QuizPage() {
             </div>
             <div>
               <div className="text-xs sm:text-2xl font-black text-slate-800 tracking-tight truncate">
-                {toBengaliNumber(Math.max(resultsList.length * 12 + 150, 1250))}+
+                {toBengaliNumber(Math.max(resultsList.length * 12 + 150, 1250))}
+                +
               </div>
               <div className="text-[9px] sm:text-xs font-bold text-slate-500 mt-0.5 truncate">
                 পরীক্ষা সম্পন্ন
@@ -1490,11 +1499,15 @@ export default function QuizPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2 pt-2 border-t border-slate-100 text-[10px] sm:text-xs">
                       <div className="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-slate-50 flex items-center gap-1 sm:gap-1.5 text-slate-700 font-bold">
                         <FaClock className="w-2.5 sm:w-3 h-2.5 sm:h-3 text-slate-400 shrink-0" />
-                        <span className="truncate">{exam.durationMinutes} মিনিট</span>
+                        <span className="truncate">
+                          {exam.durationMinutes} মিনিট
+                        </span>
                       </div>
                       <div className="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-slate-50 flex items-center gap-1 sm:gap-1.5 text-slate-700 font-bold">
                         <FaBookOpen className="w-2.5 sm:w-3 h-2.5 sm:h-3 text-slate-400 shrink-0" />
-                        <span className="truncate">{exam.questionCount}টি প্রশ্ন</span>
+                        <span className="truncate">
+                          {exam.questionCount}টি প্রশ্ন
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -1505,7 +1518,11 @@ export default function QuizPage() {
                     className="w-full py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-[#0A1E3C] to-[#C8102E] hover:from-[#122A54] hover:to-[#A50D26] text-white font-black text-[11px] sm:text-xs shadow-xs transition transform active:scale-98 flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <span>টেস্ট দিন</span>
-                    {hasCode ? <FaLock className="w-2.5 sm:w-3 h-2.5 sm:h-3" /> : <span>➔</span>}
+                    {hasCode ? (
+                      <FaLock className="w-2.5 sm:w-3 h-2.5 sm:h-3" />
+                    ) : (
+                      <span>➔</span>
+                    )}
                   </button>
                 </div>
               );
@@ -1632,7 +1649,8 @@ export default function QuizPage() {
               মডেল টেস্ট দেখতে প্রথমে আপনার শ্রেণি নির্বাচন করুন
             </h3>
             <p className="text-xs text-slate-500 max-w-sm mx-auto">
-              ওপরের যেকোনো শ্রেণি (৫ম, ৬ষ্ঠ, ৭ম, ৮ম, ৯ম বা ১০ম) নির্বাচন করলে সংশ্লিষ্ট বিষয়ের তালিকা ও সকল মডেল টেস্ট এখানে দেখা যাবে।
+              ওপরের যেকোনো শ্রেণি (৫ম, ৬ষ্ঠ, ৭ম, ৮ম, ৯ম বা ১০ম) নির্বাচন করলে
+              সংশ্লিষ্ট বিষয়ের তালিকা ও সকল মডেল টেস্ট এখানে দেখা যাবে।
             </p>
           </div>
         ) : (
@@ -1816,7 +1834,8 @@ export default function QuizPage() {
         <div className="flex flex-row items-center sm:items-end justify-between gap-2 border-b border-slate-200 pb-2.5 sm:pb-3">
           <div>
             <div className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-bold text-amber-700 bg-amber-50 px-2 sm:px-3 py-0.5 rounded-full border border-amber-200 mb-0.5 sm:mb-1">
-              <FaAward className="w-2.5 h-2.5 sm:w-3 sm:h-3" /> মেধা তালিকা ও র‍্যাঙ্কিং
+              <FaAward className="w-2.5 h-2.5 sm:w-3 sm:h-3" /> মেধা তালিকা ও
+              র‍্যাঙ্কিং
             </div>
             <h2 className="text-base sm:text-2xl font-black text-[#0A1E3C]">
               Result Board (লিডারবোর্ড)
@@ -1846,7 +1865,9 @@ export default function QuizPage() {
             <h4 className="text-[10px] sm:text-sm font-black text-slate-800 truncate">
               Gold Rank
             </h4>
-            <p className="text-[8px] sm:text-[10px] text-slate-500 truncate">১ম (১০০% স্কোর)</p>
+            <p className="text-[8px] sm:text-[10px] text-slate-500 truncate">
+              ১ম (১০০% স্কোর)
+            </p>
           </div>
           <div className="bg-white p-1.5 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-200 shadow-2xs text-center space-y-0.5 sm:space-y-1.5">
             <div className="flex justify-center text-slate-400">
@@ -1855,7 +1876,9 @@ export default function QuizPage() {
             <h4 className="text-[10px] sm:text-sm font-black text-slate-800 truncate">
               Silver Rank
             </h4>
-            <p className="text-[8px] sm:text-[10px] text-slate-500 truncate">২য় (৮০%+ স্কোর)</p>
+            <p className="text-[8px] sm:text-[10px] text-slate-500 truncate">
+              ২য় (৮০%+ স্কোর)
+            </p>
           </div>
           <div className="bg-white p-1.5 sm:p-4 rounded-xl sm:rounded-2xl border border-orange-200/80 shadow-2xs text-center space-y-0.5 sm:space-y-1.5">
             <div className="flex justify-center text-amber-700">
@@ -1864,7 +1887,9 @@ export default function QuizPage() {
             <h4 className="text-[10px] sm:text-sm font-black text-slate-800 truncate">
               Bronze Rank
             </h4>
-            <p className="text-[8px] sm:text-[10px] text-slate-500 truncate">৩য় (৬০%+ স্কোর)</p>
+            <p className="text-[8px] sm:text-[10px] text-slate-500 truncate">
+              ৩য় (৬০%+ স্কোর)
+            </p>
           </div>
           <div className="bg-white p-1.5 sm:p-4 rounded-xl sm:rounded-2xl border border-blue-200/80 shadow-2xs text-center space-y-0.5 sm:space-y-1.5">
             <div className="flex justify-center text-yellow-500">
@@ -1873,7 +1898,9 @@ export default function QuizPage() {
             <h4 className="text-[10px] sm:text-sm font-black text-slate-800 truncate">
               Top 10
             </h4>
-            <p className="text-[8px] sm:text-[10px] text-slate-500 truncate">সেরা প্রতিযোগী</p>
+            <p className="text-[8px] sm:text-[10px] text-slate-500 truncate">
+              সেরা প্রতিযোগী
+            </p>
           </div>
         </div>
 
@@ -1883,12 +1910,24 @@ export default function QuizPage() {
             <table className="w-full min-w-[560px] sm:min-w-full text-left text-[10px] sm:text-xs border-collapse">
               <thead>
                 <tr className="bg-slate-50 text-slate-700 font-bold border-b border-slate-200 uppercase text-[9px] sm:text-[11px]">
-                  <th className="py-2 px-2 sm:py-3 sm:px-4 w-10 sm:w-14">Rank</th>
-                  <th className="py-2 px-2 sm:py-3 sm:px-4 min-w-[100px] sm:min-w-0">শিক্ষার্থী</th>
-                  <th className="py-2 px-2 sm:py-3 sm:px-4 min-w-[65px] sm:min-w-0">ক্লাস</th>
-                  <th className="py-2 px-2 sm:py-3 sm:px-4 min-w-[90px] sm:min-w-0">বিষয়/টেস্ট</th>
-                  <th className="py-2 px-2 sm:py-3 sm:px-4 text-center">স্কোর</th>
-                  <th className="py-2 px-2 sm:py-3 sm:px-4 text-center">Percentage</th>
+                  <th className="py-2 px-2 sm:py-3 sm:px-4 w-10 sm:w-14">
+                    Rank
+                  </th>
+                  <th className="py-2 px-2 sm:py-3 sm:px-4 min-w-[100px] sm:min-w-0">
+                    শিক্ষার্থী
+                  </th>
+                  <th className="py-2 px-2 sm:py-3 sm:px-4 min-w-[65px] sm:min-w-0">
+                    ক্লাস
+                  </th>
+                  <th className="py-2 px-2 sm:py-3 sm:px-4 min-w-[90px] sm:min-w-0">
+                    বিষয়/টেস্ট
+                  </th>
+                  <th className="py-2 px-2 sm:py-3 sm:px-4 text-center">
+                    স্কোর
+                  </th>
+                  <th className="py-2 px-2 sm:py-3 sm:px-4 text-center">
+                    Percentage
+                  </th>
                   <th className="py-2 px-2 sm:py-3 sm:px-4">মেডেল</th>
                   <th className="py-2 px-2 sm:py-3 sm:px-4">তারিখ</th>
                 </tr>
@@ -1913,15 +1952,18 @@ export default function QuizPage() {
                       <td className="py-2 px-2 sm:py-3 sm:px-4 font-black text-slate-800 whitespace-nowrap">
                         {i === 0 ? (
                           <span className="inline-flex items-center gap-0.5 sm:gap-1 text-amber-600">
-                            <FaTrophy className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-500" /> ১
+                            <FaTrophy className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-500" />{" "}
+                            ১
                           </span>
                         ) : i === 1 ? (
                           <span className="inline-flex items-center gap-0.5 sm:gap-1 text-slate-500">
-                            <FaAward className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-slate-400" /> ২
+                            <FaAward className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-slate-400" />{" "}
+                            ২
                           </span>
                         ) : i === 2 ? (
                           <span className="inline-flex items-center gap-0.5 sm:gap-1 text-amber-700">
-                            <FaMedal className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-700" /> ৩
+                            <FaMedal className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-700" />{" "}
+                            ৩
                           </span>
                         ) : (
                           toBengaliNumber(i + 1)
@@ -1937,7 +1979,8 @@ export default function QuizPage() {
                         {res.subject}
                       </td>
                       <td className="py-2 px-2 sm:py-3 sm:px-4 text-center font-black text-[#C8102E] whitespace-nowrap">
-                        {toBengaliNumber(res.score)}/{toBengaliNumber(res.total)}
+                        {toBengaliNumber(res.score)}/
+                        {toBengaliNumber(res.total)}
                       </td>
                       <td className="py-2 px-2 sm:py-3 sm:px-4 text-center font-bold text-emerald-700 whitespace-nowrap">
                         {toBengaliNumber(res.percentage)}%
@@ -1948,10 +1991,10 @@ export default function QuizPage() {
                             res.percentage === 100
                               ? "bg-amber-50 text-amber-800 border-amber-300"
                               : res.percentage >= 80
-                              ? "bg-slate-100 text-slate-800 border-slate-300"
-                              : res.percentage >= 60
-                              ? "bg-orange-50 text-orange-800 border-orange-200"
-                              : "bg-blue-50 text-blue-800 border-blue-200"
+                                ? "bg-slate-100 text-slate-800 border-slate-300"
+                                : res.percentage >= 60
+                                  ? "bg-orange-50 text-orange-800 border-orange-200"
+                                  : "bg-blue-50 text-blue-800 border-blue-200"
                           }`}
                         >
                           <FaAward className="w-2 h-2 sm:w-2.5 sm:h-2.5" />
@@ -1959,10 +2002,10 @@ export default function QuizPage() {
                             {res.percentage === 100
                               ? "গোল্ড"
                               : res.percentage >= 80
-                              ? "সিলভার"
-                              : res.percentage >= 60
-                              ? "ব্রোঞ্জ"
-                              : "শীর্ষ ১০"}
+                                ? "সিলভার"
+                                : res.percentage >= 60
+                                  ? "ব্রোঞ্জ"
+                                  : "শীর্ষ ১০"}
                           </span>
                         </span>
                       </td>

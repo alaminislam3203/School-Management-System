@@ -127,7 +127,7 @@ model VideoLesson {
   subject     String
   youtubeUrl  String
   youtubeId   String   // YouTube Video ID e.g. "dQw4w9WgXcQ"
-  channel     String   @default("@ShikkhaNova")
+  channel     String   @default("@shikkhanova")
   createdAt   DateTime @default(now())
 
   @@index([classGrade, subject])

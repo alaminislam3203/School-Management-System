@@ -71,7 +71,7 @@ export default function ChairmanMessagePage() {
             {/* Social Icons: Facebook, Instagram (Requested), YouTube */}
             <div className="pt-1.5 flex items-center justify-center md:justify-start gap-2">
               <a
-                href="https://facebook.com/ShikkhaNova"
+                href="https://facebook.com/shikkhanova"
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Facebook"
@@ -91,7 +91,7 @@ export default function ChairmanMessagePage() {
               </a>
 
               <a
-                href="https://youtube.com/@ShikkhaNova"
+                href="https://youtube.com/@shikkhanova"
                 target="_blank"
                 rel="noopener noreferrer"
                 title="YouTube"

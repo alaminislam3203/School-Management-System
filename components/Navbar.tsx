@@ -122,7 +122,7 @@ const INSTANT_SITE_INDEX = [
   },
   {
     id: "page-videos",
-    title: "ইউটিউব ভিডিও ক্লাস (@ShikkhaNova)",
+    title: "ইউটিউব ভিডিও ক্লাস (@shikkhanova)",
     subtitle:
       "গণিত, বিজ্ঞান, ইংরেজি ও আইসিটি বিষয়ের অধ্যায়ভিত্তিক ভিডিও লেকচার",
     categoryLabel: "ভিডিও ক্লাস",
@@ -443,7 +443,7 @@ export default function Navbar() {
 
           <div className="flex items-center gap-3">
             <a
-              href="https://facebook.com/ShikkhaNova"
+              href="https://facebook.com/shikkhanova"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-slate-200 hover:text-white bg-blue-600/50 hover:bg-blue-600 px-2.5 py-0.5 rounded-full text-[11px] transition"
@@ -451,12 +451,12 @@ export default function Navbar() {
               <FaFacebook /> Facebook
             </a>
             <a
-              href="https://youtube.com/@ShikkhaNova"
+              href="https://youtube.com/@shikkhanova"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-slate-200 hover:text-white bg-red-600/60 hover:bg-red-600 px-2.5 py-0.5 rounded-full text-[11px] transition"
             >
-              <FaYoutube /> @ShikkhaNova
+              <FaYoutube /> @shikkhanova
             </a>
             <span className="text-[11px] text-brand-200 font-mono">
               shikkhanova.com

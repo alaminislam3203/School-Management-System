@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import toast from 'react-hot-toast';
+import React, { useState, useEffect } from "react";
+import toast from "react-hot-toast";
 import {
   FaPaperPlane,
   FaCoins,
@@ -22,8 +22,8 @@ import {
   FaArrowUpRightFromSquare,
   FaCheck,
   FaClock,
-} from 'react-icons/fa6';
-import { toBengaliClass } from '@/lib/defaultQuizData';
+} from "react-icons/fa6";
+import { toBengaliClass } from "@/lib/defaultQuizData";
 
 interface SmsLogItem {
   id: string;
@@ -32,45 +32,47 @@ interface SmsLogItem {
   recipientCount: number;
   numbers: string[];
   message: string;
-  status: 'SENT' | 'FAILED' | 'MOCK_SENT';
+  status: "SENT" | "FAILED" | "MOCK_SENT";
   response: any;
   error?: string;
 }
 
 export default function AdminSmsManager() {
   const [activeSubTab, setActiveSubTab] = useState<
-    'broadcast' | 'direct' | 'fee' | 'logs' | 'settings'
-  >('broadcast');
+    "broadcast" | "direct" | "fee" | "logs" | "settings"
+  >("broadcast");
 
   // Balance & Gateway Status State
-  const [balance, setBalance] = useState<number | string>('...');
-  const [balanceStatus, setBalanceStatus] = useState<'active' | 'inactive' | 'mock'>('mock');
+  const [balance, setBalance] = useState<number | string>("...");
+  const [balanceStatus, setBalanceStatus] = useState<
+    "active" | "inactive" | "mock"
+  >("mock");
   const [loadingBalance, setLoadingBalance] = useState<boolean>(false);
 
   // Broadcast Tab State
-  const [selectedClass, setSelectedClass] = useState<string>('all');
-  const [broadcastType, setBroadcastType] = useState<string>('announcement');
-  const [broadcastMessage, setBroadcastMessage] = useState<string>('');
-  const [extraNumbers, setExtraNumbers] = useState<string>('');
+  const [selectedClass, setSelectedClass] = useState<string>("all");
+  const [broadcastType, setBroadcastType] = useState<string>("announcement");
+  const [broadcastMessage, setBroadcastMessage] = useState<string>("");
+  const [extraNumbers, setExtraNumbers] = useState<string>("");
   const [sendingBroadcast, setSendingBroadcast] = useState<boolean>(false);
 
   // Direct Quick SMS State
-  const [directNumbers, setDirectNumbers] = useState<string>('');
-  const [directMessage, setDirectMessage] = useState<string>('');
+  const [directNumbers, setDirectNumbers] = useState<string>("");
+  const [directMessage, setDirectMessage] = useState<string>("");
   const [sendingDirect, setSendingDirect] = useState<boolean>(false);
 
   // Monthly Fee Reminder State
-  const [feeClass, setFeeClass] = useState<string>('7');
-  const [feeMonth, setFeeMonth] = useState<string>('নভেম্বর ২০২৬');
-  const [feeDueDate, setFeeDueDate] = useState<string>('২০ নভেম্বর ২০২৬');
-  const [feeAmount, setFeeAmount] = useState<string>('৫০০');
-  const [feeCustomMessage, setFeeCustomMessage] = useState<string>('');
+  const [feeClass, setFeeClass] = useState<string>("7");
+  const [feeMonth, setFeeMonth] = useState<string>("নভেম্বর ২০২৬");
+  const [feeDueDate, setFeeDueDate] = useState<string>("২০ নভেম্বর ২০২৬");
+  const [feeAmount, setFeeAmount] = useState<string>("৫০০");
+  const [feeCustomMessage, setFeeCustomMessage] = useState<string>("");
   const [sendingFee, setSendingFee] = useState<boolean>(false);
 
   // Test SMS State
-  const [testNumber, setTestNumber] = useState<string>('01712592519');
+  const [testNumber, setTestNumber] = useState<string>("01712592519");
   const [testMessage, setTestMessage] = useState<string>(
-    'শিক্ষানোভা একাডেমি থেকে এটি একটি টেস্ট এসএমএস। বাল্ক এসএমএস সিস্টেম সফলভাবে সক্রিয় আছে!'
+    "শিক্ষানোভা একাডেমি থেকে এটি একটি টেস্ট এসএমএস। বাল্ক এসএমএস সিস্টেম সফলভাবে সক্রিয় আছে!",
   );
   const [sendingTest, setSendingTest] = useState<boolean>(false);
 
@@ -82,18 +84,18 @@ export default function AdminSmsManager() {
   const fetchBalance = async () => {
     setLoadingBalance(true);
     try {
-      const res = await fetch('/api/sms/balance', { cache: 'no-store' });
+      const res = await fetch("/api/sms/balance", { cache: "no-store" });
       const data = await res.json();
       if (data.success) {
         setBalance(data.balance);
         setBalanceStatus(data.status);
       } else {
-        setBalance('অপ্রতুল / এরর');
-        setBalanceStatus('inactive');
+        setBalance("অপ্রতুল / এরর");
+        setBalanceStatus("inactive");
       }
     } catch {
-      setBalance('অফলাইন');
-      setBalanceStatus('inactive');
+      setBalance("অফলাইন");
+      setBalanceStatus("inactive");
     } finally {
       setLoadingBalance(false);
     }
@@ -103,7 +105,7 @@ export default function AdminSmsManager() {
   const fetchLogs = async () => {
     setLoadingLogs(true);
     try {
-      const res = await fetch('/api/sms/logs', { cache: 'no-store' });
+      const res = await fetch("/api/sms/logs", { cache: "no-store" });
       const data = await res.json();
       if (data.logs && Array.isArray(data.logs)) {
         setLogs(data.logs);
@@ -123,29 +125,29 @@ export default function AdminSmsManager() {
   useEffect(() => {
     setFeeCustomMessage(
       `সম্মানিত অভিভাবক, আপনার সন্তানের ${feeMonth} মাসের অ্যাকাডেমিক কোচিং ফি ${
-        feeAmount ? '৳' + feeAmount + ' ' : ''
-      }বকেয়া রয়েছে। অনুগ্রহ করে ${feeDueDate}-এর মধ্যে পরিশোধ করার জন্য অনুরোধ করা হলো। হেল্পলাইন: 01712592519 — শিক্ষানোভা একাডেমি`
+        feeAmount ? "৳" + feeAmount + " " : ""
+      }বকেয়া রয়েছে। অনুগ্রহ করে ${feeDueDate}-এর মধ্যে পরিশোধ করার জন্য অনুরোধ করা হলো। হেল্পলাইন: 01712592519 — শিক্ষানোভা একাডেমি`,
     );
   }, [feeMonth, feeDueDate, feeAmount]);
 
   // Set predefined templates in Broadcast tab
   const handleApplyTemplate = (type: string) => {
     setBroadcastType(type);
-    if (type === 'announcement') {
+    if (type === "announcement") {
       setBroadcastMessage(
-        'জরুরি নোটিশ: আগামী শনিবার শিক্ষানোভা একাডেমির সকল ক্লাস যথারীতি অনুষ্ঠিত হবে। সকল শিক্ষার্থীকে নির্ধারিত সময়ে উপস্থিত থাকার নির্দেশ দেওয়া হলো। — পরিচালক, শিক্ষানোভা'
+        "জরুরি নোটিশ: আগামী শনিবার শিক্ষানোভা একাডেমির সকল ক্লাস যথারীতি অনুষ্ঠিত হবে। সকল শিক্ষার্থীকে নির্ধারিত সময়ে উপস্থিত থাকার নির্দেশ দেওয়া হলো। — পরিচালক, শিক্ষানোভা",
       );
-    } else if (type === 'holiday') {
+    } else if (type === "holiday") {
       setBroadcastMessage(
-        'সম্মানিত অভিভাবক ও শিক্ষার্থী, সরকারি ছুটি উপলক্ষে আগামী রবিবার ও সোমবার কোচিংয়ের সকল ক্লাস বন্ধ থাকবে। মঙ্গলবার থেকে স্বাভাবিক রুটিনে ক্লাস চলবে। — শিক্ষানোভা একাডেমি'
+        "সম্মানিত অভিভাবক ও শিক্ষার্থী, সরকারি ছুটি উপলক্ষে আগামী রবিবার ও সোমবার কোচিংয়ের সকল ক্লাস বন্ধ থাকবে। মঙ্গলবার থেকে স্বাভাবিক রুটিনে ক্লাস চলবে। — শিক্ষানোভা একাডেমি",
       );
-    } else if (type === 'meeting') {
+    } else if (type === "meeting") {
       setBroadcastMessage(
-        'জরুরি অভিভাবক সমাবেশ: আগামী শুক্রবার বিকাল ৪:০০ টায় শিক্ষানোভা একাডেমি প্রাঙ্গণে বার্ষিক মূল্যায়ন ও প্রগ্রেস রিপোর্ট সংক্রান্ত অভিভাবক সভা অনুষ্ঠিত হবে। আপনার উপস্থিতি একান্ত কাম্য।'
+        "জরুরি অভিভাবক সমাবেশ: আগামী শুক্রবার বিকাল ৪:০০ টায় শিক্ষানোভা একাডেমি প্রাঙ্গণে বার্ষিক মূল্যায়ন ও প্রগ্রেস রিপোর্ট সংক্রান্ত অভিভাবক সভা অনুষ্ঠিত হবে। আপনার উপস্থিতি একান্ত কাম্য।",
       );
-    } else if (type === 'modeltest') {
+    } else if (type === "modeltest") {
       setBroadcastMessage(
-        'বিশেষ মডেল টেস্ট নোটিশ: আগামী সপ্তাহ থেকে সকল বিষয়ের অধ্যায়ভিত্তিক পূর্ণাঙ্গ মডেল টেস্ট পরীক্ষা শুরু হবে। প্রস্তুতি জোরদার করার জন্য নির্দেশ দেওয়া হলো। — শিক্ষানোভা একাডেমি'
+        "বিশেষ মডেল টেস্ট নোটিশ: আগামী সপ্তাহ থেকে সকল বিষয়ের অধ্যায়ভিত্তিক পূর্ণাঙ্গ মডেল টেস্ট পরীক্ষা শুরু হবে। প্রস্তুতি জোরদার করার জন্য নির্দেশ দেওয়া হলো। — শিক্ষানোভা একাডেমি",
       );
     }
   };
@@ -156,30 +158,42 @@ export default function AdminSmsManager() {
     // Check if contains non-ASCII (Bangla / Unicode)
     const isUnicode = /[^\u0000-\u007F]/.test(text);
     if (isUnicode) {
-      if (len <= 70) return { count: 1, max: 70, remaining: 70 - len, isUnicode: true };
+      if (len <= 70)
+        return { count: 1, max: 70, remaining: 70 - len, isUnicode: true };
       const count = Math.ceil(len / 67);
-      return { count, max: count * 67, remaining: count * 67 - len, isUnicode: true };
+      return {
+        count,
+        max: count * 67,
+        remaining: count * 67 - len,
+        isUnicode: true,
+      };
     } else {
-      if (len <= 160) return { count: 1, max: 160, remaining: 160 - len, isUnicode: false };
+      if (len <= 160)
+        return { count: 1, max: 160, remaining: 160 - len, isUnicode: false };
       const count = Math.ceil(len / 153);
-      return { count, max: count * 153, remaining: count * 153 - len, isUnicode: false };
+      return {
+        count,
+        max: count * 153,
+        remaining: count * 153 - len,
+        isUnicode: false,
+      };
     }
   };
 
   // 1. Send Class-wise Broadcast SMS
   const handleSendBroadcast = async () => {
     if (!broadcastMessage.trim()) {
-      toast.error('অনুগ্রহ করে এসএমএস বার্তা লিখুন');
+      toast.error("অনুগ্রহ করে এসএমএস বার্তা লিখুন");
       return;
     }
 
     if (
       !confirm(
         `আপনি কি নিশ্চিত যে ${
-          selectedClass === 'all'
-            ? 'সকল শ্রেণির'
-            : toBengaliClass(parseInt(selectedClass, 10)) + ' শ্রেণির'
-        } শিক্ষার্থীদের এসএমএস পাঠাতে চান?`
+          selectedClass === "all"
+            ? "সকল শ্রেণির"
+            : toBengaliClass(parseInt(selectedClass, 10)) + " শ্রেণির"
+        } শিক্ষার্থীদের এসএমএস পাঠাতে চান?`,
       )
     ) {
       return;
@@ -187,11 +201,11 @@ export default function AdminSmsManager() {
 
     setSendingBroadcast(true);
     try {
-      const res = await fetch('/api/sms/send', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      const res = await fetch("/api/sms/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          type: selectedClass === 'all' ? 'all-students' : 'class-bulk',
+          type: selectedClass === "all" ? "all-students" : "class-bulk",
           classGrade: selectedClass,
           message: broadcastMessage,
           numbers: extraNumbers,
@@ -200,14 +214,14 @@ export default function AdminSmsManager() {
 
       const data = await res.json();
       if (data.success) {
-        toast.success(data.message || 'এসএমএস সফলভাবে পাঠানো হয়েছে!');
+        toast.success(data.message || "এসএমএস সফলভাবে পাঠানো হয়েছে!");
         fetchBalance();
         fetchLogs();
       } else {
-        toast.error(data.error || data.message || 'এসএমএস পাঠাতে ব্যর্থ হয়েছে');
+        toast.error(data.error || data.message || "এসএমএস পাঠাতে ব্যর্থ হয়েছে");
       }
     } catch {
-      toast.error('সার্ভার কানেকশন এরর');
+      toast.error("সার্ভার কানেকশন এরর");
     } finally {
       setSendingBroadcast(false);
     }
@@ -216,17 +230,17 @@ export default function AdminSmsManager() {
   // 2. Send Direct Quick SMS
   const handleSendDirect = async () => {
     if (!directNumbers.trim() || !directMessage.trim()) {
-      toast.error('মোবাইল নম্বর ও বার্তা পূরণ করুন');
+      toast.error("মোবাইল নম্বর ও বার্তা পূরণ করুন");
       return;
     }
 
     setSendingDirect(true);
     try {
-      const res = await fetch('/api/sms/send', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      const res = await fetch("/api/sms/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          type: 'custom',
+          type: "custom",
           numbers: directNumbers,
           message: directMessage,
         }),
@@ -234,15 +248,15 @@ export default function AdminSmsManager() {
 
       const data = await res.json();
       if (data.success) {
-        toast.success(data.message || 'এসএমএস পাঠানো হয়েছে!');
-        setDirectMessage('');
+        toast.success(data.message || "এসএমএস পাঠানো হয়েছে!");
+        setDirectMessage("");
         fetchBalance();
         fetchLogs();
       } else {
-        toast.error(data.error || data.message || 'ব্যর্থ হয়েছে');
+        toast.error(data.error || data.message || "ব্যর্থ হয়েছে");
       }
     } catch {
-      toast.error('সার্ভার এরর');
+      toast.error("সার্ভার এরর");
     } finally {
       setSendingDirect(false);
     }
@@ -251,15 +265,15 @@ export default function AdminSmsManager() {
   // 3. Send Monthly Fee Reminders
   const handleSendFeeReminder = async () => {
     if (!feeCustomMessage.trim()) {
-      toast.error('রিমাইন্ডার বার্তা পূরণ করুন');
+      toast.error("রিমাইন্ডার বার্তা পূরণ করুন");
       return;
     }
 
     if (
       !confirm(
         `আপনি কি নিশ্চিত যে ${toBengaliClass(
-          parseInt(feeClass, 10)
-        )} শ্রেণির শিক্ষার্থীদের অভিভাবককে ফি বকেয়া রিমাইন্ডার পাঠাতে চান?`
+          parseInt(feeClass, 10),
+        )} শ্রেণির শিক্ষার্থীদের অভিভাবককে ফি বকেয়া রিমাইন্ডার পাঠাতে চান?`,
       )
     ) {
       return;
@@ -267,11 +281,11 @@ export default function AdminSmsManager() {
 
     setSendingFee(true);
     try {
-      const res = await fetch('/api/sms/send', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      const res = await fetch("/api/sms/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          type: 'fee-reminder',
+          type: "fee-reminder",
           classGrade: feeClass,
           message: feeCustomMessage,
         }),
@@ -279,14 +293,14 @@ export default function AdminSmsManager() {
 
       const data = await res.json();
       if (data.success) {
-        toast.success(data.message || 'ফি রিমাইন্ডার সফলভাবে পাঠানো হয়েছে!');
+        toast.success(data.message || "ফি রিমাইন্ডার সফলভাবে পাঠানো হয়েছে!");
         fetchBalance();
         fetchLogs();
       } else {
-        toast.error(data.error || data.message || 'ব্যর্থ হয়েছে');
+        toast.error(data.error || data.message || "ব্যর্থ হয়েছে");
       }
     } catch {
-      toast.error('সার্ভার এরর');
+      toast.error("সার্ভার এরর");
     } finally {
       setSendingFee(false);
     }
@@ -295,17 +309,17 @@ export default function AdminSmsManager() {
   // 4. Send Test SMS
   const handleSendTest = async () => {
     if (!testNumber.trim() || !testMessage.trim()) {
-      toast.error('টেস্ট নম্বর ও বার্তা দিন');
+      toast.error("টেস্ট নম্বর ও বার্তা দিন");
       return;
     }
 
     setSendingTest(true);
     try {
-      const res = await fetch('/api/sms/send', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      const res = await fetch("/api/sms/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          type: 'custom',
+          type: "custom",
           numbers: testNumber,
           message: testMessage,
         }),
@@ -313,14 +327,14 @@ export default function AdminSmsManager() {
 
       const data = await res.json();
       if (data.success) {
-        toast.success(data.message || 'টেস্ট এসএমএস পাঠানো হয়েছে!');
+        toast.success(data.message || "টেস্ট এসএমএস পাঠানো হয়েছে!");
         fetchBalance();
         fetchLogs();
       } else {
-        toast.error(data.error || data.message || 'ব্যর্থ হয়েছে');
+        toast.error(data.error || data.message || "ব্যর্থ হয়েছে");
       }
     } catch {
-      toast.error('সার্ভার এরর');
+      toast.error("সার্ভার এরর");
     } finally {
       setSendingTest(false);
     }
@@ -328,15 +342,15 @@ export default function AdminSmsManager() {
 
   // Clear Logs
   const handleClearLogs = async () => {
-    if (!confirm('আপনি কি সকল এসএমএস ডেলিভারি লগ মুছে ফেলতে চান?')) return;
+    if (!confirm("আপনি কি সকল এসএমএস ডেলিভারি লগ মুছে ফেলতে চান?")) return;
     try {
-      const res = await fetch('/api/sms/logs', { method: 'DELETE' });
+      const res = await fetch("/api/sms/logs", { method: "DELETE" });
       if (res.ok) {
-        toast.success('এসএমএস লগ মুছে ফেলা হয়েছে');
+        toast.success("এসএমএস লগ মুছে ফেলা হয়েছে");
         setLogs([]);
       }
     } catch {
-      toast.error('লগ মুছতে ব্যর্থ হয়েছে');
+      toast.error("লগ মুছতে ব্যর্থ হয়েছে");
     }
   };
 
@@ -361,7 +375,9 @@ export default function AdminSmsManager() {
               স্মার্ট এসএমএস নোটিফিকেশন সেন্টার
             </h1>
             <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-              অভিভাবকদের অনুপস্থিতি নোটিফিকেশন, মাসিক ফি বকেয়া রিমাইন্ডার, পরীক্ষার রেজাল্ট, পেমেন্ট কনফার্মেশন ও ক্লাস নোটিশ সরাসরি মোবাইল এসএমএস পাঠান।
+              অভিভাবকদের অনুপস্থিতি নোটিফিকেশন, মাসিক ফি বকেয়া রিমাইন্ডার,
+              পরীক্ষার রেজাল্ট, পেমেন্ট কনফার্মেশন ও ক্লাস নোটিশ সরাসরি মোবাইল
+              এসএমএস পাঠান।
             </p>
           </div>
 
@@ -372,7 +388,9 @@ export default function AdminSmsManager() {
             </div>
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-slate-300">অবশিষ্ট এসএমএস</span>
+                <span className="text-xs font-bold text-slate-300">
+                  অবশিষ্ট এসএমএস
+                </span>
                 <button
                   type="button"
                   onClick={fetchBalance}
@@ -380,7 +398,9 @@ export default function AdminSmsManager() {
                   className="text-slate-400 hover:text-white transition cursor-pointer"
                   title="ব্যালেন্স রিফ্রেশ করুন"
                 >
-                  <FaRotate className={`w-3 h-3 ${loadingBalance ? 'animate-spin' : ''}`} />
+                  <FaRotate
+                    className={`w-3 h-3 ${loadingBalance ? "animate-spin" : ""}`}
+                  />
                 </button>
               </div>
               <div className="text-xl sm:text-2xl font-black font-mono tracking-tight text-amber-300">
@@ -389,19 +409,19 @@ export default function AdminSmsManager() {
               <div className="flex items-center gap-1.5 text-[11px] font-bold">
                 <span
                   className={`w-2 h-2 rounded-full ${
-                    balanceStatus === 'active'
-                      ? 'bg-emerald-400 animate-pulse'
-                      : balanceStatus === 'mock'
-                      ? 'bg-amber-400'
-                      : 'bg-rose-400'
+                    balanceStatus === "active"
+                      ? "bg-emerald-400 animate-pulse"
+                      : balanceStatus === "mock"
+                        ? "bg-amber-400"
+                        : "bg-rose-400"
                   }`}
                 />
                 <span className="text-slate-300">
-                  {balanceStatus === 'active'
-                    ? 'গেটওয়ে সক্রিয়'
-                    : balanceStatus === 'mock'
-                    ? 'সিমুলেশন মোড (Mock)'
-                    : 'অপ্রতুল ব্যালেন্স'}
+                  {balanceStatus === "active"
+                    ? "গেটওয়ে সক্রিয়"
+                    : balanceStatus === "mock"
+                      ? "সিমুলেশন মোড (Mock)"
+                      : "অপ্রতুল ব্যালেন্স"}
                 </span>
               </div>
             </div>
@@ -413,11 +433,11 @@ export default function AdminSmsManager() {
       <div className="bg-white rounded-2xl border border-slate-200/90 p-2 shadow-xs flex flex-wrap gap-2">
         <button
           type="button"
-          onClick={() => setActiveSubTab('broadcast')}
+          onClick={() => setActiveSubTab("broadcast")}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
-            activeSubTab === 'broadcast'
-              ? 'bg-[#0F2C59] text-white shadow-sm'
-              : 'text-slate-600 hover:bg-slate-100'
+            activeSubTab === "broadcast"
+              ? "bg-[#0F2C59] text-white shadow-sm"
+              : "text-slate-600 hover:bg-slate-100"
           }`}
         >
           <FaUsers className="w-4 h-4 text-blue-400" />
@@ -426,11 +446,11 @@ export default function AdminSmsManager() {
 
         <button
           type="button"
-          onClick={() => setActiveSubTab('direct')}
+          onClick={() => setActiveSubTab("direct")}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
-            activeSubTab === 'direct'
-              ? 'bg-[#0F2C59] text-white shadow-sm'
-              : 'text-slate-600 hover:bg-slate-100'
+            activeSubTab === "direct"
+              ? "bg-[#0F2C59] text-white shadow-sm"
+              : "text-slate-600 hover:bg-slate-100"
           }`}
         >
           <FaMobileScreenButton className="w-4 h-4 text-emerald-400" />
@@ -439,11 +459,11 @@ export default function AdminSmsManager() {
 
         <button
           type="button"
-          onClick={() => setActiveSubTab('fee')}
+          onClick={() => setActiveSubTab("fee")}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
-            activeSubTab === 'fee'
-              ? 'bg-[#0F2C59] text-white shadow-sm'
-              : 'text-slate-600 hover:bg-slate-100'
+            activeSubTab === "fee"
+              ? "bg-[#0F2C59] text-white shadow-sm"
+              : "text-slate-600 hover:bg-slate-100"
           }`}
         >
           <FaFileInvoiceDollar className="w-4 h-4 text-amber-400" />
@@ -453,13 +473,13 @@ export default function AdminSmsManager() {
         <button
           type="button"
           onClick={() => {
-            setActiveSubTab('logs');
+            setActiveSubTab("logs");
             fetchLogs();
           }}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
-            activeSubTab === 'logs'
-              ? 'bg-[#0F2C59] text-white shadow-sm'
-              : 'text-slate-600 hover:bg-slate-100'
+            activeSubTab === "logs"
+              ? "bg-[#0F2C59] text-white shadow-sm"
+              : "text-slate-600 hover:bg-slate-100"
           }`}
         >
           <FaListUl className="w-4 h-4 text-purple-400" />
@@ -468,11 +488,11 @@ export default function AdminSmsManager() {
 
         <button
           type="button"
-          onClick={() => setActiveSubTab('settings')}
+          onClick={() => setActiveSubTab("settings")}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ml-auto ${
-            activeSubTab === 'settings'
-              ? 'bg-slate-800 text-white shadow-sm'
-              : 'text-slate-600 hover:bg-slate-100'
+            activeSubTab === "settings"
+              ? "bg-slate-800 text-white shadow-sm"
+              : "text-slate-600 hover:bg-slate-100"
           }`}
         >
           <FaGear className="w-4 h-4 text-slate-400" />
@@ -483,21 +503,28 @@ export default function AdminSmsManager() {
       {/* 3. Sub-tab Content Panes */}
 
       {/* TAB 1: Class-wise Bulk Broadcast */}
-      {activeSubTab === 'broadcast' && (
+      {activeSubTab === "broadcast" && (
         <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
             <div>
               <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
-                <FaUsers className="text-[#0F2C59]" /> শ্রেণিভিত্তিক বাল্ক ব্রডকাস্ট এসএমএস
+                <FaUsers className="text-[#0F2C59]" /> শ্রেণিভিত্তিক বাল্ক
+                ব্রডকাস্ট এসএমএস
               </h2>
               <p className="text-xs text-slate-500">
-                এক ক্লিকে নির্দিষ্ট শ্রেণি বা সকল শিক্ষার্থীর রেজিস্টার্ড মোবাইল নম্বরে এসএমএস পাঠান।
+                এক ক্লিকে নির্দিষ্ট শ্রেণি বা সকল শিক্ষার্থীর রেজিস্টার্ড মোবাইল
+                নম্বরে এসএমএস পাঠান।
               </p>
             </div>
 
             {/* Class Selector */}
             <div className="flex items-center gap-2">
-              <label htmlFor="target-class-select" className="text-xs font-bold text-slate-700">টার্গেট শ্রেণি:</label>
+              <label
+                htmlFor="target-class-select"
+                className="text-xs font-bold text-slate-700"
+              >
+                টার্গেট শ্রেণি:
+              </label>
               <select
                 id="target-class-select"
                 aria-label="টার্গেট শ্রেণি নির্বাচন করুন"
@@ -519,71 +546,80 @@ export default function AdminSmsManager() {
           {/* Quick Predefined Templates */}
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-2">
-              দ্রুত টেমপ্লেট নির্বাচন করুন (ক্লিক করলে মেসেজ বক্স স্বয়ংক্রিয় পূরণ হবে):
+              দ্রুত টেমপ্লেট নির্বাচন করুন (ক্লিক করলে মেসেজ বক্স স্বয়ংক্রিয়
+              পূরণ হবে):
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               <button
                 type="button"
-                onClick={() => handleApplyTemplate('announcement')}
+                onClick={() => handleApplyTemplate("announcement")}
                 className={`p-3 rounded-2xl border text-left transition cursor-pointer ${
-                  broadcastType === 'announcement'
-                    ? 'border-[#0F2C59] bg-blue-50/70 text-[#0F2C59] font-bold'
-                    : 'border-slate-200 hover:border-slate-300 bg-white text-slate-700'
+                  broadcastType === "announcement"
+                    ? "border-[#0F2C59] bg-blue-50/70 text-[#0F2C59] font-bold"
+                    : "border-slate-200 hover:border-slate-300 bg-white text-slate-700"
                 }`}
               >
                 <div className="flex items-center gap-2 text-xs font-bold mb-1">
                   <FaBullhorn className="text-blue-600" />
                   <span>সাধারণ নোটিশ</span>
                 </div>
-                <p className="text-[11px] text-slate-500 truncate">ক্লাস রুটিন ও জরুরি তথ্য</p>
+                <p className="text-[11px] text-slate-500 truncate">
+                  ক্লাস রুটিন ও জরুরি তথ্য
+                </p>
               </button>
 
               <button
                 type="button"
-                onClick={() => handleApplyTemplate('holiday')}
+                onClick={() => handleApplyTemplate("holiday")}
                 className={`p-3 rounded-2xl border text-left transition cursor-pointer ${
-                  broadcastType === 'holiday'
-                    ? 'border-[#0F2C59] bg-blue-50/70 text-[#0F2C59] font-bold'
-                    : 'border-slate-200 hover:border-slate-300 bg-white text-slate-700'
+                  broadcastType === "holiday"
+                    ? "border-[#0F2C59] bg-blue-50/70 text-[#0F2C59] font-bold"
+                    : "border-slate-200 hover:border-slate-300 bg-white text-slate-700"
                 }`}
               >
                 <div className="flex items-center gap-2 text-xs font-bold mb-1">
                   <FaClock className="text-amber-600" />
                   <span>ছুটির ঘোষণা</span>
                 </div>
-                <p className="text-[11px] text-slate-500 truncate">সরকারি ও বিশেষ ছুটি</p>
+                <p className="text-[11px] text-slate-500 truncate">
+                  সরকারি ও বিশেষ ছুটি
+                </p>
               </button>
 
               <button
                 type="button"
-                onClick={() => handleApplyTemplate('meeting')}
+                onClick={() => handleApplyTemplate("meeting")}
                 className={`p-3 rounded-2xl border text-left transition cursor-pointer ${
-                  broadcastType === 'meeting'
-                    ? 'border-[#0F2C59] bg-blue-50/70 text-[#0F2C59] font-bold'
-                    : 'border-slate-200 hover:border-slate-300 bg-white text-slate-700'
+                  broadcastType === "meeting"
+                    ? "border-[#0F2C59] bg-blue-50/70 text-[#0F2C59] font-bold"
+                    : "border-slate-200 hover:border-slate-300 bg-white text-slate-700"
                 }`}
               >
                 <div className="flex items-center gap-2 text-xs font-bold mb-1">
                   <FaUsers className="text-emerald-600" />
                   <span>অভিভাবক সভা</span>
                 </div>
-                <p className="text-[11px] text-slate-500 truncate">মিটিং ও প্রগ্রেস কার্ড</p>
+                <p className="text-[11px] text-slate-500 truncate">
+                  মিটিং ও প্রগ্রেস কার্ড
+                </p>
               </button>
 
               <button
                 type="button"
-                onClick={() => handleApplyTemplate('modeltest')}
+                onClick={() => handleApplyTemplate("modeltest")}
                 className={`p-3 rounded-2xl border text-left transition cursor-pointer ${
-                  broadcastType === 'modeltest'
-                    ? 'border-[#0F2C59] bg-blue-50/70 text-[#0F2C59] font-bold'
-                    : 'border-slate-200 hover:border-slate-300 bg-white text-slate-700'
+                  broadcastType === "modeltest"
+                    ? "border-[#0F2C59] bg-blue-50/70 text-[#0F2C59] font-bold"
+                    : "border-slate-200 hover:border-slate-300 bg-white text-slate-700"
                 }`}
               >
                 <div className="flex items-center gap-2 text-xs font-bold mb-1">
                   <FaGraduationCap className="text-[#C8102E]" />
                   <span>মডেল টেস্ট নোটিশ</span>
                 </div>
-                <p className="text-[11px] text-slate-500 truncate">পরীক্ষা গ্রহণ ও সিলেবাস</p>
+                <p className="text-[11px] text-slate-500 truncate">
+                  পরীক্ষা গ্রহণ ও সিলেবাস
+                </p>
               </button>
             </div>
           </div>
@@ -591,11 +627,16 @@ export default function AdminSmsManager() {
           {/* Message Textarea */}
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs font-bold text-slate-700">
-              <label htmlFor="broadcast-message-area">এসএমএস বার্তা লিখুন (বাংলা / ইংরেজি):</label>
+              <label htmlFor="broadcast-message-area">
+                এসএমএস বার্তা লিখুন (বাংলা / ইংরেজি):
+              </label>
               <div className="flex items-center gap-3 text-[11px] font-mono">
-                <span className="text-slate-500">{broadcastMessage.length} অক্ষর</span>
+                <span className="text-slate-500">
+                  {broadcastMessage.length} অক্ষর
+                </span>
                 <span className="text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200 font-bold">
-                  {broadcastSmsInfo.count}টি SMS ({broadcastSmsInfo.isUnicode ? 'বাংলা' : 'ইংরেজি'})
+                  {broadcastSmsInfo.count}টি SMS (
+                  {broadcastSmsInfo.isUnicode ? "বাংলা" : "ইংরেজি"})
                 </span>
               </div>
             </div>
@@ -611,7 +652,10 @@ export default function AdminSmsManager() {
 
           {/* Optional Extra Mobile Numbers */}
           <div>
-            <label htmlFor="extra-numbers-input" className="block text-xs font-bold text-slate-700 mb-1.5">
+            <label
+              htmlFor="extra-numbers-input"
+              className="block text-xs font-bold text-slate-700 mb-1.5"
+            >
               অতিরিক্ত মোবাইল নম্বর যোগ করুন (ঐচ্ছিক, কমা দিয়ে একাধিক দিন):
             </label>
             <input
@@ -628,7 +672,9 @@ export default function AdminSmsManager() {
           <div className="flex items-center justify-between pt-4 border-t border-slate-100">
             <div className="text-xs text-slate-500 flex items-center gap-1.5">
               <FaCircleInfo className="text-blue-500" />
-              <span>BulkSMSBD গেটওয়ের মাধ্যমে একযোগে সকল প্রাপকের কাছে পৌঁছে যাবে।</span>
+              <span>
+                BulkSMSBD গেটওয়ের মাধ্যমে একযোগে সকল প্রাপকের কাছে পৌঁছে যাবে।
+              </span>
             </div>
 
             <button
@@ -654,21 +700,27 @@ export default function AdminSmsManager() {
       )}
 
       {/* TAB 2: Direct Quick SMS */}
-      {activeSubTab === 'direct' && (
+      {activeSubTab === "direct" && (
         <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6">
           <div className="pb-4 border-b border-slate-100">
             <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
-              <FaMobileScreenButton className="text-emerald-600" /> তাৎক্ষণিক সরাসরি কাস্টম এসএমএস
+              <FaMobileScreenButton className="text-emerald-600" /> তাৎক্ষণিক
+              সরাসরি কাস্টম এসএমএস
             </h2>
             <p className="text-xs text-slate-500">
-              যেকোনো এক বা একাধিক নির্দিষ্ট মোবাইল নম্বরে সরাসরি কাস্টম বার্তা পাঠান।
+              যেকোনো এক বা একাধিক নির্দিষ্ট মোবাইল নম্বরে সরাসরি কাস্টম বার্তা
+              পাঠান।
             </p>
           </div>
 
           <div className="space-y-4">
             <div>
-              <label htmlFor="direct-numbers-area" className="block text-xs font-bold text-slate-700 mb-1.5">
-                প্রাপকের মোবাইল নম্বর (কমা বা নতুন লাইন দিয়ে একাধিক নম্বর দিতে পারেন) *
+              <label
+                htmlFor="direct-numbers-area"
+                className="block text-xs font-bold text-slate-700 mb-1.5"
+              >
+                প্রাপকের মোবাইল নম্বর (কমা বা নতুন লাইন দিয়ে একাধিক নম্বর দিতে
+                পারেন) *
               </label>
               <textarea
                 id="direct-numbers-area"
@@ -684,9 +736,12 @@ export default function AdminSmsManager() {
               <div className="flex items-center justify-between text-xs font-bold text-slate-700">
                 <label htmlFor="direct-message-area">মেসেজ টেক্সট *</label>
                 <div className="flex items-center gap-3 text-[11px] font-mono">
-                  <span className="text-slate-500">{directMessage.length} অক্ষর</span>
+                  <span className="text-slate-500">
+                    {directMessage.length} অক্ষর
+                  </span>
                   <span className="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 font-bold">
-                    {directSmsInfo.count}টি SMS ({directSmsInfo.isUnicode ? 'বাংলা' : 'ইংরেজি'})
+                    {directSmsInfo.count}টি SMS (
+                    {directSmsInfo.isUnicode ? "বাংলা" : "ইংরেজি"})
                   </span>
                 </div>
               </div>
@@ -704,7 +759,11 @@ export default function AdminSmsManager() {
               <button
                 type="button"
                 onClick={handleSendDirect}
-                disabled={sendingDirect || !directNumbers.trim() || !directMessage.trim()}
+                disabled={
+                  sendingDirect ||
+                  !directNumbers.trim() ||
+                  !directMessage.trim()
+                }
                 className="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md transition disabled:opacity-50 cursor-pointer"
               >
                 {sendingDirect ? (
@@ -725,20 +784,27 @@ export default function AdminSmsManager() {
       )}
 
       {/* TAB 3: Monthly Fee Reminder Hub */}
-      {activeSubTab === 'fee' && (
+      {activeSubTab === "fee" && (
         <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6">
           <div className="pb-4 border-b border-slate-100">
             <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
-              <FaFileInvoiceDollar className="text-amber-500" /> মাসিক ফি বকেয়া রিমাইন্ডার সেন্টার
+              <FaFileInvoiceDollar className="text-amber-500" /> মাসিক ফি বকেয়া
+              রিমাইন্ডার সেন্টার
             </h2>
             <p className="text-xs text-slate-500">
-              মাসিক টিউশন ফি ও কোচিং বকেয়া ফি সংগ্রহের জন্য এক ক্লিকে সংশ্লিষ্ট শ্রেণির সকল অভিভাবককে নোটিফিকেশন পাঠান।
+              মাসিক টিউশন ফি ও কোচিং বকেয়া ফি সংগ্রহের জন্য এক ক্লিকে সংশ্লিষ্ট
+              শ্রেণির সকল অভিভাবককে নোটিফিকেশন পাঠান।
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
             <div>
-              <label htmlFor="fee-class-select" className="block text-xs font-bold text-slate-700 mb-1.5">শ্রেণি নির্বাচন:</label>
+              <label
+                htmlFor="fee-class-select"
+                className="block text-xs font-bold text-slate-700 mb-1.5"
+              >
+                শ্রেণি নির্বাচন:
+              </label>
               <select
                 id="fee-class-select"
                 aria-label="ফি রিমাইন্ডারের শ্রেণি নির্বাচন করুন"
@@ -756,7 +822,12 @@ export default function AdminSmsManager() {
             </div>
 
             <div>
-              <label htmlFor="fee-month-input" className="block text-xs font-bold text-slate-700 mb-1.5">মাসের নাম:</label>
+              <label
+                htmlFor="fee-month-input"
+                className="block text-xs font-bold text-slate-700 mb-1.5"
+              >
+                মাসের নাম:
+              </label>
               <input
                 id="fee-month-input"
                 type="text"
@@ -768,7 +839,12 @@ export default function AdminSmsManager() {
             </div>
 
             <div>
-              <label htmlFor="fee-due-date-input" className="block text-xs font-bold text-slate-700 mb-1.5">পরিশোধের শেষ তারিখ:</label>
+              <label
+                htmlFor="fee-due-date-input"
+                className="block text-xs font-bold text-slate-700 mb-1.5"
+              >
+                পরিশোধের শেষ তারিখ:
+              </label>
               <input
                 id="fee-due-date-input"
                 type="text"
@@ -780,7 +856,12 @@ export default function AdminSmsManager() {
             </div>
 
             <div>
-              <label htmlFor="fee-amount-input" className="block text-xs font-bold text-slate-700 mb-1.5">টাকার পরিমাণ (ঐচ্ছিক):</label>
+              <label
+                htmlFor="fee-amount-input"
+                className="block text-xs font-bold text-slate-700 mb-1.5"
+              >
+                টাকার পরিমাণ (ঐচ্ছিক):
+              </label>
               <input
                 id="fee-amount-input"
                 type="text"
@@ -794,9 +875,13 @@ export default function AdminSmsManager() {
 
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-xs font-bold text-slate-700">
-              <label htmlFor="fee-custom-message-area">রিমাইন্ডার বার্তার প্রিভিউ (প্রয়োজনে এডিট করতে পারেন):</label>
+              <label htmlFor="fee-custom-message-area">
+                রিমাইন্ডার বার্তার প্রিভিউ (প্রয়োজনে এডিট করতে পারেন):
+              </label>
               <div className="flex items-center gap-3 text-[11px] font-mono">
-                <span className="text-slate-500">{feeCustomMessage.length} অক্ষর</span>
+                <span className="text-slate-500">
+                  {feeCustomMessage.length} অক্ষর
+                </span>
                 <span className="text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 font-bold">
                   {feeSmsInfo.count}টি SMS
                 </span>
@@ -826,7 +911,10 @@ export default function AdminSmsManager() {
               ) : (
                 <>
                   <FaFileInvoiceDollar className="w-4 h-4" />
-                  <span>{toBengaliClass(parseInt(feeClass, 10))} শ্রেণিতে ফি রিমাইন্ডার পাঠান</span>
+                  <span>
+                    {toBengaliClass(parseInt(feeClass, 10))} শ্রেণিতে ফি
+                    রিমাইন্ডার পাঠান
+                  </span>
                 </>
               )}
             </button>
@@ -835,15 +923,17 @@ export default function AdminSmsManager() {
       )}
 
       {/* TAB 4: Delivery History & Logs */}
-      {activeSubTab === 'logs' && (
+      {activeSubTab === "logs" && (
         <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6">
           <div className="flex items-center justify-between pb-4 border-b border-slate-100">
             <div>
               <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
-                <FaListUl className="text-purple-600" /> এসএমএস ডেলিভারি লগ ও হিস্ট্রি
+                <FaListUl className="text-purple-600" /> এসএমএস ডেলিভারি লগ ও
+                হিস্ট্রি
               </h2>
               <p className="text-xs text-slate-500">
-                সম্প্রতি প্রেরিত সকল এসএমএস এর ডেলিভারি স্টেটাস ও বিস্তারিত হিস্ট্রি।
+                সম্প্রতি প্রেরিত সকল এসএমএস এর ডেলিভারি স্টেটাস ও বিস্তারিত
+                হিস্ট্রি।
               </p>
             </div>
 
@@ -854,7 +944,7 @@ export default function AdminSmsManager() {
                 disabled={loadingLogs}
                 className="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 flex items-center gap-1.5 transition cursor-pointer"
               >
-                <FaRotate className={loadingLogs ? 'animate-spin' : ''} />
+                <FaRotate className={loadingLogs ? "animate-spin" : ""} />
                 <span>রিফ্রেশ</span>
               </button>
 
@@ -874,7 +964,9 @@ export default function AdminSmsManager() {
           {logs.length === 0 ? (
             <div className="text-center py-12 text-slate-400 space-y-2">
               <FaMobileScreenButton className="w-10 h-10 mx-auto opacity-30" />
-              <p className="text-sm font-semibold">এখনো কোনো এসএমএস পাঠানো হয়নি</p>
+              <p className="text-sm font-semibold">
+                এখনো কোনো এসএমএস পাঠানো হয়নি
+              </p>
             </div>
           ) : (
             <div className="overflow-x-auto rounded-2xl border border-slate-100">
@@ -890,9 +982,12 @@ export default function AdminSmsManager() {
                 </thead>
                 <tbody className="divide-y divide-slate-100 font-medium">
                   {logs.map((log) => (
-                    <tr key={log.id} className="hover:bg-slate-50/70 transition">
+                    <tr
+                      key={log.id}
+                      className="hover:bg-slate-50/70 transition"
+                    >
                       <td className="py-3 px-4 font-mono text-slate-500 whitespace-nowrap">
-                        {new Date(log.timestamp).toLocaleString('bn-BD')}
+                        {new Date(log.timestamp).toLocaleString("bn-BD")}
                       </td>
                       <td className="py-3 px-4">
                         <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-700 uppercase">
@@ -902,21 +997,25 @@ export default function AdminSmsManager() {
                       <td className="py-3 px-4 font-mono font-bold text-slate-800">
                         {log.recipientCount}টি নম্বর
                       </td>
-                      <td className="py-3 px-4 max-w-xs truncate text-slate-700" title={log.message}>
+                      <td
+                        className="py-3 px-4 max-w-xs truncate text-slate-700"
+                        title={log.message}
+                      >
                         {log.message}
                       </td>
                       <td className="py-3 px-4">
-                        {log.status === 'SENT' ? (
+                        {log.status === "SENT" ? (
                           <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                             <FaCircleCheck className="w-2.5 h-2.5" /> সফল
                           </span>
-                        ) : log.status === 'MOCK_SENT' ? (
+                        ) : log.status === "MOCK_SENT" ? (
                           <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
                             <FaCircleInfo className="w-2.5 h-2.5" /> সিমুলেশন
                           </span>
                         ) : (
                           <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
-                            <FaCircleExclamation className="w-2.5 h-2.5" /> ব্যর্থ
+                            <FaCircleExclamation className="w-2.5 h-2.5" />{" "}
+                            ব্যর্থ
                           </span>
                         )}
                       </td>
@@ -930,44 +1029,94 @@ export default function AdminSmsManager() {
       )}
 
       {/* TAB 5: Gateway Settings & Test */}
-      {activeSubTab === 'settings' && (
+      {activeSubTab === "settings" && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Info: Gateway Details (7 cols) */}
           <div className="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6">
             <div className="pb-4 border-b border-slate-100">
               <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
-                <FaGear className="text-slate-700" /> BulkSMSBD গেটওয়ে কনফিগারেশন
+                <FaGear className="text-slate-700" /> BulkSMSBD গেটওয়ে
+                কনফিগারেশন
               </h2>
               <p className="text-xs text-slate-500">
-                https://bulksmsbd.net থেকে প্রাপ্ত API Credentials কীভাবে সেট করবেন।
+                https://bulksmsbd.net থেকে প্রাপ্ত API Credentials কীভাবে সেট
+                করবেন।
               </p>
             </div>
 
             <div className="space-y-4">
               <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2">
-                <span className="text-xs font-bold text-slate-700">বর্তমান সেটআপ ফাইল:</span>
+                <span className="text-xs font-bold text-slate-700">
+                  বর্তমান সেটআপ ফাইল:
+                </span>
                 <p className="text-xs text-slate-600 font-mono bg-white p-2 rounded-lg border border-slate-200">
                   d:\MY-PROJECT\Shikkha Nova\.env
                 </p>
                 <div className="text-[11px] text-slate-500 space-y-1 pt-1">
-                  <p>• <span className="font-bold text-slate-700">BULKSMSBD_API_KEY</span>: আপনার BulkSMSBD ড্যাশবোর্ডের API Key</p>
-                  <p>• <span className="font-bold text-slate-700">BULKSMSBD_SENDER_ID</span>: আপনার অনুমোদিত Sender ID (যেমন: 8809617618999 বা ShikkhaNova)</p>
-                  <p>• <span className="font-bold text-slate-700">BULKSMSBD_API_URL</span>: http://bulksmsbd.net/api/smsapi</p>
+                  <p>
+                    •{" "}
+                    <span className="font-bold text-slate-700">
+                      BULKSMSBD_API_KEY
+                    </span>
+                    : আপনার BulkSMSBD ড্যাশবোর্ডের API Key
+                  </p>
+                  <p>
+                    •{" "}
+                    <span className="font-bold text-slate-700">
+                      BULKSMSBD_SENDER_ID
+                    </span>
+                    : আপনার অনুমোদিত Sender ID (যেমন: 8809617618999 বা
+                    shikkhanova)
+                  </p>
+                  <p>
+                    •{" "}
+                    <span className="font-bold text-slate-700">
+                      BULKSMSBD_API_URL
+                    </span>
+                    : http://bulksmsbd.net/api/smsapi
+                  </p>
                 </div>
               </div>
 
               <div className="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/70 text-amber-900 space-y-2">
                 <div className="flex items-center gap-2 font-bold text-xs">
                   <FaCircleInfo className="text-amber-600" />
-                  <span>কীভাবে BulkSMSBD থেকে API সেটআপ ও আইপি হোয়াইটলিস্ট করবেন?</span>
+                  <span>
+                    কীভাবে BulkSMSBD থেকে API সেটআপ ও আইপি হোয়াইটলিস্ট করবেন?
+                  </span>
                 </div>
                 <ol className="text-xs space-y-1.5 list-decimal list-inside text-amber-800">
-                  <li><a href="https://bulksmsbd.net" target="_blank" rel="noopener noreferrer" className="underline font-bold">bulksmsbd.net</a> এ লগইন করুন।</li>
-                  <li>ড্যাশবোর্ডের <strong>Developer API</strong> অথবা <strong>API Settings / IP Whitelist</strong> এ যান।</li>
                   <li>
-                    নিরাপত্তার কারণে BulkSMSBD শুধুমাত্র হোয়াইটলিস্ট করা আইপি থেকে এসএমএস অ্যাপ্রুভ করে। আপনার বর্তমান পাবলিক আইপি <strong className="font-mono bg-white px-1.5 py-0.5 rounded border border-amber-300">103.167.15.9</strong> সেখানে যুক্ত করুন।
+                    <a
+                      href="https://bulksmsbd.net"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline font-bold"
+                    >
+                      bulksmsbd.net
+                    </a>{" "}
+                    এ লগইন করুন।
                   </li>
-                  <li>সেখান থেকে আপনার <strong>API Key</strong> এবং <strong>Sender ID</strong> কপি করে আপনার <code className="bg-white/80 px-1 py-0.5 rounded">.env</code> ফাইলে বসিয়ে নিন।</li>
+                  <li>
+                    ড্যাশবোর্ডের <strong>Developer API</strong> অথবা{" "}
+                    <strong>API Settings / IP Whitelist</strong> এ যান।
+                  </li>
+                  <li>
+                    নিরাপত্তার কারণে BulkSMSBD শুধুমাত্র হোয়াইটলিস্ট করা আইপি
+                    থেকে এসএমএস অ্যাপ্রুভ করে। আপনার বর্তমান পাবলিক আইপি{" "}
+                    <strong className="font-mono bg-white px-1.5 py-0.5 rounded border border-amber-300">
+                      103.167.15.9
+                    </strong>{" "}
+                    সেখানে যুক্ত করুন।
+                  </li>
+                  <li>
+                    সেখান থেকে আপনার <strong>API Key</strong> এবং{" "}
+                    <strong>Sender ID</strong> কপি করে আপনার{" "}
+                    <code className="bg-white/80 px-1 py-0.5 rounded">
+                      .env
+                    </code>{" "}
+                    ফাইলে বসিয়ে নিন।
+                  </li>
                 </ol>
               </div>
 
@@ -990,13 +1139,17 @@ export default function AdminSmsManager() {
                 <FaPaperPlane className="text-[#C8102E]" /> টেস্ট এসএমএস পাঠান
               </h3>
               <p className="text-xs text-slate-500">
-                সরাসরি আপনার ব্যক্তিগত নম্বরে একটি টেস্ট এসএমএস পাঠিয়ে সংযোগ যাচাই করুন।
+                সরাসরি আপনার ব্যক্তিগত নম্বরে একটি টেস্ট এসএমএস পাঠিয়ে সংযোগ
+                যাচাই করুন।
               </p>
             </div>
 
             <div className="space-y-3">
               <div>
-                <label htmlFor="test-phone-input" className="block text-xs font-bold text-slate-700 mb-1">
+                <label
+                  htmlFor="test-phone-input"
+                  className="block text-xs font-bold text-slate-700 mb-1"
+                >
                   আপনার মোবাইল নম্বর:
                 </label>
                 <input
@@ -1010,7 +1163,10 @@ export default function AdminSmsManager() {
               </div>
 
               <div>
-                <label htmlFor="test-message-area" className="block text-xs font-bold text-slate-700 mb-1">
+                <label
+                  htmlFor="test-message-area"
+                  className="block text-xs font-bold text-slate-700 mb-1"
+                >
                   টেস্ট বার্তা:
                 </label>
                 <textarea
@@ -1025,7 +1181,9 @@ export default function AdminSmsManager() {
               <button
                 type="button"
                 onClick={handleSendTest}
-                disabled={sendingTest || !testNumber.trim() || !testMessage.trim()}
+                disabled={
+                  sendingTest || !testNumber.trim() || !testMessage.trim()
+                }
                 className="w-full py-2.5 rounded-xl bg-[#C8102E] hover:bg-[#A60D26] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-xs transition disabled:opacity-50 cursor-pointer"
               >
                 {sendingTest ? (
@@ -1047,4 +1205,3 @@ export default function AdminSmsManager() {
     </div>
   );
 }
-

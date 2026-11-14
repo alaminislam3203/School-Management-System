@@ -1447,7 +1447,7 @@ export default function AdminQuizManager() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 mb-2">
                   <span className="text-xs font-black text-slate-800 flex items-center gap-1.5">
                     <span>
-                      🎓 {toBengaliClass(selectedClass)} শ্রেণির বিভাগ নির্বাচন:
+                       {toBengaliClass(selectedClass)} শ্রেণির বিভাগ নির্বাচন:
                     </span>
                     <span className="text-[10px] bg-red-50 text-[#C8102E] font-bold px-2 py-0.5 rounded-full border border-red-200">
                       বিভাগভিত্তিক MCQ ম্যানেজমেন্ট
@@ -2517,7 +2517,7 @@ export default function AdminQuizManager() {
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-black text-slate-800">
-                        🎓 {toBengaliClass(cls)} শ্রেণি
+                         {toBengaliClass(cls)} শ্রেণি
                       </span>
                       {coverUrl && (
                         <button

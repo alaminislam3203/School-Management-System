@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useSession } from 'next-auth/react';
-import { confirmSignOut } from '@/lib/logout';
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useSession } from "next-auth/react";
+import { confirmSignOut } from "@/lib/logout";
 import {
   FaHouse,
   FaMagnifyingGlass,
@@ -29,8 +29,8 @@ import {
   FaGem,
   FaGift,
   FaTrophy,
-} from 'react-icons/fa6';
-import { HiSparkles } from 'react-icons/hi2';
+} from "react-icons/fa6";
+import { HiSparkles } from "react-icons/hi2";
 
 export default function MobileBottomNav() {
   const pathname = usePathname();
@@ -50,35 +50,35 @@ export default function MobileBottomNav() {
   // Lock body scroll when full-height menu is open
   useEffect(() => {
     if (isMenuOpen) {
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = "unset";
     }
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = "unset";
     };
   }, [isMenuOpen]);
 
   // If in admin panel, do not render public mobile nav
-  if (pathname?.startsWith('/admin')) {
+  if (pathname?.startsWith("/admin")) {
     return null;
   }
 
   const handleOpenSearch = (e: React.MouseEvent) => {
     e.preventDefault();
-    window.dispatchEvent(new CustomEvent('open-mobile-search'));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.dispatchEvent(new CustomEvent("open-mobile-search"));
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const isHomeActive = pathname === '/';
-  const isResultActive = pathname.startsWith('/results');
-  const isQuizActive = pathname.startsWith('/quiz');
+  const isHomeActive = pathname === "/";
+  const isResultActive = pathname.startsWith("/results");
+  const isQuizActive = pathname.startsWith("/quiz");
   const isProfileActive =
-    pathname === '/account' ||
-    pathname === '/login' ||
-    pathname === '/profile' ||
-    pathname === '/register' ||
-    pathname.startsWith('/admin');
+    pathname === "/account" ||
+    pathname === "/login" ||
+    pathname === "/profile" ||
+    pathname === "/register" ||
+    pathname.startsWith("/admin");
 
   return (
     <>
@@ -97,7 +97,7 @@ export default function MobileBottomNav() {
               href="/results"
               aria-label="কোচিং পরীক্ষার রেজাল্ট ও মার্কশিট"
               className={`w-14 h-14 rounded-full bg-gradient-to-tr from-[#9B0D23] via-[#C8102E] to-[#E5254A] text-white flex items-center justify-center border-4 border-white shadow-[0_8px_20px_rgba(200,16,46,0.38)] active:scale-95 hover:scale-105 transition-all duration-200 ${
-                isResultActive ? 'ring-2 ring-[#C8102E] ring-offset-2' : ''
+                isResultActive ? "ring-2 ring-[#C8102E] ring-offset-2" : ""
               }`}
             >
               <FaAward className="w-6 h-6 drop-shadow-xs" />
@@ -107,26 +107,29 @@ export default function MobileBottomNav() {
           {/* Nav Container with rounded-t-3xl and 5 Slots in Bangla */}
           <div className="bg-white/95 backdrop-blur-xl border-t border-slate-200/90 rounded-t-[26px] shadow-[0_-8px_30px_rgba(0,0,0,0.08)] px-2 pt-2.5 pb-[calc(env(safe-area-inset-bottom)+8px)]">
             <div className="grid grid-cols-5 items-end text-center">
-              
               {/* 1. হোম (Home) Slot */}
               <Link
                 href="/"
                 className={`flex flex-col items-center justify-center py-1 group transition-all duration-150 ${
-                  isHomeActive ? 'text-[#C8102E]' : 'text-slate-500 hover:text-slate-800'
+                  isHomeActive
+                    ? "text-[#C8102E]"
+                    : "text-slate-500 hover:text-slate-800"
                 }`}
               >
                 <div
                   className={`w-9 h-7 flex items-center justify-center transition-transform ${
-                    isHomeActive ? 'scale-110' : 'group-hover:scale-105'
+                    isHomeActive ? "scale-110" : "group-hover:scale-105"
                   }`}
                 >
                   <FaHouse
-                    className={`w-5 h-5 ${isHomeActive ? 'text-[#C8102E]' : 'text-slate-500'}`}
+                    className={`w-5 h-5 ${isHomeActive ? "text-[#C8102E]" : "text-slate-500"}`}
                   />
                 </div>
                 <span
                   className={`text-[11px] tracking-tight mt-0.5 leading-tight ${
-                    isHomeActive ? 'font-black text-[#C8102E]' : 'font-medium text-slate-500'
+                    isHomeActive
+                      ? "font-black text-[#C8102E]"
+                      : "font-medium text-slate-500"
                   }`}
                 >
                   হোম
@@ -153,13 +156,17 @@ export default function MobileBottomNav() {
               <Link
                 href="/results"
                 className={`flex flex-col items-center justify-end group transition-all duration-150 ${
-                  isResultActive ? 'text-[#C8102E]' : 'text-slate-600 hover:text-[#C8102E]'
+                  isResultActive
+                    ? "text-[#C8102E]"
+                    : "text-slate-600 hover:text-[#C8102E]"
                 }`}
               >
                 <div className="h-7 w-full pointer-events-none" />
                 <span
                   className={`text-[11px] tracking-tight mt-0.5 leading-tight ${
-                    isResultActive ? 'font-black text-[#C8102E]' : 'font-bold text-slate-600'
+                    isResultActive
+                      ? "font-black text-[#C8102E]"
+                      : "font-bold text-slate-600"
                   }`}
                 >
                   রেজাল্ট
@@ -170,25 +177,29 @@ export default function MobileBottomNav() {
               <Link
                 href="/quiz"
                 className={`flex flex-col items-center justify-center py-1 group transition-all duration-150 ${
-                  isQuizActive ? 'text-[#C8102E]' : 'text-slate-500 hover:text-slate-800'
+                  isQuizActive
+                    ? "text-[#C8102E]"
+                    : "text-slate-500 hover:text-slate-800"
                 }`}
               >
                 <div
                   className={`w-9 h-7 flex items-center justify-center transition-transform ${
-                    isQuizActive ? 'scale-110' : 'group-hover:scale-105'
+                    isQuizActive ? "scale-110" : "group-hover:scale-105"
                   }`}
                 >
                   <FaBookOpen
                     className={`w-5 h-5 ${
                       isQuizActive
-                        ? 'text-[#C8102E]'
-                        : 'text-slate-500 group-hover:text-[#C8102E]'
+                        ? "text-[#C8102E]"
+                        : "text-slate-500 group-hover:text-[#C8102E]"
                     }`}
                   />
                 </div>
                 <span
                   className={`text-[11px] tracking-tight mt-0.5 leading-tight ${
-                    isQuizActive ? 'font-black text-[#C8102E]' : 'font-medium text-slate-500'
+                    isQuizActive
+                      ? "font-black text-[#C8102E]"
+                      : "font-medium text-slate-500"
                   }`}
                 >
                   মডেল টেস্ট
@@ -202,12 +213,16 @@ export default function MobileBottomNav() {
                   onClick={() => setIsMenuOpen(true)}
                   aria-label="অ্যাকাউন্ট মেনু খুলুন"
                   className={`flex flex-col items-center justify-center py-1 group transition-all duration-150 ${
-                    isMenuOpen || isProfileActive ? 'text-[#C8102E]' : 'text-slate-600 hover:text-slate-900'
+                    isMenuOpen || isProfileActive
+                      ? "text-[#C8102E]"
+                      : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   <div
                     className={`w-9 h-7 flex items-center justify-center transition-transform ${
-                      isMenuOpen || isProfileActive ? 'scale-110' : 'group-hover:scale-105'
+                      isMenuOpen || isProfileActive
+                        ? "scale-110"
+                        : "group-hover:scale-105"
                     }`}
                   >
                     {/* User Avatar with Bottom-Right Menu Hamburger Badge */}
@@ -216,12 +231,14 @@ export default function MobileBottomNav() {
                         {session?.user?.image ? (
                           <img
                             src={session.user.image}
-                            alt={session?.user?.name || 'User'}
+                            alt={session?.user?.name || "User"}
                             className="w-full h-full object-cover"
                           />
                         ) : (
                           <span className="text-[11px] font-black text-white">
-                            {session?.user?.name ? session.user.name.charAt(0) : '🎓'}
+                            {session?.user?.name
+                              ? session.user.name.charAt(0)
+                              : "🎓"}
                           </span>
                         )}
                       </div>
@@ -233,7 +250,9 @@ export default function MobileBottomNav() {
                   </div>
                   <span
                     className={`text-[11px] tracking-tight mt-0.5 leading-tight ${
-                      isMenuOpen || isProfileActive ? 'font-black text-[#C8102E]' : 'font-medium text-slate-600'
+                      isMenuOpen || isProfileActive
+                        ? "font-black text-[#C8102E]"
+                        : "font-medium text-slate-600"
                     }`}
                   >
                     মেনু
@@ -243,30 +262,33 @@ export default function MobileBottomNav() {
                 <Link
                   href="/login"
                   className={`flex flex-col items-center justify-center py-1 group transition-all duration-150 ${
-                    isProfileActive ? 'text-[#C8102E]' : 'text-slate-500 hover:text-slate-800'
+                    isProfileActive
+                      ? "text-[#C8102E]"
+                      : "text-slate-500 hover:text-slate-800"
                   }`}
                 >
                   <div
                     className={`w-9 h-7 flex items-center justify-center transition-transform ${
-                      isProfileActive ? 'scale-110' : 'group-hover:scale-105'
+                      isProfileActive ? "scale-110" : "group-hover:scale-105"
                     }`}
                   >
                     <FaUser
                       className={`w-5 h-5 ${
-                        isProfileActive ? 'text-[#C8102E]' : 'text-slate-500'
+                        isProfileActive ? "text-[#C8102E]" : "text-slate-500"
                       }`}
                     />
                   </div>
                   <span
                     className={`text-[11px] tracking-tight mt-0.5 leading-tight ${
-                      isProfileActive ? 'font-black text-[#C8102E]' : 'font-medium text-slate-500'
+                      isProfileActive
+                        ? "font-black text-[#C8102E]"
+                        : "font-medium text-slate-500"
                     }`}
                   >
                     লগইন
                   </span>
                 </Link>
               )}
-
             </div>
           </div>
         </div>
@@ -278,7 +300,7 @@ export default function MobileBottomNav() {
       {session?.user && (
         <div
           className={`fixed inset-0 z-50 lg:hidden transition-visibility duration-300 ${
-            isMenuOpen ? 'visible' : 'invisible pointer-events-none delay-300'
+            isMenuOpen ? "visible" : "invisible pointer-events-none delay-300"
           }`}
           aria-hidden={!isMenuOpen}
         >
@@ -286,14 +308,16 @@ export default function MobileBottomNav() {
           <div
             onClick={() => setIsMenuOpen(false)}
             className={`fixed inset-0 bg-slate-950/50 backdrop-blur-xs transition-opacity duration-300 ease-out ${
-              isMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+              isMenuOpen
+                ? "opacity-100 pointer-events-auto"
+                : "opacity-0 pointer-events-none"
             }`}
           />
 
           {/* Side Menu Drawer (Smooth Slide-In From Right) */}
           <aside
             className={`fixed top-0 right-0 bottom-0 w-full max-w-[320px] sm:max-w-[360px] bg-slate-100 shadow-2xl flex flex-col z-[51] transition-transform duration-300 ease-out transform border-l border-slate-200/90 ${
-              isMenuOpen ? 'translate-x-0' : 'translate-x-full'
+              isMenuOpen ? "translate-x-0" : "translate-x-full"
             }`}
             role="dialog"
             aria-label="অ্যাকাউন্ট মেনু"
@@ -305,8 +329,12 @@ export default function MobileBottomNav() {
                   <FaBars className="w-3.5 h-3.5" />
                 </div>
                 <div>
-                  <h2 className="text-base font-black text-[#0A1E3C] leading-tight">অ্যাকাউন্ট মেনু</h2>
-                  <p className="text-[10px] text-slate-500 font-medium">শিক্ষানোভা একাডেমি পোর্টাল</p>
+                  <h2 className="text-base font-black text-[#0A1E3C] leading-tight">
+                    অ্যাকাউন্ট মেনু
+                  </h2>
+                  <p className="text-[10px] text-slate-500 font-medium">
+                    শিক্ষানোভা একাডেমি পোর্টাল
+                  </p>
                 </div>
               </div>
 
@@ -322,11 +350,11 @@ export default function MobileBottomNav() {
 
             {/* 2. Scrollable Body Content */}
             <div className="flex-1 overflow-y-auto overscroll-contain p-4 space-y-4 pb-12">
-              
               {/* User Profile Card */}
               <div
                 style={{
-                  background: 'linear-gradient(135deg, #071426 0%, #0A1E3C 55%, #2A0B1E 100%)',
+                  background:
+                    "linear-gradient(135deg, #071426 0%, #0A1E3C 55%, #2A0B1E 100%)",
                 }}
                 className="rounded-2xl p-4 text-white shadow-md border-b-2 border-[#C8102E] relative overflow-hidden"
               >
@@ -336,12 +364,14 @@ export default function MobileBottomNav() {
                     {session?.user?.image ? (
                       <img
                         src={session.user.image}
-                        alt={session?.user?.name || 'User'}
+                        alt={session?.user?.name || "User"}
                         className="w-full h-full object-cover"
                       />
                     ) : (
                       <span className="text-2xl font-black text-white">
-                        {session?.user?.name ? session.user.name.charAt(0) : '🎓'}
+                        {session?.user?.name
+                          ? session.user.name.charAt(0)
+                          : "🎓"}
                       </span>
                     )}
                   </div>
@@ -353,10 +383,14 @@ export default function MobileBottomNav() {
                         {session?.user?.name}
                       </h3>
                       <span className="bg-[#C8102E] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shrink-0">
-                        {session?.user?.role === 'ADMIN' ? 'অ্যাডমিন' : 'শিক্ষার্থী'}
+                        {session?.user?.role === "ADMIN"
+                          ? "অ্যাডমিন"
+                          : "শিক্ষার্থী"}
                       </span>
                     </div>
-                    <p className="text-[11px] text-blue-200 truncate">{session?.user?.email}</p>
+                    <p className="text-[11px] text-blue-200 truncate">
+                      {session?.user?.email}
+                    </p>
                     <div className="flex items-center gap-1.5 text-[10px] text-slate-300">
                       {session?.user?.classGrade && (
                         <span className="bg-white/10 px-2 py-0.5 rounded font-bold border border-white/10">
@@ -383,7 +417,7 @@ export default function MobileBottomNav() {
                     <span>প্রোফাইল সেটিংস</span>
                   </Link>
 
-                  {session?.user?.role === 'ADMIN' && (
+                  {session?.user?.role === "ADMIN" && (
                     <Link
                       href="/admin"
                       onClick={() => setIsMenuOpen(false)}
@@ -416,7 +450,9 @@ export default function MobileBottomNav() {
                       <p className="text-xs font-bold text-slate-800 group-hover:text-[#C8102E] transition">
                         সংগৃহীত পিডিএফ শিট ও নোট
                       </p>
-                      <p className="text-[10px] text-slate-400">অনুমোদিত শিট ও ডাউনলোড লিঙ্ক</p>
+                      <p className="text-[10px] text-slate-400">
+                        অনুমোদিত শিট ও ডাউনলোড লিঙ্ক
+                      </p>
                     </div>
                   </div>
                   <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
@@ -435,13 +471,15 @@ export default function MobileBottomNav() {
                       <p className="text-xs font-bold text-slate-800 group-hover:text-[#C8102E] transition">
                         রেজাল্ট ও মার্কশিট
                       </p>
-                      <p className="text-[10px] text-slate-400">রোল নম্বর দিয়ে গ্রেড ও নম্বরপত্র</p>
+                      <p className="text-[10px] text-slate-400">
+                        রোল নম্বর দিয়ে গ্রেড ও নম্বরপত্র
+                      </p>
                     </div>
                   </div>
                   <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
                 </Link>
 
-                {session.user.role === 'ADMIN' && (
+                {session.user.role === "ADMIN" && (
                   <Link
                     href="/attendance"
                     onClick={() => setIsMenuOpen(false)}
@@ -455,7 +493,9 @@ export default function MobileBottomNav() {
                         <p className="text-xs font-bold text-slate-800 group-hover:text-[#C8102E] transition">
                           দৈনিক রোল হাজিরা (অ্যাডমিন)
                         </p>
-                        <p className="text-[10px] text-slate-400">তারিখ অনুযায়ী ক্লাসে উপস্থিতি গ্রহণ</p>
+                        <p className="text-[10px] text-slate-400">
+                          তারিখ অনুযায়ী ক্লাসে উপস্থিতি গ্রহণ
+                        </p>
                       </div>
                     </div>
                     <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
@@ -475,7 +515,9 @@ export default function MobileBottomNav() {
                       <p className="text-xs font-bold text-slate-800 group-hover:text-[#C8102E] transition">
                         কুইজ ও মডেল টেস্ট
                       </p>
-                      <p className="text-[10px] text-slate-400">ফ্রি ও পেইড স্পেশাল মডেল টেস্ট</p>
+                      <p className="text-[10px] text-slate-400">
+                        ফ্রি ও পেইড স্পেশাল মডেল টেস্ট
+                      </p>
                     </div>
                   </div>
                   <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
@@ -494,7 +536,9 @@ export default function MobileBottomNav() {
                       <p className="text-xs font-bold text-slate-800 group-hover:text-[#C8102E] transition">
                         কুইজ লিডারবোর্ড (মেধাতালিকা)
                       </p>
-                      <p className="text-[10px] text-slate-400">সেরা ফলাফল ও মেডেল তালিকা</p>
+                      <p className="text-[10px] text-slate-400">
+                        সেরা ফলাফল ও মেডেল তালিকা
+                      </p>
                     </div>
                   </div>
                   <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
@@ -513,7 +557,9 @@ export default function MobileBottomNav() {
                       <p className="text-xs font-bold text-slate-800 group-hover:text-[#C8102E] transition">
                         নতুন হ্যান্ডনোট ও সাজেশন শপ
                       </p>
-                      <p className="text-[10px] text-slate-400">বিকাশ/নগদ পেমেন্টে নোট কিনুন</p>
+                      <p className="text-[10px] text-slate-400">
+                        বিকাশ/নগদ পেমেন্টে নোট কিনুন
+                      </p>
                     </div>
                   </div>
                   <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
@@ -540,7 +586,9 @@ export default function MobileBottomNav() {
                       <p className="text-xs font-bold text-slate-800 group-hover:text-[#C8102E] transition">
                         আমার শিক্ষার্থী প্রোফাইল
                       </p>
-                      <p className="text-[10px] text-slate-400">ব্যক্তিগত ও একাডেমিক পরিচিতি</p>
+                      <p className="text-[10px] text-slate-400">
+                        ব্যক্তিগত ও একাডেমিক পরিচিতি
+                      </p>
                     </div>
                   </div>
                   <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
@@ -559,7 +607,9 @@ export default function MobileBottomNav() {
                       <p className="text-xs font-bold text-slate-800 group-hover:text-[#C8102E] transition">
                         ছবি ও তথ্য পরিবর্তন
                       </p>
-                      <p className="text-[10px] text-slate-400">নাম, মোবাইল নম্বর, শ্রেণি ও রোল এডিট</p>
+                      <p className="text-[10px] text-slate-400">
+                        নাম, মোবাইল নম্বর, শ্রেণি ও রোল এডিট
+                      </p>
                     </div>
                   </div>
                   <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
@@ -578,7 +628,9 @@ export default function MobileBottomNav() {
                       <p className="text-xs font-bold text-slate-800 group-hover:text-[#C8102E] transition">
                         পাসওয়ার্ড ও নিরাপত্তা
                       </p>
-                      <p className="text-[10px] text-slate-400">অ্যাকাউন্টের পাসওয়ার্ড পরিবর্তন করুন</p>
+                      <p className="text-[10px] text-slate-400">
+                        অ্যাকাউন্টের পাসওয়ার্ড পরিবর্তন করুন
+                      </p>
                     </div>
                   </div>
                   <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
@@ -648,8 +700,12 @@ export default function MobileBottomNav() {
                     <FaPhone className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-xs font-black text-emerald-950">কোচিং হেল্পলাইন</p>
-                    <p className="text-[11px] font-bold text-emerald-700">০১৭১২৫৯২৫১৯</p>
+                    <p className="text-xs font-black text-emerald-950">
+                      কোচিং হেল্পলাইন
+                    </p>
+                    <p className="text-[11px] font-bold text-emerald-700">
+                      ০১৭১২৫৯২৫১৯
+                    </p>
                   </div>
                 </div>
                 <a

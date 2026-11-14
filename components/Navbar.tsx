@@ -1144,10 +1144,10 @@ export default function Navbar() {
                       }`}
                     >
                       {session.user.role === "ADMIN"
-                        ? "👑 অ্যাডমিন"
+                        ? "অ্যাডমিন"
                         : session.user.role === "TEACHER"
-                          ? "👨‍🏫 শিক্ষক"
-                          : "🎓 শিক্ষার্থী"}
+                          ? "শিক্ষক"
+                          : "শিক্ষার্থী"}
                     </span>
                   )}
                 </div>

@@ -798,10 +798,16 @@ export default function AdminSmsManager() {
               <FaFileInvoiceDollar className="text-amber-500" /> মাসিক ফি বকেয়া
               রিমাইন্ডার সেন্টার
             </h2>
-            <p className="text-xs text-slate-500">
-              মাসিক টিউশন ফি ও কোচিং বকেয়া ফি সংগ্রহের জন্য এক ক্লিকে সংশ্লিষ্ট
-              শ্রেণির সকল অভিভাবককে নোটিফিকেশন পাঠান।
-            </p>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <p className="text-xs text-slate-500">
+                মাসিক টিউশন ফি ও কোচিং বকেয়া ফি সংগ্রহের জন্য এক ক্লিকে সংশ্লিষ্ট
+                শ্রেণির অভিভাবককে নোটিফিকেশন পাঠান।
+              </p>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold shrink-0">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>🎯 প্রাপক: শুধুমাত্র 🎓 কোচিং শিক্ষার্থী (স্কুল শিক্ষার্থীরা বাদ)</span>
+              </div>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">

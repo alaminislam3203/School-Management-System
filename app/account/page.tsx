@@ -322,7 +322,7 @@ export default function AccountPage() {
                       />
                     ) : (
                       <span className="text-3xl font-black text-white">
-                        {profile.name ? profile.name.charAt(0) : '🎓'}
+                        {profile.name ? profile.name.charAt(0) : 'S'}
                       </span>
                     )}
 

@@ -150,6 +150,7 @@ export default function QuizPage() {
 
   // Unlocked Paid Tests (persisted in localStorage)
   const [unlockedClasses, setUnlockedClasses] = useState<number[]>([]);
+  const [unlockedSubjects, setUnlockedSubjects] = useState<string[]>([]);
 
   // Dynamic Quiz Pricing State (SSR safe: defaults match between server and client initially)
   const [quizPrices, setQuizPrices] = useState<QuizPrices>(DEFAULT_QUIZ_PRICES);
@@ -161,6 +162,8 @@ export default function QuizPage() {
   // Payment / Unlock Modal
   const [paymentModalOpen, setPaymentModalOpen] = useState<boolean>(false);
   const [paymentTargetClass, setPaymentTargetClass] = useState<number>(6);
+  const [paymentTargetSubject, setPaymentTargetSubject] =
+    useState<string>("বাংলা");
   const [paymentPackageName, setPaymentPackageName] =
     useState<string>("Paid Model Test");
   const [paymentAmount, setPaymentAmount] = useState<number>(50);
@@ -168,6 +171,25 @@ export default function QuizPage() {
     useState<PackageUnlockScope>("single_class");
   const [accessCodeInput, setAccessCodeInput] = useState<string>("");
   const [unlockSuccessMsg, setUnlockSuccessMsg] = useState<string>("");
+
+  // Subjects available for currently selected target class in payment modal
+  const targetClassSubjects = useMemo(() => {
+    try {
+      if (typeof getSubjectsForClassAndGroup === "function") {
+        const list = getSubjectsForClassAndGroup(paymentTargetClass, "all");
+        if (Array.isArray(list) && list.length > 0) return list;
+      }
+    } catch {}
+    return [];
+  }, [paymentTargetClass]);
+
+  useEffect(() => {
+    if (targetClassSubjects.length > 0) {
+      if (!targetClassSubjects.some((s) => s.name === paymentTargetSubject)) {
+        setPaymentTargetSubject(targetClassSubjects[0].name);
+      }
+    }
+  }, [targetClassSubjects, paymentTargetSubject]);
 
   // Refs for scrolling
   const testAreaRef = useRef<HTMLDivElement>(null);
@@ -369,7 +391,23 @@ export default function QuizPage() {
         } else {
           setUnlockedClasses([]);
         }
+
+        const userSubKey = `sn_unlocked_subjects_${session.user.id}`;
+        const storedSub =
+          localStorage.getItem(userSubKey) ||
+          localStorage.getItem("sn_unlocked_subjects");
+        if (storedSub) {
+          setUnlockedSubjects(JSON.parse(storedSub));
+        } else {
+          setUnlockedSubjects([]);
+        }
       } else {
+        const storedSub = localStorage.getItem("sn_unlocked_subjects");
+        if (storedSub) {
+          setUnlockedSubjects(JSON.parse(storedSub));
+        } else {
+          setUnlockedSubjects([]);
+        }
         setUnlockedClasses([]);
       }
 

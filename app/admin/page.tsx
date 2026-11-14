@@ -608,6 +608,30 @@ export default function AdminPage() {
               </div>
             </div>
 
+            {/* Fullscreen Toggle Button */}
+            <button
+              type="button"
+              onClick={toggleFullscreen}
+              title={isFullscreen ? "ফুলস্ক্রিন থেকে বের হন (Esc চাপুন)" : "ফুলস্ক্রিন মোড চালু করুন"}
+              className={`px-3 py-1.5 rounded-2xl border transition flex items-center gap-1.5 text-xs font-bold cursor-pointer ${
+                isFullscreen
+                  ? "bg-slate-900 text-white border-slate-800 shadow-sm hover:bg-slate-800"
+                  : "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200"
+              }`}
+            >
+              {isFullscreen ? (
+                <>
+                  <FaCompress className="w-3.5 h-3.5 text-amber-400" />
+                  <span className="hidden sm:inline">ফুলস্ক্রিন বন্ধ (Esc)</span>
+                </>
+              ) : (
+                <>
+                  <FaExpand className="w-3.5 h-3.5 text-slate-600" />
+                  <span className="hidden sm:inline">ফুলস্ক্রিন</span>
+                </>
+              )}
+            </button>
+
             {/* Admin Profile Avatar Trigger in Header */}
             <button
               type="button"

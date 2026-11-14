@@ -26,6 +26,7 @@ export interface StudentItem {
   phone: string;
   classGrade: number;
   rollNumber: number;
+  studentType?: 'coaching' | 'school' | string;
   fatherName?: string;
   motherName?: string;
   schoolName?: string;
@@ -48,6 +49,7 @@ export default function AdminStudentsManager() {
   const [saving, setSaving] = useState<boolean>(false);
 
   const [selectedClassFilter, setSelectedClassFilter] = useState<string>('all');
+  const [selectedTypeFilter, setSelectedTypeFilter] = useState<'all' | 'coaching' | 'school'>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [editingId, setEditingId] = useState<string | null>(null);
   const [showAddForm, setShowAddForm] = useState<boolean>(false);
@@ -56,6 +58,7 @@ export default function AdminStudentsManager() {
     name: '',
     classGrade: 7,
     rollNumber: '1',
+    studentType: 'coaching' as 'coaching' | 'school',
     phone: '',
     email: '',
     password: '',

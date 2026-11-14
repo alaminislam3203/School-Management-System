@@ -258,8 +258,8 @@ export default function AdminGalleryManager() {
             )}
             <span>{msg.text}</span>
           </div>
-          <button onClick={() => setMsg(null)} className="text-xs opacity-70 hover:opacity-100">
-            ✕
+          <button onClick={() => setMsg(null)} className="text-xs opacity-70 hover:opacity-100 p-0.5">
+            <FaXmark className="w-3.5 h-3.5" />
           </button>
         </div>
       )}
@@ -400,8 +400,9 @@ export default function AdminGalleryManager() {
                   <div className="text-xs text-slate-600 space-y-1">
                     <p className="font-bold text-slate-800">ছবির প্রিভিউ প্রি-ভিউ:</p>
                     <p className="truncate max-w-md font-mono text-[11px] text-slate-500">{form.imageUrl}</p>
-                    <span className="inline-block px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold text-[10px] border border-emerald-200">
-                      ✓ প্রস্তুত
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold text-[10px] border border-emerald-200">
+                      <FaCheck className="w-2.5 h-2.5" />
+                      <span>প্রস্তুত</span>
                     </span>
                   </div>
                 </div>

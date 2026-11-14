@@ -643,9 +643,9 @@ export default function AdminCoachingFeesManager({ onUpdate }: AdminCoachingFees
               <button
                 type="button"
                 onClick={() => setSelectedReceipt(null)}
-                className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 text-xs cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600 text-xs cursor-pointer"
               >
-                ✕
+                <FaXmark className="w-3.5 h-3.5" />
               </button>
             </div>
 

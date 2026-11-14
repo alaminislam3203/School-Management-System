@@ -38,6 +38,15 @@ import {
   FaUserShield,
   FaExpand,
   FaCompress,
+  FaBell,
+  FaMagnifyingGlass,
+  FaVolumeHigh,
+  FaCloudArrowDown,
+  FaBolt,
+  FaGraduationCap,
+  FaUsers,
+  FaCommentSms,
+  FaChartPie,
 } from "react-icons/fa6";
 
 const VALID_ADMIN_TABS: AdminTab[] = [
@@ -140,6 +149,106 @@ export default function AdminPage() {
       console.warn("Fullscreen toggle error:", err);
     }
   };
+
+  // Web Audio Synthesizer for Bell Notification & Payment Cash Chime
+  const playNotificationChime = (isPayment: boolean = false) => {
+    try {
+      const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+
+      const playTone = (freq: number, start: number, duration: number, gainVal: number) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + start);
+        gain.gain.setValueAtTime(gainVal, ctx.currentTime + start);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + start + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + start);
+        osc.stop(ctx.currentTime + start + duration);
+      };
+
+      if (isPayment) {
+        // Bright payment chime: E5 -> G#5 -> B5 -> high E6
+        playTone(659.25, 0, 0.3, 0.25);
+        playTone(830.6, 0.08, 0.35, 0.3);
+        playTone(987.77, 0.16, 0.45, 0.35);
+        playTone(1318.51, 0.28, 0.6, 0.35);
+      } else {
+        // Crisp notification bell: A5 -> C#6
+        playTone(880.0, 0, 0.3, 0.3);
+        playTone(1108.73, 0.1, 0.5, 0.35);
+      }
+    } catch (err) {
+      console.warn("Audio play error:", err);
+    }
+  };
+
+  // Notification & Command Palette States
+  const [showNotifications, setShowNotifications] = useState<boolean>(false);
+  const [commandOpen, setCommandOpen] = useState<boolean>(false);
+  const [commandQuery, setCommandQuery] = useState<string>("");
+
+  const prevPendingPurchasesRef = useRef<number | null>(null);
+  const prevPendingFeesRef = useRef<number | null>(null);
+
+  // Poll for live incoming purchases and fees every 25 seconds
+  useEffect(() => {
+    const pollInterval = setInterval(async () => {
+      try {
+        const [pRes, fRes] = await Promise.all([
+          fetch("/api/admin/purchases", { cache: "no-store" }),
+          fetch("/api/coaching-fees?limit=1", { cache: "no-store" }),
+        ]);
+        const pData = await pRes.json();
+        const fData = await fRes.json();
+
+        const curPendingPurchases = Array.isArray(pData?.purchases)
+          ? pData.purchases.filter((p: any) => p.status === "PENDING").length
+          : 0;
+        const curPendingFees = typeof fData?.stats?.pendingCount === "number" ? fData.stats.pendingCount : 0;
+
+        if (prevPendingPurchasesRef.current !== null && curPendingPurchases > prevPendingPurchasesRef.current) {
+          playNotificationChime(true);
+          setMsg({
+            text: `নতুন শিট ক্রয় অনুরোধ এসেছে (${curPendingPurchases - prevPendingPurchasesRef.current}টি)!`,
+            type: "success",
+          });
+        } else if (prevPendingFeesRef.current !== null && curPendingFees > prevPendingFeesRef.current) {
+          playNotificationChime(true);
+          setMsg({
+            text: `নতুন কোচিং ফি পেমেন্ট জমা পড়েছে (${curPendingFees - prevPendingFeesRef.current}টি)!`,
+            type: "success",
+          });
+        }
+
+        prevPendingPurchasesRef.current = curPendingPurchases;
+        prevPendingFeesRef.current = curPendingFees;
+
+        if (Array.isArray(pData?.purchases)) setPurchases(pData.purchases);
+        if (typeof fData?.stats?.pendingCount === "number") setFeePendingCount(fData.stats.pendingCount);
+      } catch {}
+    }, 25000);
+
+    return () => clearInterval(pollInterval);
+  }, []);
+
+  // Keyboard shortcut for Command Palette: Ctrl+K / Cmd+K
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCommandOpen((prev) => !prev);
+      } else if (e.key === "Escape") {
+        setCommandOpen(false);
+        setShowNotifications(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   // Dynamic URL Sync on Tab Change
   const handleTabChange = (newTab: AdminTab) => {
@@ -608,6 +717,133 @@ export default function AdminPage() {
               </div>
             </div>
 
+            {/* Command Palette Trigger (Ctrl + K) */}
+            <button
+              type="button"
+              onClick={() => setCommandOpen(true)}
+              title="কমান্ড প্যালেট ও কুইক সার্চ (Ctrl + K)"
+              className="bg-slate-100 hover:bg-slate-200 border border-slate-200/80 px-2.5 sm:px-3 py-1.5 rounded-2xl flex items-center gap-1.5 text-xs font-bold text-slate-700 transition cursor-pointer"
+            >
+              <FaMagnifyingGlass className="w-3.5 h-3.5 text-slate-500" />
+              <span className="hidden md:inline">খুঁজুন</span>
+              <kbd className="hidden sm:inline-block bg-white border border-slate-300 text-[10px] font-mono px-1.5 py-0.5 rounded text-slate-500 font-bold">
+                Ctrl K
+              </kbd>
+            </button>
+
+            {/* Notification Bell Dropdown Trigger */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setShowNotifications((prev) => !prev)}
+                title="নোটিফিকেশন সেন্টার"
+                className={`relative p-2 rounded-2xl border transition flex items-center justify-center cursor-pointer ${
+                  showNotifications
+                    ? "bg-red-50 border-red-300 text-[#C8102E] shadow-xs"
+                    : "bg-slate-100 hover:bg-slate-200 border-slate-200 text-slate-700"
+                }`}
+              >
+                <FaBell className="w-4 h-4 text-slate-700" />
+                {pendingPurchases.length + feePendingCount > 0 && (
+                  <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] bg-rose-600 text-white text-[10px] font-black rounded-full flex items-center justify-center px-1 shadow-xs animate-pulse">
+                    {pendingPurchases.length + feePendingCount}
+                  </span>
+                )}
+              </button>
+
+              {/* Notification Center Dropdown */}
+              {showNotifications && (
+                <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-3xl border border-slate-200 shadow-2xl z-50 p-4 space-y-3 animate-in fade-in zoom-in-95 duration-200">
+                  <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                    <div className="flex items-center gap-2">
+                      <div className="w-7 h-7 rounded-xl bg-red-50 text-[#C8102E] flex items-center justify-center font-bold">
+                        <FaBell className="w-3.5 h-3.5" />
+                      </div>
+                      <h4 className="text-sm font-black text-[#0A1E3C]">নোটিফিকেশন অ্যালার্ট</h4>
+                    </div>
+
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => playNotificationChime(true)}
+                        title="পেমেন্ট বেল সাউন্ড পরীক্ষা করুন"
+                        className="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[10px] font-bold flex items-center gap-1 transition cursor-pointer"
+                      >
+                        <FaVolumeHigh className="w-2.5 h-2.5 text-emerald-600" />
+                        <span>বেল টেস্ট</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setShowNotifications(false)}
+                        className="p-1 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600 text-xs cursor-pointer"
+                      >
+                        <FaXmark className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Notification List */}
+                  <div className="max-h-72 overflow-y-auto space-y-2 pr-1 text-xs">
+                    {pendingPurchases.length > 0 && (
+                      <div
+                        onClick={() => {
+                          handleTabChange("purchases");
+                          setShowNotifications(false);
+                        }}
+                        className="p-3 rounded-2xl bg-amber-50 hover:bg-amber-100/80 border border-amber-200 transition cursor-pointer space-y-1"
+                      >
+                        <div className="flex items-center justify-between font-bold text-amber-900">
+                          <span className="flex items-center gap-1.5">
+                            <FaClock className="text-amber-600 w-3 h-3" />
+                            <span>শিট ক্রয় অনুরোধ ({pendingPurchases.length}টি)</span>
+                          </span>
+                          <span className="text-[10px] bg-amber-200/80 text-amber-950 px-2 py-0.5 rounded-full font-black">
+                            অপেক্ষমাণ
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-amber-800">
+                          শিক্ষার্থীদের শিট ক্রয় অনুমোদন বা যাচাই করতে ক্লিক করুন।
+                        </p>
+                      </div>
+                    )}
+
+                    {feePendingCount > 0 && (
+                      <div
+                        onClick={() => {
+                          handleTabChange("coachingFees");
+                          setShowNotifications(false);
+                        }}
+                        className="p-3 rounded-2xl bg-blue-50 hover:bg-blue-100/80 border border-blue-200 transition cursor-pointer space-y-1"
+                      >
+                        <div className="flex items-center justify-between font-bold text-blue-900">
+                          <span className="flex items-center gap-1.5">
+                            <FaClock className="text-blue-600 w-3 h-3" />
+                            <span>কোচিং ফি জমা ({feePendingCount}টি)</span>
+                          </span>
+                          <span className="text-[10px] bg-blue-200/80 text-blue-950 px-2 py-0.5 rounded-full font-black">
+                            যাচাই আবশ্যক
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-blue-800">
+                          শিক্ষার্থীদের জমা দেওয়া ট্রানজেকশন আইডি চেক ও অ্যাপ্রুভ করুন।
+                        </p>
+                      </div>
+                    )}
+
+                    {pendingPurchases.length === 0 && feePendingCount === 0 && (
+                      <div className="py-6 text-center space-y-2">
+                        <div className="w-10 h-10 mx-auto rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                          <FaCircleCheck className="w-5 h-5" />
+                        </div>
+                        <p className="font-bold text-slate-700">সবকিছু আপ-টু-ডেট আছে!</p>
+                        <p className="text-[11px] text-slate-400">নতুন কোনো পেন্ডিং ফি বা শিট ক্রয় অনুরোধ নেই।</p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+
             {/* Fullscreen Toggle Button */}
             <button
               type="button"
@@ -955,6 +1191,28 @@ export default function AdminPage() {
                     <p className="font-mono font-bold text-slate-800">
                       {adminProfile.email}
                     </p>
+                  </div>
+
+                  {/* System Data Backup Card */}
+                  <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                    <div className="flex items-center gap-2">
+                      <FaCloudArrowDown className="text-brand-600 w-4 h-4" />
+                      <span className="text-slate-800 text-xs font-black">
+                        ওয়ান-ক্লিক সিস্টেম ডাটা ব্যাকআপ
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-slate-500">
+                      শিক্ষার্থী, ফলাফল, ফি রেকর্ড এবং সকল ডাটাবেজ তথ্য নিরাপদ JSON ফাইলে ডাউনলোড করুন।
+                    </p>
+                    <a
+                      href="/api/admin/backup"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 bg-[#0A1E3C] hover:bg-slate-900 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition cursor-pointer shadow-xs"
+                    >
+                      <FaCloudArrowDown className="w-3.5 h-3.5 text-amber-400" />
+                      <span>সম্পূর্ণ ব্যাকআপ ডাউনলোড করুন</span>
+                    </a>
                   </div>
                 </div>
               </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { FaXmark } from "react-icons/fa6";
 import { VideoItem } from "@/types";
 
 interface VideoPlayerModalProps {
@@ -21,7 +22,7 @@ export default function VideoPlayerModal({
           onClick={onClose}
           className="absolute top-4 right-4 z-10 text-white/80 hover:text-white bg-black/40 p-2 rounded-full transition"
         >
-          ✕
+          <FaXmark className="w-4 h-4" />
         </button>
         <div className="aspect-video w-full">
           <iframe

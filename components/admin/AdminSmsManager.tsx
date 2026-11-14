@@ -533,7 +533,7 @@ export default function AdminSmsManager() {
                   onChange={(e) => setSelectedClass(e.target.value)}
                   className="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800 focus:outline-none focus:border-[#0F2C59]"
                 >
-                  <option value="all">🌟 সকল শ্রেণি (৫ম - ১০ম)</option>
+                  <option value="all">সকল শ্রেণি (৫ম - ১০ম)</option>
                   <option value="5">৫ম শ্রেণি</option>
                   <option value="6">৬ষ্ঠ শ্রেণি</option>
                   <option value="7">৭ম শ্রেণি</option>

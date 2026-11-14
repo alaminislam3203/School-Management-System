@@ -559,7 +559,9 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
           </div>
         ) : exams.length === 0 ? (
           <div className="bg-white p-12 text-center rounded-3xl border border-dashed border-slate-300 space-y-3">
-            <div className="text-4xl">📝</div>
+            <div className="text-4xl text-slate-300 flex justify-center">
+              <FaClipboardList className="w-12 h-12" />
+            </div>
             <h4 className="text-base font-black text-slate-700">কোনো কাস্টম পরীক্ষা তৈরি করা হয়নি</h4>
             <p className="text-xs text-slate-500 max-w-md mx-auto">
               আপনার শিক্ষার্থীদের জন্য নতুন পরীক্ষা তৈরি করতে উপরের "নতুন পরীক্ষা তৈরি করুন" বাটনে ক্লিক করুন।
@@ -597,12 +599,14 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
                         </span>
                         {exam.isPaid ? (
                           <span className="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 font-black text-[11px] border border-rose-200 flex items-center gap-1">
-                            <span>🔒 পেইড</span>
+                            <FaLock className="w-2.5 h-2.5" />
+                            <span>পেইড</span>
                             {exam.price ? <span>(৳{exam.price})</span> : null}
                           </span>
                         ) : (
-                          <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-black text-[11px] border border-emerald-200">
-                            ✨ {exam.badge || "ফ্রি"}
+                          <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-black text-[11px] border border-emerald-200 flex items-center gap-1">
+                            <FaStar className="w-2.5 h-2.5" />
+                            <span>{exam.badge || "ফ্রি"}</span>
                           </span>
                         )}
                         {exam.examCode ? (
@@ -617,12 +621,14 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
                           </span>
                         )}
                         {hasCustomQs ? (
-                          <span className="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold text-[10px] border border-indigo-200">
-                            📋 {customQsCount}টি কাস্টম MCQ
+                          <span className="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold text-[10px] border border-indigo-200 flex items-center gap-1">
+                            <FaClipboardList className="w-2.5 h-2.5" />
+                            <span>{customQsCount}টি কাস্টম MCQ</span>
                           </span>
                         ) : (
-                          <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium text-[10px]">
-                            🏦 অটো ব্যাংক ({exam.questionCount}টি)
+                          <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium text-[10px] flex items-center gap-1">
+                            <FaBuildingColumns className="w-2.5 h-2.5" />
+                            <span>অটো ব্যাংক ({exam.questionCount}টি)</span>
                           </span>
                         )}
                       </div>
@@ -867,11 +873,12 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
                         setFormIsPaid(false);
                         if (formBadge === "পেইড") setFormBadge("ফ্রি");
                       }}
-                      className={`px-3 py-1 text-xs font-black rounded-lg transition ${
+                      className={`px-3 py-1 text-xs font-black rounded-lg transition inline-flex items-center gap-1.5 ${
                         !formIsPaid ? "bg-white text-emerald-700 shadow-xs" : "text-slate-600 hover:text-slate-900"
                       }`}
                     >
-                      ✨ ফ্রি টেস্ট
+                      <FaStar className="w-3 h-3 text-amber-500" />
+                      <span>ফ্রি টেস্ট</span>
                     </button>
                     <button
                       type="button"
@@ -879,11 +886,12 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
                         setFormIsPaid(true);
                         if (formBadge === "ফ্রি") setFormBadge("পেইড");
                       }}
-                      className={`px-3 py-1 text-xs font-black rounded-lg transition ${
+                      className={`px-3 py-1 text-xs font-black rounded-lg transition inline-flex items-center gap-1.5 ${
                         formIsPaid ? "bg-[#C8102E] text-white shadow-xs" : "text-slate-600 hover:text-slate-900"
                       }`}
                     >
-                      🔒 পেইড টেস্ট
+                      <FaLock className="w-3 h-3" />
+                      <span>পেইড টেস্ট</span>
                     </button>
                   </div>
                 </div>

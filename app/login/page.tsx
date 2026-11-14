@@ -83,12 +83,6 @@ function LoginFormInner() {
     }
   };
 
-  const autofillAdmin = () => {
-    setEmail('robiulnil101@gmail.com');
-    setPassword('RABIUL@20');
-    toast.success('অ্যাডমিন ডেমো তথ্য পূরণ করা হয়েছে');
-  };
-
   return (
     <div className="w-full">
       <div className="max-w-7xl mx-auto px-5 py-10">
@@ -185,17 +179,6 @@ function LoginFormInner() {
               <Link href="/register" className="text-[#C8102E] font-semibold hover:underline">
                 রেজিস্ট্রেশন করুন
               </Link>
-            </div>
-
-            {/* Admin Demo Fill Button for easy testing */}
-            <div className="mt-4 pt-4 border-t border-gray-100">
-              <button
-                type="button"
-                onClick={autofillAdmin}
-                className="w-full py-2 px-3 bg-amber-50 hover:bg-amber-100 border border-amber-200/90 rounded text-xs font-semibold text-amber-900 transition flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>অ্যাডমিন ডেমো অটোফিল (robiulnil101@gmail.com)</span>
-              </button>
             </div>
 
           </div>

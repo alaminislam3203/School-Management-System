@@ -15,6 +15,7 @@ import {
   FaClock,
   FaPlus,
   FaKey,
+  FaXmark,
 } from 'react-icons/fa6';
 
 export default function PdfsPage() {
@@ -93,7 +94,7 @@ export default function PdfsPage() {
           const prevStatus = prevStatusMapRef.current[p.id];
           if (isSilentPoll && prevStatus === 'PENDING' && resolvedStatus === 'APPROVED') {
             toast.success(
-              `🎉 অভিনন্দন! "${p.title}" শিটের পেমেন্ট অনুমোদিত হয়েছে। এখনই ডাউনলোড করুন!`,
+              `অভিনন্দন! "${p.title}" শিটের পেমেন্ট অনুমোদিত হয়েছে। এখনই ডাউনলোড করুন!`,
               { duration: 6000 }
             );
           }
@@ -328,9 +329,9 @@ export default function PdfsPage() {
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-600"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-600 cursor-pointer"
               >
-                ✕
+                <FaXmark className="w-3.5 h-3.5" />
               </button>
             )}
           </div>

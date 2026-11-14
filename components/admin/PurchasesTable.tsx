@@ -41,8 +41,15 @@ export default function PurchasesTable({
                 <FaBolt className="w-5 h-5" />
               </div>
               <div>
-                <span className="inline-block text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-                  {isAutoMatch ? '⚡ TrxID অটো-ম্যাচ পাওয়া গেছে!' : 'পেমেন্ট কনফার্মেশন'}
+                <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                  {isAutoMatch ? (
+                    <>
+                      <FaBolt className="w-2.5 h-2.5" />
+                      <span>TrxID অটো-ম্যাচ পাওয়া গেছে!</span>
+                    </>
+                  ) : (
+                    <span>পেমেন্ট কনফার্মেশন</span>
+                  )}
                 </span>
                 <h4 className="text-sm font-black text-slate-900 mt-0.5">
                   Auto Payment Success নিশ্চিত করবেন?
@@ -54,7 +61,7 @@ export default function PurchasesTable({
               onClick={() => toast.dismiss(t.id)}
               className="text-slate-400 hover:text-slate-600 p-1 text-xs"
             >
-              ✕
+              <FaXmark className="w-3.5 h-3.5" />
             </button>
           </div>
 
@@ -213,7 +220,7 @@ export default function PurchasesTable({
                   }}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold"
                 >
-                  ✕
+                  <FaXmark className="w-3.5 h-3.5" />
                 </button>
               )}
             </div>

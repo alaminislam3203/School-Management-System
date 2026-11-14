@@ -2,6 +2,7 @@
 
 import React from "react";
 import toast from "react-hot-toast";
+import { FaTriangleExclamation } from "react-icons/fa6";
 
 export interface ConfirmToastOptions {
   title?: string;
@@ -45,7 +46,7 @@ export const showConfirmToast = ({
           }}
         >
           <div className="flex items-center gap-2">
-            <span className="text-xl">⚠️</span>
+            <FaTriangleExclamation className="w-5 h-5 text-amber-500 shrink-0" />
             <h3 className="text-base sm:text-lg font-black text-slate-900 leading-tight">
               {title}
             </h3>

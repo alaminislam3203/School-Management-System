@@ -60,7 +60,6 @@ import {
   FaClipboardList,
   FaFolder,
   FaRotateLeft,
-  FaCheck,
   FaXmark,
   FaCircleInfo,
   FaCoins,
@@ -71,7 +70,6 @@ import {
   FaLayerGroup,
   FaDownload,
   FaAward,
-  FaClipboardList,
 } from "react-icons/fa6";
 import AdminCustomExamsTab from "./AdminCustomExamsTab";
 import AdminQuizResultsTab from "./AdminQuizResultsTab";

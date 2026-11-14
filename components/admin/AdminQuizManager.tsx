@@ -98,31 +98,31 @@ export default function AdminQuizManager() {
     if (selectedClass <= 8) {
       if (selectedClass === 5) {
         return [
-          { name: "বাংলা", icon: "📖", color: "from-rose-500 to-red-600" },
-          { name: "ইংরেজি", icon: "🔤", color: "from-blue-500 to-indigo-600" },
+          { name: "বাংলা", icon: "", color: "from-rose-500 to-red-600" },
+          { name: "ইংরেজি", icon: "", color: "from-blue-500 to-indigo-600" },
           {
             name: "প্রাথমিক গণিত",
-            icon: "➗",
+            icon: "",
             color: "from-emerald-500 to-teal-600",
           },
           {
             name: "প্রাথমিক বিজ্ঞান",
-            icon: "🔬",
+            icon: "",
             color: "from-purple-500 to-violet-600",
           },
           {
             name: "বাংলাদেশ ও বিশ্বপরিচয়",
-            icon: "🌍",
+            icon: "",
             color: "from-amber-500 to-orange-600",
           },
           {
             name: "ইসলাম ও নৈতিক শিক্ষা",
-            icon: "🕌",
+            icon: "",
             color: "from-emerald-600 to-green-700",
           },
           {
             name: "হিন্দুধর্ম ও নৈতিক শিক্ষা",
-            icon: "🛕",
+            icon: "",
             color: "from-amber-600 to-orange-700",
           },
         ];
@@ -453,7 +453,7 @@ export default function AdminQuizManager() {
     toast.success("প্যাকেজসমূহ ডিফল্ট অবস্থায় ফিরিয়ে আনা হয়েছে।");
   };
 
-  // 🖼️ Cover Image Handlers (PostgreSQL Database Persistence)
+  // Cover Image Handlers (PostgreSQL Database Persistence)
   const handleCoverUpload = async (
     key: string,
     file: File,
@@ -872,13 +872,13 @@ export default function AdminQuizManager() {
     singleSubjName: string = importTargetSubject,
   ) => {
     const iconMap: Record<string, string> = {
-      bangla: "📖",
-      math: "➗",
-      science: "🔬",
-      ict: "💻",
-      islam: "🕌",
-      hindu: "🛕",
-      bgs: "🌍",
+      bangla: "",
+      math: "",
+      science: "",
+      ict: "",
+      islam: "",
+      hindu: "",
+      bgs: "",
     };
 
     const mapKeyToSubject = (key: string) => {
@@ -1437,7 +1437,7 @@ export default function AdminQuizManager() {
               >
                 {availableSubjects.map((s) => (
                   <option key={s.name} value={s.name}>
-                    {s.icon} {s.name}
+                    {s.icon ? s.icon : <FaBookOpen className="w-3.5 h-3.5 inline mr-1 text-slate-500" />} {s.name}
                   </option>
                 ))}
               </select>
@@ -2052,7 +2052,7 @@ export default function AdminQuizManager() {
       )}
 
       {/* ─────────────────────────────────────────────────────────────
-          TAB 4: 💰 QUIZ & PACKAGE PRICING MANAGEMENT
+          TAB 4: QUIZ & PACKAGE PRICING MANAGEMENT
       ───────────────────────────────────────────────────────────── */}
       {activeTab === "prices" && (
         <form onSubmit={handleSavePrices} className="space-y-6">
@@ -3203,7 +3203,7 @@ export default function AdminQuizManager() {
                       className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs hover:border-teal-400 transition space-y-2 flex flex-col justify-between"
                     >
                       <div className="flex items-center gap-3">
-                        <span className="text-2xl">{subj.icon}</span>
+                        {subj.icon ? <span className="text-2xl">{subj.icon}</span> : <FaBookOpen className="w-6 h-6 text-slate-700" />}
                         <div className="space-y-0.5">
                           <h5 className="text-xs sm:text-sm font-black text-slate-800 line-clamp-1">
                             {subj.name}

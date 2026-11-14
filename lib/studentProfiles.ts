@@ -143,6 +143,7 @@ export function getStudentProfile(
     dateOfBirth: matched.dateOfBirth?.trim() || defaultDob,
     religion: matched.religion?.trim() || 'ইসলাম',
     fourthSubject: matched.fourthSubject?.trim() || defaultFourthSubject,
+    studentType: matched.studentType || 'coaching',
   };
 }
 
@@ -164,6 +165,7 @@ export function saveStudentProfile(
     dateOfBirth: extra.dateOfBirth !== undefined ? extra.dateOfBirth : existing.dateOfBirth,
     religion: extra.religion !== undefined ? extra.religion : existing.religion || 'ইসলাম',
     fourthSubject: extra.fourthSubject !== undefined ? extra.fourthSubject : existing.fourthSubject,
+    studentType: extra.studentType !== undefined ? extra.studentType : existing.studentType || 'coaching',
   };
 
   all[key] = updated;

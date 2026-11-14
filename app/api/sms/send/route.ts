@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import prisma from '@/lib/prisma';
+import fs from 'fs';
+import path from 'path';
 import { sendBulkSms, formatBdPhone } from '@/lib/smsService';
 import { getStudentProfile } from '@/lib/studentProfiles';
 
@@ -38,26 +40,75 @@ export async function POST(req: Request) {
     // Case 1: Class-wise bulk or all students
     if (type === 'class-bulk' || type === 'all-students' || type === 'fee-reminder') {
       const where: any = { role: 'STUDENT' };
-      if (type === 'class-bulk' && classGrade && classGrade !== 'all') {
+      if ((type === 'class-bulk' || type === 'fee-reminder') && classGrade && classGrade !== 'all') {
         where.classGrade = parseInt(String(classGrade), 10);
       }
 
       // 1. Fetch registered student phone numbers from DB
-      const users = await prisma.user.findMany({
-        where,
-        select: { phone: true, name: true, rollNumber: true, classGrade: true },
-      });
+      try {
+        const users = await prisma.user.findMany({
+          where,
+          select: { phone: true, name: true, rollNumber: true, classGrade: true, email: true },
+        });
 
-      for (const u of users) {
-        if (u.phone) {
-          const formatted = formatBdPhone(u.phone);
-          if (formatted && !recipientNumbers.includes(formatted)) {
-            recipientNumbers.push(formatted);
+        for (const u of users) {
+          // STRICT RULE: ONLY COACHING STUDENTS RECEIVE BULK SMS!
+          const prof = getStudentProfile(u.classGrade || 7, u.rollNumber || 1, u.email);
+          const sType = prof.studentType || 'coaching';
+          if (sType === 'school') {
+            // Skip school student completely
+            continue;
+          }
+
+          if (u.phone) {
+            const formatted = formatBdPhone(u.phone);
+            if (formatted && !recipientNumbers.includes(formatted)) {
+              recipientNumbers.push(formatted);
+            }
           }
         }
+      } catch (dbErr) {
+        console.warn('DB query failed in sms/send, using fallback:', dbErr);
       }
 
-      // 2. Also check if custom phone numbers are passed in body
+      // 2. Also check local data/students.json (if DB had 0 or as fallback/supplement)
+      try {
+        const DATA_FILE = path.join(process.cwd(), 'data', 'students.json');
+        if (fs.existsSync(DATA_FILE)) {
+          const raw = fs.readFileSync(DATA_FILE, 'utf8');
+          const localStudents = JSON.parse(raw);
+          if (Array.isArray(localStudents)) {
+            const targetGrade =
+              (type === 'class-bulk' || type === 'fee-reminder') && classGrade && classGrade !== 'all'
+                ? parseInt(String(classGrade), 10)
+                : null;
+
+            for (const s of localStudents) {
+              if (targetGrade && Number(s.classGrade) !== targetGrade) {
+                continue;
+              }
+              const prof = getStudentProfile(s.classGrade, s.rollNumber, s.email);
+              const sType = s.studentType || prof.studentType || 'coaching';
+
+              // STRICT RULE: Skip school students
+              if (sType === 'school') {
+                continue;
+              }
+
+              if (s.phone) {
+                const formatted = formatBdPhone(s.phone);
+                if (formatted && !recipientNumbers.includes(formatted)) {
+                  recipientNumbers.push(formatted);
+                }
+              }
+            }
+          }
+        }
+      } catch (fileErr) {
+        console.warn('Error reading local students for SMS:', fileErr);
+      }
+
+      // 3. Also check if custom phone numbers are passed in body
       if (numbers) {
         const extraList = Array.isArray(numbers) ? numbers : String(numbers).split(/[,\n]/);
         for (const raw of extraList) {
@@ -83,7 +134,7 @@ export async function POST(req: Request) {
       return NextResponse.json(
         {
           error:
-            'কোনো বৈধ মোবাইল নম্বর পাওয়া যায়নি। শিক্ষার্থী প্রোফাইলে ফোন নম্বর যুক্ত করুন অথবা সরাসরি নম্বর টাইপ করুন।',
+            'কোনো বৈধ কোচিং শিক্ষার্থীর মোবাইল নম্বর পাওয়া যায়নি (স্কুল শিক্ষার্থীদের বাল্ক এসএমএস তালিকা থেকে বাদ রাখা হয়েছে)। শিক্ষার্থী প্রোফাইলে ফোন নম্বর যুক্ত করুন অথবা সরাসরি নম্বর টাইপ করুন।',
         },
         { status: 400 }
       );

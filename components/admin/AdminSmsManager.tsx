@@ -193,7 +193,7 @@ export default function AdminSmsManager() {
           selectedClass === "all"
             ? "সকল শ্রেণির"
             : toBengaliClass(parseInt(selectedClass, 10)) + " শ্রেণির"
-        } শিক্ষার্থীদের এসএমএস পাঠাতে চান?`,
+        } শুধুমাত্র কোচিং শিক্ষার্থীদের কাছে এই বাল্ক এসএমএস পাঠাতে চান? (স্কুল শিক্ষার্থীদের পাঠানো হবে না)`,
       )
     ) {
       return;
@@ -273,7 +273,7 @@ export default function AdminSmsManager() {
       !confirm(
         `আপনি কি নিশ্চিত যে ${toBengaliClass(
           parseInt(feeClass, 10),
-        )} শ্রেণির শিক্ষার্থীদের অভিভাবককে ফি বকেয়া রিমাইন্ডার পাঠাতে চান?`,
+        )} শ্রেণির শুধুমাত্র কোচিং শিক্ষার্থীদের অভিভাবককে ফি বকেয়া রিমাইন্ডার পাঠাতে চান? (স্কুল শিক্ষার্থীদের পাঠানো হবে না)`,
       )
     ) {
       return;
@@ -517,29 +517,36 @@ export default function AdminSmsManager() {
               </p>
             </div>
 
-            {/* Class Selector */}
-            <div className="flex items-center gap-2">
-              <label
-                htmlFor="target-class-select"
-                className="text-xs font-bold text-slate-700"
-              >
-                টার্গেট শ্রেণি:
-              </label>
-              <select
-                id="target-class-select"
-                aria-label="টার্গেট শ্রেণি নির্বাচন করুন"
-                value={selectedClass}
-                onChange={(e) => setSelectedClass(e.target.value)}
-                className="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800 focus:outline-none focus:border-[#0F2C59]"
-              >
-                <option value="all">🌟 সকল শ্রেণি (৫ম - ১০ম)</option>
-                <option value="5">৫ম শ্রেণি</option>
-                <option value="6">৬ষ্ঠ শ্রেণি</option>
-                <option value="7">৭ম শ্রেণি</option>
-                <option value="8">৮ম শ্রেণি</option>
-                <option value="9">৯ম শ্রেণি</option>
-                <option value="10">১০ম শ্রেণি</option>
-              </select>
+            {/* Class Selector & Coaching Filter Badge */}
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-2">
+                <label
+                  htmlFor="target-class-select"
+                  className="text-xs font-bold text-slate-700"
+                >
+                  টার্গেট শ্রেণি:
+                </label>
+                <select
+                  id="target-class-select"
+                  aria-label="টার্গেট শ্রেণি নির্বাচন করুন"
+                  value={selectedClass}
+                  onChange={(e) => setSelectedClass(e.target.value)}
+                  className="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800 focus:outline-none focus:border-[#0F2C59]"
+                >
+                  <option value="all">🌟 সকল শ্রেণি (৫ম - ১০ম)</option>
+                  <option value="5">৫ম শ্রেণি</option>
+                  <option value="6">৬ষ্ঠ শ্রেণি</option>
+                  <option value="7">৭ম শ্রেণি</option>
+                  <option value="8">৮ম শ্রেণি</option>
+                  <option value="9">৯ম শ্রেণি</option>
+                  <option value="10">১০ম শ্রেণি</option>
+                </select>
+              </div>
+
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold shadow-xs">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>🎯 প্রাপক: শুধুমাত্র 🎓 কোচিং শিক্ষার্থী (স্কুল শিক্ষার্থীরা বাদ)</span>
+              </div>
             </div>
           </div>
 
@@ -671,9 +678,9 @@ export default function AdminSmsManager() {
           {/* Send Broadcast Action Button */}
           <div className="flex items-center justify-between pt-4 border-t border-slate-100">
             <div className="text-xs text-slate-500 flex items-center gap-1.5">
-              <FaCircleInfo className="text-blue-500" />
+              <FaCircleInfo className="text-emerald-600" />
               <span>
-                BulkSMSBD গেটওয়ের মাধ্যমে একযোগে সকল প্রাপকের কাছে পৌঁছে যাবে।
+                বাল্ক নোটিশ শুধুমাত্র 🎓 কোচিং শিক্ষার্থীদের নম্বরে পাঠানো হবে (স্কুল শিক্ষার্থীদের বাদ রাখা হবে)।
               </span>
             </div>
 

@@ -4,6 +4,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { AttendanceStatus } from '@prisma/client';
 import { sendBulkSms, SMS_TEMPLATES } from '@/lib/smsService';
+import { getStudentProfile } from '@/lib/studentProfiles';
 
 export async function GET(req: Request) {
   try {
@@ -92,8 +93,18 @@ export async function POST(req: Request) {
               classGrade: parseInt(classGrade.toString()),
               rollNumber: absent.rollNumber,
             },
-            select: { phone: true, name: true },
+            select: { phone: true, name: true, email: true },
           });
+
+          // Check student profile: Only coaching students receive SMS, skip school students
+          const prof = getStudentProfile(
+            parseInt(classGrade.toString()),
+            absent.rollNumber,
+            user?.email
+          );
+          if (prof.studentType === 'school') {
+            continue;
+          }
 
           if (user?.phone) {
             const smsText = SMS_TEMPLATES.attendance({

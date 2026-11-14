@@ -1223,6 +1223,138 @@ export default function AdminPage() {
           </div>
         )}
       </div>
+
+      {/* Command Palette Modal (Ctrl + K) */}
+      {commandOpen && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-start justify-center pt-16 sm:pt-24 p-4">
+          <div className="bg-white rounded-3xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden animate-in zoom-in-95 duration-150 space-y-0">
+            {/* Search Input Bar */}
+            <div className="flex items-center gap-3 px-5 py-4 border-b border-slate-200 bg-slate-50/50">
+              <FaMagnifyingGlass className="w-4 h-4 text-slate-400 shrink-0" />
+              <input
+                autoFocus
+                type="text"
+                value={commandQuery}
+                onChange={(e) => setCommandQuery(e.target.value)}
+                placeholder="যেকোনো বিভাগ, কুইক অ্যাকশন বা টুল খুঁজুন... (যেমন: ফি, শিক্ষার্থী, ব্যাকআপ)"
+                className="w-full bg-transparent text-sm font-bold text-slate-800 focus:outline-none placeholder:text-slate-400"
+              />
+              <kbd
+                onClick={() => setCommandOpen(false)}
+                className="bg-white border border-slate-300 text-[10px] font-mono px-2 py-0.5 rounded-lg text-slate-500 font-bold cursor-pointer hover:bg-slate-100"
+              >
+                ESC
+              </kbd>
+            </div>
+
+            {/* Results / Navigation Groups */}
+            <div className="max-h-80 overflow-y-auto p-3 space-y-3 text-xs">
+              {/* Quick Actions */}
+              <div>
+                <p className="px-3 py-1 text-[10px] font-black uppercase tracking-wider text-slate-400">
+                  কুইক অ্যাকশন ও টুলস
+                </p>
+                <div className="space-y-1">
+                  <a
+                    href="/api/admin/backup"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setCommandOpen(false)}
+                    className="w-full px-3 py-2 rounded-xl hover:bg-slate-100 flex items-center justify-between transition cursor-pointer text-left"
+                  >
+                    <div className="flex items-center gap-2.5 font-bold text-slate-800">
+                      <FaCloudArrowDown className="w-4 h-4 text-emerald-600" />
+                      <span>সম্পূর্ণ সিস্টেম ব্যাকআপ ডাউনলোড (JSON)</span>
+                    </div>
+                    <span className="text-[10px] font-bold text-slate-400">Backup</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playNotificationChime(true);
+                      setCommandOpen(false);
+                    }}
+                    className="w-full px-3 py-2 rounded-xl hover:bg-slate-100 flex items-center justify-between transition cursor-pointer text-left"
+                  >
+                    <div className="flex items-center gap-2.5 font-bold text-slate-800">
+                      <FaVolumeHigh className="w-4 h-4 text-amber-500" />
+                      <span>পেমেন্ট নোটিফিকেশন বেল বাজান (Sound Test)</span>
+                    </div>
+                    <span className="text-[10px] font-bold text-slate-400">Audio Chime</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      toggleFullscreen();
+                      setCommandOpen(false);
+                    }}
+                    className="w-full px-3 py-2 rounded-xl hover:bg-slate-100 flex items-center justify-between transition cursor-pointer text-left"
+                  >
+                    <div className="flex items-center gap-2.5 font-bold text-slate-800">
+                      <FaExpand className="w-4 h-4 text-blue-600" />
+                      <span>ফুলস্ক্রিন মোড চালু / বন্ধ করুন</span>
+                    </div>
+                    <span className="text-[10px] font-bold text-slate-400">Fullscreen</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Main Admin Modules */}
+              <div>
+                <p className="px-3 py-1 text-[10px] font-black uppercase tracking-wider text-slate-400">
+                  বিভাগ ও ব্যবস্থাপনা
+                </p>
+                <div className="space-y-1">
+                  {[
+                    { id: "dashboard", label: "ড্যাশবোর্ড ওভারভিউ ও চার্ট", icon: FaChartPie, desc: "সার্বিক পরিসংখ্যান ও আয়" },
+                    { id: "students", label: "শিক্ষার্থী তালিকা ও প্রোফাইল", icon: FaUsers, desc: "ভর্তি, রোল ও আইডি কার্ড" },
+                    { id: "attendance", label: "দৈনিক রোল উপস্থিতি", icon: FaUserShield, desc: "উপস্থিতি গ্রহণ ও শিট" },
+                    { id: "coachingFees", label: "কোচিং ফি ও রসিদ", icon: FaCircleCheck, desc: "বকেয়া, আদায় ও মানি রিসিট" },
+                    { id: "sms", label: "বাল্ক ও সিঙ্গেল এসএমএস", icon: FaCommentSms, desc: "অভিভাবকদের নোটিফিকেশন" },
+                    { id: "purchases", label: "শিট ক্রয় অনুমোদন", icon: FaClock, desc: "পেইড শিট বিক্রয় ভেরিফিকেশন" },
+                    { id: "addPdf", label: "নতুন শিট আপলোড", icon: FaFilePdf, desc: "ফ্রি ও পেইড লেকচার শিট" },
+                    { id: "mcqQuiz", label: "অনলাইন কুইজ ও প্রশ্ন", icon: FaGraduationCap, desc: "ক্লাস ভিত্তিক পরীক্ষা" },
+                    { id: "settings", label: "অ্যাডমিন প্রোফাইল ও সেটিংস", icon: FaBolt, desc: "ছবি, পাসওয়ার্ড ও ব্যাকআপ" },
+                  ]
+                    .filter((item) =>
+                      !commandQuery.trim() ||
+                      item.label.toLowerCase().includes(commandQuery.toLowerCase()) ||
+                      item.desc.toLowerCase().includes(commandQuery.toLowerCase())
+                    )
+                    .map((item) => {
+                      const IconComponent = item.icon;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => {
+                            handleTabChange(item.id as AdminTab);
+                            setCommandOpen(false);
+                          }}
+                          className="w-full px-3 py-2 rounded-xl hover:bg-slate-100 flex items-center justify-between transition cursor-pointer text-left"
+                        >
+                          <div className="flex items-center gap-2.5 font-bold text-slate-800">
+                            <IconComponent className="w-4 h-4 text-slate-600" />
+                            <span>{item.label}</span>
+                          </div>
+                          <span className="text-[11px] text-slate-400">{item.desc}</span>
+                        </button>
+                      );
+                    })}
+                </div>
+              </div>
+            </div>
+
+            {/* Footer */}
+            <div className="px-5 py-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+              <span>যেকোনো অপশনে ক্লিক করলেই সাথে সাথে সেই পেজে চলে যাবে</span>
+              <span className="font-mono">Shikkha Nova ERP</span>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

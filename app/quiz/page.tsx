@@ -283,7 +283,10 @@ export default function QuizPage() {
           setUnlockedClasses((prev) => {
             const merged = Array.from(new Set([...prev, ...approvedClasses]));
             try {
-              localStorage.setItem("sn_unlocked_classes", JSON.stringify(merged));
+              localStorage.setItem(
+                "sn_unlocked_classes",
+                JSON.stringify(merged),
+              );
             } catch {}
             return merged;
           });
@@ -293,7 +296,10 @@ export default function QuizPage() {
           setUnlockedSubjects((prev) => {
             const merged = Array.from(new Set([...prev, ...approvedSubjects]));
             try {
-              localStorage.setItem("sn_unlocked_subjects", JSON.stringify(merged));
+              localStorage.setItem(
+                "sn_unlocked_subjects",
+                JSON.stringify(merged),
+              );
             } catch {}
             return merged;
           });
@@ -2059,7 +2065,8 @@ export default function QuizPage() {
                           p.status === "PENDING" &&
                           (p.scope === "all_classes" ||
                             (p.scope === pkg.unlockScope &&
-                              (!selectedClass || p.targetClass === selectedClass))),
+                              (!selectedClass ||
+                                p.targetClass === selectedClass))),
                       );
 
                       if (isAllUnlocked || isClassUnlocked) {
@@ -2370,7 +2377,12 @@ export default function QuizPage() {
                   ১. পেমেন্ট মাধ্যম নির্বাচন করুন (Select Method):
                 </label>
                 <span className="text-[10px] font-bold text-[#C8102E] bg-red-50 px-2 py-0.5 rounded-full border border-red-100">
-                  {QUIZ_PAYMENT_GATEWAYS.find((g) => g.id === selectedPaymentGateway)?.name} নির্বাচিত
+                  {
+                    QUIZ_PAYMENT_GATEWAYS.find(
+                      (g) => g.id === selectedPaymentGateway,
+                    )?.name
+                  }{" "}
+                  নির্বাচিত
                 </span>
               </div>
 
@@ -2391,7 +2403,9 @@ export default function QuizPage() {
                       {/* Check badge when selected */}
                       {isSelected && (
                         <div className="absolute top-1.5 right-1.5 text-xs">
-                          <FaCircleCheck className={`${gw.activeText} w-3.5 h-3.5`} />
+                          <FaCircleCheck
+                            className={`${gw.activeText} w-3.5 h-3.5`}
+                          />
                         </div>
                       )}
 
@@ -2429,7 +2443,9 @@ export default function QuizPage() {
                 ) || QUIZ_PAYMENT_GATEWAYS[0];
 
               return (
-                <div className={`p-3.5 rounded-2xl border ${activeGw.borderColor} ${activeGw.activeBg} space-y-2.5 transition-all`}>
+                <div
+                  className={`p-3.5 rounded-2xl border ${activeGw.borderColor} ${activeGw.activeBg} space-y-2.5 transition-all`}
+                >
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <div className="flex items-center gap-2">
                       <div className="h-6 w-10 bg-white rounded-md p-0.5 border border-slate-200 flex items-center justify-center shadow-2xs">
@@ -2443,7 +2459,9 @@ export default function QuizPage() {
                         <span className="text-xs font-black text-slate-800">
                           {activeGw.badge} নম্বর:
                         </span>
-                        <p className="text-[10px] text-slate-500">Send Money করুন</p>
+                        <p className="text-[10px] text-slate-500">
+                          Send Money করুন
+                        </p>
                       </div>
                     </div>
 
@@ -2465,7 +2483,9 @@ export default function QuizPage() {
 
                     <button
                       type="button"
-                      onClick={() => handleCopyNumber(activeGw.number, activeGw.name)}
+                      onClick={() =>
+                        handleCopyNumber(activeGw.number, activeGw.name)
+                      }
                       className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 rounded-lg text-xs font-bold transition flex items-center gap-1 cursor-pointer active:scale-95"
                       title="নম্বরটি কপি করুন"
                     >
@@ -2475,7 +2495,11 @@ export default function QuizPage() {
                   </div>
 
                   <p className="text-[11px] text-slate-600 leading-tight">
-                    আপনার <strong className="text-slate-900">{activeGw.name}</strong> অ্যাপ বা ডায়াল কোড ব্যবহার করে উপরের নম্বরে <strong>৳{paymentAmount}</strong> Send Money করে প্রাপ্ত Transaction ID (TrxID) নিচে লিখুন।
+                    আপনার{" "}
+                    <strong className="text-slate-900">{activeGw.name}</strong>{" "}
+                    অ্যাপ বা ডায়াল কোড ব্যবহার করে উপরের নম্বরে{" "}
+                    <strong>৳{paymentAmount}</strong> Send Money করে প্রাপ্ত
+                    Transaction ID (TrxID) নিচে লিখুন।
                   </p>
                 </div>
               );
@@ -2562,14 +2586,18 @@ export default function QuizPage() {
                 <span>অ্যাডমিন ভেরিফিকেশন ও আনলক প্রক্রিয়া:</span>
               </div>
               <p className="text-[11px] text-amber-800 leading-relaxed">
-                টাকা পাঠিয়ে TrxID সাবমিট করার পর রিকোয়েস্টটি সরাসরি অ্যাডমিন প্যানেলে যাবে। অ্যাডমিন bKash/Nagad স্টেটমেন্ট যাচাই করে অনুমোদন দেওয়ার সাথে সাথেই টেস্টটি স্বয়ংক্রিয়ভাবে আনলক হয়ে যাবে।
+                টাকা পাঠিয়ে TrxID সাবমিট করার পর রিকোয়েস্টটি সরাসরি অ্যাডমিন
+                প্যানেলে যাবে। অ্যাডমিন bKash/Nagad স্টেটমেন্ট যাচাই করে অনুমোদন
+                দেওয়ার সাথে সাথেই টেস্টটি স্বয়ংক্রিয়ভাবে আনলক হয়ে যাবে।
               </p>
             </div>
 
             {/* Any Pending Requests for this user */}
             {userPurchases.filter((p) => p.status === "PENDING").length > 0 && (
               <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2 text-xs">
-                <span className="font-bold text-slate-700 block">আপনার অপেক্ষমাণ পেমেন্ট রিকোয়েস্ট:</span>
+                <span className="font-bold text-slate-700 block">
+                  আপনার অপেক্ষমাণ পেমেন্ট রিকোয়েস্ট:
+                </span>
                 {userPurchases
                   .filter((p) => p.status === "PENDING")
                   .slice(0, 2)
@@ -2579,9 +2607,12 @@ export default function QuizPage() {
                       className="bg-white p-2.5 rounded-xl border border-slate-200 flex items-center justify-between shadow-2xs"
                     >
                       <div>
-                        <p className="font-mono font-bold text-slate-900">TrxID: {pur.trxId}</p>
+                        <p className="font-mono font-bold text-slate-900">
+                          TrxID: {pur.trxId}
+                        </p>
                         <p className="text-[10px] text-slate-500">
-                          {pur.paymentMethod} • ৳{pur.amount} • {pur.packageName || "কুইজ প্যাকেজ"}
+                          {pur.paymentMethod} • ৳{pur.amount} •{" "}
+                          {pur.packageName || "কুইজ প্যাকেজ"}
                         </p>
                       </div>
                       <span className="text-[10px] font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full border border-amber-300 flex items-center gap-1 shrink-0">
@@ -2597,7 +2628,8 @@ export default function QuizPage() {
             <form onSubmit={handleVerifyUnlock} className="space-y-3 pt-1">
               <div>
                 <label className="text-xs font-bold text-slate-700 block mb-1">
-                  যে নম্বর থেকে টাকা পাঠিয়েছেন (Sender Mobile Number) <span className="text-rose-500">*</span>
+                  যে নম্বর থেকে টাকা পাঠিয়েছেন (Sender Mobile Number){" "}
+                  <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
                   <input
@@ -2617,7 +2649,8 @@ export default function QuizPage() {
 
               <div>
                 <label className="text-xs font-bold text-slate-700 block mb-1">
-                  TrxID (Transaction ID) লিখুন <span className="text-rose-500">*</span>
+                  TrxID (Transaction ID) লিখুন{" "}
+                  <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
                   <input

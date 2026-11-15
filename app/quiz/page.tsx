@@ -305,18 +305,16 @@ export default function QuizPage() {
     }
   }, [session?.user]);
 
-  // Live polling: if there are any PENDING purchases, poll every 6 seconds to auto-unlock as soon as admin approves
+  // Live polling: poll every 5 seconds so Admin status updates (Approve / Pending / Reject) reflect immediately in real time
   useEffect(() => {
     if (!session?.user) return;
-    const hasPending = userPurchases.some((p) => p.status === "PENDING");
-    if (!hasPending) return;
 
     const timer = setInterval(() => {
       fetchUserQuizPurchases();
-    }, 6000);
+    }, 5000);
 
     return () => clearInterval(timer);
-  }, [userPurchases, session?.user]);
+  }, [session?.user]);
 
   const handleCopyNumber = (num: string, name: string) => {
     try {

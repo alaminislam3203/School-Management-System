@@ -201,6 +201,17 @@ export async function GET(req: Request) {
         return a.name.localeCompare(b.name, 'bn');
       });
 
+      // Mark chapters: 1st and 2nd chapters are FREE, 3rd onwards are PAID!
+      chapters = chapters.map((c, index) => {
+        const isFree = typeof c.chNum === 'number' && c.chNum > 0 ? c.chNum <= 2 : index < 2;
+        return {
+          ...c,
+          chapterIndex: index + 1,
+          isFree,
+          isPaid: !isFree,
+        };
+      });
+
       return NextResponse.json({
         success: true,
         subjectKey,

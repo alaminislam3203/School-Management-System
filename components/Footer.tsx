@@ -212,6 +212,24 @@ export default function Footer() {
                   <span>যোগাযোগ করুন</span>
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/privacy-policy"
+                  className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
+                >
+                  <FaChevronRight className="w-2.5 h-2.5 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
+                  <span>প্রাইভেসি পলিসি</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/terms-and-conditions"
+                  className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
+                >
+                  <FaChevronRight className="w-2.5 h-2.5 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
+                  <span>শর্তাবলী ও নিয়মাবলী</span>
+                </Link>
+              </li>
             </ul>
           </div>
 

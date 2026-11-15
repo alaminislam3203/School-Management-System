@@ -62,6 +62,7 @@ import {
   FaPhone,
   FaArrowRight,
   FaUnlock,
+  FaLightbulb,
 } from "react-icons/fa6";
 import { HiSparkles } from "react-icons/hi2";
 import { CustomExam } from "@/lib/quizExamStorage";
@@ -665,7 +666,7 @@ export default function QuizPage() {
         ? `মোট ${totalBankCount.toLocaleString("bn-BD")}টি প্রশ্নের ব্যাংক থেকে ৩০টি বাছাইকৃত প্রশ্ন`
         : `মোট ${totalBankCount}টি প্রশ্নের মডেল টেস্ট`,
     );
-    setActiveTestBadge(`📖 ${subjectName}`);
+    setActiveTestBadge(subjectName);
 
     const secs = Math.max(10, Math.min(30, displayQuestions.length)) * 60;
     setTimeLeft(secs);
@@ -690,10 +691,10 @@ export default function QuizPage() {
     setReviewFilter("all");
 
     // Determine Medal
-    let medal = "⭐ Top 10";
-    if (percentage === 100) medal = "🥇 Gold";
-    else if (percentage >= 80) medal = "🥈 Silver";
-    else if (percentage >= 60) medal = "🥉 Bronze";
+    let medal = "Top 10";
+    if (percentage === 100) medal = "Gold";
+    else if (percentage >= 80) medal = "Silver";
+    else if (percentage >= 60) medal = "Bronze";
 
     const finalStudentName =
       studentNameInput.trim() ||
@@ -763,12 +764,9 @@ export default function QuizPage() {
       toast.success(`পরীক্ষা জমা দেওয়া হয়েছে! আপনার স্কোর: ${score}/${total}`);
     } else {
       setIsTestActive(false);
-      toast(
-        "⏰ সময় সমাপ্ত! আপনার উত্তরপত্র স্বয়ংক্রিয়ভাবে জমা নিয়ে পরীক্ষা ক্লোজ করা হয়েছে।",
-        {
-          icon: "⏳",
-          duration: 5000,
-        },
+      toast.error(
+        "সময় সমাপ্ত! আপনার উত্তরপত্র স্বয়ংক্রিয়ভাবে জমা নিয়ে পরীক্ষা ক্লোজ করা হয়েছে।",
+        { duration: 5000 },
       );
     }
   };
@@ -1032,7 +1030,7 @@ export default function QuizPage() {
     setActiveTestSubtitle(
       `বোর্ড স্ট্যান্ডার্ড সকল বিষয় থেকে বাছাইকৃত স্পেশাল ৩০টি প্রশ্ন`,
     );
-    setActiveTestBadge("💎 Premium Test");
+    setActiveTestBadge("Premium Test");
 
     const secs = Math.max(10, Math.min(30, displayQuestions.length)) * 60;
     setTimeLeft(secs);

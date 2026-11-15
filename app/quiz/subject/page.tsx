@@ -2540,6 +2540,19 @@ function SubjectDetailsContent() {
                   </span>
                 </div>
 
+                {/* Pending Approval Notice */}
+                {isSubjectPaymentPending && (
+                  <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 space-y-1">
+                    <div className="flex items-center gap-1.5 font-black text-xs text-amber-800">
+                      <FaClock className="w-3.5 h-3.5 text-amber-600 animate-spin" />
+                      <span>পেমেন্ট রিকোয়েস্ট অপেক্ষমাণ (Pending Approval)</span>
+                    </div>
+                    <p className="text-[11px] leading-relaxed font-medium">
+                      আপনার সাবমিট করা TrxID এবং পেমেন্ট রিকোয়েস্টটি অ্যাডমিন অনুমোদনের অপেক্ষায় রয়েছে। অ্যাডমিন যাচাই করে অনুমোদন দেওয়ার সাথে সাথে এই বিষয়ের সকল অধ্যায় ও টেস্ট স্বয়ংক্রিয়ভাবে আনলক হয়ে যাবে।
+                    </p>
+                  </div>
+                )}
+
                 {/* Payment Methods */}
                 <div className="space-y-2">
                   <div className="text-xs font-bold text-slate-700">
@@ -2549,14 +2562,21 @@ function SubjectDetailsContent() {
                     <button
                       type="button"
                       onClick={() => {
-                        setSelectedPaymentGateway("bKash");
+                        setSelectedPaymentGateway("bkash");
                         copyNumber("01712592519", "bKash");
                       }}
-                      className="p-2.5 rounded-xl bg-pink-50 border border-pink-200 text-left hover:bg-pink-100 transition cursor-pointer flex items-center justify-between"
+                      className={`p-2.5 rounded-xl bg-pink-50 border text-left hover:bg-pink-100 transition cursor-pointer flex items-center justify-between ${
+                        selectedPaymentGateway.toLowerCase() === "bkash"
+                          ? "border-pink-500 ring-2 ring-pink-400 bg-pink-100/80"
+                          : "border-pink-200"
+                      }`}
                     >
                       <div>
-                        <div className="font-black text-pink-700 text-[11px]">
-                          bKash (Personal)
+                        <div className="font-black text-pink-700 text-[11px] flex items-center gap-1">
+                          <span>bKash (Personal)</span>
+                          {selectedPaymentGateway.toLowerCase() === "bkash" && (
+                            <span className="text-[8px] bg-pink-600 text-white px-1 py-0.2 rounded-full font-bold">সিলেক্টেড</span>
+                          )}
                         </div>
                         <div className="font-mono text-slate-800 font-bold text-xs mt-0.5">
                           01712592519
@@ -2568,14 +2588,21 @@ function SubjectDetailsContent() {
                     <button
                       type="button"
                       onClick={() => {
-                        setSelectedPaymentGateway("Nagad");
+                        setSelectedPaymentGateway("nagad");
                         copyNumber("01712592519", "Nagad");
                       }}
-                      className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-left hover:bg-amber-100 transition cursor-pointer flex items-center justify-between"
+                      className={`p-2.5 rounded-xl bg-amber-50 border text-left hover:bg-amber-100 transition cursor-pointer flex items-center justify-between ${
+                        selectedPaymentGateway.toLowerCase() === "nagad"
+                          ? "border-amber-500 ring-2 ring-amber-400 bg-amber-100/80"
+                          : "border-amber-200"
+                      }`}
                     >
                       <div>
-                        <div className="font-black text-amber-800 text-[11px]">
-                          Nagad (Personal)
+                        <div className="font-black text-amber-800 text-[11px] flex items-center gap-1">
+                          <span>Nagad (Personal)</span>
+                          {selectedPaymentGateway.toLowerCase() === "nagad" && (
+                            <span className="text-[8px] bg-amber-600 text-white px-1 py-0.2 rounded-full font-bold">সিলেক্টেড</span>
+                          )}
                         </div>
                         <div className="font-mono text-slate-800 font-bold text-xs mt-0.5">
                           01712592519
@@ -2587,14 +2614,21 @@ function SubjectDetailsContent() {
                     <button
                       type="button"
                       onClick={() => {
-                        setSelectedPaymentGateway("Rocket");
+                        setSelectedPaymentGateway("rocket");
                         copyNumber("017125925194", "Rocket");
                       }}
-                      className="p-2.5 rounded-xl bg-purple-50 border border-purple-200 text-left hover:bg-purple-100 transition cursor-pointer flex items-center justify-between"
+                      className={`p-2.5 rounded-xl bg-purple-50 border text-left hover:bg-purple-100 transition cursor-pointer flex items-center justify-between ${
+                        selectedPaymentGateway.toLowerCase() === "rocket"
+                          ? "border-purple-500 ring-2 ring-purple-400 bg-purple-100/80"
+                          : "border-purple-200"
+                      }`}
                     >
                       <div>
-                        <div className="font-black text-purple-700 text-[11px]">
-                          Rocket (Personal)
+                        <div className="font-black text-purple-700 text-[11px] flex items-center gap-1">
+                          <span>Rocket (Personal)</span>
+                          {selectedPaymentGateway.toLowerCase() === "rocket" && (
+                            <span className="text-[8px] bg-purple-600 text-white px-1 py-0.2 rounded-full font-bold">সিলেক্টেড</span>
+                          )}
                         </div>
                         <div className="font-mono text-slate-800 font-bold text-xs mt-0.5">
                           017125925194
@@ -2606,14 +2640,21 @@ function SubjectDetailsContent() {
                     <button
                       type="button"
                       onClick={() => {
-                        setSelectedPaymentGateway("Upay");
+                        setSelectedPaymentGateway("upay");
                         copyNumber("01712592519", "Upay");
                       }}
-                      className="p-2.5 rounded-xl bg-blue-50 border border-blue-200 text-left hover:bg-blue-100 transition cursor-pointer flex items-center justify-between"
+                      className={`p-2.5 rounded-xl bg-blue-50 border text-left hover:bg-blue-100 transition cursor-pointer flex items-center justify-between ${
+                        selectedPaymentGateway.toLowerCase() === "upay"
+                          ? "border-blue-500 ring-2 ring-blue-400 bg-blue-100/80"
+                          : "border-blue-200"
+                      }`}
                     >
                       <div>
-                        <div className="font-black text-blue-700 text-[11px]">
-                          Upay (Personal)
+                        <div className="font-black text-blue-700 text-[11px] flex items-center gap-1">
+                          <span>Upay (Personal)</span>
+                          {selectedPaymentGateway.toLowerCase() === "upay" && (
+                            <span className="text-[8px] bg-blue-600 text-white px-1 py-0.2 rounded-full font-bold">সিলেক্টেড</span>
+                          )}
                         </div>
                         <div className="font-mono text-slate-800 font-bold text-xs mt-0.5">
                           01712592519

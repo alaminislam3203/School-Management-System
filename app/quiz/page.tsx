@@ -1982,9 +1982,7 @@ export default function QuizPage() {
                     <ul className="text-xs text-slate-600 space-y-2 pt-3 border-t border-slate-100">
                       {pkg.features.map((feat, fIdx) => (
                         <li key={fIdx} className="flex items-start gap-2">
-                          <span className="text-emerald-600 font-black shrink-0 mt-0.5">
-                            ✓
-                          </span>
+                          <FaCheck className="w-3 h-3 text-emerald-600 shrink-0 mt-0.5" />
                           <span className="leading-snug">{feat}</span>
                         </li>
                       ))}
@@ -2036,7 +2034,7 @@ export default function QuizPage() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────────
-          8. 🏆 RESULT BOARD / LEADERBOARD SECTION
+          8. RESULT BOARD / LEADERBOARD SECTION
       ───────────────────────────────────────────────────────────── */}
       <section
         ref={resultsRef}

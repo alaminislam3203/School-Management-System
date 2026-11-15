@@ -23,8 +23,8 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 py-10 sm:py-16">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <div className="min-h-screen bg-slate-50 text-slate-800 pt-3 sm:pt-6 pb-12 sm:pb-16">
+      <div className="max-w-6xl xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
         {/* Navigation Breadcrumb */}
         <div className="flex items-center gap-2 text-xs text-slate-500 font-semibold">
           <Link
@@ -39,33 +39,33 @@ export default function PrivacyPolicyPage() {
         </div>
 
         {/* Header Hero Card */}
-        <div className="bg-gradient-to-r from-[#0A1E3C] via-[#0F284E] to-[#C8102E] rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
-          <div className="absolute right-0 top-0 translate-x-8 -translate-y-8 opacity-10 pointer-events-none">
-            <FaShieldHalved className="w-64 h-64 text-white" />
+        <div className="bg-gradient-to-r from-[#0A1E3C] via-[#0F284E] to-[#C8102E] rounded-2xl sm:rounded-3xl p-4 sm:p-7 md:p-10 text-white shadow-xl relative overflow-hidden">
+          <div className="absolute right-0 top-0 translate-x-4 sm:translate-x-8 -translate-y-4 sm:-translate-y-8 opacity-10 pointer-events-none">
+            <FaShieldHalved className="w-32 sm:w-48 md:w-64 h-32 sm:h-48 md:h-64 text-white" />
           </div>
 
-          <div className="relative z-10 space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-bold backdrop-blur-xs border border-white/20">
-              <FaLock className="w-3 h-3 text-cyan-300" />
+          <div className="relative z-10 space-y-2 sm:space-y-3">
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/15 text-white text-[10px] sm:text-xs font-bold backdrop-blur-xs border border-white/20 w-fit">
+              <FaLock className="w-2.5 sm:w-3 h-2.5 sm:h-3 text-cyan-300" />
               <span>নিরাপদ ও নির্ভরযোগ্য প্ল্যাটফর্ম</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight">
+            <h1 className="text-lg sm:text-2xl md:text-3xl lg:text-4xl font-black tracking-tight leading-tight">
               গোপনীয়তা নীতিমালা (Privacy Policy)
             </h1>
-            <p className="text-xs sm:text-sm text-slate-200 max-w-2xl leading-relaxed">
+            <p className="text-[11px] sm:text-xs md:text-sm text-slate-200 max-w-2xl leading-relaxed sm:leading-relaxed">
               শিক্ষানোভা একাডেমিতে শিক্ষার্থী ও অভিভাবকদের তথ্যের গোপনীয়তা ও
               নিরাপত্তা বজায় রাখা আমাদের সর্বোচ্চ অগ্রাধিকার। আমাদের ওয়েবসাইট ও
               ডিজিটাল সেবা ব্যবহারের ক্ষেত্রে আপনার তথ্যের সুরক্ষা নিশ্চিত করতে
               এই নীতিমালা কার্যকর।
             </p>
-            <div className="pt-2 text-[11px] text-slate-300 font-mono">
+            <div className="pt-0.5 sm:pt-2 text-[10px] sm:text-[11px] text-slate-300 font-mono">
               সর্বশেষ হালনাগাদ: ১৫ নভেম্বর, ২০২৬
             </div>
           </div>
         </div>
 
         {/* Content Body Container */}
-        <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-xs space-y-8 text-xs sm:text-sm leading-relaxed text-slate-700">
+        <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-7 md:p-10 border border-slate-200/80 shadow-xs space-y-6 sm:space-y-8 text-xs sm:text-sm leading-relaxed text-slate-700">
           {/* Section 1 */}
           <section className="space-y-3">
             <div className="flex items-center gap-2.5 text-[#0A1E3C]">

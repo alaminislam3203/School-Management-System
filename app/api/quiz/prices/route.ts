@@ -43,6 +43,7 @@ export async function POST(req: Request) {
         10: Number(body.classPrices?.[10] ?? body.classPrices?.['10'] ?? current.classPrices[10]),
       },
       subjectPrice: Number(body.subjectPrice ?? current.subjectPrice),
+      chapterPrice: Number(body.chapterPrice ?? current.chapterPrice ?? 30),
       packages: {
         singleSubject: Number(body.packages?.singleSubject ?? current.packages.singleSubject),
         fullClass: Number(body.packages?.fullClass ?? current.packages.fullClass),

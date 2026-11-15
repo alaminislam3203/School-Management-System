@@ -190,6 +190,7 @@ export async function getQuizPricesFromDb(): Promise<QuizPrices> {
         ...(dbPrices.classPrices || {}),
       },
       subjectPrice: Number(dbPrices.subjectPrice) || DEFAULT_QUIZ_PRICES.subjectPrice,
+      chapterPrice: Number(dbPrices.chapterPrice) || DEFAULT_QUIZ_PRICES.chapterPrice,
       packages: {
         singleSubject: Number(dbPrices.packages?.singleSubject) || DEFAULT_QUIZ_PRICES.packages.singleSubject,
         fullClass: Number(dbPrices.packages?.fullClass) || DEFAULT_QUIZ_PRICES.packages.fullClass,

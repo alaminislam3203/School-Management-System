@@ -85,6 +85,21 @@ interface SubjectExamItem {
   isBuiltIn?: boolean;
 }
 
+export interface UserQuizPurchase {
+  id: string;
+  trxId: string;
+  amount: number;
+  paymentMethod: string;
+  senderPhone: string;
+  status: "PENDING" | "APPROVED" | "REJECTED";
+  note?: string;
+  createdAt: string;
+  scope?: "single_class" | "single_subject" | "all_classes";
+  targetClass?: number;
+  targetSubject?: string | null;
+  packageName?: string;
+}
+
 function SubjectDetailsContent() {
   const searchParams = useSearchParams();
   const router = useRouter();

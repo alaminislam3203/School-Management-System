@@ -110,6 +110,9 @@ function SubjectDetailsContent() {
       author?: string;
       testCount: number;
       totalQuestions: number;
+      isFree?: boolean;
+      isPaid?: boolean;
+      chapterIndex?: number;
       tests: { id: string; name: string; min: number; questionCount: number }[];
     }[]
   >([]);
@@ -117,6 +120,10 @@ function SubjectDetailsContent() {
   const [chapterSearch, setChapterSearch] = useState<string>("");
   const [expandedChapter, setExpandedChapter] = useState<string | null>(null);
   const [isPracticeMode, setIsPracticeMode] = useState<boolean>(false);
+  const [selectedPaymentGateway, setSelectedPaymentGateway] =
+    useState<string>("bkash");
+  const [senderPhoneInput, setSenderPhoneInput] = useState<string>("");
+  const [submittingPayment, setSubmittingPayment] = useState<boolean>(false);
 
   const isBdwpSubject =
     selectedSubject.includes("বাংলাদেশ ও বিশ্বপরিচয়") ||
@@ -631,6 +638,39 @@ function SubjectDetailsContent() {
       return;
     }
 
+    // Check Chapter Paid Lock (1st and 2nd chapters are Free, 3rd+ are Paid)
+    const chGroup = chapterGroups.find((c) =>
+      c.tests.some((t) => t.id === testId),
+    );
+    const isSubjectUnlocked =
+      unlockedSubjects.includes(`${selectedClass}_${selectedSubject}`) ||
+      unlockedSubjects.includes(`${selectedClass}_${selectedSubject}_chapters`) ||
+      unlockedClasses.includes(selectedClass) ||
+      session?.user?.role === "ADMIN";
+
+    const isChapterFree = chGroup ? Boolean(chGroup.isFree) : false;
+    const isUnlocked = isChapterFree || isSubjectUnlocked;
+
+    if (!isUnlocked) {
+      setTargetPaidExam({
+        id: `chapter_${selectedClass}_${selectedSubject}`,
+        title: `${toBengaliClass(selectedClass)} শ্রেণি — ${selectedSubject} (পেইড অধ্যায়সমূহ)`,
+        subtitle:
+          "১ম ও ২য় অধ্যায় ব্যতীত বাকি সকল পেইড অধ্যায় আনলক করতে পেমেন্ট করুন।",
+        classGrade: selectedClass,
+        subject: selectedSubject,
+        durationMinutes: 20,
+        questionCount: chGroup?.totalQuestions || 20,
+        isPaid: true,
+        price: quizPrices.chapterPrice || 30,
+        sourceType: "custom",
+      });
+      setAccessCodeInput("");
+      setUnlockSuccessMsg("");
+      setPaymentModalOpen(true);
+      return;
+    }
+
     try {
       toast.loading("টেস্ট লোড হচ্ছে...", { id: "load_ch_test" });
       const res = await fetch(
@@ -698,7 +738,7 @@ function SubjectDetailsContent() {
   };
 
   // Verify Unlock Paid Test via TrxID
-  const handleVerifyUnlock = (e: React.FormEvent) => {
+  const handleVerifyUnlock = async (e: React.FormEvent) => {
     e.preventDefault();
     const code = accessCodeInput.trim().toUpperCase();
 
@@ -710,8 +750,32 @@ function SubjectDetailsContent() {
       return;
     }
 
+    setSubmittingPayment(true);
     const subjectKey = `${selectedClass}_${selectedSubject}`;
-    const updatedSubs = Array.from(new Set([...unlockedSubjects, subjectKey]));
+    const chapterKey = `${selectedClass}_${selectedSubject}_chapters`;
+    const updatedSubs = Array.from(
+      new Set([...unlockedSubjects, subjectKey, chapterKey]),
+    );
+
+    // Send purchase request to backend for admin verification
+    try {
+      await fetch("/api/quiz/purchases", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          packageName:
+            targetPaidExam?.title ||
+            `${toBengaliClass(selectedClass)} শ্রেণি — ${selectedSubject} (পেইড অধ্যায়সমূহ)`,
+          targetClass: selectedClass,
+          scope: "single_subject",
+          amount: targetPaidExam?.price || quizPrices.chapterPrice || 30,
+          paymentMethod: selectedPaymentGateway || "bKash",
+          trxId: code,
+          senderPhone: senderPhoneInput.trim(),
+        }),
+      });
+    } catch {}
+
     setUnlockedSubjects(updatedSubs);
 
     try {
@@ -724,17 +788,18 @@ function SubjectDetailsContent() {
       }
     } catch {}
 
+    setSubmittingPayment(false);
     setUnlockSuccessMsg(
-      `🎉 অভিনন্দন! ${toBengaliClass(selectedClass)} শ্রেণির "${selectedSubject}" বিষয়ের মডেল টেস্ট আনলক হয়েছে!`,
+      `পেমেন্ট রিকোয়েস্ট সফল হয়েছে! অ্যাডমিন ভেরিফিকেশন ও অনুমোদনের সাথে সাথে সকল অধ্যায় আনলক থাকবে।`,
     );
-    toast.success("পেইড মডেল টেস্ট সফলভাবে আনলক হয়েছে!");
+    toast.success("পেমেন্ট রিকোয়েস্ট পাঠানো হয়েছে!");
 
     setTimeout(() => {
       setPaymentModalOpen(false);
-      if (targetPaidExam) {
+      if (targetPaidExam && !targetPaidExam.id.startsWith("chapter_")) {
         launchExam(targetPaidExam);
       }
-    }, 1200);
+    }, 1500);
   };
 
   // Copy helper

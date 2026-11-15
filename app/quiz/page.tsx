@@ -1213,16 +1213,18 @@ export default function QuizPage() {
               <span className="w-6 h-6 sm:w-10 sm:h-10 rounded-lg sm:rounded-2xl bg-amber-500 text-white flex items-center justify-center text-xs sm:text-base group-hover:rotate-12 transition-transform shadow-xs">
                 <FaAward />
               </span>
-              <span className="text-[10px] font-black text-amber-800 bg-amber-200/60 px-2 py-0.5 rounded-full hidden sm:inline-block">
-                র‍্যাংকিং ➔
+              <span className="text-[10px] font-black text-amber-800 bg-amber-200/60 px-2 py-0.5 rounded-full hidden sm:inline-flex items-center gap-1">
+                <span>র‍্যাংকিং</span>
+                <FaArrowRight className="w-2 h-2" />
               </span>
             </div>
             <div>
               <div className="text-xs sm:text-2xl font-black text-amber-950 tracking-tight truncate">
                 শীর্ষ ফলাফল
               </div>
-              <div className="text-[9px] sm:text-xs font-bold text-amber-800/80 mt-0.5 truncate">
-                মেরিট লিস্ট ➔
+              <div className="text-[9px] sm:text-xs font-bold text-amber-800/80 mt-0.5 truncate flex items-center gap-1">
+                <span>মেরিট লিস্ট</span>
+                <FaArrowRight className="w-2 h-2" />
               </div>
             </div>
           </div>
@@ -1251,13 +1253,17 @@ export default function QuizPage() {
                 key={cls}
                 type="button"
                 onClick={() => setSelectedClass(cls)}
-                className={`p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border text-center transition-all duration-200 group relative overflow-hidden ${
+                className={`p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border text-center transition-all duration-200 group relative overflow-hidden cursor-pointer ${
                   isSelected
                     ? "bg-gradient-to-tr from-[#9B0D23] via-[#C8102E] to-[#E5254A] text-white border-transparent shadow-lg shadow-red-600/25 scale-102"
                     : "bg-white hover:bg-red-50/40 text-slate-700 border-slate-200 hover:border-red-200 shadow-xs"
                 }`}
               >
-                <div className="text-xl sm:text-2xl mb-0.5 sm:mb-1">🎓</div>
+                <div className="text-xl sm:text-2xl mb-0.5 sm:mb-1 flex justify-center">
+                  <FaGraduationCap
+                    className={`w-6 h-6 ${isSelected ? "text-amber-300" : "text-slate-600 group-hover:text-[#C8102E]"}`}
+                  />
+                </div>
                 <div className="font-black text-xs sm:text-base">
                   {toBengaliClass(cls)} শ্রেণি
                 </div>
@@ -1337,9 +1343,10 @@ export default function QuizPage() {
                     }
                     setIsTestActive(false);
                   }}
-                  className="px-3.5 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition cursor-pointer"
+                  className="px-3.5 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition cursor-pointer flex items-center gap-1.5"
                 >
-                  ✕ বন্ধ করুন
+                  <FaXmark className="w-3.5 h-3.5" />
+                  <span>বন্ধ করুন</span>
                 </button>
               </div>
             </div>
@@ -1358,9 +1365,9 @@ export default function QuizPage() {
                     </h4>
                     <p className="text-[11px] sm:text-xs text-slate-300">
                       {quizScore === activeQuestions.length
-                        ? "🎉 অসাধারণ! আপনি ১০০% সঠিক উত্তর দিয়ে গোল্ড মেডেল অর্জন করেছেন!"
+                        ? "অসাধারণ! আপনি ১০০% সঠিক উত্তর দিয়ে গোল্ড মেডেল অর্জন করেছেন!"
                         : quizScore >= activeQuestions.length * 0.8
-                          ? "👏 খুব চমৎকার ফলাফল! সিলভার মেডেল নিশ্চিত হয়েছে।"
+                          ? "খুব চমৎকার ফলাফল! সিলভার মেডেল নিশ্চিত হয়েছে।"
                           : "ভুল উত্তরগুলো ফিল্টার করে সঠিক ব্যাখ্যা পড়ে নিন। পরবর্তী টেস্টের জন্য শুভকামনা!"}
                     </p>
                   </div>
@@ -1457,7 +1464,7 @@ export default function QuizPage() {
             {filteredReviewQuestions.length === 0 ? (
               <div className="py-12 text-center text-slate-500 text-sm bg-slate-50 rounded-2xl border border-slate-200">
                 {isSubmitted
-                  ? "এই ফিল্টারে কোনো প্রশ্ন নেই! 🎉"
+                  ? "এই ফিল্টারে কোনো প্রশ্ন নেই।"
                   : "এই ক্যাটাগরিতে এখনও কোনো প্রশ্ন আপলোড করা হয়নি।"}
               </div>
             ) : (
@@ -1556,8 +1563,9 @@ export default function QuizPage() {
                       {isSubmitted && item.explanation && (
                         <div className="mt-3.5 pl-0 sm:pl-8">
                           <div className="bg-white/90 border border-slate-200 p-3 rounded-xl text-xs text-slate-600 space-y-1">
-                            <p className="font-bold text-slate-800">
-                              💡 ব্যাখ্যা ও সঠিক উত্তর:
+                            <p className="font-bold text-slate-800 flex items-center gap-1.5">
+                              <FaLightbulb className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                              <span>ব্যাখ্যা ও সঠিক উত্তর:</span>
                             </p>
                             <p>{item.explanation}</p>
                           </div>
@@ -1706,7 +1714,7 @@ export default function QuizPage() {
                     {hasCode ? (
                       <FaLock className="w-2.5 sm:w-3 h-2.5 sm:h-3" />
                     ) : (
-                      <span>➔</span>
+                      <FaArrowRight className="w-2.5 sm:w-3 h-2.5 sm:h-3" />
                     )}
                   </button>
                 </div>
@@ -1884,7 +1892,8 @@ export default function QuizPage() {
                   </div>
                   <div className="w-full py-2 rounded-xl bg-slate-100 group-hover:bg-[#C8102E] text-slate-700 group-hover:text-white font-bold text-xs transition flex items-center justify-center gap-1.5">
                     <FaBookOpen className="w-3 h-3" />
-                    <span>মডেল টেস্টসমূহ দেখুন ➔</span>
+                    <span>মডেল টেস্টসমূহ দেখুন</span>
+                    <FaArrowRight className="w-2.5 h-2.5" />
                   </div>
                 </Link>
               );

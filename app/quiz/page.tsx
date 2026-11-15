@@ -247,6 +247,79 @@ export default function QuizPage() {
   const [selectedPaymentGateway, setSelectedPaymentGateway] =
     useState<QuizPaymentMethodType>("BKASH");
   const [unlockSuccessMsg, setUnlockSuccessMsg] = useState<string>("");
+  const [userPurchases, setUserPurchases] = useState<UserQuizPurchase[]>([]);
+  const [submittingPayment, setSubmittingPayment] = useState<boolean>(false);
+
+  const fetchUserQuizPurchases = async () => {
+    if (!session?.user) return;
+    try {
+      const res = await fetch("/api/quiz/purchases", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (Array.isArray(data.purchases)) {
+        setUserPurchases(data.purchases);
+
+        // Detect approved purchases and unlock corresponding tests automatically
+        const approvedClasses: number[] = [];
+        const approvedSubjects: string[] = [];
+
+        data.purchases.forEach((pur: UserQuizPurchase) => {
+          if (pur.status === "APPROVED") {
+            if (pur.scope === "all_classes") {
+              approvedClasses.push(5, 6, 7, 8, 9, 10);
+            } else if (pur.scope === "single_class" && pur.targetClass) {
+              approvedClasses.push(pur.targetClass);
+            } else if (
+              pur.scope === "single_subject" &&
+              pur.targetClass &&
+              pur.targetSubject
+            ) {
+              approvedSubjects.push(`${pur.targetClass}_${pur.targetSubject}`);
+            }
+          }
+        });
+
+        if (approvedClasses.length > 0) {
+          setUnlockedClasses((prev) => {
+            const merged = Array.from(new Set([...prev, ...approvedClasses]));
+            try {
+              localStorage.setItem("sn_unlocked_classes", JSON.stringify(merged));
+            } catch {}
+            return merged;
+          });
+        }
+
+        if (approvedSubjects.length > 0) {
+          setUnlockedSubjects((prev) => {
+            const merged = Array.from(new Set([...prev, ...approvedSubjects]));
+            try {
+              localStorage.setItem("sn_unlocked_subjects", JSON.stringify(merged));
+            } catch {}
+            return merged;
+          });
+        }
+      }
+    } catch {}
+  };
+
+  useEffect(() => {
+    if (session?.user) {
+      fetchUserQuizPurchases();
+    }
+  }, [session?.user]);
+
+  // Live polling: if there are any PENDING purchases, poll every 6 seconds to auto-unlock as soon as admin approves
+  useEffect(() => {
+    if (!session?.user) return;
+    const hasPending = userPurchases.some((p) => p.status === "PENDING");
+    if (!hasPending) return;
+
+    const timer = setInterval(() => {
+      fetchUserQuizPurchases();
+    }, 6000);
+
+    return () => clearInterval(timer);
+  }, [userPurchases, session?.user]);
 
   const handleCopyNumber = (num: string, name: string) => {
     try {
@@ -880,8 +953,8 @@ export default function QuizPage() {
     return { correct, wrong, unanswered, total: activeQuestions.length };
   }, [activeQuestions, selectedAnswers]);
 
-  // Unlock paid test with TrxID (scoped strictly to this logged-in user)
-  const handleVerifyUnlock = (e: React.FormEvent) => {
+  // Submit payment request to server for Admin Verification & Approval
+  const handleVerifyUnlock = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!session?.user) {
       requireLoginForQuiz();
@@ -899,6 +972,11 @@ export default function QuizPage() {
       return;
     }
 
+    if (phone.length < 11) {
+      toast.error("অনুগ্রহ করে সঠিক ১১ ডিজিটের মোবাইল নম্বর লিখুন।");
+      return;
+    }
+
     // Valid TrxID check (minimum 6 characters)
     if (code.length < 6) {
       toast.error(
@@ -907,93 +985,58 @@ export default function QuizPage() {
       return;
     }
 
-    // Persist payment verification record locally for user transparency
+    setSubmittingPayment(true);
+
     try {
-      const record = {
-        gateway: activeGateway.name,
-        gatewayId: activeGateway.id,
-        senderPhone: phone,
-        trxId: code,
-        amount: paymentAmount,
-        packageName: paymentPackageName,
-        targetClass: paymentTargetClass,
-        targetSubject:
-          selectedPackageScope === "single_subject"
-            ? paymentTargetSubject
-            : null,
-        timestamp: new Date().toISOString(),
-        userId: session.user.id || session.user.email,
-      };
-      const existing = JSON.parse(
-        localStorage.getItem("sn_quiz_payment_history") || "[]",
-      );
-      existing.unshift(record);
-      localStorage.setItem(
-        "sn_quiz_payment_history",
-        JSON.stringify(existing.slice(0, 50)),
-      );
-    } catch {}
+      const res = await fetch("/api/quiz/purchases", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          paymentMethod: activeGateway.id,
+          senderPhone: phone,
+          trxId: code,
+          amount: paymentAmount,
+          packageName: paymentPackageName,
+          scope: selectedPackageScope,
+          targetClass: paymentTargetClass,
+          targetSubject:
+            selectedPackageScope === "single_subject"
+              ? paymentTargetSubject
+              : null,
+        }),
+      });
 
-    if (selectedPackageScope === "single_subject") {
-      const subjectKey = `${paymentTargetClass}_${paymentTargetSubject}`;
-      const updated = Array.from(new Set([...unlockedSubjects, subjectKey]));
-      setUnlockedSubjects(updated);
+      const data = await res.json();
 
-      try {
-        localStorage.setItem("sn_unlocked_subjects", JSON.stringify(updated));
-        if (session?.user?.id) {
-          localStorage.setItem(
-            `sn_unlocked_subjects_${session.user.id}`,
-            JSON.stringify(updated),
-          );
-        }
-      } catch {}
+      if (!res.ok) {
+        throw new Error(data.error || "পেমেন্ট রিকোয়েস্ট পাঠাতে সমস্যা হয়েছে");
+      }
+
+      if (data.purchase) {
+        setUserPurchases((prev) => [
+          data.purchase,
+          ...prev.filter((p) => p.trxId !== data.purchase.trxId),
+        ]);
+      }
 
       setUnlockSuccessMsg(
-        `অভিনন্দন! ${activeGateway.name} (${phone}) এর মাধ্যমে ${toBengaliClass(paymentTargetClass)} শ্রেণির "${paymentTargetSubject}" বিষয়ের পেইড মডেল টেস্ট সফলভাবে আনলক হয়েছে!`,
+        `পেমেন্ট রিকোয়েস্ট সফলভাবে অ্যাডমিন প্যানেলে পাঠানো হয়েছে! (TrxID: ${code}) — অ্যাডমিন স্টেটমেন্ট যাচাই করে অনুমোদন করার সাথে সাথে টেস্টটি আনলক হয়ে যাবে।`,
       );
+
       toast.success(
-        `${activeGateway.name} ট্রানজ্যাকশন অনুমোদিত! ${paymentTargetSubject} বিষয়ের প্রিমিয়াম টেস্ট সফলভাবে আনলক হয়েছে।`,
+        `পেমেন্ট রিকোয়েস্ট জমা হয়েছে! অ্যাডমিন যাচাই করার পর টেস্ট আনলক হবে।`,
+        { duration: 6000 },
       );
+
+      await fetchUserQuizPurchases();
 
       setTimeout(() => {
         setPaymentModalOpen(false);
-        router.push(
-          `/quiz/subject?class=${paymentTargetClass}&subject=${encodeURIComponent(paymentTargetSubject)}`,
-        );
-      }, 1400);
-    } else {
-      const classesToUnlock =
-        selectedPackageScope === "all_classes"
-          ? [5, 6, 7, 8, 9, 10]
-          : [paymentTargetClass];
-
-      const updated = Array.from(
-        new Set([...unlockedClasses, ...classesToUnlock]),
-      );
-      setUnlockedClasses(updated);
-      try {
-        localStorage.setItem("sn_unlocked_classes", JSON.stringify(updated));
-        if (session?.user?.id) {
-          localStorage.setItem(
-            `sn_unlocked_classes_${session.user.id}`,
-            JSON.stringify(updated),
-          );
-        }
-      } catch {}
-
-      setUnlockSuccessMsg(
-        selectedPackageScope === "all_classes"
-          ? `অভিনন্দন! ${activeGateway.name} (${phone}) পেমেন্ট সফল হয়েছে। ৫ম থেকে ১০ম সকল শ্রেণির প্রিমিয়াম মডেল টেস্ট আনলক সম্পন্ন!`
-          : `অভিনন্দন! ${activeGateway.name} (${phone}) মাধ্যমে ${toBengaliClass(paymentTargetClass)} শ্রেণির প্রিমিয়াম মডেল টেস্ট সফলভাবে আনলক হয়েছে!`,
-      );
-      toast.success(
-        `${activeGateway.name} ট্রানজ্যাকশন ভেরিফাইড! মডেল টেস্ট আনলক হয়েছে।`,
-      );
-      setTimeout(() => {
-        setPaymentModalOpen(false);
-        handleStartPaidAfterUnlock(paymentTargetClass);
-      }, 1400);
+      }, 3500);
+    } catch (err: any) {
+      toast.error(err.message || "পেমেন্ট রিকোয়েস্ট পাঠাতে সমস্যা হয়েছে");
+    } finally {
+      setSubmittingPayment(false);
     }
   };
 
@@ -1990,42 +2033,92 @@ export default function QuizPage() {
                   </div>
 
                   <div className="pt-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (!session?.user) {
-                          requireLoginForQuiz(
-                            "প্যাকেজ কিনতে অনুগ্রহ করে আগে আপনার অ্যাকাউন্টে লগইন করুন!",
-                          );
-                          return;
-                        }
-                        setPaymentPackageName(pkg.title);
-                        setPaymentAmount(pkg.price);
-                        setSelectedPackageScope(pkg.unlockScope);
-                        const targetCls = selectedClass || 6;
-                        setPaymentTargetClass(targetCls);
-                        try {
-                          const subs = getSubjectsForClassAndGroup(
-                            targetCls,
-                            "all",
-                          );
-                          if (subs.length > 0) {
-                            setPaymentTargetSubject(subs[0].name);
-                          }
-                        } catch {}
-                        setAccessCodeInput("");
-                        setSenderPhoneInput("");
-                        setUnlockSuccessMsg("");
-                        setPaymentModalOpen(true);
-                      }}
-                      className={`w-full py-3 rounded-2xl font-black text-xs transition active:scale-98 cursor-pointer ${
-                        isPopular
-                          ? "bg-gradient-to-r from-[#9B0D23] via-[#C8102E] to-[#E5254A] text-white shadow-lg shadow-red-600/30 hover:opacity-95"
-                          : "bg-slate-900 hover:bg-black text-white"
-                      }`}
-                    >
-                      প্যাকেজ কিনুন
-                    </button>
+                    {(() => {
+                      const isAllUnlocked = unlockedClasses.length >= 6;
+                      const isClassUnlocked =
+                        pkg.unlockScope === "single_class" &&
+                        selectedClass &&
+                        unlockedClasses.includes(selectedClass);
+
+                      const isPending = userPurchases.some(
+                        (p) =>
+                          p.status === "PENDING" &&
+                          (p.scope === "all_classes" ||
+                            (p.scope === pkg.unlockScope &&
+                              (!selectedClass || p.targetClass === selectedClass))),
+                      );
+
+                      if (isAllUnlocked || isClassUnlocked) {
+                        return (
+                          <div className="w-full py-3 rounded-2xl font-black text-xs text-center bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center justify-center gap-1.5">
+                            <FaCircleCheck className="w-3.5 h-3.5 text-emerald-600" />
+                            <span>আনলকড (সক্রিয়)</span>
+                          </div>
+                        );
+                      }
+
+                      if (isPending) {
+                        return (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              toast(
+                                "আপনার পেমেন্ট রিকোয়েস্ট অ্যাডমিন প্যানেলে অপেক্ষমাণ আছে। অ্যাডমিন অনুমোদন করার সাথে সাথে টেস্টটি চালু হবে।",
+                                { duration: 5000 },
+                              );
+                              setPaymentPackageName(pkg.title);
+                              setPaymentAmount(pkg.price);
+                              setSelectedPackageScope(pkg.unlockScope);
+                              setPaymentTargetClass(selectedClass || 6);
+                              setPaymentModalOpen(true);
+                            }}
+                            className="w-full py-3 rounded-2xl font-black text-xs text-center bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 transition cursor-pointer flex items-center justify-center gap-1.5"
+                          >
+                            <FaClock className="w-3.5 h-3.5 text-amber-600 animate-spin" />
+                            <span>ভেরিফিকেশন অপেক্ষমাণ (Pending)</span>
+                          </button>
+                        );
+                      }
+
+                      return (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (!session?.user) {
+                              requireLoginForQuiz(
+                                "প্যাকেজ কিনতে অনুগ্রহ করে আগে আপনার অ্যাকাউন্টে লগইন করুন!",
+                              );
+                              return;
+                            }
+                            setPaymentPackageName(pkg.title);
+                            setPaymentAmount(pkg.price);
+                            setSelectedPackageScope(pkg.unlockScope);
+                            const targetCls = selectedClass || 6;
+                            setPaymentTargetClass(targetCls);
+                            try {
+                              const subs = getSubjectsForClassAndGroup(
+                                targetCls,
+                                "all",
+                              );
+                              if (subs.length > 0) {
+                                setPaymentTargetSubject(subs[0].name);
+                              }
+                            } catch {}
+                            setAccessCodeInput("");
+                            setSenderPhoneInput("");
+                            setUnlockSuccessMsg("");
+                            setPaymentModalOpen(true);
+                          }}
+                          className={`w-full py-3 rounded-2xl font-black text-xs transition active:scale-98 cursor-pointer ${
+                            isPopular
+                              ? "bg-gradient-to-r from-[#9B0D23] via-[#C8102E] to-[#E5254A] text-white shadow-lg shadow-red-600/30 hover:opacity-95"
+                              : "bg-slate-900 hover:bg-black text-white"
+                          }`}
+                        >
+                          প্যাকেজ কিনুন
+                        </button>
+                      );
+                    })()}
                   </div>
                 </div>
               );
@@ -2448,6 +2541,44 @@ export default function QuizPage() {
               </div>
             )}
 
+            {/* Admin Verification Info Card */}
+            <div className="bg-amber-50 border border-amber-200/90 rounded-2xl p-3 space-y-1 text-xs">
+              <div className="font-bold text-amber-900 flex items-center gap-1.5">
+                <FaClock className="text-amber-700 w-3.5 h-3.5 shrink-0" />
+                <span>অ্যাডমিন ভেরিফিকেশন ও আনলক প্রক্রিয়া:</span>
+              </div>
+              <p className="text-[11px] text-amber-800 leading-relaxed">
+                টাকা পাঠিয়ে TrxID সাবমিট করার পর রিকোয়েস্টটি সরাসরি অ্যাডমিন প্যানেলে যাবে। অ্যাডমিন bKash/Nagad স্টেটমেন্ট যাচাই করে অনুমোদন দেওয়ার সাথে সাথেই টেস্টটি স্বয়ংক্রিয়ভাবে আনলক হয়ে যাবে।
+              </p>
+            </div>
+
+            {/* Any Pending Requests for this user */}
+            {userPurchases.filter((p) => p.status === "PENDING").length > 0 && (
+              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2 text-xs">
+                <span className="font-bold text-slate-700 block">আপনার অপেক্ষমাণ পেমেন্ট রিকোয়েস্ট:</span>
+                {userPurchases
+                  .filter((p) => p.status === "PENDING")
+                  .slice(0, 2)
+                  .map((pur) => (
+                    <div
+                      key={pur.id}
+                      className="bg-white p-2.5 rounded-xl border border-slate-200 flex items-center justify-between shadow-2xs"
+                    >
+                      <div>
+                        <p className="font-mono font-bold text-slate-900">TrxID: {pur.trxId}</p>
+                        <p className="text-[10px] text-slate-500">
+                          {pur.paymentMethod} • ৳{pur.amount} • {pur.packageName || "কুইজ প্যাকেজ"}
+                        </p>
+                      </div>
+                      <span className="text-[10px] font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full border border-amber-300 flex items-center gap-1 shrink-0">
+                        <FaClock className="w-2.5 h-2.5 text-amber-600 animate-spin" />
+                        <span>অপেক্ষমাণ</span>
+                      </span>
+                    </div>
+                  ))}
+              </div>
+            )}
+
             {/* Step 2: Verification Form */}
             <form onSubmit={handleVerifyUnlock} className="space-y-3 pt-1">
               <div>
@@ -2493,16 +2624,26 @@ export default function QuizPage() {
               {unlockSuccessMsg && (
                 <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200 flex items-center gap-2">
                   <FaCircleCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>{unlockSuccessMsg}</span>
+                  <span className="leading-relaxed">{unlockSuccessMsg}</span>
                 </div>
               )}
 
               <button
                 type="submit"
-                className="w-full py-3 rounded-2xl bg-[#C8102E] hover:bg-[#A50D26] text-white font-black text-xs shadow-lg transition active:scale-98 cursor-pointer flex items-center justify-center gap-1.5"
+                disabled={submittingPayment}
+                className="w-full py-3 rounded-2xl bg-[#C8102E] hover:bg-[#A50D26] text-white font-black text-xs shadow-lg transition active:scale-98 cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-60"
               >
-                <FaUnlock className="w-3.5 h-3.5" />
-                <span>যাচাই করে টেস্ট আনলক করুন</span>
+                {submittingPayment ? (
+                  <>
+                    <FaClock className="w-3.5 h-3.5 animate-spin" />
+                    <span>পেমেন্ট রিকোয়েস্ট পাঠানো হচ্ছে...</span>
+                  </>
+                ) : (
+                  <>
+                    <FaUnlock className="w-3.5 h-3.5" />
+                    <span>পেমেন্ট রিকোয়েস্ট পাঠান (অ্যাডমিন ভেরিফিকেশন)</span>
+                  </>
+                )}
               </button>
             </form>
 

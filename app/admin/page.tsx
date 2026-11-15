@@ -501,7 +501,7 @@ export default function AdminPage() {
 
   const updatePurchaseStatus = async (
     purchaseId: string,
-    newStatus: "APPROVED" | "REJECTED",
+    newStatus: "APPROVED" | "REJECTED" | "PENDING",
   ) => {
     try {
       await fetch("/api/admin/purchases", {
@@ -517,7 +517,13 @@ export default function AdminPage() {
       );
 
       setMsg({
-        text: `পেমেন্ট রিকোয়েস্ট সফলভাবে ${newStatus === "APPROVED" ? "অনুমোদন (Approved)" : "বাতিল (Rejected)"} করা হয়েছে!`,
+        text: `পেমেন্ট রিকোয়েস্ট সফলভাবে ${
+          newStatus === "APPROVED"
+            ? "অনুমোদন (Approved)"
+            : newStatus === "PENDING"
+              ? "পুনরায় অপেক্ষমাণ (Pending)"
+              : "বাতিল (Rejected)"
+        } করা হয়েছে!`,
         type: "success",
       });
     } catch {

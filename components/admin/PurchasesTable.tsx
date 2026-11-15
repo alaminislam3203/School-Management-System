@@ -16,7 +16,10 @@ import toast from 'react-hot-toast';
 interface PurchasesTableProps {
   purchases: PurchaseRecord[];
   loading: boolean;
-  onUpdateStatus: (purchaseId: string, newStatus: 'APPROVED' | 'REJECTED') => Promise<void> | void;
+  onUpdateStatus: (
+    purchaseId: string,
+    newStatus: "APPROVED" | "REJECTED" | "PENDING",
+  ) => Promise<void> | void;
 }
 
 export default function PurchasesTable({
@@ -381,29 +384,48 @@ export default function PurchasesTable({
                       </td>
 
                       <td className="py-4 px-6">
-                        <div className="flex items-center justify-center gap-2">
-                          {pur.status !== 'APPROVED' && (
+                        <div className="flex items-center justify-center gap-1.5 flex-wrap">
+                          {pur.status !== "APPROVED" && (
                             <button
                               type="button"
-                              onClick={() => triggerPaymentSuccessConfirmation(pur, false)}
-                              className="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white transition shadow-sm border border-emerald-200 text-xs font-bold flex items-center gap-1"
+                              onClick={() =>
+                                triggerPaymentSuccessConfirmation(pur, false)
+                              }
+                              className="px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white transition shadow-xs border border-emerald-200 text-xs font-bold flex items-center gap-1 cursor-pointer"
                               title="অনুমোদন করুন (Approve)"
                             >
                               <FaCheck className="w-3 h-3" />
                               <span>Approve</span>
                             </button>
                           )}
-                          {pur.status !== 'REJECTED' && (
+                          {pur.status !== "PENDING" && (
                             <button
                               type="button"
                               onClick={async () => {
-                                await onUpdateStatus(pur.id, 'REJECTED');
-                                toast.error(
-                                  `TrxID "${pur.trxId}" এর পেমেন্ট রিকোয়েস্টটি বাতিল (Rejected) করা হয়েছে।`,
-                                  { position: 'center', duration: 3500 }
+                                await onUpdateStatus(pur.id, "PENDING");
+                                toast.success(
+                                  `TrxID "${pur.trxId}" এর স্ট্যাটাস পুনরায় অপেক্ষমাণ (Pending) করা হয়েছে।`,
+                                  { duration: 3500 },
                                 );
                               }}
-                              className="p-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white transition shadow-sm border border-rose-200"
+                              className="px-2.5 py-1.5 rounded-xl bg-amber-50 text-amber-800 hover:bg-amber-500 hover:text-white transition shadow-xs border border-amber-200 text-xs font-bold flex items-center gap-1 cursor-pointer"
+                              title="পুনরায় অপেক্ষমাণ করুন (Revert to Pending)"
+                            >
+                              <FaClock className="w-3 h-3" />
+                              <span>অপেক্ষমাণ</span>
+                            </button>
+                          )}
+                          {pur.status !== "REJECTED" && (
+                            <button
+                              type="button"
+                              onClick={async () => {
+                                await onUpdateStatus(pur.id, "REJECTED");
+                                toast.error(
+                                  `TrxID "${pur.trxId}" এর পেমেন্ট রিকোয়েস্টটি বাতিল (Rejected) করা হয়েছে।`,
+                                  { position: "center", duration: 3500 },
+                                );
+                              }}
+                              className="p-1.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white transition shadow-xs border border-rose-200 cursor-pointer"
                               title="বাতিল করুন (Reject)"
                             >
                               <FaXmark className="w-3.5 h-3.5" />

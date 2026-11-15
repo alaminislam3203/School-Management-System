@@ -1527,18 +1527,18 @@ function SubjectDetailsContent() {
             </div>
 
             {/* Filter Tabs: All, Free, Paid, Chapters */}
-            <div className="inline-flex rounded-2xl bg-white p-1 border border-slate-200 shadow-2xs self-start sm:self-auto flex-wrap gap-1">
+            <div className="flex items-center flex-nowrap rounded-2xl bg-white p-1 border border-slate-200 shadow-2xs w-full sm:w-auto overflow-x-auto no-scrollbar gap-1">
               <button
                 type="button"
                 onClick={() => setFilterType("all")}
-                className={`px-3.5 py-2 rounded-xl text-xs font-black transition cursor-pointer flex items-center gap-1.5 ${
+                className={`flex-1 sm:flex-initial px-2 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-black transition cursor-pointer flex items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap ${
                   filterType === "all"
                     ? "bg-[#0A1E3C] text-white shadow-xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
                 <span>সকল টেস্ট</span>
-                <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-white/20">
+                <span className="text-[9px] sm:text-[10px] px-1 sm:px-1.5 py-0.2 rounded-full bg-white/20 shrink-0 font-mono">
                   {toBengaliNumber(allModelTests.length)}
                 </span>
               </button>
@@ -1546,15 +1546,15 @@ function SubjectDetailsContent() {
               <button
                 type="button"
                 onClick={() => setFilterType("free")}
-                className={`px-3.5 py-2 rounded-xl text-xs font-black transition cursor-pointer flex items-center gap-1.5 ${
+                className={`flex-1 sm:flex-initial px-2 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-black transition cursor-pointer flex items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap ${
                   filterType === "free"
                     ? "bg-emerald-600 text-white shadow-xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
-                <FaGift className="w-3 h-3 text-emerald-300" />
+                <FaGift className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-emerald-300 shrink-0" />
                 <span>ফ্রি টেস্ট</span>
-                <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-white/20">
+                <span className="text-[9px] sm:text-[10px] px-1 sm:px-1.5 py-0.2 rounded-full bg-white/20 shrink-0 font-mono">
                   {toBengaliNumber(freeTestsCount)}
                 </span>
               </button>
@@ -1562,15 +1562,15 @@ function SubjectDetailsContent() {
               <button
                 type="button"
                 onClick={() => setFilterType("paid")}
-                className={`px-3.5 py-2 rounded-xl text-xs font-black transition cursor-pointer flex items-center gap-1.5 ${
+                className={`flex-1 sm:flex-initial px-2 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-black transition cursor-pointer flex items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap ${
                   filterType === "paid"
                     ? "bg-[#C8102E] text-white shadow-xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
-                <FaGem className="w-3 h-3 text-rose-300" />
+                <FaGem className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-rose-300 shrink-0" />
                 <span>পেইড টেস্ট</span>
-                <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-white/20">
+                <span className="text-[9px] sm:text-[10px] px-1 sm:px-1.5 py-0.2 rounded-full bg-white/20 shrink-0 font-mono">
                   {toBengaliNumber(paidTestsCount)}
                 </span>
               </button>
@@ -1579,15 +1579,15 @@ function SubjectDetailsContent() {
                 <button
                   type="button"
                   onClick={() => setFilterType("chapters")}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-black transition cursor-pointer flex items-center gap-1.5 ${
+                  className={`flex-1 sm:flex-initial px-2 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-black transition cursor-pointer flex items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap ${
                     filterType === "chapters"
                       ? "bg-indigo-600 text-white shadow-xs"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
-                  <FaBookOpen className="w-3 h-3 text-indigo-300" />
+                  <FaBookOpen className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-indigo-300 shrink-0" />
                   <span>অধ্যায়ভিত্তিক</span>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-white/20">
+                  <span className="text-[9px] sm:text-[10px] px-1 sm:px-1.5 py-0.2 rounded-full bg-white/20 shrink-0 font-mono">
                     {toBengaliNumber(chapterGroups.length)}
                   </span>
                 </button>

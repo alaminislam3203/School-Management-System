@@ -1175,14 +1175,14 @@ export default function AdminStudentsManager() {
           onClick={(e) => {
             if (e.target === e.currentTarget) setIdCardStudent(null);
           }}
-          className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-150"
         >
           <div
-            className="bg-white rounded-3xl max-w-sm w-full p-5 sm:p-6 space-y-4 shadow-2xl border border-slate-200 my-auto animate-in zoom-in-95 duration-150 relative text-slate-900"
+            className="bg-white rounded-3xl max-w-sm w-full p-4 sm:p-5 shadow-2xl border border-slate-200 my-auto max-h-[92vh] flex flex-col overflow-hidden relative text-slate-900 animate-in zoom-in-95 duration-150"
             style={{ backgroundColor: "#ffffff" }}
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+            <div className="shrink-0 flex items-center justify-between pb-3 border-b border-slate-200">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-xl bg-red-50 text-[#C8102E] flex items-center justify-center font-bold">
                   <FaAddressCard className="w-4 h-4" />
@@ -1196,113 +1196,113 @@ export default function AdminStudentsManager() {
                 type="button"
                 onClick={() => setIdCardStudent(null)}
                 className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition cursor-pointer"
+                title="বন্ধ করুন"
               >
                 <FaXmark className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Printable ID Card Body (CR80 standard aspect ratio) */}
-            <div
-              id="student-id-card-print"
-              className="w-full bg-white rounded-2xl border-2 border-slate-800 shadow-md overflow-hidden text-center relative flex flex-col justify-between"
-              style={{ backgroundColor: "#ffffff", color: "#0f172a" }}
-            >
-              {/* Card Top Brand Banner */}
+            {/* Scrollable Container for ID Card */}
+            <div className="overflow-y-auto flex-1 py-1 space-y-3 overscroll-contain pr-0.5">
+              {/* Printable ID Card Body (CR80 standard aspect ratio) */}
               <div
-                className="bg-[#0A1E3C] text-white p-3.5 space-y-0.5"
-                style={{ backgroundColor: "#0A1E3C", color: "#ffffff" }}
+                id="student-id-card-print"
+                className="w-full bg-white rounded-2xl border-2 border-slate-800 shadow-md overflow-hidden text-center relative flex flex-col justify-between"
+                style={{ backgroundColor: "#ffffff", color: "#0f172a" }}
               >
-                <h2 className="text-sm font-black tracking-wide uppercase">শিক্ষানোভা একাডেমি</h2>
-                <p className="text-[9px] text-amber-300 font-bold uppercase tracking-wider">
-                  STUDENT IDENTITY CARD
-                </p>
-              </div>
-
-              {/* Card Main Info */}
-              <div className="p-4 space-y-3 bg-white" style={{ backgroundColor: "#ffffff" }}>
-                {/* Photo / Avatar Box */}
-                <div className="w-20 h-20 mx-auto rounded-2xl border-2 border-slate-300 bg-slate-100 flex items-center justify-center text-3xl font-black text-[#0A1E3C] shadow-inner">
-                  {idCardStudent.name.charAt(0) || "S"}
-                </div>
-
-                <div className="space-y-0.5">
-                  <h3 className="text-base font-black text-slate-900">{idCardStudent.name}</h3>
-                  <p className="text-xs font-bold text-[#C8102E]">
-                    {CLASS_LABELS[idCardStudent.classGrade] || `শ্রেণি: ${idCardStudent.classGrade}`}
+                {/* Card Top Brand Banner */}
+                <div
+                  className="bg-[#0A1E3C] text-white p-3 space-y-0.5"
+                  style={{ backgroundColor: "#0A1E3C", color: "#ffffff" }}
+                >
+                  <h2 className="text-sm font-black tracking-wide uppercase">শিক্ষানোভা একাডেমি</h2>
+                  <p className="text-[9px] text-amber-300 font-bold uppercase tracking-wider">
+                    STUDENT IDENTITY CARD
                   </p>
                 </div>
 
-                <div
-                  className="bg-slate-50 rounded-xl p-2.5 border border-slate-200 text-left text-[11px] space-y-1.5 text-slate-900"
-                  style={{ backgroundColor: "#f8fafc", color: "#0f172a" }}
-                >
-                  <div className="flex justify-between">
-                    <span className="text-slate-500 font-semibold">রোল নম্বর:</span>
-                    <span className="font-mono font-black text-slate-900 bg-white px-2 py-0.5 rounded border border-slate-200">
-                      {idCardStudent.rollNumber}
-                    </span>
+                {/* Card Main Info */}
+                <div className="p-3.5 space-y-2.5 bg-white" style={{ backgroundColor: "#ffffff" }}>
+                  {/* Photo / Avatar Box */}
+                  <div className="w-16 h-16 mx-auto rounded-2xl border-2 border-slate-300 bg-slate-100 flex items-center justify-center text-2xl font-black text-[#0A1E3C] shadow-inner">
+                    {(idCardStudent.name || "S").charAt(0) || "S"}
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-500 font-semibold">ক্যাটাগরি:</span>
-                    <span className="font-bold text-slate-800">
-                      {idCardStudent.studentType === "school" ? "স্কুল শিক্ষার্থী" : "কোচিং শিক্ষার্থী"}
-                    </span>
+
+                  <div className="space-y-0.5">
+                    <h3 className="text-sm font-black text-slate-900">{idCardStudent.name}</h3>
+                    <p className="text-[11px] font-bold text-[#C8102E]">
+                      {CLASS_LABELS[idCardStudent.classGrade] || `শ্রেণি: ${idCardStudent.classGrade}`}
+                    </p>
                   </div>
-                  {idCardStudent.fatherName && (
+
+                  <div
+                    className="bg-slate-50 rounded-xl p-2.5 border border-slate-200 text-left text-[11px] space-y-1.5 text-slate-900"
+                    style={{ backgroundColor: "#f8fafc", color: "#0f172a" }}
+                  >
                     <div className="flex justify-between">
-                      <span className="text-slate-500 font-semibold">পিতা:</span>
-                      <span className="font-bold text-slate-800 truncate max-w-[140px] text-right">
-                        {idCardStudent.fatherName}
+                      <span className="text-slate-500 font-semibold">রোল নম্বর:</span>
+                      <span className="font-mono font-black text-slate-900 bg-white px-2 py-0.5 rounded border border-slate-200">
+                        {idCardStudent.rollNumber}
                       </span>
                     </div>
-                  )}
-                  {idCardStudent.phone && (
                     <div className="flex justify-between">
-                      <span className="text-slate-500 font-semibold">জরুরি ফোন:</span>
-                      <span className="font-mono font-bold text-slate-900">{idCardStudent.phone}</span>
+                      <span className="text-slate-500 font-semibold">ক্যাটাগরি:</span>
+                      <span className="font-bold text-slate-800">
+                        {idCardStudent.studentType === "school" ? "স্কুল শিক্ষার্থী" : "কোচিং শিক্ষার্থী"}
+                      </span>
                     </div>
-                  )}
+                    {idCardStudent.fatherName && (
+                      <div className="flex justify-between">
+                        <span className="text-slate-500 font-semibold">পিতা:</span>
+                        <span className="font-bold text-slate-800 truncate max-w-[140px] text-right">
+                          {idCardStudent.fatherName}
+                        </span>
+                      </div>
+                    )}
+                    {idCardStudent.phone && (
+                      <div className="flex justify-between">
+                        <span className="text-slate-500 font-semibold">জরুরি ফোন:</span>
+                        <span className="font-mono font-bold text-slate-900">{idCardStudent.phone}</span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Barcode & Signature */}
+                  <div className="pt-2 flex items-end justify-between border-t border-dashed border-slate-200 text-[10px] bg-white">
+                    <div className="text-left font-mono">
+                      <FaBarcode className="w-14 h-5 text-slate-700" />
+                      <span className="text-[8px] text-slate-400">SN-{idCardStudent.classGrade}-{idCardStudent.rollNumber}</span>
+                    </div>
+                    <div className="text-right flex flex-col items-end">
+                      <div className="h-7 flex items-end justify-center">
+                        <img
+                          src="/signature.png"
+                          alt="পরিচালকের স্বাক্ষর"
+                          className="h-7 w-auto max-w-[90px] object-contain drop-shadow-xs"
+                        />
+                      </div>
+                      <div className="w-20 border-b border-slate-800 mb-0.5 ml-auto"></div>
+                      <span className="text-[9px] font-bold text-slate-700">পরিচালকের স্বাক্ষর</span>
+                    </div>
+                  </div>
                 </div>
 
-                {/* Barcode & Signature */}
-                <div className="pt-2 flex items-end justify-between border-t border-dashed border-slate-200 text-[10px] bg-white">
-                  <div className="text-left font-mono">
-                    <FaBarcode className="w-14 h-5 text-slate-700" />
-                    <span className="text-[8px] text-slate-400">SN-{idCardStudent.classGrade}-{idCardStudent.rollNumber}</span>
-                  </div>
-                  <div className="text-right flex flex-col items-end">
-                    <div className="h-8 flex items-end justify-center">
-                      <img
-                        src="/signature.png"
-                        alt="পরিচালকের স্বাক্ষর"
-                        className="h-8 w-auto max-w-[100px] object-contain drop-shadow-xs"
-                      />
-                    </div>
-                    <div className="w-20 border-b border-slate-800 mb-0.5 ml-auto"></div>
-                    <span className="text-[9px] font-bold text-slate-700">পরিচালকের স্বাক্ষর</span>
-                  </div>
+                {/* Bottom Strip */}
+                <div
+                  className="bg-[#C8102E] py-1 text-[9px] font-bold text-white tracking-wider"
+                  style={{ backgroundColor: "#C8102E", color: "#ffffff" }}
+                >
+                  SHIKKHA NOVA ACADEMY • নীলফামারী
                 </div>
-              </div>
-
-              {/* Bottom Strip */}
-              <div
-                className="bg-[#C8102E] py-1 text-[9px] font-bold text-white tracking-wider"
-                style={{ backgroundColor: "#C8102E", color: "#ffffff" }}
-              >
-                SHIKKHA NOVA ACADEMY • নীলফামারী
               </div>
             </div>
 
             {/* Action Buttons */}
-            <div className="flex items-center gap-2 pt-1">
+            <div className="shrink-0 flex items-center gap-2 pt-2 border-t border-slate-100">
               <button
                 type="button"
                 onClick={() => {
-                  document.body.classList.add("id-card-printing");
                   window.print();
-                  setTimeout(() => {
-                    document.body.classList.remove("id-card-printing");
-                  }, 1500);
                 }}
                 className="w-1/2 py-2.5 rounded-xl bg-slate-900 hover:bg-black text-white font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer shadow-xs active:scale-95"
               >

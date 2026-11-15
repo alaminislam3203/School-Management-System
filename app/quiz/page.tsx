@@ -2349,9 +2349,14 @@ export default function QuizPage() {
           10. PAYMENT & ACCESS CODE MODAL
       ───────────────────────────────────────────────────────────── */}
       {paymentModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs animate-in fade-in">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-5 animate-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setPaymentModalOpen(false);
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 overflow-y-auto animate-in fade-in"
+        >
+          <div className="bg-white rounded-3xl max-w-lg w-full p-4 sm:p-6 shadow-2xl border border-slate-200 my-auto max-h-[92vh] flex flex-col overflow-hidden animate-in zoom-in-95 text-slate-800">
+            <div className="shrink-0 flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="space-y-0.5">
                 <span className="text-[10px] font-black uppercase text-[#C8102E] bg-red-50 px-2 py-0.5 rounded border border-red-200">
                   পেমেন্ট ও আনলক
@@ -2369,6 +2374,8 @@ export default function QuizPage() {
                 <FaXmark className="w-4 h-4" />
               </button>
             </div>
+
+            <div className="overflow-y-auto pr-1 space-y-4 sm:space-y-5 flex-1 overscroll-contain">
 
             {/* Step 1: Select Payment Gateway (bKash, Nagad, Rocket, Upay) */}
             <div className="space-y-2">

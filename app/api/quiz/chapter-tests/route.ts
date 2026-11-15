@@ -132,7 +132,8 @@ export async function GET(req: Request) {
       if (!found) {
         return NextResponse.json({ success: false, message: 'টেস্ট পাওয়া যায়নি' }, { status: 404 });
       }
-      return NextResponse.json({ success: true, test: found });
+      const isPaid = typeof found.chNum === 'number' && found.chNum > 0 ? found.chNum > 2 : false;
+      return NextResponse.json({ success: true, test: { ...found, isPaid } });
     }
 
     // Resolve subject key

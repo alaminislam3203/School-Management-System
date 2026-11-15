@@ -2188,6 +2188,45 @@ export default function AdminQuizManager() {
             </div>
           </div>
 
+          {/* Section 2.5: Chapter-wise Paid Chapters Fee */}
+          <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <div>
+              <h4 className="text-sm font-black text-slate-800 flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-indigo-600" />
+                অধ্যায়ভিত্তিক টেস্টের ফি (Chapter-wise Paid Chapters Fee)
+              </h4>
+              <p className="text-xs text-slate-500 font-medium mt-0.5">
+                প্রতিটি বিষয়ের ১ম ও ২য় অধ্যায় সম্পূর্ণ ফ্রি থাকবে। ৩য় অধ্যায় থেকে বাকি পেইড অধ্যায়গুলো দেখার জন্য ও পরীক্ষায় অংশ নিতে শিক্ষার্থীরা এই ফি প্রদান করবে।
+              </p>
+            </div>
+
+            <div className="max-w-xs bg-slate-50 border border-slate-200 p-4 rounded-2xl space-y-2">
+              <label className="text-xs font-bold text-slate-700 block">
+                পেইড অধ্যায়সমূহ আনলক ফি (Paid Chapters Unlock)
+              </label>
+              <div className="relative">
+                <span className="absolute left-3.5 top-2.5 text-sm font-black text-slate-400">
+                  ৳
+                </span>
+                <input
+                  type="number"
+                  min="0"
+                  step="5"
+                  required
+                  value={prices.chapterPrice ?? 30}
+                  onChange={(e) => {
+                    const val = Math.max(0, Number(e.target.value) || 0);
+                    setPrices((prev) => ({
+                      ...prev,
+                      chapterPrice: val,
+                    }));
+                  }}
+                  className="w-full bg-white border border-slate-300 focus:border-indigo-600 rounded-xl pl-8 pr-3 py-2 text-sm font-black text-slate-900 outline-none"
+                />
+              </div>
+            </div>
+          </div>
+
           {/* Section 3: Dynamic Special Packages Manager */}
           <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">

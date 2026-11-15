@@ -84,9 +84,6 @@ export default function Footer() {
 
             {/* Social Links */}
             <div className="flex items-center gap-2 pt-2 flex-wrap">
-              <span className="text-xs font-bold text-slate-500">
-                যুক্ত থাকুন:
-              </span>
               <a
                 href="https://facebook.com/shikkhanova"
                 target="_blank"

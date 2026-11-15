@@ -682,6 +682,20 @@ export default function QuizPage() {
     if (isUnlocked) {
       handleStartPaidAfterUnlock(classGrade);
     } else {
+      const pendingReq = userPurchases.find(
+        (p) =>
+          p.status === "PENDING" &&
+          (p.scope === "all_classes" ||
+            (p.scope === "single_class" && p.targetClass === classGrade)),
+      );
+
+      if (pendingReq) {
+        toast(
+          `আপনার পেমেন্ট রিকোয়েস্ট (TrxID: ${pendingReq.trxId}) অ্যাডমিন প্যানেলে অপেক্ষমাণ আছে। অ্যাডমিন অনুমোদন করার সাথে সাথে টেস্টটি চালু হবে।`,
+          { duration: 5000 },
+        );
+      }
+
       // Open Payment & Access Code Modal
       setPaymentTargetClass(classGrade);
       setPaymentPackageName(

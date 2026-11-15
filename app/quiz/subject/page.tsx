@@ -1708,8 +1708,23 @@ function SubjectDetailsContent() {
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {filteredChapters.map((ch) => {
+                  {filteredChapters.map((ch, idx) => {
                     const isExpanded = expandedChapter === ch.name;
+                    const isSubjectUnlocked =
+                      unlockedSubjects.includes(`${selectedClass}_${selectedSubject}`) ||
+                      unlockedSubjects.includes(`${selectedClass}_${selectedSubject}_chapters`) ||
+                      unlockedClasses.includes(selectedClass) ||
+                      session?.user?.role === "ADMIN";
+
+                    const isChapterFree = Boolean(
+                      ch.isFree !== undefined
+                        ? ch.isFree
+                        : typeof ch.chNum === "number" && ch.chNum > 0
+                          ? ch.chNum <= 2
+                          : idx < 2,
+                    );
+                    const isChapterUnlocked = isChapterFree || isSubjectUnlocked;
+
                     return (
                       <div
                         key={ch.name}
@@ -1721,7 +1736,7 @@ function SubjectDetailsContent() {
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="space-y-1">
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-2 flex-wrap">
                               <span
                                 className={`px-2.5 py-0.5 rounded-full text-[10px] font-black border flex items-center gap-1 ${
                                   ch.type === "কবিতা"
@@ -1776,6 +1791,25 @@ function SubjectDetailsContent() {
                                   </>
                                 )}
                               </span>
+
+                              {/* Chapter Free / Paid / Unlocked Badge */}
+                              {isChapterFree ? (
+                                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
+                                  <FaGift className="w-2.5 h-2.5 text-emerald-600" />
+                                  <span>১ম/২য় অধ্যায় (ফ্রি)</span>
+                                </span>
+                              ) : isChapterUnlocked ? (
+                                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
+                                  <FaLockOpen className="w-2.5 h-2.5 text-emerald-600" />
+                                  <span>আনলকড</span>
+                                </span>
+                              ) : (
+                                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-50 text-amber-800 border border-amber-300 flex items-center gap-1">
+                                  <FaLock className="w-2.5 h-2.5 text-amber-600" />
+                                  <span>পেইড অধ্যায় (৩য়+)</span>
+                                </span>
+                              )}
+
                               {ch.author && (
                                 <span className="text-xs text-slate-500 font-medium truncate max-w-[180px]">
                                   {ch.author}
@@ -1792,24 +1826,54 @@ function SubjectDetailsContent() {
                             </p>
                           </div>
 
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setExpandedChapter(isExpanded ? null : ch.name)
-                            }
-                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 cursor-pointer flex items-center gap-1 ${
-                              isExpanded
-                                ? "bg-indigo-600 text-white"
-                                : "bg-slate-100 hover:bg-slate-200 text-slate-700"
-                            }`}
-                          >
-                            <span>{isExpanded ? "লুকান" : "টেস্টসমূহ"}</span>
-                            {isExpanded ? (
-                              <FaChevronUp className="w-2.5 h-2.5" />
-                            ) : (
-                              <FaChevronDown className="w-2.5 h-2.5" />
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            {!isChapterUnlocked && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setTargetPaidExam({
+                                    id: `chapter_${selectedClass}_${selectedSubject}`,
+                                    title: `${toBengaliClass(selectedClass)} শ্রেণি — ${selectedSubject} (পেইড অধ্যায়সমূহ)`,
+                                    subtitle:
+                                      "১ম ও ২য় অধ্যায় ব্যতীত বাকি সকল পেইড অধ্যায় আনলক করতে পেমেন্ট করুন।",
+                                    classGrade: selectedClass,
+                                    subject: selectedSubject,
+                                    durationMinutes: 20,
+                                    questionCount: ch.totalQuestions,
+                                    isPaid: true,
+                                    price: quizPrices.chapterPrice || 30,
+                                    sourceType: "custom",
+                                  });
+                                  setAccessCodeInput("");
+                                  setUnlockSuccessMsg("");
+                                  setPaymentModalOpen(true);
+                                }}
+                                className="px-2.5 py-1.5 rounded-xl text-xs font-black bg-[#C8102E] hover:bg-[#A50D26] text-white transition cursor-pointer flex items-center gap-1 shadow-xs active:scale-95"
+                              >
+                                <FaLock className="w-2.5 h-2.5 text-amber-300" />
+                                <span>আনলক (৳{quizPrices.chapterPrice || 30})</span>
+                              </button>
                             )}
-                          </button>
+
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setExpandedChapter(isExpanded ? null : ch.name)
+                              }
+                              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 cursor-pointer flex items-center gap-1 ${
+                                isExpanded
+                                  ? "bg-indigo-600 text-white"
+                                  : "bg-slate-100 hover:bg-slate-200 text-slate-700"
+                              }`}
+                            >
+                              <span>{isExpanded ? "লুকান" : "টেস্টসমূহ"}</span>
+                              {isExpanded ? (
+                                <FaChevronUp className="w-2.5 h-2.5" />
+                              ) : (
+                                <FaChevronDown className="w-2.5 h-2.5" />
+                              )}
+                            </button>
+                          </div>
                         </div>
 
                         {/* Expanded Tests inside this chapter */}
@@ -1839,20 +1903,44 @@ function SubjectDetailsContent() {
                                     onClick={() =>
                                       handleStartChapterTest(t.id, "exam")
                                     }
-                                    className="w-full py-1 sm:py-1.5 px-1 rounded-lg sm:rounded-xl bg-[#0A1E3C] hover:bg-[#102A54] text-white text-[10px] sm:text-xs font-black transition active:scale-95 cursor-pointer shadow-xs flex items-center justify-center gap-1"
+                                    className={`w-full py-1 sm:py-1.5 px-1 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-black transition active:scale-95 cursor-pointer shadow-xs flex items-center justify-center gap-1 ${
+                                      isChapterUnlocked
+                                        ? "bg-[#0A1E3C] hover:bg-[#102A54] text-white"
+                                        : "bg-slate-800 hover:bg-slate-900 text-amber-300"
+                                    }`}
                                   >
-                                    <FaPenToSquare className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-cyan-300" />
-                                    <span>পরীক্ষা</span>
+                                    {isChapterUnlocked ? (
+                                      <FaPenToSquare className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-cyan-300" />
+                                    ) : (
+                                      <FaLock className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-400" />
+                                    )}
+                                    <span>
+                                      {isChapterUnlocked
+                                        ? "পরীক্ষা"
+                                        : "লকড (পরীক্ষা)"}
+                                    </span>
                                   </button>
                                   <button
                                     type="button"
                                     onClick={() =>
                                       handleStartChapterTest(t.id, "practice")
                                     }
-                                    className="w-full py-1 sm:py-1.5 px-1 rounded-lg sm:rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-[10px] sm:text-xs font-black transition active:scale-95 cursor-pointer shadow-xs flex items-center justify-center gap-1"
+                                    className={`w-full py-1 sm:py-1.5 px-1 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-black transition active:scale-95 cursor-pointer shadow-xs flex items-center justify-center gap-1 ${
+                                      isChapterUnlocked
+                                        ? "bg-amber-500 hover:bg-amber-600 text-white"
+                                        : "bg-slate-700 hover:bg-slate-800 text-amber-200"
+                                    }`}
                                   >
-                                    <FaLightbulb className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-200" />
-                                    <span>অনুশীলন</span>
+                                    {isChapterUnlocked ? (
+                                      <FaLightbulb className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-200" />
+                                    ) : (
+                                      <FaLock className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-400" />
+                                    )}
+                                    <span>
+                                      {isChapterUnlocked
+                                        ? "অনুশীলন"
+                                        : "লকড (অনুশীলন)"}
+                                    </span>
                                   </button>
                                 </div>
                               </div>

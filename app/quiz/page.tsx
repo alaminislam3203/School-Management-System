@@ -2714,7 +2714,8 @@ export default function QuizPage() {
             </div>
           </div>
         </div>
-      )}
+      </div>
+    )}
 
       {/* Exam Code Access Modal */}
       {examCodeModalOpen && targetExamForCode && (

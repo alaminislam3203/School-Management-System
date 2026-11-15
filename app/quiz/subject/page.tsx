@@ -2246,6 +2246,11 @@ function SubjectDetailsContent() {
                             {exam.isPaid ? "প্রিমিয়াম টেস্ট" : "ফ্রি টেস্ট"}
                           </span>
                         </button>
+                      ) : isSubjectPaymentPending ? (
+                        <div className="w-full py-2 sm:py-2.5 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 font-black text-[11px] sm:text-xs flex items-center justify-center gap-1.5 shadow-2xs">
+                          <FaClock className="w-2.5 sm:w-3 h-2.5 sm:h-3 text-amber-700 animate-spin" />
+                          <span>পেমেন্ট অপেক্ষমাণ</span>
+                        </div>
                       ) : (
                         <button
                           type="button"

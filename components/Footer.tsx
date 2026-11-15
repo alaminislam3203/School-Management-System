@@ -85,7 +85,7 @@ export default function Footer() {
             {/* Social Links */}
             <div className="flex items-center gap-2 pt-2 flex-wrap">
               <a
-                href="https://facebook.com/shikkhanova"
+                href="https://www.facebook.com/share/1EkYbRrB6A"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-xl bg-blue-50 hover:bg-[#1877F2] text-[#1877F2] hover:text-white flex items-center justify-center transition border border-blue-100 shadow-2xs"
@@ -429,11 +429,17 @@ export default function Footer() {
               একাডেমি — সর্বস্বত্ব সংরক্ষিত।
             </div>
             <div className="flex items-center gap-2.5 text-[11px] text-slate-400">
-              <Link href="/privacy-policy" className="hover:text-[#C8102E] transition-colors">
+              <Link
+                href="/privacy-policy"
+                className="hover:text-[#C8102E] transition-colors"
+              >
                 প্রাইভেসি পলিসি
               </Link>
               <span>•</span>
-              <Link href="/terms-and-conditions" className="hover:text-[#C8102E] transition-colors">
+              <Link
+                href="/terms-and-conditions"
+                className="hover:text-[#C8102E] transition-colors"
+              >
                 শর্তাবলী ও নিয়মাবলী
               </Link>
             </div>

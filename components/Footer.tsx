@@ -420,12 +420,23 @@ export default function Footer() {
 
         {/* Bottom Copyright & Slogan Bar */}
         <div className="pt-8 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-          <div>
-            © {new Date().getFullYear()}{" "}
-            <strong className="text-[#0A1E3C] font-bold">
-              শিক্ষানোভা (shikkhanova)
-            </strong>{" "}
-            একাডেমি — সর্বস্বত্ব সংরক্ষিত।
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+            <div>
+              © {new Date().getFullYear()}{" "}
+              <strong className="text-[#0A1E3C] font-bold">
+                শিক্ষানোভা (shikkhanova)
+              </strong>{" "}
+              একাডেমি — সর্বস্বত্ব সংরক্ষিত।
+            </div>
+            <div className="flex items-center gap-2.5 text-[11px] text-slate-400">
+              <Link href="/privacy-policy" className="hover:text-[#C8102E] transition-colors">
+                প্রাইভেসি পলিসি
+              </Link>
+              <span>•</span>
+              <Link href="/terms-and-conditions" className="hover:text-[#C8102E] transition-colors">
+                শর্তাবলী ও নিয়মাবলী
+              </Link>
+            </div>
           </div>
 
           <div className="flex items-center gap-1.5 text-xs text-slate-500">

@@ -211,6 +211,22 @@ const INSTANT_SITE_INDEX = [
     keywords:
       "pay fee coaching fee tuition fee কোচিং ফি মাসিক ফি বিকাশ নগদ রকেট ট্রানজেকশন রসিদ",
   },
+  {
+    id: "page-privacy-policy",
+    title: "গোপনীয়তা নীতিমালা (Privacy Policy)",
+    subtitle: "শিক্ষানোভা একাডেমির অফিশিয়াল ডাটা নিরাপত্তা ও গোপনীয়তা নির্দেশিকা",
+    categoryLabel: "নীতিমালা",
+    href: "/privacy-policy",
+    keywords: "privacy policy গোপনীয়তা নীতিমালা নিরাপত্তা শর্ত ডাটা প্রটেকশন",
+  },
+  {
+    id: "page-terms-and-conditions",
+    title: "ব্যবহারের শর্তাবলী ও নিয়মাবলী (Terms and Conditions)",
+    subtitle: "প্ল্যাটফর্ম, কুইজ ও শিট পারচেজের যাবতীয় আইনি দিক ও একাডেমিক নিয়ম",
+    categoryLabel: "নীতিমালা",
+    href: "/terms-and-conditions",
+    keywords: "terms and conditions শর্তাবলী নিয়মাবলী রিফান্ড কপিরাইট রুলস",
+  },
 ];
 
 interface NavLinkItem {

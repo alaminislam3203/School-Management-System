@@ -2329,16 +2329,21 @@ function SubjectDetailsContent() {
             6. PAYMENT & ACCESS CODE UNLOCK MODAL
         ───────────────────────────────────────────────────────────── */}
         {paymentModalOpen && (
-          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-            <div className="bg-white rounded-3xl max-w-md w-full p-5 sm:p-7 space-y-4 shadow-2xl border border-slate-200 animate-in zoom-in-95 max-h-[92vh] overflow-y-auto">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setPaymentModalOpen(false);
+            }}
+            className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-in fade-in"
+          >
+            <div className="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 space-y-4 shadow-2xl border border-slate-200 animate-in zoom-in-95 my-auto max-h-[92vh] flex flex-col overflow-hidden text-slate-900">
+              <div className="shrink-0 flex items-center justify-between pb-3 border-b border-slate-100">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-xl bg-red-100 text-[#C8102E] flex items-center justify-center text-base">
                     <FaGem />
                   </div>
                   <div>
                     <h3 className="text-sm font-black text-slate-900">
-                      পেইড মডেল টেস্ট আনলক করুন
+                      {targetPaidExam?.title || "পেইড মডেল টেস্ট ও অধ্যায় আনলক করুন"}
                     </h3>
                     <p className="text-[10px] text-slate-500 font-medium">
                       {toBengaliClass(selectedClass)} শ্রেণি — {selectedSubject}
@@ -2349,160 +2354,214 @@ function SubjectDetailsContent() {
                   type="button"
                   onClick={() => setPaymentModalOpen(false)}
                   className="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 transition cursor-pointer"
+                  title="বন্ধ করুন"
                 >
                   <FaXmark className="w-4 h-4" />
                 </button>
               </div>
 
-              {/* Price Banner */}
-              <div className="p-3.5 rounded-2xl bg-gradient-to-r from-[#0A1E3C] to-[#C8102E] text-white flex items-center justify-between">
-                <div>
-                  <div className="text-[10px] text-slate-300 font-bold uppercase tracking-wider">
-                    এককালীন ফি
-                  </div>
-                  <div className="text-xl font-black">
-                    ৳
-                    {targetPaidExam?.price ||
-                      quizPrices.classPrices[selectedClass] ||
-                      50}
-                  </div>
-                </div>
-                <div className="text-right text-[11px] text-slate-200 font-medium">
-                  {selectedSubject} বিষয়ের সকল পেইড টেস্ট উন্মুক্ত হবে
-                </div>
-              </div>
-
-              {/* Payment Methods */}
-              <div className="space-y-2">
-                <div className="text-xs font-bold text-slate-700">
-                  সেন্ড মানি বা পেমেন্ট নাম্বার (ক্লিক করলেই কপি হবে):
-                </div>
-                <div className="grid grid-cols-2 gap-2 text-xs">
-                  <button
-                    type="button"
-                    onClick={() => copyNumber("01712592519", "bKash")}
-                    className="p-2.5 rounded-xl bg-pink-50 border border-pink-200 text-left hover:bg-pink-100 transition cursor-pointer flex items-center justify-between"
-                  >
-                    <div>
-                      <div className="font-black text-pink-700 text-[11px]">
-                        bKash (Personal)
-                      </div>
-                      <div className="font-mono text-slate-800 font-bold text-xs mt-0.5">
-                        01712592519
-                      </div>
+              <div className="overflow-y-auto flex-1 py-1 space-y-4 pr-0.5 overscroll-contain">
+                {/* Price Banner */}
+                <div className="p-3.5 rounded-2xl bg-gradient-to-r from-[#0A1E3C] to-[#C8102E] text-white flex items-center justify-between shadow-xs">
+                  <div>
+                    <div className="text-[10px] text-slate-300 font-bold uppercase tracking-wider">
+                      এককালীন ফি
                     </div>
-                    <FaCopy className="w-3 h-3 text-pink-600" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => copyNumber("01712592519", "Nagad")}
-                    className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-left hover:bg-amber-100 transition cursor-pointer flex items-center justify-between"
-                  >
-                    <div>
-                      <div className="font-black text-amber-800 text-[11px]">
-                        Nagad (Personal)
-                      </div>
-                      <div className="font-mono text-slate-800 font-bold text-xs mt-0.5">
-                        01712592519
-                      </div>
+                    <div className="text-xl font-black">
+                      ৳
+                      {targetPaidExam?.price ||
+                        quizPrices.chapterPrice ||
+                        quizPrices.classPrices[selectedClass] ||
+                        30}
                     </div>
-                    <FaCopy className="w-3 h-3 text-amber-700" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => copyNumber("017125925194", "Rocket")}
-                    className="p-2.5 rounded-xl bg-purple-50 border border-purple-200 text-left hover:bg-purple-100 transition cursor-pointer flex items-center justify-between"
-                  >
-                    <div>
-                      <div className="font-black text-purple-700 text-[11px]">
-                        Rocket (Personal)
-                      </div>
-                      <div className="font-mono text-slate-800 font-bold text-xs mt-0.5">
-                        017125925194
-                      </div>
-                    </div>
-                    <FaCopy className="w-3 h-3 text-purple-600" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => copyNumber("01712592519", "Upay")}
-                    className="p-2.5 rounded-xl bg-blue-50 border border-blue-200 text-left hover:bg-blue-100 transition cursor-pointer flex items-center justify-between"
-                  >
-                    <div>
-                      <div className="font-black text-blue-700 text-[11px]">
-                        Upay (Personal)
-                      </div>
-                      <div className="font-mono text-slate-800 font-bold text-xs mt-0.5">
-                        01712592519
-                      </div>
-                    </div>
-                    <FaCopy className="w-3 h-3 text-blue-600" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Verification Form */}
-              <form onSubmit={handleVerifyUnlock} className="space-y-3 pt-1">
-                <div>
-                  <label className="text-xs font-bold text-slate-700 block mb-1">
-                    TrxID (Transaction ID) লিখুন
-                  </label>
-                  <div className="relative">
-                    <input
-                      type="text"
-                      required
-                      value={accessCodeInput}
-                      onChange={(e) => setAccessCodeInput(e.target.value)}
-                      placeholder="যেমন: B10XYZ23A (TrxID)"
-                      className="w-full bg-slate-50 border border-slate-300 focus:border-[#C8102E] rounded-xl px-3.5 py-2.5 text-xs text-slate-800 outline-none font-mono font-bold uppercase"
-                    />
-                    <FaKey className="absolute right-3.5 top-3 text-slate-400 w-3.5 h-3.5" />
                   </div>
-                  <p className="text-[10px] text-slate-500 mt-1">
-                    টাকা পাঠানোর পর প্রাপ্ত Transaction ID (TrxID) টি হুবহু এখানে লিখুন।
-                  </p>
+                  <div className="text-right text-[11px] text-slate-200 font-medium max-w-[210px] leading-tight">
+                    {targetPaidExam?.subtitle ||
+                      `${selectedSubject} বিষয়ের সকল পেইড টেস্ট ও অধ্যায় উন্মুক্ত হবে`}
+                  </div>
                 </div>
 
-                {unlockSuccessMsg && (
-                  <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
-                    {unlockSuccessMsg}
+                {/* Notice: 1st and 2nd Chapter Free */}
+                <div className="bg-indigo-50 border border-indigo-200 rounded-2xl p-2.5 text-xs text-indigo-900 flex items-center gap-2">
+                  <FaGift className="w-4 h-4 text-indigo-600 shrink-0" />
+                  <span className="text-[11px] font-medium leading-relaxed">
+                    ১ম ও ২য় অধ্যায় সম্পূর্ণ ফ্রি! ৩য় অধ্যায় থেকে বাকি পেইড অধ্যায়গুলো সম্পন্ন করতে এই ফি প্রদান করুন।
+                  </span>
+                </div>
+
+                {/* Payment Methods */}
+                <div className="space-y-2">
+                  <div className="text-xs font-bold text-slate-700">
+                    সেন্ড মানি বা পেমেন্ট নাম্বার (ক্লিক করলেই কপি হবে):
                   </div>
-                )}
+                  <div className="grid grid-cols-2 gap-2 text-xs">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedPaymentGateway("bKash");
+                        copyNumber("01712592519", "bKash");
+                      }}
+                      className="p-2.5 rounded-xl bg-pink-50 border border-pink-200 text-left hover:bg-pink-100 transition cursor-pointer flex items-center justify-between"
+                    >
+                      <div>
+                        <div className="font-black text-pink-700 text-[11px]">
+                          bKash (Personal)
+                        </div>
+                        <div className="font-mono text-slate-800 font-bold text-xs mt-0.5">
+                          01712592519
+                        </div>
+                      </div>
+                      <FaCopy className="w-3 h-3 text-pink-600" />
+                    </button>
 
-                <button
-                  type="submit"
-                  className="w-full py-3 rounded-2xl bg-[#C8102E] hover:bg-[#A50D26] text-white font-black text-xs shadow-lg transition active:scale-95 cursor-pointer flex items-center justify-center gap-1.5"
-                >
-                  <FaLockOpen className="w-3.5 h-3.5" />
-                  <span>টেস্ট আনলক করুন</span>
-                </button>
-              </form>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedPaymentGateway("Nagad");
+                        copyNumber("01712592519", "Nagad");
+                      }}
+                      className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-left hover:bg-amber-100 transition cursor-pointer flex items-center justify-between"
+                    >
+                      <div>
+                        <div className="font-black text-amber-800 text-[11px]">
+                          Nagad (Personal)
+                        </div>
+                        <div className="font-mono text-slate-800 font-bold text-xs mt-0.5">
+                          01712592519
+                        </div>
+                      </div>
+                      <FaCopy className="w-3 h-3 text-amber-700" />
+                    </button>
 
-              {/* Online Pay Fee Direct Link */}
-              <div className="text-center pt-2 border-t border-slate-100">
-                <Link
-                  href={`/pay-fee?class=${selectedClass}&subject=${encodeURIComponent(selectedSubject)}`}
-                  className="text-xs text-blue-600 hover:text-blue-800 font-bold hover:underline inline-flex items-center gap-1"
-                >
-                  <span>অনলাইন ফি পেমেন্ট পেইজে যান (/pay-fee)</span>
-                  <FaChevronRight className="w-2.5 h-2.5" />
-                </Link>
-              </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedPaymentGateway("Rocket");
+                        copyNumber("017125925194", "Rocket");
+                      }}
+                      className="p-2.5 rounded-xl bg-purple-50 border border-purple-200 text-left hover:bg-purple-100 transition cursor-pointer flex items-center justify-between"
+                    >
+                      <div>
+                        <div className="font-black text-purple-700 text-[11px]">
+                          Rocket (Personal)
+                        </div>
+                        <div className="font-mono text-slate-800 font-bold text-xs mt-0.5">
+                          017125925194
+                        </div>
+                      </div>
+                      <FaCopy className="w-3 h-3 text-purple-600" />
+                    </button>
 
-              {/* Helpline */}
-              <div className="text-center text-xs text-slate-500 pt-1 flex items-center justify-center gap-1.5">
-                <span>যেকোনো প্রয়োজনে কল করুন:</span>
-                <a
-                  href="tel:01712592519"
-                  onClick={() => copyNumber("01712592519", "হেল্পলাইন")}
-                  className="font-bold text-[#C8102E] hover:underline flex items-center gap-1"
-                >
-                  <FaPhone className="w-2.5 h-2.5" />
-                  <span>০১৭১২৫৯২৫১৯</span>
-                </a>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedPaymentGateway("Upay");
+                        copyNumber("01712592519", "Upay");
+                      }}
+                      className="p-2.5 rounded-xl bg-blue-50 border border-blue-200 text-left hover:bg-blue-100 transition cursor-pointer flex items-center justify-between"
+                    >
+                      <div>
+                        <div className="font-black text-blue-700 text-[11px]">
+                          Upay (Personal)
+                        </div>
+                        <div className="font-mono text-slate-800 font-bold text-xs mt-0.5">
+                          01712592519
+                        </div>
+                      </div>
+                      <FaCopy className="w-3 h-3 text-blue-600" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Verification Form */}
+                <form onSubmit={handleVerifyUnlock} className="space-y-3 pt-1">
+                  <div>
+                    <label className="text-xs font-bold text-slate-700 block mb-1">
+                      যে নম্বর থেকে টাকা পাঠিয়েছেন (Sender Mobile Number){" "}
+                      <span className="text-rose-500">*</span>
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="text"
+                        required
+                        value={senderPhoneInput}
+                        onChange={(e) => setSenderPhoneInput(e.target.value)}
+                        placeholder="যেমন: 017XXXXXXXX"
+                        className="w-full bg-slate-50 border border-slate-300 focus:border-[#C8102E] focus:bg-white rounded-xl px-3.5 py-2.5 text-xs text-slate-800 outline-none font-mono"
+                      />
+                      <FaPhone className="absolute right-3.5 top-3 text-slate-400 w-3.5 h-3.5" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-bold text-slate-700 block mb-1">
+                      TrxID (Transaction ID) লিখুন{" "}
+                      <span className="text-rose-500">*</span>
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="text"
+                        required
+                        value={accessCodeInput}
+                        onChange={(e) => setAccessCodeInput(e.target.value)}
+                        placeholder="যেমন: B10XYZ23A (TrxID)"
+                        className="w-full bg-slate-50 border border-slate-300 focus:border-[#C8102E] focus:bg-white rounded-xl px-3.5 py-2.5 text-xs text-slate-800 outline-none font-mono font-bold uppercase"
+                      />
+                      <FaKey className="absolute right-3.5 top-3 text-slate-400 w-3.5 h-3.5" />
+                    </div>
+                    <p className="text-[10px] text-slate-500 mt-1">
+                      টাকা পাঠানোর পর প্রাপ্ত Transaction ID (TrxID) টি হুবহু এখানে লিখুন।
+                    </p>
+                  </div>
+
+                  {unlockSuccessMsg && (
+                    <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
+                      {unlockSuccessMsg}
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={submittingPayment}
+                    className="w-full py-3 rounded-2xl bg-[#C8102E] hover:bg-[#A50D26] text-white font-black text-xs shadow-lg transition active:scale-95 cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-60"
+                  >
+                    {submittingPayment ? (
+                      <>
+                        <FaClock className="w-3.5 h-3.5 animate-spin" />
+                        <span>ভেরিফাই করা হচ্ছে...</span>
+                      </>
+                    ) : (
+                      <>
+                        <FaLockOpen className="w-3.5 h-3.5" />
+                        <span>পেমেন্ট রিকোয়েস্ট পাঠান ও আনলক করুন</span>
+                      </>
+                    )}
+                  </button>
+                </form>
+
+                {/* Online Pay Fee Direct Link */}
+                <div className="text-center pt-2 border-t border-slate-100">
+                  <Link
+                    href={`/pay-fee?class=${selectedClass}&subject=${encodeURIComponent(selectedSubject)}`}
+                    className="text-xs text-blue-600 hover:text-blue-800 font-bold hover:underline inline-flex items-center gap-1"
+                  >
+                    <span>অনলাইন ফি পেমেন্ট পেইজে যান (/pay-fee)</span>
+                    <FaChevronRight className="w-2.5 h-2.5" />
+                  </Link>
+                </div>
+
+                {/* Helpline */}
+                <div className="text-center text-xs text-slate-500 pt-1 flex items-center justify-center gap-1.5">
+                  <span>যেকোনো প্রয়োজনে কল করুন:</span>
+                  <a
+                    href="tel:01712592519"
+                    onClick={() => copyNumber("01712592519", "হেল্পলাইন")}
+                    className="font-bold text-[#C8102E] hover:underline flex items-center gap-1"
+                  >
+                    <FaPhone className="w-2.5 h-2.5" />
+                    <span>০১৭১২৫৯২৫১৯</span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>

@@ -83,6 +83,14 @@ export default function AdminStudentsManager() {
 
   useEffect(() => {
     fetchStudents();
+    if (typeof document !== "undefined") {
+      document.body.classList.remove("id-card-printing");
+    }
+    return () => {
+      if (typeof document !== "undefined") {
+        document.body.classList.remove("id-card-printing");
+      }
+    };
   }, []);
 
   const fetchStudents = async () => {
@@ -1017,7 +1025,7 @@ export default function AdminStudentsManager() {
           onClick={(e) => {
             if (e.target === e.currentTarget) setSelectedDrawerStudent(null);
           }}
-          className="fixed inset-0 z-40 bg-slate-950/50 backdrop-blur-sm flex justify-end"
+          className="fixed inset-0 z-40 bg-black/50 flex justify-end"
         >
           <div className="w-full max-w-md bg-white h-full shadow-2xl overflow-y-auto p-6 space-y-6 animate-in slide-in-from-right duration-300 flex flex-col justify-between">
             <div className="space-y-6">

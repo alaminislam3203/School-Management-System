@@ -611,6 +611,19 @@ function SubjectDetailsContent() {
     [allModelTests],
   );
 
+  // Check if current subject or class has a purchase pending admin approval
+  const isSubjectPaymentPending = useMemo(() => {
+    return userPurchases.some(
+      (p) =>
+        p.status === "PENDING" &&
+        (p.scope === "all_classes" ||
+          (p.scope === "single_class" && p.targetClass === selectedClass) ||
+          (p.scope === "single_subject" &&
+            p.targetClass === selectedClass &&
+            (!p.targetSubject || p.targetSubject === selectedSubject))),
+    );
+  }, [userPurchases, selectedClass, selectedSubject]);
+
   // Require Login Helper
   const requireLogin = () => {
     toast.error("পরীক্ষা দিতে অনুগ্রহ করে আগে লগইন করুন!");
@@ -647,6 +660,9 @@ function SubjectDetailsContent() {
       session?.user?.role === "ADMIN";
 
     if (!isUnlocked) {
+      if (isSubjectPaymentPending) {
+        toast("আপনার পেমেন্ট রিকোয়েস্টটি অ্যাডমিন অনুমোদনের অপেক্ষায় রয়েছে।");
+      }
       setTargetPaidExam(exam);
       setAccessCodeInput("");
       setUnlockSuccessMsg("");
@@ -732,10 +748,21 @@ function SubjectDetailsContent() {
       unlockedClasses.includes(selectedClass) ||
       session?.user?.role === "ADMIN";
 
-    const isChapterFree = chGroup ? Boolean(chGroup.isFree) : false;
+    const isChapterFree = chGroup
+      ? Boolean(
+          chGroup.isFree !== undefined
+            ? chGroup.isFree
+            : typeof chGroup.chNum === "number" && chGroup.chNum > 0
+              ? chGroup.chNum <= 2
+              : chapterGroups.indexOf(chGroup) < 2,
+        )
+      : false;
     const isUnlocked = isChapterFree || isSubjectUnlocked;
 
     if (!isUnlocked) {
+      if (isSubjectPaymentPending) {
+        toast("আপনার পেমেন্ট রিকোয়েস্টটি অ্যাডমিন অনুমোদনের অপেক্ষায় রয়েছে।");
+      }
       setTargetPaidExam({
         id: `chapter_${selectedClass}_${selectedSubject}`,
         title: `${toBengaliClass(selectedClass)} শ্রেণি — ${selectedSubject} (পেইড অধ্যায়সমূহ)`,
@@ -824,7 +851,18 @@ function SubjectDetailsContent() {
   // Verify Unlock Paid Test via TrxID
   const handleVerifyUnlock = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!session?.user) {
+      requireLogin();
+      return;
+    }
+
     const code = accessCodeInput.trim().toUpperCase();
+    const phone = senderPhoneInput.trim();
+
+    if (!phone || phone.length < 11) {
+      toast.error("অনুগ্রহ করে সঠিক ১১ ডিজিটের প্রেরকের মোবাইল নম্বর লিখুন।");
+      return;
+    }
 
     // Valid TrxID check (minimum 6 characters)
     if (code.length < 6) {
@@ -835,15 +873,10 @@ function SubjectDetailsContent() {
     }
 
     setSubmittingPayment(true);
-    const subjectKey = `${selectedClass}_${selectedSubject}`;
-    const chapterKey = `${selectedClass}_${selectedSubject}_chapters`;
-    const updatedSubs = Array.from(
-      new Set([...unlockedSubjects, subjectKey, chapterKey]),
-    );
 
     // Send purchase request to backend for admin verification
     try {
-      await fetch("/api/quiz/purchases", {
+      const res = await fetch("/api/quiz/purchases", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -851,39 +884,41 @@ function SubjectDetailsContent() {
             targetPaidExam?.title ||
             `${toBengaliClass(selectedClass)} শ্রেণি — ${selectedSubject} (পেইড অধ্যায়সমূহ)`,
           targetClass: selectedClass,
+          targetSubject: selectedSubject,
           scope: "single_subject",
           amount: targetPaidExam?.price || quizPrices.chapterPrice || 30,
-          paymentMethod: selectedPaymentGateway || "bKash",
+          paymentMethod: selectedPaymentGateway ? selectedPaymentGateway.toUpperCase() : "BKASH",
           trxId: code,
-          senderPhone: senderPhoneInput.trim(),
+          senderPhone: phone,
         }),
       });
-    } catch {}
 
-    setUnlockedSubjects(updatedSubs);
-
-    try {
-      localStorage.setItem("sn_unlocked_subjects", JSON.stringify(updatedSubs));
-      if (session?.user?.id) {
-        localStorage.setItem(
-          `sn_unlocked_subjects_${session.user.id}`,
-          JSON.stringify(updatedSubs),
-        );
+      const data = await res.json();
+      if (!res.ok) {
+        toast.error(data?.error || "পেমেন্ট রিকোয়েস্ট পাঠাতে সমস্যা হয়েছে।");
+        setSubmittingPayment(false);
+        return;
       }
-    } catch {}
 
-    setSubmittingPayment(false);
-    setUnlockSuccessMsg(
-      `পেমেন্ট রিকোয়েস্ট সফল হয়েছে! অ্যাডমিন ভেরিফিকেশন ও অনুমোদনের সাথে সাথে সকল অধ্যায় আনলক থাকবে।`,
-    );
-    toast.success("পেমেন্ট রিকোয়েস্ট পাঠানো হয়েছে!");
+      // Sync live purchases from database so pending state is immediately set
+      await fetchUserQuizPurchases();
 
-    setTimeout(() => {
-      setPaymentModalOpen(false);
-      if (targetPaidExam && !targetPaidExam.id.startsWith("chapter_")) {
-        launchExam(targetPaidExam);
-      }
-    }, 1500);
+      setSubmittingPayment(false);
+      setUnlockSuccessMsg(
+        `পেমেন্ট রিকোয়েস্ট সফলভাবে অ্যাডমিন প্যানেলে জমা হয়েছে! (TrxID: ${code}) — অ্যাডমিন যাচাই ও অনুমোদন করার সাথে সাথে অধ্যায়সমূহ স্বয়ংক্রিয়ভাবে আনলক হয়ে যাবে।`,
+      );
+      toast.success(
+        "পেমেন্ট রিকোয়েস্ট পাঠানো হয়েছে! অ্যাডমিন যাচাই করার পর টেস্ট আনলক হবে।",
+        { duration: 5000 },
+      );
+
+      setTimeout(() => {
+        setPaymentModalOpen(false);
+      }, 3000);
+    } catch {
+      setSubmittingPayment(false);
+      toast.error("নেটওয়ার্ক সমস্যার কারণে পেমেন্ট রিকোয়েস্ট পাঠানো যায়নি।");
+    }
   };
 
   // Copy helper
@@ -1887,6 +1922,11 @@ function SubjectDetailsContent() {
                                   <FaLockOpen className="w-2.5 h-2.5 text-emerald-600" />
                                   <span>আনলকড</span>
                                 </span>
+                              ) : isSubjectPaymentPending ? (
+                                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-50 text-amber-900 border border-amber-300 flex items-center gap-1">
+                                  <FaClock className="w-2.5 h-2.5 text-amber-700 animate-spin" />
+                                  <span>পেমেন্ট অপেক্ষমাণ</span>
+                                </span>
                               ) : (
                                 <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-50 text-amber-800 border border-amber-300 flex items-center gap-1">
                                   <FaLock className="w-2.5 h-2.5 text-amber-600" />
@@ -1912,31 +1952,38 @@ function SubjectDetailsContent() {
 
                           <div className="flex items-center gap-1.5 shrink-0">
                             {!isChapterUnlocked && (
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setTargetPaidExam({
-                                    id: `chapter_${selectedClass}_${selectedSubject}`,
-                                    title: `${toBengaliClass(selectedClass)} শ্রেণি — ${selectedSubject} (পেইড অধ্যায়সমূহ)`,
-                                    subtitle:
-                                      "১ম ও ২য় অধ্যায় ব্যতীত বাকি সকল পেইড অধ্যায় আনলক করতে পেমেন্ট করুন।",
-                                    classGrade: selectedClass,
-                                    subject: selectedSubject,
-                                    durationMinutes: 20,
-                                    questionCount: ch.totalQuestions,
-                                    isPaid: true,
-                                    price: quizPrices.chapterPrice || 30,
-                                    sourceType: "custom",
-                                  });
-                                  setAccessCodeInput("");
-                                  setUnlockSuccessMsg("");
-                                  setPaymentModalOpen(true);
-                                }}
-                                className="px-2.5 py-1.5 rounded-xl text-xs font-black bg-[#C8102E] hover:bg-[#A50D26] text-white transition cursor-pointer flex items-center gap-1 shadow-xs active:scale-95"
-                              >
-                                <FaLock className="w-2.5 h-2.5 text-amber-300" />
-                                <span>আনলক (৳{quizPrices.chapterPrice || 30})</span>
-                              </button>
+                              isSubjectPaymentPending ? (
+                                <span className="px-2.5 py-1.5 rounded-xl text-xs font-black bg-amber-100 text-amber-900 border border-amber-300 flex items-center gap-1 shadow-2xs">
+                                  <FaClock className="w-2.5 h-2.5 text-amber-700 animate-spin" />
+                                  <span>অপেক্ষমাণ</span>
+                                </span>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setTargetPaidExam({
+                                      id: `chapter_${selectedClass}_${selectedSubject}`,
+                                      title: `${toBengaliClass(selectedClass)} শ্রেণি — ${selectedSubject} (পেইড অধ্যায়সমূহ)`,
+                                      subtitle:
+                                        "১ম ও ২য় অধ্যায় ব্যতীত বাকি সকল পেইড অধ্যায় আনলক করতে পেমেন্ট করুন।",
+                                      classGrade: selectedClass,
+                                      subject: selectedSubject,
+                                      durationMinutes: 20,
+                                      questionCount: ch.totalQuestions,
+                                      isPaid: true,
+                                      price: quizPrices.chapterPrice || 30,
+                                      sourceType: "custom",
+                                    });
+                                    setAccessCodeInput("");
+                                    setUnlockSuccessMsg("");
+                                    setPaymentModalOpen(true);
+                                  }}
+                                  className="px-2.5 py-1.5 rounded-xl text-xs font-black bg-[#C8102E] hover:bg-[#A50D26] text-white transition cursor-pointer flex items-center gap-1 shadow-xs active:scale-95"
+                                >
+                                  <FaLock className="w-2.5 h-2.5 text-amber-300" />
+                                  <span>আনলক (৳{quizPrices.chapterPrice || 30})</span>
+                                </button>
+                              )
                             )}
 
                             <button
@@ -1995,13 +2042,17 @@ function SubjectDetailsContent() {
                                   >
                                     {isChapterUnlocked ? (
                                       <FaPenToSquare className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-cyan-300" />
+                                    ) : isSubjectPaymentPending ? (
+                                      <FaClock className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-300 animate-spin" />
                                     ) : (
                                       <FaLock className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-400" />
                                     )}
                                     <span>
                                       {isChapterUnlocked
                                         ? "পরীক্ষা"
-                                        : "লকড (পরীক্ষা)"}
+                                        : isSubjectPaymentPending
+                                          ? "অপেক্ষমাণ"
+                                          : "লকড (পরীক্ষা)"}
                                     </span>
                                   </button>
                                   <button
@@ -2017,13 +2068,17 @@ function SubjectDetailsContent() {
                                   >
                                     {isChapterUnlocked ? (
                                       <FaLightbulb className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-200" />
+                                    ) : isSubjectPaymentPending ? (
+                                      <FaClock className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-300 animate-spin" />
                                     ) : (
                                       <FaLock className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-400" />
                                     )}
                                     <span>
                                       {isChapterUnlocked
                                         ? "অনুশীলন"
-                                        : "লকড (অনুশীলন)"}
+                                        : isSubjectPaymentPending
+                                          ? "অপেক্ষমাণ"
+                                          : "লকড (অনুশীলন)"}
                                     </span>
                                   </button>
                                 </div>
@@ -2115,13 +2170,20 @@ function SubjectDetailsContent() {
                             className={`px-2 sm:px-2.5 py-0.5 rounded-full font-black text-[9px] sm:text-[11px] border flex items-center gap-1 w-fit ${
                               isUnlocked
                                 ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                                : "bg-rose-50 text-rose-700 border-rose-200"
+                                : isSubjectPaymentPending
+                                  ? "bg-amber-50 text-amber-900 border-amber-300"
+                                  : "bg-rose-50 text-rose-700 border-rose-200"
                             }`}
                           >
                             {isUnlocked ? (
                               <>
                                 <FaCheck className="w-2.5 h-2.5" />
                                 <span>আনলকড</span>
+                              </>
+                            ) : isSubjectPaymentPending ? (
+                              <>
+                                <FaClock className="w-2.5 h-2.5 text-amber-700 animate-spin" />
+                                <span>অপেক্ষমাণ</span>
                               </>
                             ) : (
                               <>

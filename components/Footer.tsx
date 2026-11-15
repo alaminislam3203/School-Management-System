@@ -18,6 +18,8 @@ import {
   FaFilePdf,
   FaChevronRight,
   FaCopy,
+  FaTiktok,
+  FaInstagram,
 } from "react-icons/fa6";
 
 export default function Footer() {
@@ -81,7 +83,7 @@ export default function Footer() {
             </div>
 
             {/* Social Links */}
-            <div className="flex items-center gap-2.5 pt-2">
+            <div className="flex items-center gap-2 pt-2 flex-wrap">
               <span className="text-xs font-bold text-slate-500">
                 যুক্ত থাকুন:
               </span>
@@ -102,6 +104,24 @@ export default function Footer() {
                 title="YouTube"
               >
                 <FaYoutube className="w-4 h-4" />
+              </a>
+              <a
+                href="https://www.instagram.com/shikkhanova?exln=ZzV0dGhqcXB5Z2k0"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-xl bg-pink-50 hover:bg-gradient-to-tr hover:from-amber-500 hover:via-rose-500 hover:to-purple-600 text-[#E4405F] hover:text-white flex items-center justify-center transition border border-pink-100 shadow-2xs"
+                title="Instagram"
+              >
+                <FaInstagram className="w-4 h-4" />
+              </a>
+              <a
+                href="https://vm.tiktok.com/ZS9f9Ak2Boe4a-bEHFm/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-xl bg-slate-100 hover:bg-black text-slate-800 hover:text-white flex items-center justify-center transition border border-slate-200 shadow-2xs"
+                title="TikTok"
+              >
+                <FaTiktok className="w-4 h-4" />
               </a>
               <a
                 href="https://wa.me/8801712592519"

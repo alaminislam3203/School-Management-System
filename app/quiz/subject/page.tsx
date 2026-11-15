@@ -266,33 +266,102 @@ function SubjectDetailsContent() {
     } catch {}
   }, [session]);
 
-  // Load Unlocked Classes and Subjects from local storage
-  useEffect(() => {
+  const [userPurchases, setUserPurchases] = useState<UserQuizPurchase[]>([]);
+
+  // Fetch student's live purchases from database and unlock ONLY approved ones
+  const fetchUserQuizPurchases = async () => {
+    if (!session?.user) {
+      setUnlockedClasses([]);
+      setUnlockedSubjects([]);
+      setUserPurchases([]);
+      return;
+    }
     try {
-      const saved = localStorage.getItem("sn_unlocked_classes");
-      if (saved) {
-        setUnlockedClasses(JSON.parse(saved));
-      }
-      const savedSubs = localStorage.getItem("sn_unlocked_subjects");
-      if (savedSubs) {
-        setUnlockedSubjects(JSON.parse(savedSubs));
-      }
-      if (session?.user?.id) {
-        const userSaved = localStorage.getItem(
-          `sn_unlocked_classes_${session.user.id}`,
-        );
-        if (userSaved) {
-          setUnlockedClasses(JSON.parse(userSaved));
-        }
-        const userSavedSubs = localStorage.getItem(
-          `sn_unlocked_subjects_${session.user.id}`,
-        );
-        if (userSavedSubs) {
-          setUnlockedSubjects(JSON.parse(userSavedSubs));
+      const res = await fetch("/api/quiz/purchases", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (Array.isArray(data.purchases)) {
+        setUserPurchases(data.purchases);
+
+        const approvedClasses: number[] = [];
+        const approvedSubjects: string[] = [];
+
+        data.purchases.forEach((pur: UserQuizPurchase) => {
+          if (pur.status === "APPROVED") {
+            if (pur.scope === "all_classes") {
+              approvedClasses.push(5, 6, 7, 8, 9, 10);
+            } else if (pur.scope === "single_class" && pur.targetClass) {
+              approvedClasses.push(pur.targetClass);
+            } else if (
+              pur.scope === "single_subject" &&
+              pur.targetClass &&
+              pur.targetSubject
+            ) {
+              approvedSubjects.push(`${pur.targetClass}_${pur.targetSubject}`);
+              approvedSubjects.push(
+                `${pur.targetClass}_${pur.targetSubject}_chapters`,
+              );
+            }
+          }
+        });
+
+        // Set strictly to the approved list from live database (reverting in admin immediately relocks)
+        setUnlockedClasses(approvedClasses);
+        setUnlockedSubjects(approvedSubjects);
+
+        if (session.user.id) {
+          try {
+            localStorage.setItem(
+              `sn_unlocked_classes_${session.user.id}`,
+              JSON.stringify(approvedClasses),
+            );
+            localStorage.setItem(
+              `sn_unlocked_subjects_${session.user.id}`,
+              JSON.stringify(approvedSubjects),
+            );
+          } catch {}
         }
       }
     } catch {}
-  }, [session?.user?.id]);
+  };
+
+  // Sync purchases when session changes
+  useEffect(() => {
+    // Remove old global unscoped storage to prevent leaks across students
+    try {
+      localStorage.removeItem("sn_unlocked_classes");
+      localStorage.removeItem("sn_unlocked_subjects");
+    } catch {}
+
+    if (session?.user) {
+      if (session.user.id) {
+        try {
+          const userSaved = localStorage.getItem(
+            `sn_unlocked_classes_${session.user.id}`,
+          );
+          if (userSaved) setUnlockedClasses(JSON.parse(userSaved));
+          const userSavedSubs = localStorage.getItem(
+            `sn_unlocked_subjects_${session.user.id}`,
+          );
+          if (userSavedSubs) setUnlockedSubjects(JSON.parse(userSavedSubs));
+        } catch {}
+      }
+      fetchUserQuizPurchases();
+    } else {
+      setUnlockedClasses([]);
+      setUnlockedSubjects([]);
+      setUserPurchases([]);
+    }
+  }, [session?.user]);
+
+  // Live polling every 5 seconds so Admin status updates (Approve / Pending / Reject) reflect immediately
+  useEffect(() => {
+    if (!session?.user) return;
+    const interval = setInterval(() => {
+      fetchUserQuizPurchases();
+    }, 5000);
+    return () => clearInterval(interval);
+  }, [session?.user]);
 
   // Load Quiz Prices
   useEffect(() => {

@@ -279,30 +279,21 @@ export default function QuizPage() {
           }
         });
 
-        if (approvedClasses.length > 0) {
-          setUnlockedClasses((prev) => {
-            const merged = Array.from(new Set([...prev, ...approvedClasses]));
-            try {
-              localStorage.setItem(
-                "sn_unlocked_classes",
-                JSON.stringify(merged),
-              );
-            } catch {}
-            return merged;
-          });
-        }
+        // Directly set to approved classes & subjects from live database (allows relocking when reverted to PENDING)
+        setUnlockedClasses(approvedClasses);
+        setUnlockedSubjects(approvedSubjects);
 
-        if (approvedSubjects.length > 0) {
-          setUnlockedSubjects((prev) => {
-            const merged = Array.from(new Set([...prev, ...approvedSubjects]));
-            try {
-              localStorage.setItem(
-                "sn_unlocked_subjects",
-                JSON.stringify(merged),
-              );
-            } catch {}
-            return merged;
-          });
+        if (session?.user?.id) {
+          try {
+            localStorage.setItem(
+              `sn_unlocked_classes_${session.user.id}`,
+              JSON.stringify(approvedClasses),
+            );
+            localStorage.setItem(
+              `sn_unlocked_subjects_${session.user.id}`,
+              JSON.stringify(approvedSubjects),
+            );
+          } catch {}
         }
       }
     } catch {}
@@ -549,6 +540,12 @@ export default function QuizPage() {
         setStudentRollInput(storedRoll);
       }
 
+      // Remove old global unscoped storage to prevent leaks across students
+      try {
+        localStorage.removeItem("sn_unlocked_classes");
+        localStorage.removeItem("sn_unlocked_subjects");
+      } catch {}
+
       if (session?.user?.id) {
         const userUnlockedKey = `sn_unlocked_classes_${session.user.id}`;
         const storedUnlocked = localStorage.getItem(userUnlockedKey);
@@ -559,22 +556,15 @@ export default function QuizPage() {
         }
 
         const userSubKey = `sn_unlocked_subjects_${session.user.id}`;
-        const storedSub =
-          localStorage.getItem(userSubKey) ||
-          localStorage.getItem("sn_unlocked_subjects");
+        const storedSub = localStorage.getItem(userSubKey);
         if (storedSub) {
           setUnlockedSubjects(JSON.parse(storedSub));
         } else {
           setUnlockedSubjects([]);
         }
       } else {
-        const storedSub = localStorage.getItem("sn_unlocked_subjects");
-        if (storedSub) {
-          setUnlockedSubjects(JSON.parse(storedSub));
-        } else {
-          setUnlockedSubjects([]);
-        }
         setUnlockedClasses([]);
+        setUnlockedSubjects([]);
       }
 
       if (session?.user?.name && !storedName) {

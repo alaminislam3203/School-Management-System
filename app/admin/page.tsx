@@ -602,7 +602,7 @@ export default function AdminPage() {
   return (
     <div
       suppressHydrationWarning
-      className="min-h-screen bg-slate-100/80 flex flex-col lg:flex-row items-start"
+      className="min-h-screen w-full bg-slate-100/80 flex flex-col lg:flex-row items-start overflow-x-clip"
     >
       {/* Hidden File Input for Quick Admin Photo Upload from Anywhere in Admin Panel */}
       <input
@@ -629,7 +629,7 @@ export default function AdminPage() {
       />
 
       {/* Main Content Area */}
-      <div className="flex-1 w-full min-w-0 p-2.5 sm:p-6 lg:p-8 pb-24 lg:pb-8 space-y-4 sm:space-y-6">
+      <div className="flex-1 w-full min-w-0 p-2.5 sm:p-6 lg:p-8 pb-32 sm:pb-28 lg:pb-8 space-y-4 sm:space-y-6">
         {/* =========================================================================
             MOBILE SLIM STICKY HEADER (< sm screens: 52px ultra-compact)
             ========================================================================= */}

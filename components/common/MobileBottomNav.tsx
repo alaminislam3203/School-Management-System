@@ -85,7 +85,16 @@ export default function MobileBottomNav() {
       <nav
         aria-label="মোবাইল নেভিগেশন"
         suppressHydrationWarning
-        className="fixed bottom-0 left-0 right-0 z-40 lg:hidden pointer-events-none"
+        style={{
+          position: "fixed",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          zIndex: 40,
+          transform: "translateZ(0)",
+          WebkitTransform: "translateZ(0)",
+        }}
+        className="fixed bottom-0 left-0 right-0 z-40 lg:hidden pointer-events-none transform-gpu"
       >
         <div className="relative max-w-md mx-auto pointer-events-auto">
           {/* Subtle curved white halo behind center elevated button */}

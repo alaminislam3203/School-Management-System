@@ -736,35 +736,6 @@ export const HSC_COMMERCE_SUBJECTS: QuizSubjectItem[] = [
   { name: 'উৎপাদন ব্যবস্থাপনা ও বিপণন ২য় পত্র', icon: '🏷️', color: 'from-orange-600 to-amber-900', group: 'commerce' },
 ];
 
-export const SCIENCE_SUBJECTS_9_10: QuizSubjectItem[] = [
-  { name: 'পদার্থবিজ্ঞান', icon: '⚛️', color: 'from-sky-500 to-blue-700', group: 'science' },
-  { name: 'রসায়ন', icon: '🧪', color: 'from-emerald-500 to-teal-700', group: 'science' },
-  { name: 'জীববিজ্ঞান', icon: '🧬', color: 'from-green-500 to-emerald-700', group: 'science' },
-  { name: 'উচ্চতর গণিত', icon: '📐', color: 'from-indigo-500 to-purple-700', group: 'science' },
-  { name: 'কৃষিশিক্ষা', icon: '🌾', color: 'from-emerald-600 to-green-800', group: 'science' },
-  { name: 'গার্হস্থ্য বিজ্ঞান', icon: '🏡', color: 'from-pink-500 to-rose-700', group: 'science' },
-  { name: 'বাংলাদেশ ও বিশ্বপরিচয়', icon: '🌍', color: 'from-amber-500 to-orange-600', group: 'science' },
-];
-
-export const HUMANITIES_SUBJECTS_9_10: QuizSubjectItem[] = [
-  { name: 'বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা', icon: '🏛️', color: 'from-amber-600 to-yellow-800', group: 'humanities' },
-  { name: 'ভূগোল ও পরিবেশ', icon: '🗺️', color: 'from-teal-500 to-emerald-700', group: 'humanities' },
-  { name: 'পৌরনীতি ও নাগরিকতা', icon: '⚖️', color: 'from-rose-500 to-red-700', group: 'humanities' },
-  { name: 'অর্থনীতি', icon: '📈', color: 'from-blue-500 to-cyan-700', group: 'humanities' },
-  { name: 'কৃষিশিক্ষা', icon: '🌾', color: 'from-emerald-600 to-green-800', group: 'humanities' },
-  { name: 'গার্হস্থ্য বিজ্ঞান', icon: '🏡', color: 'from-pink-500 to-rose-700', group: 'humanities' },
-  { name: 'সাধারণ বিজ্ঞান', icon: '🔬', color: 'from-purple-500 to-violet-700', group: 'humanities' },
-];
-
-export const COMMERCE_SUBJECTS_9_10: QuizSubjectItem[] = [
-  { name: 'হিসাববিজ্ঞান', icon: '📊', color: 'from-emerald-600 to-teal-800', group: 'commerce' },
-  { name: 'ব্যবসায় উদ্যোগ', icon: '🏢', color: 'from-indigo-600 to-blue-800', group: 'commerce' },
-  { name: 'ফিন্যান্স ও ব্যাংকিং', icon: '🏦', color: 'from-cyan-600 to-sky-800', group: 'commerce' },
-  { name: 'কৃষিশিক্ষা', icon: '🌾', color: 'from-emerald-600 to-green-800', group: 'commerce' },
-  { name: 'গার্হস্থ্য বিজ্ঞান', icon: '🏡', color: 'from-pink-500 to-rose-700', group: 'commerce' },
-  { name: 'সাধারণ বিজ্ঞান', icon: '🔬', color: 'from-purple-500 to-violet-700', group: 'commerce' },
-];
-
 export const JUNIOR_SUBJECTS_5_8: QuizSubjectItem[] = [
   { name: 'বাংলা ১ম পত্র', icon: '📖', color: 'from-rose-500 to-red-600' },
   { name: 'বাংলা ২য় পত্র', icon: '📝', color: 'from-amber-500 to-rose-600' },

@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { useSession } from 'next-auth/react';
 import { confirmSignOut } from '@/lib/logout';
@@ -89,6 +90,23 @@ export default function AdminSidebar({
 }: AdminSidebarProps) {
   const { data: session } = useSession();
   const [internalCollapsed, setInternalCollapsed] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Lock body scroll when mobile drawer is open to prevent double scroll
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isOpen]);
 
   const isCollapsed =
     controlledCollapsed !== undefined ? controlledCollapsed : internalCollapsed;
@@ -236,27 +254,36 @@ export default function AdminSidebar({
     },
   ];
 
-  return (
-    <>
+  // Mobile App-Style Grid Drawer Element
+  const mobileDrawerContent = (
+    <div
+      aria-label="অ্যাডমিন মোবাইল মেন্যু ড্রয়ার"
+      style={{
+        zIndex: 10000,
+      }}
+      className={`fixed inset-0 lg:hidden pointer-events-none transition-all duration-300 ${
+        isOpen ? 'pointer-events-auto' : ''
+      }`}
+    >
       {/* Mobile Backdrop */}
-      {isOpen && (
-        <div
-          onClick={onClose}
-          className="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs lg:hidden transition-opacity"
-        />
-      )}
+      <div
+        onClick={onClose}
+        className={`fixed inset-0 bg-slate-950/60 backdrop-blur-xs transition-opacity duration-300 ${
+          isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        }`}
+      />
 
-      {/* =========================================================================
-          MOBILE DRAWER (App-Style Grid Drawer for < lg screens)
-          ========================================================================= */}
+      {/* Slide-out Drawer */}
       <div
         suppressHydrationWarning
-        className={`fixed inset-y-0 left-0 z-50 w-[88vw] max-w-sm bg-white text-slate-800 flex flex-col justify-between border-r border-slate-200 shadow-2xl transition-transform duration-300 ease-out lg:hidden ${
-          isOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        style={{
+          transform: isOpen ? 'translateX(0)' : 'translateX(-100%)',
+          WebkitTransform: isOpen ? 'translateX(0)' : 'translateX(-100%)',
+        }}
+        className="fixed inset-y-0 left-0 w-[88vw] max-w-sm bg-white text-slate-800 flex flex-col justify-between border-r border-slate-200 shadow-2xl transition-transform duration-300 ease-out"
       >
         {/* Drawer Header */}
-        <div className="p-4 border-b border-slate-100 flex items-center justify-between shrink-0 bg-slate-50/70">
+        <div className="p-4 border-b border-slate-100 flex items-center justify-between shrink-0 bg-slate-50/80">
           <div className="flex items-center gap-2">
             <Logo size="xs" clickable={true} />
             <div>
@@ -265,8 +292,9 @@ export default function AdminSidebar({
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-2 text-slate-400 hover:text-slate-700 rounded-xl hover:bg-slate-200/70 transition"
+            className="p-2 text-slate-400 hover:text-slate-700 rounded-xl hover:bg-slate-200/70 transition cursor-pointer"
             title="মেন্যু বন্ধ করুন"
           >
             <FaXmark className="w-5 h-5" />
@@ -274,7 +302,7 @@ export default function AdminSidebar({
         </div>
 
         {/* Scrollable Center: Profile Summary + 3-Column App Grid */}
-        <div className="flex-1 overflow-y-auto p-3.5 space-y-4">
+        <div className="flex-1 overflow-y-auto p-3.5 space-y-4 overscroll-contain">
           {/* Mini Admin Profile Card */}
           <div className="bg-gradient-to-r from-blue-50/80 via-slate-50 to-indigo-50/50 border border-slate-200/80 rounded-2xl p-2.5 flex items-center gap-2.5">
             <div className="relative shrink-0">
@@ -396,6 +424,15 @@ export default function AdminSidebar({
           </button>
         </div>
       </div>
+    </div>
+  );
+
+  return (
+    <>
+      {/* Portaled Mobile Drawer to document.body */}
+      {mounted && typeof document !== 'undefined'
+        ? createPortal(mobileDrawerContent, document.body)
+        : null}
 
       {/* =========================================================================
           DESKTOP SIDEBAR (Collapsible Desktop Sidebar for lg: screens)
@@ -551,7 +588,7 @@ export default function AdminSidebar({
                   type="button"
                   onClick={onTriggerPhotoUpload}
                   title="প্রোফাইল ছবি পরিবর্তন করুন"
-                  className="absolute -bottom-1 -right-1 w-5 h-5 rounded-lg bg-nova-500 hover:bg-nova-600 text-white flex items-center justify-center shadow border-2 border-white transition transform hover:scale-110"
+                  className="absolute -bottom-1 -right-1 w-5 h-5 rounded-lg bg-nova-500 hover:bg-nova-600 text-white flex items-center justify-center shadow border-2 border-white transition transform hover:scale-110 cursor-pointer"
                 >
                   <FaCamera className="w-2.5 h-2.5" />
                 </button>

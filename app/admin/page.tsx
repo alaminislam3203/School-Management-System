@@ -629,13 +629,117 @@ export default function AdminPage() {
       />
 
       {/* Main Content Area */}
-      <div className="flex-1 w-full min-w-0 p-4 sm:p-6 lg:p-8 pb-28 lg:pb-8 space-y-6">
-        {/* Sticky Top Header Bar */}
-        <div className="sticky top-3 z-20 bg-white/95 backdrop-blur-md rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="flex-1 w-full min-w-0 p-2.5 sm:p-6 lg:p-8 pb-24 lg:pb-8 space-y-4 sm:space-y-6">
+        {/* =========================================================================
+            MOBILE SLIM STICKY HEADER (< sm screens: 52px ultra-compact)
+            ========================================================================= */}
+        <div className="sticky top-2 z-20 sm:hidden bg-white/95 backdrop-blur-md rounded-2xl px-3 py-2 border border-slate-200/90 shadow-xs flex items-center justify-between gap-2">
+          {/* Left: Burger Drawer Trigger + Active Tab Name */}
+          <div className="flex items-center gap-2 min-w-0 flex-1">
+            <button
+              type="button"
+              onClick={() => setSidebarOpen(true)}
+              className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition shrink-0 active:scale-95 cursor-pointer"
+              title="সব মেন্যু খুলুন"
+            >
+              <FaBars className="w-4 h-4" />
+            </button>
+            <div className="min-w-0">
+              <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider block leading-none">
+                অ্যাডমিন প্যানেল
+              </span>
+              <h1 className="text-sm font-black text-slate-800 truncate leading-tight mt-0.5">
+                {activeTab === "dashboard" && "ড্যাশবোর্ড"}
+                {activeTab === "banners" && "ব্যানার স্লাইডার"}
+                {activeTab === "achievers" && "সাফল্য গাঁথা"}
+                {activeTab === "purchases" && "শিট পেমেন্ট"}
+                {activeTab === "coachingFees" && "কোচিং ফি"}
+                {activeTab === "addPdf" && "পিডিএফ শিট"}
+                {activeTab === "addResult" && "রেজাল্ট আপলোড"}
+                {activeTab === "mcqQuiz" && "অনলাইন কুইজ"}
+                {activeTab === "gallery" && "ফটো গ্যালারি"}
+                {activeTab === "notices" && "নোটিশ বোর্ড"}
+                {activeTab === "students" && "শিক্ষার্থী ও ভর্তি"}
+                {activeTab === "subjects" && "বিষয় ও NCTB বই"}
+                {activeTab === "attendance" && "উপস্থিতি শিট"}
+                {activeTab === "sms" && "এসএমএস সেন্টার"}
+                {activeTab === "settings" && "সেটিংস"}
+              </h1>
+            </div>
+          </div>
+
+          {/* Right: Revenue pill + Search + Bell + Avatar */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            {totalRevenue > 0 && (
+              <div
+                title="মোট সংগৃহীত আয়"
+                className="bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-black px-2 py-1 rounded-xl shrink-0"
+              >
+                ৳{totalRevenue}
+              </div>
+            )}
+
+            {/* Quick Command Palette Search */}
+            <button
+              type="button"
+              onClick={() => setCommandOpen(true)}
+              title="কমান্ড প্যালেট ও সার্চ"
+              className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl transition active:scale-95 cursor-pointer"
+            >
+              <FaMagnifyingGlass className="w-3.5 h-3.5" />
+            </button>
+
+            {/* Notification Bell */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setShowNotifications((prev) => !prev)}
+                title="নোটিফিকেশন সেন্টার"
+                className={`relative p-2 rounded-xl border transition active:scale-95 cursor-pointer ${
+                  showNotifications
+                    ? "bg-red-50 border-red-300 text-[#C8102E]"
+                    : "bg-slate-100 hover:bg-slate-200 border-slate-200 text-slate-700"
+                }`}
+              >
+                <FaBell className="w-3.5 h-3.5 text-slate-700" />
+                {pendingPurchases.length + feePendingCount > 0 && (
+                  <span className="absolute -top-1 -right-1 min-w-[16px] h-4 bg-rose-600 text-white text-[9px] font-black rounded-full flex items-center justify-center px-0.5 shadow-xs animate-pulse">
+                    {pendingPurchases.length + feePendingCount}
+                  </span>
+                )}
+              </button>
+            </div>
+
+            {/* Admin Avatar thumbnail */}
+            <button
+              type="button"
+              onClick={() => handleTabChange("settings")}
+              title="প্রোফাইল সেটিংস"
+              className="w-8 h-8 rounded-xl overflow-hidden border-2 border-brand-600 bg-brand-50 flex items-center justify-center shrink-0 cursor-pointer shadow-2xs"
+            >
+              {adminProfile.image ? (
+                <img
+                  src={adminProfile.image}
+                  alt={adminProfile.name}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <span className="text-[11px] font-black text-brand-700">
+                  {adminProfile.name.charAt(0) || "A"}
+                </span>
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* =========================================================================
+            DESKTOP STICKY HEADER BAR (sm: and up: Full stats, search, badges)
+            ========================================================================= */}
+        <div className="hidden sm:flex sticky top-3 z-20 bg-white/95 backdrop-blur-md rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-sm justify-between items-center gap-4">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition"
+              className="lg:hidden p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition cursor-pointer"
               title="মেন্যু খুলুন"
             >
               <FaBars className="w-5 h-5" />
@@ -657,7 +761,7 @@ export default function AdminPage() {
                   {activeTab === "addResult" && "কোচিং পরীক্ষার রেজাল্ট আপলোড"}
                   {activeTab === "mcqQuiz" && "অনলাইন কুইজ ও MCQ পরীক্ষা"}
                   {activeTab === "gallery" && "ফটো গ্যালারি ম্যানেজ"}
-                  {activeTab === "notices" && "নোটিশ বোর্ড ম্যানেজমেন্ট"}
+                  {activeTab === "notices" && "নোটিশ board ম্যানেজমেন্ট"}
                   {activeTab === "students" && "শিক্ষার্থী ম্যানেজ ও ভর্তি"}
                   {activeTab === "subjects" && "শ্রেণিভিত্তিক বিষয় ও NCTB বই"}
                   {activeTab === "attendance" && "রোল উপস্থিতি শিট"}
@@ -698,12 +802,12 @@ export default function AdminPage() {
           </div>
 
           {/* Right: Quick Stats Pills & Admin Avatar */}
-          <div className="flex items-center gap-2.5 flex-wrap w-full sm:w-auto justify-between sm:justify-end">
+          <div className="flex items-center gap-2.5 flex-wrap justify-end">
             <div className="flex items-center gap-2 flex-wrap">
               <button
                 type="button"
                 onClick={() => handleTabChange("addPdf")}
-                className="bg-blue-50 hover:bg-blue-100 border border-blue-200/80 px-3 py-1.5 rounded-2xl flex items-center gap-1.5 text-xs font-bold text-brand-800 transition"
+                className="bg-blue-50 hover:bg-blue-100 border border-blue-200/80 px-3 py-1.5 rounded-2xl flex items-center gap-1.5 text-xs font-bold text-brand-800 transition cursor-pointer"
               >
                 <FaFilePdf className="text-brand-600" />
                 <span>{pdfCount}টি শিট</span>
@@ -712,7 +816,7 @@ export default function AdminPage() {
               <button
                 type="button"
                 onClick={() => handleTabChange("purchases")}
-                className="bg-amber-50 hover:bg-amber-100 border border-amber-200/80 px-3 py-1.5 rounded-2xl flex items-center gap-1.5 text-xs font-bold text-amber-800 transition"
+                className="bg-amber-50 hover:bg-amber-100 border border-amber-200/80 px-3 py-1.5 rounded-2xl flex items-center gap-1.5 text-xs font-bold text-amber-800 transition cursor-pointer"
               >
                 <FaClock className="text-amber-600" />
                 <span>{pendingPurchases.length}টি অপেক্ষমাণ</span>
@@ -738,7 +842,7 @@ export default function AdminPage() {
               </kbd>
             </button>
 
-            {/* Notification Bell Dropdown Trigger */}
+            {/* Notification Bell Dropdown Trigger (Desktop) */}
             <div className="relative">
               <button
                 type="button"
@@ -757,98 +861,6 @@ export default function AdminPage() {
                   </span>
                 )}
               </button>
-
-              {/* Notification Center Dropdown */}
-              {showNotifications && (
-                <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-3xl border border-slate-200 shadow-2xl z-50 p-4 space-y-3 animate-in fade-in zoom-in-95 duration-200">
-                  <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-                    <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-xl bg-red-50 text-[#C8102E] flex items-center justify-center font-bold">
-                        <FaBell className="w-3.5 h-3.5" />
-                      </div>
-                      <h4 className="text-sm font-black text-[#0A1E3C]">নোটিফিকেশন অ্যালার্ট</h4>
-                    </div>
-
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => playNotificationChime(true)}
-                        title="পেমেন্ট বেল সাউন্ড পরীক্ষা করুন"
-                        className="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[10px] font-bold flex items-center gap-1 transition cursor-pointer"
-                      >
-                        <FaVolumeHigh className="w-2.5 h-2.5 text-emerald-600" />
-                        <span>বেল টেস্ট</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setShowNotifications(false)}
-                        className="p-1 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600 text-xs cursor-pointer"
-                      >
-                        <FaXmark className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Notification List */}
-                  <div className="max-h-72 overflow-y-auto space-y-2 pr-1 text-xs">
-                    {pendingPurchases.length > 0 && (
-                      <div
-                        onClick={() => {
-                          handleTabChange("purchases");
-                          setShowNotifications(false);
-                        }}
-                        className="p-3 rounded-2xl bg-amber-50 hover:bg-amber-100/80 border border-amber-200 transition cursor-pointer space-y-1"
-                      >
-                        <div className="flex items-center justify-between font-bold text-amber-900">
-                          <span className="flex items-center gap-1.5">
-                            <FaClock className="text-amber-600 w-3 h-3" />
-                            <span>শিট ক্রয় অনুরোধ ({pendingPurchases.length}টি)</span>
-                          </span>
-                          <span className="text-[10px] bg-amber-200/80 text-amber-950 px-2 py-0.5 rounded-full font-black">
-                            অপেক্ষমাণ
-                          </span>
-                        </div>
-                        <p className="text-[11px] text-amber-800">
-                          শিক্ষার্থীদের শিট ক্রয় অনুমোদন বা যাচাই করতে ক্লিক করুন।
-                        </p>
-                      </div>
-                    )}
-
-                    {feePendingCount > 0 && (
-                      <div
-                        onClick={() => {
-                          handleTabChange("coachingFees");
-                          setShowNotifications(false);
-                        }}
-                        className="p-3 rounded-2xl bg-blue-50 hover:bg-blue-100/80 border border-blue-200 transition cursor-pointer space-y-1"
-                      >
-                        <div className="flex items-center justify-between font-bold text-blue-900">
-                          <span className="flex items-center gap-1.5">
-                            <FaClock className="text-blue-600 w-3 h-3" />
-                            <span>কোচিং ফি জমা ({feePendingCount}টি)</span>
-                          </span>
-                          <span className="text-[10px] bg-blue-200/80 text-blue-950 px-2 py-0.5 rounded-full font-black">
-                            যাচাই আবশ্যক
-                          </span>
-                        </div>
-                        <p className="text-[11px] text-blue-800">
-                          শিক্ষার্থীদের জমা দেওয়া ট্রানজেকশন আইডি চেক ও অ্যাপ্রুভ করুন।
-                        </p>
-                      </div>
-                    )}
-
-                    {pendingPurchases.length === 0 && feePendingCount === 0 && (
-                      <div className="py-6 text-center space-y-2">
-                        <div className="w-10 h-10 mx-auto rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                          <FaCircleCheck className="w-5 h-5" />
-                        </div>
-                        <p className="font-bold text-slate-700">সবকিছু আপ-টু-ডেট আছে!</p>
-                        <p className="text-[11px] text-slate-400">নতুন কোনো পেন্ডিং ফি বা শিট ক্রয় অনুরোধ নেই।</p>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
             </div>
 
             {/* Fullscreen Toggle Button */}
@@ -901,6 +913,108 @@ export default function AdminPage() {
             </button>
           </div>
         </div>
+
+        {/* =========================================================================
+            SHARED RESPONSIVE NOTIFICATION POPUP (Works smoothly on both Mobile & Desktop)
+            ========================================================================= */}
+        {showNotifications && (
+          <>
+            {/* Backdrop on mobile */}
+            <div
+              className="fixed inset-0 bg-slate-900/40 z-40 sm:hidden"
+              onClick={() => setShowNotifications(false)}
+            />
+
+            <div className="fixed inset-x-3 top-16 sm:inset-auto sm:absolute sm:top-20 sm:right-6 lg:right-10 w-auto sm:w-96 bg-white rounded-3xl border border-slate-200 shadow-2xl z-50 p-4 space-y-3 animate-in fade-in zoom-in-95 duration-200">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div className="flex items-center gap-2">
+                  <div className="w-7 h-7 rounded-xl bg-red-50 text-[#C8102E] flex items-center justify-center font-bold">
+                    <FaBell className="w-3.5 h-3.5" />
+                  </div>
+                  <h4 className="text-sm font-black text-[#0A1E3C]">নোটিফিকেশন অ্যালার্ট</h4>
+                </div>
+
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => playNotificationChime(true)}
+                    title="পেমেন্ট বেল সাউন্ড পরীক্ষা করুন"
+                    className="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[10px] font-bold flex items-center gap-1 transition cursor-pointer"
+                  >
+                    <FaVolumeHigh className="w-2.5 h-2.5 text-emerald-600" />
+                    <span>বেল টেস্ট</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowNotifications(false)}
+                    className="p-1 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600 text-xs cursor-pointer"
+                  >
+                    <FaXmark className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Notification List */}
+              <div className="max-h-72 overflow-y-auto space-y-2 pr-1 text-xs">
+                {pendingPurchases.length > 0 && (
+                  <div
+                    onClick={() => {
+                      handleTabChange("purchases");
+                      setShowNotifications(false);
+                    }}
+                    className="p-3 rounded-2xl bg-amber-50 hover:bg-amber-100/80 border border-amber-200 transition cursor-pointer space-y-1"
+                  >
+                    <div className="flex items-center justify-between font-bold text-amber-900">
+                      <span className="flex items-center gap-1.5">
+                        <FaClock className="text-amber-600 w-3 h-3" />
+                        <span>শিট ক্রয় অনুরোধ ({pendingPurchases.length}টি)</span>
+                      </span>
+                      <span className="text-[10px] bg-amber-200/80 text-amber-950 px-2 py-0.5 rounded-full font-black">
+                        অপেক্ষমাণ
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-amber-800">
+                      শিক্ষার্থীদের শিট ক্রয় অনুমোদন বা যাচাই করতে ক্লিক করুন।
+                    </p>
+                  </div>
+                )}
+
+                {feePendingCount > 0 && (
+                  <div
+                    onClick={() => {
+                      handleTabChange("coachingFees");
+                      setShowNotifications(false);
+                    }}
+                    className="p-3 rounded-2xl bg-blue-50 hover:bg-blue-100/80 border border-blue-200 transition cursor-pointer space-y-1"
+                  >
+                    <div className="flex items-center justify-between font-bold text-blue-900">
+                      <span className="flex items-center gap-1.5">
+                        <FaClock className="text-blue-600 w-3 h-3" />
+                        <span>কোচিং ফি জমা ({feePendingCount}টি)</span>
+                      </span>
+                      <span className="text-[10px] bg-blue-200/80 text-blue-950 px-2 py-0.5 rounded-full font-black">
+                        যাচাই আবশ্যক
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-blue-800">
+                      শিক্ষার্থীদের জমা দেওয়া ট্রানজেকশন আইডি চেক ও অ্যাপ্রুভ করুন।
+                    </p>
+                  </div>
+                )}
+
+                {pendingPurchases.length === 0 && feePendingCount === 0 && (
+                  <div className="py-6 text-center space-y-2">
+                    <div className="w-10 h-10 mx-auto rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                      <FaCircleCheck className="w-5 h-5" />
+                    </div>
+                    <p className="font-bold text-slate-700">সবকিছু আপ-টু-ডেট আছে!</p>
+                    <p className="text-[11px] text-slate-400">নতুন কোনো পেন্ডিং ফি বা শিট ক্রয় অনুরোধ নেই।</p>
+                  </div>
+                )}
+              </div>
+            </div>
+          </>
+        )}
 
         {/* Message Banner */}
         {msg && (

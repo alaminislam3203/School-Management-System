@@ -188,8 +188,8 @@ export async function GET() {
       };
     });
 
-    // Class-wise breakdown for Classes 5 to 10
-    const classes = [5, 6, 7, 8, 9, 10].map((cls) => {
+    // Class-wise breakdown for Classes 4 to 12
+    const classes = [4, 5, 6, 7, 8, 9, 10, 11, 12].map((cls) => {
       const classStudents = students.filter((s) => s.classGrade === cls);
       const classCoaching = classStudents.filter((s) => {
         const prof = getStudentProfile(s.classGrade || cls, s.rollNumber || 1, s.email);

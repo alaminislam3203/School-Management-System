@@ -514,7 +514,7 @@ export default function PayFeePage() {
                     onChange={(e) => setClassGrade(Number(e.target.value))}
                     className="w-full bg-slate-50 border border-slate-300 focus:border-[#C8102E] rounded-2xl px-4 py-3 text-xs sm:text-sm text-slate-900 font-bold outline-none cursor-pointer"
                   >
-                    {[5, 6, 7, 8, 9, 10].map((cls) => (
+                    {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((cls) => (
                       <option key={cls} value={cls}>
                         {toBengaliClass(cls)} শ্রেণি
                       </option>

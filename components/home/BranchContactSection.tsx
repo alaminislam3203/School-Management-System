@@ -67,7 +67,7 @@ export default function BranchContactSection() {
       id: "admission",
       label: "ভর্তি ও পাঠদান",
       icon: FiBook,
-      description: "৫ম-১০ম শ্রেণি ভর্তি ও ব্যাচ",
+      description: "৪র্থ-দ্বাদশ শ্রেণি ভর্তি ও ব্যাচ",
     },
     {
       id: "notes",
@@ -190,7 +190,7 @@ export default function BranchContactSection() {
           চলুন কথা বলি
         </h2>
         <p className="text-xs sm:text-sm md:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
-          শিক্ষানোভা একাডেমি, ৫ম-১০ম শ্রেণি ভর্তি, অধ্যায়ভিত্তিক রঙিন শিট কিংবা
+          শিক্ষানোভা একাডেমি, ৪র্থ-দ্বাদশ শ্রেণি ভর্তি, অধ্যায়ভিত্তিক রঙিন শিট কিংবা
           পরীক্ষার রেজাল্ট নিয়ে যেকোনো প্রশ্ন থাকলে নির্দ্বিধায় বার্তা দিন।
         </p>
       </div>

@@ -735,8 +735,6 @@ export const HSC_COMMERCE_SUBJECTS: QuizSubjectItem[] = [
   { name: 'উৎপাদন ব্যবস্থাপনা ও বিপণন ১ম পত্র', icon: '📦', color: 'from-amber-600 to-orange-800', group: 'commerce' },
   { name: 'উৎপাদন ব্যবস্থাপনা ও বিপণন ২য় পত্র', icon: '🏷️', color: 'from-orange-600 to-amber-900', group: 'commerce' },
 ];
-  { name: 'হিন্দুধর্ম ও নৈতিক শিক্ষা', icon: '🛕', color: 'from-amber-600 to-orange-700', group: 'compulsory' },
-];
 
 export const SCIENCE_SUBJECTS_9_10: QuizSubjectItem[] = [
   { name: 'পদার্থবিজ্ঞান', icon: '⚛️', color: 'from-sky-500 to-blue-700', group: 'science' },

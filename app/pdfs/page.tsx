@@ -301,7 +301,7 @@ export default function PdfsPage() {
             >
               সকল শ্রেণি ({pdfs.length})
             </button>
-            {[5, 6, 7, 8, 9, 10].map((cls) => (
+            {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((cls) => (
               <button
                 key={cls}
                 onClick={() => setSelectedClass(cls.toString())}

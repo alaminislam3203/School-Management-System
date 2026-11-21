@@ -1296,8 +1296,8 @@ export default function QuizPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-4 max-w-4xl mx-auto">
-          {[5, 6, 7, 8, 9, 10].map((cls) => {
+        <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-9 gap-2 sm:gap-3 max-w-5xl mx-auto">
+          {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((cls) => {
             const isSelected = selectedClass === cls;
             return (
               <button
@@ -1796,8 +1796,8 @@ export default function QuizPage() {
           </div>
 
           {/* Quick Class Switcher */}
-          <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl self-start sm:self-auto">
-            {[5, 6, 7, 8, 9, 10].map((cls) => (
+          <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl self-start sm:self-auto flex-wrap">
+            {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((cls) => (
               <button
                 key={cls}
                 type="button"
@@ -1814,8 +1814,8 @@ export default function QuizPage() {
           </div>
         </div>
 
-        {/* Academic Group Selector for Class 9-10 */}
-        {selectedClass && (selectedClass === 9 || selectedClass === 10) && (
+        {/* Academic Group Selector for Class 9-12 (SSC & HSC) */}
+        {selectedClass && selectedClass >= 9 && (
           <div className="bg-white p-3 rounded-2xl border border-slate-200 shadow-xs space-y-2">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
               <span className="font-black text-slate-800 flex items-center gap-1.5">
@@ -2520,8 +2520,8 @@ export default function QuizPage() {
                       {toBengaliClass(paymentTargetClass)} শ্রেণি
                     </span>
                   </div>
-                  <div className="grid grid-cols-6 gap-1.5">
-                    {[5, 6, 7, 8, 9, 10].map((cls) => (
+                  <div className="grid grid-cols-5 sm:grid-cols-9 gap-1.5">
+                    {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((cls) => (
                       <button
                         key={cls}
                         type="button"

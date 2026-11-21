@@ -988,61 +988,98 @@ export default function AdminSmsManager() {
               </p>
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-2xl border border-slate-100">
-              <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 text-slate-700 font-bold border-b border-slate-200/80">
-                  <tr>
-                    <th className="py-3 px-4">তারিখ ও সময়</th>
-                    <th className="py-3 px-4">টাইপ</th>
-                    <th className="py-3 px-4">প্রাপক সংখ্যা</th>
-                    <th className="py-3 px-4">বার্তা প্রিভিউ</th>
-                    <th className="py-3 px-4">স্ট্যাটাস</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 font-medium">
-                  {logs.map((log) => (
-                    <tr
-                      key={log.id}
-                      className="hover:bg-slate-50/70 transition"
-                    >
-                      <td className="py-3 px-4 font-mono text-slate-500 whitespace-nowrap">
-                        {new Date(log.timestamp).toLocaleString("bn-BD")}
-                      </td>
-                      <td className="py-3 px-4">
-                        <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-700 uppercase">
-                          {log.type}
-                        </span>
-                      </td>
-                      <td className="py-3 px-4 font-mono font-bold text-slate-800">
-                        {log.recipientCount}টি নম্বর
-                      </td>
-                      <td
-                        className="py-3 px-4 max-w-xs truncate text-slate-700"
-                        title={log.message}
-                      >
-                        {log.message}
-                      </td>
-                      <td className="py-3 px-4">
-                        {log.status === "SENT" ? (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                            <FaCircleCheck className="w-2.5 h-2.5" /> সফল
-                          </span>
-                        ) : log.status === "MOCK_SENT" ? (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
-                            <FaCircleInfo className="w-2.5 h-2.5" /> সিমুলেশন
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
-                            <FaCircleExclamation className="w-2.5 h-2.5" />{" "}
-                            ব্যর্থ
-                          </span>
-                        )}
-                      </td>
+            <>
+              {/* Desktop Table View (>= md) */}
+              <div className="hidden md:block overflow-x-auto rounded-2xl border border-slate-100">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-slate-50 text-slate-700 font-bold border-b border-slate-200/80">
+                    <tr>
+                      <th className="py-3 px-4">তারিখ ও সময়</th>
+                      <th className="py-3 px-4">টাইপ</th>
+                      <th className="py-3 px-4">প্রাপক সংখ্যা</th>
+                      <th className="py-3 px-4">বার্তা প্রিভিউ</th>
+                      <th className="py-3 px-4">স্ট্যাটাস</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 font-medium">
+                    {logs.map((log) => (
+                      <tr
+                        key={log.id}
+                        className="hover:bg-slate-50/70 transition"
+                      >
+                        <td className="py-3 px-4 font-mono text-slate-500 whitespace-nowrap">
+                          {new Date(log.timestamp).toLocaleString("bn-BD")}
+                        </td>
+                        <td className="py-3 px-4">
+                          <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-700 uppercase">
+                            {log.type}
+                          </span>
+                        </td>
+                        <td className="py-3 px-4 font-mono font-bold text-slate-800">
+                          {log.recipientCount}টি নম্বর
+                        </td>
+                        <td
+                          className="py-3 px-4 max-w-xs truncate text-slate-700"
+                          title={log.message}
+                        >
+                          {log.message}
+                        </td>
+                        <td className="py-3 px-4">
+                          {log.status === "SENT" ? (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                              <FaCircleCheck className="w-2.5 h-2.5" /> সফল
+                            </span>
+                          ) : log.status === "MOCK_SENT" ? (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                              <FaCircleInfo className="w-2.5 h-2.5" /> সিমুলেশন
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
+                              <FaCircleExclamation className="w-2.5 h-2.5" />{" "}
+                              ব্যর্থ
+                            </span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Mobile Card View (< md) */}
+              <div className="block md:hidden space-y-2.5">
+                {logs.map((log) => (
+                  <div
+                    key={log.id}
+                    className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-white border border-slate-200 text-slate-800 uppercase">
+                        {log.type}
+                      </span>
+                      {log.status === "SENT" ? (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                          <FaCircleCheck className="w-2.5 h-2.5" /> সফল
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
+                          <FaCircleInfo className="w-2.5 h-2.5" /> {log.status}
+                        </span>
+                      )}
+                    </div>
+
+                    <p className="text-xs text-slate-700 line-clamp-2 leading-relaxed bg-white p-2.5 rounded-xl border border-slate-100">
+                      {log.message}
+                    </p>
+
+                    <div className="flex items-center justify-between text-[10px] text-slate-400 font-medium">
+                      <span>{log.recipientCount}টি প্রাপক নম্বর</span>
+                      <span>{new Date(log.timestamp).toLocaleDateString("bn-BD", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
           )}
         </div>
       )}

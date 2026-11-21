@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { Hind_Siliguri, Exo_2 } from "next/font/google";
 import "./globals.css";
 import AuthProvider from "@/components/AuthProvider";
 import AppLayout from "@/components/common/AppLayout";
@@ -11,37 +11,17 @@ try {
   migrateExistingQuestionsDir();
 } catch {}
 
-const hindSiliguri = localFont({
-  src: [
-    {
-      path: "./fonts/Hind_Siliguri/HindSiliguri-Regular.ttf",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "./fonts/Hind_Siliguri/HindSiliguri-Bold.ttf",
-      weight: "700",
-      style: "normal",
-    },
-  ],
+const hindSiliguri = Hind_Siliguri({
+  weight: ["400", "500", "600", "700"],
+  subsets: ["bengali"],
   variable: "--font-hind-siliguri",
   display: "swap",
   preload: true,
 });
 
-const exo2 = localFont({
-  src: [
-    {
-      path: "./fonts/exo_2/Exo2-Regular.otf",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "./fonts/exo_2/Exo2-Bold.otf",
-      weight: "700",
-      style: "normal",
-    },
-  ],
+const exo2 = Exo_2({
+  weight: ["400", "600", "700"],
+  subsets: ["latin"],
   variable: "--font-exo2",
   display: "swap",
   preload: false,

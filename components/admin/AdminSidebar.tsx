@@ -174,7 +174,7 @@ export default function AdminSidebar({
     {
       id: 'attendance',
       label: 'রোল উপস্থিতি (Attendance)',
-      sublabel: 'শ্রেণি ৫-১০ হাজিরা গ্রহণ',
+      sublabel: 'শ্রেণি ৪-১২ হাজিরা গ্রহণ',
       icon: FaUserCheck,
     },
     {

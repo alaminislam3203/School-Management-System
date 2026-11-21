@@ -2546,7 +2546,7 @@ export default function AdminQuizManager() {
             <div>
               <h4 className="text-sm font-black text-slate-800 flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-600" />
-                শ্রেণিভিত্তিক টেস্ট কার্ডের কভার ছবি (Classes 5-10)
+                শ্রেণিভিত্তিক টেস্ট কার্ডের কভার ছবি (Classes 4-12)
               </h4>
               <p className="text-xs text-slate-500 font-medium mt-0.5">
                 ফ্রি ও পেইড উভয় শ্রেণিভিত্তিক কার্ডে এই কভার ইমেজ প্রদর্শিত হবে।

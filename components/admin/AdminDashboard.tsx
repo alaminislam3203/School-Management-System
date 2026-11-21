@@ -588,7 +588,7 @@ export default function AdminDashboard({
           </div>
           <div className="pt-2 border-t border-slate-100 text-[11px] flex justify-between text-slate-500 font-medium">
             <span className="text-purple-700 font-bold">গ্রেডশিট লাইভ</span>
-            <span>শ্রেণি ৫-১০</span>
+            <span>শ্রেণি ৪-১২</span>
           </div>
         </div>
 

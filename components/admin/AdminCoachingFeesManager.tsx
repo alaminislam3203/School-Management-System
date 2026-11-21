@@ -23,6 +23,7 @@ import {
   FaCircleCheck,
   FaCircleXmark,
   FaHandHoldingDollar,
+  FaPhone,
 } from "react-icons/fa6";
 import { TbCashBanknote } from "react-icons/tb";
 
@@ -402,7 +403,8 @@ export default function AdminCoachingFeesManager({ onUpdate }: AdminCoachingFees
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Desktop Table View */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
               <tr className="bg-slate-50 text-slate-700 font-bold border-b border-slate-200 uppercase text-[11px]">
@@ -621,6 +623,168 @@ export default function AdminCoachingFeesManager({ onUpdate }: AdminCoachingFees
               )}
             </tbody>
           </table>
+        </div>
+
+        {/* Mobile Card View (< md) */}
+        <div className="block md:hidden p-3.5 space-y-3 print:hidden">
+          {loading ? (
+            <div className="py-12 text-center text-slate-400 font-bold text-xs">
+              ফি তথ্য লোড হচ্ছে...
+            </div>
+          ) : fees.length === 0 ? (
+            <div className="py-12 text-center text-slate-400 font-medium text-xs">
+              কোনো ফি রেকর্ড পাওয়া যায়নি।
+            </div>
+          ) : (
+            fees.map((record) => {
+              const isApproved = record.status === "APPROVED";
+              const isPending = record.status === "PENDING";
+
+              return (
+                <div
+                  key={record.id}
+                  className={`bg-white rounded-2xl p-4 border transition shadow-xs space-y-3 ${
+                    isPending
+                      ? "border-amber-300 ring-1 ring-amber-300/40 bg-amber-50/20"
+                      : "border-slate-200"
+                  }`}
+                >
+                  {/* Top Bar: Student info + Status */}
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <h4 className="font-black text-slate-900 text-sm flex items-center gap-1.5">
+                        <FaUserGraduate className="w-3.5 h-3.5 text-slate-400" />
+                        <span>{record.studentName}</span>
+                      </h4>
+                      <p className="text-[11px] text-slate-500 font-semibold mt-0.5">
+                        {toBengaliClass(record.classGrade)} শ্রেণি {record.rollNumber ? `• রোল ${record.rollNumber}` : ""}
+                      </p>
+                    </div>
+
+                    <div>
+                      {isApproved ? (
+                        <span className="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 text-[10px] font-black px-2.5 py-1 rounded-full">
+                          <FaCircleCheck className="w-3 h-3 text-emerald-600" /> অনুমোদিত
+                        </span>
+                      ) : isPending ? (
+                        <span className="inline-flex items-center gap-1 bg-amber-100 text-amber-800 text-[10px] font-black px-2.5 py-1 rounded-full animate-pulse">
+                          <FaClock className="w-3 h-3 text-amber-600" /> অপেক্ষমান
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 bg-rose-100 text-rose-800 text-[10px] font-black px-2.5 py-1 rounded-full">
+                          <FaCircleXmark className="w-3 h-3 text-rose-600" /> বাতিল
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Month & Amount */}
+                  <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between text-xs">
+                    <div>
+                      <span className="text-[10px] text-slate-400 font-bold block">মাসের নাম</span>
+                      <span className="font-black text-slate-800 text-xs">{record.month}</span>
+                    </div>
+                    <div className="text-right">
+                      <span className="text-[10px] text-slate-400 font-bold block">কোচিং ফি</span>
+                      <span className="font-black text-sm text-[#C8102E]">৳{record.amount}</span>
+                    </div>
+                  </div>
+
+                  {/* TrxID & Phone */}
+                  <div className="space-y-1.5 text-xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-bold text-slate-500">TrxID:</span>
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-mono font-black text-slate-900 bg-slate-100 px-2 py-0.5 rounded border border-slate-200 text-xs">
+                          {record.trxId}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleCopyTrx(record.trxId)}
+                          className="p-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 transition"
+                          title="TrxID কপি করুন"
+                        >
+                          <FaCopy className="w-3 h-3" />
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5">
+                        <img
+                          src={
+                            record.paymentMethod === "BKASH"
+                              ? "/assets/images/bkash.png"
+                              : record.paymentMethod === "NAGAD"
+                              ? "/assets/images/nagad.png"
+                              : record.paymentMethod === "ROCKET"
+                              ? "/assets/images/rocket.png"
+                              : "/assets/images/upay.png"
+                          }
+                          alt={record.paymentMethod}
+                          className="h-3.5 w-auto object-contain"
+                        />
+                        <span className="text-[11px] font-bold text-slate-500">প্রেরক:</span>
+                      </div>
+                      <a
+                        href={`tel:${record.senderPhone}`}
+                        className="inline-flex items-center gap-1 font-mono font-bold text-blue-600 hover:underline"
+                        title="কল করতে ক্লিক করুন"
+                      >
+                        <FaPhone className="w-2.5 h-2.5" />
+                        <span>{record.senderPhone}</span>
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* Actions Row */}
+                  <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
+                    {isPending && (
+                      <button
+                        type="button"
+                        onClick={() => handleApprove(record)}
+                        className="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-sm transition cursor-pointer"
+                      >
+                        <FaCheck className="w-3.5 h-3.5" />
+                        <span>অনুমোদন</span>
+                      </button>
+                    )}
+
+                    {isPending && (
+                      <button
+                        type="button"
+                        onClick={() => handleReject(record)}
+                        className="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs flex items-center justify-center gap-1 border border-rose-200 transition cursor-pointer"
+                        title="বাতিল করুন"
+                      >
+                        <FaXmark className="w-3.5 h-3.5" />
+                        <span>বাতিল</span>
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => setSelectedReceipt(record)}
+                      className="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center gap-1 border border-blue-200 transition cursor-pointer"
+                      title="মানি রসিদ দেখুন"
+                    >
+                      <FaFileInvoiceDollar className="w-3.5 h-3.5" />
+                      <span>রসিদ</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(record)}
+                      className="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer ml-auto"
+                      title="মুছে ফেলুন"
+                    >
+                      <FaTrash className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              );
+            })
+          )}
         </div>
       </div>
 

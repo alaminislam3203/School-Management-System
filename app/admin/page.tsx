@@ -8,6 +8,7 @@ import AdminSidebar, {
   AdminTab,
   AdminProfileInfo,
 } from "@/components/admin/AdminSidebar";
+import AdminMobileBottomNav from "@/components/admin/AdminMobileBottomNav";
 import AdminDashboard from "@/components/admin/AdminDashboard";
 import PurchasesTable from "@/components/admin/PurchasesTable";
 import AddResultForm from "@/components/admin/AddResultForm";
@@ -628,7 +629,7 @@ export default function AdminPage() {
       />
 
       {/* Main Content Area */}
-      <div className="flex-1 w-full min-w-0 p-4 sm:p-6 lg:p-8 space-y-6">
+      <div className="flex-1 w-full min-w-0 p-4 sm:p-6 lg:p-8 pb-24 lg:pb-8 space-y-6">
         {/* Sticky Top Header Bar */}
         <div className="sticky top-3 z-20 bg-white/95 backdrop-blur-md rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div className="flex items-center gap-3">
@@ -1361,6 +1362,15 @@ export default function AdminPage() {
           </div>
         </div>
       )}
+
+      {/* Admin Mobile Sticky Bottom Navigation */}
+      <AdminMobileBottomNav
+        activeTab={activeTab}
+        onTabChange={handleTabChange}
+        onOpenMenu={() => setSidebarOpen(true)}
+        pendingPurchasesCount={pendingPurchases.length}
+        feePendingCount={feePendingCount}
+      />
     </div>
   );
 }

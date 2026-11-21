@@ -9,6 +9,8 @@ import {
   FaCircleExclamation,
   FaMagnifyingGlass,
   FaBolt,
+  FaCopy,
+  FaPhone,
 } from 'react-icons/fa6';
 import { PurchaseRecord } from '@/types';
 import toast from 'react-hot-toast';
@@ -278,168 +280,333 @@ export default function PurchasesTable({
             : 'কোনো পেমেন্ট রিকোয়েস্ট পাওয়া যায়নি।'}
         </div>
       ) : (
-        <div className="bg-white rounded-3xl border border-slate-200 shadow-premium overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="bg-slate-100/90 text-slate-700 text-xs font-bold uppercase border-b border-slate-200">
-                  <th className="py-4 px-6">শিক্ষার্থী ও রোল</th>
-                  <th className="py-4 px-6">পিডিএফ ও শ্রেণি</th>
-                  <th className="py-4 px-6">মেথড ও নম্বর</th>
-                  <th className="py-4 px-6 font-mono">TrxID ও ফি</th>
-                  <th className="py-4 px-6 text-center">স্ট্যাটাস</th>
-                  <th className="py-4 px-6 text-center">অ্যাকশন</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 text-sm">
-                {filteredPurchases.map((pur) => {
-                  const isExactTrxMatch =
-                    trxSearch.trim() !== '' &&
-                    pur.trxId.trim().toUpperCase() === trxSearch.trim().toUpperCase();
+        <>
+          {/* Desktop Table View (>= md) */}
+          <div className="hidden md:block bg-white rounded-3xl border border-slate-200 shadow-premium overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="bg-slate-100/90 text-slate-700 text-xs font-bold uppercase border-b border-slate-200">
+                    <th className="py-4 px-6">শিক্ষার্থী ও রোল</th>
+                    <th className="py-4 px-6">পিডিএফ ও শ্রেণি</th>
+                    <th className="py-4 px-6">মেথড ও নম্বর</th>
+                    <th className="py-4 px-6 font-mono">TrxID ও ফি</th>
+                    <th className="py-4 px-6 text-center">স্ট্যাটাস</th>
+                    <th className="py-4 px-6 text-center">অ্যাকশন</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-sm">
+                  {filteredPurchases.map((pur) => {
+                    const isExactTrxMatch =
+                      trxSearch.trim() !== '' &&
+                      pur.trxId.trim().toUpperCase() === trxSearch.trim().toUpperCase();
 
-                  return (
-                    <tr
-                      key={pur.id}
-                      className={`transition ${
-                        isExactTrxMatch
-                          ? 'bg-emerald-50/90 ring-2 ring-inset ring-emerald-500'
-                          : 'hover:bg-slate-50/80'
-                      }`}
-                    >
-                      <td className="py-4 px-6">
-                        <div className="font-bold text-slate-800">{pur.student.name}</div>
-                        <div className="text-xs text-slate-500">
-                          শ্রেণি {pur.student.classGrade || 'N/A'} • রোল {pur.student.rollNumber || 'N/A'}
-                        </div>
-                        <div className="text-[11px] text-slate-400 font-mono">{pur.student.email}</div>
-                      </td>
-
-                      <td className="py-4 px-6">
-                        <div className="font-medium text-slate-800 line-clamp-1">{pur.pdf.title}</div>
-                        <div className="text-xs text-brand-600 font-bold">
-                          Class {pur.pdf.classGrade} • {pur.pdf.subject}
-                        </div>
-                      </td>
-
-                      <td className="py-4 px-6">
-                        <div className="flex items-center gap-2">
-                          <div className="bg-white px-1.5 py-0.5 rounded-md border border-slate-200 shadow-xs flex items-center">
-                            <img
-                              src={
-                                pur.paymentMethod === 'BKASH'
-                                  ? '/assets/images/bkash.png'
-                                  : pur.paymentMethod === 'NAGAD'
-                                  ? '/assets/images/nagad.png'
-                                  : pur.paymentMethod === 'ROCKET'
-                                  ? '/assets/images/rocket.png'
-                                  : '/assets/images/upay.png'
-                              }
-                              alt={pur.paymentMethod}
-                              className="h-3.5 w-auto object-contain"
-                            />
+                    return (
+                      <tr
+                        key={pur.id}
+                        className={`transition ${
+                          isExactTrxMatch
+                            ? 'bg-emerald-50/90 ring-2 ring-inset ring-emerald-500'
+                            : 'hover:bg-slate-50/80'
+                        }`}
+                      >
+                        <td className="py-4 px-6">
+                          <div className="font-bold text-slate-800">{pur.student.name}</div>
+                          <div className="text-xs text-slate-500">
+                            শ্রেণি {pur.student.classGrade || 'N/A'} • রোল {pur.student.rollNumber || 'N/A'}
                           </div>
-                          <span className="font-mono text-xs font-bold text-slate-800">
-                            {pur.senderPhone}
-                          </span>
-                        </div>
-                        <div className="text-[11px] text-slate-400 mt-0.5">
-                          {new Date(pur.createdAt).toLocaleDateString('bn-BD')}
-                        </div>
-                      </td>
+                          <div className="text-[11px] text-slate-400 font-mono">{pur.student.email}</div>
+                        </td>
 
-                      <td className="py-4 px-6">
-                        <div className="flex items-center gap-1.5">
-                          <span
-                            className={`font-mono font-black px-2 py-1 rounded inline-block text-xs border ${
-                              isExactTrxMatch
-                                ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
-                                : 'bg-slate-100 text-slate-900 border-slate-200'
-                            }`}
-                          >
-                            {pur.trxId}
-                          </span>
-                          {isExactTrxMatch && (
-                            <span className="text-[10px] font-black text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
-                              Matched!
+                        <td className="py-4 px-6">
+                          <div className="font-medium text-slate-800 line-clamp-1">{pur.pdf.title}</div>
+                          <div className="text-xs text-brand-600 font-bold">
+                            Class {pur.pdf.classGrade} • {pur.pdf.subject}
+                          </div>
+                        </td>
+
+                        <td className="py-4 px-6">
+                          <div className="flex items-center gap-2">
+                            <div className="bg-white px-1.5 py-0.5 rounded-md border border-slate-200 shadow-xs flex items-center">
+                              <img
+                                src={
+                                  pur.paymentMethod === 'BKASH'
+                                    ? '/assets/images/bkash.png'
+                                    : pur.paymentMethod === 'NAGAD'
+                                    ? '/assets/images/nagad.png'
+                                    : pur.paymentMethod === 'ROCKET'
+                                    ? '/assets/images/rocket.png'
+                                    : '/assets/images/upay.png'
+                                }
+                                alt={pur.paymentMethod}
+                                className="h-3.5 w-auto object-contain"
+                              />
+                            </div>
+                            <span className="font-mono text-xs font-bold text-slate-800">
+                              {pur.senderPhone}
+                            </span>
+                          </div>
+                          <div className="text-[11px] text-slate-400 mt-0.5">
+                            {new Date(pur.createdAt).toLocaleDateString('bn-BD')}
+                          </div>
+                        </td>
+
+                        <td className="py-4 px-6">
+                          <div className="flex items-center gap-1.5">
+                            <span
+                              className={`font-mono font-black px-2 py-1 rounded inline-block text-xs border ${
+                                isExactTrxMatch
+                                  ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
+                                  : 'bg-slate-100 text-slate-900 border-slate-200'
+                              }`}
+                            >
+                              {pur.trxId}
+                            </span>
+                            {isExactTrxMatch && (
+                              <span className="text-[10px] font-black text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
+                                Matched!
+                              </span>
+                            )}
+                          </div>
+                          <div className="text-xs font-bold text-nova-600 mt-1">৳{pur.amount}</div>
+                        </td>
+
+                        <td className="py-4 px-6 text-center">
+                          {pur.status === 'APPROVED' ? (
+                            <span className="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full">
+                              <FaCircleCheck /> অনুমোদিত
+                            </span>
+                          ) : pur.status === 'REJECTED' ? (
+                            <span className="inline-flex items-center gap-1 bg-rose-100 text-rose-800 text-xs font-bold px-2.5 py-1 rounded-full">
+                              <FaCircleExclamation /> বাতিল
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-full">
+                              <FaClock className="animate-spin" /> অপেক্ষমাণ
                             </span>
                           )}
-                        </div>
-                        <div className="text-xs font-bold text-nova-600 mt-1">৳{pur.amount}</div>
-                      </td>
+                        </td>
 
-                      <td className="py-4 px-6 text-center">
-                        {pur.status === 'APPROVED' ? (
-                          <span className="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full">
-                            <FaCircleCheck /> অনুমোদিত
-                          </span>
-                        ) : pur.status === 'REJECTED' ? (
-                          <span className="inline-flex items-center gap-1 bg-rose-100 text-rose-800 text-xs font-bold px-2.5 py-1 rounded-full">
-                            <FaCircleExclamation /> বাতিল
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-full">
-                            <FaClock className="animate-spin" /> অপেক্ষমাণ
-                          </span>
-                        )}
-                      </td>
-
-                      <td className="py-4 px-6">
-                        <div className="flex items-center justify-center gap-1.5 flex-wrap">
-                          {pur.status !== "APPROVED" && (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                triggerPaymentSuccessConfirmation(pur, false)
-                              }
-                              className="px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white transition shadow-xs border border-emerald-200 text-xs font-bold flex items-center gap-1 cursor-pointer"
-                              title="অনুমোদন করুন (Approve)"
-                            >
-                              <FaCheck className="w-3 h-3" />
-                              <span>Approve</span>
-                            </button>
-                          )}
-                          {pur.status !== "PENDING" && (
-                            <button
-                              type="button"
-                              onClick={async () => {
-                                await onUpdateStatus(pur.id, "PENDING");
-                                toast.success(
-                                  `TrxID "${pur.trxId}" এর স্ট্যাটাস পুনরায় অপেক্ষমাণ (Pending) করা হয়েছে।`,
-                                  { duration: 3500 },
-                                );
-                              }}
-                              className="px-2.5 py-1.5 rounded-xl bg-amber-50 text-amber-800 hover:bg-amber-500 hover:text-white transition shadow-xs border border-amber-200 text-xs font-bold flex items-center gap-1 cursor-pointer"
-                              title="পুনরায় অপেক্ষমাণ করুন (Revert to Pending)"
-                            >
-                              <FaClock className="w-3 h-3" />
-                              <span>অপেক্ষমাণ</span>
-                            </button>
-                          )}
-                          {pur.status !== "REJECTED" && (
-                            <button
-                              type="button"
-                              onClick={async () => {
-                                await onUpdateStatus(pur.id, "REJECTED");
-                                toast.error(
-                                  `TrxID "${pur.trxId}" এর পেমেন্ট রিকোয়েস্টটি বাতিল (Rejected) করা হয়েছে।`,
-                                  { position: "center", duration: 3500 },
-                                );
-                              }}
-                              className="p-1.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white transition shadow-xs border border-rose-200 cursor-pointer"
-                              title="বাতিল করুন (Reject)"
-                            >
-                              <FaXmark className="w-3.5 h-3.5" />
-                            </button>
-                          )}
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+                        <td className="py-4 px-6">
+                          <div className="flex items-center justify-center gap-1.5 flex-wrap">
+                            {pur.status !== "APPROVED" && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  triggerPaymentSuccessConfirmation(pur, false)
+                                }
+                                className="px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white transition shadow-xs border border-emerald-200 text-xs font-bold flex items-center gap-1 cursor-pointer"
+                                title="অনুমোদন করুন (Approve)"
+                              >
+                                <FaCheck className="w-3 h-3" />
+                                <span>Approve</span>
+                              </button>
+                            )}
+                            {pur.status !== "PENDING" && (
+                              <button
+                                type="button"
+                                onClick={async () => {
+                                  await onUpdateStatus(pur.id, "PENDING");
+                                  toast.success(
+                                    `TrxID "${pur.trxId}" এর স্ট্যাটাস পুনরায় অপেক্ষমাণ (Pending) করা হয়েছে।`,
+                                    { duration: 3500 },
+                                  );
+                                }}
+                                className="px-2.5 py-1.5 rounded-xl bg-amber-50 text-amber-800 hover:bg-amber-500 hover:text-white transition shadow-xs border border-amber-200 text-xs font-bold flex items-center gap-1 cursor-pointer"
+                                title="পুনরায় অপেক্ষমাণ করুন (Revert to Pending)"
+                              >
+                                <FaClock className="w-3 h-3" />
+                                <span>অপেক্ষমাণ</span>
+                              </button>
+                            )}
+                            {pur.status !== "REJECTED" && (
+                              <button
+                                type="button"
+                                onClick={async () => {
+                                  await onUpdateStatus(pur.id, "REJECTED");
+                                  toast.error(
+                                    `TrxID "${pur.trxId}" এর পেমেন্ট রিকোয়েস্টটি বাতিল (Rejected) করা হয়েছে।`,
+                                    { position: "center", duration: 3500 },
+                                  );
+                                }}
+                                className="p-1.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white transition shadow-xs border border-rose-200 cursor-pointer"
+                                title="বাতিল করুন (Reject)"
+                              >
+                                <FaXmark className="w-3.5 h-3.5" />
+                              </button>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
+
+          {/* Mobile Card View (< md) */}
+          <div className="block md:hidden space-y-3">
+            {filteredPurchases.map((pur) => {
+              const isExactTrxMatch =
+                trxSearch.trim() !== '' &&
+                pur.trxId.trim().toUpperCase() === trxSearch.trim().toUpperCase();
+
+              return (
+                <div
+                  key={pur.id}
+                  className={`bg-white rounded-2xl p-4 border transition shadow-xs space-y-3 ${
+                    isExactTrxMatch
+                      ? 'border-emerald-500 ring-2 ring-emerald-500/30 bg-emerald-50/30'
+                      : 'border-slate-200 hover:border-slate-300'
+                  }`}
+                >
+                  {/* Top Bar: Student info + Status */}
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <h4 className="font-black text-slate-900 text-sm">
+                        {pur.student.name}
+                      </h4>
+                      <p className="text-[11px] text-slate-500 font-semibold mt-0.5">
+                        শ্রেণি {pur.student.classGrade || 'N/A'} • রোল {pur.student.rollNumber || 'N/A'}
+                      </p>
+                    </div>
+
+                    <div>
+                      {pur.status === 'APPROVED' ? (
+                        <span className="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 text-[10px] font-black px-2.5 py-1 rounded-full">
+                          <FaCircleCheck className="w-3 h-3 text-emerald-600" /> অনুমোদিত
+                        </span>
+                      ) : pur.status === 'REJECTED' ? (
+                        <span className="inline-flex items-center gap-1 bg-rose-100 text-rose-800 text-[10px] font-black px-2.5 py-1 rounded-full">
+                          <FaCircleExclamation className="w-3 h-3 text-rose-600" /> বাতিল
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 bg-amber-100 text-amber-800 text-[10px] font-black px-2.5 py-1 rounded-full">
+                          <FaClock className="w-3 h-3 text-amber-600 animate-spin" /> অপেক্ষমাণ
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Sheet Details & Amount */}
+                  <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 space-y-1 text-xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-black text-slate-800 line-clamp-1">
+                        {pur.pdf.title}
+                      </span>
+                      <span className="font-black text-sm text-[#C8102E] shrink-0">
+                        ৳{pur.amount}
+                      </span>
+                    </div>
+                    <div className="text-[10px] text-slate-500 font-bold">
+                      Class {pur.pdf.classGrade} • {pur.pdf.subject}
+                    </div>
+                  </div>
+
+                  {/* TrxID + Sender Details with 1-Tap Copy & Call */}
+                  <div className="space-y-2 text-xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-bold text-slate-500">TrxID:</span>
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-mono font-black text-slate-900 bg-slate-100 px-2 py-0.5 rounded border border-slate-200 text-xs">
+                          {pur.trxId}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            navigator.clipboard.writeText(pur.trxId);
+                            toast.success(`TrxID "${pur.trxId}" কপি হয়েছে!`);
+                          }}
+                          className="p-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 transition"
+                          title="TrxID কপি করুন"
+                        >
+                          <FaCopy className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5">
+                        <img
+                          src={
+                            pur.paymentMethod === 'BKASH'
+                              ? '/assets/images/bkash.png'
+                              : pur.paymentMethod === 'NAGAD'
+                              ? '/assets/images/nagad.png'
+                              : pur.paymentMethod === 'ROCKET'
+                              ? '/assets/images/rocket.png'
+                              : '/assets/images/upay.png'
+                          }
+                          alt={pur.paymentMethod}
+                          className="h-3.5 w-auto object-contain"
+                        />
+                        <span className="text-[11px] font-bold text-slate-500">নম্বর:</span>
+                      </div>
+                      <a
+                        href={`tel:${pur.senderPhone}`}
+                        className="inline-flex items-center gap-1 font-mono font-bold text-blue-600 hover:underline"
+                        title="সরাসরি কল করতে ক্লিক করুন"
+                      >
+                        <FaPhone className="w-2.5 h-2.5" />
+                        <span>{pur.senderPhone}</span>
+                      </a>
+                    </div>
+
+                    <div className="flex items-center justify-between text-[10px] text-slate-400 pt-0.5">
+                      <span>জমার তারিখ:</span>
+                      <span>{new Date(pur.createdAt).toLocaleDateString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                    </div>
+                  </div>
+
+                  {/* Mobile Action Buttons */}
+                  <div className="grid grid-cols-2 gap-2 pt-1 border-t border-slate-100">
+                    {pur.status !== "APPROVED" && (
+                      <button
+                        type="button"
+                        onClick={() => triggerPaymentSuccessConfirmation(pur, false)}
+                        className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-sm transition"
+                      >
+                        <FaCheck className="w-3.5 h-3.5" />
+                        <span>Approve</span>
+                      </button>
+                    )}
+
+                    {pur.status !== "PENDING" && (
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          await onUpdateStatus(pur.id, "PENDING");
+                          toast.success(`TrxID "${pur.trxId}" আবার অপেক্ষমাণ করা হয়েছে।`);
+                        }}
+                        className="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-98 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-sm transition"
+                      >
+                        <FaClock className="w-3.5 h-3.5" />
+                        <span>অপেক্ষমাণ</span>
+                      </button>
+                    )}
+
+                    {pur.status !== "REJECTED" && (
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          await onUpdateStatus(pur.id, "REJECTED");
+                          toast.error(`TrxID "${pur.trxId}" বাতিল করা হয়েছে।`);
+                        }}
+                        className={`w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-black text-xs flex items-center justify-center gap-1.5 border border-rose-200 transition ${
+                          pur.status === "APPROVED" ? "col-span-2" : ""
+                        }`}
+                      >
+                        <FaXmark className="w-3.5 h-3.5" />
+                        <span>Reject</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </>
       )}
     </div>
   );

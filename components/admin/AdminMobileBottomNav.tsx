@@ -1,0 +1,120 @@
+"use client";
+
+import React from "react";
+import { AdminTab } from "@/components/admin/AdminSidebar";
+import {
+  FaChartPie,
+  FaFilePdf,
+  FaGraduationCap,
+  FaBars,
+} from "react-icons/fa6";
+import { TbCashBanknote } from "react-icons/tb";
+
+interface AdminMobileBottomNavProps {
+  activeTab: AdminTab;
+  onTabChange: (tab: AdminTab) => void;
+  onOpenMenu: () => void;
+  pendingPurchasesCount: number;
+  feePendingCount: number;
+}
+
+export default function AdminMobileBottomNav({
+  activeTab,
+  onTabChange,
+  onOpenMenu,
+  pendingPurchasesCount,
+  feePendingCount,
+}: AdminMobileBottomNavProps) {
+  const navItems = [
+    {
+      id: "dashboard" as AdminTab,
+      label: "ড্যাশবোর্ড",
+      icon: FaChartPie,
+      badge: 0,
+      badgeColor: "bg-red-500",
+    },
+    {
+      id: "purchases" as AdminTab,
+      label: "শিট পেমেন্ট",
+      icon: FaFilePdf,
+      badge: pendingPurchasesCount,
+      badgeColor: "bg-[#C8102E]",
+    },
+    {
+      id: "coachingFees" as AdminTab,
+      label: "কোচিং ফি",
+      icon: TbCashBanknote,
+      badge: feePendingCount,
+      badgeColor: "bg-amber-500",
+    },
+    {
+      id: "mcqQuiz" as AdminTab,
+      label: "কুইজ ও MCQ",
+      icon: FaGraduationCap,
+      badge: 0,
+      badgeColor: "bg-blue-500",
+    },
+  ];
+
+  return (
+    <nav
+      aria-label="Admin Mobile Navigation"
+      className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 shadow-[0_-4px_25px_rgba(0,0,0,0.08)] px-2 py-1.5 pb-[max(0.4rem,env(safe-area-inset-bottom))]"
+    >
+      <div className="grid grid-cols-5 items-center gap-1 max-w-lg mx-auto">
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          const isActive = activeTab === item.id;
+
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => onTabChange(item.id)}
+              className={`relative flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition-all cursor-pointer ${
+                isActive
+                  ? "text-[#C8102E] bg-red-50/90 font-black shadow-xs"
+                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-bold"
+              }`}
+            >
+              <div className="relative">
+                <Icon
+                  className={`w-5 h-5 transition-transform ${
+                    isActive ? "scale-110" : ""
+                  }`}
+                />
+                {item.badge > 0 && (
+                  <span
+                    className={`absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full text-[9px] font-black text-white flex items-center justify-center shadow-xs animate-pulse ${item.badgeColor}`}
+                  >
+                    {item.badge > 99 ? "99+" : item.badge}
+                  </span>
+                )}
+              </div>
+              <span className="text-[10px] mt-1 truncate max-w-full leading-none">
+                {item.label}
+              </span>
+              {isActive && (
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C8102E] mt-0.5" />
+              )}
+            </button>
+          );
+        })}
+
+        {/* All Menu Drawer Opener */}
+        <button
+          type="button"
+          onClick={onOpenMenu}
+          className="relative flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-bold transition-all cursor-pointer"
+        >
+          <div className="relative">
+            <FaBars className="w-5 h-5" />
+          </div>
+          <span className="text-[10px] mt-1 truncate max-w-full leading-none">
+            সব মেন্যু
+          </span>
+        </button>
+      </div>
+    </nav>
+  );
+}

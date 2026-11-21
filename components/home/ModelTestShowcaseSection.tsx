@@ -24,7 +24,7 @@ export default function ModelTestShowcaseSection() {
               <span className="text-[#C8102E]">অনলাইন MCQ টেস্ট</span>
             </h2>
             <p className="text-[9px] sm:text-sm text-slate-600 font-medium max-w-2xl leading-relaxed line-clamp-2 sm:line-clamp-none">
-              ৫ম থেকে ১০ম শ্রেণির প্রতিটি বিষয়ের অধ্যায়ভিত্তিক ফ্রি ও পেইড
+              ৪র্থ থেকে দ্বাদশ শ্রেণির প্রতিটি বিষয়ের অধ্যায়ভিত্তিক ফ্রি ও পেইড
               পরীক্ষা। তাৎক্ষণিক স্বয়ংক্রিয় ফলাফল, সমাধান, মেধা তালিকা ও স্পেশাল
               প্যাকেজ।
             </p>

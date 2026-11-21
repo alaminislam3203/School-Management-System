@@ -7,10 +7,32 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/admin/', '/api/admin/'],
+        disallow: [
+          '/admin/',
+          '/api/admin/',
+          '/account/',
+          '/password/',
+          '/my-notes/',
+          '/my-pdfs/',
+        ],
+      },
+      {
+        userAgent: ['GPTBot', 'ChatGPT-User', 'Google-Extended', 'PerplexityBot', 'ClaudeBot'],
+        allow: [
+          '/',
+          '/quiz',
+          '/pdfs',
+          '/results',
+          '/about',
+          '/chairman-message',
+          '/notices',
+          '/videos',
+          '/gallery',
+          '/pay-fee',
+        ],
+        disallow: ['/admin/', '/api/admin/', '/account/'],
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
   };
 }
-

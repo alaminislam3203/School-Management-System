@@ -15,6 +15,38 @@ export interface RawQuestion {
 
 // 🎁 Class-wise Free Model Test Questions (5 per class, directly matching & enhancing user's code)
 export const FREE_CLASS_QUESTIONS: Record<number, RawQuestion[]> = {
+  4: [
+    {
+      q: '‘আমার বাংলা বই’ কোন শ্রেণির পাঠ্যবই?',
+      options: ['৩য়', '৪র্থ', '৫ম', '৬ষ্ঠ'],
+      ans: 1,
+      explanation: '৪র্থ শ্রেণির বাংলা পাঠ্যবইয়ের নাম ‘আমার বাংলা বই’।',
+    },
+    {
+      q: '৮ × ৭ = কত?',
+      options: ['৪৮', '৫৬', '৬৪', '৭২'],
+      ans: 1,
+      explanation: '৮ কে ৭ দিয়ে গুণ করলে গুণফল ৫৬ হয়।',
+    },
+    {
+      q: 'আমাদের জাতীয় সংগীতের রচয়িতা কে?',
+      options: ['কাজী নজরুল ইসলাম', 'রবীন্দ্রনাথ ঠাকুর', 'জসীমউদ্দীন', 'সুকান্ত ভট্টাচার্য'],
+      ans: 1,
+      explanation: 'আমাদের জাতীয় সংগীত ‘আমার সোনার বাংলা’ বিশ্বকবি রবীন্দ্রনাথ ঠাকুরের লেখা।',
+    },
+    {
+      q: 'উদ্ভিদের বেঁচে থাকার জন্য কী প্রয়োজন?',
+      options: ['সূর্যালোক ও পানি', 'শুধুমাত্র অন্ধকার', 'বরফ', 'তেল'],
+      ans: 0,
+      explanation: 'উদ্ভিদ খাদ্য তৈরি ও বৃদ্ধির জন্য সূর্যালোক, পানি ও বায়ুর কার্বন ডাই-অক্সাইড গ্রহণ করে।',
+    },
+    {
+      q: 'What is the opposite word of "Day"?',
+      options: ['Sun', 'Night', 'Light', 'Morning'],
+      ans: 1,
+      explanation: 'Day (দিন)-এর বিপরীত শব্দ হলো Night (রাত)।',
+    },
+  ],
   5: [
     {
       q: 'বাংলা বর্ণমালায় স্বরবর্ণ কয়টি?',

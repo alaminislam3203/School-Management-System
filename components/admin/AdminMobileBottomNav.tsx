@@ -58,63 +58,67 @@ export default function AdminMobileBottomNav({
 
   return (
     <nav
-      aria-label="Admin Mobile Navigation"
-      style={{ transform: "translateZ(0)", WebkitTransform: "translateZ(0)" }}
-      className="lg:hidden fixed bottom-0 left-0 right-0 z-[60] bg-white/98 backdrop-blur-xl border-t border-slate-200/95 shadow-[0_-8px_30px_rgba(0,0,0,0.12)] rounded-t-[22px] px-2 pt-2 pb-[calc(env(safe-area-inset-bottom)+10px)] pointer-events-auto"
+      aria-label="অ্যাডমিন বটম নেভিগেশন"
+      suppressHydrationWarning
+      className="fixed bottom-0 left-0 right-0 z-50 lg:hidden pointer-events-none"
     >
-      <div className="grid grid-cols-5 items-center gap-1 max-w-lg mx-auto">
-        {navItems.map((item) => {
-          const Icon = item.icon;
-          const isActive = activeTab === item.id;
+      <div className="relative max-w-lg mx-auto pointer-events-auto">
+        <div className="bg-white/98 backdrop-blur-xl border-t border-slate-200/95 rounded-t-[24px] shadow-[0_-8px_35px_rgba(0,0,0,0.14)] px-2 pt-2.5 pb-[calc(env(safe-area-inset-bottom)+10px)]">
+          <div className="grid grid-cols-5 items-center gap-1 text-center">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = activeTab === item.id;
 
-          return (
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onTabChange(item.id)}
+                  className={`relative flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition-all active:scale-95 cursor-pointer ${
+                    isActive
+                      ? "text-[#C8102E] bg-red-50 font-black shadow-xs ring-1 ring-red-200"
+                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-bold"
+                  }`}
+                >
+                  <div className="relative">
+                    <Icon
+                      className={`w-5 h-5 transition-transform ${
+                        isActive ? "scale-110" : ""
+                      }`}
+                    />
+                    {item.badge > 0 && (
+                      <span
+                        className={`absolute -top-1.5 -right-2.5 min-w-[17px] h-4 px-1 rounded-full text-[9px] font-black text-white flex items-center justify-center shadow-xs animate-pulse ${item.badgeColor}`}
+                      >
+                        {item.badge > 99 ? "99+" : item.badge}
+                      </span>
+                    )}
+                  </div>
+                  <span className="text-[10px] mt-1 truncate max-w-full leading-none">
+                    {item.label}
+                  </span>
+                  {isActive && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C8102E] mt-0.5" />
+                  )}
+                </button>
+              );
+            })}
+
+            {/* All Menu Drawer Opener */}
             <button
-              key={item.id}
               type="button"
-              onClick={() => onTabChange(item.id)}
-              className={`relative flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition-all active:scale-95 cursor-pointer ${
-                isActive
-                  ? "text-[#C8102E] bg-red-50/90 font-black shadow-xs ring-1 ring-red-200"
-                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-bold"
-              }`}
+              onClick={onOpenMenu}
+              className="relative flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-bold transition-all active:scale-95 cursor-pointer"
             >
               <div className="relative">
-                <Icon
-                  className={`w-5 h-5 transition-transform ${
-                    isActive ? "scale-110" : ""
-                  }`}
-                />
-                {item.badge > 0 && (
-                  <span
-                    className={`absolute -top-1.5 -right-2.5 min-w-[17px] h-4 px-1 rounded-full text-[9px] font-black text-white flex items-center justify-center shadow-xs animate-pulse ${item.badgeColor}`}
-                  >
-                    {item.badge > 99 ? "99+" : item.badge}
-                  </span>
-                )}
+                <FaBars className="w-5 h-5" />
               </div>
               <span className="text-[10px] mt-1 truncate max-w-full leading-none">
-                {item.label}
+                সব মেন্যু
               </span>
-              {isActive && (
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C8102E] mt-0.5" />
-              )}
             </button>
-          );
-        })}
-
-        {/* All Menu Drawer Opener */}
-        <button
-          type="button"
-          onClick={onOpenMenu}
-          className="relative flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-bold transition-all active:scale-95 cursor-pointer"
-        >
-          <div className="relative">
-            <FaBars className="w-5 h-5" />
           </div>
-          <span className="text-[10px] mt-1 truncate max-w-full leading-none">
-            সব মেন্যু
-          </span>
-        </button>
+        </div>
       </div>
     </nav>
   );

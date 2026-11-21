@@ -21,6 +21,9 @@ import {
   FaArrowRightFromBracket,
   FaMagnifyingGlass,
   FaChevronDown,
+  FaChevronRight,
+  FaBuildingColumns,
+  FaUserTie,
   FaBell,
   FaTrophy,
   FaAward,
@@ -271,6 +274,7 @@ export default function Navbar() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [aboutMenuOpen, setAboutMenuOpen] = useState(false);
   const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const aboutDropdownRef = useRef<HTMLDivElement>(null);
 
   // Instant 0ms Global Website Search State
@@ -285,6 +289,19 @@ export default function Navbar() {
 
   useEffect(() => {
     setMounted(true);
+  }, []);
+
+  // Track window scroll to smoothly animate top announcement bar in and out
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 25) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   // Lock scroll & handle ESC key for the right slide-over drawer
@@ -434,8 +451,14 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Top Header Bar - Style Deep Academic Navy & Crimson Red Accent (Hidden on Mobile) */}
-      <div className="hidden sm:block bg-[#0A1E3C] text-white text-xs py-2 px-4 shadow-sm border-b-2 border-[#C8102E]">
+      {/* Top Header Bar - Animated Entrance & Exit (No Red Border Line) */}
+      <div
+        className={`hidden sm:block bg-[#0A1E3C] text-white text-xs px-4 overflow-hidden transition-all duration-300 ease-in-out shadow-xs ${
+          isScrolled
+            ? "max-h-0 opacity-0 -translate-y-full py-0 pointer-events-none"
+            : "max-h-16 opacity-100 translate-y-0 py-2 pointer-events-auto"
+        }`}
+      >
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
           <div className="flex items-center gap-4 flex-wrap justify-center sm:justify-start">
             <span className="inline-flex items-center gap-1.5 font-medium text-slate-100">

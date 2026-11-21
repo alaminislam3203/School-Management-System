@@ -185,3 +185,22 @@ input, select, textarea, button, optgroup, option {
   animation: oceanWave 5s ease-in-out infinite;
   will-change: transform;
 }
+
+/* ==========================================================================
+   Smooth Page Transition Keyframes (হুট করে আসা বন্ধ করে স্মুথ ট্রানজিশন)
+   ========================================================================== */
+@keyframes pageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: pageEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: opacity, transform;
+}

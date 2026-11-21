@@ -1,6 +1,7 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { AdminTab } from "@/components/admin/AdminSidebar";
 import {
   FaChartPie,
@@ -25,6 +26,12 @@ export default function AdminMobileBottomNav({
   pendingPurchasesCount,
   feePendingCount,
 }: AdminMobileBottomNavProps) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const totalPending = pendingPurchasesCount + feePendingCount;
 
   // 4 high-frequency mobile admin actions + 1 menu drawer trigger
@@ -49,7 +56,6 @@ export default function AdminMobileBottomNav({
       icon: TbCashBanknote,
       badge: totalPending,
       badgeColor: "bg-[#C8102E]",
-      // Highlight if either purchases or coachingFees is active
       isCurrentActive: activeTab === "purchases" || activeTab === "coachingFees",
     },
     {
@@ -61,34 +67,46 @@ export default function AdminMobileBottomNav({
     },
   ];
 
-  return (
+  const navContent = (
     <nav
       aria-label="অ্যাডমিন বটম নেভিগেশন"
       suppressHydrationWarning
-      className="fixed bottom-0 left-0 right-0 z-50 lg:hidden pointer-events-none"
+      style={{
+        position: "fixed",
+        bottom: 0,
+        left: 0,
+        right: 0,
+        zIndex: 9999,
+        transform: "translateZ(0)",
+        WebkitTransform: "translateZ(0)",
+      }}
+      className="fixed bottom-0 left-0 right-0 z-[9999] lg:hidden pointer-events-none transform-gpu"
     >
       <div className="relative max-w-lg mx-auto pointer-events-auto">
-        <div className="bg-white/98 backdrop-blur-xl border-t border-slate-200/95 rounded-t-[24px] shadow-[0_-8px_35px_rgba(0,0,0,0.14)] px-2 pt-2.5 pb-[calc(env(safe-area-inset-bottom)+10px)]">
+        <div className="bg-white/98 backdrop-blur-2xl border-t border-slate-200/95 rounded-t-[26px] shadow-[0_-10px_40px_rgba(0,0,0,0.16)] px-2 pt-2 pb-[calc(env(safe-area-inset-bottom)+8px)]">
           <div className="grid grid-cols-5 items-center gap-1 text-center">
             {navItems.map((item) => {
               const Icon = item.icon;
-              const isActive = item.isCurrentActive !== undefined ? item.isCurrentActive : activeTab === item.id;
+              const isActive =
+                item.isCurrentActive !== undefined
+                  ? item.isCurrentActive
+                  : activeTab === item.id;
 
               return (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => onTabChange(item.id)}
-                  className={`relative flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition-all active:scale-95 cursor-pointer ${
+                  className={`relative flex flex-col items-center justify-center py-2 px-1 rounded-2xl transition-all active:scale-95 cursor-pointer ${
                     isActive
-                      ? "text-[#C8102E] bg-red-50 font-black shadow-xs ring-1 ring-red-200"
+                      ? "text-[#C8102E] bg-red-50/90 font-black shadow-xs ring-1 ring-red-200"
                       : "text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-bold"
                   }`}
                 >
                   <div className="relative">
                     <Icon
                       className={`w-5 h-5 transition-transform ${
-                        isActive ? "scale-110 text-[#C8102E]" : ""
+                        isActive ? "scale-115 text-[#C8102E]" : ""
                       }`}
                     />
                     {item.badge > 0 && (
@@ -99,11 +117,11 @@ export default function AdminMobileBottomNav({
                       </span>
                     )}
                   </div>
-                  <span className="text-[10px] mt-1 truncate max-w-full leading-none">
+                  <span className="text-[10px] mt-1.5 truncate max-w-full leading-none font-bold">
                     {item.label}
                   </span>
                   {isActive && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#C8102E] mt-0.5" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C8102E] mt-1" />
                   )}
                 </button>
               );
@@ -113,15 +131,17 @@ export default function AdminMobileBottomNav({
             <button
               type="button"
               onClick={onOpenMenu}
-              className="relative flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-bold transition-all active:scale-95 cursor-pointer"
+              className="relative flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-bold transition-all active:scale-95 cursor-pointer"
             >
               <div className="relative">
                 <FaBars className="w-5 h-5" />
-                {totalPending > 0 && activeTab !== "purchases" && activeTab !== "coachingFees" && (
-                  <span className="absolute -top-1 -right-2 w-2 h-2 rounded-full bg-[#C8102E] animate-pulse" />
-                )}
+                {totalPending > 0 &&
+                  activeTab !== "purchases" &&
+                  activeTab !== "coachingFees" && (
+                    <span className="absolute -top-1 -right-2 w-2 h-2 rounded-full bg-[#C8102E] animate-pulse" />
+                  )}
               </div>
-              <span className="text-[10px] mt-1 truncate max-w-full leading-none">
+              <span className="text-[10px] mt-1.5 truncate max-w-full leading-none font-bold">
                 সব মেন্যু
               </span>
             </button>
@@ -130,4 +150,11 @@ export default function AdminMobileBottomNav({
       </div>
     </nav>
   );
+
+  // During SSR or before mount, render in-place, then portal to document.body
+  if (!mounted || typeof document === "undefined") {
+    return navContent;
+  }
+
+  return createPortal(navContent, document.body);
 }

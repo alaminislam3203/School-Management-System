@@ -879,8 +879,10 @@ export default function AdminStudentsManager() {
                 </button>
               </div>
             ) : (
-              <div className="overflow-x-auto rounded-2xl border border-slate-200">
-                <table className="w-full text-left border-collapse">
+              <>
+                {/* Desktop Table View (>= md) */}
+                <div className="hidden md:block overflow-x-auto rounded-2xl border border-slate-200">
+                  <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="bg-[#0A1E3C] text-white text-xs uppercase">
                       <th className="py-3.5 px-4 font-bold">রোল</th>
@@ -1015,7 +1017,126 @@ export default function AdminStudentsManager() {
                   </tbody>
                 </table>
               </div>
-            )}
+
+              {/* Mobile Card View (< md) */}
+              <div className="block md:hidden space-y-3">
+                {filteredStudents.map((student) => (
+                  <div
+                    key={student.id}
+                    className={`bg-white rounded-2xl p-4 border transition shadow-xs space-y-3 ${
+                      editingId === student.id
+                        ? "border-[#C8102E] ring-2 ring-[#C8102E]/20 bg-red-50/20"
+                        : "border-slate-200 hover:border-slate-300"
+                    }`}
+                  >
+                    {/* Top: Roll + Name + Badges */}
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <span className="w-9 h-9 rounded-xl bg-[#0A1E3C] text-white font-black text-xs flex items-center justify-center shrink-0 shadow-xs">
+                          {student.rollNumber}
+                        </span>
+                        <div>
+                          <button
+                            type="button"
+                            onClick={() => setSelectedDrawerStudent(student)}
+                            className="font-black text-slate-900 hover:text-[#C8102E] text-sm text-left leading-tight"
+                          >
+                            {student.name}
+                          </button>
+                          {(student.schoolName || student.fatherName) && (
+                            <p className="text-[10px] text-slate-500 font-medium truncate max-w-[180px] mt-0.5">
+                              {student.schoolName || student.fatherName}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="flex flex-col items-end gap-1">
+                        <span className="inline-block bg-blue-50 text-[#0A1E3C] border border-blue-200 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                          {CLASS_LABELS[student.classGrade] || `Class ${student.classGrade}`}
+                        </span>
+                        {student.studentType === "school" ? (
+                          <span className="text-[9px] font-bold text-blue-600 bg-blue-50 px-1.5 py-0.2 rounded">
+                            স্কুল
+                          </span>
+                        ) : (
+                          <span className="text-[9px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.2 rounded">
+                            কোচিং
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Contact Info */}
+                    <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between text-xs">
+                      {student.phone ? (
+                        <a
+                          href={`tel:${student.phone}`}
+                          className="inline-flex items-center gap-1.5 font-mono font-bold text-blue-600 hover:underline"
+                          title="কল করুন"
+                        >
+                          <FaPhone className="w-3 h-3 text-emerald-600" />
+                          <span>{student.phone}</span>
+                        </a>
+                      ) : (
+                        <span className="text-slate-400 text-[11px]">ফোন নম্বর নেই</span>
+                      )}
+
+                      <span className="font-mono text-[11px] text-slate-500 truncate max-w-[140px]">
+                        {student.email}
+                      </span>
+                    </div>
+
+                    {/* Touch-Friendly Action Buttons */}
+                    <div className="grid grid-cols-4 gap-1.5 pt-2 border-t border-slate-100">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedDrawerStudent(null);
+                          setIdCardStudent(student);
+                        }}
+                        className="py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-[11px] flex items-center justify-center gap-1 border border-amber-200 active:scale-95 transition cursor-pointer"
+                        title="আইডি কার্ড"
+                      >
+                        <FaAddressCard className="w-3 h-3 text-amber-600" />
+                        <span>কার্ড</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => setSelectedDrawerStudent(student)}
+                        className="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] flex items-center justify-center gap-1 active:scale-95 transition cursor-pointer"
+                        title="প্রোফাইল"
+                      >
+                        <FaEye className="w-3 h-3 text-slate-600" />
+                        <span>তথ্য</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handleStartEdit(student)}
+                        className="py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold text-[11px] flex items-center justify-center gap-1 border border-blue-200 active:scale-95 transition cursor-pointer"
+                        title="এডিট"
+                      >
+                        <FaPenToSquare className="w-3 h-3" />
+                        <span>এডিট</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(student)}
+                        className="py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] flex items-center justify-center gap-1 border border-rose-200 active:scale-95 transition cursor-pointer"
+                        title="ডিলিট"
+                      >
+                        <FaTrashCan className="w-3 h-3" />
+                        <span>ডিলিট</span>
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
 
       
           </div>

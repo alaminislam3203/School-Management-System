@@ -805,7 +805,7 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
                     onChange={(e) => setFormClass(Number(e.target.value))}
                     className="w-full bg-slate-50 border border-slate-300 focus:border-[#C8102E] rounded-xl px-3 py-2 text-xs font-bold text-slate-800 outline-none"
                   >
-                    {[5, 6, 7, 8, 9, 10].map((cls) => (
+                    {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((cls) => (
                       <option key={cls} value={cls}>
                         {toBengaliClass(cls)} শ্রেণি
                       </option>

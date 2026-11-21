@@ -1402,8 +1402,8 @@ export default function AdminQuizManager() {
             <label className="text-xs font-bold text-slate-700 block mb-1.5">
               শ্রেণি নির্বাচন
             </label>
-            <div className="grid grid-cols-6 gap-1 bg-slate-100 p-1.5 rounded-2xl">
-              {[5, 6, 7, 8, 9, 10].map((c) => (
+            <div className="grid grid-cols-5 sm:grid-cols-9 gap-1 bg-slate-100 p-1.5 rounded-2xl">
+              {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((c) => (
                 <button
                   key={c}
                   type="button"
@@ -1449,9 +1449,9 @@ export default function AdminQuizManager() {
             )}
           </div>
 
-          {/* Academic Group Selector for Class 9-10 (Science / Humanities / Commerce / Compulsory) */}
+          {/* Academic Group Selector for Class 9-12 (Science / Humanities / Commerce / Compulsory) */}
           {category === "subject" &&
-            (selectedClass === 9 || selectedClass === 10) && (
+            selectedClass >= 9 && (
               <div className="col-span-1 md:col-span-3 pt-3 border-t border-slate-200/80">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 mb-2">
                   <span className="text-xs font-black text-slate-800 flex items-center gap-1.5">
@@ -2106,8 +2106,8 @@ export default function AdminQuizManager() {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-              {[5, 6, 7, 8, 9, 10].map((cls) => (
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-9 gap-3">
+              {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((cls) => (
                 <div
                   key={cls}
                   className="bg-slate-50/80 border border-slate-200 hover:border-[#C8102E]/40 p-3.5 rounded-2xl space-y-2 transition"
@@ -2554,7 +2554,7 @@ export default function AdminQuizManager() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {[5, 6, 7, 8, 9, 10].map((cls) => {
+              {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((cls) => {
                 const coverUrl = covers.classes[cls];
                 const isUploading = uploadingTarget === `classes_${cls}`;
 
@@ -2676,8 +2676,8 @@ export default function AdminQuizManager() {
               </div>
 
               {/* Class & Group quick switcher for covers */}
-              <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
-                {[5, 6, 7, 8, 9, 10].map((c) => (
+              <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl flex-wrap">
+                {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((c) => (
                   <button
                     key={c}
                     type="button"
@@ -2694,8 +2694,8 @@ export default function AdminQuizManager() {
               </div>
             </div>
 
-            {/* Academic Group switcher for 9-10 */}
-            {(selectedClass === 9 || selectedClass === 10) && (
+            {/* Academic Group switcher for 9-12 (SSC & HSC) */}
+            {selectedClass >= 9 && (
               <div className="flex items-center gap-2 overflow-x-auto pb-1">
                 {(
                   [
@@ -2915,8 +2915,8 @@ export default function AdminQuizManager() {
               <span className="text-xs font-black text-slate-700">
                 টার্গেট শ্রেণি:
               </span>
-              <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-slate-200 shadow-xs">
-                {[5, 6, 7, 8, 9, 10].map((c) => (
+              <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-slate-200 shadow-xs flex-wrap">
+                {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((c) => (
                   <button
                     key={c}
                     type="button"

@@ -18,7 +18,7 @@ import {
 import { HiSparkles } from 'react-icons/hi2';
 import { PdfItem } from '@/types';
 import PdfCard from '@/components/pdfs/PdfCard';
-import { toBengaliClass } from '@/lib/defaultQuizData';
+import { toBengaliClass, getSubjectsForClassAndGroup } from '@/lib/defaultQuizData';
 
 export interface PdfFormData {
   id?: string;
@@ -90,10 +90,12 @@ export default function AddPdfForm({
         if (data.subjects && Array.isArray(data.subjects) && data.subjects.length > 0) {
           setClassSubjects(data.subjects.map((s: any) => s.subjectName));
         } else {
-          setClassSubjects(SUBJECT_PRESETS);
+          const defaultSubs = getSubjectsForClassAndGroup(formData.classGrade).map((s) => s.name);
+          setClassSubjects(defaultSubs.length > 0 ? defaultSubs : SUBJECT_PRESETS);
         }
       } catch {
-        setClassSubjects(SUBJECT_PRESETS);
+        const defaultSubs = getSubjectsForClassAndGroup(formData.classGrade).map((s) => s.name);
+        setClassSubjects(defaultSubs.length > 0 ? defaultSubs : SUBJECT_PRESETS);
       }
     };
     loadClassSubjects();
@@ -505,12 +507,15 @@ export default function AddPdfForm({
                   }
                   className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white transition"
                 >
+                  <option value={4}>৪র্থ শ্রেণি</option>
                   <option value={5}>৫ম শ্রেণি</option>
                   <option value={6}>৬ষ্ঠ শ্রেণি</option>
                   <option value={7}>৭ম শ্রেণি</option>
                   <option value={8}>৮ম শ্রেণি</option>
                   <option value={9}>৯ম শ্রেণি</option>
                   <option value={10}>১০ম শ্রেণি</option>
+                  <option value={11}>একাদশ শ্রেণি (HSC ১ম)</option>
+                  <option value={12}>দ্বাদশ শ্রেণি (HSC ২য়)</option>
                 </select>
               </div>
 
@@ -704,7 +709,7 @@ export default function AddPdfForm({
             >
               সব ({pdfs.length})
             </button>
-            {[5, 6, 7, 8, 9, 10].map((cls) => (
+            {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((cls) => (
               <button
                 key={cls}
                 type="button"

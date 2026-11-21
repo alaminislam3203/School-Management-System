@@ -55,6 +55,8 @@ export default function Footer() {
             <img
               src="/banners/footer-banner.webp"
               alt="ভর্তি চলছে • শিক্ষা নোভা একাডেমি • হেল্পলাইন: ০১৭১২৫৯২৫১৯"
+              loading="lazy"
+              decoding="async"
               className="w-full h-auto object-cover group-hover:scale-[1.01] transition-transform duration-300"
             />
           </a>
@@ -355,6 +357,8 @@ export default function Footer() {
                   <img
                     src="/assets/images/bkash.png"
                     alt="bKash"
+                    loading="lazy"
+                    decoding="async"
                     className="h-4 w-auto object-contain"
                   />
                 </div>
@@ -365,6 +369,8 @@ export default function Footer() {
                   <img
                     src="/assets/images/nagad.png"
                     alt="Nagad"
+                    loading="lazy"
+                    decoding="async"
                     className="h-4 w-auto object-contain"
                   />
                 </div>
@@ -375,6 +381,8 @@ export default function Footer() {
                   <img
                     src="/assets/images/rocket.png"
                     alt="Rocket"
+                    loading="lazy"
+                    decoding="async"
                     className="h-4 w-auto object-contain"
                   />
                 </div>
@@ -385,6 +393,8 @@ export default function Footer() {
                   <img
                     src="/assets/images/upay.png"
                     alt="Upay"
+                    loading="lazy"
+                    decoding="async"
                     className="h-4 w-auto object-contain"
                   />
                 </div>

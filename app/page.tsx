@@ -4,6 +4,9 @@ import HeroSection from '@/components/home/HeroSection';
 import AboutPreviewSection from '@/components/home/AboutPreviewSection';
 import ClassSelector from '@/components/home/ClassSelector';
 import ModelTestShowcaseSection from '@/components/home/ModelTestShowcaseSection';
+import SuccessStoriesSection from '@/components/home/SuccessStoriesSection';
+import WhyChooseUsSection from '@/components/home/WhyChooseUsSection';
+import FeaturesGrid from '@/components/home/FeaturesGrid';
 
 // Dynamically import client-only animated stats counter
 const StatsCounterSection = dynamic(
@@ -23,35 +26,29 @@ const StatsCounterSection = dynamic(
   }
 );
 
-// Below-the-fold sections dynamically imported to minimize initial JavaScript bundle & TBT on mobile
-const SuccessStoriesSection = dynamic(
-  () => import('@/components/home/SuccessStoriesSection'),
-  { ssr: true }
-);
-
-const WhyChooseUsSection = dynamic(
-  () => import('@/components/home/WhyChooseUsSection'),
-  { ssr: true }
-);
-
-const FeaturesGrid = dynamic(
-  () => import('@/components/home/FeaturesGrid'),
-  { ssr: true }
-);
-
+// Deep below-the-fold sections client-hydrated to minimize initial mobile HTML size from 215KB to ~60KB
 const HomeGallerySection = dynamic(
   () => import('@/components/home/HomeGallerySection'),
-  { ssr: true }
+  {
+    ssr: false,
+    loading: () => <div className="min-h-[200px]" />,
+  }
 );
 
 const FaqSection = dynamic(
   () => import('@/components/home/FaqSection'),
-  { ssr: true }
+  {
+    ssr: false,
+    loading: () => <div className="min-h-[200px]" />,
+  }
 );
 
 const BranchContactSection = dynamic(
   () => import('@/components/home/BranchContactSection'),
-  { ssr: true }
+  {
+    ssr: false,
+    loading: () => <div className="min-h-[200px]" />,
+  }
 );
 
 export default function HomePage() {

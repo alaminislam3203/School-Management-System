@@ -69,7 +69,7 @@ export default function Footer() {
             </div>
 
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              ৫ম থেকে ১০ম শ্রেণির শিক্ষার্থীদের জন্য নীলফামারীর নির্ভরযোগ্য
+              ৪র্থ থেকে দ্বাদশ শ্রেণির শিক্ষার্থীদের জন্য নীলফামারীর নির্ভরযোগ্য
               ডিজিটাল শিক্ষা একাডেমি। আধুনিক ডিজিটাল রেজাল্ট অনুসন্ধান,
               অধ্যায়ভিত্তিক প্রিমিয়াম শিট ও গুণগত পাঠদান।
             </p>
@@ -272,7 +272,7 @@ export default function Footer() {
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-red-400 group-hover:bg-[#C8102E]" />
-                  <span>৫ম থেকে ১০ম শ্রেণির ব্যাচসমূহ</span>
+                  <span>৪র্থ থেকে দ্বাদশ শ্রেণির ব্যাচসমূহ</span>
                 </Link>
               </li>
               <li>

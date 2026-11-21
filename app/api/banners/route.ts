@@ -58,6 +58,14 @@ async function ensureBannerTableAndSeed() {
       `DELETE FROM "HeroBanner" WHERE "imageUrl" LIKE '%.svg'`
     );
 
+    // Auto-migrate heavy default PNGs to lightweight WebP
+    await prisma.$executeRawUnsafe(
+      `UPDATE "HeroBanner" SET "imageUrl" = '/banners/banner1.webp' WHERE "imageUrl" = '/banners/banner1.png'`
+    );
+    await prisma.$executeRawUnsafe(
+      `UPDATE "HeroBanner" SET "imageUrl" = '/banners/banner2.webp' WHERE "imageUrl" = '/banners/banner2.png'`
+    );
+
     const countRows: Array<{ count: bigint | number }> =
       await prisma.$queryRawUnsafe(`SELECT COUNT(*) as count FROM "HeroBanner"`);
     const count = Number(countRows?.[0]?.count || 0);
@@ -91,17 +99,22 @@ export async function GET() {
       const rows: any[] = await prisma.$queryRawUnsafe(
         `SELECT * FROM "HeroBanner" ORDER BY "displayOrder" ASC, "createdAt" DESC`
       );
-      const banners: BannerItem[] = rows.map((r) => ({
-        id: r.id,
-        title: r.title,
-        imageUrl: r.imageUrl,
-        linkUrl: r.linkUrl || '',
-        displayOrder: Number(r.displayOrder) || 1,
-        isActive: Boolean(r.isActive),
-        createdAt: r.createdAt
-          ? new Date(r.createdAt).toISOString()
-          : new Date().toISOString(),
-      }));
+      const banners: BannerItem[] = rows.map((r) => {
+        let img = r.imageUrl || '';
+        if (img === '/banners/banner1.png') img = '/banners/banner1.webp';
+        if (img === '/banners/banner2.png') img = '/banners/banner2.webp';
+        return {
+          id: r.id,
+          title: r.title,
+          imageUrl: img,
+          linkUrl: r.linkUrl || '',
+          displayOrder: Number(r.displayOrder) || 1,
+          isActive: Boolean(r.isActive),
+          createdAt: r.createdAt
+            ? new Date(r.createdAt).toISOString()
+            : new Date().toISOString(),
+        };
+      });
       return NextResponse.json({ banners });
     } catch (err) {
       console.warn('GET /api/banners fallback:', err);
@@ -109,8 +122,14 @@ export async function GET() {
   }
 
   const local = readLocalBanners();
-  local.sort((a, b) => a.displayOrder - b.displayOrder);
-  return NextResponse.json({ banners: local });
+  const normalizedLocal = local.map((b) => {
+    let img = b.imageUrl || '';
+    if (img === '/banners/banner1.png') img = '/banners/banner1.webp';
+    if (img === '/banners/banner2.png') img = '/banners/banner2.webp';
+    return { ...b, imageUrl: img };
+  });
+  normalizedLocal.sort((a, b) => a.displayOrder - b.displayOrder);
+  return NextResponse.json({ banners: normalizedLocal });
 }
 
 export async function POST(req: Request) {

@@ -19,16 +19,6 @@ const hindSiliguri = localFont({
       style: "normal",
     },
     {
-      path: "./fonts/Hind_Siliguri/HindSiliguri-Medium.ttf",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "./fonts/Hind_Siliguri/HindSiliguri-SemiBold.ttf",
-      weight: "600",
-      style: "normal",
-    },
-    {
       path: "./fonts/Hind_Siliguri/HindSiliguri-Bold.ttf",
       weight: "700",
       style: "normal",
@@ -47,11 +37,6 @@ const exo2 = localFont({
       style: "normal",
     },
     {
-      path: "./fonts/exo_2/Exo2-SemiBold.otf",
-      weight: "600",
-      style: "normal",
-    },
-    {
       path: "./fonts/exo_2/Exo2-Bold.otf",
       weight: "700",
       style: "normal",
@@ -59,7 +44,7 @@ const exo2 = localFont({
   ],
   variable: "--font-exo2",
   display: "swap",
-  preload: true,
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -297,6 +282,25 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        {/* Preload critical mobile & desktop hero banner for immediate LCP */}
+        <link
+          rel="preload"
+          as="image"
+          type="image/webp"
+          href="/banners/banner1-mobile.webp"
+          media="(max-width: 768px)"
+          // @ts-expect-error fetchpriority in link
+          fetchpriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          type="image/webp"
+          href="/banners/banner1.webp"
+          media="(min-width: 769px)"
+          // @ts-expect-error fetchpriority in link
+          fetchpriority="high"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

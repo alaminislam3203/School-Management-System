@@ -56,8 +56,10 @@ export default function HeroSection() {
         if (data.banners && Array.isArray(data.banners)) {
           const activeList = data.banners.filter((b: BannerItem) => b.isActive);
           if (activeList.length > 0) {
-            setBanners(activeList);
-            setBannerIndex(0);
+            setBanners((prev) => {
+              if (JSON.stringify(prev) === JSON.stringify(activeList)) return prev;
+              return activeList;
+            });
           }
         }
       })

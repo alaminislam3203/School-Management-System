@@ -43,12 +43,15 @@ export interface StudentItem {
 }
 
 const CLASS_LABELS: Record<number, string> = {
+  4: "৪র্থ শ্রেণি",
   5: "৫ম শ্রেণি",
   6: "৬ষ্ঠ শ্রেণি",
   7: "৭ম শ্রেণি",
   8: "৮ম শ্রেণি",
   9: "৯ম শ্রেণি",
   10: "১০ম শ্রেণি",
+  11: "একাদশ শ্রেণি",
+  12: "দ্বাদশ শ্রেণি",
 };
 
 export default function AdminStudentsManager() {
@@ -479,7 +482,7 @@ export default function AdminStudentsManager() {
                       }
                       className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white"
                     >
-                      {[5, 6, 7, 8, 9, 10].map((cls) => (
+                      {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((cls) => (
                         <option key={cls} value={cls}>
                           {CLASS_LABELS[cls]} (Class {cls})
                         </option>
@@ -823,7 +826,7 @@ export default function AdminStudentsManager() {
               >
                 সকল শ্রেণি ({students.length})
               </button>
-              {[5, 6, 7, 8, 9, 10].map((cls) => {
+              {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((cls) => {
                 const count = students.filter(
                   (s) => Number(s.classGrade) === cls,
                 ).length;

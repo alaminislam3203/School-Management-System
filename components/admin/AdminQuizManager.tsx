@@ -1529,7 +1529,7 @@ export default function AdminQuizManager() {
       {/* ─────────────────────────────────────────────────────────────
           3. TAB SWITCHER (LIST vs ADD vs BULK)
       ───────────────────────────────────────────────────────────── */}
-      <div className="flex items-center gap-2 border-b border-slate-200 pb-3">
+      <div className="flex items-center gap-2 border-b border-slate-200 pb-3 overflow-x-auto whitespace-nowrap scrollbar-none">
         <button
           type="button"
           onClick={() => setActiveTab("list")}

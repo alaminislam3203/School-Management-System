@@ -882,32 +882,56 @@ export default function Navbar() {
                           />
                         </button>
 
-                        {/* Smooth accordion dropdown for sub-items */}
+                        {/* Smooth accordion dropdown for sub-items with 2 cards */}
                         <div
                           className={`grid transition-all duration-200 ease-in-out ${
                             mobileAboutOpen
-                              ? "grid-rows-[1fr] opacity-100 mt-1"
+                              ? "grid-rows-[1fr] opacity-100 mt-2 mb-1"
                               : "grid-rows-[0fr] opacity-0"
                           }`}
                         >
-                          <div className="overflow-hidden pl-4 space-y-1 border-l-2 border-red-200 ml-4">
-                            {link.children.map((sub) => {
-                              const subActive = pathname === sub.href;
-                              return (
-                                <Link
-                                  key={sub.href}
-                                  href={sub.href}
-                                  onClick={() => setMobileOpen(false)}
-                                  className={`block px-3.5 py-2 rounded-lg text-xs font-semibold transition-all ${
-                                    subActive
-                                      ? "bg-[#C8102E] text-white font-bold"
-                                      : "text-slate-600 hover:bg-red-50 hover:text-[#C8102E]"
-                                  }`}
-                                >
-                                  {sub.label}
-                                </Link>
-                              );
-                            })}
+                          <div className="overflow-hidden px-1">
+                            <div className="grid grid-cols-2 gap-2">
+                              <Link
+                                href="/about"
+                                onClick={() => setMobileOpen(false)}
+                                className={`p-2.5 rounded-xl border flex flex-col justify-between transition-all ${
+                                  pathname === "/about"
+                                    ? "bg-red-50 border-[#C8102E] text-[#C8102E] shadow-2xs"
+                                    : "bg-slate-50 border-slate-200 text-slate-800 hover:border-slate-300"
+                                }`}
+                              >
+                                <div className="w-7 h-7 rounded-lg bg-[#0A1E3C] text-cyan-300 flex items-center justify-center mb-1.5 shadow-2xs">
+                                  <FaBuildingColumns className="w-3.5 h-3.5" />
+                                </div>
+                                <div className="text-xs font-bold leading-tight">
+                                  শিক্ষা নোভা সম্পর্কে
+                                </div>
+                                <div className="text-[10px] text-slate-500 mt-0.5 line-clamp-1">
+                                  লক্ষ্য ও রূপকল্প
+                                </div>
+                              </Link>
+
+                              <Link
+                                href="/chairman-message"
+                                onClick={() => setMobileOpen(false)}
+                                className={`p-2.5 rounded-xl border flex flex-col justify-between transition-all ${
+                                  pathname === "/chairman-message"
+                                    ? "bg-red-50 border-[#C8102E] text-[#C8102E] shadow-2xs"
+                                    : "bg-slate-50 border-slate-200 text-slate-800 hover:border-slate-300"
+                                }`}
+                              >
+                                <div className="w-7 h-7 rounded-lg bg-[#C8102E] text-amber-200 flex items-center justify-center mb-1.5 shadow-2xs">
+                                  <FaUserTie className="w-3.5 h-3.5" />
+                                </div>
+                                <div className="text-xs font-bold leading-tight">
+                                  চেয়ারম্যানের বার্তা
+                                </div>
+                                <div className="text-[10px] text-slate-500 mt-0.5 line-clamp-1">
+                                  পরিচালকের বার্তা
+                                </div>
+                              </Link>
+                            </div>
                           </div>
                         </div>
                       </div>

@@ -59,7 +59,8 @@ export default function AdminMobileBottomNav({
   return (
     <nav
       aria-label="Admin Mobile Navigation"
-      className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 shadow-[0_-4px_25px_rgba(0,0,0,0.08)] px-2 py-1.5 pb-[max(0.4rem,env(safe-area-inset-bottom))]"
+      style={{ transform: "translateZ(0)", WebkitTransform: "translateZ(0)" }}
+      className="lg:hidden fixed bottom-0 left-0 right-0 z-[60] bg-white/98 backdrop-blur-xl border-t border-slate-200/95 shadow-[0_-8px_30px_rgba(0,0,0,0.12)] rounded-t-[22px] px-2 pt-2 pb-[calc(env(safe-area-inset-bottom)+10px)] pointer-events-auto"
     >
       <div className="grid grid-cols-5 items-center gap-1 max-w-lg mx-auto">
         {navItems.map((item) => {
@@ -71,9 +72,9 @@ export default function AdminMobileBottomNav({
               key={item.id}
               type="button"
               onClick={() => onTabChange(item.id)}
-              className={`relative flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition-all cursor-pointer ${
+              className={`relative flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition-all active:scale-95 cursor-pointer ${
                 isActive
-                  ? "text-[#C8102E] bg-red-50/90 font-black shadow-xs"
+                  ? "text-[#C8102E] bg-red-50/90 font-black shadow-xs ring-1 ring-red-200"
                   : "text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-bold"
               }`}
             >
@@ -85,7 +86,7 @@ export default function AdminMobileBottomNav({
                 />
                 {item.badge > 0 && (
                   <span
-                    className={`absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full text-[9px] font-black text-white flex items-center justify-center shadow-xs animate-pulse ${item.badgeColor}`}
+                    className={`absolute -top-1.5 -right-2.5 min-w-[17px] h-4 px-1 rounded-full text-[9px] font-black text-white flex items-center justify-center shadow-xs animate-pulse ${item.badgeColor}`}
                   >
                     {item.badge > 99 ? "99+" : item.badge}
                   </span>
@@ -105,7 +106,7 @@ export default function AdminMobileBottomNav({
         <button
           type="button"
           onClick={onOpenMenu}
-          className="relative flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-bold transition-all cursor-pointer"
+          className="relative flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-bold transition-all active:scale-95 cursor-pointer"
         >
           <div className="relative">
             <FaBars className="w-5 h-5" />

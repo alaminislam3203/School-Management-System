@@ -200,6 +200,12 @@ export function writeQuestionsToFile(filePath: string, data: any): void {
   fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf-8');
 }
 
+export function readSubjectQuestions(classGrade: number, subject: string): RawQuestion[] {
+  const fileName = getFileName(classGrade, 'subject', subject);
+  const filePath = path.join(QUESTIONS_DIR, fileName);
+  return readQuestionsFromFile(filePath, classGrade, 'subject', subject);
+}
+
 /**
  * Returns unique database key for a question bank
  */

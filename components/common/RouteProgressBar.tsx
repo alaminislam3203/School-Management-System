@@ -1,11 +1,10 @@
 "use client";
 
-import React, { useEffect, useState, useRef } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import React, { useEffect, useState, useRef, Suspense } from "react";
+import { usePathname } from "next/navigation";
 
-export default function RouteProgressBar() {
+function RouteProgressBarContent() {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
   const [progress, setProgress] = useState(0);
   const [visible, setVisible] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
@@ -18,7 +17,7 @@ export default function RouteProgressBar() {
       setProgress(0);
     }, 250);
     return () => clearTimeout(hideTimeout);
-  }, [pathname, searchParams]);
+  }, [pathname]);
 
   // Intercept click on internal links to immediately display smooth loading progress
   useEffect(() => {
@@ -84,5 +83,13 @@ export default function RouteProgressBar() {
         style={{ width: `${progress}%` }}
       />
     </div>
+  );
+}
+
+export default function RouteProgressBar() {
+  return (
+    <Suspense fallback={null}>
+      <RouteProgressBarContent />
+    </Suspense>
   );
 }

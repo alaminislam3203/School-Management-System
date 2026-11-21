@@ -323,7 +323,7 @@ export default function AdminCoachingFeesManager({ onUpdate }: AdminCoachingFees
               className="w-full bg-slate-50 border border-slate-200 focus:border-[#C8102E] rounded-xl px-3 py-2 text-xs font-bold text-slate-800 outline-none"
             >
               <option value="ALL">সকল শ্রেণি</option>
-              {[5, 6, 7, 8, 9, 10].map((c) => (
+              {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((c) => (
                 <option key={c} value={c}>
                   {toBengaliClass(c)} শ্রেণি
                 </option>

@@ -12,7 +12,7 @@ export const DEFAULT_BANNERS: BannerItem[] = [
   {
     id: 'banner-1',
     title: 'শিক্ষা নোভা একটি কোচিং সেন্টার নয়, এটি একটি আয়োজন সফল শিক্ষা পরিবার — রবিউল ইসলাম',
-    imageUrl: '/banners/banner1.png',
+    imageUrl: '/banners/banner1.webp',
     linkUrl: '/chairman-message',
     displayOrder: 1,
     isActive: true,
@@ -21,7 +21,7 @@ export const DEFAULT_BANNERS: BannerItem[] = [
   {
     id: 'banner-2',
     title: 'শিক্ষানোভা — A+ পাওয়ার সেরা প্রস্তুতি (৪র্থ থেকে দ্বাদশ শ্রেণি)',
-    imageUrl: '/banners/banner2.png',
+    imageUrl: '/banners/banner2.webp',
     linkUrl: '/pdfs',
     displayOrder: 2,
     isActive: true,

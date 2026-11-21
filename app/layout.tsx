@@ -14,11 +14,6 @@ try {
 const hindSiliguri = localFont({
   src: [
     {
-      path: "./fonts/Hind_Siliguri/HindSiliguri-Light.ttf",
-      weight: "300",
-      style: "normal",
-    },
-    {
       path: "./fonts/Hind_Siliguri/HindSiliguri-Regular.ttf",
       weight: "400",
       style: "normal",
@@ -41,33 +36,14 @@ const hindSiliguri = localFont({
   ],
   variable: "--font-hind-siliguri",
   display: "swap",
+  preload: true,
 });
 
 const exo2 = localFont({
   src: [
     {
-      path: "./fonts/exo_2/Exo2-Thin.otf",
-      weight: "100",
-      style: "normal",
-    },
-    {
-      path: "./fonts/exo_2/Exo2-ExtraLight.otf",
-      weight: "200",
-      style: "normal",
-    },
-    {
-      path: "./fonts/exo_2/Exo2-Light.otf",
-      weight: "300",
-      style: "normal",
-    },
-    {
       path: "./fonts/exo_2/Exo2-Regular.otf",
       weight: "400",
-      style: "normal",
-    },
-    {
-      path: "./fonts/exo_2/Exo2-Medium.otf",
-      weight: "500",
       style: "normal",
     },
     {
@@ -80,19 +56,10 @@ const exo2 = localFont({
       weight: "700",
       style: "normal",
     },
-    {
-      path: "./fonts/exo_2/Exo2-ExtraBold.otf",
-      weight: "800",
-      style: "normal",
-    },
-    {
-      path: "./fonts/exo_2/Exo2-Black.otf",
-      weight: "900",
-      style: "normal",
-    },
   ],
   variable: "--font-exo2",
   display: "swap",
+  preload: true,
 });
 
 export const metadata: Metadata = {

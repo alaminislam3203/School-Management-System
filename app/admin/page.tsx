@@ -685,7 +685,7 @@ export default function AdminPage() {
                 {activeTab === "students" &&
                   "শিক্ষার্থী ভর্তি, তালিকা ও হাজিরা ব্যবস্থাপনা"}
                 {activeTab === "subjects" &&
-                  "শ্রেণি ৫-১০ বিষয় ও NCTB পাঠ্যবই ম্যানেজমেন্ট"}
+                  "শ্রেণি ৪-১২ বিষয় ও NCTB পাঠ্যবই ম্যানেজমেন্ট"}
                 {activeTab === "attendance" &&
                   "রোল উপস্থিতি ও প্রতিদিনের হাজিরা গ্রহণ"}
                 {activeTab === "sms" &&

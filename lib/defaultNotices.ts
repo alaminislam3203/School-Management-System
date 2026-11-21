@@ -86,7 +86,7 @@ export const DEFAULT_NOTICES: NoticeItem[] = [
     date: '২৮ অক্টোবর, ২০২৬',
     category: 'exam',
     categoryLabel: 'পরীক্ষা ও ফলাফল',
-    targetClass: '৫ম - ১০ম শ্রেণি',
+    targetClass: '৪র্থ - দ্বাদশ শ্রেণি',
     isPinned: false,
     summary:
       'সাপ্তাহিক পরীক্ষায় প্রতিটি শ্রেণিতে ১ম, ২য় ও ৩য় স্থান অধিকারী কৃতি শিক্ষার্থীদের মাঝে বিশেষ শিক্ষাবৃত্তি ও ক্রেস্ট প্রদান।',

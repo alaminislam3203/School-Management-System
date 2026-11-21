@@ -95,7 +95,7 @@ const INSTANT_SITE_INDEX = [
     id: "page-quiz",
     title: "অনলাইন কুইজ ও মডেল টেস্ট (MCQ Model Test)",
     subtitle:
-      "৫ম-১০ম শ্রেণির ফ্রি ও প্রিমিয়াম মডেল টেস্ট, ইনস্ট্যান্ট রেজাল্ট ও লিডারবোর্ড",
+      "৪র্থ-দ্বাদশ শ্রেণির ফ্রি ও প্রিমিয়াম মডেল টেস্ট, ইনস্ট্যান্ট রেজাল্ট ও লিডারবোর্ড",
     categoryLabel: "মডেল টেস্ট",
     href: "/quiz",
     badge: "MCQ Test",
@@ -131,6 +131,14 @@ const INSTANT_SITE_INDEX = [
     categoryLabel: "ভিডিও ক্লাস",
     href: "/videos",
     keywords: "video youtube class ভিডিও ক্লাস লেকচার ইউটিউব সমাধান",
+  },
+  {
+    id: "cls-4",
+    title: "৪র্থ শ্রেণি — হাজিরা, শিট ও রেজাল্ট",
+    subtitle: "৪র্থ শ্রেণির সকল হ্যান্ডনোট, উপস্থিতি ও ফলাফল",
+    categoryLabel: "৪র্থ শ্রেণি",
+    href: "/pdfs",
+    keywords: "4 class 4 ৪ ৪র্থ শ্রেণি প্রাথমিক গণিত বিজ্ঞান ইংরেজি",
   },
   {
     id: "cls-5",
@@ -179,6 +187,22 @@ const INSTANT_SITE_INDEX = [
     categoryLabel: "১০ম শ্রেণি",
     href: "/pdfs",
     keywords: "10 class 10 ssc ১০ ১০ম শ্রেণি এসএসসি সাজেশন মডেল টেস্ট",
+  },
+  {
+    id: "cls-11",
+    title: "একাদশ শ্রেণি (Class 11 / HSC 1st) — হ্যান্ডনোট ও মডেল টেস্ট",
+    subtitle: "একাদশ শ্রেণির বিজ্ঞান, মানবিক ও বাণিজ্য বিভাগের শিট ও কুইজ",
+    categoryLabel: "একাদশ শ্রেণি",
+    href: "/pdfs",
+    keywords: "11 class 11 hsc ১১ একাদশ শ্রেণি পদার্থ রসায়ন জীববিজ্ঞান উচ্চতর গণিত",
+  },
+  {
+    id: "cls-12",
+    title: "দ্বাদশ শ্রেণি (Class 12 / HSC 2nd) — স্পেশাল সাজেশন ও টেস্ট",
+    subtitle: "দ্বাদশ শ্রেণি ও এইচএসসি বোর্ড পরীক্ষার পূর্ণাঙ্গ প্রস্তুতি ও শিট",
+    categoryLabel: "দ্বাদশ শ্রেণি",
+    href: "/pdfs",
+    keywords: "12 class 12 hsc ১২ দ্বাদশ শ্রেণি এইচএসসি সাজেশন মডেল টেস্ট",
   },
   {
     id: "page-account",

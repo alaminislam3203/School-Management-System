@@ -119,10 +119,11 @@ export default function MobileBottomNav() {
               {/* 1. হোম (Home) Slot */}
               <Link
                 href="/"
+                aria-label="হোম পেইজ"
                 className={`flex flex-col items-center justify-center py-1 group transition-all duration-150 ${
                   isHomeActive
                     ? "text-[#C8102E]"
-                    : "text-slate-500 hover:text-slate-800"
+                    : "text-slate-600 hover:text-slate-900"
                 }`}
               >
                 <div
@@ -131,14 +132,14 @@ export default function MobileBottomNav() {
                   }`}
                 >
                   <FaHouse
-                    className={`w-5 h-5 ${isHomeActive ? "text-[#C8102E]" : "text-slate-500"}`}
+                    className={`w-5 h-5 ${isHomeActive ? "text-[#C8102E]" : "text-slate-600"}`}
                   />
                 </div>
                 <span
                   className={`text-[11px] tracking-tight mt-0.5 leading-tight ${
                     isHomeActive
                       ? "font-black text-[#C8102E]"
-                      : "font-medium text-slate-500"
+                      : "font-semibold text-slate-600"
                   }`}
                 >
                   হোম
@@ -185,10 +186,11 @@ export default function MobileBottomNav() {
               {/* 4. মডেল টেস্ট (Model Test / Quiz) Slot */}
               <Link
                 href="/quiz"
+                aria-label="অনলাইন কুইজ ও মডেল টেস্ট"
                 className={`flex flex-col items-center justify-center py-1 group transition-all duration-150 ${
                   isQuizActive
                     ? "text-[#C8102E]"
-                    : "text-slate-500 hover:text-slate-800"
+                    : "text-slate-600 hover:text-slate-900"
                 }`}
               >
                 <div
@@ -200,7 +202,7 @@ export default function MobileBottomNav() {
                     className={`w-5 h-5 ${
                       isQuizActive
                         ? "text-[#C8102E]"
-                        : "text-slate-500 group-hover:text-[#C8102E]"
+                        : "text-slate-600 group-hover:text-[#C8102E]"
                     }`}
                   />
                 </div>
@@ -208,7 +210,7 @@ export default function MobileBottomNav() {
                   className={`text-[11px] tracking-tight mt-0.5 leading-tight ${
                     isQuizActive
                       ? "font-black text-[#C8102E]"
-                      : "font-medium text-slate-500"
+                      : "font-semibold text-slate-600"
                   }`}
                 >
                   মডেল টেস্ট
@@ -270,10 +272,11 @@ export default function MobileBottomNav() {
               ) : (
                 <Link
                   href="/login"
+                  aria-label="লগইন বা একাউন্ট পেইজ"
                   className={`flex flex-col items-center justify-center py-1 group transition-all duration-150 ${
                     isProfileActive
                       ? "text-[#C8102E]"
-                      : "text-slate-500 hover:text-slate-800"
+                      : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   <div

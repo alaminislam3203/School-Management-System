@@ -88,6 +88,7 @@ export default function Footer() {
                 href="https://www.facebook.com/share/1EkYbRrB6A"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="শিক্ষা নোভা একাডেমি ফেসবুক পেইজ"
                 className="w-9 h-9 rounded-xl bg-blue-50 hover:bg-[#1877F2] text-[#1877F2] hover:text-white flex items-center justify-center transition border border-blue-100 shadow-2xs"
                 title="Facebook"
               >
@@ -97,6 +98,7 @@ export default function Footer() {
                 href="https://youtube.com/@shikkhanova"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="শিক্ষা নোভা একাডেমি ইউটিউব চ্যানেল"
                 className="w-9 h-9 rounded-xl bg-red-50 hover:bg-[#FF0000] text-[#FF0000] hover:text-white flex items-center justify-center transition border border-red-100 shadow-2xs"
                 title="YouTube"
               >
@@ -106,6 +108,7 @@ export default function Footer() {
                 href="https://www.instagram.com/shikkhanova?exln=ZzV0dGhqcXB5Z2k0"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="শিক্ষা নোভা একাডেমি ইনস্টাগ্রাম প্রোফাইল"
                 className="w-9 h-9 rounded-xl bg-pink-50 hover:bg-gradient-to-tr hover:from-amber-500 hover:via-rose-500 hover:to-purple-600 text-[#E4405F] hover:text-white flex items-center justify-center transition border border-pink-100 shadow-2xs"
                 title="Instagram"
               >
@@ -115,6 +118,7 @@ export default function Footer() {
                 href="https://vm.tiktok.com/ZS9f9Ak2Boe4a-bEHFm/"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="শিক্ষা নোভা একাডেমি টিকটক একাউন্ট"
                 className="w-9 h-9 rounded-xl bg-slate-100 hover:bg-black text-slate-800 hover:text-white flex items-center justify-center transition border border-slate-200 shadow-2xs"
                 title="TikTok"
               >
@@ -124,6 +128,7 @@ export default function Footer() {
                 href="https://wa.me/8801712592519"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="শিক্ষা নোভা একাডেমি হোয়াটসঅ্যাপ চ্যাট"
                 className="w-9 h-9 rounded-xl bg-emerald-50 hover:bg-[#25D366] text-emerald-600 hover:text-white flex items-center justify-center transition border border-emerald-100 shadow-2xs"
                 title="WhatsApp"
               >
@@ -131,6 +136,7 @@ export default function Footer() {
               </a>
               <a
                 href="tel:01712592519"
+                aria-label="হেল্পলাইন নম্বরে সরাসরি কল করুন ০১৭১২৫৯২৫১৯"
                 onClick={() => {
                   navigator.clipboard?.writeText("01712592519");
                   toast.success("হেল্পলাইন নম্বর (01712592519) কপি হয়েছে!");
@@ -387,17 +393,18 @@ export default function Footer() {
 
             {/* Subscribe Form */}
             <form onSubmit={handleSubscribe} className="space-y-2 pt-1">
-              <p className="text-xs text-slate-500 leading-snug">
+              <p className="text-xs text-slate-600 leading-snug">
                 নতুন শিট, ফলাফল ও নোটিশ সরাসরি পেতে যুক্ত হোন:
               </p>
               <div className="flex items-center gap-1.5">
                 <input
                   type="text"
                   required
+                  aria-label="মোবাইল বা ইমেইল ঠিকানা লিখুন"
                   placeholder="মোবাইল বা ইমেইল লিখুন"
                   value={contactInput}
                   onChange={(e) => setContactInput(e.target.value)}
-                  className="flex-1 bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#C8102E] focus:ring-2 focus:ring-[#C8102E]/10 transition shadow-2xs"
+                  className="flex-1 bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800 placeholder-slate-500 focus:outline-none focus:border-[#C8102E] focus:ring-2 focus:ring-[#C8102E]/10 transition shadow-2xs"
                 />
                 <button
                   type="submit"
@@ -409,7 +416,7 @@ export default function Footer() {
               </div>
 
               {subscribed && (
-                <div className="flex items-center gap-1.5 text-xs text-emerald-600 font-bold animate-in fade-in">
+                <div className="flex items-center gap-1.5 text-xs text-emerald-700 font-bold animate-in fade-in">
                   <FaCircleCheck className="w-3.5 h-3.5" />
                   <span>ধন্যবাদ! আমরা আপনাকে দ্রুত আপডেট পাঠাব।</span>
                 </div>
@@ -419,7 +426,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright & Slogan Bar */}
-        <div className="pt-8 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+        <div className="pt-8 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-600">
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
             <div>
               © {new Date().getFullYear()}{" "}
@@ -428,9 +435,10 @@ export default function Footer() {
               </strong>{" "}
               একাডেমি — সর্বস্বত্ব সংরক্ষিত।
             </div>
-            <div className="flex items-center gap-2.5 text-[11px] text-slate-400">
+            <div className="flex items-center gap-2.5 text-[11px] text-slate-600">
               <Link
                 href="/privacy-policy"
+                aria-label="প্রাইভেসি পলিসি পেইজ"
                 className="hover:text-[#C8102E] transition-colors"
               >
                 প্রাইভেসি পলিসি
@@ -438,6 +446,7 @@ export default function Footer() {
               <span>•</span>
               <Link
                 href="/terms-and-conditions"
+                aria-label="শর্তাবলী ও নিয়মাবলী পেইজ"
                 className="hover:text-[#C8102E] transition-colors"
               >
                 শর্তাবলী ও নিয়মাবলী

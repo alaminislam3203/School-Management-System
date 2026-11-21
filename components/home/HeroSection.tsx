@@ -32,38 +32,40 @@ export default function HeroSection() {
   const touchStartXRef = useRef<number | null>(null);
 
   useEffect(() => {
-    // Load Pinned Notices
-    fetch('/api/notices', { cache: 'no-store' })
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.notices && Array.isArray(data.notices) && data.notices.length > 0) {
-          const all: NoticeItem[] = data.notices;
-          const pinned = all.filter((n) => Boolean(n.isPinned));
-          const unpinned = all.filter((n) => !n.isPinned);
-          const topThree = [...pinned, ...unpinned].slice(0, 3);
-          if (topThree.length > 0) {
-            setPinnedNotices(topThree);
-            setNoticeIndex(0);
+    // Non-blocking background sync after initial page paint and hydration
+    const timer = setTimeout(() => {
+      fetch('/api/notices')
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.notices && Array.isArray(data.notices) && data.notices.length > 0) {
+            const all: NoticeItem[] = data.notices;
+            const pinned = all.filter((n) => Boolean(n.isPinned));
+            const unpinned = all.filter((n) => !n.isPinned);
+            const topThree = [...pinned, ...unpinned].slice(0, 3);
+            if (topThree.length > 0) {
+              setPinnedNotices(topThree);
+            }
           }
-        }
-      })
-      .catch(() => {});
+        })
+        .catch(() => {});
 
-    // Load Active Hero Banners
-    fetch('/api/banners', { cache: 'no-store' })
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.banners && Array.isArray(data.banners)) {
-          const activeList = data.banners.filter((b: BannerItem) => b.isActive);
-          if (activeList.length > 0) {
-            setBanners((prev) => {
-              if (JSON.stringify(prev) === JSON.stringify(activeList)) return prev;
-              return activeList;
-            });
+      fetch('/api/banners')
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.banners && Array.isArray(data.banners)) {
+            const activeList = data.banners.filter((b: BannerItem) => b.isActive);
+            if (activeList.length > 0) {
+              setBanners((prev) => {
+                if (JSON.stringify(prev) === JSON.stringify(activeList)) return prev;
+                return activeList;
+              });
+            }
           }
-        }
-      })
-      .catch(() => {});
+        })
+        .catch(() => {});
+    }, 1500);
+
+    return () => clearTimeout(timer);
   }, []);
 
   // --- Notice Vertical Swipe-Up Logic ---
@@ -73,11 +75,14 @@ export default function HeroSection() {
 
   useEffect(() => {
     if (totalNotices <= 1 || noticePaused) return;
-    const timer = setInterval(() => {
-      setNoticeTransitioning(true);
-      setNoticeIndex((prev) => prev + 1);
-    }, 3500);
-    return () => clearInterval(timer);
+    const initialDelay = setTimeout(() => {
+      const timer = setInterval(() => {
+        setNoticeTransitioning(true);
+        setNoticeIndex((prev) => prev + 1);
+      }, 3500);
+      return () => clearInterval(timer);
+    }, 1000);
+    return () => clearTimeout(initialDelay);
   }, [totalNotices, noticePaused]);
 
   useEffect(() => {
@@ -209,7 +214,7 @@ export default function HeroSection() {
                 </Link>
 
                 {notice.date && (
-                  <span className="hidden lg:inline-block text-[11px] font-semibold text-slate-400 bg-slate-50 px-2.5 py-0.5 rounded-md border border-slate-200/70 shrink-0">
+                  <span className="hidden lg:inline-block text-[11px] font-semibold text-slate-600 bg-slate-50 px-2.5 py-0.5 rounded-md border border-slate-200/70 shrink-0">
                     {notice.date}
                   </span>
                 )}
@@ -245,6 +250,7 @@ export default function HeroSection() {
               <button
                 type="button"
                 onClick={handlePrevNotice}
+                aria-label="পূর্ববর্তী নোটিশ"
                 title="পূর্ববর্তী নোটিশ"
                 className="w-5 h-4 rounded bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-[#C8102E] flex items-center justify-center transition"
               >
@@ -253,6 +259,7 @@ export default function HeroSection() {
               <button
                 type="button"
                 onClick={handleNextNotice}
+                aria-label="পরবর্তী নোটিশ"
                 title="পরবর্তী নোটিশ"
                 className="w-5 h-4 rounded bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-[#C8102E] flex items-center justify-center transition"
               >
@@ -263,6 +270,7 @@ export default function HeroSection() {
 
           <Link
             href="/notices"
+            aria-label="সকল নোটিশ দেখুন"
             className="inline-flex items-center gap-1 text-xs font-bold text-[#C8102E] hover:text-white bg-red-50 hover:bg-[#C8102E] px-2.5 sm:px-3 py-1.5 rounded-xl border border-red-200/70 transition shrink-0"
           >
             <span className="hidden sm:inline">সকল নোটিশ</span>

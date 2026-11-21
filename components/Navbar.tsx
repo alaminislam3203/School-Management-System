@@ -692,6 +692,7 @@ export default function Navbar() {
                     <CiSearch className="text-slate-400 group-focus-within:text-[#0F2C59] text-base pointer-events-none transition-colors shrink-0" />
                     <input
                       type="text"
+                      aria-label="নোট, রেজাল্ট, ক্লাস খুঁজুন"
                       value={searchQuery}
                       onFocus={() => {
                         setSearchOpen(true);
@@ -708,6 +709,7 @@ export default function Navbar() {
                     {searchQuery && (
                       <button
                         type="button"
+                        aria-label="সার্চ টেক্সট ক্লিয়ার করুন"
                         onClick={() => {
                           setSearchQuery("");
                           setSearchOpen(false);
@@ -858,6 +860,7 @@ export default function Navbar() {
               {/* Mobile Menu Toggle */}
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
+                aria-label={mobileOpen ? "মেন্যু বন্ধ করুন" : "মেন্যু খুলুন"}
                 className="lg:hidden p-2 text-slate-700 hover:bg-slate-100 rounded-xl transition"
               >
                 {mobileOpen ? (
@@ -1125,6 +1128,7 @@ export default function Navbar() {
                     <input
                       ref={mobileSearchInputRef}
                       type="search"
+                      aria-label="মোবাইল সার্চ: ক্লাস, বিষয়, শিট, রেজাল্ট খুঁজুন"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="ক্লাস, বিষয়, শিট, রেজাল্ট খুঁজুন..."
@@ -1142,6 +1146,7 @@ export default function Navbar() {
                     ) : (
                       <button
                         type="button"
+                        aria-label="সার্চ বন্ধ করুন"
                         onClick={() => setMobileSearchOpen(false)}
                         className="p-1 text-slate-400 hover:text-[#C8102E] rounded-full transition-colors"
                         aria-label="সার্চ বন্ধ করুন"

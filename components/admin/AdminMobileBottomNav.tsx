@@ -4,8 +4,8 @@ import React from "react";
 import { AdminTab } from "@/components/admin/AdminSidebar";
 import {
   FaChartPie,
-  FaFilePdf,
-  FaGraduationCap,
+  FaUserCheck,
+  FaUsers,
   FaBars,
 } from "react-icons/fa6";
 import { TbCashBanknote } from "react-icons/tb";
@@ -25,6 +25,9 @@ export default function AdminMobileBottomNav({
   pendingPurchasesCount,
   feePendingCount,
 }: AdminMobileBottomNavProps) {
+  const totalPending = pendingPurchasesCount + feePendingCount;
+
+  // 4 high-frequency mobile admin actions + 1 menu drawer trigger
   const navItems = [
     {
       id: "dashboard" as AdminTab,
@@ -34,23 +37,25 @@ export default function AdminMobileBottomNav({
       badgeColor: "bg-red-500",
     },
     {
+      id: "attendance" as AdminTab,
+      label: "হাজিরা",
+      icon: FaUserCheck,
+      badge: 0,
+      badgeColor: "bg-emerald-500",
+    },
+    {
       id: "purchases" as AdminTab,
-      label: "শিট পেমেন্ট",
-      icon: FaFilePdf,
-      badge: pendingPurchasesCount,
-      badgeColor: "bg-[#C8102E]",
-    },
-    {
-      id: "coachingFees" as AdminTab,
-      label: "কোচিং ফি",
+      label: "পেমেন্ট",
       icon: TbCashBanknote,
-      badge: feePendingCount,
-      badgeColor: "bg-amber-500",
+      badge: totalPending,
+      badgeColor: "bg-[#C8102E]",
+      // Highlight if either purchases or coachingFees is active
+      isCurrentActive: activeTab === "purchases" || activeTab === "coachingFees",
     },
     {
-      id: "mcqQuiz" as AdminTab,
-      label: "কুইজ ও MCQ",
-      icon: FaGraduationCap,
+      id: "students" as AdminTab,
+      label: "শিক্ষার্থী",
+      icon: FaUsers,
       badge: 0,
       badgeColor: "bg-blue-500",
     },
@@ -67,7 +72,7 @@ export default function AdminMobileBottomNav({
           <div className="grid grid-cols-5 items-center gap-1 text-center">
             {navItems.map((item) => {
               const Icon = item.icon;
-              const isActive = activeTab === item.id;
+              const isActive = item.isCurrentActive !== undefined ? item.isCurrentActive : activeTab === item.id;
 
               return (
                 <button
@@ -83,7 +88,7 @@ export default function AdminMobileBottomNav({
                   <div className="relative">
                     <Icon
                       className={`w-5 h-5 transition-transform ${
-                        isActive ? "scale-110" : ""
+                        isActive ? "scale-110 text-[#C8102E]" : ""
                       }`}
                     />
                     {item.badge > 0 && (
@@ -112,6 +117,9 @@ export default function AdminMobileBottomNav({
             >
               <div className="relative">
                 <FaBars className="w-5 h-5" />
+                {totalPending > 0 && activeTab !== "purchases" && activeTab !== "coachingFees" && (
+                  <span className="absolute -top-1 -right-2 w-2 h-2 rounded-full bg-[#C8102E] animate-pulse" />
+                )}
               </div>
               <span className="text-[10px] mt-1 truncate max-w-full leading-none">
                 সব মেন্যু

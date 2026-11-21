@@ -66,8 +66,10 @@ interface AdminSidebarProps {
 interface MenuItem {
   id: AdminTab;
   label: string;
+  shortLabel: string;
   sublabel: string;
   icon: any;
+  colorClass: string;
   badge?: string;
   isAlertBadge?: boolean;
 }
@@ -107,101 +109,130 @@ export default function AdminSidebar({
     {
       id: 'dashboard',
       label: 'ড্যাশবোর্ড ওভারভিউ',
+      shortLabel: 'ড্যাশবোর্ড',
       sublabel: 'লাইভ পরিসংখ্যান ও রিপোর্ট',
       icon: FaChartPie,
+      colorClass: 'text-indigo-600 bg-indigo-50 border-indigo-200',
     },
     {
-      id: 'banners',
-      label: 'হিরো ব্যানার স্লাইডার',
-      sublabel: 'হোমপেজ ব্যানার আপলোড ও ম্যানেজ',
-      icon: FaImages,
+      id: 'attendance',
+      label: 'রোল উপস্থিতি (Attendance)',
+      shortLabel: 'হাজিরা শিট',
+      sublabel: 'শ্রেণি ৪-১২ প্রতিদিনের হাজিরা',
+      icon: FaUserCheck,
+      colorClass: 'text-emerald-600 bg-emerald-50 border-emerald-200',
     },
     {
-      id: 'achievers',
-      label: 'আমাদের সাফল্য গাঁথা',
-      sublabel: '৬ষ্ঠ-১০ম কৃতী শিক্ষার্থী ম্যানেজ',
-      icon: FaAward,
+      id: 'students',
+      label: 'শিক্ষার্থী ম্যানেজ ও ভর্তি',
+      shortLabel: 'শিক্ষার্থী',
+      sublabel: 'নতুন শিক্ষার্থী যোগ ও তালিকা',
+      icon: FaUsers,
+      colorClass: 'text-blue-600 bg-blue-50 border-blue-200',
     },
     {
       id: 'purchases',
       label: 'শিট পেমেন্ট (TrxID)',
+      shortLabel: 'শিট পেমেন্ট',
       sublabel: 'PDF কেনার বিকাশ ও নগদ অনুমোদন',
       icon: TbCashBanknote,
-      badge: pendingCount > 0 ? `${pendingCount}টি নতুন` : undefined,
+      colorClass: 'text-rose-600 bg-rose-50 border-rose-200',
+      badge: pendingCount > 0 ? `${pendingCount}` : undefined,
       isAlertBadge: true,
     },
     {
       id: 'coachingFees',
       label: 'কোচিং মাসিক ফি (৳১২০০)',
+      shortLabel: 'কোচিং ফি',
       sublabel: 'অনলাইন ফি ভেরিফিকেশন ও রসিদ',
       icon: TbCashBanknote,
-      badge: feePendingCount && feePendingCount > 0 ? `${feePendingCount}টি বাকি` : '৳১২০০',
+      colorClass: 'text-amber-600 bg-amber-50 border-amber-200',
+      badge: feePendingCount && feePendingCount > 0 ? `${feePendingCount}` : undefined,
       isAlertBadge: feePendingCount !== undefined && feePendingCount > 0,
     },
     {
       id: 'addPdf',
       label: 'পিডিএফ শিট ও কার্ড ম্যানেজ',
+      shortLabel: 'PDF শিট',
       sublabel: 'PDF আপলোড, এডিট ও ডিলিট',
       icon: FaFilePdf,
-      badge: pdfCount !== undefined && pdfCount > 0 ? `${pdfCount}টি` : undefined,
+      colorClass: 'text-sky-600 bg-sky-50 border-sky-200',
+      badge: pdfCount !== undefined && pdfCount > 0 ? `${pdfCount}` : undefined,
     },
     {
       id: 'mcqQuiz',
       label: 'অনলাইন কুইজ ও MCQ',
+      shortLabel: 'কুইজ ও MCQ',
       sublabel: 'মডেল টেস্ট প্রশ্ন যোগ ও ম্যানেজ',
       icon: FaBookOpen,
+      colorClass: 'text-purple-600 bg-purple-50 border-purple-200',
       badge: 'MCQ',
     },
     {
       id: 'addResult',
       label: 'কোচিং রেজাল্ট আপলোড',
+      shortLabel: 'রেজাল্ট',
       sublabel: 'পরীক্ষার মার্কশিট তৈরি',
       icon: FaAward,
-    },
-    {
-      id: 'students',
-      label: 'শিক্ষার্থী ম্যানেজ ও ভর্তি',
-      sublabel: 'নতুন শিক্ষার্থী যোগ ও তালিকা',
-      icon: FaUsers,
-    },
-    {
-      id: 'subjects',
-      label: 'বিষয় ও NCTB বই (৫ম-১০ম)',
-      sublabel: 'শ্রেণিভিত্তিক বিষয় ও বোর্ড বই',
-      icon: FaBookOpen,
-      badge: 'NCTB',
-    },
-    {
-      id: 'attendance',
-      label: 'রোল উপস্থিতি (Attendance)',
-      sublabel: 'শ্রেণি ৪-১২ হাজিরা গ্রহণ',
-      icon: FaUserCheck,
+      colorClass: 'text-teal-600 bg-teal-50 border-teal-200',
     },
     {
       id: 'sms',
       label: 'এসএমএস সেন্টার (BulkSMS)',
+      shortLabel: 'এসএমএস',
       sublabel: 'হাজিরা, রেজাল্ট ও ফি নোটিফিকেশন',
       icon: FaCommentSms,
+      colorClass: 'text-orange-600 bg-orange-50 border-orange-200',
       badge: 'SMS',
     },
     {
-      id: 'gallery',
-      label: 'ফটো গ্যালারি ম্যানেজ',
-      sublabel: 'ছবি আপলোড, এডিট ও ডিলিট',
-      icon: FaImages,
-      badge: 'Photos',
+      id: 'subjects',
+      label: 'বিষয় ও NCTB বই (৪র্থ-১২শ)',
+      shortLabel: 'বই ও বিষয়',
+      sublabel: 'শ্রেণিভিত্তিক বিষয় ও বোর্ড বই',
+      icon: FaBookOpen,
+      colorClass: 'text-cyan-600 bg-cyan-50 border-cyan-200',
+      badge: 'NCTB',
     },
     {
       id: 'notices',
       label: 'নোটিশ বোর্ড ম্যানেজ',
+      shortLabel: 'নোটিশ বোর্ড',
       sublabel: 'নোটিশ প্রকাশ, এডিট ও ডিলিট',
       icon: FaBell,
+      colorClass: 'text-amber-600 bg-amber-50 border-amber-200',
+    },
+    {
+      id: 'gallery',
+      label: 'ফটো গ্যালারি ম্যানেজ',
+      shortLabel: 'গ্যালারি',
+      sublabel: 'ছবি আপলোড, এডিট ও ডিলিট',
+      icon: FaImages,
+      colorClass: 'text-pink-600 bg-pink-50 border-pink-200',
+    },
+    {
+      id: 'banners',
+      label: 'হিরো ব্যানার স্লাইডার',
+      shortLabel: 'ব্যানার',
+      sublabel: 'হোমপেজ ব্যানার আপলোড ও ম্যানেজ',
+      icon: FaImages,
+      colorClass: 'text-violet-600 bg-violet-50 border-violet-200',
+    },
+    {
+      id: 'achievers',
+      label: 'আমাদের সাফল্য গাঁথা',
+      shortLabel: 'সাফল্য গাঁথা',
+      sublabel: '৬ষ্ঠ-১০ম কৃতী শিক্ষার্থী ম্যানেজ',
+      icon: FaAward,
+      colorClass: 'text-yellow-600 bg-yellow-50 border-yellow-200',
     },
     {
       id: 'settings',
       label: 'প্রোফাইল ও সেন্টার সেটিংস',
+      shortLabel: 'সেটিংস',
       sublabel: 'অ্যাডমিন ফটো ও তথ্য পরিবর্তন',
       icon: FaGear,
+      colorClass: 'text-slate-600 bg-slate-100 border-slate-200',
     },
   ];
 
@@ -211,30 +242,180 @@ export default function AdminSidebar({
       {isOpen && (
         <div
           onClick={onClose}
-          className="fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-sm lg:hidden transition-opacity"
+          className="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs lg:hidden transition-opacity"
         />
       )}
 
-      {/* Light Mode Collapsible & Sticky Sidebar Container */}
-      <aside
+      {/* =========================================================================
+          MOBILE DRAWER (App-Style Grid Drawer for < lg screens)
+          ========================================================================= */}
+      <div
         suppressHydrationWarning
-        className={`fixed top-0 bottom-0 left-0 z-50 w-72 ${
-          isCollapsed ? 'lg:w-20 lg:px-3 lg:py-5' : 'lg:w-72 lg:p-5'
-        } p-5 bg-white text-slate-800 flex flex-col justify-between border-r border-slate-200/90 shadow-xl lg:shadow-xs transition-all duration-300 lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:max-h-screen lg:overflow-y-auto lg:overflow-x-hidden lg:self-start lg:z-30 shrink-0 ${
+        className={`fixed inset-y-0 left-0 z-50 w-[88vw] max-w-sm bg-white text-slate-800 flex flex-col justify-between border-r border-slate-200 shadow-2xl transition-transform duration-300 ease-out lg:hidden ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
+        {/* Drawer Header */}
+        <div className="p-4 border-b border-slate-100 flex items-center justify-between shrink-0 bg-slate-50/70">
+          <div className="flex items-center gap-2">
+            <Logo size="xs" clickable={true} />
+            <div>
+              <p className="text-xs font-black text-slate-900 leading-tight">অ্যাডমিন কনসোল</p>
+              <p className="text-[10px] text-slate-500 font-bold">শিক্ষা নোভা একাডেমি</p>
+            </div>
+          </div>
+          <button
+            onClick={onClose}
+            className="p-2 text-slate-400 hover:text-slate-700 rounded-xl hover:bg-slate-200/70 transition"
+            title="মেন্যু বন্ধ করুন"
+          >
+            <FaXmark className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Scrollable Center: Profile Summary + 3-Column App Grid */}
+        <div className="flex-1 overflow-y-auto p-3.5 space-y-4">
+          {/* Mini Admin Profile Card */}
+          <div className="bg-gradient-to-r from-blue-50/80 via-slate-50 to-indigo-50/50 border border-slate-200/80 rounded-2xl p-2.5 flex items-center gap-2.5">
+            <div className="relative shrink-0">
+              <div
+                onClick={() => {
+                  setActiveTab('settings');
+                  onClose();
+                }}
+                className="w-10 h-10 rounded-xl overflow-hidden border-2 border-brand-600 bg-brand-50 flex items-center justify-center cursor-pointer shadow-xs"
+              >
+                {displayImage ? (
+                  <img src={displayImage} alt={displayName} className="w-full h-full object-cover" />
+                ) : (
+                  <span className="font-black text-xs text-brand-700">
+                    {displayName.charAt(0) || 'A'}
+                  </span>
+                )}
+              </div>
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                <p className="text-xs font-black text-slate-800 truncate">{displayName}</p>
+              </div>
+              <p className="text-[10px] text-slate-500 truncate">{displayEmail}</p>
+            </div>
+          </div>
+
+          {/* Section Heading */}
+          <div>
+            <div className="flex items-center justify-between mb-2 px-1">
+              <span className="text-[11px] uppercase font-black text-slate-400 tracking-wider">
+                সব মেন্যু ও ফিচার
+              </span>
+              <span className="text-[10px] font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full">
+                {menuItems.length}টি টুল
+              </span>
+            </div>
+
+            {/* Modern 3-Column App Icon Grid */}
+            <div className="grid grid-cols-3 gap-2">
+              {menuItems.map((item) => {
+                const Icon = item.icon;
+                const active = activeTab === item.id;
+
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveTab(item.id);
+                      onClose();
+                    }}
+                    className={`relative flex flex-col items-center justify-center p-2.5 rounded-2xl transition-all active:scale-95 text-center cursor-pointer border ${
+                      active
+                        ? 'bg-gradient-to-b from-brand-700 to-brand-800 text-white shadow-md border-brand-600 ring-2 ring-brand-300'
+                        : 'bg-slate-50/80 hover:bg-slate-100/90 text-slate-700 border-slate-200/70 hover:border-slate-300'
+                    }`}
+                  >
+                    {/* Badge */}
+                    {item.badge && (
+                      <span
+                        className={`absolute top-1.5 right-1.5 min-w-[16px] h-4 px-1 rounded-full text-[9px] font-black flex items-center justify-center shadow-xs ${
+                          item.isAlertBadge
+                            ? 'bg-rose-500 text-white animate-pulse'
+                            : active
+                            ? 'bg-white/25 text-white'
+                            : 'bg-brand-100 text-brand-800'
+                        }`}
+                      >
+                        {item.badge}
+                      </span>
+                    )}
+
+                    {/* Icon Container */}
+                    <div
+                      className={`w-10 h-10 rounded-xl flex items-center justify-center text-base mb-1.5 transition ${
+                        active
+                          ? 'bg-white/20 text-white shadow-inner'
+                          : 'bg-white text-slate-700 border border-slate-200 shadow-2xs'
+                      }`}
+                    >
+                      <Icon className="w-5 h-5" />
+                    </div>
+
+                    {/* Label */}
+                    <span
+                      className={`text-[11px] font-bold leading-tight max-w-full truncate ${
+                        active ? 'text-white' : 'text-slate-800'
+                      }`}
+                    >
+                      {item.shortLabel}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Drawer Footer Actions */}
+        <div className="p-3 border-t border-slate-100 bg-slate-50/70 grid grid-cols-2 gap-2 shrink-0">
+          <Link
+            href="/"
+            onClick={onClose}
+            className="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-slate-700 font-bold py-2 px-3 rounded-xl text-xs transition border border-slate-200/80 shadow-2xs"
+          >
+            <span>ওয়েবসাইট</span>
+            <FaArrowUpRightFromSquare className="w-3 h-3 text-slate-500" />
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => confirmSignOut()}
+            className="inline-flex items-center justify-center gap-1.5 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white font-bold py-2 px-3 rounded-xl text-xs transition border border-rose-200/80 cursor-pointer shadow-2xs"
+          >
+            <FaArrowRightFromBracket className="w-3 h-3" />
+            <span>লগআউট</span>
+          </button>
+        </div>
+      </div>
+
+      {/* =========================================================================
+          DESKTOP SIDEBAR (Collapsible Desktop Sidebar for lg: screens)
+          ========================================================================= */}
+      <aside
+        suppressHydrationWarning
+        className={`hidden lg:flex fixed top-0 bottom-0 left-0 z-50 w-72 ${
+          isCollapsed ? 'lg:w-20 lg:px-3 lg:py-5' : 'lg:w-72 lg:p-5'
+        } p-5 bg-white text-slate-800 flex-col justify-between border-r border-slate-200/90 shadow-xs transition-all duration-300 lg:sticky lg:top-0 lg:h-screen lg:max-h-screen lg:overflow-y-auto lg:overflow-x-hidden lg:self-start lg:z-30 shrink-0`}
+      >
         {/* Top Section: Brand Header & Navigation Menu */}
         <div className="space-y-5">
-          
           {/* Header & Collapse Button */}
           <div
             className={`flex items-center pb-4 border-b border-slate-100 ${
-              isCollapsed ? 'lg:justify-center justify-between' : 'justify-between'
+              isCollapsed ? 'justify-center' : 'justify-between'
             }`}
           >
             {/* Expanded Logo */}
-            <div className={`flex items-center gap-2 ${isCollapsed ? 'lg:hidden' : ''}`}>
+            <div className={`flex items-center gap-2 ${isCollapsed ? 'hidden' : ''}`}>
               <Logo size="sm" clickable={true} />
               <span className="text-[10px] bg-brand-50 text-brand-700 border border-brand-200/80 px-2 py-0.5 rounded-full font-black uppercase tracking-wider">
                 Admin
@@ -246,7 +427,7 @@ export default function AdminSidebar({
               type="button"
               onClick={handleCollapseToggle}
               title={isCollapsed ? 'সাইডবার বড় করুন (Expand)' : 'সাইডবার ছোট করুন (Collapse)'}
-              className="hidden lg:flex w-9 h-9 rounded-xl bg-slate-100 hover:bg-brand-50 text-slate-600 hover:text-brand-700 items-center justify-center transition border border-slate-200/80 shrink-0 shadow-2xs"
+              className="flex w-9 h-9 rounded-xl bg-slate-100 hover:bg-brand-50 text-slate-600 hover:text-brand-700 items-center justify-center transition border border-slate-200/80 shrink-0 shadow-2xs cursor-pointer"
             >
               {isCollapsed ? (
                 <FaAnglesRight className="w-4 h-4" />
@@ -254,21 +435,13 @@ export default function AdminSidebar({
                 <FaAnglesLeft className="w-4 h-4" />
               )}
             </button>
-
-            {/* Mobile Close Button */}
-            <button
-              onClick={onClose}
-              className="lg:hidden p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition"
-            >
-              <FaXmark className="w-5 h-5" />
-            </button>
           </div>
 
           {/* Side Navigation Menu */}
           <nav className="space-y-1.5">
             <span
               className={`text-[10px] uppercase font-black text-slate-400 tracking-wider px-3 block ${
-                isCollapsed ? 'lg:hidden' : ''
+                isCollapsed ? 'hidden' : ''
               }`}
             >
               অ্যাডমিন মেনু
@@ -280,26 +453,17 @@ export default function AdminSidebar({
               return (
                 <button
                   key={item.id}
-                  onClick={() => {
-                    setActiveTab(item.id);
-                    onClose();
-                  }}
+                  onClick={() => setActiveTab(item.id)}
                   title={isCollapsed ? `${item.label} — ${item.sublabel}` : undefined}
                   className={`w-full text-left rounded-2xl text-xs font-bold transition-all flex items-center relative group ${
-                    isCollapsed
-                      ? 'lg:justify-center lg:p-2.5 p-3 justify-between'
-                      : 'p-3 justify-between'
+                    isCollapsed ? 'justify-center p-2.5' : 'p-3 justify-between'
                   } ${
                     active
                       ? 'bg-gradient-to-r from-brand-700 to-brand-800 text-white shadow-brand border border-brand-600'
                       : 'text-slate-700 hover:text-brand-700 hover:bg-slate-100/90 border border-transparent'
                   }`}
                 >
-                  <div
-                    className={`flex items-center min-w-0 ${
-                      isCollapsed ? 'lg:gap-0 gap-3' : 'gap-3'
-                    }`}
-                  >
+                  <div className={`flex items-center min-w-0 ${isCollapsed ? 'gap-0' : 'gap-3'}`}>
                     <div
                       className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm shrink-0 transition ${
                         active
@@ -309,7 +473,7 @@ export default function AdminSidebar({
                     >
                       <Icon className="w-4 h-4" />
                     </div>
-                    <div className={`min-w-0 ${isCollapsed ? 'lg:hidden' : ''}`}>
+                    <div className={`min-w-0 ${isCollapsed ? 'hidden' : ''}`}>
                       <p className="font-bold leading-tight truncate">{item.label}</p>
                       <p
                         className={`text-[10px] font-normal leading-tight mt-0.5 truncate ${
@@ -325,7 +489,7 @@ export default function AdminSidebar({
                   {item.badge && (
                     <span
                       className={`text-[10px] font-black px-2 py-0.5 rounded-full shadow-xs shrink-0 ml-1 ${
-                        isCollapsed ? 'lg:hidden' : ''
+                        isCollapsed ? 'hidden' : ''
                       } ${
                         item.isAlertBadge
                           ? 'bg-amber-500 text-white animate-pulse'
@@ -341,7 +505,7 @@ export default function AdminSidebar({
                   {/* Small Dot Badge when Collapsed */}
                   {item.badge && isCollapsed && (
                     <span
-                      className={`hidden lg:block absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full border-2 border-white ${
+                      className={`block absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full border-2 border-white ${
                         item.isAlertBadge ? 'bg-amber-500 animate-ping' : 'bg-brand-600'
                       }`}
                     />
@@ -354,24 +518,20 @@ export default function AdminSidebar({
 
         {/* Bottom Footer Section: Admin Profile & Email Card + Action Buttons */}
         <div className="pt-4 mt-4 border-t border-slate-100 space-y-2.5">
-          
           {/* Admin Profile & Email Box at the Bottom */}
           <div
             className={`bg-gradient-to-br from-slate-50 via-blue-50/50 to-slate-50 border border-slate-200/90 rounded-2xl transition group ${
               isCollapsed
-                ? 'lg:p-2 lg:flex lg:justify-center p-3 flex items-center gap-3'
+                ? 'p-2 flex justify-center'
                 : 'p-3 flex items-center gap-3 shadow-xs'
             }`}
           >
             <div className="relative shrink-0" title={displayName}>
               <div
-                onClick={() => {
-                  setActiveTab('settings');
-                  onClose();
-                }}
+                onClick={() => setActiveTab('settings')}
                 className={`${
-                  isCollapsed ? 'lg:w-10 lg:h-10' : 'w-11 h-11'
-                } w-11 h-11 rounded-2xl overflow-hidden border-2 border-brand-600 bg-brand-50 flex items-center justify-center shadow-sm cursor-pointer`}
+                  isCollapsed ? 'w-10 h-10' : 'w-11 h-11'
+                } rounded-2xl overflow-hidden border-2 border-brand-600 bg-brand-50 flex items-center justify-center shadow-sm cursor-pointer`}
               >
                 {displayImage ? (
                   <img
@@ -398,7 +558,7 @@ export default function AdminSidebar({
               )}
             </div>
 
-            <div className={`overflow-hidden flex-1 min-w-0 ${isCollapsed ? 'lg:hidden' : ''}`}>
+            <div className={`overflow-hidden flex-1 min-w-0 ${isCollapsed ? 'hidden' : ''}`}>
               <div className="flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
                 <p className="text-xs font-black text-slate-800 truncate">{displayName}</p>
@@ -406,11 +566,8 @@ export default function AdminSidebar({
               <p className="text-[10px] text-slate-500 font-mono truncate mt-0.5">{displayEmail}</p>
               <button
                 type="button"
-                onClick={() => {
-                  setActiveTab('settings');
-                  onClose();
-                }}
-                className="text-[10px] text-brand-700 hover:text-brand-800 font-bold mt-0.5 inline-block"
+                onClick={() => setActiveTab('settings')}
+                className="text-[10px] text-brand-700 hover:text-brand-800 font-bold mt-0.5 inline-block cursor-pointer"
               >
                 প্রোফাইল সেটিংস →
               </button>
@@ -420,7 +577,7 @@ export default function AdminSidebar({
           {/* Website & Logout Buttons */}
           <div
             className={`grid gap-2 ${
-              isCollapsed ? 'lg:grid-cols-1 grid-cols-2' : 'grid-cols-2'
+              isCollapsed ? 'grid-cols-1' : 'grid-cols-2'
             }`}
           >
             <Link
@@ -428,7 +585,7 @@ export default function AdminSidebar({
               title="মূল ওয়েবসাইটে যান"
               className="inline-flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-brand-50 text-slate-700 hover:text-brand-700 font-bold py-2.5 px-3 rounded-xl text-xs transition border border-slate-200/80"
             >
-              <span className={isCollapsed ? 'lg:hidden' : ''}>ওয়েবসাইট</span>
+              <span className={isCollapsed ? 'hidden' : ''}>ওয়েবসাইট</span>
               <FaArrowUpRightFromSquare className="w-3.5 h-3.5 shrink-0" />
             </Link>
 
@@ -439,7 +596,7 @@ export default function AdminSidebar({
               className="inline-flex items-center justify-center gap-1.5 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white font-bold py-2.5 px-3 rounded-xl text-xs transition border border-rose-200/70 cursor-pointer"
             >
               <FaArrowRightFromBracket className="w-3.5 h-3.5 shrink-0" />
-              <span className={isCollapsed ? 'lg:hidden' : ''}>লগআউট</span>
+              <span className={isCollapsed ? 'hidden' : ''}>লগআউট</span>
             </button>
           </div>
         </div>

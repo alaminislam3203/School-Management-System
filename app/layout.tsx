@@ -279,6 +279,42 @@ const organizationJsonLd = {
         "query-input": "required name=search_term_string",
       },
     },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://shikkhanova.com/#breadcrumbs",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "হোম",
+          item: "https://shikkhanova.com",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "অনলাইন কুইজ ও MCQ",
+          item: "https://shikkhanova.com/quiz",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "পিডিএফ হ্যান্ডনোট ও শিট",
+          item: "https://shikkhanova.com/pdfs",
+        },
+        {
+          "@type": "ListItem",
+          position: 4,
+          name: "কোচিং পরীক্ষার ফলাফল",
+          item: "https://shikkhanova.com/results",
+        },
+        {
+          "@type": "ListItem",
+          position: 5,
+          name: "আমাদের সম্পর্কে",
+          item: "https://shikkhanova.com/about",
+        },
+      ],
+    },
   ],
 };
 

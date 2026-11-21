@@ -154,6 +154,10 @@ export default function HeroSection() {
 
   return (
     <div className="flex flex-col gap-4 sm:gap-5" suppressHydrationWarning>
+      {/* Primary H1 Heading for Googlebot & AI Search Crawlers */}
+      <h1 className="sr-only">
+        শিক্ষানোভা (Shikkha Nova) — শ্রেণি ৪-১২ শিক্ষা ও অনলাইন কোচিং প্ল্যাটফর্ম | জুম্মাপাড়া, নীলফামারী সদর
+      </h1>
       {/* 2. Smooth Vertical Swipe-Up Pinned Notice Board (Shown right after Hero Banner) */}
       <div
         onMouseEnter={() => setNoticePaused(true)}

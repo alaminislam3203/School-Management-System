@@ -189,12 +189,15 @@ export default function ResultsPage() {
                 onChange={(e) => setClassGrade(parseInt(e.target.value))}
                 className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-[#C8102E] focus:outline-none"
               >
+                <option value={4}>৪র্থ শ্রেণি (Class 4 - NCTB)</option>
                 <option value={5}>৫ম শ্রেণি (Class 5 - NCTB)</option>
                 <option value={6}>৬ষ্ঠ শ্রেণি (Class 6 - NCTB)</option>
                 <option value={7}>৭ম শ্রেণি (Class 7 - NCTB)</option>
                 <option value={8}>৮ম শ্রেণি (Class 8 - NCTB)</option>
                 <option value={9}>৯ম শ্রেণি (Class 9 - NCTB)</option>
                 <option value={10}>১০ম শ্রেণি (Class 10 / SSC - NCTB)</option>
+                <option value={11}>একাদশ শ্রেণি (Class 11 / HSC 1st Year)</option>
+                <option value={12}>দ্বাদশ শ্রেণি (Class 12 / HSC 2nd Year)</option>
               </select>
             </div>
 

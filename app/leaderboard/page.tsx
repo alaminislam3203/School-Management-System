@@ -374,12 +374,15 @@ export default function LeaderboardPage() {
               className="bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 focus:outline-none focus:border-amber-400"
             >
               <option value="all">সকল শ্রেণি (All)</option>
+              <option value="4">৪র্থ শ্রেণি</option>
               <option value="5">৫ম শ্রেণি</option>
               <option value="6">৬ষ্ঠ শ্রেণি</option>
               <option value="7">৭ম শ্রেণি</option>
               <option value="8">৮ম শ্রেণি</option>
               <option value="9">৯ম শ্রেণি</option>
               <option value="10">১০ম শ্রেণি</option>
+              <option value="11">একাদশ শ্রেণি</option>
+              <option value="12">দ্বাদশ শ্রেণি</option>
             </select>
 
             <div className="relative flex-1 md:w-44">

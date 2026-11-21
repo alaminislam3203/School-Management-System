@@ -322,12 +322,15 @@ export default function RegisterPage() {
                       className="w-full border border-[#ccc] rounded-[5px] p-[10px] text-sm bg-white focus:outline-none focus:border-[#0F2C59] transition"
                       style={{ paddingLeft: '34px' }}
                     >
+                      <option value="4">৪র্থ শ্রেণি</option>
                       <option value="5">৫ম শ্রেণি</option>
                       <option value="6">৬ষ্ঠ শ্রেণি</option>
                       <option value="7">৭ম শ্রেণি</option>
                       <option value="8">৮ম শ্রেণি</option>
                       <option value="9">৯ম শ্রেণি</option>
                       <option value="10">১০ম শ্রেণি</option>
+                      <option value="11">একাদশ শ্রেণি</option>
+                      <option value="12">দ্বাদশ শ্রেণি</option>
                     </select>
                   </div>
 

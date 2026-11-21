@@ -480,7 +480,7 @@ export default function AdminSubjectsManager() {
             >
               সকল শ্রেণি ({subjects.length})
             </button>
-            {[5, 6, 7, 8, 9, 10].map((cls) => {
+            {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((cls) => {
               const count = subjects.filter(
                 (s) => Number(s.classGrade) === cls
               ).length;

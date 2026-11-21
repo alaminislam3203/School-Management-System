@@ -498,12 +498,15 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
               }}
               className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold bg-white focus:border-[#C8102E] focus:outline-none"
             >
+              <option value={4}>৪র্থ শ্রেণি (Class 4)</option>
               <option value={5}>৫ম শ্রেণি (Class 5)</option>
               <option value={6}>৬ষ্ঠ শ্রেণি (Class 6)</option>
               <option value={7}>৭ম শ্রেণি (Class 7)</option>
               <option value={8}>৮ম শ্রেণি (Class 8)</option>
               <option value={9}>৯ম শ্রেণি (Class 9)</option>
               <option value={10}>১০ম শ্রেণি (SSC)</option>
+              <option value={11}>একাদশ শ্রেণি (HSC ১ম বর্ষ)</option>
+              <option value={12}>দ্বাদশ শ্রেণি (HSC ২য় বর্ষ)</option>
             </select>
           </div>
 

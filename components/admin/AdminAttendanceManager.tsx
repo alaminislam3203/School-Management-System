@@ -264,19 +264,22 @@ export default function AdminAttendanceManager() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-100">
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
-              <FaGraduationCap className="text-[#0A1E3C]" /> শ্রেণি নির্বাচন (Class 5-10)
+              <FaGraduationCap className="text-[#0A1E3C]" /> শ্রেণি নির্বাচন (Class 4-12)
             </label>
             <select
               value={selectedClass}
               onChange={(e) => setSelectedClass(parseInt(e.target.value))}
               className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-[#C8102E]/20 focus:outline-none"
             >
+              <option value={4}>৪র্থ শ্রেণি</option>
               <option value={5}>৫ম শ্রেণি</option>
               <option value={6}>৬ষ্ঠ শ্রেণি</option>
               <option value={7}>৭ম শ্রেণি</option>
               <option value={8}>৮ম শ্রেণি</option>
               <option value={9}>৯ম শ্রেণি</option>
               <option value={10}>১০ম শ্রেণি</option>
+              <option value={11}>একাদশ শ্রেণি</option>
+              <option value={12}>দ্বাদশ শ্রেণি</option>
             </select>
           </div>
 

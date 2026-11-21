@@ -631,18 +631,21 @@ export default function AccountPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1.5">শ্রেণি (Class 5 - 10)</label>
+                  <label className="block font-bold text-slate-700 mb-1.5">শ্রেণি (Class 4 - 12)</label>
                   <select
                     value={profile.classGrade}
                     onChange={(e) => setProfile({ ...profile, classGrade: e.target.value })}
                     className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white transition text-xs sm:text-sm"
                   >
+                    <option value="4">৪র্থ শ্রেণি</option>
                     <option value="5">৫ম শ্রেণি</option>
                     <option value="6">৬ষ্ঠ শ্রেণি</option>
                     <option value="7">৭ম শ্রেণি</option>
                     <option value="8">৮ম শ্রেণি</option>
                     <option value="9">৯ম শ্রেণি</option>
                     <option value="10">১০ম শ্রেণি</option>
+                    <option value="11">একাদশ শ্রেণি</option>
+                    <option value="12">দ্বাদশ শ্রেণি</option>
                   </select>
                 </div>
 

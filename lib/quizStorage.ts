@@ -48,27 +48,51 @@ export function getSubjectSlug(subject: string): string {
     'math': 'math',
     'mathematics': 'math',
 
-    // Science
+    // Science & HSC Science
     'বিজ্ঞান': 'science',
     'প্রাথমিক বিজ্ঞান': 'science',
     'সাধারণ বিজ্ঞান': 'general_science',
     'পদার্থবিজ্ঞান': 'physics',
+    'পদার্থবিজ্ঞান ১ম পত্র': 'physics_1st',
+    'পদার্থবিজ্ঞান ২য় পত্র': 'physics_2nd',
     'রসায়ন': 'chemistry',
     'রসায়ন': 'chemistry',
+    'রসায়ন ১ম পত্র': 'chemistry_1st',
+    'রসায়ন ২য় পত্র': 'chemistry_2nd',
     'জীববিজ্ঞান': 'biology',
+    'জীববিজ্ঞান ১ম পত্র': 'biology_1st',
+    'জীববিজ্ঞান ২য় পত্র': 'biology_2nd',
+    'উচ্চতর গণিত ১ম পত্র': 'higher_math_1st',
+    'উচ্চতর গণিত ২য় পত্র': 'higher_math_2nd',
     'science': 'science',
     'physics': 'physics',
     'chemistry': 'chemistry',
     'biology': 'biology',
 
-    // BGS / Social
+    // BGS / Social & HSC Humanities
     'বাংলাদেশ ও বিশ্বপরিচয়': 'bgs',
     'বাংলাদেশ ও বিশ্বপরিচয়': 'bgs',
     'bgs': 'bgs',
     'বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা': 'history',
     'ভূগোল ও পরিবেশ': 'geography',
     'পৌরনীতি ও নাগরিকতা': 'civics',
+    'পৌরনীতি ও সুশাসন': 'civics',
+    'পৌরনীতি ও সুশাসন ১ম পত্র': 'civics_1st',
+    'পৌরনীতি ও সুশাসন ২য় পত্র': 'civics_2nd',
     'অর্থনীতি': 'economics',
+    'অর্থনীতি ১ম পত্র': 'economics_1st',
+    'অর্থনীতি ২য় পত্র': 'economics_2nd',
+    'ইসলামের ইতিহাস ও সংস্কৃতি': 'islamic_history',
+    'ইসলামের ইতিহাস ও সংস্কৃতি ১ম পত্র': 'islamic_history_1st',
+    'ইসলামের ইতিহাস ও সংস্কৃতি ২য় পত্র': 'islamic_history_2nd',
+    'ইতিহাস ১ম পত্র': 'history_1st',
+    'ইতিহাস ২য় পত্র': 'history_2nd',
+    'সমাজবিজ্ঞান ১ম পত্র': 'sociology_1st',
+    'সমাজবিজ্ঞান ২য় পত্র': 'sociology_2nd',
+    'যুক্তিবিদ্যা ১ম পত্র': 'logic_1st',
+    'যুক্তিবিদ্যা ২য় পত্র': 'logic_2nd',
+    'ভূগোল ১ম পত্র': 'geography_1st',
+    'ভূগোল ২য় পত্র': 'geography_2nd',
 
     // Religion
     'ইসলাম ও নৈতিক শিক্ষা': 'islam',
@@ -78,11 +102,19 @@ export function getSubjectSlug(subject: string): string {
     'হিন্দুধর্ম': 'hindu',
     'hindu': 'hindu',
 
-    // Commerce
+    // Commerce & HSC Commerce
     'হিসাববিজ্ঞান': 'accounting',
+    'হিসাববিজ্ঞান ১ম পত্র': 'accounting_1st',
+    'হিসাববিজ্ঞান ২য় পত্র': 'accounting_2nd',
     'ব্যবসায় উদ্যোগ': 'business_ent',
     'ব্যবসায় উদ্যোগ': 'business_ent',
+    'ব্যবসায় সংগঠন ও ব্যবস্থাপনা ১ম পত্র': 'business_org_1st',
+    'ব্যবসায় সংগঠন ও ব্যবস্থাপনা ২য় পত্র': 'business_org_2nd',
     'ফিন্যান্স ও ব্যাংকিং': 'finance',
+    'ফিন্যান্স ব্যাংকিং ও বিমা ১ম পত্র': 'finance_ins_1st',
+    'ফিন্যান্স ব্যাংকিং ও বিমা ২য় পত্র': 'finance_ins_2nd',
+    'উৎপাদন ব্যবস্থাপনা ও বিপণন ১ম পত্র': 'production_mgmt_1st',
+    'উৎপাদন ব্যবস্থাপনা ও বিপণন ২য় পত্র': 'production_mgmt_2nd',
   };
 
   if (map[s]) return map[s];

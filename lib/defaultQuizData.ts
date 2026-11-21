@@ -239,10 +239,112 @@ export const FREE_CLASS_QUESTIONS: Record<number, RawQuestion[]> = {
       explanation: 'Third person singular number (He)-এর পর present indefinite-এ verb-এর সাথে s/es যুক্ত হয়।',
     },
   ],
+  11: [
+    {
+      q: '‘অপরিচিতা’ ছোটগল্পের কথক বা প্রধান চরিত্রের নাম কী?',
+      options: ['অনুপম', 'শম্ভুনাথ সেন', 'কল্যাণী', 'হরিশ'],
+      ans: 0,
+      explanation: 'রবীন্দ্রনাথ ঠাকুরের ‘অপরিচিতা’ গল্পের কথক ও কেন্দ্রীয় চরিত্র অনুপম।',
+    },
+    {
+      q: 'নিউটনের গতির প্রথম সূত্র কিসের ধারণা দেয়?',
+      options: ['ভরবেগ', 'জড়তা ও বলের সংজ্ঞা', 'বলের মান', 'মহাকর্ষ'],
+      ans: 1,
+      explanation: 'নিউটনের ১ম সূত্র জড়তা (Inertia) ও বলের গুণগত সংজ্ঞা প্রদান করে।',
+    },
+    {
+      q: 'পর্যায় সারণির জনক কে?',
+      options: ['মেন্ডেলিফ', 'ল্যাভয়সিয়ে', 'বোর', 'রাদারফোর্ড'],
+      ans: 0,
+      explanation: '১৮৬৯ সালে রুশ বিজ্ঞানী দিমিত্রি মেন্ডেলিফ পর্যায় সূত্র ও সারণি আবিষ্কার করেন।',
+    },
+    {
+      q: 'বিশ্বের প্রথম কম্পিউটার প্রোগ্রামার কাকে বিবেচনা করা হয়?',
+      options: ['চার্লস ব্যাবেজ', 'অ্যাডা লাভলেস', 'অ্যালান টুরিং', 'জন ভন নিউম্যান'],
+      ans: 1,
+      explanation: 'অ্যাডা অগাস্টা লাভলেসকে বিশ্বের প্রথম কম্পিউটার প্রোগ্রামার বলা হয়।',
+    },
+    {
+      q: 'Choose the correct synonym of "Pragmatic":',
+      options: ['Theoretical', 'Practical', 'Imaginary', 'Romantic'],
+      ans: 1,
+      explanation: 'Pragmatic অর্থ বাস্তবধর্মী বা ব্যবহারিক (Practical/Realistic)।',
+    },
+  ],
+  12: [
+    {
+      q: '‘রক্তে আমার অনাদি অস্থি’ কাব্যগ্রন্থের কবি কে?',
+      options: ['দিলওয়ার', 'শামসুর রাহমান', 'আল মাহমুদ', 'হাসান হাফিজুর রহমান'],
+      ans: 0,
+      explanation: 'গণমানুষের কবি দিলওয়ারের বিখ্যাত কাব্যগ্রন্থ ‘রক্তে আমার অনাদি অস্থি’।',
+    },
+    {
+      q: 'তড়িৎ আধানের এসআই (SI) একক কোনটি?',
+      options: ['অ্যাম্পিয়ার', 'কুলম্ব (Coulomb)', 'ভোল্ট', 'ওহম'],
+      ans: 1,
+      explanation: 'তড়িৎ আধান বা চার্জের এসআই একক হলো কুলম্ব (C)।',
+    },
+    {
+      q: 'ডিএনএ (DNA)-এর দ্বি-সূত্রক কাঠামোর আবিষ্কারক কারা?',
+      options: ['ওয়াটসন ও ক্রিক', 'ল্যামার্ক ও ডারউইন', 'মেন্ডেল ও মর্গান', 'হুক ও লিউয়েনহুক'],
+      ans: 0,
+      explanation: '১৯৫৩ সালে জেমস ওয়াটসন এবং ফ্রান্সিস ক্রিক ডিএনএর ডাবল হেলিক্স মডেল আবিষ্কার করেন।',
+    },
+    {
+      q: 'বাইনারি সংখ্যা পদ্ধতিতে মোট কয়টি মৌলিক অঙ্ক ব্যবহৃত হয়?',
+      options: ['১টি', '২টি (০ ও ১)', '৮টি', '১০টি'],
+      ans: 1,
+      explanation: 'বাইনারি সংখ্যা পদ্ধতিতে কেবল দুটি অঙ্ক (০ এবং ১) ব্যবহৃত হয়।',
+    },
+    {
+      q: 'The idiom "A blessing in disguise" means —',
+      options: [
+        'A good thing that seemed bad at first',
+        'A hidden curse',
+        'A secret gift',
+        'A magical trick',
+      ],
+      ans: 0,
+      explanation: 'A blessing in disguise অর্থ আপাতদৃষ্টিতে খারাপ মনে হলেও যা আসলে ভালো বা মঙ্গলজনক।',
+    },
+  ],
 };
 
 // 💎 Class-wise Paid/Premium Model Test Questions (Full comprehensive tests, 10 questions each)
 export const PAID_CLASS_QUESTIONS: Record<number, RawQuestion[]> = {
+  4: [
+    ...FREE_CLASS_QUESTIONS[4],
+    {
+      q: '‘আমার বাংলা বই’ ৪র্থ শ্রেণির বইয়ে ‘পালকির গান’ কবিতার কবি কে?',
+      options: ['সত্যেন্দ্রনাথ দত্ত', 'রবীন্দ্রনাথ ঠাকুর', 'কাজী নজরুল ইসলাম', 'সুকুমার রায়'],
+      ans: 0,
+      explanation: 'ছন্দের জাদুকর সত্যেন্দ্রনাথ দত্তের বিখ্যাত কবিতা ‘পালকির গান’।',
+    },
+    {
+      q: 'কোনটি চতুর্ভুজ নয়?',
+      options: ['আয়ত', 'বর্গ', 'বৃত্ত', 'সামান্তরিক'],
+      ans: 2,
+      explanation: 'বৃত্ত কোনো সরলরেখা দ্বারা সীমাবদ্ধ চার কোণ বিশিষ্ট ক্ষেত্র নয়।',
+    },
+    {
+      q: 'বাংলাদেশের দীর্ঘতম নদী কোনটি?',
+      options: ['পদ্মা', 'মেঘনা', 'যমুনা', 'কর্ণফুলী'],
+      ans: 1,
+      explanation: 'মেঘনা বাংলাদেশের সবচেয়ে প্রশস্ত ও অন্যতম দীর্ঘতম নদী।',
+    },
+    {
+      q: 'Plural form of "Mango" is —',
+      options: ['Mangos', 'Mangoes', 'Mangies', 'Mango'],
+      ans: 1,
+      explanation: 'Mango-র শেষে ব্যঞ্জনবর্ণের পর ‘o’ থাকায় প্লুরালে ‘es’ যুক্ত হয়ে Mangoes হয়।',
+    },
+    {
+      q: 'আমাদের শরীরে কয়টি ইন্দ্রিয় রয়েছে?',
+      options: ['৩টি', '৪টি', '৫টি', '৬টি'],
+      ans: 2,
+      explanation: 'মানুষের পাঁচটি প্রধান জ্ঞানেন্দ্রিয় রয়েছে: চোখ, কান, নাক, জিহ্বা ও ত্বক।',
+    },
+  ],
   5: [
     ...FREE_CLASS_QUESTIONS[5],
     {
@@ -446,6 +548,72 @@ export const PAID_CLASS_QUESTIONS: Record<number, RawQuestion[]> = {
       explanation: 'HTML = Hyper Text Markup Language, ওয়েবপেজের মূল কাঠামো তৈরিতে ব্যবহৃত হয়।',
     },
   ],
+  11: [
+    ...FREE_CLASS_QUESTIONS[11],
+    {
+      q: '‘সোনার তরী’ কবিতায় তরী কিসের প্রতীক?',
+      options: ['মহাকালের প্রতীক', 'নৌকার প্রতীক', 'কৃষকের প্রতীক', 'নদীর প্রতীক'],
+      ans: 0,
+      explanation: 'রবীন্দ্রনাথ ঠাকুরের ‘সোনার তরী’ কবিতায় সোনার তরী মহাকালের প্রতীক যা কেবল সৃষ্টিকে গ্রহণ করে, স্রষ্টাকে নয়।',
+    },
+    {
+      q: 'মহাকর্ষীয় ধ্রুবক G-এর মান কত?',
+      options: ['6.673 × 10⁻¹¹ N m² kg⁻²', '9.8 m s⁻²', '6.626 × 10⁻³⁴ J s', '3 × 10⁸ m s⁻¹'],
+      ans: 0,
+      explanation: 'সর্বজনীন মহাকর্ষীয় ধ্রুবক G = 6.673 × 10⁻¹¹ N m² kg⁻²।',
+    },
+    {
+      q: 'কোন যৌগে সমযোজী ও সন্নিবেশ সমযোজী উভয় বন্ধন বিদ্যমান?',
+      options: ['NH₄⁺', 'NaCl', 'CH₄', 'H₂O'],
+      ans: 0,
+      explanation: 'অ্যামোনিয়াম আয়নে (NH₄⁺) তিনটি সমযোজী এবং একটি সন্নিবেশ সমযোজী বন্ধন রয়েছে।',
+    },
+    {
+      q: 'সি প্রোগ্রামিং (C Language) ভাষার জনক কে?',
+      options: ['ডেনিস রিচি (Dennis Ritchie)', 'বিল গেটস', 'টিম বার্নার্স লি', 'জেমস গসলিং'],
+      ans: 0,
+      explanation: '১৯৭২ সালে বেল ল্যাবরেটরিতে ডেনিস রিচি সি প্রোগ্রামিং ভাষা উদ্ভাবন করেন।',
+    },
+    {
+      q: 'A person who writes dictionaries is called a —',
+      options: ['Lexicographer', 'Calligrapher', 'Cartographer', 'Biographer'],
+      ans: 0,
+      explanation: 'অভিধান প্রণেতাকে Lexicographer বলা হয়।',
+    },
+  ],
+  12: [
+    ...FREE_CLASS_QUESTIONS[12],
+    {
+      q: '‘সিরাজউদ্দৌলা’ নাটকের শেষ সংলাপটি কার?',
+      options: ['মীরজাফর', 'মোহনলাল', 'ঘসেটি বেগম', 'লুৎফুন্নিসা'],
+      ans: 0,
+      explanation: 'সিকান্দার আবু জাফর রচিত ‘সিরাজউদ্দৌলা’ নাটকের সমাপ্তি সংলাপে মীরজাফরের ক্ষমতার মোহ ও ট্র্যাজেডি ফুটে ওঠে।',
+    },
+    {
+      q: 'আলোর অপবর্তন (Diffraction) কোন ধর্মের প্রমাণ দেয়?',
+      options: ['তরঙ্গ ধর্ম', 'কণা ধর্ম', 'ফোটন ধর্ম', 'চৌম্বক ধর্ম'],
+      ans: 0,
+      explanation: 'অপবর্তন, ব্যতিচার ও সমবর্তন আলোর বিশুদ্ধ তরঙ্গ প্রকৃতির প্রমাণ দেয়।',
+    },
+    {
+      q: 'মানবদেহে ক্রোমোজোম সংখ্যা কতটি?',
+      options: ['২৩ জোড়া (৪৬টি)', '২২ জোড়া (৪৪টি)', '২৪ জোড়া (৪৮টি)', '২০ জোড়া (৪০টি)'],
+      ans: 0,
+      explanation: 'মানুষের প্রতিটি দেহকোষে ২৩ জোড়া বা ৪৬টি ক্রোমোজোম থাকে (২২ জোড়া অটোসোম ও ১ জোড়া সেক্স ক্রোমোজোম)।',
+    },
+    {
+      q: 'IPv6 অ্যাড্রেস কত বিটের হয়ে থাকে?',
+      options: ['১২৮ বিট', '৩২ বিট', '৬৪ বিট', '২৫৬ বিট'],
+      ans: 0,
+      explanation: 'IPv4 হলো ৩২ বিটের এবং IPv6 হলো ১২৮ বিটের ইন্টারনেট প্রোটোকল অ্যাড্রেস।',
+    },
+    {
+      q: 'What is the antonym of "Ephemeral"?',
+      options: ['Permanent', 'Short-lived', 'Temporary', 'Transient'],
+      ans: 0,
+      explanation: 'Ephemeral অর্থ ক্ষণস্থায়ী; এর বিপরীত শব্দ Permanent (স্থায়ী বা চিরন্তন)।',
+    },
+  ],
 };
 
 // 📚 Subject-wise Questions Data & Group Structures
@@ -458,6 +626,28 @@ export interface QuizSubjectItem {
   group?: AcademicGroup;
 }
 
+// ─── Class 4 & 5 Subjects (NCTB Primary) ───
+export const CLASS_4_SUBJECTS: QuizSubjectItem[] = [
+  { name: 'বাংলা', icon: '📖', color: 'from-rose-500 to-red-600' },
+  { name: 'English', icon: '🔤', color: 'from-blue-500 to-indigo-600' },
+  { name: 'প্রাথমিক গণিত', icon: '➗', color: 'from-emerald-500 to-teal-600' },
+  { name: 'প্রাথমিক বিজ্ঞান', icon: '🔬', color: 'from-purple-500 to-violet-600' },
+  { name: 'বাংলাদেশ ও বিশ্বপরিচয়', icon: '🌍', color: 'from-amber-500 to-orange-600' },
+  { name: 'ইসলাম ও নৈতিক শিক্ষা', icon: '🕌', color: 'from-emerald-600 to-green-700' },
+  { name: 'হিন্দুধর্ম ও নৈতিক শিক্ষা', icon: '🛕', color: 'from-amber-600 to-orange-700' },
+];
+
+export const CLASS_5_SUBJECTS: QuizSubjectItem[] = [
+  { name: 'বাংলা', icon: '📖', color: 'from-rose-500 to-red-600' },
+  { name: 'ইংরেজি', icon: '🔤', color: 'from-blue-500 to-indigo-600' },
+  { name: 'প্রাথমিক গণিত', icon: '➗', color: 'from-emerald-500 to-teal-600' },
+  { name: 'প্রাথমিক বিজ্ঞান', icon: '🔬', color: 'from-purple-500 to-violet-600' },
+  { name: 'বাংলাদেশ ও বিশ্বপরিচয়', icon: '🌍', color: 'from-amber-500 to-orange-600' },
+  { name: 'ইসলাম ও নৈতিক শিক্ষা', icon: '🕌', color: 'from-emerald-600 to-green-700' },
+  { name: 'হিন্দুধর্ম ও নৈতিক শিক্ষা', icon: '🛕', color: 'from-amber-600 to-orange-700' },
+];
+
+// ─── Class 9-10 (SSC Secondary) ───
 export const COMPULSORY_SUBJECTS_9_10: QuizSubjectItem[] = [
   { name: 'বাংলা ১ম পত্র', icon: '📖', color: 'from-rose-500 to-red-600', group: 'compulsory' },
   { name: 'বাংলা ২য় পত্র', icon: '📝', color: 'from-amber-500 to-rose-600', group: 'compulsory' },
@@ -466,6 +656,85 @@ export const COMPULSORY_SUBJECTS_9_10: QuizSubjectItem[] = [
   { name: 'সাধারণ গণিত', icon: '➗', color: 'from-emerald-500 to-teal-600', group: 'compulsory' },
   { name: 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)', icon: '💻', color: 'from-cyan-500 to-blue-600', group: 'compulsory' },
   { name: 'ইসলাম ও নৈতিক শিক্ষা', icon: '🕌', color: 'from-emerald-600 to-green-700', group: 'compulsory' },
+  { name: 'হিন্দুধর্ম ও নৈতিক শিক্ষা', icon: '🛕', color: 'from-amber-600 to-orange-700', group: 'compulsory' },
+];
+
+export const SCIENCE_SUBJECTS_9_10: QuizSubjectItem[] = [
+  { name: 'পদার্থবিজ্ঞান', icon: '⚛️', color: 'from-sky-500 to-blue-700', group: 'science' },
+  { name: 'রসায়ন', icon: '🧪', color: 'from-emerald-500 to-teal-700', group: 'science' },
+  { name: 'জীববিজ্ঞান', icon: '🧬', color: 'from-green-500 to-emerald-700', group: 'science' },
+  { name: 'উচ্চতর গণিত', icon: '📐', color: 'from-indigo-500 to-purple-700', group: 'science' },
+  { name: 'কৃষিশিক্ষা', icon: '🌾', color: 'from-emerald-600 to-green-800', group: 'science' },
+  { name: 'গার্হস্থ্য বিজ্ঞান', icon: '🏡', color: 'from-pink-500 to-rose-700', group: 'science' },
+  { name: 'বাংলাদেশ ও বিশ্বপরিচয়', icon: '🌍', color: 'from-amber-500 to-orange-600', group: 'science' },
+];
+
+export const HUMANITIES_SUBJECTS_9_10: QuizSubjectItem[] = [
+  { name: 'বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা', icon: '🏛️', color: 'from-amber-600 to-yellow-800', group: 'humanities' },
+  { name: 'ভূগোল ও পরিবেশ', icon: '🗺️', color: 'from-teal-500 to-emerald-700', group: 'humanities' },
+  { name: 'পৌরনীতি ও নাগরিকতা', icon: '⚖️', color: 'from-rose-500 to-red-700', group: 'humanities' },
+  { name: 'অর্থনীতি', icon: '📈', color: 'from-blue-500 to-cyan-700', group: 'humanities' },
+  { name: 'কৃষিশিক্ষা', icon: '🌾', color: 'from-emerald-600 to-green-800', group: 'humanities' },
+  { name: 'গার্হস্থ্য বিজ্ঞান', icon: '🏡', color: 'from-pink-500 to-rose-700', group: 'humanities' },
+  { name: 'সাধারণ বিজ্ঞান', icon: '🔬', color: 'from-purple-500 to-violet-700', group: 'humanities' },
+];
+
+export const COMMERCE_SUBJECTS_9_10: QuizSubjectItem[] = [
+  { name: 'হিসাববিজ্ঞান', icon: '📊', color: 'from-emerald-600 to-teal-800', group: 'commerce' },
+  { name: 'ব্যবসায় উদ্যোগ', icon: '🏢', color: 'from-indigo-600 to-blue-800', group: 'commerce' },
+  { name: 'ফিন্যান্স ও ব্যাংকিং', icon: '🏦', color: 'from-cyan-600 to-sky-800', group: 'commerce' },
+  { name: 'কৃষিশিক্ষা', icon: '🌾', color: 'from-emerald-600 to-green-800', group: 'commerce' },
+  { name: 'গার্হস্থ্য বিজ্ঞান', icon: '🏡', color: 'from-pink-500 to-rose-700', group: 'commerce' },
+  { name: 'সাধারণ বিজ্ঞান', icon: '🔬', color: 'from-purple-500 to-violet-700', group: 'commerce' },
+];
+
+// ─── Class 11-12 (HSC / Higher Secondary / Intermediate) ───
+export const HSC_COMPULSORY_SUBJECTS: QuizSubjectItem[] = [
+  { name: 'বাংলা ১ম পত্র', icon: '📖', color: 'from-rose-500 to-red-600', group: 'compulsory' },
+  { name: 'বাংলা ২য় পত্র', icon: '📝', color: 'from-amber-500 to-rose-600', group: 'compulsory' },
+  { name: 'ইংরেজি ১ম পত্র', icon: '🔤', color: 'from-blue-500 to-indigo-600', group: 'compulsory' },
+  { name: 'ইংরেজি ২য় পত্র', icon: '✍️', color: 'from-cyan-500 to-sky-600', group: 'compulsory' },
+  { name: 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)', icon: '💻', color: 'from-cyan-500 to-blue-600', group: 'compulsory' },
+];
+
+export const HSC_SCIENCE_SUBJECTS: QuizSubjectItem[] = [
+  { name: 'পদার্থবিজ্ঞান ১ম পত্র', icon: '⚛️', color: 'from-sky-500 to-blue-700', group: 'science' },
+  { name: 'পদার্থবিজ্ঞান ২য় পত্র', icon: '⚡', color: 'from-blue-600 to-indigo-800', group: 'science' },
+  { name: 'রসায়ন ১ম পত্র', icon: '🧪', color: 'from-emerald-500 to-teal-700', group: 'science' },
+  { name: 'রসায়ন ২য় পত্র', icon: '🧫', color: 'from-teal-600 to-cyan-800', group: 'science' },
+  { name: 'জীববিজ্ঞান ১ম পত্র', icon: '🌱', color: 'from-green-500 to-emerald-700', group: 'science' },
+  { name: 'জীববিজ্ঞান ২য় পত্র', icon: '🧬', color: 'from-emerald-600 to-teal-800', group: 'science' },
+  { name: 'উচ্চতর গণিত ১ম পত্র', icon: '📐', color: 'from-indigo-500 to-purple-700', group: 'science' },
+  { name: 'উচ্চতর গণিত ২য় পত্র', icon: '📊', color: 'from-purple-600 to-violet-800', group: 'science' },
+];
+
+export const HSC_HUMANITIES_SUBJECTS: QuizSubjectItem[] = [
+  { name: 'পৌরনীতি ও সুশাসন ১ম পত্র', icon: '⚖️', color: 'from-rose-500 to-red-700', group: 'humanities' },
+  { name: 'পৌরনীতি ও সুশাসন ২য় পত্র', icon: '🏛️', color: 'from-red-600 to-rose-800', group: 'humanities' },
+  { name: 'অর্থনীতি ১ম পত্র', icon: '📈', color: 'from-blue-500 to-cyan-700', group: 'humanities' },
+  { name: 'অর্থনীতি ২য় পত্র', icon: '📉', color: 'from-cyan-600 to-blue-800', group: 'humanities' },
+  { name: 'ইসলামের ইতিহাস ও সংস্কৃতি ১ম পত্র', icon: '🕌', color: 'from-amber-600 to-yellow-800', group: 'humanities' },
+  { name: 'ইসলামের ইতিহাস ও সংস্কৃতি ২য় পত্র', icon: '📜', color: 'from-amber-700 to-orange-800', group: 'humanities' },
+  { name: 'ইতিহাস ১ম পত্র', icon: '🏺', color: 'from-orange-600 to-amber-800', group: 'humanities' },
+  { name: 'ইতিহাস ২য় পত্র', icon: '🗺️', color: 'from-amber-800 to-yellow-900', group: 'humanities' },
+  { name: 'সমাজবিজ্ঞান ১ম পত্র', icon: '👥', color: 'from-teal-500 to-emerald-700', group: 'humanities' },
+  { name: 'সমাজবিজ্ঞান ২য় পত্র', icon: '🤝', color: 'from-teal-600 to-emerald-800', group: 'humanities' },
+  { name: 'যুক্তিবিদ্যা ১ম পত্র', icon: '💡', color: 'from-purple-500 to-violet-700', group: 'humanities' },
+  { name: 'যুক্তিবিদ্যা ২য় পত্র', icon: '🧠', color: 'from-purple-600 to-indigo-800', group: 'humanities' },
+  { name: 'ভূগোল ১ম পত্র', icon: '🌏', color: 'from-emerald-500 to-teal-700', group: 'humanities' },
+  { name: 'ভূগোল ২য় পত্র', icon: '🧭', color: 'from-emerald-600 to-teal-800', group: 'humanities' },
+];
+
+export const HSC_COMMERCE_SUBJECTS: QuizSubjectItem[] = [
+  { name: 'হিসাববিজ্ঞান ১ম পত্র', icon: '📊', color: 'from-emerald-600 to-teal-800', group: 'commerce' },
+  { name: 'হিসাববিজ্ঞান ২য় পত্র', icon: '📑', color: 'from-teal-700 to-emerald-900', group: 'commerce' },
+  { name: 'ব্যবসায় সংগঠন ও ব্যবস্থাপনা ১ম পত্র', icon: '🏢', color: 'from-indigo-600 to-blue-800', group: 'commerce' },
+  { name: 'ব্যবসায় সংগঠন ও ব্যবস্থাপনা ২য় পত্র', icon: '📈', color: 'from-blue-700 to-indigo-900', group: 'commerce' },
+  { name: 'ফিন্যান্স ব্যাংকিং ও বিমা ১ম পত্র', icon: '🏦', color: 'from-cyan-600 to-sky-800', group: 'commerce' },
+  { name: 'ফিন্যান্স ব্যাংকিং ও বিমা ২য় পত্র', icon: '💳', color: 'from-sky-700 to-blue-900', group: 'commerce' },
+  { name: 'উৎপাদন ব্যবস্থাপনা ও বিপণন ১ম পত্র', icon: '📦', color: 'from-amber-600 to-orange-800', group: 'commerce' },
+  { name: 'উৎপাদন ব্যবস্থাপনা ও বিপণন ২য় পত্র', icon: '🏷️', color: 'from-orange-600 to-amber-900', group: 'commerce' },
+];
   { name: 'হিন্দুধর্ম ও নৈতিক শিক্ষা', icon: '🛕', color: 'from-amber-600 to-orange-700', group: 'compulsory' },
 ];
 
@@ -511,26 +780,61 @@ export const JUNIOR_SUBJECTS_5_8: QuizSubjectItem[] = [
   { name: 'হিন্দুধর্ম ও নৈতিক শিক্ষা', icon: '🛕', color: 'from-amber-600 to-orange-700' },
 ];
 
+export const CLASS_LIST = [4, 5, 6, 7, 8, 9, 10, 11, 12];
+
 export function getSubjectsForClassAndGroup(
   classGrade: number,
   group?: AcademicGroup | 'all'
 ): QuizSubjectItem[] {
+  // Class 4 (NCTB Primary)
+  if (classGrade === 4) {
+    return CLASS_4_SUBJECTS;
+  }
+
+  // Class 5 (Primary)
+  if (classGrade === 5) {
+    return CLASS_5_SUBJECTS;
+  }
+
+  // Class 6 - 8 (Junior Secondary)
   if (classGrade <= 8) {
-    if (classGrade === 5) {
-      return [
-        { name: 'বাংলা', icon: '📖', color: 'from-rose-500 to-red-600' },
-        { name: 'ইংরেজি', icon: '🔤', color: 'from-blue-500 to-indigo-600' },
-        { name: 'প্রাথমিক গণিত', icon: '➗', color: 'from-emerald-500 to-teal-600' },
-        { name: 'প্রাথমিক বিজ্ঞান', icon: '🔬', color: 'from-purple-500 to-violet-600' },
-        { name: 'বাংলাদেশ ও বিশ্বপরিচয়', icon: '🌍', color: 'from-amber-500 to-orange-600' },
-        { name: 'ইসলাম ও নৈতিক শিক্ষা', icon: '🕌', color: 'from-emerald-600 to-green-700' },
-        { name: 'হিন্দুধর্ম ও নৈতিক শিক্ষা', icon: '🛕', color: 'from-amber-600 to-orange-700' },
-      ];
-    }
     return JUNIOR_SUBJECTS_5_8;
   }
 
-  // Class 9-10: Show Compulsory subjects + Department specific subjects together
+  // Class 11 & 12 (HSC / Intermediate)
+  if (classGrade === 11 || classGrade === 12) {
+    const combineHscCompulsory = (deptSubjects: QuizSubjectItem[]) => {
+      const seen = new Set<string>();
+      const result: QuizSubjectItem[] = [];
+      for (const item of [...HSC_COMPULSORY_SUBJECTS, ...deptSubjects]) {
+        if (!seen.has(item.name)) {
+          seen.add(item.name);
+          result.push(item);
+        }
+      }
+      return result;
+    };
+
+    if (group === 'science') return combineHscCompulsory(HSC_SCIENCE_SUBJECTS);
+    if (group === 'humanities') return combineHscCompulsory(HSC_HUMANITIES_SUBJECTS);
+    if (group === 'commerce') return combineHscCompulsory(HSC_COMMERCE_SUBJECTS);
+    if (group === 'compulsory') return HSC_COMPULSORY_SUBJECTS;
+
+    const allHsc: QuizSubjectItem[] = [
+      ...HSC_COMPULSORY_SUBJECTS,
+      ...HSC_SCIENCE_SUBJECTS,
+      ...HSC_HUMANITIES_SUBJECTS,
+      ...HSC_COMMERCE_SUBJECTS,
+    ];
+    const seen = new Set<string>();
+    return allHsc.filter((item) => {
+      if (seen.has(item.name)) return false;
+      seen.add(item.name);
+      return true;
+    });
+  }
+
+  // Class 9-10 (SSC Secondary)
   const combineWithCompulsory = (deptSubjects: QuizSubjectItem[]) => {
     const seen = new Set<string>();
     const result: QuizSubjectItem[] = [];
@@ -566,10 +870,15 @@ export function getSubjectsForClassAndGroup(
 
 // Fallback legacy SUBJECT_LIST
 export const SUBJECT_LIST = [
+  ...CLASS_4_SUBJECTS,
   ...JUNIOR_SUBJECTS_5_8,
   ...SCIENCE_SUBJECTS_9_10,
   ...HUMANITIES_SUBJECTS_9_10,
   ...COMMERCE_SUBJECTS_9_10,
+  ...HSC_COMPULSORY_SUBJECTS,
+  ...HSC_SCIENCE_SUBJECTS,
+  ...HSC_HUMANITIES_SUBJECTS,
+  ...HSC_COMMERCE_SUBJECTS,
 ].filter((v, i, a) => a.findIndex((t) => t.name === v.name) === i);
 
 export const SUBJECT_QUESTIONS: Record<string, RawQuestion[]> = {
@@ -1310,12 +1619,15 @@ export const SUBJECT_QUESTIONS: Record<string, RawQuestion[]> = {
 
 export const toBengaliClass = (cls: number | string): string => {
   const map: Record<string, string> = {
+    '4': '৪র্থ',
     '5': '৫ম',
     '6': '৬ষ্ঠ',
     '7': '৭ম',
     '8': '৮ম',
     '9': '৯ম',
     '10': '১০ম',
+    '11': 'একাদশ',
+    '12': 'দ্বাদশ',
   };
   return map[String(cls)] || `${cls}ম`;
 };
@@ -1406,12 +1718,15 @@ export interface QuizPrices {
 
 export const DEFAULT_QUIZ_PRICES: QuizPrices = {
   classPrices: {
+    4: 50,
     5: 50,
     6: 50,
     7: 50,
     8: 50,
     9: 50,
     10: 50,
+    11: 60,
+    12: 60,
   },
   subjectPrice: 50,
   chapterPrice: 30,

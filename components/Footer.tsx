@@ -53,7 +53,7 @@ export default function Footer() {
             title="কল করতে ও নম্বর কপি করতে ক্লিক করুন"
           >
             <img
-              src="/banners/footer-banner.png"
+              src="/banners/footer-banner.webp"
               alt="ভর্তি চলছে • শিক্ষা নোভা একাডেমি • হেল্পলাইন: ০১৭১২৫৯২৫১৯"
               className="w-full h-auto object-cover group-hover:scale-[1.01] transition-transform duration-300"
             />

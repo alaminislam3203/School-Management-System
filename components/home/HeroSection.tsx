@@ -287,14 +287,31 @@ export default function HeroSection() {
           className="flex w-full"
         >
           {extendedBanners.map((banner, idx) => {
+            const isFirst = idx === 0;
+            const mobileSrc = banner.imageUrl.includes('banner1')
+              ? '/banners/banner1-mobile.webp'
+              : banner.imageUrl.includes('banner2')
+              ? '/banners/banner2-mobile.webp'
+              : banner.imageUrl.replace(/\.(png|jpg|jpeg)$/i, '.webp');
+            const desktopSrc = banner.imageUrl.replace(/\.(png|jpg|jpeg)$/i, '.webp');
+
             const imgElement = (
               <div className="w-full aspect-[3/1] relative overflow-hidden bg-[#061226]">
-                <img
-                  src={banner.imageUrl}
-                  alt={banner.title || 'শিক্ষানোভা ব্যানার'}
-                  draggable={false}
-                  className="w-full h-full object-cover block"
-                />
+                <picture className="w-full h-full block">
+                  <source media="(max-width: 768px)" srcSet={mobileSrc} type="image/webp" />
+                  <source srcSet={desktopSrc} type="image/webp" />
+                  <img
+                    src={desktopSrc}
+                    alt={banner.title || 'শিক্ষানোভা ব্যানার'}
+                    draggable={false}
+                    loading={isFirst ? 'eager' : 'lazy'}
+                    // @ts-expect-error React 18 / HTML fetchPriority
+                    fetchpriority={isFirst ? 'high' : 'auto'}
+                    fetchPriority={isFirst ? 'high' : 'auto'}
+                    decoding={isFirst ? 'sync' : 'async'}
+                    className="w-full h-full object-cover block"
+                  />
+                </picture>
               </div>
             );
 

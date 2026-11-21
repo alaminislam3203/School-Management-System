@@ -27,7 +27,7 @@ export default function ChairmanMessagePage() {
             {/* Circular Headshot Photo */}
             <div className="relative z-10 w-48 h-48 sm:w-56 sm:h-56 rounded-full overflow-hidden bg-slate-100 shadow-md border-4 border-white">
               <img
-                src="/chairman.png"
+                src="/chairman.webp"
                 alt="মোঃ রবিউল ইসলাম"
                 className="w-full h-full object-cover object-top"
                 onError={(e) => {

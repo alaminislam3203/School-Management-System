@@ -4,14 +4,8 @@ import HeroSection from '@/components/home/HeroSection';
 import AboutPreviewSection from '@/components/home/AboutPreviewSection';
 import ClassSelector from '@/components/home/ClassSelector';
 import ModelTestShowcaseSection from '@/components/home/ModelTestShowcaseSection';
-import SuccessStoriesSection from '@/components/home/SuccessStoriesSection';
-import WhyChooseUsSection from '@/components/home/WhyChooseUsSection';
-import FeaturesGrid from '@/components/home/FeaturesGrid';
-import HomeGallerySection from '@/components/home/HomeGallerySection';
-import FaqSection from '@/components/home/FaqSection';
-import BranchContactSection from '@/components/home/BranchContactSection';
 
-// Dynamically import client-only animated stats counter with ssr: false to prevent hydration text mismatch
+// Dynamically import client-only animated stats counter
 const StatsCounterSection = dynamic(
   () => import('@/components/home/StatsCounterSection'),
   {
@@ -29,42 +23,72 @@ const StatsCounterSection = dynamic(
   }
 );
 
+// Below-the-fold sections dynamically imported to minimize initial JavaScript bundle & TBT on mobile
+const SuccessStoriesSection = dynamic(
+  () => import('@/components/home/SuccessStoriesSection'),
+  { ssr: true }
+);
+
+const WhyChooseUsSection = dynamic(
+  () => import('@/components/home/WhyChooseUsSection'),
+  { ssr: true }
+);
+
+const FeaturesGrid = dynamic(
+  () => import('@/components/home/FeaturesGrid'),
+  { ssr: true }
+);
+
+const HomeGallerySection = dynamic(
+  () => import('@/components/home/HomeGallerySection'),
+  { ssr: true }
+);
+
+const FaqSection = dynamic(
+  () => import('@/components/home/FaqSection'),
+  { ssr: true }
+);
+
+const BranchContactSection = dynamic(
+  () => import('@/components/home/BranchContactSection'),
+  { ssr: true }
+);
+
 export default function HomePage() {
   return (
     <div className="space-y-12 sm:space-y-16">
       {/* 1. Hero Dynamic Banners & Notice Board */}
       <HeroSection />
 
-      {/* 2. Institutional About Showcase (Matching Reference with 'আরও পড়ুন' -> /about) */}
+      {/* 2. Institutional About Showcase */}
       <AboutPreviewSection />
 
       {/* 3. Live Impact Stats Counter (Dynamic Social Proof) */}
       <StatsCounterSection />
 
-      {/* 3. Class 5 to 10 Academic Section Selector */}
+      {/* 4. Class 4 to 12 Academic Section Selector */}
       <ClassSelector />
 
-      {/* 4. Model Test & Quiz Challenge Showcase */}
+      {/* 5. Model Test & Quiz Challenge Showcase */}
       <ModelTestShowcaseSection />
 
-      {/* 5. Success Stories & Achievers Showcase */}
+      {/* 6. Success Stories & Achievers Showcase */}
       <SuccessStoriesSection />
 
-      {/* 6. Why Choose Us / Key USPs */}
+      {/* 7. Why Choose Us / Key USPs */}
       <WhyChooseUsSection />
 
-      {/* 7. Key Features & Academic Infrastructure Grid */}
+      {/* 8. Key Features & Academic Infrastructure Grid */}
       <FeaturesGrid />
 
-      {/* 8. Campus Life & Event Photo Gallery */}
+      {/* 9. Campus Life & Event Photo Gallery */}
       <HomeGallerySection />
 
-      {/* 9. Frequently Asked Questions (Accordion) */}
+      {/* 10. Frequently Asked Questions (Accordion) */}
       <FaqSection />
 
-      {/* 10. Contact Us & Campus Location CTA */}
+      {/* 11. Contact Us & Campus Location CTA */}
       <BranchContactSection />
     </div>
   );
 }
-

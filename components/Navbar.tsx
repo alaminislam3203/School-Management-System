@@ -551,49 +551,51 @@ export default function Navbar() {
 
                         {/* 2-Card Animated Floating Dropdown */}
                         <div
-                          className={`absolute left-0 top-full pt-2 w-[430px] z-50 transition-all duration-200 ease-out origin-top-left ${
+                          className={`absolute left-0 top-full pt-2 w-[450px] z-[100] transition-all duration-200 ease-out origin-top-left ${
                             aboutMenuOpen
                               ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
                               : "opacity-0 scale-95 -translate-y-2 pointer-events-none"
                           }`}
                         >
-                          <div className="bg-white/98 backdrop-blur-md rounded-2xl shadow-2xl border border-slate-200/90 p-3 space-y-2.5">
-                            <div className="px-2 pt-1 pb-1.5 border-b border-slate-100 flex items-center justify-between">
-                              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                                একাডেমি পরিচিতি ও বার্তা
+                          {/* Solid Opaque Container - Absolutely NO Transparency */}
+                          <div className="bg-white rounded-2xl shadow-[0_20px_50px_rgba(10,30,60,0.22)] border border-slate-200 p-3.5 space-y-2.5">
+                            {/* Header */}
+                            <div className="px-2 pt-0.5 pb-2 border-b border-slate-100 flex items-center justify-between">
+                              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                                আমাদের একাডেমি পরিচিতি
                               </span>
-                              <span className="text-[10px] font-extrabold text-[#C8102E] bg-red-50 px-2 py-0.5 rounded-full border border-red-100">
+                              <span className="text-[10px] font-extrabold text-[#C8102E] bg-red-50 px-2.5 py-0.5 rounded-full border border-red-200">
                                 শিখবো, জিতবো
                               </span>
                             </div>
 
-                            <div className="grid grid-cols-2 gap-2.5">
+                            {/* The 2 Cards */}
+                            <div className="space-y-2">
                               {/* Card 1: শিক্ষা নোভা সম্পর্কে */}
                               <Link
                                 href="/about"
                                 onClick={() => setAboutMenuOpen(false)}
-                                className={`group p-3 rounded-xl border transition-all duration-200 flex flex-col justify-between hover:shadow-md hover:-translate-y-0.5 cursor-pointer ${
+                                className={`group p-3 rounded-xl border transition-all duration-200 flex items-center gap-3.5 cursor-pointer ${
                                   pathname === "/about"
-                                    ? "bg-red-50/80 border-[#C8102E]/40 ring-1 ring-[#C8102E]/20"
-                                    : "bg-slate-50/70 hover:bg-white border-slate-200/70 hover:border-[#C8102E]/30"
+                                    ? "bg-red-50/90 border-[#C8102E] ring-1 ring-[#C8102E]/30"
+                                    : "bg-slate-50 hover:bg-blue-50/60 border-slate-200/90 hover:border-blue-300 hover:shadow-sm"
                                 }`}
                               >
-                                <div className="space-y-2">
-                                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0A1E3C] to-[#1E3A8A] text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
-                                    <FaBuildingColumns className="w-4 h-4 text-cyan-300" />
-                                  </div>
-                                  <div>
-                                    <h4 className="text-xs font-black text-slate-900 group-hover:text-[#C8102E] transition-colors">
+                                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#0A1E3C] to-[#1E3A8A] text-white flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                                  <FaBuildingColumns className="w-5 h-5 text-cyan-300" />
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                  <div className="flex items-center justify-between">
+                                    <h4 className="text-sm font-black text-slate-900 group-hover:text-[#0A1E3C] transition-colors">
                                       শিক্ষা নোভা সম্পর্কে
                                     </h4>
-                                    <p className="text-[10px] text-slate-500 leading-tight mt-1 line-clamp-2">
-                                      লক্ষ্য, রূপকল্প ও মানসম্মত শিক্ষা ব্যবস্থার পরিচিতি।
-                                    </p>
+                                    <span className="text-[11px] font-bold text-blue-600 group-hover:text-blue-700 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+                                      বিস্তারিত <FaChevronRight className="w-2.5 h-2.5" />
+                                    </span>
                                   </div>
-                                </div>
-                                <div className="pt-2 mt-1 border-t border-slate-100 flex items-center justify-between text-[10px] font-bold text-[#0A1E3C] group-hover:text-[#C8102E]">
-                                  <span>বিস্তারিত জানুন</span>
-                                  <FaChevronRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition-transform" />
+                                  <p className="text-xs text-slate-600 font-medium leading-relaxed mt-0.5">
+                                    আমাদের প্রাতিষ্ঠানিক লক্ষ্য, রূপকল্প ও অনন্য একাডেমিক বৈশিষ্ট্যসমূহ।
+                                  </p>
                                 </div>
                               </Link>
 
@@ -601,28 +603,27 @@ export default function Navbar() {
                               <Link
                                 href="/chairman-message"
                                 onClick={() => setAboutMenuOpen(false)}
-                                className={`group p-3 rounded-xl border transition-all duration-200 flex flex-col justify-between hover:shadow-md hover:-translate-y-0.5 cursor-pointer ${
+                                className={`group p-3 rounded-xl border transition-all duration-200 flex items-center gap-3.5 cursor-pointer ${
                                   pathname === "/chairman-message"
-                                    ? "bg-red-50/80 border-[#C8102E]/40 ring-1 ring-[#C8102E]/20"
-                                    : "bg-slate-50/70 hover:bg-white border-slate-200/70 hover:border-[#C8102E]/30"
+                                    ? "bg-red-50/90 border-[#C8102E] ring-1 ring-[#C8102E]/30"
+                                    : "bg-slate-50 hover:bg-red-50/60 border-slate-200/90 hover:border-red-300 hover:shadow-sm"
                                 }`}
                               >
-                                <div className="space-y-2">
-                                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#C8102E] to-[#991B1B] text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
-                                    <FaUserTie className="w-4 h-4 text-amber-200" />
-                                  </div>
-                                  <div>
-                                    <h4 className="text-xs font-black text-slate-900 group-hover:text-[#C8102E] transition-colors">
+                                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#C8102E] to-[#991B1B] text-white flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                                  <FaUserTie className="w-5 h-5 text-amber-200" />
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                  <div className="flex items-center justify-between">
+                                    <h4 className="text-sm font-black text-slate-900 group-hover:text-[#C8102E] transition-colors">
                                       চেয়ারম্যানের বার্তা
                                     </h4>
-                                    <p className="text-[10px] text-slate-500 leading-tight mt-1 line-clamp-2">
-                                      প্রতিষ্ঠাতা ও পরিচালক মোঃ রবিউল ইসলামের শুভেচ্ছা বার্তা।
-                                    </p>
+                                    <span className="text-[11px] font-bold text-[#C8102E] opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+                                      পড়ুন <FaChevronRight className="w-2.5 h-2.5" />
+                                    </span>
                                   </div>
-                                </div>
-                                <div className="pt-2 mt-1 border-t border-slate-100 flex items-center justify-between text-[10px] font-bold text-[#0A1E3C] group-hover:text-[#C8102E]">
-                                  <span>বার্তা পড়ুন</span>
-                                  <FaChevronRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition-transform" />
+                                  <p className="text-xs text-slate-600 font-medium leading-relaxed mt-0.5">
+                                    প্রতিষ্ঠাতা ও পরিচালক মোঃ রবিউল ইসলামের দিকনির্দেশনামূলক বার্তা।
+                                  </p>
                                 </div>
                               </Link>
                             </div>

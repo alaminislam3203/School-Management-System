@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import toast from 'react-hot-toast';
 import {
   FaBookOpen,
@@ -22,7 +22,7 @@ import {
 } from 'react-icons/fa6';
 import { NctbSubjectItem } from '@/lib/nctbSubjects';
 
-const CLASS_LABELS: Record<number, string> = {
+const CLASS_LABELS: Record<string | number, string> = {
   4: '৪র্থ শ্রেণি',
   5: '৫ম শ্রেণি',
   6: '৬ষ্ঠ শ্রেণি',
@@ -32,7 +32,30 @@ const CLASS_LABELS: Record<number, string> = {
   10: '১০ম শ্রেণি',
   11: 'একাদশ শ্রেণি',
   12: 'দ্বাদশ শ্রেণি',
+  '9-10': '৯ম-১০ম শ্রেণি (SSC)',
+  '11-12': 'একাদশ-দ্বাদশ শ্রেণি (HSC)',
 };
+
+const CLASS_TABS = [
+  { key: 'all', label: 'সকল শ্রেণি' },
+  { key: '4', label: '৪র্থ শ্রেণি', grades: [4] },
+  { key: '5', label: '৫ম শ্রেণি', grades: [5] },
+  { key: '6', label: '৬ষ্ঠ শ্রেণি', grades: [6] },
+  { key: '7', label: '৭ম শ্রেণি', grades: [7] },
+  { key: '8', label: '৮ম শ্রেণি', grades: [8] },
+  { key: '9-10', label: '৯ম-১০ম শ্রেণি (SSC)', grades: [9, 10] },
+  { key: '11-12', label: 'একাদশ-দ্বাদশ শ্রেণি (HSC)', grades: [11, 12] },
+];
+
+const FORM_CLASS_OPTIONS = [
+  { value: '4', label: '৪র্থ শ্রেণি (Class 4)' },
+  { value: '5', label: '৫ম শ্রেণি (Class 5)' },
+  { value: '6', label: '৬ষ্ঠ শ্রেণি (Class 6)' },
+  { value: '7', label: '৭ম শ্রেণি (Class 7)' },
+  { value: '8', label: '৮ম শ্রেণি (Class 8)' },
+  { value: '9-10', label: '৯ম-১০ম শ্রেণি (SSC - Class 9 & 10)' },
+  { value: '11-12', label: 'একাদশ-দ্বাদশ শ্রেণি (HSC - Class 11 & 12)' },
+];
 
 const GROUP_OPTIONS = [
   'সকল বিভাগ (Common)',
@@ -53,8 +76,18 @@ export default function AdminSubjectsManager() {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [editingId, setEditingId] = useState<string | null>(null);
 
-  const [formData, setFormData] = useState({
-    classGrade: 7,
+  const [formData, setFormData] = useState<{
+    classGrade: string | number;
+    subjectName: string;
+    bookTitle: string;
+    subjectCode: string;
+    group: string;
+    fullMarks: string;
+    isCompulsory: boolean;
+    nctbBookUrl: string;
+    coverImage: string;
+  }>({
+    classGrade: '9-10',
     subjectName: '',
     bookTitle: '',
     subjectCode: '',
@@ -88,7 +121,7 @@ export default function AdminSubjectsManager() {
     setEditingId(null);
     setFormData({
       classGrade:
-        selectedClassFilter !== 'all' ? Number(selectedClassFilter) : 7,
+        selectedClassFilter !== 'all' ? selectedClassFilter : '9-10',
       subjectName: '',
       bookTitle: '',
       subjectCode: '',
@@ -315,7 +348,7 @@ export default function AdminSubjectsManager() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           id: editingId || undefined,
-          classGrade: Number(formData.classGrade),
+          classGrade: formData.classGrade,
           subjectName: formData.subjectName.trim(),
           bookTitle:
             formData.bookTitle.trim() || `${formData.subjectName.trim()} (NCTB)`,
@@ -340,7 +373,7 @@ export default function AdminSubjectsManager() {
         toast.success(
           isEditing
             ? `"${formData.subjectName}" বিষয় ও NCTB বই আপডেট হয়েছে!`
-            : `${CLASS_LABELS[Number(formData.classGrade)]}-এ "${formData.subjectName}" সফলভাবে যোগ হয়েছে!`
+            : `${CLASS_LABELS[formData.classGrade] || 'শ্রেণি'}-এ "${formData.subjectName}" সফলভাবে যোগ হয়েছে!`
         );
       }
 
@@ -355,8 +388,11 @@ export default function AdminSubjectsManager() {
 
   const handleStartEdit = (item: NctbSubjectItem) => {
     setEditingId(item.id);
+    const g = Number(item.classGrade);
+    const classVal: string | number =
+      g === 9 || g === 10 ? '9-10' : g === 11 || g === 12 ? '11-12' : g;
     setFormData({
-      classGrade: Number(item.classGrade),
+      classGrade: classVal,
       subjectName: item.subjectName,
       bookTitle: item.bookTitle,
       subjectCode: item.subjectCode,
@@ -422,23 +458,69 @@ export default function AdminSubjectsManager() {
     );
   };
 
-  const filteredSubjects = subjects.filter((s) => {
-    const matchClass =
-      selectedClassFilter === 'all' ||
-      Number(s.classGrade) === Number(selectedClassFilter);
-    const matchGroup =
-      selectedGroupFilter === 'all' ||
-      s.group === selectedGroupFilter ||
-      s.group === selectedGroupFilter.split(' (')[0] ||
-      (s.group && selectedGroupFilter.includes(s.group));
+  const filteredSubjects = useMemo(() => {
+    let list = subjects;
+
+    if (selectedClassFilter === '9-10') {
+      list = list.filter(
+        (s) => Number(s.classGrade) === 9 || Number(s.classGrade) === 10
+      );
+      // Deduplicate so each unique book appears only once
+      const seen = new Map<string, NctbSubjectItem>();
+      list.forEach((s) => {
+        const key =
+          s.subjectCode?.trim() || s.subjectName.trim().toLowerCase();
+        const existing = seen.get(key);
+        if (!existing) {
+          seen.set(key, s);
+        } else if (!existing.coverImage && s.coverImage) {
+          seen.set(key, s);
+        }
+      });
+      list = Array.from(seen.values());
+    } else if (selectedClassFilter === '11-12') {
+      list = list.filter(
+        (s) => Number(s.classGrade) === 11 || Number(s.classGrade) === 12
+      );
+      const seen = new Map<string, NctbSubjectItem>();
+      list.forEach((s) => {
+        const key =
+          s.subjectCode?.trim() || s.subjectName.trim().toLowerCase();
+        const existing = seen.get(key);
+        if (!existing) {
+          seen.set(key, s);
+        } else if (!existing.coverImage && s.coverImage) {
+          seen.set(key, s);
+        }
+      });
+      list = Array.from(seen.values());
+    } else if (selectedClassFilter !== 'all') {
+      list = list.filter(
+        (s) => Number(s.classGrade) === Number(selectedClassFilter)
+      );
+    }
+
+    if (selectedGroupFilter !== 'all') {
+      list = list.filter(
+        (s) =>
+          s.group === selectedGroupFilter ||
+          s.group === selectedGroupFilter.split(' (')[0] ||
+          (s.group && selectedGroupFilter.includes(s.group))
+      );
+    }
+
     const q = searchQuery.trim().toLowerCase();
-    const matchSearch =
-      !q ||
-      s.subjectName.toLowerCase().includes(q) ||
-      s.bookTitle.toLowerCase().includes(q) ||
-      s.subjectCode.toLowerCase().includes(q);
-    return matchClass && matchGroup && matchSearch;
-  });
+    if (q) {
+      list = list.filter(
+        (s) =>
+          s.subjectName.toLowerCase().includes(q) ||
+          s.bookTitle.toLowerCase().includes(q) ||
+          s.subjectCode.toLowerCase().includes(q)
+      );
+    }
+
+    return list;
+  }, [subjects, selectedClassFilter, selectedGroupFilter, searchQuery]);
 
   return (
     <div className="space-y-6">
@@ -502,14 +584,14 @@ export default function AdminSubjectsManager() {
                   onChange={(e) =>
                     setFormData({
                       ...formData,
-                      classGrade: Number(e.target.value),
+                      classGrade: e.target.value,
                     })
                   }
                   className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white"
                 >
-                  {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((cls) => (
-                    <option key={cls} value={cls}>
-                      {CLASS_LABELS[cls]} (Class {cls})
+                  {FORM_CLASS_OPTIONS.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
                     </option>
                   ))}
                 </select>
@@ -530,14 +612,13 @@ export default function AdminSubjectsManager() {
                 />
               </div>
 
-              {[9, 10, 11, 12].includes(formData.classGrade) && (
+              {['9-10', '11-12', 9, 10, 11, 12, '9', '10', '11', '12'].includes(formData.classGrade) && (
                 <div className="col-span-2 p-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 text-xs font-semibold flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-indigo-600 animate-pulse shrink-0" />
                   <span>
-                    {formData.classGrade === 9 && '🔗 অটো-সিঙ্ক সক্রিয়: ৯ম শ্রেণির এই বইয়ের কভার ফটো ১০ম শ্রেণিতেও একই বিষয়ে স্বয়ংক্রিয়ভাবে যুক্ত হবে।'}
-                    {formData.classGrade === 10 && '🔗 অটো-সিঙ্ক সক্রিয়: ১০ম শ্রেণির এই বইয়ের কভার ফটো ৯ম শ্রেণিতেও একই বিষয়ে স্বয়ংক্রিয়ভাবে যুক্ত হবে।'}
-                    {formData.classGrade === 11 && '🔗 অটো-সিঙ্ক সক্রিয়: একাদশ শ্রেণির এই বইয়ের কভার ফটো দ্বাদশ শ্রেণিতেও একই বিষয়ে স্বয়ংক্রিয়ভাবে যুক্ত হবে।'}
-                    {formData.classGrade === 12 && '🔗 অটো-সিঙ্ক সক্রিয়: দ্বাদশ শ্রেণির এই বইয়ের কভার ফটো একাদশ শ্রেণিতেও একই বিষয়ে স্বয়ংক্রিয়ভাবে যুক্ত হবে।'}
+                    {formData.classGrade === '9-10' || formData.classGrade === 9 || formData.classGrade === 10 || formData.classGrade === '9' || formData.classGrade === '10'
+                      ? '🔗 অটো-সিঙ্ক সক্রিয়: ৯ম ও ১০ম শ্রেণির বোর্ড বই এক — উভয় শ্রেণিতে একসাথে যুক্ত ও সিঙ্ক হবে।'
+                      : '🔗 অটো-সিঙ্ক সক্রিয়: একাদশ ও দ্বাদশ শ্রেণির বোর্ড বই এক — উভয় শ্রেণিতে একসাথে যুক্ত ও সিঙ্ক হবে।'}
                   </span>
                 </div>
               )}
@@ -867,41 +948,67 @@ export default function AdminSubjectsManager() {
 
           {/* Class Filter Tabs */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1">
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedClassFilter('all');
-                setSelectedGroupFilter('all');
-              }}
-              className={`px-3.5 py-2 rounded-sm text-xs font-bold transition whitespace-nowrap ${
-                selectedClassFilter === 'all'
-                  ? 'bg-[#C8102E] text-white shadow-xs'
-                  : 'bg-slate-100 text-slate-700 hover:bg-red-50 hover:text-[#C8102E]'
-              }`}
-            >
-              সকল শ্রেণি ({subjects.length})
-            </button>
-            {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((cls) => {
-              const count = subjects.filter(
-                (s) => Number(s.classGrade) === cls
-              ).length;
+            {CLASS_TABS.map((tab) => {
+              let count = 0;
+              if (tab.key === 'all') {
+                count = subjects.length;
+              } else if (tab.key === '9-10') {
+                const uniqueCodes = new Set(
+                  subjects
+                    .filter(
+                      (s) =>
+                        Number(s.classGrade) === 9 ||
+                        Number(s.classGrade) === 10
+                    )
+                    .map(
+                      (s) =>
+                        s.subjectCode?.trim() ||
+                        s.subjectName.trim().toLowerCase()
+                    )
+                );
+                count = uniqueCodes.size;
+              } else if (tab.key === '11-12') {
+                const uniqueCodes = new Set(
+                  subjects
+                    .filter(
+                      (s) =>
+                        Number(s.classGrade) === 11 ||
+                        Number(s.classGrade) === 12
+                    )
+                    .map(
+                      (s) =>
+                        s.subjectCode?.trim() ||
+                        s.subjectName.trim().toLowerCase()
+                    )
+                );
+                count = uniqueCodes.size;
+              } else {
+                count = subjects.filter(
+                  (s) => Number(s.classGrade) === Number(tab.key)
+                ).length;
+              }
+
               return (
                 <button
-                  key={cls}
+                  key={tab.key}
                   type="button"
                   onClick={() => {
-                    setSelectedClassFilter(String(cls));
+                    setSelectedClassFilter(tab.key);
+                    setSelectedGroupFilter('all');
                     if (!editingId) {
-                      setFormData((prev) => ({ ...prev, classGrade: cls }));
+                      setFormData((prev) => ({
+                        ...prev,
+                        classGrade: tab.key !== 'all' ? tab.key : '9-10',
+                      }));
                     }
                   }}
                   className={`px-3.5 py-2 rounded-sm text-xs font-bold transition whitespace-nowrap ${
-                    selectedClassFilter === String(cls)
+                    selectedClassFilter === tab.key
                       ? 'bg-[#C8102E] text-white shadow-xs'
                       : 'bg-slate-100 text-slate-700 hover:bg-red-50 hover:text-[#C8102E]'
                   }`}
                 >
-                  {CLASS_LABELS[cls]} ({count})
+                  {tab.label} ({count})
                 </button>
               );
             })}
@@ -1000,7 +1107,11 @@ export default function AdminSubjectsManager() {
                         <div className="flex items-center gap-1.5">
                           <span className="inline-flex items-center gap-1 bg-[#0A1E3C] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-sm">
                             <FaLayerGroup className="w-2.5 h-2.5 text-red-300" />
-                            {CLASS_LABELS[item.classGrade] || `Class ${item.classGrade}`}
+                            {[9, 10].includes(Number(item.classGrade))
+                              ? '৯ম-১০ম শ্রেণি'
+                              : [11, 12].includes(Number(item.classGrade))
+                              ? 'একাদশ-দ্বাদশ শ্রেণি'
+                              : CLASS_LABELS[item.classGrade] || `Class ${item.classGrade}`}
                           </span>
                           <span className="font-mono text-[10px] font-bold bg-slate-200/80 text-slate-700 px-1.5 py-0.5 rounded-sm">
                             {item.subjectCode}

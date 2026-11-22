@@ -10,9 +10,24 @@ export const maxDuration = 300; // Allow up to 5 minutes for full migration
 const SOURCE_DB_URL =
   'postgresql://neondb_owner:npg_bpLWPRC2xN5a@ep-noisy-hill-bef825cc-pooler.c-9.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require';
 
-const TARGET_DB_URL =
-  process.env.DATABASE_URL ||
-  'postgresql://neondb_owner:npg_rx0KlD6doJtW@ep-lively-sunset-bdl0y0x9-pooler.c-8.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require';
+function getLiveTargetDbUrl(): string {
+  try {
+    const envPath = path.resolve(process.cwd(), '.env');
+    if (fs.existsSync(envPath)) {
+      const content = fs.readFileSync(envPath, 'utf-8');
+      const match = content.match(/^DATABASE_URL\s*=\s*["']?([^"'\r\n]+)["']?/m);
+      if (match && match[1]?.trim()) {
+        return match[1].trim();
+      }
+    }
+  } catch {}
+  return (
+    process.env.DATABASE_URL ||
+    'postgresql://neondb_owner:npg_rx0KlD6doJtW@ep-lively-sunset-bdl0y0x9-pooler.c-8.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require'
+  );
+}
+
+const TARGET_DB_URL = getLiveTargetDbUrl();
 
 const SOURCE_CLOUD = {
   cloud_name: 'ssg0zi2k',

@@ -5,6 +5,7 @@ import { authOptions } from '@/lib/auth';
 import { DEFAULT_NCTB_SUBJECTS, NctbSubjectItem } from '@/lib/nctbSubjects';
 import { getQuizCoversFromDb, saveQuizCoversToDb } from '@/lib/dbSettings';
 import { generateSubjectAliases } from '@/lib/subjectCoverResolver';
+import { runMigration } from '@/app/api/admin/migrate-all/route';
 import fs from 'fs';
 import path from 'path';
 
@@ -204,9 +205,19 @@ async function ensureSubjectTableAndSeed(): Promise<NctbSubjectItem[]> {
   }
 }
 
+let hasAutoMigrated = false;
+
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const classGradeParam = searchParams.get('classGrade');
+  const syncParam = searchParams.get('sync');
+
+  // Trigger migration in background or if sync=true requested
+  if (!hasAutoMigrated || syncParam === 'true') {
+    hasAutoMigrated = true;
+    runMigration().catch(() => {});
+  }
+
   const all = await ensureSubjectTableAndSeed();
   const syncedAll = syncPairedSubjectsInList(all);
 

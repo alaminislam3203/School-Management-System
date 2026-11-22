@@ -75,6 +75,7 @@ export default function AdminSubjectsManager() {
   const [selectedGroupFilter, setSelectedGroupFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [migrating, setMigrating] = useState<boolean>(false);
 
   const [formData, setFormData] = useState<{
     classGrade: string | number;
@@ -100,7 +101,44 @@ export default function AdminSubjectsManager() {
 
   useEffect(() => {
     fetchSubjects();
+    // Auto-sync from old DB & Cloudinary on initial mount if not run yet
+    try {
+      const migratedFlag = sessionStorage.getItem('sn_migration_auto_run_v1');
+      if (!migratedFlag) {
+        sessionStorage.setItem('sn_migration_auto_run_v1', 'true');
+        fetch('/api/admin/migrate-all')
+          .then((r) => r.json())
+          .then((d) => {
+            if (d.status === 'SUCCESS' && (d.imagesMigrated > 0 || d.stats?.classSubjects > 0)) {
+              fetchSubjects();
+            }
+          })
+          .catch(() => {});
+      }
+    } catch {}
   }, []);
+
+  const handleSyncFromOldDbAndCloudinary = async () => {
+    setMigrating(true);
+    const toastId = toast.loading('পুরাতন ডাটাবেস ও ক্লাউডিনারি থেকে ডাটা সিঙ্ক ও মাইগ্রেশন শুরু হচ্ছে...');
+    try {
+      const res = await fetch('/api/admin/migrate-all', { method: 'POST' });
+      const data = await res.json();
+      if (res.ok && data.status === 'SUCCESS') {
+        toast.success(
+          `সিঙ্ক সফল! ${data.stats?.classSubjects || 0}টি বিষয়, ${data.imagesMigrated || 0}টি ছবি ও ${data.stats?.systemSettings || 0}টি সেটিংস স্থানান্তরিত হয়েছে।`,
+          { id: toastId, duration: 6000 }
+        );
+        await fetchSubjects();
+      } else {
+        toast.error(data.error || 'মাইগ্রেশন ব্যর্থ হয়েছে', { id: toastId });
+      }
+    } catch {
+      toast.error('সার্ভারে যোগাযোগ করতে সমস্যা হয়েছে', { id: toastId });
+    } finally {
+      setMigrating(false);
+    }
+  };
 
   const fetchSubjects = async () => {
     setLoading(true);
@@ -540,7 +578,27 @@ export default function AdminSubjectsManager() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
+          <button
+            type="button"
+            onClick={handleSyncFromOldDbAndCloudinary}
+            disabled={migrating}
+            className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-black shadow-md flex items-center gap-2 transition cursor-pointer active:scale-95 disabled:opacity-50"
+            title="পুরাতন ডাটাবেস ও ক্লাউডিনারি থেকে সকল ডাটা ও ইমেজ ক্ষতি ছাড়া বর্তমান সিস্টেমে সিঙ্ক করুন"
+          >
+            {migrating ? (
+              <>
+                <FaClock className="w-3.5 h-3.5 animate-spin" />
+                <span>ডাটা সিঙ্ক হচ্ছে...</span>
+              </>
+            ) : (
+              <>
+                <FaCloudArrowUp className="w-3.5 h-3.5" />
+                <span>পুরাতন DB ও Cloudinary সিঙ্ক করুন</span>
+              </>
+            )}
+          </button>
+
           <span className="px-3.5 py-2 rounded-xl bg-red-50 border border-red-200 text-[#C8102E] text-xs font-black">
             মোট NCTB বই ও বিষয়: {subjects.length}টি
           </span>

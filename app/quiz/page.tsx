@@ -735,17 +735,16 @@ export default function QuizPage() {
       requireLoginForQuiz();
       return;
     }
-    const targetClass = selectedClass;
-    if (!targetClass) {
+    if (!selectedClass) {
       toast.error("অনুগ্রহ করে একটি শ্রেণি নির্বাচন করুন");
       return;
     }
     setSelectedSubject(subjectName);
-    let questions = getStoredSubjectQuestions(targetClass, subjectName);
+    let questions = getStoredSubjectQuestions(selectedClass, subjectName);
 
     try {
       const res = await fetch(
-        `/api/quiz/questions?classGrade=${targetClass}&subject=${encodeURIComponent(
+        `/api/quiz/questions?classGrade=${selectedClass}&subject=${encodeURIComponent(
           subjectName,
         )}&category=subject`,
         { cache: "no-store" },
@@ -771,7 +770,7 @@ export default function QuizPage() {
     setIsTestActive(true);
     setReviewFilter("all");
     setActiveTestTitle(
-      `${toBengaliClass(targetClass)} শ্রেণি — ${subjectName} বিষয়ভিত্তিক টেস্ট`,
+      `${toBengaliClass(selectedClass)} শ্রেণি — ${subjectName} বিষয়ভিত্তিক টেস্ট`,
     );
     setActiveTestSubtitle(
       totalBankCount > 30

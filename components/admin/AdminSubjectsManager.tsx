@@ -69,7 +69,6 @@ export default function AdminSubjectsManager() {
   const [loading, setLoading] = useState<boolean>(true);
   const [saving, setSaving] = useState<boolean>(false);
   const [uploadingCover, setUploadingCover] = useState<boolean>(false);
-  const [migrating, setMigrating] = useState<boolean>(false);
   const [isDragOver, setIsDragOver] = useState<boolean>(false);
 
   const [selectedClassFilter, setSelectedClassFilter] = useState<string>('all');
@@ -541,35 +540,7 @@ export default function AdminSubjectsManager() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={async () => {
-              if (migrating) return;
-              setMigrating(true);
-              const toastId = toast.loading('পুরনো ক্লাউডিনারি ও ডাটাবেস থেকে কভার মাইগ্রেট হচ্ছে...');
-              try {
-                const res = await fetch('/api/admin/migrate-covers', { method: 'POST' });
-                const data = await res.json();
-                if (data.success) {
-                  toast.success(data.message || 'মাইগ্রেশন সফল হয়েছে!', { id: toastId, duration: 6000 });
-                  fetchSubjects();
-                } else {
-                  toast.error(data.error || 'মাইগ্রেশন ব্যর্থ হয়েছে', { id: toastId });
-                }
-              } catch (err: any) {
-                toast.error('মাইগ্রেশন রিকোয়েস্টে সমস্যা হয়েছে', { id: toastId });
-              } finally {
-                setMigrating(false);
-              }
-            }}
-            disabled={migrating}
-            className="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
-            title="পুরনো ক্লাউডিনারি (ssg0zi2k) ও আগের ডাটাবেস থেকে সকল কভার ছবি বর্তমান ক্লাউডিনারি (taztor2v) ও বর্তমান ডাটাবেসে মাইগ্রেট করুন"
-          >
-            <FaCloudArrowUp className={`w-3.5 h-3.5 ${migrating ? 'animate-spin' : ''}`} />
-            <span>{migrating ? 'মাইগ্রেট হচ্ছে...' : 'কভার মাইগ্রেশন'}</span>
-          </button>
+        <div className="flex items-center gap-2 shrink-0">
           <span className="px-3.5 py-2 rounded-xl bg-red-50 border border-red-200 text-[#C8102E] text-xs font-black">
             মোট NCTB বই ও বিষয়: {subjects.length}টি
           </span>

@@ -69,11 +69,7 @@ export async function uploadToCloudinary(
   let fileData: string;
   if (Buffer.isBuffer(fileInput)) {
     fileData = `data:${defaultMime};base64,${fileInput.toString('base64')}`;
-  } else if (
-    fileInput.startsWith('data:') ||
-    fileInput.startsWith('http://') ||
-    fileInput.startsWith('https://')
-  ) {
+  } else if (fileInput.startsWith('data:')) {
     fileData = fileInput;
   } else {
     fileData = `data:${defaultMime};base64,${fileInput}`;

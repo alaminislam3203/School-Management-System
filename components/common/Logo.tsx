@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 
 interface LogoProps {
-  size?: 'xs' | 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg';
   showSlogan?: boolean;
   clickable?: boolean;
   className?: string;
@@ -16,7 +16,6 @@ export default function Logo({
   className = '',
 }: LogoProps) {
   const sizeClasses = {
-    xs: 'h-8 sm:h-9 w-auto',
     sm: 'h-10 sm:h-11 w-auto',
     md: 'h-11 sm:h-12 lg:h-[46px] w-auto lg:w-[132px]',
     lg: 'h-16 sm:h-20 w-auto',

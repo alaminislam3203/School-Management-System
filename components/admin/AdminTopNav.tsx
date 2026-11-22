@@ -199,7 +199,7 @@ export default function AdminTopNav({
 
       <header
         ref={navRef}
-        className="sticky top-0 z-30 h-13 sm:h-14 bg-white/95 backdrop-blur-md px-3 sm:px-6 border-b border-slate-200/90 shadow-xs flex items-center justify-between gap-2 sm:gap-3 transition-all w-full max-w-full"
+        className="sticky top-0 z-30 h-14 bg-white/95 backdrop-blur-md px-3 sm:px-6 border-b border-slate-200/90 shadow-xs flex items-center justify-between gap-2 sm:gap-3 transition-all w-full max-w-full overflow-hidden"
       >
         {/* =========================================================================
             LEFT SECTION: Mobile Drawer Trigger, Breadcrumb & Mobile Title
@@ -545,7 +545,7 @@ export default function AdminTopNav({
               type="button"
               onClick={() => toggleDropdown('plus')}
               title="নতুন কিছু যোগ বা তৈরি করুন..."
-              className="w-8.5 h-8.5 sm:w-9 sm:h-9 rounded-full bg-gradient-to-tr from-[#C8102E] to-rose-600 hover:from-[#a00c24] hover:to-rose-700 text-white flex items-center justify-center transition shadow-md shadow-red-600/25 active:scale-95 cursor-pointer shrink-0"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-tr from-[#C8102E] to-rose-600 hover:from-[#a00c24] hover:to-rose-700 text-white flex items-center justify-center transition shadow-md shadow-red-600/25 active:scale-95 cursor-pointer shrink-0"
             >
               <FiPlus className="w-4.5 h-4.5 stroke-[2.5]" />
             </button>
@@ -617,18 +617,20 @@ export default function AdminTopNav({
           <div className="w-[1px] h-5 bg-slate-200 mx-0.5 hidden sm:block" />
 
           {/* Admin Avatar & Profile Dropdown */}
-          <div className="relative">
+          <div className="relative shrink-0">
             <button
               type="button"
               onClick={() => toggleDropdown('profile')}
               title="অ্যাডমিন প্রোফাইল মেন্যু"
-              className="w-8.5 h-8.5 sm:w-9 sm:h-9 rounded-full overflow-hidden border-2 border-[#C8102E]/60 bg-red-50 flex items-center justify-center shrink-0 cursor-pointer shadow-2xs relative"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden border-2 border-[#C8102E]/60 bg-red-50 flex items-center justify-center shrink-0 cursor-pointer shadow-2xs relative"
+              style={{ width: "32px", height: "32px", minWidth: "32px", minHeight: "32px", maxWidth: "36px", maxHeight: "36px" }}
             >
               {adminProfile.image ? (
                 <img
                   src={adminProfile.image}
                   alt={adminProfile.name}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-top rounded-full aspect-square block pointer-events-none"
+                  style={{ width: "100%", height: "100%", maxWidth: "100%", maxHeight: "100%" }}
                 />
               ) : (
                 <span className="text-xs font-black text-[#C8102E]">
@@ -636,7 +638,7 @@ export default function AdminTopNav({
                 </span>
               )}
               {/* Online Green Pulsing Status Dot */}
-              <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white" />
+              <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white pointer-events-none" />
             </button>
 
             {activeDropdown === 'profile' && (

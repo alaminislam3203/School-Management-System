@@ -314,7 +314,7 @@ export default function AdminSidebar({
                 className="w-10 h-10 rounded-xl overflow-hidden border-2 border-brand-600 bg-brand-50 flex items-center justify-center cursor-pointer shadow-xs"
               >
                 {displayImage ? (
-                  <img src={displayImage} alt={displayName} className="w-full h-full object-cover" />
+                  <img src={displayImage} alt={displayName} className="w-full h-full object-cover pointer-events-none" style={{ width: "100%", height: "100%" }} />
                 ) : (
                   <span className="font-black text-xs text-brand-700">
                     {displayName.charAt(0) || 'A'}
@@ -574,7 +574,8 @@ export default function AdminSidebar({
                   <img
                     src={displayImage}
                     alt={displayName}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover pointer-events-none"
+                    style={{ width: "100%", height: "100%" }}
                   />
                 ) : (
                   <span className="font-black text-sm text-brand-700">

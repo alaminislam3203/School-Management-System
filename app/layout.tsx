@@ -79,8 +79,15 @@ export const metadata: Metadata = {
   category: "Education",
   classification: "Educational Institution, Online MCQ Examination & Coaching Management System",
   icons: {
-    icon: "/logo.svg",
-    apple: "/logo.svg",
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/icon.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: [
+      { url: '/icon.png', sizes: '180x180', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico',
   },
   openGraph: {
     title: "শিক্ষানোভা (Shikkha Nova) - শিখবো, জিতবো | শ্রেণি ৪-১২ শিক্ষা প্ল্যাটফর্ম",

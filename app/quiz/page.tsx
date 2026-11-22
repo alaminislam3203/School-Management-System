@@ -148,6 +148,28 @@ interface QuizResultItem {
   date: string;
 }
 
+export interface UserQuizPurchase {
+  id: string;
+  trxId: string;
+  amount: number;
+  paymentMethod: string;
+  senderPhone?: string | null;
+  status: string;
+  note?: string | null;
+  createdAt: string;
+  pdf?: {
+    id: string;
+    title: string;
+    classGrade: number;
+    subject: string;
+    price: number;
+  } | null;
+  scope?: "single_class" | "single_subject" | "all_classes";
+  targetClass?: number;
+  targetSubject?: string | null;
+  packageName?: string;
+}
+
 export default function QuizPage() {
   const { data: session } = useSession();
   const router = useRouter();
@@ -739,12 +761,13 @@ export default function QuizPage() {
       toast.error("অনুগ্রহ করে একটি শ্রেণি নির্বাচন করুন");
       return;
     }
+    const targetClass = selectedClass;
     setSelectedSubject(subjectName);
-    let questions = getStoredSubjectQuestions(selectedClass, subjectName);
+    let questions = getStoredSubjectQuestions(targetClass, subjectName);
 
     try {
       const res = await fetch(
-        `/api/quiz/questions?classGrade=${selectedClass}&subject=${encodeURIComponent(
+        `/api/quiz/questions?classGrade=${targetClass}&subject=${encodeURIComponent(
           subjectName,
         )}&category=subject`,
         { cache: "no-store" },
@@ -770,7 +793,7 @@ export default function QuizPage() {
     setIsTestActive(true);
     setReviewFilter("all");
     setActiveTestTitle(
-      `${toBengaliClass(selectedClass)} শ্রেণি — ${subjectName} বিষয়ভিত্তিক টেস্ট`,
+      `${toBengaliClass(targetClass)} শ্রেণি — ${subjectName} বিষয়ভিত্তিক টেস্ট`,
     );
     setActiveTestSubtitle(
       totalBankCount > 30

@@ -887,12 +887,15 @@ export default function AdminPage() {
                 <div className="p-5 bg-gradient-to-r from-slate-50 via-blue-50/40 to-slate-50 rounded-2xl border border-slate-200/90 flex flex-col sm:flex-row items-center justify-between gap-4">
                   <div className="flex items-center gap-4">
                     <div className="relative group shrink-0">
-                      <div className="w-20 h-20 rounded-2xl overflow-hidden border-2 border-brand-600 bg-brand-50 flex items-center justify-center shadow-md">
+                      <div className="w-20 h-20 rounded-2xl overflow-hidden border-2 border-brand-600 bg-brand-50 flex items-center justify-center shadow-md shrink-0" style={{ width: "80px", height: "80px", minWidth: "80px", minHeight: "80px", maxWidth: "80px", maxHeight: "80px" }}>
                         {adminProfile.image ? (
                           <img
                             src={adminProfile.image}
                             alt={adminProfile.name}
+                            width={80}
+                            height={80}
                             className="w-full h-full object-cover"
+                            style={{ width: "80px", height: "80px", minWidth: "80px", minHeight: "80px", maxWidth: "80px", maxHeight: "80px", objectFit: "cover" }}
                           />
                         ) : (
                           <span className="text-2xl font-black text-brand-700">

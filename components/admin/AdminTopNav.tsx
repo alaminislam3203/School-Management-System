@@ -199,7 +199,8 @@ export default function AdminTopNav({
 
       <header
         ref={navRef}
-        className="sticky top-0 z-30 h-14 bg-white/95 backdrop-blur-md px-3 sm:px-6 border-b border-slate-200/90 shadow-xs flex items-center justify-between gap-2 sm:gap-3 transition-all w-full max-w-full overflow-hidden"
+        style={{ minHeight: "56px", maxHeight: "56px", height: "56px" }}
+        className="sticky top-0 z-30 h-14 max-h-14 bg-white/95 backdrop-blur-md px-3 sm:px-6 border-b border-slate-200/90 shadow-xs flex items-center justify-between gap-2 sm:gap-3 transition-all w-full max-w-full overflow-hidden"
       >
         {/* =========================================================================
             LEFT SECTION: Mobile Drawer Trigger, Breadcrumb & Mobile Title
@@ -617,20 +618,22 @@ export default function AdminTopNav({
           <div className="w-[1px] h-5 bg-slate-200 mx-0.5 hidden sm:block" />
 
           {/* Admin Avatar & Profile Dropdown */}
-          <div className="relative shrink-0">
+          <div className="relative shrink-0 w-8 h-8 sm:w-9 sm:h-9" style={{ width: "32px", height: "32px", minWidth: "32px", minHeight: "32px", maxWidth: "36px", maxHeight: "36px" }}>
             <button
               type="button"
               onClick={() => toggleDropdown('profile')}
               title="অ্যাডমিন প্রোফাইল মেন্যু"
               className="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden border-2 border-[#C8102E]/60 bg-red-50 flex items-center justify-center shrink-0 cursor-pointer shadow-2xs relative"
-              style={{ width: "32px", height: "32px", minWidth: "32px", minHeight: "32px", maxWidth: "36px", maxHeight: "36px" }}
+              style={{ width: "32px", height: "32px", minWidth: "32px", minHeight: "32px", maxWidth: "36px", maxHeight: "36px", overflow: "hidden" }}
             >
               {adminProfile.image ? (
                 <img
                   src={adminProfile.image}
                   alt={adminProfile.name}
+                  width={36}
+                  height={36}
                   className="w-full h-full object-cover object-top rounded-full aspect-square block pointer-events-none"
-                  style={{ width: "100%", height: "100%", maxWidth: "100%", maxHeight: "100%" }}
+                  style={{ width: "32px", height: "32px", minWidth: "32px", minHeight: "32px", maxWidth: "36px", maxHeight: "36px", objectFit: "cover" }}
                 />
               ) : (
                 <span className="text-xs font-black text-[#C8102E]">
@@ -645,12 +648,15 @@ export default function AdminTopNav({
               <div className="fixed inset-x-3 top-16 sm:inset-auto sm:absolute sm:right-0 sm:top-full sm:mt-2 sm:w-64 bg-white rounded-2xl border border-slate-200 shadow-2xl p-3 z-50 animate-in fade-in slide-in-from-top-2 duration-150 text-slate-800">
                 {/* User Info Header */}
                 <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
-                  <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-[#C8102E]/40 bg-red-50 flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-[#C8102E]/40 bg-red-50 flex items-center justify-center shrink-0" style={{ width: "40px", height: "40px", minWidth: "40px", minHeight: "40px", maxWidth: "40px", maxHeight: "40px", overflow: "hidden" }}>
                     {adminProfile.image ? (
                       <img
                         src={adminProfile.image}
                         alt={adminProfile.name}
-                        className="w-full h-full object-cover"
+                        width={40}
+                        height={40}
+                        className="w-full h-full object-cover rounded-full"
+                        style={{ width: "40px", height: "40px", minWidth: "40px", minHeight: "40px", maxWidth: "40px", maxHeight: "40px", objectFit: "cover" }}
                       />
                     ) : (
                       <span className="text-sm font-black text-[#C8102E]">

@@ -311,10 +311,11 @@ export default function AdminSidebar({
                   setActiveTab('settings');
                   onClose();
                 }}
-                className="w-10 h-10 rounded-xl overflow-hidden border-2 border-brand-600 bg-brand-50 flex items-center justify-center cursor-pointer shadow-xs"
+                className="w-10 h-10 rounded-xl overflow-hidden border-2 border-brand-600 bg-brand-50 flex items-center justify-center cursor-pointer shadow-xs shrink-0"
+                style={{ width: "40px", height: "40px", minWidth: "40px", minHeight: "40px", maxWidth: "40px", maxHeight: "40px" }}
               >
                 {displayImage ? (
-                  <img src={displayImage} alt={displayName} className="w-full h-full object-cover pointer-events-none" style={{ width: "100%", height: "100%" }} />
+                  <img src={displayImage} alt={displayName} width={40} height={40} className="w-full h-full object-cover pointer-events-none" style={{ width: "40px", height: "40px", minWidth: "40px", minHeight: "40px", maxWidth: "40px", maxHeight: "40px", objectFit: "cover" }} />
                 ) : (
                   <span className="font-black text-xs text-brand-700">
                     {displayName.charAt(0) || 'A'}
@@ -568,14 +569,24 @@ export default function AdminSidebar({
                 onClick={() => setActiveTab('settings')}
                 className={`${
                   isCollapsed ? 'w-10 h-10' : 'w-11 h-11'
-                } rounded-2xl overflow-hidden border-2 border-brand-600 bg-brand-50 flex items-center justify-center shadow-sm cursor-pointer`}
+                } rounded-2xl overflow-hidden border-2 border-brand-600 bg-brand-50 flex items-center justify-center shadow-sm cursor-pointer shrink-0`}
+                style={{
+                  width: isCollapsed ? '40px' : '44px',
+                  height: isCollapsed ? '40px' : '44px',
+                  minWidth: isCollapsed ? '40px' : '44px',
+                  minHeight: isCollapsed ? '40px' : '44px',
+                  maxWidth: isCollapsed ? '40px' : '44px',
+                  maxHeight: isCollapsed ? '40px' : '44px',
+                }}
               >
                 {displayImage ? (
                   <img
                     src={displayImage}
                     alt={displayName}
+                    width={44}
+                    height={44}
                     className="w-full h-full object-cover pointer-events-none"
-                    style={{ width: "100%", height: "100%" }}
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
                   />
                 ) : (
                   <span className="font-black text-sm text-brand-700">

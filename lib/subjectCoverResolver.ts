@@ -216,6 +216,45 @@ export function generateSubjectAliases(
     aliasesSet.add('হিন্দুধর্ম');
   }
 
+  // 9. Agriculture (কৃষিশিক্ষা) variations
+  if (
+    sub.includes('কৃষি') ||
+    cleanName.includes('কৃষি') ||
+    title.includes('কৃষি') ||
+    sub.toLowerCase().includes('agriculture')
+  ) {
+    aliasesSet.add('কৃষিশিক্ষা');
+    aliasesSet.add('কৃষি শিক্ষা');
+    aliasesSet.add('কৃষিশিক্ষা (Agriculture Studies)');
+    aliasesSet.add('কৃষি শিক্ষা (Agriculture Studies)');
+    aliasesSet.add('কৃষিশিক্ষা (৬ষ্ঠ শ্রেণি - NCTB)');
+    aliasesSet.add('কৃষিশিক্ষা (৭ম শ্রেণি - NCTB)');
+    aliasesSet.add('কৃষিশিক্ষা (৮ম শ্রেণি - NCTB)');
+    aliasesSet.add('কৃষি শিক্ষা (৬ষ্ঠ শ্রেণি - NCTB)');
+    aliasesSet.add('কৃষি শিক্ষা (৭ম শ্রেণি - NCTB)');
+    aliasesSet.add('কৃষি শিক্ষা (৮ম শ্রেণি - NCTB)');
+    aliasesSet.add('কৃষিশিক্ষা (৯ম-১০ম শ্রেণি - NCTB)');
+    aliasesSet.add('Agriculture Studies');
+    aliasesSet.add('Agriculture');
+  }
+
+  // 10. Home Science (গার্হস্থ্য বিজ্ঞান) variations
+  if (
+    sub.includes('গার্হস্থ্য') ||
+    cleanName.includes('গার্হস্থ্য') ||
+    title.includes('গার্হস্থ্য') ||
+    sub.toLowerCase().includes('home science')
+  ) {
+    aliasesSet.add('গার্হস্থ্য বিজ্ঞান');
+    aliasesSet.add('গার্হস্থ্যবিজ্ঞান');
+    aliasesSet.add('গার্হস্থ্য বিজ্ঞান (Home Science)');
+    aliasesSet.add('গার্হস্থ্য বিজ্ঞান (৬ষ্ঠ শ্রেণি - NCTB)');
+    aliasesSet.add('গার্হস্থ্য বিজ্ঞান (৭ম শ্রেণি - NCTB)');
+    aliasesSet.add('গার্হস্থ্য বিজ্ঞান (৮ম শ্রেণি - NCTB)');
+    aliasesSet.add('গার্হস্থ্য বিজ্ঞান (৯ম-১০ম শ্রেণি - NCTB)');
+    aliasesSet.add('Home Science');
+  }
+
   // Build full list with both class-prefixed and non-class-prefixed keys
   const results: string[] = [];
   Array.from(aliasesSet).forEach((alias) => {

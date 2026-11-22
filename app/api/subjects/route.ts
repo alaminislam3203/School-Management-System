@@ -79,6 +79,19 @@ export function isMatchingSubject(
     return false;
   }
 
+  // Prevent cross-matching Agriculture and Home Science!
+  const isAgriA = normA.includes('কৃষি') || normA.includes('agri');
+  const isAgriB = normB.includes('কৃষি') || normB.includes('agri');
+  if (isAgriA !== isAgriB) {
+    return false;
+  }
+
+  const isHomeA = normA.includes('গার্হস্থ্য') || normA.includes('home science');
+  const isHomeB = normB.includes('গার্হস্থ্য') || normB.includes('home science');
+  if (isHomeA !== isHomeB) {
+    return false;
+  }
+
   // Common root subjects check for SSC & HSC
   // Longer/specific keywords MUST be checked before shorter substrings
   const baseWords = [

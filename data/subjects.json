@@ -288,8 +288,8 @@
   {
     "id": "nctb-c6-10",
     "classGrade": 6,
-    "subjectName": "কৃষি শিক্ষা / গার্হস্থ্য বিজ্ঞান",
-    "bookTitle": "কৃষি শিক্ষা (৬ষ্ঠ শ্রেণি - NCTB)",
+    "subjectName": "কৃষিশিক্ষা",
+    "bookTitle": "কৃষিশিক্ষা (৬ষ্ঠ শ্রেণি - NCTB)",
     "subjectCode": "১৩৪",
     "group": "সকল বিভাগ",
     "fullMarks": 100,
@@ -297,6 +297,19 @@
     "nctbBookUrl": "https://nctb.gov.bd",
     "createdAt": "2026-11-09T10:56:39.169Z",
     "coverImage": "https://res.cloudinary.com/ssg0zi2k/image/upload/f_auto,q_auto,w_600,c_limit/v1795360163/nctb_books/image-1795360163851.webp"
+  },
+  {
+    "id": "nctb-c6-10h",
+    "classGrade": 6,
+    "subjectName": "গার্হস্থ্য বিজ্ঞান",
+    "bookTitle": "গার্হস্থ্য বিজ্ঞান (৬ষ্ঠ শ্রেণি - NCTB)",
+    "subjectCode": "১৫১",
+    "group": "সকল বিভাগ",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-23T00:20:00.000Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c6-7",
@@ -431,8 +444,8 @@
   {
     "id": "nctb-c7-10",
     "classGrade": 7,
-    "subjectName": "কৃষি শিক্ষা / গার্হস্থ্য বিজ্ঞান",
-    "bookTitle": "কৃষি শিক্ষা (৭ম শ্রেণি - NCTB)",
+    "subjectName": "কৃষিশিক্ষা",
+    "bookTitle": "কৃষিশিক্ষা (৭ম শ্রেণি - NCTB)",
     "subjectCode": "১৩৪",
     "group": "সকল বিভাগ",
     "fullMarks": 100,
@@ -440,6 +453,19 @@
     "nctbBookUrl": "https://nctb.gov.bd",
     "createdAt": "2026-11-09T10:56:42.552Z",
     "coverImage": "https://res.cloudinary.com/ssg0zi2k/image/upload/f_auto,q_auto,w_600,c_limit/v1795362701/nctb_books/image-1795362701869.webp"
+  },
+  {
+    "id": "nctb-c7-10h",
+    "classGrade": 7,
+    "subjectName": "গার্হস্থ্য বিজ্ঞান",
+    "bookTitle": "গার্হস্থ্য বিজ্ঞান (৭ম শ্রেণি - NCTB)",
+    "subjectCode": "১৫১",
+    "group": "সকল বিভাগ",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-23T00:20:00.000Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c7-7",
@@ -574,8 +600,8 @@
   {
     "id": "nctb-c8-10",
     "classGrade": 8,
-    "subjectName": "কৃষি শিক্ষা / গার্হস্থ্য বিজ্ঞান",
-    "bookTitle": "কৃষি শিক্ষা (৮ম শ্রেণি - NCTB)",
+    "subjectName": "কৃষিশিক্ষা",
+    "bookTitle": "কৃষিশিক্ষা (৮ম শ্রেণি - NCTB)",
     "subjectCode": "১৩৪",
     "group": "সকল বিভাগ",
     "fullMarks": 100,
@@ -583,6 +609,19 @@
     "nctbBookUrl": "https://nctb.gov.bd",
     "createdAt": "2026-11-09T10:56:45.909Z",
     "coverImage": "https://res.cloudinary.com/ssg0zi2k/image/upload/f_auto,q_auto,w_600,c_limit/v1795366828/nctb_books/image-1795366828022.webp"
+  },
+  {
+    "id": "nctb-c8-10h",
+    "classGrade": 8,
+    "subjectName": "গার্হস্থ্য বিজ্ঞান",
+    "bookTitle": "গার্হস্থ্য বিজ্ঞান (৮ম শ্রেণি - NCTB)",
+    "subjectCode": "১৫১",
+    "group": "সকল বিভাগ",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-23T00:20:00.000Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c8-7",
@@ -858,6 +897,32 @@
     "coverImage": null
   },
   {
+    "id": "nctb-c9-20",
+    "classGrade": 9,
+    "subjectName": "কৃষিশিক্ষা (Agriculture Studies)",
+    "bookTitle": "কৃষিশিক্ষা (৯ম-১০ম শ্রেণি - NCTB)",
+    "subjectCode": "১৩৪",
+    "group": "সকল বিভাগ",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-23T00:20:00.000Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c9-21",
+    "classGrade": 9,
+    "subjectName": "গার্হস্থ্য বিজ্ঞান (Home Science)",
+    "bookTitle": "গার্হস্থ্য বিজ্ঞান (৯ম-১০ম শ্রেণি - NCTB)",
+    "subjectCode": "১৫১",
+    "group": "সকল বিভাগ",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-23T00:20:00.000Z",
+    "coverImage": null
+  },
+  {
     "id": "nctb-c10-1",
     "classGrade": 10,
     "subjectName": "বাংলা ১ম পত্র (সাহিত্য ও সহপাঠ)",
@@ -1102,6 +1167,32 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "createdAt": "2026-11-09T10:56:58.561Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c10-20",
+    "classGrade": 10,
+    "subjectName": "কৃষিশিক্ষা (Agriculture Studies)",
+    "bookTitle": "কৃষিশিক্ষা (১০ম শ্রেণি / SSC - NCTB)",
+    "subjectCode": "১৩৪",
+    "group": "সকল বিভাগ",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-23T00:20:00.000Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c10-21",
+    "classGrade": 10,
+    "subjectName": "গার্হস্থ্য বিজ্ঞান (Home Science)",
+    "bookTitle": "গার্হস্থ্য বিজ্ঞান (১০ম শ্রেণি / SSC - NCTB)",
+    "subjectCode": "১৫১",
+    "group": "সকল বিভাগ",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-23T00:20:00.000Z",
     "coverImage": null
   },
   {

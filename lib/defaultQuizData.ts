@@ -747,6 +747,8 @@ export const JUNIOR_SUBJECTS_5_8: QuizSubjectItem[] = [
   { name: 'ICT', icon: '💻', color: 'from-cyan-500 to-blue-600' },
   { name: 'ইসলাম ও নৈতিক শিক্ষা', icon: '🕌', color: 'from-emerald-600 to-green-700' },
   { name: 'হিন্দুধর্ম ও নৈতিক শিক্ষা', icon: '🛕', color: 'from-amber-600 to-orange-700' },
+  { name: 'কৃষিশিক্ষা', icon: '🌾', color: 'from-emerald-600 to-green-800' },
+  { name: 'গার্হস্থ্য বিজ্ঞান', icon: '🏡', color: 'from-pink-500 to-rose-700' },
 ];
 
 export const CLASS_LIST = [4, 5, 6, 7, 8, 9, 10, 11, 12];
@@ -1873,6 +1875,11 @@ export const DEFAULT_QUIZ_COVERS: QuizCovers = {
     "হিসাববিজ্ঞান": "/books/accounting.svg",
     "ব্যবসায় উদ্যোগ": "/books/accounting.svg",
     "ফিন্যান্স ও ব্যাংকিং": "/books/accounting.svg",
+    "কৃষিশিক্ষা": "/books/science.svg",
+    "কৃষি শিক্ষা": "/books/science.svg",
+    "কৃষিশিক্ষা (Agriculture Studies)": "/books/science.svg",
+    "গার্হস্থ্য বিজ্ঞান": "/books/science.svg",
+    "গার্হস্থ্য বিজ্ঞান (Home Science)": "/books/science.svg",
     "ইতিহাস ও বিশ্বসভ্যতা": "/books/bgs.svg",
     "ভূগোল ও পরিবেশ": "/books/science.svg",
     "পৌরনীতি ও নাগরিকতা": "/books/bgs.svg",

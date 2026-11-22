@@ -253,7 +253,6 @@ export default function AdminPage() {
         setCommandOpen((prev) => !prev);
       } else if (e.key === "Escape") {
         setCommandOpen(false);
-        setShowNotifications(false);
       }
     };
     window.addEventListener("keydown", handleKeyDown);

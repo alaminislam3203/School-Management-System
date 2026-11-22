@@ -248,11 +248,24 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'বিষয়ের নাম আবশ্যক' }, { status: 400 });
     }
 
+    let numericGrade = 7;
+    if (String(classGrade) === '9-10') numericGrade = 9;
+    else if (String(classGrade) === '11-12') numericGrade = 11;
+    else numericGrade = Number(classGrade) || 7;
+
     const newItem: NctbSubjectItem = {
-      id: `sub-c${classGrade}-${Date.now()}`,
-      classGrade: Number(classGrade),
+      id: `sub-c${numericGrade}-${Date.now()}`,
+      classGrade: numericGrade,
       subjectName: subjectName.trim(),
-      bookTitle: bookTitle?.trim() || `${subjectName.trim()} (${classGrade}ম শ্রেণি - NCTB)`,
+      bookTitle:
+        bookTitle?.trim() ||
+        `${subjectName.trim()} (${
+          numericGrade === 9
+            ? '৯ম-১০ম'
+            : numericGrade === 11
+            ? 'একাদশ-দ্বাদশ'
+            : numericGrade + 'ম'
+        } শ্রেণি - NCTB)`,
       subjectCode: subjectCode?.trim() || '১০১',
       group: group || 'সকল বিভাগ',
       fullMarks: Number(fullMarks) || 100,
@@ -282,8 +295,8 @@ export async function POST(req: Request) {
         newItem.coverImage || null
       );
 
-      // Auto-sync paired class (9 ↔ 10 and 11 ↔ 12) if coverImage is provided
-      if (pairedClass && newItem.coverImage) {
+      // Auto-sync or create in paired class (9 ↔ 10 and 11 ↔ 12)
+      if (pairedClass) {
         try {
           const allDbSubjects: any[] = await prisma.$queryRawUnsafe(
             `SELECT * FROM "ClassSubject" WHERE "classGrade" = $1`,
@@ -299,15 +312,41 @@ export async function POST(req: Request) {
 
           if (matchedPaired) {
             pairedSubjectId = matchedPaired.id;
-            await prisma.$executeRawUnsafe(
-              `UPDATE "ClassSubject" SET "coverImage" = $1 WHERE "id" = $2`,
-              newItem.coverImage,
-              matchedPaired.id
-            );
+            if (newItem.coverImage) {
+              await prisma.$executeRawUnsafe(
+                `UPDATE "ClassSubject" SET "coverImage" = $1 WHERE "id" = $2`,
+                newItem.coverImage,
+                matchedPaired.id
+              );
+            }
             pairedSyncMessage = `${newItem.classGrade === 9 || newItem.classGrade === 10 ? '৯ম ও ১০ম' : 'একাদশ ও দ্বাদশ'} শ্রেণির উভয় বিষয়ে কভার ফটো সফলভাবে সিঙ্ক হয়েছে!`;
+          } else {
+            // Also create in paired class so both 9 & 10 (or 11 & 12) have this subject!
+            const pairedItem: NctbSubjectItem = {
+              ...newItem,
+              id: `sub-c${pairedClass}-${Date.now()}`,
+              classGrade: pairedClass,
+              bookTitle: newItem.bookTitle.replace(`${newItem.classGrade}`, `${pairedClass}`),
+            };
+            await prisma.$executeRawUnsafe(
+              `INSERT INTO "ClassSubject" ("id", "classGrade", "subjectName", "bookTitle", "subjectCode", "group", "fullMarks", "isCompulsory", "nctbBookUrl", "coverImage")
+               VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+              pairedItem.id,
+              pairedItem.classGrade,
+              pairedItem.subjectName,
+              pairedItem.bookTitle,
+              pairedItem.subjectCode,
+              pairedItem.group,
+              pairedItem.fullMarks,
+              pairedItem.isCompulsory,
+              pairedItem.nctbBookUrl,
+              pairedItem.coverImage || null
+            );
+            pairedSubjectId = pairedItem.id;
+            pairedSyncMessage = `${newItem.classGrade === 9 || newItem.classGrade === 10 ? '৯ম ও ১০ম' : 'একাদশ ও দ্বাদশ'} উভয় শ্রেণিতে বিষয় সফলভাবে তৈরি ও সিঙ্ক হয়েছে!`;
           }
         } catch (syncErr) {
-          console.error('Error syncing paired subject cover in POST:', syncErr);
+          console.error('Error syncing paired subject in POST:', syncErr);
         }
       }
 
@@ -360,7 +399,18 @@ export async function POST(req: Request) {
       }
       return s;
     });
-    writeLocalSubjects([...current, newItem]);
+
+    if (pairedSubjectId && !current.some((s) => s.id === pairedSubjectId)) {
+      const pairedLocal: NctbSubjectItem = {
+        ...newItem,
+        id: pairedSubjectId,
+        classGrade: pairedClass!,
+        bookTitle: newItem.bookTitle.replace(`${newItem.classGrade}`, `${pairedClass}`),
+      };
+      writeLocalSubjects([...current, newItem, pairedLocal]);
+    } else {
+      writeLocalSubjects([...current, newItem]);
+    }
 
     return NextResponse.json({
       message: 'নতুন বিষয় ও NCTB বই সফলভাবে যুক্ত হয়েছে!',
@@ -549,15 +599,31 @@ export async function DELETE(req: Request) {
       return NextResponse.json({ error: 'বিষয় আইডি প্রয়োজন' }, { status: 400 });
     }
 
+    const current = readLocalSubjects();
+    const target = current.find((s) => s.id === id);
+    const pairedGrade = target ? getPairedClassGrade(Number(target.classGrade)) : null;
+    let pairedId: string | null = null;
+    if (pairedGrade && target) {
+      const match = current.find(
+        (s) => Number(s.classGrade) === pairedGrade && isMatchingSubject(target, s)
+      );
+      if (match) pairedId = match.id;
+    }
+
     try {
       await ensureSubjectTableAndSeed();
       await prisma.$executeRawUnsafe(`DELETE FROM "ClassSubject" WHERE "id" = $1`, id);
+      if (pairedId) {
+        await prisma.$executeRawUnsafe(`DELETE FROM "ClassSubject" WHERE "id" = $1`, pairedId);
+      }
     } catch {}
 
-    const current = readLocalSubjects().filter((s) => s.id !== id);
-    writeLocalSubjects(current);
+    const updated = current.filter((s) => s.id !== id && (!pairedId || s.id !== pairedId));
+    writeLocalSubjects(updated);
 
-    return NextResponse.json({ message: 'বিষয়টি মুছে ফেলা হয়েছে!' });
+    return NextResponse.json({
+      message: pairedId ? 'উভয় শ্রেণির বিষয় সফলভাবে মুছে ফেলা হয়েছে!' : 'বিষয়টি মুছে ফেলা হয়েছে!'
+    });
   } catch (error: any) {
     return NextResponse.json({ error: error.message || 'ডিলিট ব্যর্থ হয়েছে' }, { status: 500 });
   }

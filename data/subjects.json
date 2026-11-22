@@ -9,7 +9,8 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.127Z"
+    "createdAt": "2026-11-22T11:34:35.123Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c4-2",
@@ -21,7 +22,8 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-22T11:34:37.490Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c4-3",
@@ -33,7 +35,8 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-22T11:34:39.666Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c4-4",
@@ -45,7 +48,8 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-22T11:34:41.344Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c4-5",
@@ -57,7 +61,8 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-22T11:34:43.319Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c4-6",
@@ -69,7 +74,8 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-22T11:34:45.001Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c4-7",
@@ -81,79 +87,86 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-22T11:34:46.668Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c5-1",
     "classGrade": 5,
-    "subjectName": "বাংলা",
+    "subjectName": "বাংলা (Bangla)",
     "bookTitle": "আমার বাংলা বই (৫ম শ্রেণি - NCTB)",
     "subjectCode": "১০১",
     "group": "সকল বিভাগ",
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:33.858Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c5-2",
     "classGrade": 5,
-    "subjectName": "ইংরেজি",
+    "subjectName": "ইংরেজি (English)",
     "bookTitle": "English for Today (Class 5 - NCTB)",
     "subjectCode": "১০২",
     "group": "সকল বিভাগ",
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:34.196Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c5-3",
     "classGrade": 5,
-    "subjectName": "প্রাথমিক গণিত",
+    "subjectName": "প্রাথমিক গণিত (Mathematics)",
     "bookTitle": "প্রাথমিক গণিত (৫ম শ্রেণি - NCTB)",
     "subjectCode": "১০৩",
     "group": "সকল বিভাগ",
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:34.543Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c5-4",
     "classGrade": 5,
-    "subjectName": "প্রাথমিক বিজ্ঞান",
+    "subjectName": "প্রাথমিক বিজ্ঞান (Elementary Science)",
     "bookTitle": "প্রাথমিক বিজ্ঞান (৫ম শ্রেণি - NCTB)",
     "subjectCode": "১০৪",
     "group": "সকল বিভাগ",
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:34.879Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c5-5",
     "classGrade": 5,
-    "subjectName": "বাংলাদেশ ও বিশ্বপরিচয়",
+    "subjectName": "বাংলাদেশ ও বিশ্বপরিচয় (BGS)",
     "bookTitle": "বাংলাদেশ ও বিশ্বপরিচয় (৫ম শ্রেণি - NCTB)",
     "subjectCode": "১০৫",
     "group": "সকল বিভাগ",
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:35.235Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c5-6",
     "classGrade": 5,
-    "subjectName": "ইসলাম ও নৈতিক শিক্ষা",
+    "subjectName": "ইসলাম ও নৈতিক শিক্ষা (Islamic Studies)",
     "bookTitle": "ইসলাম ও নৈতিক শিক্ষা (৫ম শ্রেণি - NCTB)",
     "subjectCode": "১০৬",
     "group": "সকল বিভাগ",
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:35.606Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c5-7",
@@ -165,55 +178,60 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-22T11:34:58.875Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c6-1",
     "classGrade": 6,
-    "subjectName": "বাংলা ১ম পত্র",
+    "subjectName": "বাংলা ১ম পত্র (চারুপাঠ)",
     "bookTitle": "চারুপাঠ ও আনন্দপাঠ (৬ষ্ঠ শ্রেণি - NCTB)",
     "subjectCode": "১০১",
     "group": "সকল বিভাগ",
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:35.958Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c6-2",
     "classGrade": 6,
-    "subjectName": "বাংলা ২য় পত্র",
+    "subjectName": "বাংলা ব্যাকরণ ও নির্মিতি (২য় পত্র)",
     "bookTitle": "বাংলা ব্যাকরণ ও নির্মিতি (৬ষ্ঠ শ্রেণি - NCTB)",
     "subjectCode": "১০২",
     "group": "সকল বিভাগ",
     "fullMarks": 50,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:36.317Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c6-3",
     "classGrade": 6,
-    "subjectName": "ইংরেজি ১ম পত্র",
+    "subjectName": "ইংরেজি ১ম পত্র (English for Today)",
     "bookTitle": "English for Today (Class 6 - NCTB)",
     "subjectCode": "১০৭",
     "group": "সকল বিভাগ",
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:36.659Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c6-4",
     "classGrade": 6,
-    "subjectName": "ইংরেজি ২য় পত্র",
+    "subjectName": "ইংরেজি ২য় পত্র (English Grammar)",
     "bookTitle": "English Grammar and Composition (Class 6 - NCTB)",
     "subjectCode": "১০৮",
     "group": "সকল বিভাগ",
     "fullMarks": 50,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:37.002Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c6-5",
@@ -225,43 +243,8 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c6-6",
-    "classGrade": 6,
-    "subjectName": "বিজ্ঞান (Science)",
-    "bookTitle": "বিজ্ঞান (৬ষ্ঠ শ্রেণি - NCTB)",
-    "subjectCode": "১২৭",
-    "group": "সকল বিভাগ",
-    "fullMarks": 100,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c6-7",
-    "classGrade": 6,
-    "subjectName": "বাংলাদেশ ও বিশ্বপরিচয় (BGS)",
-    "bookTitle": "বাংলাদেশ ও বিশ্বপরিচয় (৬ষ্ঠ শ্রেণি - NCTB)",
-    "subjectCode": "১৫০",
-    "group": "সকল বিভাগ",
-    "fullMarks": 100,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c6-8",
-    "classGrade": 6,
-    "subjectName": "তথ্য ও যোগাযোগ প্রযুক্তি (ICT)",
-    "bookTitle": "তথ্য ও যোগাযোগ প্রযুক্তি (৬ষ্ঠ শ্রেণি - NCTB)",
-    "subjectCode": "১৫৪",
-    "group": "সকল বিভাগ",
-    "fullMarks": 50,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:37.344Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c6-9",
@@ -273,7 +256,8 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:38.821Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c6-9h",
@@ -285,7 +269,21 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-22T11:35:17.000Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c6-6",
+    "classGrade": 6,
+    "subjectName": "বিজ্ঞান (Science)",
+    "bookTitle": "বিজ্ঞান (৬ষ্ঠ শ্রেণি - NCTB)",
+    "subjectCode": "১২৭",
+    "group": "সকল বিভাগ",
+    "fullMarks": 100,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:56:37.695Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c6-10",
@@ -297,55 +295,86 @@
     "fullMarks": 100,
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:39.169Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c6-7",
+    "classGrade": 6,
+    "subjectName": "বাংলাদেশ ও বিশ্বপরিচয় (BGS)",
+    "bookTitle": "বাংলাদেশ ও বিশ্বপরিচয় (৬ষ্ঠ শ্রেণি - NCTB)",
+    "subjectCode": "১৫০",
+    "group": "সকল বিভাগ",
+    "fullMarks": 100,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:56:38.115Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c6-8",
+    "classGrade": 6,
+    "subjectName": "তথ্য ও যোগাযোগ প্রযুক্তি (ICT)",
+    "bookTitle": "তথ্য ও যোগাযোগ প্রযুক্তি (৬ষ্ঠ শ্রেণি - NCTB)",
+    "subjectCode": "১৫৪",
+    "group": "সকল বিভাগ",
+    "fullMarks": 50,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:56:38.472Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c7-1",
     "classGrade": 7,
-    "subjectName": "বাংলা ১ম পত্র",
+    "subjectName": "বাংলা ১ম পত্র (সপ্তবর্ণা)",
     "bookTitle": "সপ্তবর্ণা ও আনন্দপাঠ (৭ম শ্রেণি - NCTB)",
     "subjectCode": "১০১",
     "group": "সকল বিভাগ",
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:39.510Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c7-2",
     "classGrade": 7,
-    "subjectName": "বাংলা ২য় পত্র",
+    "subjectName": "বাংলা ব্যাকরণ ও নির্মিতি (২য় পত্র)",
     "bookTitle": "বাংলা ব্যাকরণ ও নির্মিতি (৭ম শ্রেণি - NCTB)",
     "subjectCode": "১০২",
     "group": "সকল বিভাগ",
     "fullMarks": 50,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:39.844Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c7-3",
     "classGrade": 7,
-    "subjectName": "ইংরেজি ১ম পত্র",
+    "subjectName": "ইংরেজি ১ম পত্র (English for Today)",
     "bookTitle": "English for Today (Class 7 - NCTB)",
     "subjectCode": "১০৭",
     "group": "সকল বিভাগ",
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:40.177Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c7-4",
     "classGrade": 7,
-    "subjectName": "ইংরেজি ২য় পত্র",
+    "subjectName": "ইংরেজি ২য় পত্র (English Grammar)",
     "bookTitle": "English Grammar and Composition (Class 7 - NCTB)",
     "subjectCode": "১০৮",
     "group": "সকল বিভাগ",
     "fullMarks": 50,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:40.513Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c7-5",
@@ -357,43 +386,8 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c7-6",
-    "classGrade": 7,
-    "subjectName": "বিজ্ঞান (Science)",
-    "bookTitle": "বিজ্ঞান (৭ম শ্রেণি - NCTB)",
-    "subjectCode": "১২৭",
-    "group": "সকল বিভাগ",
-    "fullMarks": 100,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c7-7",
-    "classGrade": 7,
-    "subjectName": "বাংলাদেশ ও বিশ্বপরিচয় (BGS)",
-    "bookTitle": "বাংলাদেশ ও বিশ্বপরিচয় (৭ম শ্রেণি - NCTB)",
-    "subjectCode": "১৫০",
-    "group": "সকল বিভাগ",
-    "fullMarks": 100,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c7-8",
-    "classGrade": 7,
-    "subjectName": "তথ্য ও যোগাযোগ প্রযুক্তি (ICT)",
-    "bookTitle": "তথ্য ও যোগাযোগ প্রযুক্তি (৭ম শ্রেণি - NCTB)",
-    "subjectCode": "১৫৪",
-    "group": "সকল বিভাগ",
-    "fullMarks": 50,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:40.845Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c7-9",
@@ -405,7 +399,8 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:42.216Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c7-9h",
@@ -417,7 +412,21 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-22T11:35:26.536Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c7-6",
+    "classGrade": 7,
+    "subjectName": "বিজ্ঞান (Science)",
+    "bookTitle": "বিজ্ঞান (৭ম শ্রেণি - NCTB)",
+    "subjectCode": "১২৭",
+    "group": "সকল বিভাগ",
+    "fullMarks": 100,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:56:41.181Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c7-10",
@@ -429,55 +438,86 @@
     "fullMarks": 100,
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:42.552Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c7-7",
+    "classGrade": 7,
+    "subjectName": "বাংলাদেশ ও বিশ্বপরিচয় (BGS)",
+    "bookTitle": "বাংলাদেশ ও বিশ্বপরিচয় (৭ম শ্রেণি - NCTB)",
+    "subjectCode": "১৫০",
+    "group": "সকল বিভাগ",
+    "fullMarks": 100,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:56:41.515Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c7-8",
+    "classGrade": 7,
+    "subjectName": "তথ্য ও যোগাযোগ প্রযুক্তি (ICT)",
+    "bookTitle": "তথ্য ও যোগাযোগ প্রযুক্তি (৭ম শ্রেণি - NCTB)",
+    "subjectCode": "১৫৪",
+    "group": "সকল বিভাগ",
+    "fullMarks": 50,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:56:41.861Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c8-1",
     "classGrade": 8,
-    "subjectName": "বাংলা ১ম পত্র",
+    "subjectName": "বাংলা ১ম পত্র (সাহিত্য কণিকা)",
     "bookTitle": "সাহিত্য কণিকা ও আনন্দপাঠ (৮ম শ্রেণি - NCTB)",
     "subjectCode": "১০১",
     "group": "সকল বিভাগ",
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:42.884Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c8-2",
     "classGrade": 8,
-    "subjectName": "বাংলা ২য় পত্র",
+    "subjectName": "বাংলা ব্যাকরণ ও নির্মিতি (২য় পত্র)",
     "bookTitle": "বাংলা ব্যাকরণ ও নির্মিতি (৮ম শ্রেণি - NCTB)",
     "subjectCode": "১০২",
     "group": "সকল বিভাগ",
     "fullMarks": 50,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:43.222Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c8-3",
     "classGrade": 8,
-    "subjectName": "ইংরেজি ১ম পত্র",
+    "subjectName": "ইংরেজি ১ম পত্র (English for Today)",
     "bookTitle": "English for Today (Class 8 - NCTB)",
     "subjectCode": "১০৭",
     "group": "সকল বিভাগ",
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:43.555Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c8-4",
     "classGrade": 8,
-    "subjectName": "ইংরেজি ২য় পত্র",
+    "subjectName": "ইংরেজি ২য় পত্র (English Grammar)",
     "bookTitle": "English Grammar and Composition (Class 8 - NCTB)",
     "subjectCode": "১০৮",
     "group": "সকল বিভাগ",
     "fullMarks": 50,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:43.892Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c8-5",
@@ -489,43 +529,8 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c8-6",
-    "classGrade": 8,
-    "subjectName": "বিজ্ঞান (Science)",
-    "bookTitle": "বিজ্ঞান (৮ম শ্রেণি - NCTB)",
-    "subjectCode": "১২৭",
-    "group": "সকল বিভাগ",
-    "fullMarks": 100,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c8-7",
-    "classGrade": 8,
-    "subjectName": "বাংলাদেশ ও বিশ্বপরিচয় (BGS)",
-    "bookTitle": "বাংলাদেশ ও বিশ্বপরিচয় (৮ম শ্রেণি - NCTB)",
-    "subjectCode": "১৫০",
-    "group": "সকল বিভাগ",
-    "fullMarks": 100,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c8-8",
-    "classGrade": 8,
-    "subjectName": "তথ্য ও যোগাযোগ প্রযুক্তি (ICT)",
-    "bookTitle": "তথ্য ও যোগাযোগ প্রযুক্তি (৮ম শ্রেণি - NCTB)",
-    "subjectCode": "১৫৪",
-    "group": "সকল বিভাগ",
-    "fullMarks": 50,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:44.229Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c8-9",
@@ -537,7 +542,8 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:45.573Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c8-9h",
@@ -549,7 +555,21 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-22T11:35:26.590Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c8-6",
+    "classGrade": 8,
+    "subjectName": "বিজ্ঞান (Science)",
+    "bookTitle": "বিজ্ঞান (৮ম শ্রেণি - NCTB)",
+    "subjectCode": "১২৭",
+    "group": "সকল বিভাগ",
+    "fullMarks": 100,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:56:44.567Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c8-10",
@@ -561,55 +581,86 @@
     "fullMarks": 100,
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:45.909Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c8-7",
+    "classGrade": 8,
+    "subjectName": "বাংলাদেশ ও বিশ্বপরিচয় (BGS)",
+    "bookTitle": "বাংলাদেশ ও বিশ্বপরিচয় (৮ম শ্রেণি - NCTB)",
+    "subjectCode": "১৫০",
+    "group": "সকল বিভাগ",
+    "fullMarks": 100,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:56:44.897Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c8-8",
+    "classGrade": 8,
+    "subjectName": "তথ্য ও যোগাযোগ প্রযুক্তি (ICT)",
+    "bookTitle": "তথ্য ও যোগাযোগ প্রযুক্তি (৮ম শ্রেণি - NCTB)",
+    "subjectCode": "১৫৪",
+    "group": "সকল বিভাগ",
+    "fullMarks": 50,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:56:45.235Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c9-1",
     "classGrade": 9,
-    "subjectName": "বাংলা ১ম পত্র",
+    "subjectName": "বাংলা ১ম পত্র (সাহিত্য ও সহপাঠ)",
     "bookTitle": "মাধ্যমিক বাংলা সাহিত্য ও সহপাঠ (৯ম-১০ম শ্রেণি - NCTB)",
     "subjectCode": "১০১",
     "group": "সকল বিভাগ",
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:46.264Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c9-2",
     "classGrade": 9,
-    "subjectName": "বাংলা ২য় পত্র",
+    "subjectName": "বাংলা ২য় পত্র (ব্যাকরণ ও নির্মিতি)",
     "bookTitle": "বাংলা ভাষার ব্যাকরণ ও নির্মিতি (৯ম-১০ম শ্রেণি - NCTB)",
     "subjectCode": "১০২",
     "group": "সকল বিভাগ",
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:46.602Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c9-3",
     "classGrade": 9,
-    "subjectName": "ইংরেজি ১ম পত্র",
+    "subjectName": "ইংরেজি ১ম পত্র (English for Today)",
     "bookTitle": "English for Today (Classes 9-10 - NCTB)",
     "subjectCode": "১০৭",
     "group": "সকল বিভাগ",
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:46.985Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c9-4",
     "classGrade": 9,
-    "subjectName": "ইংরেজি ২য় পত্র",
+    "subjectName": "ইংরেজি ২য় পত্র (English Grammar)",
     "bookTitle": "English Grammar and Composition (Classes 9-10 - NCTB)",
     "subjectCode": "১০৮",
     "group": "সকল বিভাগ",
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:47.676Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c9-5",
@@ -621,103 +672,8 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c9-6",
-    "classGrade": 9,
-    "subjectName": "তথ্য ও যোগাযোগ প্রযুক্তি (ICT)",
-    "bookTitle": "তথ্য ও যোগাযোগ প্রযুক্তি (৯ম-১০ম শ্রেণি - NCTB)",
-    "subjectCode": "১৫৪",
-    "group": "সকল বিভাগ",
-    "fullMarks": 50,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c9-7",
-    "classGrade": 9,
-    "subjectName": "পদার্থবিজ্ঞান (Physics)",
-    "bookTitle": "পদার্থবিজ্ঞান (৯ম-১০ম শ্রেণি - NCTB)",
-    "subjectCode": "১৩৬",
-    "group": "বিজ্ঞান",
-    "fullMarks": 100,
-    "isCompulsory": false,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c9-8",
-    "classGrade": 9,
-    "subjectName": "রসায়ন (Chemistry)",
-    "bookTitle": "রসায়ন (৯ম-১০ম শ্রেণি - NCTB)",
-    "subjectCode": "১৩৭",
-    "group": "বিজ্ঞান",
-    "fullMarks": 100,
-    "isCompulsory": false,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c9-9",
-    "classGrade": 9,
-    "subjectName": "জীববিজ্ঞান (Biology)",
-    "bookTitle": "জীববিজ্ঞান (৯ম-১০ম শ্রেণি - NCTB)",
-    "subjectCode": "১৩৮",
-    "group": "বিজ্ঞান",
-    "fullMarks": 100,
-    "isCompulsory": false,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c9-10",
-    "classGrade": 9,
-    "subjectName": "উচ্চতর গণিত (Higher Mathematics)",
-    "bookTitle": "উচ্চতর গণিত (৯ম-১০ম শ্রেণি - NCTB)",
-    "subjectCode": "১২৬",
-    "group": "বিজ্ঞান",
-    "fullMarks": 100,
-    "isCompulsory": false,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c9-11",
-    "classGrade": 9,
-    "subjectName": "বাংলাদেশ ও বিশ্বপরিচয় (BGS)",
-    "bookTitle": "বাংলাদেশ ও বিশ্বপরিচয় (৯ম-১০ম শ্রেণি - NCTB)",
-    "subjectCode": "১৫০",
-    "group": "বিজ্ঞান",
-    "fullMarks": 100,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c9-12",
-    "classGrade": 9,
-    "subjectName": "সাধারণ বিজ্ঞান (Science)",
-    "bookTitle": "বিজ্ঞান (৯ম-১০ম শ্রেণি - NCTB)",
-    "subjectCode": "১২৭",
-    "group": "মানবিক",
-    "fullMarks": 100,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c9-13",
-    "classGrade": 9,
-    "subjectName": "বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা",
-    "bookTitle": "বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা (৯ম-১০ম শ্রেণি - NCTB)",
-    "subjectCode": "১৫৩",
-    "group": "মানবিক",
-    "fullMarks": 100,
-    "isCompulsory": false,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:48.101Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c9-14",
@@ -729,55 +685,8 @@
     "fullMarks": 100,
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c9-15",
-    "classGrade": 9,
-    "subjectName": "পৌরনীতি ও নাগরিকতা (Civics)",
-    "bookTitle": "পৌরনীতি ও নাগরিকতা (৯ম-১০ম শ্রেণি - NCTB)",
-    "subjectCode": "১৪০",
-    "group": "মানবিক",
-    "fullMarks": 100,
-    "isCompulsory": false,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c9-16",
-    "classGrade": 9,
-    "subjectName": "হিসাববিজ্ঞান (Accounting)",
-    "bookTitle": "হিসাববিজ্ঞান (৯ম-১০ম শ্রেণি - NCTB)",
-    "subjectCode": "১৪৬",
-    "group": "ব্যবসায় শিক্ষা",
-    "fullMarks": 100,
-    "isCompulsory": false,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c9-17",
-    "classGrade": 9,
-    "subjectName": "ফিন্যান্স ও ব্যাংকিং (Finance & Banking)",
-    "bookTitle": "ফিন্যান্স ও ব্যাংকিং (৯ম-১০ম শ্রেণি - NCTB)",
-    "subjectCode": "১৫২",
-    "group": "ব্যবসায় শিক্ষা",
-    "fullMarks": 100,
-    "isCompulsory": false,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c9-18",
-    "classGrade": 9,
-    "subjectName": "ব্যবসায় উদ্যোগ (Business Entrepreneurship)",
-    "bookTitle": "ব্যবসায় উদ্যোগ (৯ম-১০ম শ্রেণি - NCTB)",
-    "subjectCode": "১৪৩",
-    "group": "ব্যবসায় শিক্ষা",
-    "fullMarks": 100,
-    "isCompulsory": false,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:54.346Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c9-19",
@@ -789,55 +698,216 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:56.509Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c9-10",
+    "classGrade": 9,
+    "subjectName": "উচ্চতর গণিত (Higher Mathematics)",
+    "bookTitle": "উচ্চতর গণিত (৯ম-১০ম শ্রেণি - NCTB)",
+    "subjectCode": "১২৬",
+    "group": "বিজ্ঞান",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:56:52.965Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c9-12",
+    "classGrade": 9,
+    "subjectName": "সাধারণ বিজ্ঞান (Science)",
+    "bookTitle": "বিজ্ঞান (৯ম-১০ম শ্রেণি - NCTB)",
+    "subjectCode": "১২৭",
+    "group": "মানবিক",
+    "fullMarks": 100,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:56:53.651Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c9-7",
+    "classGrade": 9,
+    "subjectName": "পদার্থবিজ্ঞান (Physics)",
+    "bookTitle": "পদার্থবিজ্ঞান (৯ম-১০ম শ্রেণি - NCTB)",
+    "subjectCode": "১৩৬",
+    "group": "বিজ্ঞান",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:56:51.938Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c9-8",
+    "classGrade": 9,
+    "subjectName": "রসায়ন (Chemistry)",
+    "bookTitle": "রসায়ন (৯ম-১০ম শ্রেণি - NCTB)",
+    "subjectCode": "১৩৭",
+    "group": "বিজ্ঞান",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:56:52.281Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c9-9",
+    "classGrade": 9,
+    "subjectName": "জীববিজ্ঞান (Biology)",
+    "bookTitle": "জীববিজ্ঞান (৯ম-১০ম শ্রেণি - NCTB)",
+    "subjectCode": "১৩৮",
+    "group": "বিজ্ঞান",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:56:52.623Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c9-15",
+    "classGrade": 9,
+    "subjectName": "পৌরনীতি ও নাগরিকতা (Civics)",
+    "bookTitle": "পৌরনীতি ও নাগরিকতা (৯ম-১০ম শ্রেণি - NCTB)",
+    "subjectCode": "১৪০",
+    "group": "মানবিক",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:56:54.685Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c9-18",
+    "classGrade": 9,
+    "subjectName": "ব্যবসায় উদ্যোগ (Business Entrepreneurship)",
+    "bookTitle": "ব্যবসায় উদ্যোগ (৯ম-১০ম শ্রেণি - NCTB)",
+    "subjectCode": "১৪৩",
+    "group": "ব্যবসায় শিক্ষা",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:56:56.171Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c9-16",
+    "classGrade": 9,
+    "subjectName": "হিসাববিজ্ঞান (Accounting)",
+    "bookTitle": "হিসাববিজ্ঞান (৯ম-১০ম শ্রেণি - NCTB)",
+    "subjectCode": "১৪৬",
+    "group": "ব্যবসায় শিক্ষা",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:56:55.481Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c9-11",
+    "classGrade": 9,
+    "subjectName": "বাংলাদেশ ও বিশ্বপরিচয় (BGS)",
+    "bookTitle": "বাংলাদেশ ও বিশ্বপরিচয় (৯ম-১০ম শ্রেণি - NCTB)",
+    "subjectCode": "১৫০",
+    "group": "বিজ্ঞান",
+    "fullMarks": 100,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:56:53.305Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c9-17",
+    "classGrade": 9,
+    "subjectName": "ফিন্যান্স ও ব্যাংকিং (Finance & Banking)",
+    "bookTitle": "ফিন্যান্স ও ব্যাংকিং (৯ম-১০ম শ্রেণি - NCTB)",
+    "subjectCode": "১৫২",
+    "group": "ব্যবসায় শিক্ষা",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:56:55.825Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c9-13",
+    "classGrade": 9,
+    "subjectName": "বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা",
+    "bookTitle": "বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা (৯ম-১০ম শ্রেণি - NCTB)",
+    "subjectCode": "১৫৩",
+    "group": "মানবিক",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:56:53.994Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c9-6",
+    "classGrade": 9,
+    "subjectName": "তথ্য ও যোগাযোগ প্রযুক্তি (ICT)",
+    "bookTitle": "তথ্য ও যোগাযোগ প্রযুক্তি (৯ম-১০ম শ্রেণি - NCTB)",
+    "subjectCode": "১৫৪",
+    "group": "সকল বিভাগ",
+    "fullMarks": 50,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:56:51.253Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c10-1",
     "classGrade": 10,
-    "subjectName": "বাংলা ১ম পত্র",
+    "subjectName": "বাংলা ১ম পত্র (সাহিত্য ও সহপাঠ)",
     "bookTitle": "মাধ্যমিক বাংলা সাহিত্য ও সহপাঠ (১০ম শ্রেণি / SSC - NCTB)",
     "subjectCode": "১০১",
     "group": "সকল বিভাগ",
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:56.861Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c10-2",
     "classGrade": 10,
-    "subjectName": "বাংলা ২য় পত্র",
+    "subjectName": "বাংলা ২য় পত্র (ব্যাকরণ ও নির্মিতি)",
     "bookTitle": "বাংলা ভাষার ব্যাকরণ ও নির্মিতি (১০ম শ্রেণি / SSC - NCTB)",
     "subjectCode": "১০২",
     "group": "সকল বিভাগ",
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:57.200Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c10-3",
     "classGrade": 10,
-    "subjectName": "ইংরেজি ১ম পত্র",
+    "subjectName": "ইংরেজি ১ম পত্র (English for Today)",
     "bookTitle": "English for Today (Class 10 / SSC - NCTB)",
     "subjectCode": "১০৭",
     "group": "সকল বিভাগ",
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:57.539Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c10-4",
     "classGrade": 10,
-    "subjectName": "ইংরেজি ২য় পত্র",
+    "subjectName": "ইংরেজি ২য় পত্র (English Grammar)",
     "bookTitle": "English Grammar and Composition (Class 10 / SSC - NCTB)",
     "subjectCode": "১০৮",
     "group": "সকল বিভাগ",
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:57.878Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c10-5",
@@ -849,103 +919,8 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c10-6",
-    "classGrade": 10,
-    "subjectName": "তথ্য ও যোগাযোগ প্রযুক্তি (ICT)",
-    "bookTitle": "তথ্য ও যোগাযোগ প্রযুক্তি (১০ম শ্রেণি / SSC - NCTB)",
-    "subjectCode": "১৫৪",
-    "group": "সকল বিভাগ",
-    "fullMarks": 50,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c10-7",
-    "classGrade": 10,
-    "subjectName": "পদার্থবিজ্ঞান (Physics)",
-    "bookTitle": "পদার্থবিজ্ঞান (১০ম শ্রেণি / SSC - NCTB)",
-    "subjectCode": "১৩৬",
-    "group": "বিজ্ঞান",
-    "fullMarks": 100,
-    "isCompulsory": false,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c10-8",
-    "classGrade": 10,
-    "subjectName": "রসায়ন (Chemistry)",
-    "bookTitle": "রসায়ন (১০ম শ্রেণি / SSC - NCTB)",
-    "subjectCode": "১৩৭",
-    "group": "বিজ্ঞান",
-    "fullMarks": 100,
-    "isCompulsory": false,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c10-9",
-    "classGrade": 10,
-    "subjectName": "জীববিজ্ঞান (Biology)",
-    "bookTitle": "জীববিজ্ঞান (১০ম শ্রেণি / SSC - NCTB)",
-    "subjectCode": "১৩৮",
-    "group": "বিজ্ঞান",
-    "fullMarks": 100,
-    "isCompulsory": false,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c10-10",
-    "classGrade": 10,
-    "subjectName": "উচ্চতর গণিত (Higher Mathematics)",
-    "bookTitle": "উচ্চতর গণিত (১০ম শ্রেণি / SSC - NCTB)",
-    "subjectCode": "১২৬",
-    "group": "বিজ্ঞান",
-    "fullMarks": 100,
-    "isCompulsory": false,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c10-11",
-    "classGrade": 10,
-    "subjectName": "বাংলাদেশ ও বিশ্বপরিচয় (BGS)",
-    "bookTitle": "বাংলাদেশ ও বিশ্বপরিচয় (১০ম শ্রেণি / SSC - NCTB)",
-    "subjectCode": "১৫০",
-    "group": "বিজ্ঞান",
-    "fullMarks": 100,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c10-12",
-    "classGrade": 10,
-    "subjectName": "সাধারণ বিজ্ঞান (Science)",
-    "bookTitle": "বিজ্ঞান (১০ম শ্রেণি / SSC - NCTB)",
-    "subjectCode": "১২৭",
-    "group": "মানবিক",
-    "fullMarks": 100,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c10-13",
-    "classGrade": 10,
-    "subjectName": "বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা",
-    "bookTitle": "বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা (১০ম শ্রেণি / SSC - NCTB)",
-    "subjectCode": "১৫৩",
-    "group": "মানবিক",
-    "fullMarks": 100,
-    "isCompulsory": false,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:56:58.220Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c10-14",
@@ -957,55 +932,8 @@
     "fullMarks": 100,
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c10-15",
-    "classGrade": 10,
-    "subjectName": "পৌরনীতি ও নাগরিকতা (Civics)",
-    "bookTitle": "পৌরনীতি ও নাগরিকতা (১০ম শ্রেণি / SSC - NCTB)",
-    "subjectCode": "১৪০",
-    "group": "মানবিক",
-    "fullMarks": 100,
-    "isCompulsory": false,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c10-16",
-    "classGrade": 10,
-    "subjectName": "হিসাববিজ্ঞান (Accounting)",
-    "bookTitle": "হিসাববিজ্ঞান (১০ম শ্রেণি / SSC - NCTB)",
-    "subjectCode": "১৪৬",
-    "group": "ব্যবসায় শিক্ষা",
-    "fullMarks": 100,
-    "isCompulsory": false,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c10-17",
-    "classGrade": 10,
-    "subjectName": "ফিন্যান্স ও ব্যাংকিং (Finance & Banking)",
-    "bookTitle": "ফিন্যান্স ও ব্যাংকিং (১০ম শ্রেণি / SSC - NCTB)",
-    "subjectCode": "১৫২",
-    "group": "ব্যবসায় শিক্ষা",
-    "fullMarks": 100,
-    "isCompulsory": false,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c10-18",
-    "classGrade": 10,
-    "subjectName": "ব্যবসায় উদ্যোগ (Business Entrepreneurship)",
-    "bookTitle": "ব্যবসায় উদ্যোগ (১০ম শ্রেণি / SSC - NCTB)",
-    "subjectCode": "১৪৩",
-    "group": "ব্যবসায় শিক্ষা",
-    "fullMarks": 100,
-    "isCompulsory": false,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:57:01.322Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c10-19",
@@ -1017,7 +945,164 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-09T10:57:03.062Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c10-10",
+    "classGrade": 10,
+    "subjectName": "উচ্চতর গণিত (Higher Mathematics)",
+    "bookTitle": "উচ্চতর গণিত (১০ম শ্রেণি / SSC - NCTB)",
+    "subjectCode": "১২৬",
+    "group": "বিজ্ঞান",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:56:59.957Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c10-12",
+    "classGrade": 10,
+    "subjectName": "সাধারণ বিজ্ঞান (Science)",
+    "bookTitle": "বিজ্ঞান (১০ম শ্রেণি / SSC - NCTB)",
+    "subjectCode": "১২৭",
+    "group": "মানবিক",
+    "fullMarks": 100,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:57:00.642Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c10-7",
+    "classGrade": 10,
+    "subjectName": "পদার্থবিজ্ঞান (Physics)",
+    "bookTitle": "পদার্থবিজ্ঞান (১০ম শ্রেণি / SSC - NCTB)",
+    "subjectCode": "১৩৬",
+    "group": "বিজ্ঞান",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:56:58.922Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c10-8",
+    "classGrade": 10,
+    "subjectName": "রসায়ন (Chemistry)",
+    "bookTitle": "রসায়ন (১০ম শ্রেণি / SSC - NCTB)",
+    "subjectCode": "১৩৭",
+    "group": "বিজ্ঞান",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:56:59.264Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c10-9",
+    "classGrade": 10,
+    "subjectName": "জীববিজ্ঞান (Biology)",
+    "bookTitle": "জীববিজ্ঞান (১০ম শ্রেণি / SSC - NCTB)",
+    "subjectCode": "১৩৮",
+    "group": "বিজ্ঞান",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:56:59.607Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c10-15",
+    "classGrade": 10,
+    "subjectName": "পৌরনীতি ও নাগরিকতা (Civics)",
+    "bookTitle": "পৌরনীতি ও নাগরিকতা (১০ম শ্রেণি / SSC - NCTB)",
+    "subjectCode": "১৪০",
+    "group": "মানবিক",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:57:01.666Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c10-18",
+    "classGrade": 10,
+    "subjectName": "ব্যবসায় উদ্যোগ (Business Entrepreneurship)",
+    "bookTitle": "ব্যবসায় উদ্যোগ (১০ম শ্রেণি / SSC - NCTB)",
+    "subjectCode": "১৪৩",
+    "group": "ব্যবসায় শিক্ষা",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:57:02.718Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c10-16",
+    "classGrade": 10,
+    "subjectName": "হিসাববিজ্ঞান (Accounting)",
+    "bookTitle": "হিসাববিজ্ঞান (১০ম শ্রেণি / SSC - NCTB)",
+    "subjectCode": "১৪৬",
+    "group": "ব্যবসায় শিক্ষা",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:57:02.014Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c10-11",
+    "classGrade": 10,
+    "subjectName": "বাংলাদেশ ও বিশ্বপরিচয় (BGS)",
+    "bookTitle": "বাংলাদেশ ও বিশ্বপরিচয় (১০ম শ্রেণি / SSC - NCTB)",
+    "subjectCode": "১৫০",
+    "group": "বিজ্ঞান",
+    "fullMarks": 100,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:57:00.297Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c10-17",
+    "classGrade": 10,
+    "subjectName": "ফিন্যান্স ও ব্যাংকিং (Finance & Banking)",
+    "bookTitle": "ফিন্যান্স ও ব্যাংকিং (১০ম শ্রেণি / SSC - NCTB)",
+    "subjectCode": "১৫২",
+    "group": "ব্যবসায় শিক্ষা",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:57:02.372Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c10-13",
+    "classGrade": 10,
+    "subjectName": "বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা",
+    "bookTitle": "বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা (১০ম শ্রেণি / SSC - NCTB)",
+    "subjectCode": "১৫৩",
+    "group": "মানবিক",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:57:00.980Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c10-6",
+    "classGrade": 10,
+    "subjectName": "তথ্য ও যোগাযোগ প্রযুক্তি (ICT)",
+    "bookTitle": "তথ্য ও যোগাযোগ প্রযুক্তি (১০ম শ্রেণি / SSC - NCTB)",
+    "subjectCode": "১৫৪",
+    "group": "সকল বিভাগ",
+    "fullMarks": 50,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-09T10:56:58.561Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c11-1",
@@ -1029,7 +1114,8 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-22T11:35:26.645Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c11-2",
@@ -1041,7 +1127,8 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-22T11:35:26.699Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c11-3",
@@ -1053,7 +1140,8 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-22T11:35:26.753Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c11-4",
@@ -1065,127 +1153,8 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c11-5",
-    "classGrade": 11,
-    "subjectName": "তথ্য ও যোগাযোগ প্রযুক্তি (ICT)",
-    "bookTitle": "তথ্য ও যোগাযোগ প্রযুক্তি (একাদশ শ্রেণি - NCTB)",
-    "subjectCode": "২৭৫",
-    "group": "সকল বিভাগ",
-    "fullMarks": 100,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c11-6",
-    "classGrade": 11,
-    "subjectName": "পদার্থবিজ্ঞান ১ম পত্র",
-    "bookTitle": "পদার্থবিজ্ঞান ১ম পত্র (একাদশ শ্রেণি - NCTB)",
-    "subjectCode": "১৭৪",
-    "group": "বিজ্ঞান",
-    "fullMarks": 100,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c11-7",
-    "classGrade": 11,
-    "subjectName": "রসায়ন ১ম পত্র",
-    "bookTitle": "রসায়ন ১ম পত্র (একাদশ শ্রেণি - NCTB)",
-    "subjectCode": "১৭৬",
-    "group": "বিজ্ঞান",
-    "fullMarks": 100,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c11-8",
-    "classGrade": 11,
-    "subjectName": "জীববিজ্ঞান ১ম পত্র (উদ্ভিদবিজ্ঞান)",
-    "bookTitle": "জীববিজ্ঞান ১ম পত্র (একাদশ শ্রেণি - NCTB)",
-    "subjectCode": "১৭৮",
-    "group": "বিজ্ঞান",
-    "fullMarks": 100,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c11-9",
-    "classGrade": 11,
-    "subjectName": "উচ্চতর গণিত ১ম পত্র",
-    "bookTitle": "উচ্চতর গণিত ১ম পত্র (একাদশ শ্রেণি - NCTB)",
-    "subjectCode": "২৬৫",
-    "group": "বিজ্ঞান",
-    "fullMarks": 100,
-    "isCompulsory": false,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c11-10",
-    "classGrade": 11,
-    "subjectName": "হিসাববিজ্ঞান ১ম পত্র",
-    "bookTitle": "হিসাববিজ্ঞান ১ম পত্র (একাদশ শ্রেণি - NCTB)",
-    "subjectCode": "২৫৩",
-    "group": "ব্যবসায় শিক্ষা",
-    "fullMarks": 100,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c11-11",
-    "classGrade": 11,
-    "subjectName": "ব্যবসায় সংগঠন ও ব্যবস্থাপনা ১ম পত্র",
-    "bookTitle": "ব্যবসায় সংগঠন ও ব্যবস্থাপনা ১ম পত্র (একাদশ শ্রেণি - NCTB)",
-    "subjectCode": "২৭৭",
-    "group": "ব্যবসায় শিক্ষা",
-    "fullMarks": 100,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c11-12",
-    "classGrade": 11,
-    "subjectName": "ফিন্যান্স, ব্যাংকিং ও বিমা ১ম পত্র",
-    "bookTitle": "ফিন্যান্স, ব্যাংকিং ও বিমা ১ম পত্র (একাদশ শ্রেণি - NCTB)",
-    "subjectCode": "২৯২",
-    "group": "ব্যবসায় শিক্ষা",
-    "fullMarks": 100,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c11-13",
-    "classGrade": 11,
-    "subjectName": "উৎপাদন ব্যবস্থাপনা ও বিপণন ১ম পত্র",
-    "bookTitle": "উৎপাদন ব্যবস্থাপনা ও বিপণন ১ম পত্র (একাদশ শ্রেণি - NCTB)",
-    "subjectCode": "২৮৬",
-    "group": "ব্যবসায় শিক্ষা",
-    "fullMarks": 100,
-    "isCompulsory": false,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c11-14",
-    "classGrade": 11,
-    "subjectName": "পৌরনীতি ও সুশাসন ১ম পত্র",
-    "bookTitle": "পৌরনীতি ও সুশাসন ১ম পত্র (একাদশ শ্রেণি - NCTB)",
-    "subjectCode": "২৬৯",
-    "group": "মানবিক",
-    "fullMarks": 100,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-22T11:35:26.807Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c11-15",
@@ -1197,7 +1166,8 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-22T11:35:27.409Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c11-16",
@@ -1209,31 +1179,8 @@
     "fullMarks": 100,
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c11-17",
-    "classGrade": 11,
-    "subjectName": "ইসলামের ইতিহাস ও সংস্কৃতি ১ম পত্র",
-    "bookTitle": "ইসলামের ইতিহাস ও সংস্কৃতি ১ম পত্র (একাদশ শ্রেণি - NCTB)",
-    "subjectCode": "২৬৭",
-    "group": "মানবিক",
-    "fullMarks": 100,
-    "isCompulsory": false,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c11-18",
-    "classGrade": 11,
-    "subjectName": "ইতিহাস ১ম পত্র",
-    "bookTitle": "ইতিহাস ১ম পত্র (একাদশ শ্রেণি - NCTB)",
-    "subjectCode": "৩০৪",
-    "group": "মানবিক",
-    "fullMarks": 100,
-    "isCompulsory": false,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-22T11:35:27.464Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c11-19",
@@ -1245,7 +1192,8 @@
     "fullMarks": 100,
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-22T11:35:27.629Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c11-20",
@@ -1257,7 +1205,164 @@
     "fullMarks": 100,
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-22T11:35:27.684Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c11-6",
+    "classGrade": 11,
+    "subjectName": "পদার্থবিজ্ঞান ১ম পত্র",
+    "bookTitle": "পদার্থবিজ্ঞান ১ম পত্র (একাদশ শ্রেণি - NCTB)",
+    "subjectCode": "১৭৪",
+    "group": "বিজ্ঞান",
+    "fullMarks": 100,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-22T11:35:26.916Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c11-7",
+    "classGrade": 11,
+    "subjectName": "রসায়ন ১ম পত্র",
+    "bookTitle": "রসায়ন ১ম পত্র (একাদশ শ্রেণি - NCTB)",
+    "subjectCode": "১৭৬",
+    "group": "বিজ্ঞান",
+    "fullMarks": 100,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-22T11:35:26.970Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c11-8",
+    "classGrade": 11,
+    "subjectName": "জীববিজ্ঞান ১ম পত্র (উদ্ভিদবিজ্ঞান)",
+    "bookTitle": "জীববিজ্ঞান ১ম পত্র (একাদশ শ্রেণি - NCTB)",
+    "subjectCode": "১৭৮",
+    "group": "বিজ্ঞান",
+    "fullMarks": 100,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-22T11:35:27.025Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c11-10",
+    "classGrade": 11,
+    "subjectName": "হিসাববিজ্ঞান ১ম পত্র",
+    "bookTitle": "হিসাববিজ্ঞান ১ম পত্র (একাদশ শ্রেণি - NCTB)",
+    "subjectCode": "২৫৩",
+    "group": "ব্যবসায় শিক্ষা",
+    "fullMarks": 100,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-22T11:35:27.135Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c11-9",
+    "classGrade": 11,
+    "subjectName": "উচ্চতর গণিত ১ম পত্র",
+    "bookTitle": "উচ্চতর গণিত ১ম পত্র (একাদশ শ্রেণি - NCTB)",
+    "subjectCode": "২৬৫",
+    "group": "বিজ্ঞান",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-22T11:35:27.081Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c11-17",
+    "classGrade": 11,
+    "subjectName": "ইসলামের ইতিহাস ও সংস্কৃতি ১ম পত্র",
+    "bookTitle": "ইসলামের ইতিহাস ও সংস্কৃতি ১ম পত্র (একাদশ শ্রেণি - NCTB)",
+    "subjectCode": "২৬৭",
+    "group": "মানবিক",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-22T11:35:27.518Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c11-14",
+    "classGrade": 11,
+    "subjectName": "পৌরনীতি ও সুশাসন ১ম পত্র",
+    "bookTitle": "পৌরনীতি ও সুশাসন ১ম পত্র (একাদশ শ্রেণি - NCTB)",
+    "subjectCode": "২৬৯",
+    "group": "মানবিক",
+    "fullMarks": 100,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-22T11:35:27.355Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c11-5",
+    "classGrade": 11,
+    "subjectName": "তথ্য ও যোগাযোগ প্রযুক্তি (ICT)",
+    "bookTitle": "তথ্য ও যোগাযোগ প্রযুক্তি (একাদশ শ্রেণি - NCTB)",
+    "subjectCode": "২৭৫",
+    "group": "সকল বিভাগ",
+    "fullMarks": 100,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-22T11:35:26.861Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c11-11",
+    "classGrade": 11,
+    "subjectName": "ব্যবসায় সংগঠন ও ব্যবস্থাপনা ১ম পত্র",
+    "bookTitle": "ব্যবসায় সংগঠন ও ব্যবস্থাপনা ১ম পত্র (একাদশ শ্রেণি - NCTB)",
+    "subjectCode": "২৭৭",
+    "group": "ব্যবসায় শিক্ষা",
+    "fullMarks": 100,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-22T11:35:27.189Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c11-13",
+    "classGrade": 11,
+    "subjectName": "উৎপাদন ব্যবস্থাপনা ও বিপণন ১ম পত্র",
+    "bookTitle": "উৎপাদন ব্যবস্থাপনা ও বিপণন ১ম পত্র (একাদশ শ্রেণি - NCTB)",
+    "subjectCode": "২৮৬",
+    "group": "ব্যবসায় শিক্ষা",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-22T11:35:27.300Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c11-12",
+    "classGrade": 11,
+    "subjectName": "ফিন্যান্স, ব্যাংকিং ও বিমা ১ম পত্র",
+    "bookTitle": "ফিন্যান্স, ব্যাংকিং ও বিমা ১ম পত্র (একাদশ শ্রেণি - NCTB)",
+    "subjectCode": "২৯২",
+    "group": "ব্যবসায় শিক্ষা",
+    "fullMarks": 100,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-22T11:35:27.244Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c11-18",
+    "classGrade": 11,
+    "subjectName": "ইতিহাস ১ম পত্র",
+    "bookTitle": "ইতিহাস ১ম পত্র (একাদশ শ্রেণি - NCTB)",
+    "subjectCode": "৩০৪",
+    "group": "মানবিক",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-22T11:35:27.574Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c12-1",
@@ -1269,7 +1374,8 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-22T11:35:27.739Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c12-2",
@@ -1281,7 +1387,8 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-22T11:35:27.793Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c12-3",
@@ -1293,7 +1400,8 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-22T11:35:27.847Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c12-4",
@@ -1305,127 +1413,8 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c12-5",
-    "classGrade": 12,
-    "subjectName": "তথ্য ও যোগাযোগ প্রযুক্তি (ICT)",
-    "bookTitle": "তথ্য ও যোগাযোগ প্রযুক্তি (দ্বাদশ শ্রেণি - NCTB)",
-    "subjectCode": "২৭৫",
-    "group": "সকল বিভাগ",
-    "fullMarks": 100,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c12-6",
-    "classGrade": 12,
-    "subjectName": "পদার্থবিজ্ঞান ২য় পত্র",
-    "bookTitle": "পদার্থবিজ্ঞান ২য় পত্র (দ্বাদশ শ্রেণি - NCTB)",
-    "subjectCode": "১৭৫",
-    "group": "বিজ্ঞান",
-    "fullMarks": 100,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c12-7",
-    "classGrade": 12,
-    "subjectName": "রসায়ন ২য় পত্র",
-    "bookTitle": "রসায়ন ২য় পত্র (দ্বাদশ শ্রেণি - NCTB)",
-    "subjectCode": "১৭৭",
-    "group": "বিজ্ঞান",
-    "fullMarks": 100,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c12-8",
-    "classGrade": 12,
-    "subjectName": "জীববিজ্ঞান ২য় পত্র (প্রাণিবিজ্ঞান)",
-    "bookTitle": "জীববিজ্ঞান ২য় পত্র (দ্বাদশ শ্রেণি - NCTB)",
-    "subjectCode": "১৭৯",
-    "group": "বিজ্ঞান",
-    "fullMarks": 100,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c12-9",
-    "classGrade": 12,
-    "subjectName": "উচ্চতর গণিত ২য় পত্র",
-    "bookTitle": "উচ্চতর গণিত ২য় পত্র (দ্বাদশ শ্রেণি - NCTB)",
-    "subjectCode": "২৬৬",
-    "group": "বিজ্ঞান",
-    "fullMarks": 100,
-    "isCompulsory": false,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c12-10",
-    "classGrade": 12,
-    "subjectName": "হিসাববিজ্ঞান ২য় পত্র",
-    "bookTitle": "হিসাববিজ্ঞান ২য় পত্র (দ্বাদশ শ্রেণি - NCTB)",
-    "subjectCode": "২৫৪",
-    "group": "ব্যবসায় শিক্ষা",
-    "fullMarks": 100,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c12-11",
-    "classGrade": 12,
-    "subjectName": "ব্যবসায় সংগঠন ও ব্যবস্থাপনা ২য় পত্র",
-    "bookTitle": "ব্যবসায় সংগঠন ও ব্যবস্থাপনা ২য় পত্র (দ্বাদশ শ্রেণি - NCTB)",
-    "subjectCode": "২৭৮",
-    "group": "ব্যবসায় শিক্ষা",
-    "fullMarks": 100,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c12-12",
-    "classGrade": 12,
-    "subjectName": "ফিন্যান্স, ব্যাংকিং ও বিমা ২য় পত্র",
-    "bookTitle": "ফিন্যান্স, ব্যাংকিং ও বিমা ২য় পত্র (দ্বাদশ শ্রেণি - NCTB)",
-    "subjectCode": "২৯৩",
-    "group": "ব্যবসায় শিক্ষা",
-    "fullMarks": 100,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c12-13",
-    "classGrade": 12,
-    "subjectName": "উৎপাদন ব্যবস্থাপনা ও বিপণন ২য় পত্র",
-    "bookTitle": "উৎপাদন ব্যবস্থাপনা ও বিপণন ২য় পত্র (দ্বাদশ শ্রেণি - NCTB)",
-    "subjectCode": "২৮৭",
-    "group": "ব্যবসায় শিক্ষা",
-    "fullMarks": 100,
-    "isCompulsory": false,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c12-14",
-    "classGrade": 12,
-    "subjectName": "পৌরনীতি ও সুশাসন ২য় পত্র",
-    "bookTitle": "পৌরনীতি ও সুশাসন ২য় পত্র (দ্বাদশ শ্রেণি - NCTB)",
-    "subjectCode": "২৭০",
-    "group": "মানবিক",
-    "fullMarks": 100,
-    "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-22T11:35:28.251Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c12-15",
@@ -1437,7 +1426,8 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-22T11:35:29.029Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c12-16",
@@ -1449,31 +1439,8 @@
     "fullMarks": 100,
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c12-17",
-    "classGrade": 12,
-    "subjectName": "ইসলামের ইতিহাস ও সংস্কৃতি ২য় পত্র",
-    "bookTitle": "ইসলামের ইতিহাস ও সংস্কৃতি ২য় পত্র (দ্বাদশ শ্রেণি - NCTB)",
-    "subjectCode": "২৬৮",
-    "group": "মানবিক",
-    "fullMarks": 100,
-    "isCompulsory": false,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
-  },
-  {
-    "id": "nctb-c12-18",
-    "classGrade": 12,
-    "subjectName": "ইতিহাস ২য় পত্র",
-    "bookTitle": "ইতিহাস ২য় পত্র (দ্বাদশ শ্রেণি - NCTB)",
-    "subjectCode": "৩০৫",
-    "group": "মানবিক",
-    "fullMarks": 100,
-    "isCompulsory": false,
-    "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-22T11:35:29.092Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c12-19",
@@ -1485,7 +1452,8 @@
     "fullMarks": 100,
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.128Z"
+    "createdAt": "2026-11-22T11:35:29.282Z",
+    "coverImage": null
   },
   {
     "id": "nctb-c12-20",
@@ -1497,6 +1465,163 @@
     "fullMarks": 100,
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "createdAt": "2026-11-22T11:34:25.129Z"
+    "createdAt": "2026-11-22T11:35:29.346Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c12-6",
+    "classGrade": 12,
+    "subjectName": "পদার্থবিজ্ঞান ২য় পত্র",
+    "bookTitle": "পদার্থবিজ্ঞান ২য় পত্র (দ্বাদশ শ্রেণি - NCTB)",
+    "subjectCode": "১৭৫",
+    "group": "বিজ্ঞান",
+    "fullMarks": 100,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-22T11:35:28.442Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c12-7",
+    "classGrade": 12,
+    "subjectName": "রসায়ন ২য় পত্র",
+    "bookTitle": "রসায়ন ২য় পত্র (দ্বাদশ শ্রেণি - NCTB)",
+    "subjectCode": "১৭৭",
+    "group": "বিজ্ঞান",
+    "fullMarks": 100,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-22T11:35:28.506Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c12-8",
+    "classGrade": 12,
+    "subjectName": "জীববিজ্ঞান ২য় পত্র (প্রাণিবিজ্ঞান)",
+    "bookTitle": "জীববিজ্ঞান ২য় পত্র (দ্বাদশ শ্রেণি - NCTB)",
+    "subjectCode": "১৭৯",
+    "group": "বিজ্ঞান",
+    "fullMarks": 100,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-22T11:35:28.569Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c12-10",
+    "classGrade": 12,
+    "subjectName": "হিসাববিজ্ঞান ২য় পত্র",
+    "bookTitle": "হিসাববিজ্ঞান ২য় পত্র (দ্বাদশ শ্রেণি - NCTB)",
+    "subjectCode": "২৫৪",
+    "group": "ব্যবসায় শিক্ষা",
+    "fullMarks": 100,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-22T11:35:28.696Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c12-9",
+    "classGrade": 12,
+    "subjectName": "উচ্চতর গণিত ২য় পত্র",
+    "bookTitle": "উচ্চতর গণিত ২য় পত্র (দ্বাদশ শ্রেণি - NCTB)",
+    "subjectCode": "২৬৬",
+    "group": "বিজ্ঞান",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-22T11:35:28.632Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c12-17",
+    "classGrade": 12,
+    "subjectName": "ইসলামের ইতিহাস ও সংস্কৃতি ২য় পত্র",
+    "bookTitle": "ইসলামের ইতিহাস ও সংস্কৃতি ২য় পত্র (দ্বাদশ শ্রেণি - NCTB)",
+    "subjectCode": "২৬৮",
+    "group": "মানবিক",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-22T11:35:29.155Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c12-14",
+    "classGrade": 12,
+    "subjectName": "পৌরনীতি ও সুশাসন ২য় পত্র",
+    "bookTitle": "পৌরনীতি ও সুশাসন ২য় পত্র (দ্বাদশ শ্রেণি - NCTB)",
+    "subjectCode": "২৭০",
+    "group": "মানবিক",
+    "fullMarks": 100,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-22T11:35:28.966Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c12-5",
+    "classGrade": 12,
+    "subjectName": "তথ্য ও যোগাযোগ প্রযুক্তি (ICT)",
+    "bookTitle": "তথ্য ও যোগাযোগ প্রযুক্তি (দ্বাদশ শ্রেণি - NCTB)",
+    "subjectCode": "২৭৫",
+    "group": "সকল বিভাগ",
+    "fullMarks": 100,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-22T11:35:28.348Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c12-11",
+    "classGrade": 12,
+    "subjectName": "ব্যবসায় সংগঠন ও ব্যবস্থাপনা ২য় পত্র",
+    "bookTitle": "ব্যবসায় সংগঠন ও ব্যবস্থাপনা ২য় পত্র (দ্বাদশ শ্রেণি - NCTB)",
+    "subjectCode": "২৭৮",
+    "group": "ব্যবসায় শিক্ষা",
+    "fullMarks": 100,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-22T11:35:28.759Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c12-13",
+    "classGrade": 12,
+    "subjectName": "উৎপাদন ব্যবস্থাপনা ও বিপণন ২য় পত্র",
+    "bookTitle": "উৎপাদন ব্যবস্থাপনা ও বিপণন ২য় পত্র (দ্বাদশ শ্রেণি - NCTB)",
+    "subjectCode": "২৮৭",
+    "group": "ব্যবসায় শিক্ষা",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-22T11:35:28.887Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c12-12",
+    "classGrade": 12,
+    "subjectName": "ফিন্যান্স, ব্যাংকিং ও বিমা ২য় পত্র",
+    "bookTitle": "ফিন্যান্স, ব্যাংকিং ও বিমা ২য় পত্র (দ্বাদশ শ্রেণি - NCTB)",
+    "subjectCode": "২৯৩",
+    "group": "ব্যবসায় শিক্ষা",
+    "fullMarks": 100,
+    "isCompulsory": true,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-22T11:35:28.823Z",
+    "coverImage": null
+  },
+  {
+    "id": "nctb-c12-18",
+    "classGrade": 12,
+    "subjectName": "ইতিহাস ২য় পত্র",
+    "bookTitle": "ইতিহাস ২য় পত্র (দ্বাদশ শ্রেণি - NCTB)",
+    "subjectCode": "৩০৫",
+    "group": "মানবিক",
+    "fullMarks": 100,
+    "isCompulsory": false,
+    "nctbBookUrl": "https://nctb.gov.bd",
+    "createdAt": "2026-11-22T11:35:29.218Z",
+    "coverImage": null
   }
 ]

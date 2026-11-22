@@ -8,6 +8,7 @@ import AdminSidebar, {
   AdminTab,
   AdminProfileInfo,
 } from "@/components/admin/AdminSidebar";
+import AdminTopNav from "@/components/admin/AdminTopNav";
 import AdminMobileBottomNav from "@/components/admin/AdminMobileBottomNav";
 import AdminDashboard from "@/components/admin/AdminDashboard";
 import PurchasesTable from "@/components/admin/PurchasesTable";
@@ -188,9 +189,17 @@ export default function AdminPage() {
   };
 
   // Notification & Command Palette States
-  const [showNotifications, setShowNotifications] = useState<boolean>(false);
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const [commandOpen, setCommandOpen] = useState<boolean>(false);
   const [commandQuery, setCommandQuery] = useState<string>("");
+
+  const handleToggleSound = () => {
+    const next = !soundEnabled;
+    setSoundEnabled(next);
+    if (next) {
+      playNotificationChime(false);
+    }
+  };
 
   const prevPendingPurchasesRef = useRef<number | null>(null);
   const prevPendingFeesRef = useRef<number | null>(null);
@@ -212,13 +221,13 @@ export default function AdminPage() {
         const curPendingFees = typeof fData?.stats?.pendingCount === "number" ? fData.stats.pendingCount : 0;
 
         if (prevPendingPurchasesRef.current !== null && curPendingPurchases > prevPendingPurchasesRef.current) {
-          playNotificationChime(true);
+          if (soundEnabled) playNotificationChime(true);
           setMsg({
             text: `নতুন শিট ক্রয় অনুরোধ এসেছে (${curPendingPurchases - prevPendingPurchasesRef.current}টি)!`,
             type: "success",
           });
         } else if (prevPendingFeesRef.current !== null && curPendingFees > prevPendingFeesRef.current) {
-          playNotificationChime(true);
+          if (soundEnabled) playNotificationChime(true);
           setMsg({
             text: `নতুন কোচিং ফি পেমেন্ট জমা পড়েছে (${curPendingFees - prevPendingFeesRef.current}টি)!`,
             type: "success",
@@ -628,393 +637,119 @@ export default function AdminPage() {
         onTriggerPhotoUpload={() => photoInputRef.current?.click()}
       />
 
-      {/* Main Content Area */}
-      <div className="flex-1 w-full min-w-0 p-2.5 sm:p-6 lg:p-8 pb-32 sm:pb-28 lg:pb-8 space-y-4 sm:space-y-6">
-        {/* =========================================================================
-            MOBILE SLIM STICKY HEADER (< sm screens: 52px ultra-compact)
-            ========================================================================= */}
-        <div className="sticky top-2 z-20 sm:hidden bg-white/95 backdrop-blur-md rounded-2xl px-3 py-2 border border-slate-200/90 shadow-xs flex items-center justify-between gap-2">
-          {/* Left: Burger Drawer Trigger + Active Tab Name */}
-          <div className="flex items-center gap-2 min-w-0 flex-1">
-            <button
-              type="button"
-              onClick={() => setSidebarOpen(true)}
-              className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition shrink-0 active:scale-95 cursor-pointer"
-              title="সব মেন্যু খুলুন"
-            >
-              <FaBars className="w-4 h-4" />
-            </button>
-            <div className="min-w-0">
-              <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider block leading-none">
-                অ্যাডমিন প্যানেল
-              </span>
-              <h1 className="text-sm font-black text-slate-800 truncate leading-tight mt-0.5">
-                {activeTab === "dashboard" && "ড্যাশবোর্ড"}
-                {activeTab === "banners" && "ব্যানার স্লাইডার"}
-                {activeTab === "achievers" && "সাফল্য গাঁথা"}
-                {activeTab === "purchases" && "শিট পেমেন্ট"}
-                {activeTab === "coachingFees" && "কোচিং ফি"}
-                {activeTab === "addPdf" && "পিডিএফ শিট"}
-                {activeTab === "addResult" && "রেজাল্ট আপলোড"}
-                {activeTab === "mcqQuiz" && "অনলাইন কুইজ"}
-                {activeTab === "gallery" && "ফটো গ্যালারি"}
-                {activeTab === "notices" && "নোটিশ বোর্ড"}
-                {activeTab === "students" && "শিক্ষার্থী ও ভর্তি"}
-                {activeTab === "subjects" && "বিষয় ও NCTB বই"}
-                {activeTab === "attendance" && "উপস্থিতি শিট"}
-                {activeTab === "sms" && "এসএমএস সেন্টার"}
-                {activeTab === "settings" && "সেটিংস"}
-              </h1>
-            </div>
-          </div>
+      {/* Main Content Area with MerxoDev-Style AdminTopNav */}
+      <div className="flex-1 flex flex-col min-w-0">
+        <AdminTopNav
+          activeTab={activeTab}
+          onSelectTab={handleTabChange}
+          pendingCount={pendingPurchases.length}
+          feePendingCount={feePendingCount}
+          totalRevenue={totalRevenue}
+          adminProfile={adminProfile}
+          isFullscreen={isFullscreen}
+          onToggleFullscreen={toggleFullscreen}
+          onOpenMobileMenu={() => setSidebarOpen(true)}
+          onOpenCommandPalette={() => setCommandOpen(true)}
+          soundEnabled={soundEnabled}
+          onToggleSound={handleToggleSound}
+        />
 
-          {/* Right: Revenue pill + Search + Bell + Avatar */}
-          <div className="flex items-center gap-1.5 shrink-0">
-            {totalRevenue > 0 && (
-              <div
-                title="মোট সংগৃহীত আয়"
-                className="bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-black px-2 py-1 rounded-xl shrink-0"
-              >
-                ৳{totalRevenue}
-              </div>
-            )}
-
-            {/* Quick Command Palette Search */}
-            <button
-              type="button"
-              onClick={() => setCommandOpen(true)}
-              title="কমান্ড প্যালেট ও সার্চ"
-              className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl transition active:scale-95 cursor-pointer"
-            >
-              <FaMagnifyingGlass className="w-3.5 h-3.5" />
-            </button>
-
-            {/* Notification Bell */}
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => setShowNotifications((prev) => !prev)}
-                title="নোটিফিকেশন সেন্টার"
-                className={`relative p-2 rounded-xl border transition active:scale-95 cursor-pointer ${
-                  showNotifications
-                    ? "bg-red-50 border-red-300 text-[#C8102E]"
-                    : "bg-slate-100 hover:bg-slate-200 border-slate-200 text-slate-700"
-                }`}
-              >
-                <FaBell className="w-3.5 h-3.5 text-slate-700" />
-                {pendingPurchases.length + feePendingCount > 0 && (
-                  <span className="absolute -top-1 -right-1 min-w-[16px] h-4 bg-rose-600 text-white text-[9px] font-black rounded-full flex items-center justify-center px-0.5 shadow-xs animate-pulse">
-                    {pendingPurchases.length + feePendingCount}
-                  </span>
-                )}
-              </button>
-            </div>
-
-            {/* Admin Avatar thumbnail */}
-            <button
-              type="button"
-              onClick={() => handleTabChange("settings")}
-              title="প্রোফাইল সেটিংস"
-              className="w-8 h-8 rounded-xl overflow-hidden border-2 border-brand-600 bg-brand-50 flex items-center justify-center shrink-0 cursor-pointer shadow-2xs"
-            >
-              {adminProfile.image ? (
-                <img
-                  src={adminProfile.image}
-                  alt={adminProfile.name}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <span className="text-[11px] font-black text-brand-700">
-                  {adminProfile.name.charAt(0) || "A"}
-                </span>
-              )}
-            </button>
-          </div>
-        </div>
-
-        {/* =========================================================================
-            DESKTOP STICKY HEADER BAR (sm: and up: Full stats, search, badges)
-            ========================================================================= */}
-        <div className="hidden sm:flex sticky top-3 z-20 bg-white/95 backdrop-blur-md rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-sm justify-between items-center gap-4">
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition cursor-pointer"
-              title="মেন্যু খুলুন"
-            >
-              <FaBars className="w-5 h-5" />
-            </button>
-
-            <div>
+        <main className="flex-1 w-full min-w-0 p-2.5 sm:p-6 lg:p-8 pb-32 sm:pb-28 lg:pb-8 space-y-4 sm:space-y-6">
+          {/* Executive Greeting Header Card */}
+          <div className="bg-gradient-to-r from-white via-white to-slate-50/80 rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                  অ্যাডমিন প্যানেল
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/60">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  সিস্টেম সক্রিয়
                 </span>
                 <span className="text-slate-300">•</span>
-                <span className="text-xs font-bold text-brand-700">
-                  {activeTab === "dashboard" && "ড্যাশবোর্ড ওভারভিউ"}
-                  {activeTab === "banners" && "হোমপেজ ব্যানার স্লাইডার"}
-                  {activeTab === "achievers" && "আমাদের সাফল্য গাঁথা"}
-                  {activeTab === "purchases" && "পেমেন্ট রিকোয়েস্ট যাচাই"}
-                  {activeTab === "coachingFees" && "কোচিং মাসিক ফি (৳১২০০)"}
-                  {activeTab === "addPdf" && "পিডিএফ শিট ও কার্ড ম্যানেজমেন্ট"}
-                  {activeTab === "addResult" && "কোচিং পরীক্ষার রেজাল্ট আপলোড"}
-                  {activeTab === "mcqQuiz" && "অনলাইন কুইজ ও MCQ পরীক্ষা"}
-                  {activeTab === "gallery" && "ফটো গ্যালারি ম্যানেজ"}
-                  {activeTab === "notices" && "নোটিশ board ম্যানেজমেন্ট"}
-                  {activeTab === "students" && "শিক্ষার্থী ম্যানেজ ও ভর্তি"}
-                  {activeTab === "subjects" && "শ্রেণিভিত্তিক বিষয় ও NCTB বই"}
-                  {activeTab === "attendance" && "রোল উপস্থিতি শিট"}
-                  {activeTab === "sms" && "এসএমএস সেন্টার (BulkSMSBD)"}
-                  {activeTab === "settings" && "প্রোফাইল ও সেন্টার সেটিংস"}
+                <span className="text-xs font-bold text-[#C8102E]">
+                  {activeTab === "dashboard" && "ড্যাশবোর্ড"}
+                  {activeTab === "banners" && "ব্যানার স্লাইডার"}
+                  {activeTab === "achievers" && "সাফল্য গাঁথা"}
+                  {activeTab === "purchases" && "শিট পেমেন্ট"}
+                  {activeTab === "coachingFees" && "কোচিং মাসিক ফি"}
+                  {activeTab === "addPdf" && "পিডিএফ শিট"}
+                  {activeTab === "addResult" && "রেজাল্ট"}
+                  {activeTab === "mcqQuiz" && "অনলাইন কুইজ"}
+                  {activeTab === "gallery" && "ফটো গ্যালারি"}
+                  {activeTab === "notices" && "নোটিশ বোর্ড"}
+                  {activeTab === "students" && "শিক্ষার্থী তালিকা"}
+                  {activeTab === "subjects" && "বিষয় ও পাঠ্যবই"}
+                  {activeTab === "attendance" && "উপস্থিতি"}
+                  {activeTab === "sms" && "এসএমএস সেন্টার"}
+                  {activeTab === "settings" && "সিস্টেম সেটিংস"}
                 </span>
               </div>
-              <h1 className="text-lg sm:text-2xl font-black text-slate-800 leading-tight">
-                {activeTab === "dashboard" &&
-                  "লাইভ ড্যাশবোর্ড ও একাডেমিক পরিসংখ্যান"}
-                {activeTab === "banners" &&
-                  "ফুল-উইডথ হিরো ব্যানার আপলোড ও ম্যানেজমেন্ট"}
-                {activeTab === "achievers" &&
-                  "আমাদের সাফল্য গাঁথা (৬ষ্ঠ - ১০ম শ্রেণি)"}
-                {activeTab === "purchases" && "বিকাশ ও নগদ পেমেন্ট অনুমোদন"}
-                {activeTab === "coachingFees" &&
-                  "অনলাইন কোচিং মাসিক ফি যাচাই, অনুমোদন ও ডিজিটাল মানি রসিদ"}
-                {activeTab === "addPdf" &&
-                  "পিডিএফ শিট আপলোড ও কার্ড কাস্টমাইজেশন"}
-                {activeTab === "addResult" && "নতুন পরীক্ষার ফলাফল সংরক্ষণ"}
-                {activeTab === "mcqQuiz" &&
-                  "অনলাইন কুইজ, MCQ প্রশ্ন ও মডেল টেস্ট কার্ড ম্যানেজমেন্ট"}
-                {activeTab === "gallery" &&
-                  "ফটো গ্যালারি আপলোড, এডিট ও অ্যালবাম ব্যবস্থাপনা"}
-                {activeTab === "notices" && "ডায়নামিক নোটিশ প্রকাশ ও সম্পাদনা"}
-                {activeTab === "students" &&
-                  "শিক্ষার্থী ভর্তি, তালিকা ও হাজিরা ব্যবস্থাপনা"}
-                {activeTab === "subjects" &&
-                  "শ্রেণি ৪-১২ বিষয় ও NCTB পাঠ্যবই ম্যানেজমেন্ট"}
-                {activeTab === "attendance" &&
-                  "রোল উপস্থিতি ও প্রতিদিনের হাজিরা গ্রহণ"}
-                {activeTab === "sms" &&
-                  "বাল্ক নোটিফিকেশন, ফি রিমাইন্ডার ও লাইভ এসএমএস হিস্ট্রি"}
-                {activeTab === "settings" &&
-                  "অ্যাডমিন প্রোফাইল, সেন্টার ও ল্যান্ডিং পেজ সেটিংস"}
+              <h1 className="text-lg sm:text-2xl font-black text-slate-900 tracking-tight">
+                {activeTab === "dashboard" && "লাইভ ড্যাশবোর্ড ও একাডেমিক পরিসংখ্যান"}
+                {activeTab === "banners" && "হোমপেজ ব্যানার স্লাইডার ম্যানেজমেন্ট"}
+                {activeTab === "achievers" && "আমাদের সাফল্য গাঁথা (৬ষ্ঠ - ১০ম শ্রেণি)"}
+                {activeTab === "purchases" && "বিকাশ ও নগদ শিট পেমেন্ট যাচাই"}
+                {activeTab === "coachingFees" && "কোচিং মাসিক ফি ও ডিজিটাল মানি রসিদ"}
+                {activeTab === "addPdf" && "পিডিএফ শিট আপলোড ও কার্ড কাস্টমাইজেশন"}
+                {activeTab === "addResult" && "কোচিং পরীক্ষার রেজাল্ট আপলোড"}
+                {activeTab === "mcqQuiz" && "অনলাইন কুইজ, MCQ প্রশ্ন ও মডেল টেস্ট"}
+                {activeTab === "gallery" && "ফটো গ্যালারি আপলোড ও অ্যালবাম ব্যবস্থাপনা"}
+                {activeTab === "notices" && "ডায়নামিক নোটিশ প্রকাশ ও সম্পাদন"}
+                {activeTab === "students" && "শিক্ষার্থী ভর্তি ও ডাটাবেজ ব্যবস্থাপনা"}
+                {activeTab === "subjects" && "শ্রেণিভিত্তিক বিষয় ও NCTB পাঠ্যবই"}
+                {activeTab === "attendance" && "রোল উপস্থিতি ও ক্লাসের ডিজিটাল হাজিরা"}
+                {activeTab === "sms" && "বাল্ক এসএমএস সেন্টার (BulkSMSBD)"}
+                {activeTab === "settings" && "প্রোফাইল ও একাডেমি সেটিংস"}
               </h1>
+              <p className="text-xs sm:text-sm text-slate-500">
+                {activeTab === "dashboard" && "কোচিং কার্যক্রম, পেমেন্ট ও শিক্ষার্থীদের রিয়েল-টাইম তথ্য একনজরে।"}
+                {activeTab === "banners" && "ওয়েবসাইটের মূল স্লাইডারে প্রদর্শিত ব্যানার যোগ বা পরিবর্তন করুন।"}
+                {activeTab === "achievers" && "কৃতি শিক্ষার্থীদের ছবি, বোর্ড ও স্কুলের সাফল্য প্রদর্শন করুন।"}
+                {activeTab === "purchases" && "শিক্ষার্থীদের জমা দেওয়া ট্রানজেকশন আইডি চেক করে শিট অনুমোদন করুন।"}
+                {activeTab === "coachingFees" && "কোচিং মাসিক ফি ট্রানজেকশন যাচাই ও ডিজিটাল মানি রসিদ জেনারেট করুন।"}
+                {activeTab === "addPdf" && "নতুন পিডিএফ শিট আপলোড ও বিষয়ভিত্তিক কার্ড সাজান।"}
+                {activeTab === "addResult" && "পরীক্ষার নাম, শ্রেণি, রোল ও প্রাপ্ত নম্বর সংরক্ষণ করুন।"}
+                {activeTab === "mcqQuiz" && "টাইমার যুক্ত অনলাইন কুইজ তৈরি ও প্রশ্ন সাজান।"}
+                {activeTab === "gallery" && "কোচিং ও উৎসবের মুহূর্তগুলোর ছবি অ্যালবাম পরিচালনা করুন।"}
+                {activeTab === "notices" && "জরুরি বিজ্ঞপ্তি তৈরি করুন যা শিক্ষার্থী ও অভিভাবকদের ড্যাশবোর্ডে ভাসবে।"}
+                {activeTab === "students" && "নতুন শিক্ষার্থী নিবন্ধন, রোল নম্বর প্রদান ও তথ্য হালনাগাদ করুন।"}
+                {activeTab === "subjects" && "শ্রেণি ৪-১২ এর পাঠ্যবই ও বিষয়ভিত্তিক কভার ছবি পরিচালনা করুন।"}
+                {activeTab === "attendance" && "প্রতিদিনের ক্লাসের রোলভিত্তিক উপস্থিতি শিট গ্রহণ করুন।"}
+                {activeTab === "sms" && "অভিভাবকদের কাছে ফি রিমাইন্ডার ও ফলাফল এসএমএস পাঠান।"}
+                {activeTab === "settings" && "অ্যাডমিন পাসওয়ার্ড, প্রোফাইল ছবি ও হেল্পলাইন নাম্বার পরিবর্তন করুন।"}
+              </p>
             </div>
-          </div>
 
-          {/* Right: Quick Stats Pills & Admin Avatar */}
-          <div className="flex items-center gap-2.5 flex-wrap justify-end">
-            <div className="flex items-center gap-2 flex-wrap">
+            {/* Quick telemetry badges */}
+            <div className="flex items-center gap-2 flex-wrap shrink-0">
               <button
                 type="button"
                 onClick={() => handleTabChange("addPdf")}
-                className="bg-blue-50 hover:bg-blue-100 border border-blue-200/80 px-3 py-1.5 rounded-2xl flex items-center gap-1.5 text-xs font-bold text-brand-800 transition cursor-pointer"
+                className="bg-slate-50 hover:bg-slate-100 border border-slate-200/90 px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs font-bold text-slate-700 transition cursor-pointer"
               >
-                <FaFilePdf className="text-brand-600" />
+                <FaFilePdf className="text-[#C8102E]" />
                 <span>{pdfCount}টি শিট</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => handleTabChange("purchases")}
-                className="bg-amber-50 hover:bg-amber-100 border border-amber-200/80 px-3 py-1.5 rounded-2xl flex items-center gap-1.5 text-xs font-bold text-amber-800 transition cursor-pointer"
-              >
-                <FaClock className="text-amber-600" />
-                <span>{pendingPurchases.length}টি অপেক্ষমাণ</span>
-              </button>
-
-              <div className="bg-emerald-50 border border-emerald-200/80 px-3 py-1.5 rounded-2xl flex items-center gap-1.5 text-xs font-bold text-emerald-800">
-                <FaCircleCheck className="text-emerald-600" />
-                <span>আয়: ৳{totalRevenue}</span>
-              </div>
-            </div>
-
-            {/* Command Palette Trigger (Ctrl + K) */}
-            <button
-              type="button"
-              onClick={() => setCommandOpen(true)}
-              title="কমান্ড প্যালেট ও কুইক সার্চ (Ctrl + K)"
-              className="bg-slate-100 hover:bg-slate-200 border border-slate-200/80 px-2.5 sm:px-3 py-1.5 rounded-2xl flex items-center gap-1.5 text-xs font-bold text-slate-700 transition cursor-pointer"
-            >
-              <FaMagnifyingGlass className="w-3.5 h-3.5 text-slate-500" />
-              <span className="hidden md:inline">খুঁজুন</span>
-              <kbd className="hidden sm:inline-block bg-white border border-slate-300 text-[10px] font-mono px-1.5 py-0.5 rounded text-slate-500 font-bold">
-                Ctrl K
-              </kbd>
-            </button>
-
-            {/* Notification Bell Dropdown Trigger (Desktop) */}
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => setShowNotifications((prev) => !prev)}
-                title="নোটিফিকেশন সেন্টার"
-                className={`relative p-2 rounded-2xl border transition flex items-center justify-center cursor-pointer ${
-                  showNotifications
-                    ? "bg-red-50 border-red-300 text-[#C8102E] shadow-xs"
-                    : "bg-slate-100 hover:bg-slate-200 border-slate-200 text-slate-700"
+                className={`border px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs font-bold transition cursor-pointer ${
+                  pendingPurchases.length > 0
+                    ? "bg-amber-50 hover:bg-amber-100 border-amber-200 text-amber-900"
+                    : "bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700"
                 }`}
               >
-                <FaBell className="w-4 h-4 text-slate-700" />
-                {pendingPurchases.length + feePendingCount > 0 && (
-                  <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] bg-rose-600 text-white text-[10px] font-black rounded-full flex items-center justify-center px-1 shadow-xs animate-pulse">
-                    {pendingPurchases.length + feePendingCount}
-                  </span>
-                )}
+                <FaClock className="text-amber-600" />
+                <span>{pendingPurchases.length}টি শিট রিকোয়েস্ট</span>
               </button>
-            </div>
 
-            {/* Fullscreen Toggle Button */}
-            <button
-              type="button"
-              onClick={toggleFullscreen}
-              title={isFullscreen ? "ফুলস্ক্রিন থেকে বের হন (Esc চাপুন)" : "ফুলস্ক্রিন মোড চালু করুন"}
-              className={`px-3 py-1.5 rounded-2xl border transition flex items-center gap-1.5 text-xs font-bold cursor-pointer ${
-                isFullscreen
-                  ? "bg-slate-900 text-white border-slate-800 shadow-sm hover:bg-slate-800"
-                  : "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200"
-              }`}
-            >
-              {isFullscreen ? (
-                <>
-                  <FaCompress className="w-3.5 h-3.5 text-amber-400" />
-                  <span className="hidden sm:inline">ফুলস্ক্রিন বন্ধ (Esc)</span>
-                </>
-              ) : (
-                <>
-                  <FaExpand className="w-3.5 h-3.5 text-slate-600" />
-                  <span className="hidden sm:inline">ফুলস্ক্রিন</span>
-                </>
-              )}
-            </button>
-
-            {/* Admin Profile Avatar Trigger in Header */}
-            <button
-              type="button"
-              onClick={() => handleTabChange("settings")}
-              title="অ্যাডমিন প্রোফাইল ও ফটো সেটিংস"
-              className="w-10 h-10 rounded-full overflow-hidden border-2 border-brand-600 bg-brand-50 flex items-center justify-center shrink-0 shadow-sm hover:scale-105 transition-transform relative cursor-pointer"
-            >
-              {adminProfile.image ? (
-                <img
-                  src={adminProfile.image}
-                  alt={adminProfile.name}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <span className="text-xs font-black text-brand-700">
-                  {adminProfile.name.charAt(0) || "A"}
-                </span>
-              )}
-              {uploadingPhoto && (
-                <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
-                  <FaClock className="w-3.5 h-3.5 text-white animate-spin" />
+              {totalRevenue > 0 && (
+                <div className="bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs font-bold text-emerald-800">
+                  <FaCircleCheck className="text-emerald-600" />
+                  <span>আয়: ৳{totalRevenue.toLocaleString()}</span>
                 </div>
               )}
-            </button>
+            </div>
           </div>
-        </div>
-
-        {/* =========================================================================
-            SHARED RESPONSIVE NOTIFICATION POPUP (Works smoothly on both Mobile & Desktop)
-            ========================================================================= */}
-        {showNotifications && (
-          <>
-            {/* Backdrop on mobile */}
-            <div
-              className="fixed inset-0 bg-slate-900/40 z-40 sm:hidden"
-              onClick={() => setShowNotifications(false)}
-            />
-
-            <div className="fixed inset-x-3 top-16 sm:inset-auto sm:absolute sm:top-20 sm:right-6 lg:right-10 w-auto sm:w-96 bg-white rounded-3xl border border-slate-200 shadow-2xl z-50 p-4 space-y-3 animate-in fade-in zoom-in-95 duration-200">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-                <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-xl bg-red-50 text-[#C8102E] flex items-center justify-center font-bold">
-                    <FaBell className="w-3.5 h-3.5" />
-                  </div>
-                  <h4 className="text-sm font-black text-[#0A1E3C]">নোটিফিকেশন অ্যালার্ট</h4>
-                </div>
-
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => playNotificationChime(true)}
-                    title="পেমেন্ট বেল সাউন্ড পরীক্ষা করুন"
-                    className="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[10px] font-bold flex items-center gap-1 transition cursor-pointer"
-                  >
-                    <FaVolumeHigh className="w-2.5 h-2.5 text-emerald-600" />
-                    <span>বেল টেস্ট</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setShowNotifications(false)}
-                    className="p-1 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600 text-xs cursor-pointer"
-                  >
-                    <FaXmark className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Notification List */}
-              <div className="max-h-72 overflow-y-auto space-y-2 pr-1 text-xs">
-                {pendingPurchases.length > 0 && (
-                  <div
-                    onClick={() => {
-                      handleTabChange("purchases");
-                      setShowNotifications(false);
-                    }}
-                    className="p-3 rounded-2xl bg-amber-50 hover:bg-amber-100/80 border border-amber-200 transition cursor-pointer space-y-1"
-                  >
-                    <div className="flex items-center justify-between font-bold text-amber-900">
-                      <span className="flex items-center gap-1.5">
-                        <FaClock className="text-amber-600 w-3 h-3" />
-                        <span>শিট ক্রয় অনুরোধ ({pendingPurchases.length}টি)</span>
-                      </span>
-                      <span className="text-[10px] bg-amber-200/80 text-amber-950 px-2 py-0.5 rounded-full font-black">
-                        অপেক্ষমাণ
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-amber-800">
-                      শিক্ষার্থীদের শিট ক্রয় অনুমোদন বা যাচাই করতে ক্লিক করুন।
-                    </p>
-                  </div>
-                )}
-
-                {feePendingCount > 0 && (
-                  <div
-                    onClick={() => {
-                      handleTabChange("coachingFees");
-                      setShowNotifications(false);
-                    }}
-                    className="p-3 rounded-2xl bg-blue-50 hover:bg-blue-100/80 border border-blue-200 transition cursor-pointer space-y-1"
-                  >
-                    <div className="flex items-center justify-between font-bold text-blue-900">
-                      <span className="flex items-center gap-1.5">
-                        <FaClock className="text-blue-600 w-3 h-3" />
-                        <span>কোচিং ফি জমা ({feePendingCount}টি)</span>
-                      </span>
-                      <span className="text-[10px] bg-blue-200/80 text-blue-950 px-2 py-0.5 rounded-full font-black">
-                        যাচাই আবশ্যক
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-blue-800">
-                      শিক্ষার্থীদের জমা দেওয়া ট্রানজেকশন আইডি চেক ও অ্যাপ্রুভ করুন।
-                    </p>
-                  </div>
-                )}
-
-                {pendingPurchases.length === 0 && feePendingCount === 0 && (
-                  <div className="py-6 text-center space-y-2">
-                    <div className="w-10 h-10 mx-auto rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                      <FaCircleCheck className="w-5 h-5" />
-                    </div>
-                    <p className="font-bold text-slate-700">সবকিছু আপ-টু-ডেট আছে!</p>
-                    <p className="text-[11px] text-slate-400">নতুন কোনো পেন্ডিং ফি বা শিট ক্রয় অনুরোধ নেই।</p>
-                  </div>
-                )}
-              </div>
-            </div>
-          </>
-        )}
 
         {/* Message Banner */}
         {msg && (
@@ -1343,6 +1078,7 @@ export default function AdminPage() {
             <AdminLandingManager />
           </div>
         )}
+        </main>
       </div>
 
       {/* Command Palette Modal (Ctrl + K) */}

@@ -30,6 +30,7 @@ import {
   getStoredQuizCovers,
   saveStoredQuizCovers,
 } from "@/lib/defaultQuizData";
+import { generateSubjectAliases, resolveSubjectCover } from "@/lib/subjectCoverResolver";
 import {
   FaAward,
   FaCircleCheck,
@@ -436,22 +437,10 @@ export default function QuizPage() {
             const nextSubjects = { ...(prev?.subjects || {}) };
             data.subjects.forEach((s: any) => {
               if (s.coverImage) {
-                nextSubjects[`${s.classGrade}_${s.subjectName}`] = s.coverImage;
-                const cleanName = s.subjectName.split(" (")[0].trim();
-                nextSubjects[`${s.classGrade}_${cleanName}`] = s.coverImage;
-                nextSubjects[cleanName] = s.coverImage;
-                nextSubjects[s.subjectName] = s.coverImage;
-
-                // Bilingual alias support (English <-> ইংরেজি <-> English for Today)
-                if (cleanName === "ইংরেজি" || s.subjectName === "ইংরেজি") {
-                  nextSubjects[`${s.classGrade}_English`] = s.coverImage;
-                  nextSubjects[`${s.classGrade}_English for Today`] = s.coverImage;
-                  nextSubjects["English"] = s.coverImage;
-                  nextSubjects["English for Today"] = s.coverImage;
-                } else if (cleanName.toLowerCase() === "english" || s.subjectName.toLowerCase() === "english") {
-                  nextSubjects[`${s.classGrade}_ইংরেজি`] = s.coverImage;
-                  nextSubjects["ইংরেজি"] = s.coverImage;
-                }
+                const allAliases = generateSubjectAliases(s.classGrade, s.subjectName, s.bookTitle);
+                allAliases.forEach((aliasKey) => {
+                  nextSubjects[aliasKey] = s.coverImage;
+                });
               }
             });
             return {
@@ -1955,15 +1944,7 @@ export default function QuizPage() {
                     <div className="absolute inset-y-0 right-0 w-[1.5px] bg-white/40 z-10 pointer-events-none" />
 
                     {(() => {
-                      const cleanName = sub.name.split(" (")[0].trim();
-                      const isEnglish = cleanName.toLowerCase() === "english" || cleanName === "ইংরেজি";
-                      const cover =
-                        quizCovers.subjects[`${selectedClass}_${sub.name}`] ||
-                        quizCovers.subjects[`${selectedClass}_${cleanName}`] ||
-                        (isEnglish ? (quizCovers.subjects[`${selectedClass}_English`] || quizCovers.subjects[`${selectedClass}_ইংরেজি`] || quizCovers.subjects[`${selectedClass}_English for Today`]) : undefined) ||
-                        quizCovers.subjects[sub.name] ||
-                        quizCovers.subjects[cleanName] ||
-                        (isEnglish ? (quizCovers.subjects["ইংরেজি"] || quizCovers.subjects["English"] || quizCovers.subjects["English for Today"]) : undefined);
+                      const cover = resolveSubjectCover(quizCovers.subjects, selectedClass, sub.name);
 
                       if (cover) {
                         return (

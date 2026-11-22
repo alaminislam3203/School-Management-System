@@ -25,6 +25,7 @@ import {
   DEFAULT_QUIZ_PRICES,
   getStoredQuizPrices,
 } from "@/lib/defaultQuizData";
+import { generateSubjectAliases, resolveSubjectCover } from "@/lib/subjectCoverResolver";
 import { CustomExam } from "@/lib/quizExamStorage";
 import { showConfirmToast } from "@/lib/confirmToast";
 import {
@@ -469,21 +470,10 @@ function SubjectDetailsContent() {
         if (subjectsRes?.subjects && Array.isArray(subjectsRes.subjects)) {
           subjectsRes.subjects.forEach((s: any) => {
             if (s.coverImage) {
-              mergedSubjects[`${s.classGrade}_${s.subjectName}`] = s.coverImage;
-              const clean = s.subjectName.split(" (")[0].trim();
-              mergedSubjects[`${s.classGrade}_${clean}`] = s.coverImage;
-              mergedSubjects[clean] = s.coverImage;
-              mergedSubjects[s.subjectName] = s.coverImage;
-
-              if (clean === "ইংরেজি" || s.subjectName === "ইংরেজি") {
-                mergedSubjects[`${s.classGrade}_English`] = s.coverImage;
-                mergedSubjects[`${s.classGrade}_English for Today`] = s.coverImage;
-                mergedSubjects["English"] = s.coverImage;
-                mergedSubjects["English for Today"] = s.coverImage;
-              } else if (clean.toLowerCase() === "english" || s.subjectName.toLowerCase() === "english") {
-                mergedSubjects[`${s.classGrade}_ইংরেজি`] = s.coverImage;
-                mergedSubjects["ইংরেজি"] = s.coverImage;
-              }
+              const allAliases = generateSubjectAliases(s.classGrade, s.subjectName, s.bookTitle);
+              allAliases.forEach((aliasKey) => {
+                mergedSubjects[aliasKey] = s.coverImage;
+              });
             }
           });
         }
@@ -513,13 +503,7 @@ function SubjectDetailsContent() {
       covers.classes?.[selectedClass] ||
       covers.classes?.[String(selectedClass)] ||
       "";
-    const isEnglish = selectedSubject === "English" || selectedSubject === "ইংরেজি" || selectedSubject === "English for Today";
-    const subjectCover =
-      covers.subjects?.[`${selectedClass}_${selectedSubject}`] ||
-      (isEnglish ? (covers.subjects?.[`${selectedClass}_ইংরেজি`] || covers.subjects?.[`${selectedClass}_English`] || covers.subjects?.[`${selectedClass}_English for Today`]) : undefined) ||
-      covers.subjects?.[selectedSubject] ||
-      (isEnglish ? (covers.subjects?.["ইংরেজি"] || covers.subjects?.["English"] || covers.subjects?.["English for Today"]) : undefined) ||
-      "";
+    const subjectCover = resolveSubjectCover(covers.subjects, selectedClass, selectedSubject);
 
     // 1. 🎁 Class-wise Free Model Test for this subject
     list.push({

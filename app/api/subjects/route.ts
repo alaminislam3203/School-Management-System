@@ -47,8 +47,11 @@ export function isMatchingSubject(
   subA: { subjectName: string; bookTitle?: string; subjectCode?: string },
   subB: { subjectName: string; bookTitle?: string; subjectCode?: string }
 ): boolean {
-  if (subA.subjectCode && subB.subjectCode && subA.subjectCode.trim() && subB.subjectCode.trim()) {
-    if (subA.subjectCode.trim() === subB.subjectCode.trim()) return true;
+  const codeA = (subA.subjectCode || '').trim();
+  const codeB = (subB.subjectCode || '').trim();
+  if (codeA && codeB) {
+    if (codeA === codeB) return true;
+    return false; // Different non-empty subject codes never match (e.g. '১০৯' vs '১২৬')
   }
 
   const normA = subA.subjectName.trim().toLowerCase();
@@ -62,25 +65,68 @@ export function isMatchingSubject(
   // Prevent cross-matching 1st paper and 2nd paper
   const is1stA = normA.includes('১ম') || normA.includes('1st') || normA.includes('প্রথম');
   const is1stB = normB.includes('১ম') || normB.includes('1st') || normB.includes('প্রথম');
-  const is2ndA = normA.includes('২য়') || normA.includes('2nd') || normA.includes('দ্বিতীয়');
-  const is2ndB = normB.includes('২য়') || normB.includes('2nd') || normB.includes('দ্বিতীয়');
+  const is2ndA = normA.includes('২য়') || normA.includes('2nd') || normA.includes('দ্বিতীয়') || normA.includes('২য়');
+  const is2ndB = normB.includes('২য়') || normB.includes('2nd') || normB.includes('দ্বিতীয়') || normB.includes('২য়');
 
   if (is1stA !== is1stB || is2ndA !== is2ndB) {
     return false;
   }
 
+  // Prevent cross-matching General Mathematics and Higher Mathematics!
+  const isHigherA = normA.includes('উচ্চতর') || normA.includes('higher');
+  const isHigherB = normB.includes('উচ্চতর') || normB.includes('higher');
+  if (isHigherA !== isHigherB) {
+    return false;
+  }
+
   // Common root subjects check for SSC & HSC
+  // Longer/specific keywords MUST be checked before shorter substrings
   const baseWords = [
-    'বাংলা', 'ইংরেজি', 'গণিত', 'পদার্থবিজ্ঞান', 'পদার্থ', 'রসায়ন', 'জীববিজ্ঞান',
-    'উচ্চতর গণিত', 'হিসাববিজ্ঞান', 'ফিন্যান্স', 'ব্যবসায় উদ্যোগ', 'ব্যবসায়',
-    'ইতিহাস', 'পৌরনীতি', 'অর্থনীতি', 'ভূগোল', 'ইসলাম ও নৈতিক', 'হিন্দুধর্ম',
-    'তথ্য ও যোগাযোগ প্রযুক্তি', 'আইসিটি', 'ict', 'কৃষি শিক্ষা', 'গার্হস্থ্য'
+    'উচ্চতর গণিত', 'পদার্থবিজ্ঞান', 'ব্যবসায় উদ্যোগ', 'তথ্য ও যোগাযোগ প্রযুক্তি',
+    'ইসলাম ও নৈতিক', 'হিন্দুধর্ম', 'কৃষি শিক্ষা', 'কৃষিশিক্ষা', 'গার্হস্থ্য বিজ্ঞান',
+    'বাংলা', 'ইংরেজি', 'গণিত', 'পদার্থ', 'রসায়ন', 'জীববিজ্ঞান',
+    'হিসাববিজ্ঞান', 'ফিন্যান্স', 'ব্যবসায়', 'ইতিহাস', 'পৌরনীতি',
+    'অর্থনীতি', 'ভূগোল', 'বিজ্ঞান', 'আইসিটি', 'ict'
   ];
   for (const w of baseWords) {
     if (normA.includes(w) && normB.includes(w)) return true;
   }
 
   return false;
+}
+
+export function syncPairedSubjectsInList(list: any[]): any[] {
+  if (!Array.isArray(list) || list.length === 0) return list;
+  const result = [...list];
+  let changed = false;
+
+  for (let i = 0; i < result.length; i++) {
+    const s = result[i];
+    const pairedGrade = getPairedClassGrade(Number(s.classGrade));
+    if (!pairedGrade) continue;
+
+    // If current subject has no cover, see if paired subject has one
+    if (!s.coverImage) {
+      const match = result.find(
+        (other) =>
+          Number(other.classGrade) === pairedGrade &&
+          other.coverImage &&
+          isMatchingSubject(s, other)
+      );
+      if (match && match.coverImage) {
+        result[i] = { ...s, coverImage: match.coverImage };
+        changed = true;
+      }
+    }
+  }
+
+  if (changed) {
+    try {
+      writeLocalSubjects(result);
+    } catch {}
+  }
+
+  return result;
 }
 
 async function ensureSubjectTableAndSeed(): Promise<NctbSubjectItem[]> {
@@ -149,10 +195,11 @@ export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const classGradeParam = searchParams.get('classGrade');
   const all = await ensureSubjectTableAndSeed();
+  const syncedAll = syncPairedSubjectsInList(all);
 
   const filtered = classGradeParam
-    ? all.filter((s) => Number(s.classGrade) === Number(classGradeParam))
-    : all;
+    ? syncedAll.filter((s) => Number(s.classGrade) === Number(classGradeParam))
+    : syncedAll;
 
   return NextResponse.json({ subjects: filtered });
 }
@@ -285,6 +332,17 @@ export async function POST(req: Request) {
 
     const current = readLocalSubjects().map((s) => {
       if (pairedSubjectId && s.id === pairedSubjectId && newItem.coverImage) {
+        return { ...s, coverImage: newItem.coverImage };
+      }
+      if (
+        pairedClass &&
+        Number(s.classGrade) === pairedClass &&
+        newItem.coverImage &&
+        isMatchingSubject(
+          { subjectName: newItem.subjectName, bookTitle: newItem.bookTitle, subjectCode: newItem.subjectCode },
+          { subjectName: s.subjectName, bookTitle: s.bookTitle, subjectCode: s.subjectCode }
+        )
+      ) {
         return { ...s, coverImage: newItem.coverImage };
       }
       return s;

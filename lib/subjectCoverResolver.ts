@@ -127,17 +127,40 @@ export function generateSubjectAliases(
     }
   }
 
-  // 4. Mathematics variations
-  if (
+  // 4. Mathematics & Higher Mathematics variations
+  const isHigherMath =
+    sub.includes('উচ্চতর') ||
+    cleanName.includes('উচ্চতর') ||
+    title.includes('উচ্চতর') ||
+    sub.toLowerCase().includes('higher');
+
+  if (isHigherMath) {
+    aliasesSet.add('উচ্চতর গণিত');
+    aliasesSet.add('উচ্চতর গণিত (Higher Mathematics)');
+    aliasesSet.add('উচ্চতর গণিত (বিজ্ঞান)');
+    aliasesSet.add('উচ্চতর গণিত — ৯ম-১০ম শ্রেণি (NCTB)');
+    aliasesSet.add('উচ্চতর গণিত (১০ম শ্রেণি / SSC - NCTB)');
+    aliasesSet.add('উচ্চতর গণিত (৯ম-১০ম শ্রেণি - NCTB)');
+    aliasesSet.add('উচ্চতর গণিত ১ম পত্র');
+    aliasesSet.add('উচ্চতর গণিত ২য় পত্র');
+    aliasesSet.add('উচ্চতর গণিত ২য় পত্র');
+    aliasesSet.add('Higher Mathematics');
+    aliasesSet.add('Higher Math');
+  } else if (
     sub.includes('গণিত') ||
     sub.toLowerCase().includes('math') ||
     title.includes('গণিত')
   ) {
     aliasesSet.add('গণিত');
+    aliasesSet.add('গণিত (General Mathematics)');
     aliasesSet.add('গণিত (Mathematics)');
+    aliasesSet.add('সাধারণ গণিত');
+    aliasesSet.add('মাধ্যমিক গণিত');
+    aliasesSet.add('মাধ্যমিক গণিত (৯ম-১০ম শ্রেণি - NCTB)');
+    aliasesSet.add('মাধ্যমিক গণিত (১০ম শ্রেণি / SSC - NCTB)');
     aliasesSet.add('প্রাথমিক গণিত');
     aliasesSet.add('প্রাথমিক গণিত (Mathematics)');
-    aliasesSet.add('সাধারণ গণিত');
+    aliasesSet.add('General Mathematics');
     aliasesSet.add('Mathematics');
     aliasesSet.add('Math');
   }
@@ -248,6 +271,23 @@ export function resolveSubjectCover(
     }
   }
 
+  // Phase 1.5: Look for an uploaded REAL image in paired class (9 <-> 10, 11 <-> 12)
+  const numGrade = Number(c);
+  const pairedGrade =
+    numGrade === 9 ? 10 : numGrade === 10 ? 9 : numGrade === 11 ? 12 : numGrade === 12 ? 11 : null;
+  if (pairedGrade) {
+    const pairedPrefix = `${pairedGrade}_`;
+    for (const alias of aliases) {
+      if (!alias.startsWith(`${c}_`)) {
+        const pairedKey = `${pairedPrefix}${alias}`;
+        const cover = coversMap[pairedKey];
+        if (isRealUploadedCover(cover)) {
+          return cover;
+        }
+      }
+    }
+  }
+
   // Phase 2: Look for an uploaded REAL image with generic key (without `${c}_`)
   for (const alias of aliases) {
     if (!alias.startsWith(`${c}_`)) {
@@ -264,6 +304,20 @@ export function resolveSubjectCover(
       const cover = coversMap[alias];
       if (cover) {
         return cover;
+      }
+    }
+  }
+
+  // Phase 3.5: Any paired class match (even if SVG or relative path)
+  if (pairedGrade) {
+    const pairedPrefix = `${pairedGrade}_`;
+    for (const alias of aliases) {
+      if (!alias.startsWith(`${c}_`)) {
+        const pairedKey = `${pairedPrefix}${alias}`;
+        const cover = coversMap[pairedKey];
+        if (cover) {
+          return cover;
+        }
       }
     }
   }

@@ -1658,7 +1658,7 @@ export default function AdminDashboard({
                       >
                         {pur.paymentMethod}
                       </span>
-                      <span className="font-mono text-xs font-black text-slate-900 bg-amber-100/80 px-2 py-0.5 rounded-md">
+                      <span className="font-mono text-xs font-black text-slate-900 bg-amber-100/80 px-2 py-0.5 rounded-md truncate max-w-[150px] sm:max-w-none">
                         TrxID: {pur.trxId}
                       </span>
                       <span className="text-xs font-black text-brand-700">৳{pur.amount}</span>

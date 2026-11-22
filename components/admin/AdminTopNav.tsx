@@ -614,7 +614,7 @@ export default function AdminTopNav({
             )}
           </div>
 
-          <div className="w-[1px] h-5 bg-slate-200 mx-0.5" />
+          <div className="w-[1px] h-5 bg-slate-200 mx-0.5 hidden sm:block" />
 
           {/* Admin Avatar & Profile Dropdown */}
           <div className="relative">

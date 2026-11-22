@@ -54,8 +54,11 @@ async function ensureSubjectTableAndSeed(): Promise<NctbSubjectItem[]> {
       `SELECT * FROM "ClassSubject" ORDER BY "classGrade" ASC, "subjectCode" ASC, "createdAt" ASC`
     );
 
-    if (!existing || existing.length === 0) {
-      for (const item of DEFAULT_NCTB_SUBJECTS) {
+    // Upsert any missing default subjects (e.g. newly added Class 4, 11, 12)
+    const existingIds = new Set((existing || []).map((e: any) => e.id));
+    const missing = DEFAULT_NCTB_SUBJECTS.filter((item) => !existingIds.has(item.id));
+    if (missing.length > 0) {
+      for (const item of missing) {
         await prisma.$executeRawUnsafe(
           `INSERT INTO "ClassSubject" ("id", "classGrade", "subjectName", "bookTitle", "subjectCode", "group", "fullMarks", "isCompulsory", "nctbBookUrl")
            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
@@ -71,12 +74,11 @@ async function ensureSubjectTableAndSeed(): Promise<NctbSubjectItem[]> {
           item.nctbBookUrl || 'https://nctb.gov.bd'
         );
       }
-
-      const seeded: any[] = await prisma.$queryRawUnsafe(
+      const updatedAll: any[] = await prisma.$queryRawUnsafe(
         `SELECT * FROM "ClassSubject" ORDER BY "classGrade" ASC, "subjectCode" ASC, "createdAt" ASC`
       );
-      writeLocalSubjects(seeded);
-      return seeded;
+      writeLocalSubjects(updatedAll);
+      return updatedAll;
     }
 
     writeLocalSubjects(existing);

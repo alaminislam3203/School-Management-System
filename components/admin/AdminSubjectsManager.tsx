@@ -213,7 +213,10 @@ export default function AdminSubjectsManager() {
       selectedClassFilter === 'all' ||
       Number(s.classGrade) === Number(selectedClassFilter);
     const matchGroup =
-      selectedGroupFilter === 'all' || s.group === selectedGroupFilter;
+      selectedGroupFilter === 'all' ||
+      s.group === selectedGroupFilter ||
+      s.group === selectedGroupFilter.split(' (')[0] ||
+      (s.group && selectedGroupFilter.includes(s.group));
     const q = searchQuery.trim().toLowerCase();
     const matchSearch =
       !q ||
@@ -233,10 +236,10 @@ export default function AdminSubjectsManager() {
           </div>
           <div>
             <h2 className="text-lg sm:text-xl font-black text-[#0A1E3C]">
-              শ্রেণিভিত্তিক বিষয় ও NCTB পাঠ্যবই ম্যানেজমেন্ট (Class 5–10)
+              শ্রেণিভিত্তিক বিষয় ও NCTB পাঠ্যবই ম্যানেজমেন্ট (Class 4–12)
             </h2>
             <p className="text-xs text-slate-500">
-              ৫ম থেকে ১০ম শ্রেণি পর্যন্ত সকল NCTB পাঠ্যবই এখানে যুক্ত আছে — নতুন বিষয় বা বই যোগ, এডিট ও ডিলিট করুন
+              ৪র্থ থেকে দ্বাদশ শ্রেণি পর্যন্ত সকল NCTB পাঠ্যবই এখানে যুক্ত আছে — নতুন বিষয় বা বই যোগ, এডিট ও ডিলিট করুন
             </p>
           </div>
         </div>
@@ -278,7 +281,7 @@ export default function AdminSubjectsManager() {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block font-bold text-slate-700 mb-1">
-                  শ্রেণি (Class 5–10) <span className="text-rose-500">*</span>
+                  শ্রেণি (Class 4–12) <span className="text-rose-500">*</span>
                 </label>
                 <select
                   value={formData.classGrade}
@@ -445,7 +448,7 @@ export default function AdminSubjectsManager() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
               <h3 className="text-base sm:text-lg font-black text-[#0A1E3C]">
-                শ্রেণি ৫–১০ NCTB পাঠ্যবই ও বিষয় তালিকা ({filteredSubjects.length}টি)
+                শ্রেণি ৪–১২ NCTB পাঠ্যবই ও বিষয় তালিকা ({filteredSubjects.length}টি)
               </h3>
               <p className="text-xs text-slate-500">
                 শ্রেণি সিলেক্ট করে ওই শ্রেণির সকল বোর্ড বই ও বিষয় দেখুন কিংবা নতুন যোগ করুন
@@ -506,9 +509,11 @@ export default function AdminSubjectsManager() {
             })}
           </div>
 
-          {/* Group Filter (Especially useful for Class 9 & 10) */}
+          {/* Group Filter (Especially useful for Class 9, 10, 11 & 12) */}
           {(selectedClassFilter === '9' ||
             selectedClassFilter === '10' ||
+            selectedClassFilter === '11' ||
+            selectedClassFilter === '12' ||
             selectedClassFilter === 'all') && (
             <div className="flex items-center gap-1.5 flex-wrap pt-1">
               <span className="text-[11px] font-bold text-slate-400 mr-1">

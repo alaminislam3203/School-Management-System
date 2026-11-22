@@ -2,8 +2,12 @@ import { NextResponse } from "next/server";
 import { PrismaClient } from "@prisma/client";
 import prisma from "@/lib/prisma";
 import { uploadToCloudinary } from "@/lib/cloudinary";
+import { generateSubjectAliases } from "@/lib/subjectCoverResolver";
+import { getQuizCoversFromDb, saveQuizCoversToDb } from "@/lib/dbSettings";
 import fs from "fs";
 import path from "path";
+
+export const dynamic = "force-dynamic";
 
 const OLD_DATABASE_URL =
   "postgresql://neondb_owner:npg_bpLWPRC2xN5a@ep-noisy-hill-bef825cc-pooler.c-9.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require";
@@ -17,14 +21,14 @@ const PAIRED_CLASSES: Record<number, number> = {
 };
 
 export async function GET(request: Request) {
-  return handleMigration(request);
+  return handleMigration();
 }
 
 export async function POST(request: Request) {
-  return handleMigration(request);
+  return handleMigration();
 }
 
-async function handleMigration(request: Request) {
+async function handleMigration() {
   const oldPrisma = new PrismaClient({
     datasources: {
       db: {
@@ -35,23 +39,40 @@ async function handleMigration(request: Request) {
 
   const migrated: any[] = [];
   const errors: any[] = [];
+  const alreadyMigrated: string[] = [];
 
   try {
-    // 1. Fetch subjects with cover images from old database
-    let oldSubjects: any[] = [];
+    // 1. Ensure ClassSubject table exists in the current database
+    await prisma.$executeRawUnsafe(`
+      CREATE TABLE IF NOT EXISTS "ClassSubject" (
+        "id" TEXT PRIMARY KEY,
+        "classGrade" INTEGER NOT NULL,
+        "subjectName" TEXT NOT NULL,
+        "bookTitle" TEXT NOT NULL,
+        "subjectCode" TEXT NOT NULL DEFAULT '১০১',
+        "group" TEXT NOT NULL DEFAULT 'সকল বিভাগ',
+        "fullMarks" INTEGER NOT NULL DEFAULT 100,
+        "isCompulsory" BOOLEAN NOT NULL DEFAULT true,
+        "nctbBookUrl" TEXT DEFAULT 'https://nctb.gov.bd',
+        "coverImage" TEXT,
+        "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
+      );
+    `);
+    await prisma.$executeRawUnsafe(`
+      ALTER TABLE "ClassSubject" ADD COLUMN IF NOT EXISTS "coverImage" TEXT;
+    `);
+
+    // 2. Query old database using raw SQL (ClassSubject is a dynamic table)
+    let oldDbSubjects: any[] = [];
     try {
-      oldSubjects = await oldPrisma.classSubject.findMany({
-        where: {
-          coverImage: {
-            not: null,
-          },
-        },
-      });
-    } catch (dbErr: any) {
-      console.warn("Could not query old DB directly:", dbErr?.message);
+      oldDbSubjects = await oldPrisma.$queryRawUnsafe(`
+        SELECT * FROM "ClassSubject" WHERE "coverImage" IS NOT NULL AND "coverImage" != ''
+      `);
+    } catch (oldDbErr: any) {
+      console.warn("Could not query old DB directly:", oldDbErr?.message);
     }
 
-    // 2. Also check data/subjects.json as secondary source
+    // 3. Read data/subjects.json
     const subjectsJsonPath = path.join(process.cwd(), "data", "subjects.json");
     let localSubjects: any[] = [];
     if (fs.existsSync(subjectsJsonPath)) {
@@ -63,128 +84,216 @@ async function handleMigration(request: Request) {
       }
     }
 
-    // Merge candidates (prioritize old DB, fallback to local subjects.json)
-    const candidateMap = new Map<string, { id?: string; code?: string; name: string; classGrade: number; coverImage: string }>();
+    // 4. Query current DB subjects
+    let currentDbSubjects: any[] = [];
+    try {
+      currentDbSubjects = await prisma.$queryRawUnsafe(
+        `SELECT * FROM "ClassSubject" WHERE "coverImage" IS NOT NULL AND "coverImage" != ''`
+      );
+    } catch {}
 
-    oldSubjects.forEach((sub) => {
-      if (sub.coverImage && sub.coverImage.trim().length > 0) {
-        const key = `${sub.classGrade}_${sub.name}`;
+    // Build unified candidate map: key = `${classGrade}_${subjectName}`
+    interface CandidateItem {
+      id?: string;
+      classGrade: number;
+      subjectName: string;
+      subjectCode?: string;
+      bookTitle?: string;
+      coverImage: string;
+    }
+    const candidateMap = new Map<string, CandidateItem>();
+
+    // Priority A: Old Database rows
+    (oldDbSubjects || []).forEach((row: any) => {
+      const sName = (row.subjectName || row.name || "").trim();
+      const cGrade = Number(row.classGrade);
+      const img = (row.coverImage || "").trim();
+      if (sName && cGrade && img.length > 0) {
+        const key = `${cGrade}_${sName}`;
         candidateMap.set(key, {
-          id: sub.id,
-          code: sub.code,
-          name: sub.name,
-          classGrade: sub.classGrade,
-          coverImage: sub.coverImage,
+          id: row.id,
+          classGrade: cGrade,
+          subjectName: sName,
+          subjectCode: row.subjectCode,
+          bookTitle: row.bookTitle,
+          coverImage: img,
         });
       }
     });
 
-    localSubjects.forEach((sub) => {
-      if (sub.coverImage && sub.coverImage.trim().length > 0) {
-        const key = `${sub.classGrade}_${sub.name}`;
+    // Priority B: Current Database rows that might have old Cloudinary URL
+    (currentDbSubjects || []).forEach((row: any) => {
+      const sName = (row.subjectName || row.name || "").trim();
+      const cGrade = Number(row.classGrade);
+      const img = (row.coverImage || "").trim();
+      if (sName && cGrade && img.length > 0) {
+        const key = `${cGrade}_${sName}`;
         if (!candidateMap.has(key)) {
           candidateMap.set(key, {
-            id: sub.id,
-            code: sub.code,
-            name: sub.name,
-            classGrade: sub.classGrade,
-            coverImage: sub.coverImage,
+            id: row.id,
+            classGrade: cGrade,
+            subjectName: sName,
+            subjectCode: row.subjectCode,
+            bookTitle: row.bookTitle,
+            coverImage: img,
           });
         }
       }
     });
 
-    // 3. For each candidate with an old Cloudinary / external cover image, re-upload to current Cloudinary
+    // Priority C: local data/subjects.json
+    (localSubjects || []).forEach((sub: any) => {
+      const sName = (sub.subjectName || sub.name || "").trim();
+      const cGrade = Number(sub.classGrade);
+      const img = (sub.coverImage || "").trim();
+      if (sName && cGrade && img.length > 0) {
+        const key = `${cGrade}_${sName}`;
+        if (!candidateMap.has(key)) {
+          candidateMap.set(key, {
+            id: sub.id,
+            classGrade: cGrade,
+            subjectName: sName,
+            subjectCode: sub.subjectCode,
+            bookTitle: sub.bookTitle,
+            coverImage: img,
+          });
+        }
+      }
+    });
+
+    // Load current quiz_covers from DB
+    let quizCovers = await getQuizCoversFromDb();
+    if (!quizCovers.subjects) quizCovers.subjects = {};
+
+    // 5. Migrate each cover
     for (const [key, item] of candidateMap.entries()) {
       const oldUrl = item.coverImage;
 
-      // Check if it's already on new Cloudinary ('taztor2v')
+      // Already on target Cloudinary account
       if (oldUrl.includes("taztor2v")) {
+        alreadyMigrated.push(item.subjectName);
         continue;
       }
 
-      // Check if it's from old Cloudinary ('ssg0zi2k') or external image
       try {
-        const publicIdPrefix = `nctb-c${item.classGrade}-${(item.code || item.name).slice(0, 20)}`;
+        // Download image buffer first for 100% reliable upload
+        let fileInput: Buffer | string = oldUrl;
+        try {
+          const fetchRes = await fetch(oldUrl, {
+            headers: {
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+            },
+          });
+          if (fetchRes.ok) {
+            const arrayBuf = await fetchRes.arrayBuffer();
+            fileInput = Buffer.from(arrayBuf);
+          }
+        } catch (downloadErr) {
+          // Fall back to direct URL passing
+          fileInput = oldUrl;
+        }
+
+        const publicIdPrefix = `nctb-c${item.classGrade}-${(item.subjectCode || item.subjectName).replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 20)}`;
+
         const newUrl = await uploadToCloudinary(
-          oldUrl,
+          fileInput,
           "shikkha_nova/subject_covers",
           publicIdPrefix
         );
 
         if (newUrl) {
-          // Update in Current Database
-          const updateResult = await prisma.classSubject.updateMany({
-            where: {
-              classGrade: item.classGrade,
-              name: item.name,
-            },
-            data: {
-              coverImage: newUrl,
-            },
+          // A. Update in Current Database
+          if (item.id) {
+            await prisma.$executeRawUnsafe(
+              `UPDATE "ClassSubject" SET "coverImage" = $1 WHERE "id" = $2`,
+              newUrl,
+              item.id
+            );
+          }
+
+          await prisma.$executeRawUnsafe(
+            `UPDATE "ClassSubject" SET "coverImage" = $1 WHERE "classGrade" = $2 AND ("subjectName" = $3 OR "bookTitle" = $4)`,
+            newUrl,
+            item.classGrade,
+            item.subjectName,
+            item.bookTitle || item.subjectName
+          );
+
+          // Paired class sync (9 ↔ 10, 11 ↔ 12)
+          const pairedGrade = PAIRED_CLASSES[item.classGrade];
+          if (pairedGrade) {
+            await prisma.$executeRawUnsafe(
+              `UPDATE "ClassSubject" SET "coverImage" = $1 WHERE "classGrade" = $2 AND "subjectName" = $3`,
+              newUrl,
+              pairedGrade,
+              item.subjectName
+            );
+          }
+
+          // B. Update local data/subjects.json
+          localSubjects.forEach((s: any) => {
+            const sName = (s.subjectName || s.name || "").trim();
+            if (
+              (s.id && item.id && s.id === item.id) ||
+              (Number(s.classGrade) === item.classGrade && sName === item.subjectName)
+            ) {
+              s.coverImage = newUrl;
+            }
+            if (
+              pairedGrade &&
+              Number(s.classGrade) === pairedGrade &&
+              sName === item.subjectName
+            ) {
+              s.coverImage = newUrl;
+            }
           });
 
-          // Also auto-sync paired class if applicable (9 ↔ 10, 11 ↔ 12)
-          const pairedClass = PAIRED_CLASSES[item.classGrade];
-          if (pairedClass) {
-            await prisma.classSubject.updateMany({
-              where: {
-                classGrade: pairedClass,
-                name: item.name,
-              },
-              data: {
-                coverImage: newUrl,
-              },
+          // C. Update quiz_covers aliases
+          try {
+            const aliases = generateSubjectAliases(item.subjectName);
+            aliases.forEach((alias) => {
+              quizCovers.subjects[alias.toLowerCase()] = newUrl;
             });
-          }
-
-          // Update local data/subjects.json entry
-          const matchLocal = localSubjects.find(
-            (s) => s.classGrade === item.classGrade && s.name === item.name
-          );
-          if (matchLocal) {
-            matchLocal.coverImage = newUrl;
-          }
-          if (pairedClass) {
-            const matchPaired = localSubjects.find(
-              (s) => s.classGrade === pairedClass && s.name === item.name
-            );
-            if (matchPaired) {
-              matchPaired.coverImage = newUrl;
-            }
-          }
+          } catch {}
 
           migrated.push({
-            name: item.name,
+            id: item.id,
             classGrade: item.classGrade,
-            pairedClass,
+            subjectName: item.subjectName,
+            pairedGrade,
             oldUrl,
             newUrl,
-            updatedCount: updateResult.count,
           });
         }
-      } catch (uploadErr: any) {
+      } catch (err: any) {
         errors.push({
-          subject: item.name,
+          subjectName: item.subjectName,
           classGrade: item.classGrade,
-          error: uploadErr?.message || String(uploadErr),
+          error: err?.message || String(err),
         });
       }
     }
 
-    // 4. Save updated data/subjects.json back to disk
+    // 6. Save updated data/subjects.json to disk
     if (migrated.length > 0 && localSubjects.length > 0) {
       try {
         fs.writeFileSync(subjectsJsonPath, JSON.stringify(localSubjects, null, 2), "utf-8");
       } catch (writeErr) {
         console.warn("Could not write updated data/subjects.json:", writeErr);
       }
+
+      // Save updated quiz_covers to Database
+      try {
+        await saveQuizCoversToDb(quizCovers);
+      } catch {}
     }
 
     return NextResponse.json({
       success: true,
-      message: `মোট ${migrated.length}টি বিষয়ের কভার ইমেজ সফলভাবে নতুন Cloudinary (taztor2v) এবং নতুন ডেটাবেসে মাইগ্রেট করা হয়েছে।`,
+      message: `মোট ${migrated.length}টি বিষয়ের কভার ইমেজ সফলভাবে নতুন Cloudinary (taztor2v) এবং বর্তমান ডেটাবেসে মাইগ্রেট ও সিঙ্ক করা হয়েছে।`,
       migratedCount: migrated.length,
+      alreadyMigratedCount: alreadyMigrated.length,
+      candidateCount: candidateMap.size,
       migrated,
       errors,
     });

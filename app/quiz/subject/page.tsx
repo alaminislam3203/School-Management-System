@@ -129,6 +129,7 @@ function SubjectDetailsContent() {
       isFree?: boolean;
       isPaid?: boolean;
       chapterIndex?: number;
+      chNum?: number;
       tests: { id: string; name: string; min: number; questionCount: number }[];
     }[]
   >([]);

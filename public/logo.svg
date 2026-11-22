@@ -48,8 +48,35 @@
       font-family="'ShikkhaBrandFont', 'Oswald', 'Bebas Neue', 'Barlow Condensed', 'DIN Alternate', sans-serif"
       font-weight="700"
       font-size="70"
-      letter-spacing="3"
+      letter-spacing="1"
       fill="url(#uccRed)"
     >NOVA</text>
+
+    <!-- AWARD RIBBON ROSETTE BADGE in #uccRed (compact & elegant size) -->
+    <g transform="translate(151, 106) scale(0.58)" fill="url(#uccRed)" filter="url(#logoShadow)">
+      <mask id="badgeHoleMask">
+        <rect x="0" y="0" width="92" height="92" fill="#FFFFFF" />
+        <circle cx="44.5" cy="36.5" r="11" fill="#000000" />
+      </mask>
+      <!-- Ribbons -->
+      <path d="M 28 44 L 19 75 L 29 67 L 38 77 L 42 44 Z" />
+      <path d="M 47 44 L 51 77 L 60 67 L 70 75 L 61 44 Z" />
+      <!-- Rosette with center hole -->
+      <g mask="url(#badgeHoleMask)">
+        <circle cx="44.5" cy="36.5" r="19" />
+        <circle cx="63.50" cy="36.50" r="6.2" />
+        <circle cx="60.95" cy="46.00" r="6.2" />
+        <circle cx="54.00" cy="52.95" r="6.2" />
+        <circle cx="44.50" cy="55.50" r="6.2" />
+        <circle cx="35.00" cy="52.95" r="6.2" />
+        <circle cx="28.05" cy="46.00" r="6.2" />
+        <circle cx="25.50" cy="36.50" r="6.2" />
+        <circle cx="28.05" cy="27.00" r="6.2" />
+        <circle cx="35.00" cy="20.05" r="6.2" />
+        <circle cx="44.50" cy="17.50" r="6.2" />
+        <circle cx="54.00" cy="20.05" r="6.2" />
+        <circle cx="60.95" cy="27.00" r="6.2" />
+      </g>
+    </g>
   </g>
 </svg>

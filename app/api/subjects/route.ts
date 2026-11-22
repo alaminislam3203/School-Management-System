@@ -173,12 +173,29 @@ export async function POST(req: Request) {
       if (newItem.coverImage) {
         try {
           const currentCovers = await getQuizCoversFromDb();
+          const subTrimmed = newItem.subjectName.trim();
+          const cleanSub = subTrimmed.split(' (')[0].trim();
+          const extraAliases: Record<string, string> = {};
+
+          if (cleanSub === 'ইংরেজি' || subTrimmed === 'ইংরেজি') {
+            extraAliases[`${newItem.classGrade}_English`] = newItem.coverImage;
+            extraAliases[`${newItem.classGrade}_English for Today`] = newItem.coverImage;
+            extraAliases['English'] = newItem.coverImage;
+            extraAliases['English for Today'] = newItem.coverImage;
+          } else if (cleanSub.toLowerCase() === 'english' || subTrimmed.toLowerCase() === 'english') {
+            extraAliases[`${newItem.classGrade}_ইংরেজি`] = newItem.coverImage;
+            extraAliases['ইংরেজি'] = newItem.coverImage;
+          }
+
           const nextCovers = {
             ...currentCovers,
             subjects: {
               ...(currentCovers?.subjects || {}),
-              [`${newItem.classGrade}_${newItem.subjectName}`]: newItem.coverImage,
-              [newItem.subjectName]: newItem.coverImage,
+              [`${newItem.classGrade}_${subTrimmed}`]: newItem.coverImage,
+              [`${newItem.classGrade}_${cleanSub}`]: newItem.coverImage,
+              [subTrimmed]: newItem.coverImage,
+              [cleanSub]: newItem.coverImage,
+              ...extraAliases,
             },
           };
           await saveQuizCoversToDb(nextCovers);
@@ -245,12 +262,29 @@ export async function PATCH(req: Request) {
       if (cleanCover) {
         try {
           const currentCovers = await getQuizCoversFromDb();
+          const subTrimmed = subjectName.trim();
+          const cleanSub = subTrimmed.split(' (')[0].trim();
+          const extraAliases: Record<string, string> = {};
+
+          if (cleanSub === 'ইংরেজি' || subTrimmed === 'ইংরেজি') {
+            extraAliases[`${Number(classGrade)}_English`] = cleanCover;
+            extraAliases[`${Number(classGrade)}_English for Today`] = cleanCover;
+            extraAliases['English'] = cleanCover;
+            extraAliases['English for Today'] = cleanCover;
+          } else if (cleanSub.toLowerCase() === 'english' || subTrimmed.toLowerCase() === 'english') {
+            extraAliases[`${Number(classGrade)}_ইংরেজি`] = cleanCover;
+            extraAliases['ইংরেজি'] = cleanCover;
+          }
+
           const nextCovers = {
             ...currentCovers,
             subjects: {
               ...(currentCovers?.subjects || {}),
-              [`${Number(classGrade)}_${subjectName.trim()}`]: cleanCover,
-              [subjectName.trim()]: cleanCover,
+              [`${Number(classGrade)}_${subTrimmed}`]: cleanCover,
+              [`${Number(classGrade)}_${cleanSub}`]: cleanCover,
+              [subTrimmed]: cleanCover,
+              [cleanSub]: cleanCover,
+              ...extraAliases,
             },
           };
           await saveQuizCoversToDb(nextCovers);

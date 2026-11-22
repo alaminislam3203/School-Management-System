@@ -441,6 +441,17 @@ export default function QuizPage() {
                 nextSubjects[`${s.classGrade}_${cleanName}`] = s.coverImage;
                 nextSubjects[cleanName] = s.coverImage;
                 nextSubjects[s.subjectName] = s.coverImage;
+
+                // Bilingual alias support (English <-> ইংরেজি <-> English for Today)
+                if (cleanName === "ইংরেজি" || s.subjectName === "ইংরেজি") {
+                  nextSubjects[`${s.classGrade}_English`] = s.coverImage;
+                  nextSubjects[`${s.classGrade}_English for Today`] = s.coverImage;
+                  nextSubjects["English"] = s.coverImage;
+                  nextSubjects["English for Today"] = s.coverImage;
+                } else if (cleanName.toLowerCase() === "english" || s.subjectName.toLowerCase() === "english") {
+                  nextSubjects[`${s.classGrade}_ইংরেজি`] = s.coverImage;
+                  nextSubjects["ইংরেজি"] = s.coverImage;
+                }
               }
             });
             return {
@@ -1945,11 +1956,14 @@ export default function QuizPage() {
 
                     {(() => {
                       const cleanName = sub.name.split(" (")[0].trim();
+                      const isEnglish = cleanName.toLowerCase() === "english" || cleanName === "ইংরেজি";
                       const cover =
                         quizCovers.subjects[`${selectedClass}_${sub.name}`] ||
                         quizCovers.subjects[`${selectedClass}_${cleanName}`] ||
+                        (isEnglish ? (quizCovers.subjects[`${selectedClass}_English`] || quizCovers.subjects[`${selectedClass}_ইংরেজি`] || quizCovers.subjects[`${selectedClass}_English for Today`]) : undefined) ||
                         quizCovers.subjects[sub.name] ||
-                        quizCovers.subjects[cleanName];
+                        quizCovers.subjects[cleanName] ||
+                        (isEnglish ? (quizCovers.subjects["ইংরেজি"] || quizCovers.subjects["English"] || quizCovers.subjects["English for Today"]) : undefined);
 
                       if (cover) {
                         return (

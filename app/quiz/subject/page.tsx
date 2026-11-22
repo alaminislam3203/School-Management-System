@@ -404,10 +404,14 @@ function SubjectDetailsContent() {
           .then((r) => r.json())
           .catch(() => ({ questions: [] }));
 
-        // 3. Fetch Covers
+        // 3. Fetch Covers & Subjects
         const coversPromise = fetch("/api/quiz/covers", { cache: "no-store" })
           .then((r) => r.json())
           .catch(() => ({ covers: DEFAULT_QUIZ_COVERS }));
+
+        const subjectsPromise = fetch("/api/subjects", { cache: "no-store" })
+          .then((r) => r.json())
+          .catch(() => ({ subjects: [] }));
 
         // 4. Fetch Chapter Tests (from Unified Chapter Tests Database)
         const chaptersPromise = fetch(
@@ -419,10 +423,11 @@ function SubjectDetailsContent() {
           .then((r) => r.json())
           .catch(() => ({ success: false, chapters: [] }));
 
-        const [examsRes, qsRes, coversRes, chaptersRes] = await Promise.all([
+        const [examsRes, qsRes, coversRes, subjectsRes, chaptersRes] = await Promise.all([
           examsPromise,
           questionsPromise,
           coversPromise,
+          subjectsPromise,
           chaptersPromise,
         ]);
 
@@ -459,11 +464,33 @@ function SubjectDetailsContent() {
           setBankQuestions(localQs);
         }
 
-        if (coversRes?.covers) {
-          setCovers(coversRes.covers);
-        } else {
-          setCovers(getStoredQuizCovers());
+        const baseCovers = coversRes?.covers || getStoredQuizCovers() || DEFAULT_QUIZ_COVERS;
+        const mergedSubjects = { ...(baseCovers.subjects || {}) };
+        if (subjectsRes?.subjects && Array.isArray(subjectsRes.subjects)) {
+          subjectsRes.subjects.forEach((s: any) => {
+            if (s.coverImage) {
+              mergedSubjects[`${s.classGrade}_${s.subjectName}`] = s.coverImage;
+              const clean = s.subjectName.split(" (")[0].trim();
+              mergedSubjects[`${s.classGrade}_${clean}`] = s.coverImage;
+              mergedSubjects[clean] = s.coverImage;
+              mergedSubjects[s.subjectName] = s.coverImage;
+
+              if (clean === "ইংরেজি" || s.subjectName === "ইংরেজি") {
+                mergedSubjects[`${s.classGrade}_English`] = s.coverImage;
+                mergedSubjects[`${s.classGrade}_English for Today`] = s.coverImage;
+                mergedSubjects["English"] = s.coverImage;
+                mergedSubjects["English for Today"] = s.coverImage;
+              } else if (clean.toLowerCase() === "english" || s.subjectName.toLowerCase() === "english") {
+                mergedSubjects[`${s.classGrade}_ইংরেজি`] = s.coverImage;
+                mergedSubjects["ইংরেজি"] = s.coverImage;
+              }
+            }
+          });
         }
+        setCovers({
+          ...baseCovers,
+          subjects: mergedSubjects,
+        });
       } catch (err) {
         console.error("Error loading subject quiz details:", err);
       } finally {
@@ -486,7 +513,13 @@ function SubjectDetailsContent() {
       covers.classes?.[selectedClass] ||
       covers.classes?.[String(selectedClass)] ||
       "";
-    const subjectCover = covers.subjects?.[selectedSubject] || "";
+    const isEnglish = selectedSubject === "English" || selectedSubject === "ইংরেজি" || selectedSubject === "English for Today";
+    const subjectCover =
+      covers.subjects?.[`${selectedClass}_${selectedSubject}`] ||
+      (isEnglish ? (covers.subjects?.[`${selectedClass}_ইংরেজি`] || covers.subjects?.[`${selectedClass}_English`] || covers.subjects?.[`${selectedClass}_English for Today`]) : undefined) ||
+      covers.subjects?.[selectedSubject] ||
+      (isEnglish ? (covers.subjects?.["ইংরেজি"] || covers.subjects?.["English"] || covers.subjects?.["English for Today"]) : undefined) ||
+      "";
 
     // 1. 🎁 Class-wise Free Model Test for this subject
     list.push({

@@ -629,7 +629,7 @@ export interface QuizSubjectItem {
 // ─── Class 4 & 5 Subjects (NCTB Primary) ───
 export const CLASS_4_SUBJECTS: QuizSubjectItem[] = [
   { name: 'বাংলা', icon: '📖', color: 'from-rose-500 to-red-600' },
-  { name: 'English', icon: '🔤', color: 'from-blue-500 to-indigo-600' },
+  { name: 'ইংরেজি', icon: '🔤', color: 'from-blue-500 to-indigo-600' },
   { name: 'প্রাথমিক গণিত', icon: '➗', color: 'from-emerald-500 to-teal-600' },
   { name: 'প্রাথমিক বিজ্ঞান', icon: '🔬', color: 'from-purple-500 to-violet-600' },
   { name: 'বাংলাদেশ ও বিশ্বপরিচয়', icon: '🌍', color: 'from-amber-500 to-orange-600' },

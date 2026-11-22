@@ -38,7 +38,7 @@ model User {
   image         String?        // Profile Photo URL or path
   phone         String?
   role          Role           @default(STUDENT)
-  classGrade    Int?           // 5 to 10
+  classGrade    Int?           // 4 to 12 (Classes 4-12)
   rollNumber    Int?           // Student Roll
   createdAt     DateTime       @default(now())
   updatedAt     DateTime       @updatedAt
@@ -54,7 +54,7 @@ model Attendance {
   id          String           @id @default(cuid())
   studentId   String?
   student     User?            @relation(fields: [studentId], references: [id], onDelete: Cascade)
-  classGrade  Int              // 5, 6, 7, 8, 9, 10
+  classGrade  Int              // 4 to 12 (Classes 4-12)
   rollNumber  Int              // Student Roll
   studentName String?
   date        DateTime         @default(now())
@@ -123,7 +123,7 @@ model VideoLesson {
   id          String   @id @default(cuid())
   title       String
   description String?
-  classGrade  Int      // 5 to 10
+  classGrade  Int      // 4 to 12 (Classes 4-12)
   subject     String
   youtubeUrl  String
   youtubeId   String   // YouTube Video ID e.g. "dQw4w9WgXcQ"

@@ -1,7 +1,7 @@
 export interface AchieverItem {
   id: string;
   name: string;
-  classGrade: number; // 6, 7, 8, 9, 10
+  classGrade: number; // 4 to 12 (Class 4 to Class 12)
   classLabel: string;
   achievement: string;
   institution: string;

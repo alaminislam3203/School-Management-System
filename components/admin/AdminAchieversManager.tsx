@@ -16,10 +16,29 @@ import {
 } from 'react-icons/fa6';
 import { AchieverItem } from '@/lib/defaultAchievers';
 
+export const CLASS_OPTIONS = [
+  { grade: 12, label: 'দ্বাদশ শ্রেণি (HSC)', short: '১২শ শ্রেণি' },
+  { grade: 11, label: 'একাদশ শ্রেণি (HSC ১ম বর্ষ)', short: '১১শ শ্রেণি' },
+  { grade: 10, label: '১০ম শ্রেণি (SSC)', short: '১০ম শ্রেণি' },
+  { grade: 9, label: '৯ম শ্রেণি', short: '৯ম শ্রেণি' },
+  { grade: 8, label: '৮ম শ্রেণি', short: '৮ম শ্রেণি' },
+  { grade: 7, label: '৭ম শ্রেণি', short: '৭ম শ্রেণি' },
+  { grade: 6, label: '৬ষ্ঠ শ্রেণি', short: '৬ষ্ঠ শ্রেণি' },
+  { grade: 5, label: '৫ম শ্রেণি (প্রাথমিক সমাপনী)', short: '৫ম শ্রেণি' },
+  { grade: 4, label: '৪র্থ শ্রেণি', short: '৪র্থ শ্রেণি' },
+];
+
+export const getClassGradeBn = (grade: number): string => {
+  const match = CLASS_OPTIONS.find((c) => c.grade === grade);
+  if (match) return match.short;
+  return `${grade}ম শ্রেণি`;
+};
+
 export default function AdminAchieversManager() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [achievers, setAchievers] = useState<AchieverItem[]>([]);
+  const [classFilter, setClassFilter] = useState<string>('all');
   const [loading, setLoading] = useState<boolean>(true);
   const [uploadingImage, setUploadingImage] = useState<boolean>(false);
   const [saving, setSaving] = useState<boolean>(false);
@@ -237,7 +256,7 @@ export default function AdminAchieversManager() {
           </div>
           <div>
             <h2 className="text-lg sm:text-xl font-black text-[#0A1E3C]">
-              আমাদের সাফল্য গাঁথা (৬ষ্ঠ - ১০ম শ্রেণি)
+              আমাদের সাফল্য গাঁথা (৪র্থ - ১২শ শ্রেণি)
             </h2>
             <p className="text-xs text-slate-500">
               কৃতী শিক্ষার্থীদের ছবি Cloudinary-তে আপলোড করুন এবং হোমপেজের সাফল্য গাঁথা স্লাইডারে প্রদর্শন করুন
@@ -353,25 +372,26 @@ export default function AdminAchieversManager() {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block font-bold text-slate-700 mb-1">
-                  ৩. শ্রেণি (Class 6 - 10)
+                  ৩. শ্রেণি (৪র্থ - ১২শ শ্রেণি)
                 </label>
                 <select
                   value={formData.classGrade}
                   onChange={(e) => {
                     const grade = Number(e.target.value);
+                    const matched = CLASS_OPTIONS.find((c) => c.grade === grade);
                     setFormData({
                       ...formData,
                       classGrade: grade,
-                      classLabel: `${grade}ম শ্রেণি`,
+                      classLabel: matched ? matched.label : `${grade}ম শ্রেণি`,
                     });
                   }}
                   className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white"
                 >
-                  <option value={10}>১০ম শ্রেণি (SSC)</option>
-                  <option value={9}>৯ম শ্রেণি</option>
-                  <option value={8}>৮ম শ্রেণি</option>
-                  <option value={7}>৭ম শ্রেণি</option>
-                  <option value={6}>৬ষ্ঠ শ্রেণি</option>
+                  {CLASS_OPTIONS.map((opt) => (
+                    <option key={opt.grade} value={opt.grade}>
+                      {opt.label}
+                    </option>
+                  ))}
                 </select>
               </div>
 
@@ -493,7 +513,7 @@ export default function AdminAchieversManager() {
                   </span>
                 )}
                 <span className="absolute bottom-2 left-2 bg-[#0A1E3C]/80 text-white text-[10px] font-bold px-2 py-0.5 rounded-xs">
-                  {formData.classGrade}ম শ্রেণি
+                  {getClassGradeBn(formData.classGrade)}
                 </span>
               </div>
 
@@ -517,9 +537,40 @@ export default function AdminAchieversManager() {
 
           {/* List of all achievers */}
           <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
-            <h3 className="text-base sm:text-lg font-black text-[#0A1E3C]">
-              সকল কৃতী শিক্ষার্থী ({achievers.length} জন)
-            </h3>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <h3 className="text-base sm:text-lg font-black text-[#0A1E3C]">
+                সকল কৃতী শিক্ষার্থী ({achievers.length} জন)
+              </h3>
+
+              {/* Class Filter Pills */}
+              <div className="flex items-center gap-1 overflow-x-auto pb-1 max-w-full">
+                <button
+                  type="button"
+                  onClick={() => setClassFilter('all')}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-bold transition whitespace-nowrap ${
+                    classFilter === 'all'
+                      ? 'bg-[#C8102E] text-white shadow-xs'
+                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  }`}
+                >
+                  সকল
+                </button>
+                {CLASS_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.grade}
+                    type="button"
+                    onClick={() => setClassFilter(String(opt.grade))}
+                    className={`px-2.5 py-1 rounded-lg text-xs font-bold transition whitespace-nowrap ${
+                      classFilter === String(opt.grade)
+                        ? 'bg-[#C8102E] text-white shadow-xs'
+                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    }`}
+                  >
+                    {opt.short}
+                  </button>
+                ))}
+              </div>
+            </div>
 
             {loading ? (
               <div className="py-10 text-center space-y-2">
@@ -530,7 +581,9 @@ export default function AdminAchieversManager() {
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {achievers.map((ach) => (
+                {achievers
+                  .filter((ach) => classFilter === 'all' || String(ach.classGrade) === classFilter)
+                  .map((ach) => (
                   <div
                     key={ach.id}
                     className="rounded-2xl border border-slate-200 bg-slate-50/60 p-3.5 flex items-start gap-3 hover:bg-white transition"
@@ -546,7 +599,7 @@ export default function AdminAchieversManager() {
                     <div className="flex-1 min-w-0 space-y-1">
                       <div className="flex items-center justify-between gap-1">
                         <span className="text-[10px] font-bold bg-[#0A1E3C] text-white px-1.5 py-0.5 rounded-xs">
-                          {ach.classGrade}ম শ্রেণি
+                          {getClassGradeBn(ach.classGrade)}
                         </span>
                         <div className="flex items-center gap-1">
                           <button

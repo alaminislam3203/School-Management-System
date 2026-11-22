@@ -684,7 +684,7 @@ export default function AdminPage() {
               <h1 className="text-lg sm:text-2xl font-black text-slate-900 tracking-tight">
                 {activeTab === "dashboard" && "লাইভ ড্যাশবোর্ড ও একাডেমিক পরিসংখ্যান"}
                 {activeTab === "banners" && "হোমপেজ ব্যানার স্লাইডার ম্যানেজমেন্ট"}
-                {activeTab === "achievers" && "আমাদের সাফল্য গাঁথা (৬ষ্ঠ - ১০ম শ্রেণি)"}
+                {activeTab === "achievers" && "আমাদের সাফল্য গাঁথা (৪র্থ - ১২শ শ্রেণি)"}
                 {activeTab === "purchases" && "বিকাশ ও নগদ শিট পেমেন্ট যাচাই"}
                 {activeTab === "coachingFees" && "কোচিং মাসিক ফি ও ডিজিটাল মানি রসিদ"}
                 {activeTab === "addPdf" && "পিডিএফ শিট আপলোড ও কার্ড কাস্টমাইজেশন"}

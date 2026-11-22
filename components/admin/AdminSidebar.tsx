@@ -240,7 +240,7 @@ export default function AdminSidebar({
       id: 'achievers',
       label: 'আমাদের সাফল্য গাঁথা',
       shortLabel: 'সাফল্য গাঁথা',
-      sublabel: '৬ষ্ঠ-১০ম কৃতী শিক্ষার্থী ম্যানেজ',
+      sublabel: '৪র্থ-১২শ কৃতী শিক্ষার্থী ম্যানেজ',
       icon: FaAward,
       colorClass: 'text-yellow-600 bg-yellow-50 border-yellow-200',
     },

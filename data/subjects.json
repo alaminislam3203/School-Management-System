@@ -192,7 +192,7 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "createdAt": "2026-11-09T10:56:35.958Z",
-    "coverImage": null
+    "coverImage": "https://res.cloudinary.com/ssg0zi2k/image/upload/f_auto,q_auto,w_600,c_limit/v1795359745/nctb_books/image-1795359745922.png"
   },
   {
     "id": "nctb-c6-2",
@@ -205,7 +205,7 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "createdAt": "2026-11-09T10:56:36.317Z",
-    "coverImage": null
+    "coverImage": "https://res.cloudinary.com/ssg0zi2k/image/upload/f_auto,q_auto,w_600,c_limit/v1795359835/nctb_books/image-1795359835040.webp"
   },
   {
     "id": "nctb-c6-3",
@@ -218,7 +218,7 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "createdAt": "2026-11-09T10:56:36.659Z",
-    "coverImage": null
+    "coverImage": "https://res.cloudinary.com/ssg0zi2k/image/upload/f_auto,q_auto,w_600,c_limit/v1795359871/nctb_books/image-1795359871409.png"
   },
   {
     "id": "nctb-c6-4",
@@ -231,7 +231,7 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "createdAt": "2026-11-09T10:56:37.002Z",
-    "coverImage": null
+    "coverImage": "https://res.cloudinary.com/ssg0zi2k/image/upload/f_auto,q_auto,w_600,c_limit/v1795359907/nctb_books/image-1795359907419.webp"
   },
   {
     "id": "nctb-c6-5",
@@ -244,7 +244,7 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "createdAt": "2026-11-09T10:56:37.344Z",
-    "coverImage": null
+    "coverImage": "https://res.cloudinary.com/ssg0zi2k/image/upload/f_auto,q_auto,w_600,c_limit/v1795359963/nctb_books/image-1795359963313.png"
   },
   {
     "id": "nctb-c6-9",
@@ -257,7 +257,7 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "createdAt": "2026-11-09T10:56:38.821Z",
-    "coverImage": null
+    "coverImage": "https://res.cloudinary.com/ssg0zi2k/image/upload/f_auto,q_auto,w_600,c_limit/v1795360200/nctb_books/image-1795360200835.webp"
   },
   {
     "id": "nctb-c6-9h",
@@ -270,7 +270,7 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "createdAt": "2026-11-22T11:35:17.000Z",
-    "coverImage": null
+    "coverImage": "https://res.cloudinary.com/ssg0zi2k/image/upload/f_auto,q_auto,w_600,c_limit/v1795360245/nctb_books/image-1795360245858.webp"
   },
   {
     "id": "nctb-c6-6",
@@ -283,7 +283,7 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "createdAt": "2026-11-09T10:56:37.695Z",
-    "coverImage": null
+    "coverImage": "https://res.cloudinary.com/ssg0zi2k/image/upload/f_auto,q_auto,w_600,c_limit/v1795360093/nctb_books/image-1795360093710.webp"
   },
   {
     "id": "nctb-c6-10",
@@ -296,7 +296,7 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "createdAt": "2026-11-09T10:56:39.169Z",
-    "coverImage": null
+    "coverImage": "https://res.cloudinary.com/ssg0zi2k/image/upload/f_auto,q_auto,w_600,c_limit/v1795360163/nctb_books/image-1795360163851.webp"
   },
   {
     "id": "nctb-c6-7",
@@ -309,7 +309,7 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "createdAt": "2026-11-09T10:56:38.115Z",
-    "coverImage": null
+    "coverImage": "https://res.cloudinary.com/ssg0zi2k/image/upload/f_auto,q_auto,w_600,c_limit/v1795360051/nctb_books/image-1795360051084.png"
   },
   {
     "id": "nctb-c6-8",
@@ -322,7 +322,7 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "createdAt": "2026-11-09T10:56:38.472Z",
-    "coverImage": null
+    "coverImage": "https://res.cloudinary.com/ssg0zi2k/image/upload/f_auto,q_auto,w_600,c_limit/v1795360007/nctb_books/image-1795360007123.webp"
   },
   {
     "id": "nctb-c7-1",

@@ -927,7 +927,7 @@ export default function AdminSubjectsManager() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
               <h3 className="text-base sm:text-lg font-black text-[#0A1E3C]">
-                শ্রেণি ৪–১২ NCTB পাঠ্যবই ও বিষয় তালিকা ({filteredSubjects.length}টি)
+                {CLASS_LABELS[selectedClassFilter] || 'সকল শ্রেণি'} NCTB পাঠ্যবই ও বিষয় তালিকা ({filteredSubjects.length}টি)
               </h3>
               <p className="text-xs text-slate-500">
                 শ্রেণি সিলেক্ট করে ওই শ্রেণির সকল বোর্ড বই ও বিষয় দেখুন কিংবা নতুন যোগ করুন

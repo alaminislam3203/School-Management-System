@@ -189,9 +189,17 @@ export default function AdminTopNav({
 
   return (
     <>
+      {/* Mobile Drawer & Dropdown Backdrop */}
+      {activeDropdown && (
+        <div
+          className="fixed inset-0 bg-slate-900/40 z-40 sm:hidden animate-in fade-in duration-150"
+          onClick={() => setActiveDropdown(null)}
+        />
+      )}
+
       <header
         ref={navRef}
-        className="sticky top-2 z-30 h-14 bg-white/95 backdrop-blur-md rounded-2xl px-3 sm:px-4 border border-slate-200/90 shadow-xs flex items-center justify-between gap-2.5 transition-all"
+        className="sticky top-2 z-30 h-14 bg-white/95 backdrop-blur-md rounded-2xl px-2.5 sm:px-4 border border-slate-200/90 shadow-xs flex items-center justify-between gap-2 sm:gap-2.5 transition-all"
       >
         {/* =========================================================================
             LEFT SECTION: Mobile Drawer Trigger, Breadcrumb & Search Button
@@ -265,12 +273,22 @@ export default function AdminTopNav({
             </div>
           )}
 
+          {/* Quick Search Button on Mobile */}
+          <button
+            type="button"
+            onClick={onOpenCommandPalette}
+            className="sm:hidden p-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition cursor-pointer active:scale-95 shrink-0"
+            title="সার্চ ও কমান্ড প্যালেট"
+          >
+            <FiSearch className="w-4 h-4 text-slate-600" />
+          </button>
+
           {/* Sound Alerts Chime Toggle */}
           <button
             type="button"
             onClick={onToggleSound}
             title={soundEnabled ? 'সাউন্ড অ্যালার্ট চালু (ক্লিক করে মিউট করুন)' : 'সাউন্ড অ্যালার্ট মিউট করা'}
-            className={`p-2 sm:p-2.5 rounded-xl border transition cursor-pointer active:scale-95 shrink-0 ${
+            className={`hidden sm:flex p-2 sm:p-2.5 rounded-xl border transition cursor-pointer active:scale-95 shrink-0 ${
               soundEnabled
                 ? 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700'
                 : 'bg-amber-50 hover:bg-amber-100 border-amber-200 text-amber-700'
@@ -299,7 +317,7 @@ export default function AdminTopNav({
             </button>
 
             {activeDropdown === 'grid' && (
-              <div className="absolute right-0 top-full mt-2 w-72 bg-white rounded-2xl border border-slate-200 shadow-2xl p-3 z-50 animate-in fade-in slide-in-from-top-2 duration-150 grid grid-cols-2 gap-2 text-slate-700">
+              <div className="fixed inset-x-3 top-16 sm:inset-auto sm:absolute sm:right-0 sm:top-full sm:mt-2 sm:w-72 bg-white rounded-2xl border border-slate-200 shadow-2xl p-3 z-50 animate-in fade-in slide-in-from-top-2 duration-150 grid grid-cols-2 gap-2 text-slate-700">
                 <Link
                   href="/"
                   target="_blank"
@@ -533,7 +551,7 @@ export default function AdminTopNav({
             </button>
 
             {activeDropdown === 'plus' && (
-              <div className="absolute right-0 top-full mt-2 w-56 bg-white rounded-2xl border border-slate-200 shadow-2xl p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150 text-slate-700">
+              <div className="fixed inset-x-3 top-16 sm:inset-auto sm:absolute sm:right-0 sm:top-full sm:mt-2 sm:w-56 bg-white rounded-2xl border border-slate-200 shadow-2xl p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150 text-slate-700">
                 <div className="px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-slate-400">
                   কুইক অ্যাকশন
                 </div>
@@ -622,7 +640,7 @@ export default function AdminTopNav({
             </button>
 
             {activeDropdown === 'profile' && (
-              <div className="absolute right-0 top-full mt-2 w-64 bg-white rounded-2xl border border-slate-200 shadow-2xl p-3 z-50 animate-in fade-in slide-in-from-top-2 duration-150 text-slate-800">
+              <div className="fixed inset-x-3 top-16 sm:inset-auto sm:absolute sm:right-0 sm:top-full sm:mt-2 sm:w-64 bg-white rounded-2xl border border-slate-200 shadow-2xl p-3 z-50 animate-in fade-in slide-in-from-top-2 duration-150 text-slate-800">
                 {/* User Info Header */}
                 <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
                   <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-[#C8102E]/40 bg-red-50 flex items-center justify-center shrink-0">

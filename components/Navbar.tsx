@@ -194,12 +194,14 @@ const INSTANT_SITE_INDEX = [
     subtitle: "একাদশ শ্রেণির বিজ্ঞান, মানবিক ও বাণিজ্য বিভাগের শিট ও কুইজ",
     categoryLabel: "একাদশ শ্রেণি",
     href: "/pdfs",
-    keywords: "11 class 11 hsc ১১ একাদশ শ্রেণি পদার্থ রসায়ন জীববিজ্ঞান উচ্চতর গণিত",
+    keywords:
+      "11 class 11 hsc ১১ একাদশ শ্রেণি পদার্থ রসায়ন জীববিজ্ঞান উচ্চতর গণিত",
   },
   {
     id: "cls-12",
     title: "দ্বাদশ শ্রেণি (Class 12 / HSC 2nd) — স্পেশাল সাজেশন ও টেস্ট",
-    subtitle: "দ্বাদশ শ্রেণি ও এইচএসসি বোর্ড পরীক্ষার পূর্ণাঙ্গ প্রস্তুতি ও শিট",
+    subtitle:
+      "দ্বাদশ শ্রেণি ও এইচএসসি বোর্ড পরীক্ষার পূর্ণাঙ্গ প্রস্তুতি ও শিট",
     categoryLabel: "দ্বাদশ শ্রেণি",
     href: "/pdfs",
     keywords: "12 class 12 hsc ১২ দ্বাদশ শ্রেণি এইচএসসি সাজেশন মডেল টেস্ট",
@@ -241,7 +243,8 @@ const INSTANT_SITE_INDEX = [
   {
     id: "page-privacy-policy",
     title: "গোপনীয়তা নীতিমালা (Privacy Policy)",
-    subtitle: "শিক্ষানোভা একাডেমির অফিশিয়াল ডাটা নিরাপত্তা ও গোপনীয়তা নির্দেশিকা",
+    subtitle:
+      "শিক্ষানোভা একাডেমির অফিশিয়াল ডাটা নিরাপত্তা ও গোপনীয়তা নির্দেশিকা",
     categoryLabel: "নীতিমালা",
     href: "/privacy-policy",
     keywords: "privacy policy গোপনীয়তা নীতিমালা নিরাপত্তা শর্ত ডাটা প্রটেকশন",
@@ -249,7 +252,8 @@ const INSTANT_SITE_INDEX = [
   {
     id: "page-terms-and-conditions",
     title: "ব্যবহারের শর্তাবলী ও নিয়মাবলী (Terms and Conditions)",
-    subtitle: "প্ল্যাটফর্ম, কুইজ ও শিট পারচেজের যাবতীয় আইনি দিক ও একাডেমিক নিয়ম",
+    subtitle:
+      "প্ল্যাটফর্ম, কুইজ ও শিট পারচেজের যাবতীয় আইনি দিক ও একাডেমিক নিয়ম",
     categoryLabel: "নীতিমালা",
     href: "/terms-and-conditions",
     keywords: "terms and conditions শর্তাবলী নিয়মাবলী রিফান্ড কপিরাইট রুলস",
@@ -530,7 +534,7 @@ export default function Navbar() {
 
       {/* Main Navbar */}
       <header className="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
             {/* Brand Logo Component */}
             <Logo size="md" />
@@ -614,11 +618,13 @@ export default function Navbar() {
                                       শিক্ষা নোভা সম্পর্কে
                                     </h4>
                                     <span className="text-[11px] font-bold text-blue-600 group-hover:text-blue-700 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
-                                      বিস্তারিত <FaChevronRight className="w-2.5 h-2.5" />
+                                      বিস্তারিত{" "}
+                                      <FaChevronRight className="w-2.5 h-2.5" />
                                     </span>
                                   </div>
                                   <p className="text-xs text-slate-600 font-medium leading-relaxed mt-0.5">
-                                    আমাদের প্রাতিষ্ঠানিক লক্ষ্য, রূপকল্প ও অনন্য একাডেমিক বৈশিষ্ট্যসমূহ।
+                                    আমাদের প্রাতিষ্ঠানিক লক্ষ্য, রূপকল্প ও অনন্য
+                                    একাডেমিক বৈশিষ্ট্যসমূহ।
                                   </p>
                                 </div>
                               </Link>
@@ -642,11 +648,13 @@ export default function Navbar() {
                                       চেয়ারম্যানের বার্তা
                                     </h4>
                                     <span className="text-[11px] font-bold text-[#C8102E] opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
-                                      পড়ুন <FaChevronRight className="w-2.5 h-2.5" />
+                                      পড়ুন{" "}
+                                      <FaChevronRight className="w-2.5 h-2.5" />
                                     </span>
                                   </div>
                                   <p className="text-xs text-slate-600 font-medium leading-relaxed mt-0.5">
-                                    প্রতিষ্ঠাতা ও পরিচালক মোঃ রবিউল ইসলামের দিকনির্দেশনামূলক বার্তা।
+                                    প্রতিষ্ঠাতা ও পরিচালক মোঃ রবিউল ইসলামের
+                                    দিকনির্দেশনামূলক বার্তা।
                                   </p>
                                 </div>
                               </Link>

@@ -9,6 +9,7 @@ export interface NctbSubjectItem {
   isCompulsory: boolean;
   religion?: 'ইসলাম' | 'হিন্দু';
   nctbBookUrl?: string;
+  coverImage?: string;
 }
 
 export const DEFAULT_NCTB_SUBJECTS: NctbSubjectItem[] = [

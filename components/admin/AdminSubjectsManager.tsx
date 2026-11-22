@@ -15,6 +15,9 @@ import {
   FaArrowUpRightFromSquare,
   FaLayerGroup,
   FaBook,
+  FaImage,
+  FaCloudArrowUp,
+  FaTrash,
 } from 'react-icons/fa6';
 import { NctbSubjectItem } from '@/lib/nctbSubjects';
 
@@ -41,6 +44,7 @@ export default function AdminSubjectsManager() {
   const [subjects, setSubjects] = useState<NctbSubjectItem[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [saving, setSaving] = useState<boolean>(false);
+  const [uploadingCover, setUploadingCover] = useState<boolean>(false);
 
   const [selectedClassFilter, setSelectedClassFilter] = useState<string>('all');
   const [selectedGroupFilter, setSelectedGroupFilter] = useState<string>('all');
@@ -56,6 +60,7 @@ export default function AdminSubjectsManager() {
     fullMarks: '100',
     isCompulsory: true,
     nctbBookUrl: 'https://nctb.portal.gov.bd',
+    coverImage: '',
   });
 
   useEffect(() => {
@@ -89,7 +94,34 @@ export default function AdminSubjectsManager() {
       fullMarks: '100',
       isCompulsory: true,
       nctbBookUrl: 'https://nctb.portal.gov.bd',
+      coverImage: '',
     });
+  };
+
+  const handleUploadCover = async (file: File) => {
+    if (!file) return;
+    setUploadingCover(true);
+    const toastId = toast.loading('বইয়ের কভার ছবি আপলোড হচ্ছে...');
+    try {
+      const data = new FormData();
+      data.append('file', file);
+      data.append('folder', 'nctb_books');
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        body: data,
+      });
+      const resData = await res.json();
+      if (res.ok && resData.url) {
+        setFormData((prev) => ({ ...prev, coverImage: resData.url }));
+        toast.success('কভার ছবি সফলভাবে আপলোড হয়েছে!', { id: toastId });
+      } else {
+        toast.error(resData.error || 'ছবি আপলোড ব্যর্থ হয়েছে', { id: toastId });
+      }
+    } catch {
+      toast.error('ছবি আপলোডে সমস্যা হয়েছে', { id: toastId });
+    } finally {
+      setUploadingCover(false);
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -117,6 +149,7 @@ export default function AdminSubjectsManager() {
           isCompulsory: formData.isCompulsory,
           nctbBookUrl:
             formData.nctbBookUrl.trim() || 'https://nctb.portal.gov.bd',
+          coverImage: formData.coverImage.trim() || undefined,
         }),
       });
 
@@ -151,6 +184,7 @@ export default function AdminSubjectsManager() {
       fullMarks: String(item.fullMarks || 100),
       isCompulsory: Boolean(item.isCompulsory),
       nctbBookUrl: item.nctbBookUrl || 'https://nctb.portal.gov.bd',
+      coverImage: item.coverImage || '',
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };

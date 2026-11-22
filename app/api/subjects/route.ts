@@ -3,6 +3,7 @@ import prisma from '@/lib/prisma';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { DEFAULT_NCTB_SUBJECTS, NctbSubjectItem } from '@/lib/nctbSubjects';
+import { getQuizCoversFromDb, saveQuizCoversToDb } from '@/lib/dbSettings';
 import fs from 'fs';
 import path from 'path';
 
@@ -46,8 +47,14 @@ async function ensureSubjectTableAndSeed(): Promise<NctbSubjectItem[]> {
         "fullMarks" INTEGER NOT NULL DEFAULT 100,
         "isCompulsory" BOOLEAN NOT NULL DEFAULT true,
         "nctbBookUrl" TEXT DEFAULT 'https://nctb.gov.bd',
+        "coverImage" TEXT,
         "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
       );
+    `);
+
+    // Ensure coverImage column exists for existing tables
+    await prisma.$executeRawUnsafe(`
+      ALTER TABLE "ClassSubject" ADD COLUMN IF NOT EXISTS "coverImage" TEXT;
     `);
 
     const existing: any[] = await prisma.$queryRawUnsafe(
@@ -60,8 +67,8 @@ async function ensureSubjectTableAndSeed(): Promise<NctbSubjectItem[]> {
     if (missing.length > 0) {
       for (const item of missing) {
         await prisma.$executeRawUnsafe(
-          `INSERT INTO "ClassSubject" ("id", "classGrade", "subjectName", "bookTitle", "subjectCode", "group", "fullMarks", "isCompulsory", "nctbBookUrl")
-           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+          `INSERT INTO "ClassSubject" ("id", "classGrade", "subjectName", "bookTitle", "subjectCode", "group", "fullMarks", "isCompulsory", "nctbBookUrl", "coverImage")
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
            ON CONFLICT ("id") DO NOTHING`,
           item.id,
           item.classGrade,
@@ -71,7 +78,8 @@ async function ensureSubjectTableAndSeed(): Promise<NctbSubjectItem[]> {
           item.group,
           item.fullMarks,
           Boolean(item.isCompulsory),
-          item.nctbBookUrl || 'https://nctb.gov.bd'
+          item.nctbBookUrl || 'https://nctb.gov.bd',
+          item.coverImage || null
         );
       }
       const updatedAll: any[] = await prisma.$queryRawUnsafe(
@@ -83,6 +91,10 @@ async function ensureSubjectTableAndSeed(): Promise<NctbSubjectItem[]> {
 
     writeLocalSubjects(existing);
     return existing;
+  } catch {
+    return readLocalSubjects();
+  }
+}
   } catch {
     return readLocalSubjects();
   }
@@ -124,6 +136,7 @@ export async function POST(req: Request) {
       fullMarks = 100,
       isCompulsory = true,
       nctbBookUrl = 'https://nctb.gov.bd',
+      coverImage = '',
     } = body;
 
     if (!subjectName?.trim()) {
@@ -140,13 +153,14 @@ export async function POST(req: Request) {
       fullMarks: Number(fullMarks) || 100,
       isCompulsory: Boolean(isCompulsory),
       nctbBookUrl: nctbBookUrl?.trim() || 'https://nctb.gov.bd',
+      coverImage: coverImage?.trim() || undefined,
     };
 
     try {
       await ensureSubjectTableAndSeed();
       await prisma.$executeRawUnsafe(
-        `INSERT INTO "ClassSubject" ("id", "classGrade", "subjectName", "bookTitle", "subjectCode", "group", "fullMarks", "isCompulsory", "nctbBookUrl")
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+        `INSERT INTO "ClassSubject" ("id", "classGrade", "subjectName", "bookTitle", "subjectCode", "group", "fullMarks", "isCompulsory", "nctbBookUrl", "coverImage")
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
         newItem.id,
         newItem.classGrade,
         newItem.subjectName,
@@ -155,8 +169,25 @@ export async function POST(req: Request) {
         newItem.group,
         newItem.fullMarks,
         newItem.isCompulsory,
-        newItem.nctbBookUrl
+        newItem.nctbBookUrl,
+        newItem.coverImage || null
       );
+
+      // Auto-sync to quiz_covers in PostgreSQL SystemSetting so /quiz page gets it immediately
+      if (newItem.coverImage) {
+        try {
+          const currentCovers = await getQuizCoversFromDb();
+          const nextCovers = {
+            ...currentCovers,
+            subjects: {
+              ...(currentCovers?.subjects || {}),
+              [`${newItem.classGrade}_${newItem.subjectName}`]: newItem.coverImage,
+              [newItem.subjectName]: newItem.coverImage,
+            },
+          };
+          await saveQuizCoversToDb(nextCovers);
+        } catch {}
+      }
     } catch {}
 
     const current = readLocalSubjects();
@@ -185,19 +216,23 @@ export async function PATCH(req: Request) {
       fullMarks,
       isCompulsory,
       nctbBookUrl,
+      coverImage,
     } = body;
 
     if (!id) {
       return NextResponse.json({ error: 'বিষয় আইডি প্রয়োজন' }, { status: 400 });
     }
 
+    const cleanCover = typeof coverImage === 'string' ? coverImage.trim() : undefined;
+
     try {
       await ensureSubjectTableAndSeed();
       await prisma.$executeRawUnsafe(
         `UPDATE "ClassSubject"
          SET "classGrade" = $1, "subjectName" = $2, "bookTitle" = $3, "subjectCode" = $4,
-             "group" = $5, "fullMarks" = $6, "isCompulsory" = $7, "nctbBookUrl" = $8
-         WHERE "id" = $9`,
+             "group" = $5, "fullMarks" = $6, "isCompulsory" = $7, "nctbBookUrl" = $8,
+             "coverImage" = $9
+         WHERE "id" = $10`,
         Number(classGrade),
         subjectName.trim(),
         bookTitle.trim(),
@@ -206,8 +241,25 @@ export async function PATCH(req: Request) {
         Number(fullMarks) || 100,
         Boolean(isCompulsory),
         nctbBookUrl?.trim() || 'https://nctb.gov.bd',
+        cleanCover || null,
         id
       );
+
+      // Auto-sync to quiz_covers in PostgreSQL SystemSetting so /quiz page gets it immediately
+      if (cleanCover) {
+        try {
+          const currentCovers = await getQuizCoversFromDb();
+          const nextCovers = {
+            ...currentCovers,
+            subjects: {
+              ...(currentCovers?.subjects || {}),
+              [`${Number(classGrade)}_${subjectName.trim()}`]: cleanCover,
+              [subjectName.trim()]: cleanCover,
+            },
+          };
+          await saveQuizCoversToDb(nextCovers);
+        } catch {}
+      }
     } catch {}
 
     const current = readLocalSubjects().map((s) =>
@@ -222,6 +274,7 @@ export async function PATCH(req: Request) {
             fullMarks: Number(fullMarks) || 100,
             isCompulsory: Boolean(isCompulsory),
             nctbBookUrl: nctbBookUrl?.trim() || 'https://nctb.gov.bd',
+            coverImage: cleanCover !== undefined ? cleanCover : s.coverImage,
           }
         : s
     );

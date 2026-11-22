@@ -18,6 +18,7 @@ import {
   FaImage,
   FaCloudArrowUp,
   FaTrash,
+  FaPaste,
 } from 'react-icons/fa6';
 import { NctbSubjectItem } from '@/lib/nctbSubjects';
 
@@ -45,6 +46,7 @@ export default function AdminSubjectsManager() {
   const [loading, setLoading] = useState<boolean>(true);
   const [saving, setSaving] = useState<boolean>(false);
   const [uploadingCover, setUploadingCover] = useState<boolean>(false);
+  const [isDragOver, setIsDragOver] = useState<boolean>(false);
 
   const [selectedClassFilter, setSelectedClassFilter] = useState<string>('all');
   const [selectedGroupFilter, setSelectedGroupFilter] = useState<string>('all');
@@ -170,6 +172,133 @@ export default function AdminSubjectsManager() {
       setUploadingCover(false);
     }
   };
+
+  // Handle clipboard paste (Ctrl + V) with an image
+  const handlePasteCover = async (e: React.ClipboardEvent) => {
+    const items = e.clipboardData?.items;
+    if (items) {
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].type.startsWith('image/')) {
+          const file = items[i].getAsFile();
+          if (file) {
+            e.preventDefault();
+            await handleUploadCover(file);
+            return;
+          }
+        }
+      }
+    }
+    // If copied text is a valid image URL
+    const pastedText = e.clipboardData?.getData('text');
+    if (
+      pastedText &&
+      (pastedText.startsWith('http://') ||
+        pastedText.startsWith('https://') ||
+        pastedText.startsWith('/'))
+    ) {
+      let finalUrl = pastedText.trim();
+      if (
+        finalUrl.includes('cloudinary.com') &&
+        finalUrl.includes('/upload/') &&
+        !finalUrl.includes('/f_auto')
+      ) {
+        finalUrl = finalUrl.replace(
+          '/upload/',
+          '/upload/f_auto,q_auto,w_600,c_limit/'
+        );
+      }
+      setFormData((prev) => ({ ...prev, coverImage: finalUrl }));
+      toast.success('কভার ইমেজ লিংক সেট করা হয়েছে!');
+    }
+  };
+
+  // Button to read directly from system clipboard
+  const handlePasteFromClipboardButton = async () => {
+    try {
+      if (!navigator.clipboard?.read) {
+        toast('ছবি কপি করা থাকলে এখানে ক্লিক করে কীবোর্ডের Ctrl + V চাপুন', {
+          icon: '📋',
+        });
+        return;
+      }
+      const clipboardItems = await navigator.clipboard.read();
+      for (const item of clipboardItems) {
+        const imageType = item.types.find((type) => type.startsWith('image/'));
+        if (imageType) {
+          const blob = await item.getType(imageType);
+          const ext = imageType.split('/')[1]?.replace('jpeg', 'jpg') || 'png';
+          const file = new File(
+            [blob],
+            `pasted-book-${Date.now()}.${ext}`,
+            { type: imageType }
+          );
+          await handleUploadCover(file);
+          return;
+        }
+      }
+      // Check if text in clipboard is a URL
+      const text = await navigator.clipboard.readText();
+      if (
+        text &&
+        (text.startsWith('http://') ||
+          text.startsWith('https://') ||
+          text.startsWith('/'))
+      ) {
+        let finalUrl = text.trim();
+        if (
+          finalUrl.includes('cloudinary.com') &&
+          finalUrl.includes('/upload/') &&
+          !finalUrl.includes('/f_auto')
+        ) {
+          finalUrl = finalUrl.replace(
+            '/upload/',
+            '/upload/f_auto,q_auto,w_600,c_limit/'
+          );
+        }
+        setFormData((prev) => ({ ...prev, coverImage: finalUrl }));
+        toast.success('ক্লিপবোর্ড থেকে লিংক সেট করা হয়েছে!');
+        return;
+      }
+      toast.error('ক্লিপবোর্ডে কোনো ছবি পাওয়া যায়নি (আগে ছবি Copy করুন)');
+    } catch {
+      toast('ছবি কপি করা থাকলে এখানে ক্লিক করে কীবোর্ডের Ctrl + V চাপুন', {
+        icon: '📋',
+      });
+    }
+  };
+
+  // Drag and Drop Handler
+  const handleDropCover = (e: React.DragEvent) => {
+    e.preventDefault();
+    if (e.dataTransfer.files?.[0]) {
+      handleUploadCover(e.dataTransfer.files[0]);
+    }
+  };
+
+  // Global window paste listener for convenience
+  useEffect(() => {
+    const handleGlobalPaste = (e: ClipboardEvent) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+
+      // Check if an image is in the clipboard
+      let hasImage = false;
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].type.startsWith('image/')) {
+          const file = items[i].getAsFile();
+          if (file) {
+            e.preventDefault();
+            handleUploadCover(file);
+            hasImage = true;
+            break;
+          }
+        }
+      }
+    };
+
+    window.addEventListener('paste', handleGlobalPaste);
+    return () => window.removeEventListener('paste', handleGlobalPaste);
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -482,7 +611,23 @@ export default function AdminSubjectsManager() {
             </div>
 
             {/* NCTB Book Cover Image Section */}
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+            <div
+              onPaste={handlePasteCover}
+              onDragOver={(e) => {
+                e.preventDefault();
+                setIsDragOver(true);
+              }}
+              onDragLeave={() => setIsDragOver(false)}
+              onDrop={(e) => {
+                setIsDragOver(false);
+                handleDropCover(e);
+              }}
+              className={`rounded-2xl p-3.5 space-y-2.5 transition border-2 ${
+                isDragOver
+                  ? 'bg-rose-50/70 border-dashed border-[#C8102E]'
+                  : 'bg-slate-50 border-slate-200 focus-within:border-[#C8102E]/60'
+              }`}
+            >
               <div className="flex items-center justify-between">
                 <label className="block font-black text-slate-800 text-xs flex items-center gap-1.5">
                   <FaImage className="text-[#C8102E]" />
@@ -504,7 +649,12 @@ export default function AdminSubjectsManager() {
 
               <div className="flex items-start gap-3">
                 {/* 3:4 portrait book preview */}
-                <div className="w-20 aspect-[3/4] rounded-xl overflow-hidden bg-white border border-slate-300 shadow-xs relative shrink-0 flex items-center justify-center">
+                <div
+                  onPaste={handlePasteCover}
+                  tabIndex={0}
+                  title="এখানে ক্লিক করে কীবোর্ডের Ctrl + V চাপলেও কপি করা ছবি পেস্ট হয়ে যাবে"
+                  className="w-20 aspect-[3/4] rounded-xl overflow-hidden bg-white border border-slate-300 shadow-xs relative shrink-0 flex items-center justify-center cursor-pointer hover:border-[#C8102E] transition focus:outline-none focus:ring-2 focus:ring-[#C8102E]"
+                >
                   <div className="absolute inset-y-0 left-0 w-2 bg-gradient-to-r from-black/25 to-transparent z-10 pointer-events-none" />
                   {formData.coverImage ? (
                     <img
@@ -515,54 +665,74 @@ export default function AdminSubjectsManager() {
                   ) : (
                     <div className="text-center p-2 text-slate-400 space-y-1">
                       <FaImage className="w-5 h-5 mx-auto text-slate-300" />
-                      <span className="text-[9px] block font-bold text-slate-400">
-                        কভার প্রিভিউ
+                      <span className="text-[9px] block font-bold text-slate-400 leading-tight">
+                        কভার প্রিভিউ<br />
+                        <span className="text-[8px] text-[#C8102E] font-medium">Ctrl+V পেস্ট</span>
                       </span>
                     </div>
                   )}
                 </div>
 
-                {/* Upload & URL Input */}
+                {/* Upload & Paste & URL Input */}
                 <div className="flex-1 space-y-2 min-w-0">
-                  <label className="block w-full py-2 px-3 bg-white border border-slate-300 hover:border-[#C8102E] rounded-xl text-center text-xs font-bold text-slate-700 cursor-pointer transition shadow-2xs hover:bg-red-50/40">
-                    <input
-                      type="file"
-                      accept="image/*"
-                      className="hidden"
-                      onChange={(e) => {
-                        if (e.target.files?.[0]) {
-                          handleUploadCover(e.target.files[0]);
-                        }
-                      }}
-                    />
-                    <span className="flex items-center justify-center gap-1.5">
-                      <FaCloudArrowUp className="w-3.5 h-3.5 text-[#C8102E]" />
-                      <span>
-                        {uploadingCover ? 'আপলোড হচ্ছে...' : 'ছবি আপলোড করুন'}
+                  <div className="flex gap-2">
+                    <label className="flex-1 py-2 px-2.5 bg-white border border-slate-300 hover:border-[#C8102E] rounded-xl text-center text-xs font-bold text-slate-700 cursor-pointer transition shadow-2xs hover:bg-red-50/40">
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) => {
+                          if (e.target.files?.[0]) {
+                            handleUploadCover(e.target.files[0]);
+                          }
+                        }}
+                      />
+                      <span className="flex items-center justify-center gap-1.5 truncate">
+                        <FaCloudArrowUp className="w-3.5 h-3.5 text-[#C8102E] shrink-0" />
+                        <span className="truncate">
+                          {uploadingCover ? 'আপলোড হচ্ছে...' : 'ছবি ফাইল'}
+                        </span>
                       </span>
-                    </span>
-                  </label>
+                    </label>
 
-                  <input
-                    type="text"
-                    value={formData.coverImage}
-                    onChange={(e) => {
-                      let val = e.target.value;
-                      if (
-                        val.includes('cloudinary.com') &&
-                        val.includes('/upload/') &&
-                        !val.includes('/f_auto')
-                      ) {
-                        val = val.replace(
-                          '/upload/',
-                          '/upload/f_auto,q_auto,w_600,c_limit/'
-                        );
-                      }
-                      setFormData({ ...formData, coverImage: val });
-                    }}
-                    placeholder="অথবা ইমেজ URL দিন (যেমন: /books/physics.svg)"
-                    className="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 font-mono text-[11px] text-slate-800 focus:outline-none focus:border-[#C8102E]"
-                  />
+                    <button
+                      type="button"
+                      onClick={handlePasteFromClipboardButton}
+                      disabled={uploadingCover}
+                      title="ক্লিপবোর্ডে কপি করা ছবি সরাসরি পেস্ট করুন"
+                      className="px-3 py-2 bg-white border border-slate-300 hover:border-[#C8102E] hover:text-[#C8102E] rounded-xl text-xs font-bold text-slate-700 transition flex items-center justify-center gap-1.5 shadow-2xs hover:bg-red-50/40 active:scale-95"
+                    >
+                      <FaPaste className="w-3.5 h-3.5 text-[#C8102E]" />
+                      <span>পেস্ট করুন</span>
+                    </button>
+                  </div>
+
+                  <div className="relative">
+                    <input
+                      type="text"
+                      value={formData.coverImage}
+                      onPaste={handlePasteCover}
+                      onChange={(e) => {
+                        let val = e.target.value;
+                        if (
+                          val.includes('cloudinary.com') &&
+                          val.includes('/upload/') &&
+                          !val.includes('/f_auto')
+                        ) {
+                          val = val.replace(
+                            '/upload/',
+                            '/upload/f_auto,q_auto,w_600,c_limit/'
+                          );
+                        }
+                        setFormData({ ...formData, coverImage: val });
+                      }}
+                      placeholder="কপি করা ছবি পেস্ট (Ctrl+V) বা URL দিন..."
+                      className="w-full bg-white border border-slate-300 rounded-xl pl-2.5 pr-14 py-1.5 font-mono text-[11px] text-slate-800 focus:outline-none focus:border-[#C8102E]"
+                    />
+                    <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[9px] font-bold text-slate-400 bg-slate-100 px-1 py-0.5 rounded border border-slate-200 pointer-events-none">
+                      Ctrl+V
+                    </span>
+                  </div>
                 </div>
               </div>
 

@@ -426,6 +426,31 @@ export default function QuizPage() {
         }
       })
       .catch(() => {});
+
+    // Live sync individual subject cover images from Admin Subjects Management
+    fetch("/api/subjects", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.subjects && Array.isArray(data.subjects)) {
+          setQuizCovers((prev) => {
+            const nextSubjects = { ...(prev?.subjects || {}) };
+            data.subjects.forEach((s: any) => {
+              if (s.coverImage) {
+                nextSubjects[`${s.classGrade}_${s.subjectName}`] = s.coverImage;
+                const cleanName = s.subjectName.split(" (")[0].trim();
+                nextSubjects[`${s.classGrade}_${cleanName}`] = s.coverImage;
+                nextSubjects[cleanName] = s.coverImage;
+                nextSubjects[s.subjectName] = s.coverImage;
+              }
+            });
+            return {
+              ...prev,
+              subjects: nextSubjects,
+            };
+          });
+        }
+      })
+      .catch(() => {});
   }, []);
 
   // Fetch dynamic question counts for the currently selected class
@@ -1918,29 +1943,38 @@ export default function QuizPage() {
                     {/* Subtle book page edge highlight */}
                     <div className="absolute inset-y-0 right-0 w-[1.5px] bg-white/40 z-10 pointer-events-none" />
 
-                    {quizCovers.subjects[`${selectedClass}_${sub.name}`] || quizCovers.subjects[sub.name] ? (
-                      <img
-                        src={
-                          quizCovers.subjects[`${selectedClass}_${sub.name}`] ||
-                          quizCovers.subjects[sub.name]
-                        }
-                        alt={sub.name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center p-3 text-center bg-gradient-to-br from-slate-800 to-slate-900 text-white relative">
-                        <div className="text-3xl mb-2 transition-transform group-hover:scale-110">
-                          {sub.icon || "📚"}
+                    {(() => {
+                      const cleanName = sub.name.split(" (")[0].trim();
+                      const cover =
+                        quizCovers.subjects[`${selectedClass}_${sub.name}`] ||
+                        quizCovers.subjects[`${selectedClass}_${cleanName}`] ||
+                        quizCovers.subjects[sub.name] ||
+                        quizCovers.subjects[cleanName];
+
+                      if (cover) {
+                        return (
+                          <img
+                            src={cover}
+                            alt={sub.name}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            loading="lazy"
+                          />
+                        );
+                      }
+                      return (
+                        <div className="w-full h-full flex flex-col items-center justify-center p-3 text-center bg-gradient-to-br from-slate-800 to-slate-900 text-white relative">
+                          <div className="text-3xl mb-2 transition-transform group-hover:scale-110">
+                            {sub.icon || "📚"}
+                          </div>
+                          <span className="text-xs font-black tracking-wide">
+                            {sub.name}
+                          </span>
+                          <span className="text-[10px] text-amber-300 font-semibold mt-1">
+                            NCTB পাঠ্যবই
+                          </span>
                         </div>
-                        <span className="text-xs font-black tracking-wide">
-                          {sub.name}
-                        </span>
-                        <span className="text-[10px] text-amber-300 font-semibold mt-1">
-                          NCTB পাঠ্যবই
-                        </span>
-                      </div>
-                    )}
+                      );
+                    })()}
                   </div>
 
                   {/* Card Bottom Area */}

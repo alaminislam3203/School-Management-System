@@ -2660,182 +2660,25 @@ export default function AdminQuizManager() {
             </div>
           </div>
 
-          {/* Section 2: Subject-wise Test Covers */}
-          <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+          {/* Section 2: Subject-wise Test Covers Notice (Moved to AdminSubjectsManager) */}
+          <div className="bg-gradient-to-br from-blue-50/70 via-indigo-50/40 to-white rounded-3xl p-6 border-2 border-blue-200/80 shadow-xs space-y-3">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                <FaBookOpen className="w-5 h-5" />
+              </div>
               <div>
-                <h4 className="text-sm font-black text-slate-800 flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-blue-600" />
-                  বিষয়ভিত্তিক টেস্ট কার্ডের কভার ছবি (
-                  {toBengaliClass(selectedClass)} শ্রেণির বিষয়সমূহ)
+                <h4 className="text-sm font-black text-slate-900">
+                  বিষয়ভিত্তিক পাঠ্যবইয়ের কভার ফটো ম্যানেজমেন্ট
                 </h4>
-                <p className="text-xs text-slate-500 font-medium mt-0.5">
-                  নিচের বিষয়গুলোর কার্ডে কভার ছবি যুক্ত করুন। ছবি না থাকলে
-                  ডিফল্ট বিষয় আইকন দেখাবে।
+                <p className="text-xs text-slate-600 font-medium mt-0.5">
+                  প্রতিটি বিষয়ের আলাদা আলাদা কভার ফটো এখন কেন্দ্রীয়ভাবে <strong>&quot;NCTB পাঠ্যবই ও বিষয়&quot;</strong> সেকশনে সরাসরি সেট ও এডিট করা যায়।
                 </p>
               </div>
-
-              {/* Class & Group quick switcher for covers */}
-              <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl flex-wrap">
-                {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((c) => (
-                  <button
-                    key={c}
-                    type="button"
-                    onClick={() => setSelectedClass(c)}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-black transition ${
-                      selectedClass === c
-                        ? "bg-purple-700 text-white shadow-xs"
-                        : "text-slate-600 hover:text-slate-900"
-                    }`}
-                  >
-                    {toBengaliClass(c)}
-                  </button>
-                ))}
-              </div>
             </div>
 
-            {/* Academic Group switcher for 9-12 (SSC & HSC) */}
-            {selectedClass >= 9 && (
-              <div className="flex items-center gap-2 overflow-x-auto pb-1">
-                {(
-                  [
-                    "science",
-                    "humanities",
-                    "commerce",
-                    "compulsory",
-                  ] as AcademicGroup[]
-                ).map((g) => (
-                  <button
-                    key={g}
-                    type="button"
-                    onClick={() => setSelectedGroup(g)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-black transition border ${
-                      selectedGroup === g
-                        ? "bg-blue-600 text-white border-blue-600 shadow-xs"
-                        : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
-                    }`}
-                  >
-                    {g === "science"
-                      ? "বিজ্ঞান"
-                      : g === "humanities"
-                        ? "মানবিক"
-                        : g === "commerce"
-                          ? "ব্যবসায় শিক্ষা"
-                          : "আবশ্যিক"}
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {/* Subjects Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {availableSubjects.map((sub) => {
-                const coverUrl = covers.subjects[sub.name];
-                const isUploading = uploadingTarget === `subjects_${sub.name}`;
-
-                return (
-                  <div
-                    key={sub.name}
-                    className="bg-slate-50 border border-slate-200 hover:border-blue-300 rounded-2xl p-4 space-y-3 transition"
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <span className="text-xl">{sub.icon}</span>
-                        <span className="text-xs font-black text-slate-800 line-clamp-1">
-                          {sub.name}
-                        </span>
-                      </div>
-                      {coverUrl && (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            handleRemoveCover(sub.name, "subjects")
-                          }
-                          className="text-[10px] font-bold text-rose-600 hover:underline flex items-center gap-1"
-                        >
-                          <FaTrash className="w-2.5 h-2.5" />
-                          <span>রিমুভ</span>
-                        </button>
-                      )}
-                    </div>
-
-                    {/* Thumbnail Preview */}
-                    <div className="w-full aspect-video rounded-xl bg-white border border-dashed border-slate-300 overflow-hidden flex items-center justify-center relative group">
-                      {coverUrl ? (
-                        <img
-                          src={coverUrl}
-                          alt={sub.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                        />
-                      ) : (
-                        <div className="text-center p-3 text-slate-400 space-y-1">
-                          <span className="text-2xl block">{sub.icon}</span>
-                          <span className="text-[11px] block font-medium">
-                            কভার ছবি নেই (আইকন মোড সক্রিয়)
-                          </span>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Upload Controls */}
-                    <div className="space-y-1.5">
-                      <label className="block w-full py-2 px-3 bg-white border border-slate-300 hover:border-blue-500 rounded-xl text-center text-xs font-bold text-slate-700 cursor-pointer transition shadow-2xs hover:bg-blue-50/40">
-                        <input
-                          type="file"
-                          accept="image/*"
-                          className="hidden"
-                          onChange={(e) => {
-                            if (e.target.files?.[0]) {
-                              handleCoverUpload(
-                                sub.name,
-                                e.target.files[0],
-                                "subjects",
-                              );
-                            }
-                          }}
-                        />
-                        <span className="flex items-center justify-center gap-1.5">
-                          <FaCloudArrowUp className="w-3.5 h-3.5 text-blue-600" />
-                          <span>
-                            {isUploading ? "আপলোড হচ্ছে..." : "ছবি আপলোড করুন"}
-                          </span>
-                        </span>
-                      </label>
-
-                      <input
-                        type="url"
-                        placeholder="অথবা ইমেজ লিংক পেস্ট করুন..."
-                        value={coverUrl || ""}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          setCovers((prev) => ({
-                            ...prev,
-                            subjects: {
-                              ...prev.subjects,
-                              [sub.name]: val,
-                            },
-                          }));
-                        }}
-                        onBlur={(e) => {
-                          const val = e.target.value.trim();
-                          const nextCovers = {
-                            ...covers,
-                            subjects: { ...covers.subjects, [sub.name]: val },
-                          };
-                          saveStoredQuizCovers(nextCovers);
-                          fetch("/api/quiz/covers", {
-                            method: "POST",
-                            headers: { "Content-Type": "application/json" },
-                            body: JSON.stringify({ covers: nextCovers }),
-                          }).catch(() => {});
-                        }}
-                        className="w-full bg-white border border-slate-200 focus:border-blue-600 rounded-xl px-2.5 py-1 text-[11px] text-slate-700 outline-none"
-                      />
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+            <p className="text-xs text-slate-500 leading-relaxed pl-13">
+              প্রতিটি ক্লাসের প্রতিটি বিষয়ের জন্য নিজস্ব কভার ফটো আপলোড, প্রিভিউ এবং লিংক সেট করার সম্পূর্ণ সুবিধা সাইডবারের <strong>&quot;NCTB পাঠ্যবই ও বিষয়&quot;</strong> ম্যানেজমেন্ট ট্যাবে নিয়ে যাওয়া হয়েছে। সেখানে যেকোনো বিষয়ের কভার ফটো পরিবর্তন করলে তা সরাসরি ডেটাবেজে এবং <code>/quiz</code> পেজের সাবজেক্ট কার্ডে স্বয়ংক্রিয়ভাবে প্রদর্শিত হবে।
+            </p>
           </div>
 
           {/* Bottom Save Bar */}

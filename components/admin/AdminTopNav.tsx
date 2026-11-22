@@ -199,12 +199,12 @@ export default function AdminTopNav({
 
       <header
         ref={navRef}
-        className="sticky top-2 z-30 h-14 bg-white/95 backdrop-blur-md rounded-2xl px-2.5 sm:px-4 border border-slate-200/90 shadow-xs flex items-center justify-between gap-2 sm:gap-2.5 transition-all"
+        className="sticky top-0 z-30 h-13 sm:h-14 bg-white/95 backdrop-blur-md px-3 sm:px-6 border-b border-slate-200/90 shadow-xs flex items-center justify-between gap-2 sm:gap-3 transition-all w-full max-w-full"
       >
         {/* =========================================================================
-            LEFT SECTION: Mobile Drawer Trigger, Breadcrumb & Search Button
+            LEFT SECTION: Mobile Drawer Trigger, Breadcrumb & Mobile Title
             ========================================================================= */}
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           {/* Mobile Hamburger Drawer Trigger */}
           <button
             type="button"
@@ -213,10 +213,10 @@ export default function AdminTopNav({
             title="মেন্যু ড্রয়ার খুলুন"
             aria-label="Open Navigation Drawer"
           >
-            <FaBars className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
+            <FaBars className="w-4 h-4 text-slate-700" />
           </button>
 
-          {/* Dynamic Breadcrumb (Hidden on ultra-small screens, clean on tablet/desktop) */}
+          {/* Dynamic Breadcrumb (Hidden on mobile, clean on tablet/desktop) */}
           <div className="hidden md:flex items-center gap-1.5 text-xs font-semibold text-slate-500 pr-3 border-r border-slate-200 shrink-0">
             <button
               type="button"
@@ -231,21 +231,21 @@ export default function AdminTopNav({
             </span>
           </div>
 
-          {/* Mobile Page Title display */}
-          <div className="md:hidden min-w-0 flex-1">
-            <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider block leading-none">
-              শিক্ষানোভা অ্যাডমিন
-            </span>
-            <h1 className="text-xs sm:text-sm font-black text-slate-800 truncate leading-tight mt-0.5">
+          {/* Mobile Page Title display (Compact & Clean) */}
+          <div className="md:hidden min-w-0">
+            <h1 className="text-xs sm:text-sm font-black text-slate-800 truncate leading-tight max-w-[125px] sm:max-w-[180px]">
               {currentTabMeta.title}
             </h1>
+            <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider block leading-none mt-0.5">
+              শিক্ষানোভা
+            </span>
           </div>
 
           {/* Spotlight Search Trigger Button (Desktop & Tablet) */}
           <button
             type="button"
             onClick={onOpenCommandPalette}
-            className="hidden sm:flex items-center justify-between gap-3 h-9 px-3.5 rounded-xl bg-slate-100/80 hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-800 hover:border-[#C8102E]/60 transition text-xs font-medium cursor-pointer w-48 lg:w-72 shrink-0 group shadow-2xs"
+            className="hidden sm:flex items-center justify-between gap-3 h-9 px-3.5 rounded-xl bg-slate-100/80 hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-800 hover:border-[#C8102E]/60 transition text-xs font-medium cursor-pointer w-44 lg:w-72 shrink-0 group shadow-2xs"
             title="স্পটলাইট কমান্ড ও সার্চ (Ctrl + K)"
           >
             <div className="flex items-center gap-2 min-w-0 truncate">
@@ -301,8 +301,8 @@ export default function AdminTopNav({
             )}
           </button>
 
-          {/* Quick Apps Grid Dropdown */}
-          <div className="relative">
+          {/* Quick Apps Grid Dropdown (Hidden on Mobile, Available in Drawer & Bottom Nav) */}
+          <div className="relative hidden sm:block">
             <button
               type="button"
               onClick={() => toggleDropdown('grid')}
@@ -539,8 +539,8 @@ export default function AdminTopNav({
             )}
           </div>
 
-          {/* Quick Plus Action Button (Crimson Gradient Circle) */}
-          <div className="relative">
+          {/* Quick Plus Action Button (Crimson Gradient Circle, Desktop/Tablet) */}
+          <div className="relative hidden sm:block">
             <button
               type="button"
               onClick={() => toggleDropdown('plus')}

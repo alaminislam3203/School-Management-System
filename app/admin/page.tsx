@@ -610,7 +610,7 @@ export default function AdminPage() {
   return (
     <div
       suppressHydrationWarning
-      className="min-h-screen w-full bg-slate-100/80 flex flex-col lg:flex-row items-start overflow-x-clip"
+      className="min-h-screen w-full max-w-full bg-slate-100/80 flex flex-col lg:flex-row items-start overflow-x-hidden"
     >
       {/* Hidden File Input for Quick Admin Photo Upload from Anywhere in Admin Panel */}
       <input
@@ -637,7 +637,7 @@ export default function AdminPage() {
       />
 
       {/* Main Content Area with MerxoDev-Style AdminTopNav */}
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 w-full max-w-full overflow-x-hidden">
         <AdminTopNav
           activeTab={activeTab}
           onSelectTab={handleTabChange}
@@ -653,9 +653,9 @@ export default function AdminPage() {
           onToggleSound={handleToggleSound}
         />
 
-        <main className="flex-1 w-full min-w-0 p-2.5 sm:p-6 lg:p-8 pb-32 sm:pb-28 lg:pb-8 space-y-4 sm:space-y-6">
-          {/* Executive Greeting Header Card */}
-          <div className="bg-gradient-to-r from-white via-white to-slate-50/80 rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <main className="flex-1 w-full max-w-full min-w-0 p-2 sm:p-6 lg:p-8 pb-24 sm:pb-28 lg:pb-8 space-y-3 sm:space-y-6 overflow-x-hidden">
+          {/* Executive Greeting Header Card (Clean & Compact on Mobile) */}
+          <div className={`${activeTab === "dashboard" ? "hidden md:flex" : "flex"} bg-gradient-to-r from-white via-white to-slate-50/80 rounded-2xl sm:rounded-3xl p-3 sm:p-6 border border-slate-200/90 shadow-xs flex-col md:flex-row md:items-center md:justify-between gap-3 sm:gap-4`}>
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/60">

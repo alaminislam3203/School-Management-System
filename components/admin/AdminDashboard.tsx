@@ -392,153 +392,153 @@ export default function AdminDashboard({
   const cashStroke = (cashShare / 100) * payCircumference;
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="space-y-4 sm:space-y-6 animate-in fade-in duration-200 w-full max-w-full overflow-x-hidden">
       
       {/* 1. Sleek Executive Control Bar (Replaces Bulky Hero Banner) */}
-      <div className="bg-white rounded-3xl border border-slate-200/90 p-4 sm:p-5 shadow-xs flex flex-col xl:flex-row xl:items-center justify-between gap-4">
-        <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#020D24] to-[#0A1E3C] text-white flex items-center justify-center shrink-0 shadow-md">
-            <FaChartSimple className="w-6 h-6 text-amber-300" />
+      <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 p-3.5 sm:p-5 shadow-xs flex flex-col xl:flex-row xl:items-center justify-between gap-3 sm:gap-4">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#020D24] to-[#0A1E3C] text-white flex items-center justify-center shrink-0 shadow-md">
+            <FaChartSimple className="w-5 h-5 sm:w-6 sm:h-6 text-amber-300" />
           </div>
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-lg sm:text-xl font-black text-slate-900">
+              <h2 className="text-sm sm:text-xl font-black text-slate-900 truncate">
                 শিক্ষানোভা কন্ট্রোল সেন্টার ও ড্যাশবোর্ড
               </h2>
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="inline-flex items-center gap-1.5 text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 সিস্টেম লাইভ
               </span>
             </div>
-            <p className="text-xs text-slate-500 flex items-center gap-1.5 mt-0.5">
+            <p className="text-[11px] sm:text-xs text-slate-500 flex items-center gap-1.5 mt-0.5 truncate">
               <span>{todayFormatted}</span>
               <span>•</span>
-              <span className="text-slate-600 font-semibold">রিয়েল-টাইম একাডেমি, শিক্ষার্থী ও পেমেন্ট অ্যানালিটিক্স</span>
+              <span className="text-slate-600 font-semibold truncate">রিয়েল-টাইম একাডেমি অ্যানালিটিক্স</span>
             </p>
           </div>
         </div>
 
         {/* Action Pills */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => onNavigateTab('students')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition cursor-pointer"
+            className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition cursor-pointer"
           >
-            <FaUsers className="w-3.5 h-3.5" />
+            <FaUsers className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
             <span>+ নতুন শিক্ষার্থী</span>
           </button>
           <button
             type="button"
             onClick={() => onNavigateTab('coachingFees')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition cursor-pointer"
+            className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition cursor-pointer"
           >
-            <TbCash className="w-3.5 h-3.5 text-emerald-600" />
+            <TbCash className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-600" />
             <span>কোচিং ফি</span>
           </button>
           <button
             type="button"
             onClick={() => onNavigateTab('addResult')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 transition cursor-pointer"
+            className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 transition cursor-pointer"
           >
-            <FaAward className="w-3.5 h-3.5" />
-            <span>+ রেজাল্ট এন্ট্রি</span>
+            <FaAward className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+            <span>+ রেজাল্ট</span>
           </button>
           <button
             type="button"
             onClick={() => onNavigateTab('addPdf')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black bg-red-50 hover:bg-red-100 text-[#C8102E] border border-red-200 transition cursor-pointer"
+            className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-red-50 hover:bg-red-100 text-[#C8102E] border border-red-200 transition cursor-pointer"
           >
-            <FaFilePdf className="w-3.5 h-3.5" />
+            <FaFilePdf className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
             <span>+ PDF শিট</span>
           </button>
           <button
             type="button"
             onClick={() => fetchDashboardStats(true)}
             disabled={refreshing}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition cursor-pointer disabled:opacity-60"
             title="ডাটা রিফ্রেশ করুন"
           >
             <FaArrowsRotate className={`w-3 h-3 ${refreshing ? 'animate-spin text-[#C8102E]' : ''}`} />
-            <span>{refreshing ? 'রিফ্রেশ হচ্ছে...' : 'রিফ্রেশ'}</span>
+            <span>{refreshing ? 'রিফ্রেশ...' : 'রিফ্রেশ'}</span>
           </button>
         </div>
       </div>
 
-      {/* 2. Primary KPI Stat Cards (6 Cards with Clean Highlights) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5">
+      {/* 2. Primary KPI Stat Cards (6 Cards in 2-Column Mobile Grid for High Density) */}
+      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-2 sm:gap-3.5">
         
         {/* KPI 1: Total Revenue */}
         <div
           onClick={() => onNavigateTab('purchases')}
-          className="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-emerald-300 transition cursor-pointer flex flex-col justify-between"
+          className="bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-5 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-emerald-300 transition cursor-pointer flex flex-col justify-between"
         >
           <div className="flex items-start justify-between">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+            <span className="text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-wider truncate">
               অনুমোদিত আয়
             </span>
-            <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-              <TbCash className="w-4 h-4" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+              <TbCash className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
-          <div className="my-2">
-            <h3 className="text-xl sm:text-2xl font-black text-slate-900">
+          <div className="my-1.5 sm:my-2">
+            <h3 className="text-base sm:text-2xl font-black text-slate-900">
               ৳{toBn(kpis.totalRevenue)}
             </h3>
           </div>
-          <div className="pt-2 border-t border-slate-100 text-[11px] flex justify-between text-slate-500 font-medium">
+          <div className="pt-1.5 sm:pt-2 border-t border-slate-100 text-[10px] sm:text-[11px] flex justify-between text-slate-500 font-medium">
             <span className="text-pink-600 font-bold">বিকাশ: ৳{toBn(kpis.bkashRevenue)}</span>
-            <span className="text-orange-600 font-bold">নগদ: ৳{toBn(kpis.nagadRevenue)}</span>
+            <span className="text-orange-600 font-bold hidden xs:inline sm:inline">নগদ: ৳{toBn(kpis.nagadRevenue)}</span>
           </div>
         </div>
 
         {/* KPI 2: Pending Requests */}
         <div
           onClick={() => onNavigateTab('purchases')}
-          className="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-amber-300 transition cursor-pointer flex flex-col justify-between"
+          className="bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-5 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-amber-300 transition cursor-pointer flex flex-col justify-between"
         >
           <div className="flex items-start justify-between">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+            <span className="text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-wider truncate">
               অপেক্ষমাণ TrxID
             </span>
-            <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
-              <FaClock className="w-4 h-4" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+              <FaClock className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
-          <div className="my-2">
-            <h3 className="text-xl sm:text-2xl font-black text-amber-600">
+          <div className="my-1.5 sm:my-2">
+            <h3 className="text-base sm:text-2xl font-black text-amber-600">
               {toBn(kpis.pendingPurchasesCount)}টি
             </h3>
           </div>
-          <div className="pt-2 border-t border-slate-100 text-[11px] flex justify-between text-slate-500 font-medium">
+          <div className="pt-1.5 sm:pt-2 border-t border-slate-100 text-[10px] sm:text-[11px] flex justify-between text-slate-500 font-medium">
             <span>বকেয়া: ৳{toBn(kpis.pendingRevenue)}</span>
-            <span className="text-emerald-600 font-bold">অনুমোদিত: {toBn(kpis.approvedPurchasesCount)}</span>
+            <span className="text-emerald-600 font-bold hidden xs:inline sm:inline">অনুমোদিত: {toBn(kpis.approvedPurchasesCount)}</span>
           </div>
         </div>
 
         {/* KPI 3: Registered Students */}
         <div
           onClick={() => onNavigateTab('students')}
-          className="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-blue-300 transition cursor-pointer flex flex-col justify-between"
+          className="bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-5 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-blue-300 transition cursor-pointer flex flex-col justify-between"
         >
           <div className="flex items-start justify-between">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+            <span className="text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-wider truncate">
               মোট শিক্ষার্থী
             </span>
-            <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
-              <FaUsers className="w-4 h-4" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+              <FaUsers className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
-          <div className="my-2">
-            <h3 className="text-xl sm:text-2xl font-black text-slate-900">
+          <div className="my-1.5 sm:my-2">
+            <h3 className="text-base sm:text-2xl font-black text-slate-900">
               {toBn(kpis.totalStudents)} জন
             </h3>
           </div>
-          <div className="pt-2 border-t border-slate-100 text-[11px] flex justify-between font-bold">
+          <div className="pt-1.5 sm:pt-2 border-t border-slate-100 text-[10px] sm:text-[11px] flex justify-between font-bold">
             <span className="text-emerald-700 flex items-center gap-1">
               <FaGraduationCap className="w-3 h-3 text-emerald-600" /> কোচিং: {toBn(coachingCount)}
             </span>
-            <span className="text-blue-700 flex items-center gap-1">
+            <span className="text-blue-700 items-center gap-1 hidden xs:flex sm:flex">
               <FaSchool className="w-3 h-3 text-blue-600" /> স্কুল: {toBn(schoolCount)}
             </span>
           </div>
@@ -547,70 +547,70 @@ export default function AdminDashboard({
         {/* KPI 4: Attendance Rate */}
         <div
           onClick={() => onNavigateTab('attendance')}
-          className="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-teal-300 transition cursor-pointer flex flex-col justify-between"
+          className="bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-5 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-teal-300 transition cursor-pointer flex flex-col justify-between"
         >
           <div className="flex items-start justify-between">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+            <span className="text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-wider truncate">
               আজকের উপস্থিতি
             </span>
-            <div className="w-8 h-8 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
-              <FaUserCheck className="w-4 h-4" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
+              <FaUserCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
-          <div className="my-2">
-            <h3 className="text-xl sm:text-2xl font-black text-teal-700">
+          <div className="my-1.5 sm:my-2">
+            <h3 className="text-base sm:text-2xl font-black text-teal-700">
               {toBn(attRate)}%
             </h3>
           </div>
-          <div className="pt-2 border-t border-slate-100 text-[11px] flex justify-between text-slate-500 font-medium">
+          <div className="pt-1.5 sm:pt-2 border-t border-slate-100 text-[10px] sm:text-[11px] flex justify-between text-slate-500 font-medium">
             <span className="text-emerald-600 font-bold">উপস্থিত: {toBn(attPresent)}</span>
-            <span>মোট এন্ট্রি: {toBn(kpis.todayAttendance?.total || 0)}</span>
+            <span className="hidden xs:inline sm:inline">মোট: {toBn(kpis.todayAttendance?.total || 0)}</span>
           </div>
         </div>
 
         {/* KPI 5: Published Exam Results */}
         <div
           onClick={() => onNavigateTab('addResult')}
-          className="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-purple-300 transition cursor-pointer flex flex-col justify-between"
+          className="bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-5 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-purple-300 transition cursor-pointer flex flex-col justify-between"
         >
           <div className="flex items-start justify-between">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+            <span className="text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-wider truncate">
               পরীক্ষার রেজাল্ট
             </span>
-            <div className="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
-              <FaAward className="w-4 h-4" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+              <FaAward className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
-          <div className="my-2">
-            <h3 className="text-xl sm:text-2xl font-black text-slate-900">
+          <div className="my-1.5 sm:my-2">
+            <h3 className="text-base sm:text-2xl font-black text-slate-900">
               {toBn(kpis.totalResults)}টি
             </h3>
           </div>
-          <div className="pt-2 border-t border-slate-100 text-[11px] flex justify-between text-slate-500 font-medium">
+          <div className="pt-1.5 sm:pt-2 border-t border-slate-100 text-[10px] sm:text-[11px] flex justify-between text-slate-500 font-medium">
             <span className="text-purple-700 font-bold">গ্রেডশিট লাইভ</span>
-            <span>শ্রেণি ৪-১২</span>
+            <span className="hidden xs:inline sm:inline">শ্রেণি ৪-১২</span>
           </div>
         </div>
 
         {/* KPI 6: Published PDFs */}
         <div
           onClick={() => onNavigateTab('addPdf')}
-          className="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-red-300 transition cursor-pointer flex flex-col justify-between"
+          className="bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-5 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-red-300 transition cursor-pointer flex flex-col justify-between"
         >
           <div className="flex items-start justify-between">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+            <span className="text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-wider truncate">
               পিডিএফ শিট
             </span>
-            <div className="w-8 h-8 rounded-xl bg-red-50 text-[#C8102E] flex items-center justify-center">
-              <FaFilePdf className="w-4 h-4" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-red-50 text-[#C8102E] flex items-center justify-center shrink-0">
+              <FaFilePdf className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
-          <div className="my-2">
-            <h3 className="text-xl sm:text-2xl font-black text-[#C8102E]">
+          <div className="my-1.5 sm:my-2">
+            <h3 className="text-base sm:text-2xl font-black text-[#C8102E]">
               {toBn(kpis.totalPdfs)}টি
             </h3>
           </div>
-          <div className="pt-2 border-t border-slate-100 text-[11px] flex justify-between font-medium">
+          <div className="pt-1.5 sm:pt-2 border-t border-slate-100 text-[10px] sm:text-[11px] flex justify-between font-medium">
             <span className="text-emerald-700 font-bold">ফ্রি: {toBn(kpis.freePdfs)}</span>
             <span className="text-slate-600 font-bold">পেইড: {toBn(kpis.paidPdfs)}</span>
           </div>

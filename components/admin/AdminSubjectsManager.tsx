@@ -334,11 +334,15 @@ export default function AdminSubjectsManager() {
         throw new Error(data.error || 'সংরক্ষণ ব্যর্থ হয়েছে');
       }
 
-      toast.success(
-        isEditing
-          ? `"${formData.subjectName}" বিষয় ও NCTB বই আপডেট হয়েছে!`
-          : `${CLASS_LABELS[Number(formData.classGrade)]}-এ "${formData.subjectName}" সফলভাবে যোগ হয়েছে!`
-      );
+      if (data.pairedSync) {
+        toast.success(data.pairedSync, { duration: 5500 });
+      } else {
+        toast.success(
+          isEditing
+            ? `"${formData.subjectName}" বিষয় ও NCTB বই আপডেট হয়েছে!`
+            : `${CLASS_LABELS[Number(formData.classGrade)]}-এ "${formData.subjectName}" সফলভাবে যোগ হয়েছে!`
+        );
+      }
 
       await fetchSubjects();
       resetForm();
@@ -525,6 +529,18 @@ export default function AdminSubjectsManager() {
                   className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-mono font-bold text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white"
                 />
               </div>
+
+              {[9, 10, 11, 12].includes(formData.classGrade) && (
+                <div className="col-span-2 p-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 text-xs font-semibold flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-indigo-600 animate-pulse shrink-0" />
+                  <span>
+                    {formData.classGrade === 9 && '🔗 অটো-সিঙ্ক সক্রিয়: ৯ম শ্রেণির এই বইয়ের কভার ফটো ১০ম শ্রেণিতেও একই বিষয়ে স্বয়ংক্রিয়ভাবে যুক্ত হবে।'}
+                    {formData.classGrade === 10 && '🔗 অটো-সিঙ্ক সক্রিয়: ১০ম শ্রেণির এই বইয়ের কভার ফটো ৯ম শ্রেণিতেও একই বিষয়ে স্বয়ংক্রিয়ভাবে যুক্ত হবে।'}
+                    {formData.classGrade === 11 && '🔗 অটো-সিঙ্ক সক্রিয়: একাদশ শ্রেণির এই বইয়ের কভার ফটো দ্বাদশ শ্রেণিতেও একই বিষয়ে স্বয়ংক্রিয়ভাবে যুক্ত হবে।'}
+                    {formData.classGrade === 12 && '🔗 অটো-সিঙ্ক সক্রিয়: দ্বাদশ শ্রেণির এই বইয়ের কভার ফটো একাদশ শ্রেণিতেও একই বিষয়ে স্বয়ংক্রিয়ভাবে যুক্ত হবে।'}
+                  </span>
+                </div>
+              )}
             </div>
 
             <div>
@@ -629,9 +645,14 @@ export default function AdminSubjectsManager() {
               }`}
             >
               <div className="flex items-center justify-between">
-                <label className="block font-black text-slate-800 text-xs flex items-center gap-1.5">
+                <label className="block font-black text-slate-800 text-xs flex items-center gap-1.5 flex-wrap">
                   <FaImage className="text-[#C8102E]" />
                   <span>বইয়ের কভার ফটো (NCTB Book Cover)</span>
+                  {[9, 10, 11, 12].includes(formData.classGrade) && (
+                    <span className="text-[10px] font-bold text-indigo-700 bg-indigo-100/80 px-2 py-0.5 rounded-full">
+                      {formData.classGrade === 9 || formData.classGrade === 10 ? '৯ম ও ১০ম অটো-সিঙ্ক' : 'একাদশ ও দ্বাদশ অটো-সিঙ্ক'}
+                    </span>
+                  )}
                 </label>
                 {formData.coverImage && (
                   <button

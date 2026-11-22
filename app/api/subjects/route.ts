@@ -35,6 +35,54 @@ function writeLocalSubjects(list: NctbSubjectItem[]) {
   } catch {}
 }
 
+export function getPairedClassGrade(grade: number): number | null {
+  if (grade === 9) return 10;
+  if (grade === 10) return 9;
+  if (grade === 11) return 12;
+  if (grade === 12) return 11;
+  return null;
+}
+
+export function isMatchingSubject(
+  subA: { subjectName: string; bookTitle?: string; subjectCode?: string },
+  subB: { subjectName: string; bookTitle?: string; subjectCode?: string }
+): boolean {
+  if (subA.subjectCode && subB.subjectCode && subA.subjectCode.trim() && subB.subjectCode.trim()) {
+    if (subA.subjectCode.trim() === subB.subjectCode.trim()) return true;
+  }
+
+  const normA = subA.subjectName.trim().toLowerCase();
+  const normB = subB.subjectName.trim().toLowerCase();
+  if (normA === normB) return true;
+
+  const cleanNameA = normA.replace(/[\s\-_()（）\d]/g, '');
+  const cleanNameB = normB.replace(/[\s\-_()（）\d]/g, '');
+  if (cleanNameA === cleanNameB) return true;
+
+  // Prevent cross-matching 1st paper and 2nd paper
+  const is1stA = normA.includes('১ম') || normA.includes('1st') || normA.includes('প্রথম');
+  const is1stB = normB.includes('১ম') || normB.includes('1st') || normB.includes('প্রথম');
+  const is2ndA = normA.includes('২য়') || normA.includes('2nd') || normA.includes('দ্বিতীয়');
+  const is2ndB = normB.includes('২য়') || normB.includes('2nd') || normB.includes('দ্বিতীয়');
+
+  if (is1stA !== is1stB || is2ndA !== is2ndB) {
+    return false;
+  }
+
+  // Common root subjects check for SSC & HSC
+  const baseWords = [
+    'বাংলা', 'ইংরেজি', 'গণিত', 'পদার্থবিজ্ঞান', 'পদার্থ', 'রসায়ন', 'জীববিজ্ঞান',
+    'উচ্চতর গণিত', 'হিসাববিজ্ঞান', 'ফিন্যান্স', 'ব্যবসায় উদ্যোগ', 'ব্যবসায়',
+    'ইতিহাস', 'পৌরনীতি', 'অর্থনীতি', 'ভূগোল', 'ইসলাম ও নৈতিক', 'হিন্দুধর্ম',
+    'তথ্য ও যোগাযোগ প্রযুক্তি', 'আইসিটি', 'ict', 'কৃষি শিক্ষা', 'গার্হস্থ্য'
+  ];
+  for (const w of baseWords) {
+    if (normA.includes(w) && normB.includes(w)) return true;
+  }
+
+  return false;
+}
+
 async function ensureSubjectTableAndSeed(): Promise<NctbSubjectItem[]> {
   try {
     await prisma.$executeRawUnsafe(`
@@ -153,6 +201,10 @@ export async function POST(req: Request) {
       coverImage: coverImage?.trim() || undefined,
     };
 
+    const pairedClass = getPairedClassGrade(newItem.classGrade);
+    let pairedSubjectId: string | null = null;
+    let pairedSyncMessage: string | null = null;
+
     try {
       await ensureSubjectTableAndSeed();
       await prisma.$executeRawUnsafe(
@@ -170,15 +222,54 @@ export async function POST(req: Request) {
         newItem.coverImage || null
       );
 
-      // Auto-sync to quiz_covers in PostgreSQL SystemSetting so /quiz page gets it immediately
+      // Auto-sync paired class (9 ↔ 10 and 11 ↔ 12) if coverImage is provided
+      if (pairedClass && newItem.coverImage) {
+        try {
+          const allDbSubjects: any[] = await prisma.$queryRawUnsafe(
+            `SELECT * FROM "ClassSubject" WHERE "classGrade" = $1`,
+            pairedClass
+          );
+
+          const matchedPaired = (allDbSubjects || []).find((s) =>
+            isMatchingSubject(
+              { subjectName: newItem.subjectName, bookTitle: newItem.bookTitle, subjectCode: newItem.subjectCode },
+              { subjectName: s.subjectName, bookTitle: s.bookTitle, subjectCode: s.subjectCode }
+            )
+          );
+
+          if (matchedPaired) {
+            pairedSubjectId = matchedPaired.id;
+            await prisma.$executeRawUnsafe(
+              `UPDATE "ClassSubject" SET "coverImage" = $1 WHERE "id" = $2`,
+              newItem.coverImage,
+              matchedPaired.id
+            );
+            pairedSyncMessage = `${newItem.classGrade === 9 || newItem.classGrade === 10 ? '৯ম ও ১০ম' : 'একাদশ ও দ্বাদশ'} শ্রেণির উভয় বিষয়ে কভার ফটো সফলভাবে সিঙ্ক হয়েছে!`;
+          }
+        } catch (syncErr) {
+          console.error('Error syncing paired subject cover in POST:', syncErr);
+        }
+      }
+
+      // Auto-sync to quiz_covers in PostgreSQL SystemSetting so /quiz page gets it immediately for both classes
       if (newItem.coverImage) {
         try {
           const currentCovers = await getQuizCoversFromDb();
-          const allAliases = generateSubjectAliases(newItem.classGrade, newItem.subjectName, newItem.bookTitle);
           const aliasMap: Record<string, string> = {};
+
+          // Current class aliases
+          const allAliases = generateSubjectAliases(newItem.classGrade, newItem.subjectName, newItem.bookTitle);
           allAliases.forEach((aliasKey) => {
             aliasMap[aliasKey] = newItem.coverImage!;
           });
+
+          // Paired class aliases
+          if (pairedClass) {
+            const pairedAliases = generateSubjectAliases(pairedClass, newItem.subjectName, newItem.bookTitle);
+            pairedAliases.forEach((aliasKey) => {
+              aliasMap[aliasKey] = newItem.coverImage!;
+            });
+          }
 
           const nextCovers = {
             ...currentCovers,
@@ -192,10 +283,21 @@ export async function POST(req: Request) {
       }
     } catch {}
 
-    const current = readLocalSubjects();
+    const current = readLocalSubjects().map((s) => {
+      if (pairedSubjectId && s.id === pairedSubjectId && newItem.coverImage) {
+        return { ...s, coverImage: newItem.coverImage };
+      }
+      return s;
+    });
     writeLocalSubjects([...current, newItem]);
 
-    return NextResponse.json({ message: 'নতুন বিষয় ও NCTB বই সফলভাবে যুক্ত হয়েছে!', subject: newItem });
+    return NextResponse.json({
+      message: 'নতুন বিষয় ও NCTB বই সফলভাবে যুক্ত হয়েছে!',
+      subject: newItem,
+      pairedSync: pairedSyncMessage,
+      pairedSubjectId,
+      pairedClass,
+    });
   } catch (error: any) {
     return NextResponse.json({ error: error.message || 'বিষয় যুক্ত করতে সমস্যা হয়েছে' }, { status: 500 });
   }
@@ -226,6 +328,10 @@ export async function PATCH(req: Request) {
     }
 
     const cleanCover = typeof coverImage === 'string' ? coverImage.trim() : undefined;
+    const currentClass = Number(classGrade);
+    const pairedClass = getPairedClassGrade(currentClass);
+    let pairedSyncMessage: string | null = null;
+    let pairedSubjectId: string | null = null;
 
     try {
       await ensureSubjectTableAndSeed();
@@ -235,7 +341,7 @@ export async function PATCH(req: Request) {
              "group" = $5, "fullMarks" = $6, "isCompulsory" = $7, "nctbBookUrl" = $8,
              "coverImage" = $9
          WHERE "id" = $10`,
-        Number(classGrade),
+        currentClass,
         subjectName.trim(),
         bookTitle.trim(),
         subjectCode.trim(),
@@ -247,15 +353,54 @@ export async function PATCH(req: Request) {
         id
       );
 
-      // Auto-sync to quiz_covers in PostgreSQL SystemSetting so /quiz page gets it immediately
+      // Auto-sync paired class (9 ↔ 10 and 11 ↔ 12) if coverImage is provided
+      if (pairedClass && cleanCover) {
+        try {
+          const allDbSubjects: any[] = await prisma.$queryRawUnsafe(
+            `SELECT * FROM "ClassSubject" WHERE "classGrade" = $1`,
+            pairedClass
+          );
+
+          const matchedPaired = (allDbSubjects || []).find((s) =>
+            isMatchingSubject(
+              { subjectName, bookTitle, subjectCode },
+              { subjectName: s.subjectName, bookTitle: s.bookTitle, subjectCode: s.subjectCode }
+            )
+          );
+
+          if (matchedPaired) {
+            pairedSubjectId = matchedPaired.id;
+            await prisma.$executeRawUnsafe(
+              `UPDATE "ClassSubject" SET "coverImage" = $1 WHERE "id" = $2`,
+              cleanCover,
+              matchedPaired.id
+            );
+            pairedSyncMessage = `${currentClass === 9 || currentClass === 10 ? '৯ম ও ১০ম' : 'একাদশ ও দ্বাদশ'} শ্রেণির উভয় বিষয়ে কভার ফটো সফলভাবে সিঙ্ক হয়েছে!`;
+          }
+        } catch (syncErr) {
+          console.error('Error syncing paired subject cover in PATCH:', syncErr);
+        }
+      }
+
+      // Auto-sync to quiz_covers in PostgreSQL SystemSetting so /quiz and /quiz/subject get it immediately for both classes
       if (cleanCover) {
         try {
           const currentCovers = await getQuizCoversFromDb();
-          const allAliases = generateSubjectAliases(Number(classGrade), subjectName, bookTitle);
           const aliasMap: Record<string, string> = {};
+
+          // Current class aliases
+          const allAliases = generateSubjectAliases(currentClass, subjectName, bookTitle);
           allAliases.forEach((aliasKey) => {
             aliasMap[aliasKey] = cleanCover;
           });
+
+          // Paired class aliases
+          if (pairedClass) {
+            const pairedAliases = generateSubjectAliases(pairedClass, subjectName, bookTitle);
+            pairedAliases.forEach((aliasKey) => {
+              aliasMap[aliasKey] = cleanCover;
+            });
+          }
 
           const nextCovers = {
             ...currentCovers,
@@ -269,25 +414,52 @@ export async function PATCH(req: Request) {
       }
     } catch {}
 
-    const current = readLocalSubjects().map((s) =>
-      s.id === id
-        ? {
-            ...s,
-            classGrade: Number(classGrade),
-            subjectName: subjectName.trim(),
-            bookTitle: bookTitle.trim(),
-            subjectCode: subjectCode.trim(),
-            group,
-            fullMarks: Number(fullMarks) || 100,
-            isCompulsory: Boolean(isCompulsory),
-            nctbBookUrl: nctbBookUrl?.trim() || 'https://nctb.gov.bd',
-            coverImage: cleanCover !== undefined ? cleanCover : s.coverImage,
-          }
-        : s
-    );
+    const current = readLocalSubjects().map((s) => {
+      if (s.id === id) {
+        return {
+          ...s,
+          classGrade: currentClass,
+          subjectName: subjectName.trim(),
+          bookTitle: bookTitle.trim(),
+          subjectCode: subjectCode.trim(),
+          group,
+          fullMarks: Number(fullMarks) || 100,
+          isCompulsory: Boolean(isCompulsory),
+          nctbBookUrl: nctbBookUrl?.trim() || 'https://nctb.gov.bd',
+          coverImage: cleanCover !== undefined ? cleanCover : s.coverImage,
+        };
+      }
+      if (pairedSubjectId && s.id === pairedSubjectId && cleanCover) {
+        return {
+          ...s,
+          coverImage: cleanCover,
+        };
+      }
+      // Also match by logic if ID wasn't set from DB
+      if (
+        pairedClass &&
+        Number(s.classGrade) === pairedClass &&
+        cleanCover &&
+        isMatchingSubject(
+          { subjectName, bookTitle, subjectCode },
+          { subjectName: s.subjectName, bookTitle: s.bookTitle, subjectCode: s.subjectCode }
+        )
+      ) {
+        return {
+          ...s,
+          coverImage: cleanCover,
+        };
+      }
+      return s;
+    });
     writeLocalSubjects(current);
 
-    return NextResponse.json({ message: 'বিষয় ও NCTB বই আপডেট হয়েছে!' });
+    return NextResponse.json({
+      message: 'বিষয় ও NCTB বই আপডেট হয়েছে!',
+      pairedSync: pairedSyncMessage,
+      pairedSubjectId,
+      pairedClass,
+    });
   } catch (error: any) {
     return NextResponse.json({ error: error.message || 'আপডেট ব্যর্থ হয়েছে' }, { status: 500 });
   }

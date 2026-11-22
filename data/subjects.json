@@ -335,7 +335,7 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "createdAt": "2026-11-09T10:56:39.510Z",
-    "coverImage": null
+    "coverImage": "https://res.cloudinary.com/ssg0zi2k/image/upload/f_auto,q_auto,w_600,c_limit/v1795361932/nctb_books/image-1795361932654.webp"
   },
   {
     "id": "nctb-c7-2",
@@ -348,7 +348,7 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "createdAt": "2026-11-09T10:56:39.844Z",
-    "coverImage": null
+    "coverImage": "https://res.cloudinary.com/ssg0zi2k/image/upload/f_auto,q_auto,w_600,c_limit/v1795361998/nctb_books/image-1795361998073.webp"
   },
   {
     "id": "nctb-c7-3",
@@ -361,7 +361,7 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "createdAt": "2026-11-09T10:56:40.177Z",
-    "coverImage": null
+    "coverImage": "https://res.cloudinary.com/ssg0zi2k/image/upload/f_auto,q_auto,w_600,c_limit/v1795362091/nctb_books/image-1795362091716.webp"
   },
   {
     "id": "nctb-c7-4",

@@ -29,6 +29,7 @@ import {
   DEFAULT_QUIZ_COVERS,
   getStoredQuizCovers,
   saveStoredQuizCovers,
+  UserQuizPurchase,
 } from "@/lib/defaultQuizData";
 import { generateSubjectAliases, resolveSubjectCover } from "@/lib/subjectCoverResolver";
 import {
@@ -734,6 +735,10 @@ export default function QuizPage() {
       requireLoginForQuiz();
       return;
     }
+    if (!selectedClass) {
+      toast.error("অনুগ্রহ করে একটি শ্রেণি নির্বাচন করুন");
+      return;
+    }
     setSelectedSubject(subjectName);
     let questions = getStoredSubjectQuestions(selectedClass, subjectName);
 
@@ -828,7 +833,7 @@ export default function QuizPage() {
       name: finalRoll
         ? `${finalStudentName} (রোল: ${finalRoll})`
         : finalStudentName,
-      classGrade: selectedClass,
+      classGrade: selectedClass ?? 7,
       subject: activeTestTitle.split("—")[1]?.trim() || "মডেল টেস্ট",
       score,
       total,
@@ -854,7 +859,7 @@ export default function QuizPage() {
       body: JSON.stringify({
         examId: activeCustomExamId || "general_model_test",
         examTitle: activeTestTitle,
-        classGrade: selectedClass,
+        classGrade: selectedClass ?? 7,
         subject: activeTestTitle.split("—")[1]?.trim() || "মডেল টেস্ট",
         studentName: finalStudentName,
         rollNumber: finalRoll,

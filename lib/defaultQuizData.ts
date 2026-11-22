@@ -2004,5 +2004,27 @@ export function saveStoredCustomQuizCards(cards: CustomQuizCard[]): void {
   } catch {}
 }
 
+export interface UserQuizPurchase {
+  id: string;
+  trxId: string;
+  amount: number;
+  paymentMethod: string;
+  senderPhone?: string | null;
+  status: string;
+  note?: string | null;
+  createdAt: string;
+  pdf?: {
+    id: string;
+    title: string;
+    classGrade: number;
+    subject: string;
+    price: number;
+  } | null;
+  scope?: "single_class" | "single_subject" | "all_classes";
+  targetClass?: number;
+  targetSubject?: string | null;
+  packageName?: string;
+}
+
 
 

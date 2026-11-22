@@ -1909,42 +1909,68 @@ export default function QuizPage() {
                 <Link
                   key={sub.name}
                   href={subjectUrl}
-                  className="bg-white rounded-2xl p-4 border border-slate-200/90 hover:border-[#C8102E]/40 shadow-xs hover:shadow-md transition text-center space-y-2.5 group flex flex-col justify-between cursor-pointer"
+                  className="bg-white rounded-2xl p-3 sm:p-3.5 border border-slate-200/90 hover:border-[#C8102E]/50 shadow-xs hover:shadow-lg transition-all duration-300 group flex flex-col justify-between cursor-pointer relative overflow-hidden"
                 >
-                  {/* Optional Subject Cover Image or Icon */}
-                  {quizCovers.subjects[sub.name] ? (
-                    <div className="w-full aspect-video rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80 mb-1 relative">
+                  {/* NCTB Book Cover (Realistic 3:4 portrait book proportions) */}
+                  <div className="w-full aspect-[3/4] rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80 mb-2 relative shadow-xs group-hover:shadow-md transition-shadow">
+                    {/* 3D Book Spine Shadow on left edge */}
+                    <div className="absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-black/30 via-black/10 to-transparent z-10 pointer-events-none" />
+                    {/* Subtle book page edge highlight */}
+                    <div className="absolute inset-y-0 right-0 w-[1.5px] bg-white/40 z-10 pointer-events-none" />
+
+                    {quizCovers.subjects[`${selectedClass}_${sub.name}`] || quizCovers.subjects[sub.name] ? (
                       <img
-                        src={quizCovers.subjects[sub.name]}
+                        src={
+                          quizCovers.subjects[`${selectedClass}_${sub.name}`] ||
+                          quizCovers.subjects[sub.name]
+                        }
                         alt={sub.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        loading="lazy"
                       />
-                    </div>
-                  ) : (
-                    <div className="text-3xl transition-transform group-hover:scale-110">
-                      {sub.icon}
-                    </div>
-                  )}
-                  <div className="space-y-1">
-                    <h4 className="text-xs sm:text-sm font-black text-slate-800 line-clamp-1 group-hover:text-[#C8102E] transition-colors">
-                      {sub.name}
-                    </h4>
-                    <div className="flex items-center justify-center gap-1.5 flex-wrap">
+                    ) : (
+                      <div className="w-full h-full flex flex-col items-center justify-center p-3 text-center bg-gradient-to-br from-slate-800 to-slate-900 text-white relative">
+                        <div className="text-3xl mb-2 transition-transform group-hover:scale-110">
+                          {sub.icon || "📚"}
+                        </div>
+                        <span className="text-xs font-black tracking-wide">
+                          {sub.name}
+                        </span>
+                        <span className="text-[10px] text-amber-300 font-semibold mt-1">
+                          NCTB পাঠ্যবই
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Card Bottom Area */}
+                  <div className="space-y-1.5 w-full pt-0.5">
+                    {/* Corner badge above subject name */}
+                    <div className="flex items-center justify-start">
                       {count > 0 ? (
-                        <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
+                        <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200">
                           {count.toLocaleString("bn-BD")}টি MCQ
                         </span>
                       ) : (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200">
                           মডেল টেস্ট প্রস্তুত
                         </span>
                       )}
                     </div>
-                  </div>
-                  <div className="w-full py-2 rounded-xl bg-slate-100 group-hover:bg-[#C8102E] text-slate-700 group-hover:text-white font-bold text-xs transition flex items-center justify-center gap-1.5">
-                    <FaBookOpen className="w-3 h-3" />
-                    <span>মডেল টেস্টসমূহ দেখুন</span>
-                    <FaArrowRight className="w-2.5 h-2.5" />
+
+                    {/* Bottom Row: Subject Name on left, "টেস্টসমূহ দেখুন" button on right */}
+                    <div className="flex items-center justify-between gap-1.5 pt-0.5">
+                      <h4
+                        className="text-xs sm:text-sm font-black text-slate-800 text-left line-clamp-1 group-hover:text-[#C8102E] transition-colors flex-1"
+                        title={sub.name}
+                      >
+                        {sub.name}
+                      </h4>
+                      <div className="shrink-0 px-2 sm:px-2.5 py-1.5 rounded-lg bg-[#C8102E] group-hover:bg-[#9B0017] text-white font-bold text-[10px] sm:text-[11px] transition-colors flex items-center gap-1 shadow-xs">
+                        <span>টেস্টসমূহ দেখুন</span>
+                        <FaArrowRight className="w-2.5 h-2.5 shrink-0" />
+                      </div>
+                    </div>
                   </div>
                 </Link>
               );

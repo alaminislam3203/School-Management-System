@@ -26,8 +26,8 @@ export default function Logo({
       <img
         src="/logo.svg"
         alt="শিক্ষা নোভা - শিখবো, জিতবো"
-        width={140}
-        height={48}
+        width={56}
+        height={56}
         decoding="async"
         className={`${sizeClasses[size]} w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-xs`}
       />

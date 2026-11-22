@@ -58,12 +58,12 @@ async function ensureBannerTableAndSeed() {
       `DELETE FROM "HeroBanner" WHERE "imageUrl" LIKE '%.svg'`
     );
 
-    // Auto-migrate heavy default PNGs to lightweight WebP
+    // Auto-migrate heavy default PNGs or raw initial Cloudinary uploads to lightweight local WebP
     await prisma.$executeRawUnsafe(
-      `UPDATE "HeroBanner" SET "imageUrl" = '/banners/banner1.webp' WHERE "imageUrl" = '/banners/banner1.png'`
+      `UPDATE "HeroBanner" SET "imageUrl" = '/banners/banner1.webp' WHERE "imageUrl" = '/banners/banner1.png' OR "imageUrl" LIKE '%1794223199909%'`
     );
     await prisma.$executeRawUnsafe(
-      `UPDATE "HeroBanner" SET "imageUrl" = '/banners/banner2.webp' WHERE "imageUrl" = '/banners/banner2.png'`
+      `UPDATE "HeroBanner" SET "imageUrl" = '/banners/banner2.webp' WHERE "imageUrl" = '/banners/banner2.png' OR "imageUrl" LIKE '%1794223305333%'`
     );
 
     const countRows: Array<{ count: bigint | number }> =
@@ -101,8 +101,13 @@ export async function GET() {
       );
       const banners: BannerItem[] = rows.map((r) => {
         let img = r.imageUrl || '';
-        if (img === '/banners/banner1.png') img = '/banners/banner1.webp';
-        if (img === '/banners/banner2.png') img = '/banners/banner2.webp';
+        if (img === '/banners/banner1.png' || img.includes('1794223199909') || img.includes('1794223204')) {
+          img = '/banners/banner1.webp';
+        } else if (img === '/banners/banner2.png' || img.includes('1794223305333') || img.includes('1794223314')) {
+          img = '/banners/banner2.webp';
+        } else if (img.startsWith('https://res.cloudinary.com/') && img.includes('/upload/') && !img.includes('f_auto')) {
+          img = img.replace('/upload/', '/upload/f_auto,q_auto,w_1200,c_limit/');
+        }
         return {
           id: r.id,
           title: r.title,

@@ -12,7 +12,7 @@ try {
 } catch {}
 
 const hindSiliguri = Hind_Siliguri({
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600", "700"],
   subsets: ["bengali"],
   variable: "--font-hind-siliguri",
   display: "swap",

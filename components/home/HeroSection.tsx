@@ -11,6 +11,42 @@ import {
   FaChevronDown,
 } from 'react-icons/fa6';
 
+export function getOptimizedBannerSrc(imageUrl: string, isMobile: boolean): string {
+  if (!imageUrl) return isMobile ? '/banners/banner1-mobile.webp' : '/banners/banner1.webp';
+
+  // 1. First Banner (Local or Cloudinary uploaded copy)
+  if (
+    imageUrl.includes('banner1') ||
+    imageUrl.includes('1794223199909') ||
+    imageUrl.includes('-----------_--------------------')
+  ) {
+    return isMobile ? '/banners/banner1-mobile.webp' : '/banners/banner1.webp';
+  }
+
+  // 2. Second Banner (Local or Cloudinary uploaded copy)
+  if (
+    imageUrl.includes('banner2') ||
+    imageUrl.includes('1794223305333') ||
+    imageUrl.includes('----------_---------------------')
+  ) {
+    return isMobile ? '/banners/banner2-mobile.webp' : '/banners/banner2.webp';
+  }
+
+  // 3. Dynamic Cloudinary Optimization (forces WebP/AVIF and proper responsive width)
+  if (imageUrl.includes('res.cloudinary.com') && imageUrl.includes('/upload/')) {
+    const transform = isMobile
+      ? 'f_auto,q_auto,w_640,c_limit'
+      : 'f_auto,q_auto,w_1280,c_limit';
+    if (!imageUrl.includes('f_auto')) {
+      return imageUrl.replace('/upload/', `/upload/${transform}/`);
+    }
+    return imageUrl;
+  }
+
+  // 4. Default: convert local extensions to .webp
+  return imageUrl.replace(/\.(png|jpg|jpeg)$/i, '.webp');
+}
+
 export default function HeroSection() {
   // 1. Pinned Top 3 Notices State (Vertical Swipe-Up)
   const [pinnedNotices, setPinnedNotices] = useState<NoticeItem[]>(() => {
@@ -53,7 +89,26 @@ export default function HeroSection() {
         .then((res) => res.json())
         .then((data) => {
           if (data.banners && Array.isArray(data.banners)) {
-            const activeList = data.banners.filter((b: BannerItem) => b.isActive);
+            const activeList = data.banners
+              .filter((b: BannerItem) => b.isActive)
+              .map((b: BannerItem) => {
+                if (
+                  b.imageUrl.includes('banner1') ||
+                  b.imageUrl.includes('1794223199909') ||
+                  b.imageUrl.includes('-----------_--------------------')
+                ) {
+                  return { ...b, imageUrl: '/banners/banner1.webp' };
+                }
+                if (
+                  b.imageUrl.includes('banner2') ||
+                  b.imageUrl.includes('1794223305333') ||
+                  b.imageUrl.includes('----------_---------------------')
+                ) {
+                  return { ...b, imageUrl: '/banners/banner2.webp' };
+                }
+                return b;
+              });
+
             if (activeList.length > 0) {
               setBanners((prev) => {
                 if (JSON.stringify(prev) === JSON.stringify(activeList)) return prev;
@@ -298,12 +353,8 @@ export default function HeroSection() {
         >
           {extendedBanners.map((banner, idx) => {
             const isFirst = idx === 0;
-            const mobileSrc = banner.imageUrl.includes('banner1')
-              ? '/banners/banner1-mobile.webp'
-              : banner.imageUrl.includes('banner2')
-              ? '/banners/banner2-mobile.webp'
-              : banner.imageUrl.replace(/\.(png|jpg|jpeg)$/i, '.webp');
-            const desktopSrc = banner.imageUrl.replace(/\.(png|jpg|jpeg)$/i, '.webp');
+            const mobileSrc = getOptimizedBannerSrc(banner.imageUrl, true);
+            const desktopSrc = getOptimizedBannerSrc(banner.imageUrl, false);
 
             const imgElement = (
               <div className="w-full aspect-[3/1] relative overflow-hidden bg-[#061226]">

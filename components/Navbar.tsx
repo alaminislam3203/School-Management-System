@@ -709,13 +709,12 @@ export default function Navbar() {
                     {searchQuery && (
                       <button
                         type="button"
-                        aria-label="সার্চ টেক্সট ক্লিয়ার করুন"
                         onClick={() => {
                           setSearchQuery("");
                           setSearchOpen(false);
                         }}
                         className="text-slate-400 hover:text-slate-600 p-0.5 rounded-full transition-colors shrink-0"
-                        aria-label="মুছে ফেলুন"
+                        aria-label="সার্চ টেক্সট ক্লিয়ার করুন"
                       >
                         <FaXmark className="w-3 h-3" />
                       </button>
@@ -1149,7 +1148,6 @@ export default function Navbar() {
                         aria-label="সার্চ বন্ধ করুন"
                         onClick={() => setMobileSearchOpen(false)}
                         className="p-1 text-slate-400 hover:text-[#C8102E] rounded-full transition-colors"
-                        aria-label="সার্চ বন্ধ করুন"
                       >
                         <FaXmark className="w-3.5 h-3.5" />
                       </button>

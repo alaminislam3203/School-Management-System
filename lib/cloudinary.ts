@@ -111,6 +111,11 @@ export async function uploadToCloudinary(
     throw new Error('Cloudinary secure URL পাওয়া যায়নি');
   }
 
+  // Automatically optimize image URLs with f_auto,q_auto,w_600,c_limit (fastest web loading, lowest bandwidth)
+  if (!isPdf && typeof data.secure_url === 'string' && data.secure_url.includes('/upload/')) {
+    return data.secure_url.replace('/upload/', '/upload/f_auto,q_auto,w_600,c_limit/');
+  }
+
   return data.secure_url;
 }
 

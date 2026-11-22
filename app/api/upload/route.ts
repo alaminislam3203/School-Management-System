@@ -112,7 +112,12 @@ export async function POST(req: Request) {
         .replace(/[^a-zA-Z0-9_-]/g, '-')
         .slice(0, 35) || 'material';
 
-    const finalUrl = await uploadToCloudinary(buffer, folder, baseName, { isPdf: false });
+    let finalUrl = await uploadToCloudinary(buffer, folder, baseName, { isPdf: false });
+
+    // Guarantee modern WebP/AVIF auto-compression and optimized card width for web performance
+    if (finalUrl.includes('cloudinary.com') && finalUrl.includes('/upload/') && !finalUrl.includes('/f_auto')) {
+      finalUrl = finalUrl.replace('/upload/', '/upload/f_auto,q_auto,w_600,c_limit/');
+    }
 
     return NextResponse.json({
       success: true,

@@ -101,10 +101,52 @@ export default function AdminSubjectsManager() {
   const handleUploadCover = async (file: File) => {
     if (!file) return;
     setUploadingCover(true);
-    const toastId = toast.loading('বইয়ের কভার ছবি আপলোড হচ্ছে...');
+    const toastId = toast.loading('বইয়ের ছবি সাইজ অপ্টিমাইজ ও আপলোড হচ্ছে...');
     try {
+      // 1. Client-side Canvas Compression (resizes heavy multi-MB photos down to compact WebP)
+      let fileToUpload = file;
+      if (file.size > 200 * 1024 && file.type !== 'image/svg+xml') {
+        try {
+          fileToUpload = await new Promise<File>((resolve) => {
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = (e) => {
+              const img = new Image();
+              img.src = e.target?.result as string;
+              img.onload = () => {
+                const maxDim = 800;
+                let w = img.width;
+                let h = img.height;
+                if (w > maxDim) {
+                  h = Math.round((h * maxDim) / w);
+                  w = maxDim;
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return resolve(file);
+                ctx.drawImage(img, 0, 0, w, h);
+                canvas.toBlob(
+                  (blob) => {
+                    if (!blob || blob.size >= file.size) return resolve(file);
+                    const cleanName = file.name.replace(/\.[^/.]+$/, '') + '.webp';
+                    resolve(new File([blob], cleanName, { type: 'image/webp' }));
+                  },
+                  'image/webp',
+                  0.82
+                );
+              };
+              img.onerror = () => resolve(file);
+            };
+            reader.onerror = () => resolve(file);
+          });
+        } catch {}
+      }
+
+      // 2. Upload to Cloudinary
       const data = new FormData();
-      data.append('file', file);
+      data.append('file', fileToUpload);
       data.append('folder', 'nctb_books');
       const res = await fetch('/api/upload', {
         method: 'POST',
@@ -112,8 +154,13 @@ export default function AdminSubjectsManager() {
       });
       const resData = await res.json();
       if (res.ok && resData.url) {
-        setFormData((prev) => ({ ...prev, coverImage: resData.url }));
-        toast.success('কভার ছবি সফলভাবে আপলোড হয়েছে!', { id: toastId });
+        // 3. Ensure Cloudinary auto-optimization parameters (f_auto, q_auto, w_600)
+        let finalUrl = resData.url;
+        if (finalUrl.includes('cloudinary.com') && finalUrl.includes('/upload/') && !finalUrl.includes('/f_auto')) {
+          finalUrl = finalUrl.replace('/upload/', '/upload/f_auto,q_auto,w_600,c_limit/');
+        }
+        setFormData((prev) => ({ ...prev, coverImage: finalUrl }));
+        toast.success('কভার ছবি সফলভাবে অপ্টিমাইজ ও আপলোড হয়েছে!', { id: toastId });
       } else {
         toast.error(resData.error || 'ছবি আপলোড ব্যর্থ হয়েছে', { id: toastId });
       }
@@ -499,9 +546,20 @@ export default function AdminSubjectsManager() {
                   <input
                     type="text"
                     value={formData.coverImage}
-                    onChange={(e) =>
-                      setFormData({ ...formData, coverImage: e.target.value })
-                    }
+                    onChange={(e) => {
+                      let val = e.target.value;
+                      if (
+                        val.includes('cloudinary.com') &&
+                        val.includes('/upload/') &&
+                        !val.includes('/f_auto')
+                      ) {
+                        val = val.replace(
+                          '/upload/',
+                          '/upload/f_auto,q_auto,w_600,c_limit/'
+                        );
+                      }
+                      setFormData({ ...formData, coverImage: val });
+                    }}
                     placeholder="অথবা ইমেজ URL দিন (যেমন: /books/physics.svg)"
                     className="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 font-mono text-[11px] text-slate-800 focus:outline-none focus:border-[#C8102E]"
                   />

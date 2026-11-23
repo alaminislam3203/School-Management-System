@@ -449,7 +449,21 @@ export async function PATCH(req: Request) {
     }
 
     const cleanCover = typeof coverImage === 'string' ? coverImage.trim() : undefined;
-    const currentClass = Number(classGrade);
+
+    // Resolve exact numeric class grade safely without NaN errors (e.g. '9-10' -> 9 or 10, '11-12' -> 11 or 12)
+    const existingList = readLocalSubjects();
+    const existingItem = existingList.find((s) => s.id === id);
+    let currentClass = existingItem ? Number(existingItem.classGrade) : Number(classGrade);
+    if (isNaN(currentClass) || !currentClass) {
+      if (String(classGrade) === '9-10' || String(classGrade).includes('9') || String(classGrade).includes('10')) {
+        currentClass = (id.includes('c10') || id.includes('-10-')) ? 10 : 9;
+      } else if (String(classGrade) === '11-12' || String(classGrade).includes('11') || String(classGrade).includes('12')) {
+        currentClass = (id.includes('c12') || id.includes('-12-')) ? 12 : 11;
+      } else {
+        currentClass = Number(classGrade) || 7;
+      }
+    }
+
     const pairedClass = getPairedClassGrade(currentClass);
     let pairedSyncMessage: string | null = null;
     let pairedSubjectId: string | null = null;
@@ -509,18 +523,45 @@ export async function PATCH(req: Request) {
           const currentCovers = await getQuizCoversFromDb();
           const aliasMap: Record<string, string> = {};
 
-          // Current class aliases
+          // Current class aliases and code mapping
           const allAliases = generateSubjectAliases(currentClass, subjectName, bookTitle);
           allAliases.forEach((aliasKey) => {
-            aliasMap[aliasKey] = cleanCover;
+            const scopedKey = aliasKey.startsWith(`${currentClass}_`) ? aliasKey : `${currentClass}_${aliasKey}`;
+            aliasMap[scopedKey] = cleanCover;
           });
+          aliasMap[`${currentClass}_${subjectName.trim()}`] = cleanCover;
 
-          // Paired class aliases
+          const rawCode = String(subjectCode || '').trim();
+          if (rawCode) {
+            const bnCode = rawCode.replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
+            const enCode = rawCode.replace(/[০-৯]/g, (d) => String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
+            aliasMap[`${currentClass}_code_${rawCode}`] = cleanCover;
+            aliasMap[`${currentClass}_code_${bnCode}`] = cleanCover;
+            aliasMap[`${currentClass}_code_${enCode}`] = cleanCover;
+            aliasMap[`${currentClass}_${rawCode}`] = cleanCover;
+            aliasMap[`${currentClass}_${bnCode}`] = cleanCover;
+            aliasMap[`${currentClass}_${enCode}`] = cleanCover;
+          }
+
+          // Paired class aliases and code mapping
           if (pairedClass) {
             const pairedAliases = generateSubjectAliases(pairedClass, subjectName, bookTitle);
             pairedAliases.forEach((aliasKey) => {
-              aliasMap[aliasKey] = cleanCover;
+              const scopedKey = aliasKey.startsWith(`${pairedClass}_`) ? aliasKey : `${pairedClass}_${aliasKey}`;
+              aliasMap[scopedKey] = cleanCover;
             });
+            aliasMap[`${pairedClass}_${subjectName.trim()}`] = cleanCover;
+
+            if (rawCode) {
+              const bnCode = rawCode.replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
+              const enCode = rawCode.replace(/[০-৯]/g, (d) => String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
+              aliasMap[`${pairedClass}_code_${rawCode}`] = cleanCover;
+              aliasMap[`${pairedClass}_code_${bnCode}`] = cleanCover;
+              aliasMap[`${pairedClass}_code_${enCode}`] = cleanCover;
+              aliasMap[`${pairedClass}_${rawCode}`] = cleanCover;
+              aliasMap[`${pairedClass}_${bnCode}`] = cleanCover;
+              aliasMap[`${pairedClass}_${enCode}`] = cleanCover;
+            }
           }
 
           const nextCovers = {

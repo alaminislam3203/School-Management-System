@@ -436,68 +436,57 @@ export default function QuizPage() {
       }
     } catch {}
 
-    fetch("/api/quiz/covers", { cache: "no-store" })
-      .then((res) => res.json())
-      .then((data) => {
-        if (data?.covers && typeof data.covers === "object") {
-          const localCovers = getStoredQuizCovers();
-          const mergedCovers: QuizCovers = {
-            classes: {
-              ...(localCovers?.classes || {}),
-              ...(data.covers.classes || {}),
-            },
-            subjects: {
-              ...(localCovers?.subjects || {}),
-              ...(data.covers.subjects || {}),
-            },
-          };
-          setQuizCovers(mergedCovers);
-          saveStoredQuizCovers(mergedCovers);
-        }
-      })
-      .catch(() => {});
+    // Live sync quiz covers and individual subject book covers together via Promise.all
+    Promise.all([
+      fetch("/api/quiz/covers", { cache: "no-store" })
+        .then((res) => res.json())
+        .catch(() => ({ covers: null })),
+      fetch("/api/subjects", { cache: "no-store" })
+        .then((res) => res.json())
+        .catch(() => ({ subjects: [] })),
+    ])
+      .then(([coversData, subjectsData]) => {
+        const baseCovers = coversData?.covers || getStoredQuizCovers() || DEFAULT_QUIZ_COVERS;
+        const mergedSubjects: Record<string, string> = { ...(baseCovers.subjects || {}) };
 
-    // Live sync individual subject cover images from Admin Subjects Management
-    fetch("/api/subjects", { cache: "no-store" })
-      .then((res) => res.json())
-      .then((data) => {
-        if (data?.subjects && Array.isArray(data.subjects)) {
-          setQuizCovers((prev) => {
-            const nextSubjects = { ...(prev?.subjects || {}) };
-            data.subjects.forEach((s: any) => {
-              if (s.coverImage && s.classGrade) {
-                const classPrefix = `${s.classGrade}_`;
+        if (subjectsData?.subjects && Array.isArray(subjectsData.subjects)) {
+          subjectsData.subjects.forEach((s: any) => {
+            if (s.coverImage && s.classGrade) {
+              const classPrefix = `${s.classGrade}_`;
 
-                // 1. Strict Index by Subject Code (Bengali & English digits)
-                if (s.subjectCode) {
-                  const rawCode = String(s.subjectCode).trim();
-                  const bnCode = rawCode.replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
-                  const enCode = rawCode.replace(/[০-৯]/g, (d) => String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
-                  nextSubjects[`${classPrefix}code_${rawCode}`] = s.coverImage;
-                  nextSubjects[`${classPrefix}code_${bnCode}`] = s.coverImage;
-                  nextSubjects[`${classPrefix}code_${enCode}`] = s.coverImage;
-                  nextSubjects[`${classPrefix}${rawCode}`] = s.coverImage;
-                  nextSubjects[`${classPrefix}${bnCode}`] = s.coverImage;
-                  nextSubjects[`${classPrefix}${enCode}`] = s.coverImage;
-                }
-
-                // 2. Strict Index by Subject Name & Canonical Aliases
-                const allAliases = generateSubjectAliases(s.classGrade, s.subjectName, s.bookTitle);
-                allAliases.forEach((aliasKey) => {
-                  const scopedKey = aliasKey.startsWith(classPrefix) ? aliasKey : `${classPrefix}${aliasKey}`;
-                  nextSubjects[scopedKey] = s.coverImage;
-                });
-
-                nextSubjects[`${classPrefix}${s.subjectName}`] = s.coverImage;
-                nextSubjects[`${classPrefix}${s.subjectName.split(' (')[0].trim()}`] = s.coverImage;
+              // 1. Strict Index by Subject Code (Bengali & English digits)
+              if (s.subjectCode) {
+                const rawCode = String(s.subjectCode).trim();
+                const bnCode = rawCode.replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
+                const enCode = rawCode.replace(/[০-৯]/g, (d) => String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
+                mergedSubjects[`${classPrefix}code_${rawCode}`] = s.coverImage;
+                mergedSubjects[`${classPrefix}code_${bnCode}`] = s.coverImage;
+                mergedSubjects[`${classPrefix}code_${enCode}`] = s.coverImage;
+                mergedSubjects[`${classPrefix}${rawCode}`] = s.coverImage;
+                mergedSubjects[`${classPrefix}${bnCode}`] = s.coverImage;
+                mergedSubjects[`${classPrefix}${enCode}`] = s.coverImage;
               }
-            });
-            return {
-              ...prev,
-              subjects: nextSubjects,
-            };
+
+              // 2. Strict Index by Subject Name & Canonical Aliases
+              const allAliases = generateSubjectAliases(s.classGrade, s.subjectName, s.bookTitle);
+              allAliases.forEach((aliasKey) => {
+                const scopedKey = aliasKey.startsWith(classPrefix) ? aliasKey : `${classPrefix}${aliasKey}`;
+                mergedSubjects[scopedKey] = s.coverImage;
+              });
+
+              mergedSubjects[`${classPrefix}${s.subjectName}`] = s.coverImage;
+              mergedSubjects[`${classPrefix}${s.subjectName.split(' (')[0].trim()}`] = s.coverImage;
+            }
           });
         }
+
+        const finalCovers: QuizCovers = {
+          classes: { ...(baseCovers.classes || {}) },
+          subjects: mergedSubjects,
+        };
+
+        setQuizCovers(finalCovers);
+        saveStoredQuizCovers(finalCovers);
       })
       .catch(() => {});
   }, []);

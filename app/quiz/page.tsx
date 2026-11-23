@@ -521,6 +521,10 @@ export default function QuizPage() {
         if (subjectsData?.subjects && Array.isArray(subjectsData.subjects)) {
           subjectsData.subjects.forEach((s: any) => {
             if (s.coverImage && s.classGrade) {
+              // Ignore non-existent mock placeholders
+              if (typeof s.coverImage === 'string' && s.coverImage.includes('/shikkha_nova/subject_covers/')) {
+                return;
+              }
               const classPrefix = `${s.classGrade}_`;
 
               // 1. Strict Index by Subject Code (Bengali & English digits)
@@ -2039,32 +2043,11 @@ export default function QuizPage() {
                     {/* Subtle book page edge highlight */}
                     <div className="absolute inset-y-0 right-0 w-[1.5px] bg-white/40 z-10 pointer-events-none" />
 
-                    {(() => {
-                      const cover = resolveSubjectCover(quizCovers.subjects, selectedClass, sub.name, undefined, (sub as any).code);
-
-                      if (cover) {
-                        return (
-                          <img
-                            src={cover}
-                            alt={sub.name}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                          />
-                        );
-                      }
-                      return (
-                        <div className="w-full h-full flex flex-col items-center justify-center p-3 text-center bg-gradient-to-br from-slate-800 to-slate-900 text-white relative">
-                          <div className="text-3xl mb-2 transition-transform group-hover:scale-110">
-                            {sub.icon || "📚"}
-                          </div>
-                          <span className="text-xs font-black tracking-wide">
-                            {sub.name}
-                          </span>
-                          <span className="text-[10px] text-amber-300 font-semibold mt-1">
-                            NCTB পাঠ্যবই
-                          </span>
-                        </div>
-                      );
-                    })()}
+                    <SubjectCoverCard
+                      cover={resolveSubjectCover(quizCovers.subjects, selectedClass, sub.name, undefined, (sub as any).code)}
+                      subjectName={sub.name}
+                      icon={sub.icon}
+                    />
                   </div>
 
                   {/* Card Bottom Area */}

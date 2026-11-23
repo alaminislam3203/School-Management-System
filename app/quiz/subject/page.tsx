@@ -679,19 +679,32 @@ function SubjectDetailsContent() {
   }, [userPurchases, selectedClass, selectedSubject]);
 
   // Require Login Helper
-  const requireLogin = () => {
-    toast.error("পরীক্ষা দিতে অনুগ্রহ করে আগে লগইন করুন!");
+  const requireLogin = (customMsg?: string, targetUrl?: string) => {
+    toast.error(customMsg || "পরীক্ষা বা পেমেন্ট করতে অনুগ্রহ করে আগে লগইন করুন!");
     const currentUrl =
-      typeof window !== "undefined"
+      targetUrl ||
+      (typeof window !== "undefined"
         ? window.location.pathname + window.location.search
-        : `/quiz/subject?class=${selectedClass}&subject=${encodeURIComponent(selectedSubject)}`;
+        : `/quiz/subject?class=${selectedClass}&subject=${encodeURIComponent(selectedSubject)}`);
     router.push(`/login?callbackUrl=${encodeURIComponent(currentUrl)}`);
   };
 
   // Handle Starting an Exam
   const handleStartExam = (exam: SubjectExamItem) => {
+    const payUrl = `/payment?scope=single_subject&class=${exam.classGrade}&subject=${encodeURIComponent(
+      exam.subject
+    )}&packageName=${encodeURIComponent(
+      exam.title
+    )}&amount=${exam.price || quizPrices.subjectPrice || 50}&returnUrl=${encodeURIComponent(
+      `/quiz/subject?class=${selectedClass}&subject=${encodeURIComponent(selectedSubject)}`
+    )}`;
+
     if (!session?.user) {
-      requireLogin();
+      if (exam.isPaid) {
+        requireLogin("পেমেন্ট সম্পন্ন করতে অনুগ্রহ করে আগে আপনার অ্যাকাউন্টে লগইন করুন!", payUrl);
+      } else {
+        requireLogin();
+      }
       return;
     }
 
@@ -714,13 +727,7 @@ function SubjectDetailsContent() {
       session?.user?.role === "ADMIN";
 
     if (!isUnlocked) {
-      if (isSubjectPaymentPending) {
-        toast("আপনার পেমেন্ট রিকোয়েস্টটি অ্যাডমিন অনুমোদনের অপেক্ষায় রয়েছে।");
-      }
-      setTargetPaidExam(exam);
-      setAccessCodeInput("");
-      setUnlockSuccessMsg("");
-      setPaymentModalOpen(true);
+      router.push(payUrl);
       return;
     }
 
@@ -814,25 +821,20 @@ function SubjectDetailsContent() {
     const isUnlocked = isChapterFree || isSubjectUnlocked;
 
     if (!isUnlocked) {
-      if (isSubjectPaymentPending) {
-        toast("আপনার পেমেন্ট রিকোয়েস্টটি অ্যাডমিন অনুমোদনের অপেক্ষায় রয়েছে।");
+      const payUrl = `/payment?scope=single_subject&class=${selectedClass}&subject=${encodeURIComponent(
+        selectedSubject
+      )}&packageName=${encodeURIComponent(
+        `${toBengaliClass(selectedClass)} শ্রেণি — ${selectedSubject} (পেইড অধ্যায়সমূহ)`
+      )}&amount=${quizPrices.chapterPrice || 30}&returnUrl=${encodeURIComponent(
+        `/quiz/subject?class=${selectedClass}&subject=${encodeURIComponent(selectedSubject)}`
+      )}`;
+
+      if (!session?.user) {
+        requireLogin("পেইড অধ্যায় আনলক করতে অনুগ্রহ করে আগে আপনার অ্যাকাউন্টে লগইন করুন!", payUrl);
+        return;
       }
-      setTargetPaidExam({
-        id: `chapter_${selectedClass}_${selectedSubject}`,
-        title: `${toBengaliClass(selectedClass)} শ্রেণি — ${selectedSubject} (পেইড অধ্যায়সমূহ)`,
-        subtitle:
-          "১ম ও ২য় অধ্যায় ব্যতীত বাকি সকল পেইড অধ্যায় আনলক করতে পেমেন্ট করুন।",
-        classGrade: selectedClass,
-        subject: selectedSubject,
-        durationMinutes: 20,
-        questionCount: chGroup?.totalQuestions || 20,
-        isPaid: true,
-        price: quizPrices.chapterPrice || 30,
-        sourceType: "custom",
-      });
-      setAccessCodeInput("");
-      setUnlockSuccessMsg("");
-      setPaymentModalOpen(true);
+
+      router.push(payUrl);
       return;
     }
 
@@ -2015,22 +2017,20 @@ function SubjectDetailsContent() {
                                 <button
                                   type="button"
                                   onClick={() => {
-                                    setTargetPaidExam({
-                                      id: `chapter_${selectedClass}_${selectedSubject}`,
-                                      title: `${toBengaliClass(selectedClass)} শ্রেণি — ${selectedSubject} (পেইড অধ্যায়সমূহ)`,
-                                      subtitle:
-                                        "১ম ও ২য় অধ্যায় ব্যতীত বাকি সকল পেইড অধ্যায় আনলক করতে পেমেন্ট করুন।",
-                                      classGrade: selectedClass,
-                                      subject: selectedSubject,
-                                      durationMinutes: 20,
-                                      questionCount: ch.totalQuestions,
-                                      isPaid: true,
-                                      price: quizPrices.chapterPrice || 30,
-                                      sourceType: "custom",
-                                    });
-                                    setAccessCodeInput("");
-                                    setUnlockSuccessMsg("");
-                                    setPaymentModalOpen(true);
+                                    const payUrl = `/payment?scope=single_subject&class=${selectedClass}&subject=${encodeURIComponent(
+                                      selectedSubject
+                                    )}&packageName=${encodeURIComponent(
+                                      `${toBengaliClass(selectedClass)} শ্রেণি — ${selectedSubject} (পেইড অধ্যায়সমূহ)`
+                                    )}&amount=${quizPrices.chapterPrice || 30}&returnUrl=${encodeURIComponent(
+                                      `/quiz/subject?class=${selectedClass}&subject=${encodeURIComponent(selectedSubject)}`
+                                    )}`;
+
+                                    if (!session?.user) {
+                                      requireLogin("পেইড অধ্যায় আনলক করতে অনুগ্রহ করে আগে আপনার অ্যাকাউন্টে লগইন করুন!", payUrl);
+                                      return;
+                                    }
+
+                                    router.push(payUrl);
                                   }}
                                   className="px-2.5 py-1.5 rounded-xl text-xs font-black bg-[#C8102E] hover:bg-[#A50D26] text-white transition cursor-pointer flex items-center gap-1 shadow-xs active:scale-95"
                                 >

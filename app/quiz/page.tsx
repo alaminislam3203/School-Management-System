@@ -174,12 +174,13 @@ export default function QuizPage() {
   const { data: session } = useSession();
   const router = useRouter();
 
-  const requireLoginForQuiz = (customMsg?: string) => {
+  const requireLoginForQuiz = (customMsg?: string, targetUrl?: string) => {
     toast.error(
       customMsg ||
-        "কুইজ টেস্ট দিতে অনুগ্রহ করে আগে লগইন করুন (ফ্রি ও পেইড উভয় টেস্টের জন্যই লগইন আবশ্যক)",
+        "পেমেন্ট করতে অনুগ্রহ করে আগে আপনার অ্যাকাউন্টে লগইন করুন!",
     );
-    router.push("/login?callbackUrl=/quiz");
+    const dest = targetUrl || "/quiz";
+    router.push(`/login?callbackUrl=${encodeURIComponent(dest)}`);
   };
 
   // Navigation / Filter States
@@ -730,8 +731,15 @@ export default function QuizPage() {
 
   // Start or open Paid Test — Strictly Requires Login & Purchase Verification
   const handleOpenPaidClassTest = (classGrade: number) => {
+    const payUrl = `/payment?scope=single_class&class=${classGrade}&packageName=${encodeURIComponent(
+      `${toBengaliClass(classGrade)} শ্রেণির প্রিমিয়াম মডেল টেস্ট`
+    )}&amount=${quizPrices.classPrices[classGrade] || 50}&returnUrl=/quiz`;
+
     if (!session?.user) {
-      requireLoginForQuiz();
+      requireLoginForQuiz(
+        "পেমেন্ট সম্পন্ন করতে অনুগ্রহ করে আগে আপনার অ্যাকাউন্টে লগইন করুন!",
+        payUrl
+      );
       return;
     }
     setSelectedClass(classGrade);
@@ -741,30 +749,7 @@ export default function QuizPage() {
     if (isUnlocked) {
       handleStartPaidAfterUnlock(classGrade);
     } else {
-      const pendingReq = userPurchases.find(
-        (p) =>
-          p.status === "PENDING" &&
-          (p.scope === "all_classes" ||
-            (p.scope === "single_class" && p.targetClass === classGrade)),
-      );
-
-      if (pendingReq) {
-        toast(
-          `আপনার পেমেন্ট রিকোয়েস্ট (TrxID: ${pendingReq.trxId}) অ্যাডমিন প্যানেলে অপেক্ষমাণ আছে। অ্যাডমিন অনুমোদন করার সাথে সাথে টেস্টটি চালু হবে।`,
-          { duration: 5000 },
-        );
-      }
-
-      // Open Payment & Access Code Modal
-      setPaymentTargetClass(classGrade);
-      setPaymentPackageName(
-        `${toBengaliClass(classGrade)} শ্রেণির প্রিমিয়াম মডেল টেস্ট`,
-      );
-      setPaymentAmount(quizPrices.classPrices[classGrade] || 50);
-      setAccessCodeInput("");
-      setSenderPhoneInput("");
-      setUnlockSuccessMsg("");
-      setPaymentModalOpen(true);
+      router.push(payUrl);
     }
   };
 
@@ -2170,15 +2155,11 @@ export default function QuizPage() {
                           <button
                             type="button"
                             onClick={() => {
-                              toast(
-                                "আপনার পেমেন্ট রিকোয়েস্ট অ্যাডমিন প্যানেলে অপেক্ষমাণ আছে। অ্যাডমিন অনুমোদন করার সাথে সাথে টেস্টটি চালু হবে।",
-                                { duration: 5000 },
-                              );
-                              setPaymentPackageName(pkg.title);
-                              setPaymentAmount(pkg.price);
-                              setSelectedPackageScope(pkg.unlockScope);
-                              setPaymentTargetClass(selectedClass || 6);
-                              setPaymentModalOpen(true);
+                              const targetCls = selectedClass || 6;
+                              const payUrl = `/payment?scope=${pkg.unlockScope}&packageName=${encodeURIComponent(
+                                pkg.title
+                              )}&amount=${pkg.price}&class=${targetCls}&returnUrl=/quiz`;
+                              router.push(payUrl);
                             }}
                             className="w-full py-3 rounded-2xl font-black text-xs text-center bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 transition cursor-pointer flex items-center justify-center gap-1.5"
                           >
@@ -2192,30 +2173,19 @@ export default function QuizPage() {
                         <button
                           type="button"
                           onClick={() => {
+                            const targetCls = selectedClass || 6;
+                            const payUrl = `/payment?scope=${pkg.unlockScope}&packageName=${encodeURIComponent(
+                              pkg.title
+                            )}&amount=${pkg.price}&class=${targetCls}&returnUrl=/quiz`;
+
                             if (!session?.user) {
                               requireLoginForQuiz(
                                 "প্যাকেজ কিনতে অনুগ্রহ করে আগে আপনার অ্যাকাউন্টে লগইন করুন!",
+                                payUrl
                               );
                               return;
                             }
-                            setPaymentPackageName(pkg.title);
-                            setPaymentAmount(pkg.price);
-                            setSelectedPackageScope(pkg.unlockScope);
-                            const targetCls = selectedClass || 6;
-                            setPaymentTargetClass(targetCls);
-                            try {
-                              const subs = getSubjectsForClassAndGroup(
-                                targetCls,
-                                "all",
-                              );
-                              if (subs.length > 0) {
-                                setPaymentTargetSubject(subs[0].name);
-                              }
-                            } catch {}
-                            setAccessCodeInput("");
-                            setSenderPhoneInput("");
-                            setUnlockSuccessMsg("");
-                            setPaymentModalOpen(true);
+                            router.push(payUrl);
                           }}
                           className={`w-full py-3 rounded-2xl font-black text-xs transition active:scale-98 cursor-pointer ${
                             isPopular

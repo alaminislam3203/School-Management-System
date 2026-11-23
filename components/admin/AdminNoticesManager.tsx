@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   FaBell,
   FaPlus,
@@ -13,13 +13,14 @@ import {
   FaArrowsRotate,
 } from 'react-icons/fa6';
 import toast from 'react-hot-toast';
-import { DEFAULT_NOTICES, CATEGORY_LABELS, NoticeItem } from '@/lib/defaultNotices';
+import { DEFAULT_NOTICES, CATEGORY_LABELS, NoticeItem, formatNoticeDate } from '@/lib/defaultNotices';
 
 export default function AdminNoticesManager() {
   const [notices, setNotices] = useState<NoticeItem[]>(DEFAULT_NOTICES);
   const [loading, setLoading] = useState<boolean>(false);
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const formTopRef = useRef<HTMLDivElement>(null);
 
   const [formData, setFormData] = useState({
     title: '',
@@ -79,16 +80,27 @@ export default function AdminNoticesManager() {
   const handleEditClick = (notice: NoticeItem) => {
     setEditingId(notice.id);
     setFormData({
-      title: notice.title,
-      date: notice.date,
-      category: notice.category,
-      targetClass: notice.targetClass,
+      title: notice.title || '',
+      date: notice.date || formatNoticeDate(notice.date, notice.createdAt),
+      category: notice.category || 'exam',
+      targetClass: notice.targetClass || '৫ম - ১০ম শ্রেণি',
       isPinned: Boolean(notice.isPinned),
-      summary: notice.summary,
-      details: notice.details,
+      summary: notice.summary || notice.content || '',
+      details: notice.details || notice.content || notice.summary || '',
       attachmentUrl: notice.attachmentUrl || '',
     });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Auto scroll up to the notice form at the top
+    setTimeout(() => {
+      if (formTopRef.current) {
+        formTopRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      const adminMain = document.querySelector('.admin-main');
+      if (adminMain) {
+        adminMain.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 50);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -114,6 +126,9 @@ export default function AdminNoticesManager() {
       }
 
       toast.success(editingId ? 'নোটিশ সফলভাবে আপডেট হয়েছে!' : 'নতুন নোটিশ সফলভাবে প্রকাশিত হয়েছে!');
+      if (data.notice) {
+        setNotices((prev) => [data.notice, ...prev.filter((n) => n.id !== data.notice.id)]);
+      }
       resetForm();
       await fetchNotices();
     } catch (err: any) {
@@ -191,7 +206,7 @@ export default function AdminNoticesManager() {
   return (
     <div className="space-y-6">
       {/* Add / Edit Notice Form */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+      <div ref={formTopRef} className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6 scroll-mt-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div className="flex items-center gap-3">
             <span className="w-10 h-10 rounded-xl bg-red-50 text-[#C8102E] flex items-center justify-center text-lg">
@@ -376,20 +391,20 @@ export default function AdminNoticesManager() {
                     </span>
                   )}
                   <span className="text-[11px] font-bold bg-white text-[#0A1E3C] px-2.5 py-0.5 rounded-sm border border-slate-200">
-                    {notice.categoryLabel}
+                    {notice.categoryLabel || 'সাধারণ নোটিশ'}
                   </span>
                   <span className="text-[11px] font-bold bg-red-50 text-[#C8102E] px-2 py-0.5 rounded-sm">
-                    {notice.targetClass}
+                    {notice.targetClass || 'সকল শ্রেণি'}
                   </span>
                   <span className="inline-flex items-center gap-1 text-xs text-slate-500">
-                    <FaCalendarDays className="text-slate-400" /> {notice.date}
+                    <FaCalendarDays className="text-slate-400" /> {notice.date || formatNoticeDate(notice.date, notice.createdAt)}
                   </span>
                 </div>
 
                 <h4 className="text-sm sm:text-base font-bold text-[#0A1E3C]">
                   {notice.title}
                 </h4>
-                <p className="text-xs text-slate-600 line-clamp-2">{notice.summary}</p>
+                <p className="text-xs text-slate-600 line-clamp-2">{notice.summary || notice.content || notice.details}</p>
               </div>
 
               <div className="flex items-center gap-2 shrink-0">

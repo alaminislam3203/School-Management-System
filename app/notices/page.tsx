@@ -14,7 +14,7 @@ import {
   FaArrowRight,
   FaPlus,
 } from 'react-icons/fa6';
-import { DEFAULT_NOTICES, NoticeItem } from '@/lib/defaultNotices';
+import { DEFAULT_NOTICES, NoticeItem, formatNoticeDate } from '@/lib/defaultNotices';
 
 export default function NoticesPage() {
   const { data: session } = useSession();
@@ -169,13 +169,13 @@ export default function NoticesPage() {
                     </span>
                   )}
                   <span className="text-[11px] font-bold bg-slate-100 text-[#0A1E3C] px-2.5 py-0.5 rounded-sm border border-slate-200">
-                    {notice.categoryLabel}
+                    {notice.categoryLabel || 'সাধারণ নোটিশ'}
                   </span>
                   <span className="text-[11px] font-bold bg-red-50 text-[#C8102E] px-2.5 py-0.5 rounded-sm border border-red-100">
-                    {notice.targetClass}
+                    {notice.targetClass || 'সকল শ্রেণি'}
                   </span>
                   <span className="inline-flex items-center gap-1 text-xs text-slate-500 font-medium">
-                    <FaCalendarDays className="text-slate-400" /> {notice.date}
+                    <FaCalendarDays className="text-slate-400" /> {notice.date || formatNoticeDate(notice.date, notice.createdAt)}
                   </span>
                 </div>
 
@@ -186,8 +186,8 @@ export default function NoticesPage() {
                   {notice.title}
                 </h2>
 
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  {notice.summary}
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-2">
+                  {notice.summary || notice.content || notice.details}
                 </p>
               </div>
 
@@ -195,7 +195,7 @@ export default function NoticesPage() {
                 <button
                   type="button"
                   onClick={() => setActiveNotice(notice)}
-                  className="inline-flex items-center gap-1.5 bg-[#0A1E3C] hover:bg-[#C8102E] text-white text-xs font-bold px-4 py-2.5 rounded-sm transition shadow-xs"
+                  className="inline-flex items-center gap-1.5 bg-[#0A1E3C] hover:bg-[#C8102E] text-white text-xs font-bold px-4 py-2.5 rounded-sm transition shadow-xs cursor-pointer"
                 >
                   <FaEye className="w-3.5 h-3.5" />
                   <span>বিস্তারিত দেখুন</span>
@@ -220,10 +220,10 @@ export default function NoticesPage() {
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
                   <span className="text-[11px] font-bold bg-[#C8102E] text-white px-2.5 py-0.5 rounded-sm">
-                    {activeNotice.categoryLabel}
+                    {activeNotice.categoryLabel || 'সাধারণ নোটিশ'}
                   </span>
                   <span className="text-xs text-slate-500 font-semibold">
-                    প্রকাশের তারিখ: {activeNotice.date}
+                    প্রকাশের তারিখ: {activeNotice.date || formatNoticeDate(activeNotice.date, activeNotice.createdAt)}
                   </span>
                 </div>
                 <h3 className="text-lg sm:text-xl font-bold text-[#0A1E3C]">
@@ -234,14 +234,14 @@ export default function NoticesPage() {
               <button
                 type="button"
                 onClick={() => setActiveNotice(null)}
-                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-red-50 text-slate-500 hover:text-[#C8102E] flex items-center justify-center transition shrink-0"
+                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-red-50 text-slate-500 hover:text-[#C8102E] flex items-center justify-center transition shrink-0 cursor-pointer"
               >
                 <FaXmark className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="bg-slate-50 p-4 rounded-xl border border-slate-200/80 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-3">
-              <p>{activeNotice.details}</p>
+            <div className="bg-slate-50 p-4 rounded-xl border border-slate-200/80 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-3 whitespace-pre-wrap">
+              <p>{activeNotice.details || activeNotice.content || activeNotice.summary}</p>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">

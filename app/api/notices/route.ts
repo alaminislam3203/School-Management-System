@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
-import { DEFAULT_NOTICES, CATEGORY_LABELS, NoticeItem } from '@/lib/defaultNotices';
+import { DEFAULT_NOTICES, CATEGORY_LABELS, NoticeItem, formatNoticeDate } from '@/lib/defaultNotices';
 import fs from 'fs';
 import path from 'path';
 
@@ -10,17 +10,47 @@ export const dynamic = 'force-dynamic';
 
 const LOCAL_FILE_PATH = path.join(process.cwd(), 'data', 'notices.json');
 
+function normalizeNotice(item: any): NoticeItem {
+  const content = item.content || item.details || item.summary || '';
+  const details = item.details || item.content || item.summary || '';
+  const summary = item.summary || (content.length > 160 ? content.slice(0, 160) + '...' : content);
+  const date = item.date || formatNoticeDate(undefined, item.createdAt);
+  const category = (item.category || 'general') as NoticeItem['category'];
+  const categoryLabel = item.categoryLabel || CATEGORY_LABELS[category] || 'হ্যান্ডনোট ও সাধারণ';
+  const targetClass = item.targetClass || 'সকল শ্রেণি';
+  const isPinned = Boolean(item.isPinned);
+  const attachmentUrl = item.attachmentUrl || '';
+  const createdAt = item.createdAt ? new Date(item.createdAt).toISOString() : new Date().toISOString();
+  const updatedAt = item.updatedAt ? new Date(item.updatedAt).toISOString() : createdAt;
+
+  return {
+    id: item.id || `notice-${Date.now()}`,
+    title: item.title || 'নোটিশ',
+    date,
+    category,
+    categoryLabel,
+    targetClass,
+    isPinned,
+    summary,
+    details,
+    content: details,
+    attachmentUrl,
+    createdAt,
+    updatedAt,
+  };
+}
+
 function readLocalNotices(): NoticeItem[] {
   try {
     if (fs.existsSync(LOCAL_FILE_PATH)) {
       const raw = fs.readFileSync(LOCAL_FILE_PATH, 'utf-8');
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed) && parsed.length > 0) {
-        return parsed;
+        return parsed.map(normalizeNotice);
       }
     }
   } catch {}
-  return DEFAULT_NOTICES;
+  return DEFAULT_NOTICES.map(normalizeNotice);
 }
 
 function writeLocalNotices(notices: NoticeItem[]) {
@@ -39,30 +69,53 @@ async function ensureNoticeTableAndSeed(): Promise<NoticeItem[]> {
       CREATE TABLE IF NOT EXISTS "Notice" (
         "id" TEXT PRIMARY KEY,
         "title" TEXT NOT NULL,
-        "date" TEXT NOT NULL,
+        "content" TEXT,
+        "date" TEXT,
         "category" TEXT NOT NULL DEFAULT 'general',
         "categoryLabel" TEXT NOT NULL DEFAULT 'হ্যান্ডনোট ও সাধারণ',
         "targetClass" TEXT NOT NULL DEFAULT 'সকল শ্রেণি',
         "isPinned" BOOLEAN NOT NULL DEFAULT false,
-        "summary" TEXT NOT NULL,
-        "details" TEXT NOT NULL,
+        "summary" TEXT,
+        "details" TEXT,
         "attachmentUrl" TEXT DEFAULT '',
-        "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
+        "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
       );
     `);
 
-    const existing: any[] = await prisma.$queryRawUnsafe(
-      `SELECT * FROM "Notice" ORDER BY "isPinned" DESC, "createdAt" DESC`
-    );
+    // Ensure columns exist on legacy tables
+    await prisma.$executeRawUnsafe(`
+      ALTER TABLE "Notice" 
+      ADD COLUMN IF NOT EXISTS "content" TEXT,
+      ADD COLUMN IF NOT EXISTS "date" TEXT,
+      ADD COLUMN IF NOT EXISTS "categoryLabel" TEXT,
+      ADD COLUMN IF NOT EXISTS "targetClass" TEXT DEFAULT 'সকল শ্রেণি',
+      ADD COLUMN IF NOT EXISTS "summary" TEXT,
+      ADD COLUMN IF NOT EXISTS "details" TEXT,
+      ADD COLUMN IF NOT EXISTS "attachmentUrl" TEXT DEFAULT '',
+      ADD COLUMN IF NOT EXISTS "updatedAt" TIMESTAMP(3) DEFAULT CURRENT_TIMESTAMP
+    `);
+
+    let existing: any[] = [];
+    try {
+      existing = await prisma.$queryRawUnsafe(
+        `SELECT * FROM "Notice" ORDER BY "updatedAt" DESC, "createdAt" DESC`
+      );
+    } catch {
+      existing = await prisma.$queryRawUnsafe(
+        `SELECT * FROM "Notice" ORDER BY "createdAt" DESC`
+      );
+    }
 
     if (!existing || existing.length === 0) {
       for (const item of DEFAULT_NOTICES) {
         await prisma.$executeRawUnsafe(
-          `INSERT INTO "Notice" ("id", "title", "date", "category", "categoryLabel", "targetClass", "isPinned", "summary", "details", "attachmentUrl", "createdAt")
-           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+          `INSERT INTO "Notice" ("id", "title", "content", "date", "category", "categoryLabel", "targetClass", "isPinned", "summary", "details", "attachmentUrl", "createdAt", "updatedAt")
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
            ON CONFLICT ("id") DO NOTHING`,
           item.id,
           item.title,
+          item.details || item.summary,
           item.date,
           item.category,
           item.categoryLabel,
@@ -71,19 +124,22 @@ async function ensureNoticeTableAndSeed(): Promise<NoticeItem[]> {
           item.summary,
           item.details,
           item.attachmentUrl || '',
+          new Date(item.createdAt || Date.now()),
           new Date(item.createdAt || Date.now())
         );
       }
 
       const seeded: any[] = await prisma.$queryRawUnsafe(
-        `SELECT * FROM "Notice" ORDER BY "isPinned" DESC, "createdAt" DESC`
+        `SELECT * FROM "Notice" ORDER BY "updatedAt" DESC, "createdAt" DESC`
       );
-      writeLocalNotices(seeded);
-      return seeded;
+      const normalized = seeded.map(normalizeNotice);
+      writeLocalNotices(normalized);
+      return normalized;
     }
 
-    writeLocalNotices(existing);
-    return existing;
+    const normalized = existing.map(normalizeNotice);
+    writeLocalNotices(normalized);
+    return normalized;
   } catch {
     return readLocalNotices();
   }
@@ -146,17 +202,20 @@ export async function POST(req: Request) {
       isPinned: Boolean(isPinned),
       summary: summary.trim(),
       details: fullDetails,
+      content: fullDetails,
       attachmentUrl: attachmentUrl?.trim() || '',
       createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
     };
 
     try {
       await ensureNoticeTableAndSeed();
       await prisma.$executeRawUnsafe(
-        `INSERT INTO "Notice" ("id", "title", "date", "category", "categoryLabel", "targetClass", "isPinned", "summary", "details", "attachmentUrl", "createdAt")
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
+        `INSERT INTO "Notice" ("id", "title", "content", "date", "category", "categoryLabel", "targetClass", "isPinned", "summary", "details", "attachmentUrl", "createdAt", "updatedAt")
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)`,
         newNotice.id,
         newNotice.title,
+        newNotice.details,
         newNotice.date,
         newNotice.category,
         newNotice.categoryLabel,
@@ -165,11 +224,12 @@ export async function POST(req: Request) {
         newNotice.summary,
         newNotice.details,
         newNotice.attachmentUrl || '',
+        new Date(),
         new Date()
       );
     } catch {}
 
-    const current = readLocalNotices();
+    const current = readLocalNotices().filter((item) => item.id !== newNotice.id);
     writeLocalNotices([newNotice, ...current]);
 
     return NextResponse.json({ message: 'নোটিশ সফলভাবে প্রকাশিত হয়েছে!', notice: newNotice });
@@ -205,65 +265,64 @@ export async function PATCH(req: Request) {
       ? CATEGORY_LABELS[category as NoticeItem['category']] || 'হ্যান্ডনোট ও সাধারণ'
       : undefined;
 
+    const current = readLocalNotices();
+    const existingIndex = current.findIndex((item) => item.id === id);
+    const existing = existingIndex !== -1 ? current[existingIndex] : null;
+
+    const nextTitle = title !== undefined ? title.trim() : (existing?.title || '');
+    const nextDate = date !== undefined ? date.trim() : (existing?.date || formatNoticeDate());
+    const nextCategory = category !== undefined ? category : (existing?.category || 'general');
+    const nextCategoryLabel = categoryLabel || existing?.categoryLabel || CATEGORY_LABELS[nextCategory as NoticeItem['category']];
+    const nextTargetClass = targetClass !== undefined ? targetClass.trim() : (existing?.targetClass || 'সকল শ্রেণি');
+    const nextIsPinned = isPinned !== undefined ? Boolean(isPinned) : Boolean(existing?.isPinned);
+    const nextSummary = summary !== undefined ? summary.trim() : (existing?.summary || '');
+    const nextDetails = details !== undefined ? details.trim() : (existing?.details || nextSummary);
+    const nextAttachmentUrl = attachmentUrl !== undefined ? attachmentUrl.trim() : (existing?.attachmentUrl || '');
+    const nowIso = new Date().toISOString();
+
+    const updatedNotice: NoticeItem = {
+      id,
+      title: nextTitle,
+      date: nextDate,
+      category: nextCategory as NoticeItem['category'],
+      categoryLabel: nextCategoryLabel,
+      targetClass: nextTargetClass,
+      isPinned: nextIsPinned,
+      summary: nextSummary,
+      details: nextDetails,
+      content: nextDetails,
+      attachmentUrl: nextAttachmentUrl,
+      createdAt: existing?.createdAt || nowIso,
+      updatedAt: nowIso,
+    };
+
     try {
       await ensureNoticeTableAndSeed();
-      const rows: any[] = await prisma.$queryRawUnsafe(
-        `SELECT * FROM "Notice" WHERE "id" = $1 LIMIT 1`,
+      await prisma.$executeRawUnsafe(
+        `UPDATE "Notice"
+         SET "title" = $1, "date" = $2, "category" = $3, "categoryLabel" = $4,
+             "targetClass" = $5, "isPinned" = $6, "summary" = $7, "details" = $8, 
+             "content" = $8, "attachmentUrl" = $9, "updatedAt" = $10
+         WHERE "id" = $11`,
+        nextTitle,
+        nextDate,
+        nextCategory,
+        nextCategoryLabel,
+        nextTargetClass,
+        nextIsPinned,
+        nextSummary,
+        nextDetails,
+        nextAttachmentUrl,
+        new Date(),
         id
       );
-
-      if (rows && rows.length > 0) {
-        const existing = rows[0];
-        const nextTitle = title !== undefined ? title.trim() : existing.title;
-        const nextDate = date !== undefined ? date.trim() : existing.date;
-        const nextCategory = category !== undefined ? category : existing.category;
-        const nextCategoryLabel = categoryLabel || existing.categoryLabel;
-        const nextTargetClass =
-          targetClass !== undefined ? targetClass.trim() : existing.targetClass;
-        const nextIsPinned =
-          isPinned !== undefined ? Boolean(isPinned) : Boolean(existing.isPinned);
-        const nextSummary = summary !== undefined ? summary.trim() : existing.summary;
-        const nextDetails = details !== undefined ? details.trim() : existing.details;
-        const nextAttachmentUrl =
-          attachmentUrl !== undefined ? attachmentUrl.trim() : existing.attachmentUrl;
-
-        await prisma.$executeRawUnsafe(
-          `UPDATE "Notice"
-           SET "title" = $1, "date" = $2, "category" = $3, "categoryLabel" = $4,
-               "targetClass" = $5, "isPinned" = $6, "summary" = $7, "details" = $8, "attachmentUrl" = $9
-           WHERE "id" = $10`,
-          nextTitle,
-          nextDate,
-          nextCategory,
-          nextCategoryLabel,
-          nextTargetClass,
-          nextIsPinned,
-          nextSummary,
-          nextDetails,
-          nextAttachmentUrl,
-          id
-        );
-      }
     } catch {}
 
-    const current = readLocalNotices().map((item) =>
-      item.id === id
-        ? {
-            ...item,
-            ...(title !== undefined ? { title: title.trim() } : {}),
-            ...(date !== undefined ? { date: date.trim() } : {}),
-            ...(category !== undefined ? { category, categoryLabel: categoryLabel || item.categoryLabel } : {}),
-            ...(targetClass !== undefined ? { targetClass: targetClass.trim() } : {}),
-            ...(isPinned !== undefined ? { isPinned: Boolean(isPinned) } : {}),
-            ...(summary !== undefined ? { summary: summary.trim() } : {}),
-            ...(details !== undefined ? { details: details.trim() } : {}),
-            ...(attachmentUrl !== undefined ? { attachmentUrl: attachmentUrl.trim() } : {}),
-          }
-        : item
-    );
-    writeLocalNotices(current);
+    // Place the updated notice at the 1st position (top)!
+    const others = current.filter((item) => item.id !== id);
+    writeLocalNotices([updatedNotice, ...others]);
 
-    return NextResponse.json({ message: 'নোটিশ আপডেট হয়েছে!' });
+    return NextResponse.json({ message: 'নোটিশ আপডেট হয়েছে!', notice: updatedNotice });
   } catch (error: any) {
     return NextResponse.json({ error: error.message || 'নোটিশ আপডেট ব্যর্থ হয়েছে' }, { status: 500 });
   }

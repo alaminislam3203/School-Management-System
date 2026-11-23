@@ -35,7 +35,7 @@ export default function PdfsPage() {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
       const cls = params.get('classGrade') || params.get('class');
-      if (cls && ['4', '5', '6', '7', '8', '9', '10', '11', '12'].includes(cls)) {
+      if (cls && ['4', '5', '6', '7', '8', '9', '10', '11', '12', '9-10', '11-12'].includes(cls)) {
         setSelectedClass(cls);
         setTimeout(() => {
           const el = document.getElementById('pdfs-filter-section');
@@ -194,7 +194,13 @@ export default function PdfsPage() {
   };
 
   const filteredPdfs = pdfs.filter((p) => {
-    const matchesClass = selectedClass === 'all' || p.classGrade.toString() === selectedClass;
+    const matchesClass =
+      selectedClass === 'all' ||
+      (selectedClass === '9-10'
+        ? p.classGrade === 9 || p.classGrade === 10
+        : selectedClass === '11-12'
+        ? p.classGrade === 11 || p.classGrade === 12
+        : p.classGrade.toString() === selectedClass);
     const matchesSearch =
       searchQuery === '' ||
       p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -307,19 +313,42 @@ export default function PdfsPage() {
             >
               সকল শ্রেণি ({pdfs.length})
             </button>
-            {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((cls) => (
-              <button
-                key={cls}
-                onClick={() => setSelectedClass(cls.toString())}
-                className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap ${
-                  selectedClass === cls.toString()
-                    ? 'bg-gradient-to-r from-[#0A1E3C] to-[#C8102E] text-white shadow-md'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                {toBengaliClass(cls)} শ্রেণি
-              </button>
-            ))}
+            {[
+              { key: '4', label: '৪র্থ শ্রেণি', badge: null },
+              { key: '5', label: '৫ম শ্রেণি', badge: null },
+              { key: '6', label: '৬ষ্ঠ শ্রেণি', badge: null },
+              { key: '7', label: '৭ম শ্রেণি', badge: null },
+              { key: '8', label: '৮ম শ্রেণি', badge: null },
+              { key: '9-10', label: '৯ম-১০ম শ্রেণি', badge: 'SSC' },
+              { key: '11-12', label: 'একাদশ-দ্বাদশ', badge: 'HSC' },
+            ].map((tab) => {
+              const isSelected =
+                selectedClass === tab.key ||
+                (tab.key === '9-10' && (selectedClass === '9' || selectedClass === '10')) ||
+                (tab.key === '11-12' && (selectedClass === '11' || selectedClass === '12'));
+              return (
+                <button
+                  key={tab.key}
+                  onClick={() => setSelectedClass(tab.key)}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap flex items-center gap-1 ${
+                    isSelected
+                      ? 'bg-gradient-to-r from-[#0A1E3C] to-[#C8102E] text-white shadow-md'
+                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  {tab.badge && (
+                    <span
+                      className={`text-[9px] font-black px-1 py-0.2 rounded ${
+                        isSelected ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'
+                      }`}
+                    >
+                      {tab.badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
 
           {/* Search Box */}

@@ -237,6 +237,16 @@ function SubjectCoverCard({
   );
 }
 
+const QUIZ_CLASS_TABS = [
+  { key: 4, grades: [4], label: "৪র্থ শ্রেণি", badge: null },
+  { key: 5, grades: [5], label: "৫ম শ্রেণি", badge: null },
+  { key: 6, grades: [6], label: "৬ষ্ঠ শ্রেণি", badge: null },
+  { key: 7, grades: [7], label: "৭ম শ্রেণি", badge: null },
+  { key: 8, grades: [8], label: "৮ম শ্রেণি", badge: null },
+  { key: 10, grades: [9, 10], label: "৯ম-১০ম শ্রেণি", badge: "SSC" },
+  { key: 12, grades: [11, 12], label: "একাদশ-দ্বাদশ", badge: "HSC" },
+];
+
 export default function QuizPage() {
   const { data: session } = useSession();
   const router = useRouter();
@@ -1454,32 +1464,46 @@ export default function QuizPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-9 gap-2 sm:gap-3 max-w-7xl mx-auto">
-          {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((cls) => {
-            const isSelected = selectedClass === cls;
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 sm:gap-3 max-w-7xl mx-auto">
+          {QUIZ_CLASS_TABS.map((tab) => {
+            const isSelected =
+              selectedClass !== null && tab.grades.includes(selectedClass);
             return (
               <button
-                key={cls}
+                key={tab.key}
                 type="button"
-                onClick={() => setSelectedClass(cls)}
+                onClick={() => setSelectedClass(tab.key)}
                 className={`p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border text-center transition-all duration-200 group relative overflow-hidden cursor-pointer ${
                   isSelected
                     ? "bg-gradient-to-tr from-[#9B0D23] via-[#C8102E] to-[#E5254A] text-white border-transparent shadow-lg shadow-red-600/25 scale-102"
                     : "bg-white hover:bg-red-50/40 text-slate-700 border-slate-200 hover:border-red-200 shadow-xs"
                 }`}
               >
+                {tab.badge && (
+                  <span
+                    className={`absolute top-1.5 right-1.5 text-[9px] font-black px-1.5 py-0.5 rounded-md ${
+                      isSelected
+                        ? "bg-white/20 text-white"
+                        : tab.badge === "SSC"
+                        ? "bg-amber-100 text-amber-800 border border-amber-200"
+                        : "bg-red-100 text-[#C8102E] border border-red-200"
+                    }`}
+                  >
+                    {tab.badge}
+                  </span>
+                )}
                 <div className="text-xl sm:text-2xl mb-0.5 sm:mb-1 flex justify-center">
                   <FaGraduationCap
                     className={`w-6 h-6 ${isSelected ? "text-amber-300" : "text-slate-600 group-hover:text-[#C8102E]"}`}
                   />
                 </div>
                 <div className="font-black text-xs sm:text-base">
-                  {toBengaliClass(cls)} শ্রেণি
+                  {tab.label}
                 </div>
                 <div
                   className={`text-[10px] mt-0.5 ${isSelected ? "text-red-100" : "text-slate-400"}`}
                 >
-                  Model Test
+                  মডেল টেস্ট
                 </div>
               </button>
             );
@@ -1941,7 +1965,11 @@ export default function QuizPage() {
           <div>
             <h2 className="text-xl sm:text-2xl font-black text-[#0A1E3C]">
               {selectedClass
-                ? `${toBengaliClass(selectedClass)} শ্রেণির বিষয় নির্বাচন করুন`
+                ? selectedClass === 9 || selectedClass === 10
+                  ? "৯ম-১০ম (SSC) শ্রেণির বিষয় নির্বাচন করুন"
+                  : selectedClass === 11 || selectedClass === 12
+                  ? "একাদশ-দ্বাদশ (HSC) শ্রেণির বিষয় নির্বাচন করুন"
+                  : `${toBengaliClass(selectedClass)} শ্রেণির বিষয় নির্বাচন করুন`
                 : "বিষয়ভিত্তিক মডেল টেস্ট"}
             </h2>
             <p className="text-xs text-slate-500 font-medium">
@@ -1955,18 +1983,29 @@ export default function QuizPage() {
 
           {/* Quick Class Switcher */}
           <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl self-start sm:self-auto flex-wrap">
-            {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((cls) => (
+            {QUIZ_CLASS_TABS.map((tab) => (
               <button
-                key={cls}
+                key={tab.key}
                 type="button"
-                onClick={() => setSelectedClass(cls)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-black transition ${
-                  selectedClass === cls
+                onClick={() => setSelectedClass(tab.key)}
+                className={`px-2.5 py-1 rounded-lg text-xs font-black transition flex items-center gap-1 ${
+                  selectedClass !== null && tab.grades.includes(selectedClass)
                     ? "bg-[#C8102E] text-white shadow-xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
-                {toBengaliClass(cls)}
+                <span>{tab.label.replace(" শ্রেণি", "")}</span>
+                {tab.badge && (
+                  <span
+                    className={`text-[9px] font-extrabold px-1 rounded ${
+                      selectedClass !== null && tab.grades.includes(selectedClass)
+                        ? "bg-white/20 text-white"
+                        : "bg-slate-200 text-slate-700"
+                    }`}
+                  >
+                    {tab.badge}
+                  </span>
+                )}
               </button>
             ))}
           </div>

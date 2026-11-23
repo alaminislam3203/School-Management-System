@@ -1890,13 +1890,25 @@ export const DEFAULT_QUIZ_COVERS: QuizCovers = {
 export function getStoredQuizCovers(): QuizCovers {
   if (typeof window === 'undefined') return DEFAULT_QUIZ_COVERS;
   try {
-    const raw = localStorage.getItem('sn_quiz_covers_v1');
+    const raw = localStorage.getItem('sn_quiz_covers_v2') || localStorage.getItem('sn_quiz_covers_v1');
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object') {
+        const rawSubs = parsed.subjects || {};
+        const sanitizedSubs: Record<string, string> = { ...DEFAULT_QUIZ_COVERS.subjects };
+        // Only keep class-prefixed keys or non-photo SVG keys
+        for (const [k, v] of Object.entries(rawSubs)) {
+          if (typeof v === 'string') {
+            const isPrefixed = /^\d+_/.test(k);
+            const isSvgOrLocal = v.startsWith('/books/') || (!v.startsWith('http') && !v.startsWith('data:'));
+            if (isPrefixed || isSvgOrLocal) {
+              sanitizedSubs[k] = v;
+            }
+          }
+        }
         return {
           classes: parsed.classes || {},
-          subjects: parsed.subjects || {},
+          subjects: sanitizedSubs,
         };
       }
     }
@@ -1907,7 +1919,7 @@ export function getStoredQuizCovers(): QuizCovers {
 export function saveStoredQuizCovers(covers: QuizCovers): void {
   if (typeof window === 'undefined') return;
   try {
-    localStorage.setItem('sn_quiz_covers_v1', JSON.stringify(covers));
+    localStorage.setItem('sn_quiz_covers_v2', JSON.stringify(covers));
   } catch {}
 }
 

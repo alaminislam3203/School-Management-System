@@ -21,6 +21,9 @@ build/
 # misc
 .DS_Store
 *.pem
+diff_output.txt
+merxodevsolutions/
+merxodevsolutions
 
 # debug
 npm-debug.log*

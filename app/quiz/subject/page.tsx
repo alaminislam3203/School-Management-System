@@ -469,11 +469,15 @@ function SubjectDetailsContent() {
         const mergedSubjects = { ...(baseCovers.subjects || {}) };
         if (subjectsRes?.subjects && Array.isArray(subjectsRes.subjects)) {
           subjectsRes.subjects.forEach((s: any) => {
-            if (s.coverImage) {
+            if (s.coverImage && s.classGrade) {
+              const classPrefix = `${s.classGrade}_`;
               const allAliases = generateSubjectAliases(s.classGrade, s.subjectName, s.bookTitle);
               allAliases.forEach((aliasKey) => {
-                mergedSubjects[aliasKey] = s.coverImage;
+                const scopedKey = aliasKey.startsWith(classPrefix) ? aliasKey : `${classPrefix}${aliasKey}`;
+                mergedSubjects[scopedKey] = s.coverImage;
               });
+              mergedSubjects[`${classPrefix}${s.subjectName}`] = s.coverImage;
+              mergedSubjects[`${classPrefix}${s.subjectName.split(' (')[0].trim()}`] = s.coverImage;
             }
           });
         }

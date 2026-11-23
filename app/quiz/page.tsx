@@ -459,11 +459,17 @@ export default function QuizPage() {
           setQuizCovers((prev) => {
             const nextSubjects = { ...(prev?.subjects || {}) };
             data.subjects.forEach((s: any) => {
-              if (s.coverImage) {
+              if (s.coverImage && s.classGrade) {
+                const classPrefix = `${s.classGrade}_`;
                 const allAliases = generateSubjectAliases(s.classGrade, s.subjectName, s.bookTitle);
                 allAliases.forEach((aliasKey) => {
-                  nextSubjects[aliasKey] = s.coverImage;
+                  // STRICT: Only save with class grade prefix to guarantee zero cross-class bleeding
+                  const scopedKey = aliasKey.startsWith(classPrefix) ? aliasKey : `${classPrefix}${aliasKey}`;
+                  nextSubjects[scopedKey] = s.coverImage;
                 });
+                // Also add direct (classGrade, subjectName) keys
+                nextSubjects[`${classPrefix}${s.subjectName}`] = s.coverImage;
+                nextSubjects[`${classPrefix}${s.subjectName.split(' (')[0].trim()}`] = s.coverImage;
               }
             });
             return {

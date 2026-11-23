@@ -108,15 +108,23 @@ export async function getQuizCoversFromDb(): Promise<QuizCovers> {
   // 1. Always read from Database first
   const dbData = await getDbSetting<QuizCovers | null>('quiz_covers', null);
   if (dbData && typeof dbData === 'object') {
-    const hasCovers =
-      (dbData.classes && Object.keys(dbData.classes).length > 0) ||
-      (dbData.subjects && Object.keys(dbData.subjects).length > 0);
-    if (hasCovers) {
-      return {
-        classes: dbData.classes || {},
-        subjects: dbData.subjects || {},
-      };
+    const rawSubs = dbData.subjects || {};
+    const sanitizedSubs: Record<string, string> = { ...DEFAULT_QUIZ_COVERS.subjects };
+    // Only keep class-prefixed keys or non-photo SVG keys to prevent cross-class contamination
+    for (const [k, v] of Object.entries(rawSubs)) {
+      if (typeof v === 'string') {
+        const isPrefixed = /^\d+_/.test(k);
+        const isSvgOrLocal = v.startsWith('/books/') || (!v.startsWith('http') && !v.startsWith('data:'));
+        if (isPrefixed || isSvgOrLocal) {
+          sanitizedSubs[k] = v;
+        }
+      }
     }
+
+    return {
+      classes: dbData.classes || {},
+      subjects: sanitizedSubs,
+    };
   }
 
   // 2. Fallback to read-only seed file ONLY on first fresh deployment

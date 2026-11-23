@@ -255,11 +255,16 @@ export function generateSubjectAliases(
     aliasesSet.add('Home Science');
   }
 
-  // Build full list with both class-prefixed and non-class-prefixed keys
+  // Build full list strictly with class-prefixed keys first, then plain subject aliases for fallback
   const results: string[] = [];
   Array.from(aliasesSet).forEach((alias) => {
     if (alias) {
       results.push(`${c}_${alias}`);
+    }
+  });
+  // Also append raw aliases (used ONLY for neutral SVG icons, never for cross-class photos)
+  Array.from(aliasesSet).forEach((alias) => {
+    if (alias) {
       results.push(alias);
     }
   });
@@ -283,11 +288,10 @@ export function isRealUploadedCover(url?: string): boolean {
 
 /**
  * Resolves the best cover image for a given class and subject from the covers dictionary.
- * Priority:
- * 1. Class-specific uploaded photo (`${classGrade}_<alias>` with real Cloudinary/HTTP URL)
- * 2. Generic uploaded photo (`<alias>` with real Cloudinary/HTTP URL)
- * 3. Class-specific fallback (any URL)
- * 4. Generic fallback (SVG, etc.)
+ * STRICT CLASS ISOLATION RULES:
+ * 1. Only a cover with key matching `${classGrade}_<alias>` can provide a real uploaded textbook image.
+ * 2. Cross-class borrowing (e.g., class 7 taking class 4 math cover) is strictly prohibited.
+ * 3. If no uploaded book cover exists for this class, fallback to neutral SVG icon or empty string.
  */
 export function resolveSubjectCover(
   coversMap: Record<string, string> | undefined | null,
@@ -310,34 +314,18 @@ export function resolveSubjectCover(
     }
   }
 
-  // Phase 1.5: Look for an uploaded REAL image in paired class (9 <-> 10, 11 <-> 12)
-  const numGrade = Number(c);
-  const pairedGrade =
-    numGrade === 9 ? 10 : numGrade === 10 ? 9 : numGrade === 11 ? 12 : numGrade === 12 ? 11 : null;
-  if (pairedGrade) {
-    const pairedPrefix = `${pairedGrade}_`;
-    for (const alias of aliases) {
-      if (!alias.startsWith(`${c}_`)) {
-        const pairedKey = `${pairedPrefix}${alias}`;
-        const cover = coversMap[pairedKey];
-        if (isRealUploadedCover(cover)) {
-          return cover;
-        }
-      }
-    }
+  // Phase 2: Check for direct (classGrade, subjectName) variations with class prefix
+  const directKey = `${c}_${subjectName.trim()}`;
+  if (isRealUploadedCover(coversMap[directKey])) {
+    return coversMap[directKey];
+  }
+  const cleanSubject = subjectName.split(' (')[0].trim();
+  const cleanKey = `${c}_${cleanSubject}`;
+  if (isRealUploadedCover(coversMap[cleanKey])) {
+    return coversMap[cleanKey];
   }
 
-  // Phase 2: Look for an uploaded REAL image with generic key (without `${c}_`)
-  for (const alias of aliases) {
-    if (!alias.startsWith(`${c}_`)) {
-      const cover = coversMap[alias];
-      if (isRealUploadedCover(cover)) {
-        return cover;
-      }
-    }
-  }
-
-  // Phase 3: Any class-specific match (even if SVG or relative path)
+  // Phase 3: Class-specific fallback (e.g., class-specific SVG or placeholder)
   for (const alias of aliases) {
     if (alias.startsWith(`${c}_`)) {
       const cover = coversMap[alias];
@@ -347,28 +335,22 @@ export function resolveSubjectCover(
     }
   }
 
-  // Phase 3.5: Any paired class match (even if SVG or relative path)
-  if (pairedGrade) {
-    const pairedPrefix = `${pairedGrade}_`;
-    for (const alias of aliases) {
-      if (!alias.startsWith(`${c}_`)) {
-        const pairedKey = `${pairedPrefix}${alias}`;
-        const cover = coversMap[pairedKey];
-        if (cover) {
-          return cover;
-        }
+  // Phase 4: Neutral default SVG placeholder ONLY (must NOT be a real uploaded photo from another class!)
+  for (const alias of aliases) {
+    if (!alias.startsWith(`${c}_`)) {
+      const cover = coversMap[alias];
+      // Only return if it is an SVG placeholder, NEVER a real Cloudinary image of another class!
+      if (cover && !isRealUploadedCover(cover)) {
+        return cover;
       }
     }
   }
 
-  // Phase 4: Any generic match
-  for (const alias of aliases) {
-    const cover = coversMap[alias];
-    if (cover) {
-      return cover;
-    }
+  // Fallback to default neutral SVG if present
+  const defaultRaw = coversMap[cleanSubject] || coversMap[subjectName];
+  if (defaultRaw && !isRealUploadedCover(defaultRaw)) {
+    return defaultRaw;
   }
 
-  // Phase 5: Ultimate fallback
-  return coversMap[subjectName] || coversMap[subjectName.split(' (')[0].trim()] || '';
+  return '';
 }

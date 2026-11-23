@@ -279,8 +279,7 @@ export function generateSubjectAliases(
 export function isRealUploadedCover(url?: string): boolean {
   if (!url || typeof url !== 'string') return false;
   const trimmed = url.trim();
-  if (trimmed.startsWith('/books/')) return false; // generic SVG placeholder
-  if (trimmed.includes('/shikkha_nova/subject_covers/')) return false; // filter out dead mock batch
+  if (trimmed.startsWith('/books/')) return false;
   if (trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('data:image/')) {
     return true;
   }
@@ -352,31 +351,14 @@ export function resolveSubjectCover(
     return coversMap[cleanKey];
   }
 
-  // Phase 3: Class-specific fallback (e.g., class-specific SVG or placeholder)
+  // Phase 3: Class-specific cover
   for (const alias of aliases) {
     if (alias.startsWith(`${c}_`)) {
       const cover = coversMap[alias];
-      if (cover) {
+      if (isRealUploadedCover(cover)) {
         return cover;
       }
     }
-  }
-
-  // Phase 4: Neutral default SVG placeholder ONLY (must NOT be a real uploaded photo from another class!)
-  for (const alias of aliases) {
-    if (!alias.startsWith(`${c}_`)) {
-      const cover = coversMap[alias];
-      // Only return if it is an SVG placeholder, NEVER a real Cloudinary image of another class!
-      if (cover && !isRealUploadedCover(cover)) {
-        return cover;
-      }
-    }
-  }
-
-  // Fallback to default neutral SVG if present
-  const defaultRaw = coversMap[cleanSubject] || coversMap[subjectName];
-  if (defaultRaw && !isRealUploadedCover(defaultRaw)) {
-    return defaultRaw;
   }
 
   return '';

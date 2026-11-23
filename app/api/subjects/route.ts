@@ -144,65 +144,70 @@ export function syncPairedSubjectsInList(list: any[]): any[] {
   return result;
 }
 
+let cachedSubjectsList: NctbSubjectItem[] | null = null;
+let lastCacheTimestamp = 0;
+const CACHE_LIFETIME = 60 * 1000; // 60 seconds
+
+export function invalidateSubjectsCache() {
+  cachedSubjectsList = null;
+  lastCacheTimestamp = 0;
+}
+
 async function ensureSubjectTableAndSeed(): Promise<NctbSubjectItem[]> {
+  const now = Date.now();
+  if (cachedSubjectsList && now - lastCacheTimestamp < CACHE_LIFETIME) {
+    return cachedSubjectsList;
+  }
+
   try {
-    await prisma.$executeRawUnsafe(`
-      CREATE TABLE IF NOT EXISTS "ClassSubject" (
-        "id" TEXT PRIMARY KEY,
-        "classGrade" INTEGER NOT NULL,
-        "subjectName" TEXT NOT NULL,
-        "bookTitle" TEXT NOT NULL,
-        "subjectCode" TEXT NOT NULL DEFAULT '১০১',
-        "group" TEXT NOT NULL DEFAULT 'সকল বিভাগ',
-        "fullMarks" INTEGER NOT NULL DEFAULT 100,
-        "isCompulsory" BOOLEAN NOT NULL DEFAULT true,
-        "nctbBookUrl" TEXT DEFAULT 'https://nctb.gov.bd',
-        "coverImage" TEXT,
-        "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
-      );
-    `);
-
-    // Ensure coverImage column exists for existing tables
-    await prisma.$executeRawUnsafe(`
-      ALTER TABLE "ClassSubject" ADD COLUMN IF NOT EXISTS "coverImage" TEXT;
-    `);
-
-    const existing: any[] = await prisma.$queryRawUnsafe(
-      `SELECT * FROM "ClassSubject" ORDER BY "classGrade" ASC, "subjectCode" ASC, "createdAt" ASC`
-    );
-
-    // Upsert any missing default subjects (e.g. newly added Class 4, 11, 12)
-    const existingIds = new Set((existing || []).map((e: any) => e.id));
-    const missing = DEFAULT_NCTB_SUBJECTS.filter((item) => !existingIds.has(item.id));
-    if (missing.length > 0) {
-      for (const item of missing) {
-        await prisma.$executeRawUnsafe(
-          `INSERT INTO "ClassSubject" ("id", "classGrade", "subjectName", "bookTitle", "subjectCode", "group", "fullMarks", "isCompulsory", "nctbBookUrl", "coverImage")
-           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
-           ON CONFLICT ("id") DO NOTHING`,
-          item.id,
-          item.classGrade,
-          item.subjectName,
-          item.bookTitle,
-          item.subjectCode,
-          item.group,
-          item.fullMarks,
-          Boolean(item.isCompulsory),
-          item.nctbBookUrl || 'https://nctb.gov.bd',
-          item.coverImage || null
-        );
-      }
-      const updatedAll: any[] = await prisma.$queryRawUnsafe(
+    let existing: any[] = [];
+    try {
+      existing = await prisma.$queryRawUnsafe(
         `SELECT * FROM "ClassSubject" ORDER BY "classGrade" ASC, "subjectCode" ASC, "createdAt" ASC`
       );
-      writeLocalSubjects(updatedAll);
-      return updatedAll;
+    } catch {
+      await prisma.$executeRawUnsafe(`
+        CREATE TABLE IF NOT EXISTS "ClassSubject" (
+          "id" TEXT PRIMARY KEY,
+          "classGrade" INTEGER NOT NULL,
+          "subjectName" TEXT NOT NULL,
+          "bookTitle" TEXT NOT NULL,
+          "subjectCode" TEXT NOT NULL DEFAULT '১০১',
+          "group" TEXT NOT NULL DEFAULT 'সকল বিভাগ',
+          "fullMarks" INTEGER NOT NULL DEFAULT 100,
+          "isCompulsory" BOOLEAN NOT NULL DEFAULT true,
+          "nctbBookUrl" TEXT DEFAULT 'https://nctb.gov.bd',
+          "coverImage" TEXT,
+          "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
+        );
+      `);
+      existing = await prisma.$queryRawUnsafe(
+        `SELECT * FROM "ClassSubject" ORDER BY "classGrade" ASC, "subjectCode" ASC, "createdAt" ASC`
+      );
     }
 
-    writeLocalSubjects(existing);
-    return existing;
+    if (Array.isArray(existing) && existing.length > 0) {
+      cachedSubjectsList = existing;
+      lastCacheTimestamp = now;
+      writeLocalSubjects(existing);
+      return existing;
+    }
+
+    const local = readLocalSubjects();
+    if (local && local.length > 0) {
+      cachedSubjectsList = local;
+      lastCacheTimestamp = now;
+      return local;
+    }
+
+    cachedSubjectsList = DEFAULT_NCTB_SUBJECTS;
+    lastCacheTimestamp = now;
+    return DEFAULT_NCTB_SUBJECTS;
   } catch {
-    return readLocalSubjects();
+    const local = readLocalSubjects();
+    cachedSubjectsList = local;
+    lastCacheTimestamp = now;
+    return local;
   }
 }
 
@@ -216,19 +221,11 @@ export async function GET(req: Request) {
     ? syncedAll.filter((s) => Number(s.classGrade) === Number(classGradeParam))
     : syncedAll;
 
-  // Sanitize out non-existent legacy mock URLs so client cleanly falls back to NCTB SVG covers
-  const cleaned = filtered.map((s: any) => {
-    if (typeof s.coverImage === 'string' && s.coverImage.includes('/shikkha_nova/subject_covers/')) {
-      return { ...s, coverImage: null };
-    }
-    return s;
-  });
-
   return NextResponse.json(
-    { subjects: cleaned },
+    { subjects: filtered },
     {
       headers: {
-        'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+        'Cache-Control': 'public, s-maxage=30, stale-while-revalidate=60',
       },
     }
   );
@@ -429,6 +426,7 @@ export async function POST(req: Request) {
       writeLocalSubjects([...current, newItem]);
     }
 
+    invalidateSubjectsCache();
     try {
       revalidatePath('/quiz');
       revalidatePath('/quiz/subject');
@@ -639,6 +637,7 @@ export async function PATCH(req: Request) {
     });
     writeLocalSubjects(current);
 
+    invalidateSubjectsCache();
     try {
       revalidatePath('/quiz');
       revalidatePath('/quiz/subject');

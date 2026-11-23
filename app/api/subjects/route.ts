@@ -216,8 +216,16 @@ export async function GET(req: Request) {
     ? syncedAll.filter((s) => Number(s.classGrade) === Number(classGradeParam))
     : syncedAll;
 
+  // Sanitize out non-existent legacy mock URLs so client cleanly falls back to NCTB SVG covers
+  const cleaned = filtered.map((s: any) => {
+    if (typeof s.coverImage === 'string' && s.coverImage.includes('/shikkha_nova/subject_covers/')) {
+      return { ...s, coverImage: null };
+    }
+    return s;
+  });
+
   return NextResponse.json(
-    { subjects: filtered },
+    { subjects: cleaned },
     {
       headers: {
         'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',

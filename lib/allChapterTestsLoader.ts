@@ -107,6 +107,9 @@ export function resolveSubjectKey(
     if (classGrade === 5) {
       return 'bangla_5';
     }
+    if (classGrade === 11 || classGrade === 12) {
+      return 'hsc_bangla_1st';
+    }
     return 'bangla_1st';
   }
 
@@ -217,6 +220,8 @@ export function getTestsBySubjectKey(key: string, classGrade?: number | null): C
     actualKey = 'bdwp_6';
   } else if (key === 'bdwp' && classGrade === 7) {
     actualKey = 'bdwp_7';
+  } else if ((key === 'bangla_1st' || key === 'hsc_bangla_1st') && (classGrade === 11 || classGrade === 12)) {
+    actualKey = 'hsc_bangla_1st';
   } else if ((key === 'ict' || key === 'hsc_ict') && (classGrade === 11 || classGrade === 12)) {
     actualKey = 'hsc_ict';
   }
@@ -230,19 +235,27 @@ export function getTestsBySubjectKey(key: string, classGrade?: number | null): C
 
   let tests: ChapterTest[] = [];
 
-  // 1. Try class-specific load from data/class_{grade}/{key}.json
+  // 1. Try class-specific load from data/class_{grade}/{key}.json or data/class_11_12/{key}.json
   if (classGrade) {
     const gradeNum = Number(classGrade);
     const subKey = actualKey.replace(/_\d+$/, ''); // e.g. bdwp_6 -> bdwp, bangla_grammar_6 -> bangla_grammar
     const candidatePaths = [
+      path.join(process.cwd(), 'data', 'class_11_12', `${subKey}.json`),
+      path.join(process.cwd(), 'data', 'class_11_12', `${actualKey}.json`),
+      path.join(process.cwd(), 'data', 'class_11_12', 'bangla_1st.json'),
+      path.join(process.cwd(), 'data', 'class_11_12', 'ict.json'),
       path.join(process.cwd(), 'data', `class_${gradeNum}`, `${subKey}.json`),
       path.join(process.cwd(), 'data', `class_${gradeNum}`, `${actualKey}.json`),
+      path.join(process.cwd(), 'data', `class_${gradeNum}`, 'bangla_1st.json'),
       path.join(process.cwd(), 'data', `class_${gradeNum}`, 'ict.json'),
       path.join(process.cwd(), 'data', 'chapter_tests', `class${gradeNum}_${actualKey}.json`),
       path.join(process.cwd(), 'data', 'chapter_tests', `class${gradeNum}_${subKey}.json`),
       path.join(process.cwd(), 'data', 'chapter_tests', `class${gradeNum}_ict.json`),
+      path.join(process.cwd(), 'data', 'chapter_tests', `class11_12_${subKey}.json`),
+      path.join(process.cwd(), 'data', 'chapter_tests', `class11_12_${actualKey}.json`),
       path.join(process.cwd(), 'data', `${actualKey}_${gradeNum}_chapter_tests.json`),
       path.join(process.cwd(), 'data', `${actualKey}_chapter_tests.json`),
+      path.join(process.cwd(), 'data', 'hsc_bangla_1st_chapter_tests.json'),
       path.join(process.cwd(), 'data', 'hsc_ict_chapter_tests.json'),
       path.join(process.cwd(), 'data', `science_${gradeNum}_chapter_tests.json`),
       path.join(process.cwd(), 'data', `general_math_${gradeNum}_chapter_tests.json`),
@@ -383,6 +396,7 @@ export function findChapterTestById(testId: string): ChapterTest | null {
         t.id === `c7-bgs-${testId}` ||
         t.id === `c11-ict-${testId}` ||
         t.id === `c12-ict-${testId}` ||
+        t.id === `c11_12-bn1-${testId}` ||
         testId.endsWith(t.id) ||
         t.id.endsWith(testId)
     );
@@ -391,6 +405,7 @@ export function findChapterTestById(testId: string): ChapterTest | null {
 
   // Check standard subject keys
   const allKeys = [
+    'hsc_bangla_1st',
     'bangla_5',
     'bangla_1st',
     'bangla_grammar_6',
@@ -434,7 +449,7 @@ export function findChapterTestById(testId: string): ChapterTest | null {
     gradesToSearch.unshift(8);
   } else if (testId.includes('c11') || testId.includes('class11')) {
     gradesToSearch.unshift(11);
-  } else if (testId.includes('c12') || testId.includes('class12') || testId.includes('hsc')) {
+  } else if (testId.includes('c12') || testId.includes('class12') || testId.includes('hsc') || testId.includes('11_12')) {
     gradesToSearch.unshift(12);
   }
 
@@ -457,6 +472,7 @@ export function findChapterTestById(testId: string): ChapterTest | null {
           t.id === `c7-bgs-${testId}` ||
           t.id === `c11-ict-${testId}` ||
           t.id === `c12-ict-${testId}` ||
+          t.id === `c11_12-bn1-${testId}` ||
           testId.endsWith(t.id) ||
           t.id.endsWith(testId)
       );

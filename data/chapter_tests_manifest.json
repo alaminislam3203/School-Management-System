@@ -47,6 +47,10 @@
     "tests": 68,
     "questions": 2040
   },
+  "hsc_bangla_1st": {
+    "tests": 96,
+    "questions": 2767
+  },
   "general_science": {
     "tests": 63,
     "questions": 1890

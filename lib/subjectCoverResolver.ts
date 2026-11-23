@@ -280,6 +280,7 @@ export function isRealUploadedCover(url?: string): boolean {
   if (!url || typeof url !== 'string') return false;
   const trimmed = url.trim();
   if (trimmed.startsWith('/books/')) return false; // generic SVG placeholder
+  if (trimmed.includes('/shikkha_nova/subject_covers/')) return false; // filter out dead mock batch
   if (trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('data:image/')) {
     return true;
   }

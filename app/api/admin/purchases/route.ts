@@ -68,11 +68,24 @@ export async function PATCH(req: Request) {
       return NextResponse.json({ error: 'purchaseId এবং status প্রয়োজন' }, { status: 400 });
     }
 
+    const existingPur = await prisma.pdfPurchase.findUnique({
+      where: { id: purchaseId },
+    });
+    if (!existingPur) {
+      return NextResponse.json({ error: 'Purchase not found' }, { status: 404 });
+    }
+
+    // Preserve existing note if admin did not supply a non-empty replacement
+    const updatedNote =
+      note !== undefined && note !== null && String(note).trim() !== ''
+        ? String(note).trim()
+        : existingPur.note;
+
     const updated = await prisma.pdfPurchase.update({
       where: { id: purchaseId },
       data: {
         status: status as PaymentStatus,
-        note: note || null,
+        note: updatedNote,
       },
       include: {
         pdf: { select: { title: true } },

@@ -176,6 +176,7 @@ function SubjectDetailsContent() {
   const [loading, setLoading] = useState<boolean>(true);
   const [unlockedClasses, setUnlockedClasses] = useState<number[]>([]);
   const [unlockedSubjects, setUnlockedSubjects] = useState<string[]>([]);
+  const [hasVipAll, setHasVipAll] = useState<boolean>(false);
   const [subjectLeaderboard, setSubjectLeaderboard] = useState<any[]>([]);
   const [loadingLeaderboard, setLoadingLeaderboard] = useState<boolean>(false);
 
@@ -291,13 +292,27 @@ function SubjectDetailsContent() {
 
         const approvedClasses: number[] = [];
         const approvedSubjects: string[] = [];
+        let isVipActive = false;
 
         data.purchases.forEach((pur: UserQuizPurchase) => {
           if (pur.status === "APPROVED") {
-            if (pur.scope === "all_classes") {
-              approvedClasses.push(5, 6, 7, 8, 9, 10);
+            const isVip =
+              pur.scope === "all_classes" ||
+              pur.packageName?.toLowerCase().includes("vip") ||
+              pur.pdf?.title?.toLowerCase().includes("vip") ||
+              pur.note?.toLowerCase().includes("all_classes") ||
+              pur.note?.toLowerCase().includes("vip");
+
+            if (isVip) {
+              isVipActive = true;
+              // Unlock all classes in system: 4 to 12
+              [4, 5, 6, 7, 8, 9, 10, 11, 12].forEach((c) => {
+                if (!approvedClasses.includes(c)) approvedClasses.push(c);
+              });
             } else if (pur.scope === "single_class" && pur.targetClass) {
-              approvedClasses.push(pur.targetClass);
+              if (!approvedClasses.includes(pur.targetClass)) {
+                approvedClasses.push(pur.targetClass);
+              }
             } else if (
               pur.scope === "single_subject" &&
               pur.targetClass &&
@@ -312,11 +327,16 @@ function SubjectDetailsContent() {
         });
 
         // Set strictly to the approved list from live database (reverting in admin immediately relocks)
+        setHasVipAll(isVipActive);
         setUnlockedClasses(approvedClasses);
         setUnlockedSubjects(approvedSubjects);
 
         if (session.user.id) {
           try {
+            localStorage.setItem(
+              `sn_has_vip_${session.user.id}`,
+              isVipActive ? "true" : "false",
+            );
             localStorage.setItem(
               `sn_unlocked_classes_${session.user.id}`,
               JSON.stringify(approvedClasses),
@@ -342,6 +362,10 @@ function SubjectDetailsContent() {
     if (session?.user) {
       if (session.user.id) {
         try {
+          const userVip = localStorage.getItem(`sn_has_vip_${session.user.id}`);
+          if (userVip === "true") setHasVipAll(true);
+          else setHasVipAll(false);
+
           const userSaved = localStorage.getItem(
             `sn_unlocked_classes_${session.user.id}`,
           );
@@ -354,6 +378,7 @@ function SubjectDetailsContent() {
       }
       fetchUserQuizPurchases();
     } else {
+      setHasVipAll(false);
       setUnlockedClasses([]);
       setUnlockedSubjects([]);
       setUserPurchases([]);
@@ -666,6 +691,7 @@ function SubjectDetailsContent() {
 
   // Check if current subject or class has a purchase pending admin approval
   const isSubjectPaymentPending = useMemo(() => {
+    if (hasVipAll || unlockedClasses.includes(selectedClass)) return false;
     return userPurchases.some(
       (p) =>
         p.status === "PENDING" &&
@@ -675,7 +701,7 @@ function SubjectDetailsContent() {
             p.targetClass === selectedClass &&
             (!p.targetSubject || p.targetSubject === selectedSubject))),
     );
-  }, [userPurchases, selectedClass, selectedSubject]);
+  }, [userPurchases, selectedClass, selectedSubject, hasVipAll, unlockedClasses]);
 
   // Require Login Helper
   const requireLogin = (customMsg?: string, targetUrl?: string) => {
@@ -716,12 +742,15 @@ function SubjectDetailsContent() {
 
     // Check Paid lock
     const isSubjectUnlocked =
+      hasVipAll ||
       unlockedSubjects.includes(`${exam.classGrade}_${exam.subject}`) ||
       unlockedSubjects.includes(`${selectedClass}_${selectedSubject}`);
 
     const isUnlocked =
+      hasVipAll ||
       !exam.isPaid ||
       unlockedClasses.includes(exam.classGrade) ||
+      unlockedClasses.includes(selectedClass) ||
       isSubjectUnlocked ||
       session?.user?.role === "ADMIN";
 
@@ -803,6 +832,7 @@ function SubjectDetailsContent() {
       c.tests.some((t) => t.id === testId),
     );
     const isSubjectUnlocked =
+      hasVipAll ||
       unlockedSubjects.includes(`${selectedClass}_${selectedSubject}`) ||
       unlockedSubjects.includes(`${selectedClass}_${selectedSubject}_chapters`) ||
       unlockedClasses.includes(selectedClass) ||
@@ -817,7 +847,7 @@ function SubjectDetailsContent() {
               : chapterGroups.indexOf(chGroup) < 2,
         )
       : false;
-    const isUnlocked = isChapterFree || isSubjectUnlocked;
+    const isUnlocked = hasVipAll || isChapterFree || isSubjectUnlocked;
 
     if (!isUnlocked) {
       const payUrl = `/payment?scope=single_subject&class=${selectedClass}&subject=${encodeURIComponent(
@@ -1885,6 +1915,7 @@ function SubjectDetailsContent() {
                   {filteredChapters.map((ch, idx) => {
                     const isExpanded = expandedChapter === ch.name;
                     const isSubjectUnlocked =
+                      hasVipAll ||
                       unlockedSubjects.includes(`${selectedClass}_${selectedSubject}`) ||
                       unlockedSubjects.includes(`${selectedClass}_${selectedSubject}_chapters`) ||
                       unlockedClasses.includes(selectedClass) ||
@@ -1897,7 +1928,7 @@ function SubjectDetailsContent() {
                           ? ch.chNum <= 2
                           : idx < 2,
                     );
-                    const isChapterUnlocked = isChapterFree || isSubjectUnlocked;
+                    const isChapterUnlocked = hasVipAll || isChapterFree || isSubjectUnlocked;
 
                     return (
                       <div
@@ -2172,6 +2203,7 @@ function SubjectDetailsContent() {
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
               {displayedModelTests.map((exam) => {
                 const isSubjectUnlocked =
+                  hasVipAll ||
                   unlockedSubjects.includes(
                     `${exam.classGrade}_${exam.subject}`,
                   ) ||
@@ -2180,8 +2212,10 @@ function SubjectDetailsContent() {
                   );
 
                 const isUnlocked =
+                  hasVipAll ||
                   !exam.isPaid ||
                   unlockedClasses.includes(exam.classGrade) ||
+                  unlockedClasses.includes(selectedClass) ||
                   isSubjectUnlocked ||
                   session?.user?.role === "ADMIN";
 

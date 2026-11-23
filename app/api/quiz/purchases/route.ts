@@ -58,21 +58,54 @@ export async function GET(req: Request) {
       let targetClass: number = p.pdf?.classGrade || 6;
       let targetSubject: string | null = null;
 
-      if (p.note?.includes('Scope: all_classes')) {
+      const noteLower = (p.note || '').toLowerCase();
+      const titleLower = (p.pdf?.title || '').toLowerCase();
+      const pdfIdLower = (p.pdfId || '').toLowerCase();
+
+      // Check if this purchase is for Full VIP / All Classes
+      const isAllClasses =
+        noteLower.includes('all_classes') ||
+        noteLower.includes('vip') ||
+        titleLower.includes('full vip') ||
+        titleLower.includes('vip') ||
+        pdfIdLower.includes('all_classes') ||
+        pdfIdLower.includes('vip_all') ||
+        pdfIdLower.includes('vip');
+
+      const isSingleSubject =
+        noteLower.includes('single_subject') ||
+        pdfIdLower.includes('single_subject') ||
+        titleLower.includes('অধ্যায়') ||
+        titleLower.includes('বিষয়');
+
+      if (isAllClasses) {
         scope = 'all_classes';
-      } else if (p.note?.includes('Scope: single_subject')) {
+      } else if (isSingleSubject) {
         scope = 'single_subject';
+      } else {
+        scope = 'single_class';
       }
 
-      const matchClass = p.note?.match(/Class:\s*(\d+)/);
+      const matchClass = p.note?.match(/Class:\s*(\d+)/i);
       if (matchClass && matchClass[1]) {
         targetClass = parseInt(matchClass[1], 10);
+      } else if (p.pdf?.classGrade) {
+        targetClass = p.pdf.classGrade;
       }
 
-      const matchSubject = p.note?.match(/Subject:\s*([^|]+)/);
+      const matchSubject = p.note?.match(/Subject:\s*([^|]+)/i);
       if (matchSubject && matchSubject[1] && matchSubject[1].trim() !== 'ALL') {
         targetSubject = matchSubject[1].trim();
+      } else if (scope === 'single_subject' && p.pdf?.title?.includes('—')) {
+        const parts = p.pdf.title.split('—');
+        if (parts.length > 1) {
+          targetSubject = parts[1].replace(/\(.*\)/, '').trim();
+        }
       }
+
+      const packageName =
+        p.pdf?.title ||
+        (isAllClasses ? 'Full VIP Package' : `${targetClass}ম শ্রেণি মডেল টেস্ট`);
 
       return {
         id: p.id,
@@ -87,6 +120,7 @@ export async function GET(req: Request) {
         scope,
         targetClass,
         targetSubject,
+        packageName,
       };
     });
 
@@ -179,14 +213,28 @@ export async function POST(req: Request) {
     const isRocket = methodStr === 'ROCKET';
     const isUpay = methodStr === 'UPAY';
 
-    const safeTargetClass = Number(targetClass) || 7;
-    const safeScope = scope || 'single_class';
-    const safeSubject = targetSubject ? String(targetSubject).trim() : null;
-    const safeAmount = parseFloat(amount || '50');
+    const isAllScope =
+      scope === 'all_classes' ||
+      String(packageName || '').toLowerCase().includes('vip');
+
+    const safeScope = isAllScope
+      ? 'all_classes'
+      : scope === 'single_subject'
+      ? 'single_subject'
+      : 'single_class';
+
+    const safeTargetClass = isAllScope ? 0 : Number(targetClass) || 7;
+    const safeSubject = safeScope === 'single_subject' && targetSubject ? String(targetSubject).trim() : null;
+    const safeAmount = parseFloat(amount || (isAllScope ? '200' : '150'));
 
     // Create unique material identifier for this quiz package
-    const materialId = `quiz_pkg_${safeScope}_${safeTargetClass}_${safeSubject ? encodeURIComponent(safeSubject) : 'all'}`.slice(0, 60);
-    const itemTitle = `[অনলাইন কুইজ] ${packageName || `${safeTargetClass}ম শ্রেণি মডেল টেস্ট`}`;
+    const materialId = isAllScope
+      ? 'quiz_pkg_all_classes_vip'
+      : `quiz_pkg_${safeScope}_${safeTargetClass}_${safeSubject ? encodeURIComponent(safeSubject) : 'all'}`.slice(0, 60);
+
+    const itemTitle = isAllScope
+      ? '[অনলাইন কুইজ] Full VIP Package'
+      : `[অনলাইন কুইজ] ${packageName || `${safeTargetClass}ম শ্রেণি মডেল টেস্ট`}`;
 
     // Upsert virtual material entry so admin purchases table can link and display title cleanly
     const material = await prisma.pdfMaterial.upsert({
@@ -199,7 +247,9 @@ export async function POST(req: Request) {
       create: {
         id: materialId,
         title: itemTitle,
-        description: `${packageName} — অনলাইন কুইজ ও মডেল টেস্ট প্যাকেজ`,
+        description: isAllScope
+          ? 'Full VIP Package — সকল শ্রেণির সকল বিষয়ের কুইজ ও মডেল টেস্ট আনলক'
+          : `${packageName} — অনলাইন কুইজ ও মডেল টেস্ট প্যাকেজ`,
         classGrade: safeTargetClass,
         subject: 'কুইজ ও মডেল টেস্ট',
         price: safeAmount,
@@ -208,7 +258,7 @@ export async function POST(req: Request) {
       },
     });
 
-    const noteStr = `QUIZ_PACKAGE | Scope: ${safeScope} | Class: ${safeTargetClass} | Subject: ${safeSubject || 'ALL'} | Method: ${methodStr}`;
+    const noteStr = `QUIZ_PACKAGE | Scope: ${safeScope} | Class: ${isAllScope ? 'ALL' : safeTargetClass} | Subject: ${safeSubject || 'ALL'} | Method: ${methodStr}`;
 
     const purchase = await prisma.pdfPurchase.create({
       data: {

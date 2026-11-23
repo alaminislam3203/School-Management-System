@@ -317,6 +317,7 @@ export default function QuizPage() {
   // Unlocked Paid Tests (persisted in localStorage)
   const [unlockedClasses, setUnlockedClasses] = useState<number[]>([]);
   const [unlockedSubjects, setUnlockedSubjects] = useState<string[]>([]);
+  const [hasVipAll, setHasVipAll] = useState<boolean>(false);
 
   // Dynamic Quiz Pricing State (SSR safe: defaults match between server and client initially)
   const [quizPrices, setQuizPrices] = useState<QuizPrices>(DEFAULT_QUIZ_PRICES);
@@ -355,13 +356,27 @@ export default function QuizPage() {
         // Detect approved purchases and unlock corresponding tests automatically
         const approvedClasses: number[] = [];
         const approvedSubjects: string[] = [];
+        let isVipActive = false;
 
         data.purchases.forEach((pur: UserQuizPurchase) => {
           if (pur.status === "APPROVED") {
-            if (pur.scope === "all_classes") {
-              approvedClasses.push(5, 6, 7, 8, 9, 10);
+            const isVip =
+              pur.scope === "all_classes" ||
+              pur.packageName?.toLowerCase().includes("vip") ||
+              pur.pdf?.title?.toLowerCase().includes("vip") ||
+              pur.note?.toLowerCase().includes("all_classes") ||
+              pur.note?.toLowerCase().includes("vip");
+
+            if (isVip) {
+              isVipActive = true;
+              // Full VIP unlocks ALL classes in system: 4, 5, 6, 7, 8, 9, 10, 11, 12
+              [4, 5, 6, 7, 8, 9, 10, 11, 12].forEach((c) => {
+                if (!approvedClasses.includes(c)) approvedClasses.push(c);
+              });
             } else if (pur.scope === "single_class" && pur.targetClass) {
-              approvedClasses.push(pur.targetClass);
+              if (!approvedClasses.includes(pur.targetClass)) {
+                approvedClasses.push(pur.targetClass);
+              }
             } else if (
               pur.scope === "single_subject" &&
               pur.targetClass &&
@@ -373,11 +388,16 @@ export default function QuizPage() {
         });
 
         // Directly set to approved classes & subjects from live database (allows relocking when reverted to PENDING)
+        setHasVipAll(isVipActive);
         setUnlockedClasses(approvedClasses);
         setUnlockedSubjects(approvedSubjects);
 
         if (session?.user?.id) {
           try {
+            localStorage.setItem(
+              `sn_has_vip_${session.user.id}`,
+              isVipActive ? "true" : "false",
+            );
             localStorage.setItem(
               `sn_unlocked_classes_${session.user.id}`,
               JSON.stringify(approvedClasses),
@@ -678,6 +698,14 @@ export default function QuizPage() {
       } catch {}
 
       if (session?.user?.id) {
+        const userVipKey = `sn_has_vip_${session.user.id}`;
+        const storedVip = localStorage.getItem(userVipKey);
+        if (storedVip === "true") {
+          setHasVipAll(true);
+        } else {
+          setHasVipAll(false);
+        }
+
         const userUnlockedKey = `sn_unlocked_classes_${session.user.id}`;
         const storedUnlocked = localStorage.getItem(userUnlockedKey);
         if (storedUnlocked) {
@@ -694,6 +722,7 @@ export default function QuizPage() {
           setUnlockedSubjects([]);
         }
       } else {
+        setHasVipAll(false);
         setUnlockedClasses([]);
         setUnlockedSubjects([]);
       }
@@ -811,7 +840,9 @@ export default function QuizPage() {
     }
     setSelectedClass(classGrade);
     const isUnlocked =
-      unlockedClasses.includes(classGrade) || session?.user?.role === "ADMIN";
+      hasVipAll ||
+      unlockedClasses.includes(classGrade) ||
+      session?.user?.role === "ADMIN";
 
     if (isUnlocked) {
       handleStartPaidAfterUnlock(classGrade);
@@ -2172,11 +2203,19 @@ export default function QuizPage() {
 
                   <div className="pt-2">
                     {(() => {
-                      const isAllUnlocked = unlockedClasses.length >= 6;
+                      const isVipPkg =
+                        pkg.unlockScope === "all_classes" ||
+                        pkg.title.toLowerCase().includes("vip");
+
+                      const isAllUnlocked = hasVipAll || unlockedClasses.length >= 6;
                       const isClassUnlocked =
-                        pkg.unlockScope === "single_class" &&
-                        selectedClass &&
-                        unlockedClasses.includes(selectedClass);
+                        hasVipAll ||
+                        (pkg.unlockScope === "single_class" &&
+                          selectedClass &&
+                          unlockedClasses.includes(selectedClass));
+
+                      const isPackageUnlocked =
+                        isVipPkg ? hasVipAll : (isAllUnlocked || isClassUnlocked);
 
                       const isPending = userPurchases.some(
                         (p) =>
@@ -2187,7 +2226,7 @@ export default function QuizPage() {
                                 p.targetClass === selectedClass))),
                       );
 
-                      if (isAllUnlocked || isClassUnlocked) {
+                      if (isPackageUnlocked) {
                         return (
                           <div className="w-full py-3 rounded-2xl font-black text-xs text-center bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center justify-center gap-1.5">
                             <FaCircleCheck className="w-3.5 h-3.5 text-emerald-600" />

@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { useSession } from 'next-auth/react';
-import { confirmSignOut } from '@/lib/logout';
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { useSession } from "next-auth/react";
+import { confirmSignOut } from "@/lib/logout";
 import {
   FiX,
   FiChevronLeft,
@@ -11,7 +11,7 @@ import {
   FiExternalLink,
   FiLogOut,
   FiCamera,
-} from 'react-icons/fi';
+} from "react-icons/fi";
 import {
   FaAward,
   FaFilePdf,
@@ -23,25 +23,25 @@ import {
   FaImages,
   FaCommentSms,
   FaGear,
-} from 'react-icons/fa6';
-import { TbCashBanknote } from 'react-icons/tb';
+} from "react-icons/fa6";
+import { TbCashBanknote } from "react-icons/tb";
 
 export type AdminTab =
-  | 'dashboard'
-  | 'banners'
-  | 'achievers'
-  | 'purchases'
-  | 'coachingFees'
-  | 'addPdf'
-  | 'mcqQuiz'
-  | 'addResult'
-  | 'gallery'
-  | 'notices'
-  | 'students'
-  | 'subjects'
-  | 'attendance'
-  | 'sms'
-  | 'settings';
+  | "dashboard"
+  | "banners"
+  | "achievers"
+  | "purchases"
+  | "coachingFees"
+  | "addPdf"
+  | "mcqQuiz"
+  | "addResult"
+  | "gallery"
+  | "notices"
+  | "students"
+  | "subjects"
+  | "attendance"
+  | "sms"
+  | "settings";
 
 export interface AdminProfileInfo {
   name: string;
@@ -92,12 +92,12 @@ export default function AdminSidebar({
   // Lock body scroll on mobile drawer open
   useEffect(() => {
     if (isOpen) {
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = "unset";
     }
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = "unset";
     };
   }, [isOpen]);
 
@@ -112,107 +112,110 @@ export default function AdminSidebar({
     }
   };
 
-  const displayName = adminProfile?.name || session?.user?.name || 'রবিউল ইসলাম (পরিচালক)';
-  const displayEmail = adminProfile?.email || session?.user?.email || 'robiulnil101@gmail.com';
-  const displayImage = adminProfile?.image || session?.user?.image || '';
+  const displayName =
+    adminProfile?.name || session?.user?.name || "রবিউল ইসলাম (পরিচালক)";
+  const displayEmail =
+    adminProfile?.email || session?.user?.email || "robiulnil101@gmail.com";
+  const displayImage = adminProfile?.image || session?.user?.image || "";
 
   const menuItems: MenuItem[] = [
     {
-      id: 'dashboard',
-      label: 'ড্যাশবোর্ড ওভারভিউ',
-      shortLabel: 'ড্যাশবোর্ড',
+      id: "dashboard",
+      label: "ড্যাশবোর্ড ওভারভিউ",
+      shortLabel: "ড্যাশবোর্ড",
       icon: FaChartPie,
     },
     {
-      id: 'attendance',
-      label: 'দৈনিক হাজিরা শিট',
-      shortLabel: 'হাজিরা',
+      id: "attendance",
+      label: "দৈনিক হাজিরা শিট",
+      shortLabel: "হাজিরা",
       icon: FaUserCheck,
     },
     {
-      id: 'students',
-      label: 'শিক্ষার্থী তালিকা ও ভর্তি',
-      shortLabel: 'শিক্ষার্থী',
+      id: "students",
+      label: "শিক্ষার্থী তালিকা ও ভর্তি",
+      shortLabel: "শিক্ষার্থী",
       icon: FaUsers,
     },
     {
-      id: 'purchases',
-      label: 'শিট পেমেন্ট যাচাই',
-      shortLabel: 'শিট পেমেন্ট',
+      id: "purchases",
+      label: "শিট পেমেন্ট যাচাই",
+      shortLabel: "শিট পেমেন্ট",
       icon: TbCashBanknote,
       badge: pendingCount > 0 ? pendingCount : undefined,
       isAlertBadge: true,
     },
     {
-      id: 'coachingFees',
-      label: 'কোচিং মাসিক ফি (৳১২০০)',
-      shortLabel: 'কোচিং ফি',
+      id: "coachingFees",
+      label: "কোচিং মাসিক ফি (৳১২০০)",
+      shortLabel: "কোচিং ফি",
       icon: TbCashBanknote,
-      badge: feePendingCount && feePendingCount > 0 ? feePendingCount : undefined,
+      badge:
+        feePendingCount && feePendingCount > 0 ? feePendingCount : undefined,
       isAlertBadge: feePendingCount !== undefined && feePendingCount > 0,
     },
     {
-      id: 'addPdf',
-      label: 'পিডিএফ শিট ও কার্ড',
-      shortLabel: 'PDF শিট',
+      id: "addPdf",
+      label: "পিডিএফ শিট ও কার্ড",
+      shortLabel: "PDF শিট",
       icon: FaFilePdf,
       badge: pdfCount && pdfCount > 0 ? pdfCount : undefined,
     },
     {
-      id: 'mcqQuiz',
-      label: 'অনলাইন কুইজ টেস্ট',
-      shortLabel: 'কুইজ ও MCQ',
+      id: "mcqQuiz",
+      label: "অনলাইন কুইজ টেস্ট",
+      shortLabel: "কুইজ ও MCQ",
       icon: FaBookOpen,
-      badge: 'MCQ',
+      badge: "MCQ",
     },
     {
-      id: 'addResult',
-      label: 'রেজাল্ট আপলোড',
-      shortLabel: 'রেজাল্ট',
+      id: "addResult",
+      label: "রেজাল্ট আপলোড",
+      shortLabel: "রেজাল্ট",
       icon: FaAward,
     },
     {
-      id: 'sms',
-      label: 'বাল্ক এসএমএস সেন্টার',
-      shortLabel: 'এসএমএস',
+      id: "sms",
+      label: "বাল্ক এসএমএস সেন্টার",
+      shortLabel: "এসএমএস",
       icon: FaCommentSms,
-      badge: 'SMS',
+      badge: "SMS",
     },
     {
-      id: 'subjects',
-      label: 'বিষয় ও NCTB বই (৪র্থ-১২শ)',
-      shortLabel: 'বই ও বিষয়',
+      id: "subjects",
+      label: "বিষয় ও NCTB বই (৪র্থ-১২শ)",
+      shortLabel: "বই ও বিষয়",
       icon: FaBookOpen,
-      badge: 'NCTB',
+      badge: "NCTB",
     },
     {
-      id: 'notices',
-      label: 'নোটিশ বোর্ড',
-      shortLabel: 'নোটিশ',
+      id: "notices",
+      label: "নোটিশ বোর্ড",
+      shortLabel: "নোটিশ",
       icon: FaBell,
     },
     {
-      id: 'gallery',
-      label: 'ফটো গ্যালারি',
-      shortLabel: 'গ্যালারি',
+      id: "gallery",
+      label: "ফটো গ্যালারি",
+      shortLabel: "গ্যালারি",
       icon: FaImages,
     },
     {
-      id: 'banners',
-      label: 'হিরো ব্যানার স্লাইডার',
-      shortLabel: 'ব্যানার',
+      id: "banners",
+      label: "হিরো ব্যানার স্লাইডার",
+      shortLabel: "ব্যানার",
       icon: FaImages,
     },
     {
-      id: 'achievers',
-      label: 'আমাদের সাফল্য গাঁথা',
-      shortLabel: 'সাফল্য গাঁথা',
+      id: "achievers",
+      label: "আমাদের সাফল্য গাঁথা",
+      shortLabel: "সাফল্য গাঁথা",
       icon: FaAward,
     },
     {
-      id: 'settings',
-      label: 'প্রোফাইল ও সেটিংস',
-      shortLabel: 'সেটিংস',
+      id: "settings",
+      label: "প্রোফাইল ও সেটিংস",
+      shortLabel: "সেটিংস",
       icon: FaGear,
     },
   ];
@@ -231,9 +234,9 @@ export default function AdminSidebar({
       {/* Main Admin Sidebar */}
       <aside
         className={
-          'admin-sidebar' +
-          (isCollapsed ? ' admin-sidebar-collapsed' : '') +
-          (isOpen ? ' admin-sidebar-mobile-open' : '')
+          "admin-sidebar" +
+          (isCollapsed ? " admin-sidebar-collapsed" : "") +
+          (isOpen ? " admin-sidebar-mobile-open" : "")
         }
       >
         {/* Brand Header with icon.svg */}
@@ -247,7 +250,7 @@ export default function AdminSidebar({
             {/* icon.svg Brand Icon */}
             <div className="w-8 h-8 rounded-lg bg-white border border-slate-200/90 shadow-2xs flex items-center justify-center shrink-0 overflow-hidden p-1">
               <img
-                src="/icon.svg"
+                src="/icon.png"
                 alt="শিক্ষা নোভা"
                 className="w-full h-full object-contain"
               />
@@ -281,8 +284,8 @@ export default function AdminSidebar({
             type="button"
             className="admin-sidebar-collapse-btn"
             onClick={handleCollapseToggle}
-            aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            title={isCollapsed ? 'প্রসারিত করুন' : 'সংকুচিত করুন'}
+            aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+            title={isCollapsed ? "প্রসারিত করুন" : "সংকুচিত করুন"}
           >
             {isCollapsed ? (
               <FiChevronRight size={14} />
@@ -310,15 +313,17 @@ export default function AdminSidebar({
                   setActiveTab(item.id);
                   onClose();
                 }}
-                title={isCollapsed ? item.label : ''}
+                title={isCollapsed ? item.label : ""}
                 className={
-                  'admin-sidebar-item' +
-                  (isActive ? ' admin-sidebar-item-active' : '') +
-                  (isCollapsed ? ' justify-center px-0' : '')
+                  "admin-sidebar-item" +
+                  (isActive ? " admin-sidebar-item-active" : "") +
+                  (isCollapsed ? " justify-center px-0" : "")
                 }
               >
                 <span className="shrink-0 text-base">
-                  <Icon className={isActive ? 'text-[#C8102E]' : 'text-slate-500'} />
+                  <Icon
+                    className={isActive ? "text-[#C8102E]" : "text-slate-500"}
+                  />
                 </span>
 
                 {!isCollapsed && (
@@ -332,13 +337,13 @@ export default function AdminSidebar({
                   <span
                     className={`inline-flex items-center justify-center text-[10px] font-bold rounded-full transition ${
                       item.isAlertBadge
-                        ? 'bg-[#C8102E] text-white px-1.5 py-0.2 min-w-[18px] h-4.5 animate-pulse'
+                        ? "bg-[#C8102E] text-white px-1.5 py-0.2 min-w-[18px] h-4.5 animate-pulse"
                         : isCollapsed
-                        ? 'w-2 h-2 rounded-full bg-[#C8102E]'
-                        : 'bg-slate-100 text-slate-600 px-1.5 py-0.5 text-[9px]'
+                          ? "w-2 h-2 rounded-full bg-[#C8102E]"
+                          : "bg-slate-100 text-slate-600 px-1.5 py-0.5 text-[9px]"
                     }`}
                   >
-                    {!isCollapsed || item.isAlertBadge ? item.badge : ''}
+                    {!isCollapsed || item.isAlertBadge ? item.badge : ""}
                   </span>
                 )}
 
@@ -356,13 +361,15 @@ export default function AdminSidebar({
           {/* Admin Profile Card - Small & Compact */}
           <div
             className={`bg-slate-50 border border-slate-200/80 rounded-lg transition ${
-              isCollapsed ? 'p-1 flex justify-center' : 'p-1.5 px-2 flex items-center gap-2'
+              isCollapsed
+                ? "p-1 flex justify-center"
+                : "p-1.5 px-2 flex items-center gap-2"
             }`}
           >
             <div className="relative shrink-0" title={displayName}>
               <div
                 onClick={() => {
-                  setActiveTab('settings');
+                  setActiveTab("settings");
                   onClose();
                 }}
                 className="w-7 h-7 rounded-lg overflow-hidden border border-[#C8102E]/40 bg-red-50 flex items-center justify-center shadow-2xs cursor-pointer shrink-0"
@@ -375,7 +382,7 @@ export default function AdminSidebar({
                   />
                 ) : (
                   <span className="font-black text-[11px] text-[#C8102E]">
-                    {displayName.charAt(0) || 'A'}
+                    {displayName.charAt(0) || "A"}
                   </span>
                 )}
               </div>
@@ -396,15 +403,21 @@ export default function AdminSidebar({
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-                  <p className="text-[11px] font-bold text-slate-800 truncate leading-tight">{displayName}</p>
+                  <p className="text-[11px] font-bold text-slate-800 truncate leading-tight">
+                    {displayName}
+                  </p>
                 </div>
-                <p className="text-[9.5px] text-slate-400 font-mono truncate leading-tight mt-0.5">{displayEmail}</p>
+                <p className="text-[9.5px] text-slate-400 font-mono truncate leading-tight mt-0.5">
+                  {displayEmail}
+                </p>
               </div>
             )}
           </div>
 
           {/* Quick Action Links: Website & Sign out - Small & Compact */}
-          <div className={`grid gap-1 ${isCollapsed ? 'grid-cols-1' : 'grid-cols-2'}`}>
+          <div
+            className={`grid gap-1 ${isCollapsed ? "grid-cols-1" : "grid-cols-2"}`}
+          >
             <Link
               href="/"
               target="_blank"

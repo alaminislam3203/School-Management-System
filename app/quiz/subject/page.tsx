@@ -25,7 +25,12 @@ import {
   DEFAULT_QUIZ_PRICES,
   getStoredQuizPrices,
 } from "@/lib/defaultQuizData";
-import { generateSubjectAliases, resolveSubjectCover } from "@/lib/subjectCoverResolver";
+import {
+  generateSubjectAliases,
+  resolveSubjectCover,
+  toBengaliDigits,
+  toEnglishDigits,
+} from "@/lib/subjectCoverResolver";
 import { CustomExam } from "@/lib/quizExamStorage";
 import { showConfirmToast } from "@/lib/confirmToast";
 import {
@@ -364,8 +369,13 @@ function SubjectDetailsContent() {
     return () => clearInterval(interval);
   }, [session?.user]);
 
-  // Load Quiz Prices
+  // Load Quiz Prices & Clear Legacy Caches
   useEffect(() => {
+    try {
+      localStorage.removeItem("sn_quiz_covers_v1");
+      localStorage.removeItem("sn_quiz_covers");
+    } catch {}
+
     try {
       const stored = getStoredQuizPrices();
       if (stored) setQuizPrices(stored);
@@ -478,6 +488,18 @@ function SubjectDetailsContent() {
               });
               mergedSubjects[`${classPrefix}${s.subjectName}`] = s.coverImage;
               mergedSubjects[`${classPrefix}${s.subjectName.split(' (')[0].trim()}`] = s.coverImage;
+
+              if (s.subjectCode) {
+                const rawCode = String(s.subjectCode).trim();
+                const bnCode = toBengaliDigits(rawCode);
+                const enCode = toEnglishDigits(rawCode);
+                mergedSubjects[`${classPrefix}code_${rawCode}`] = s.coverImage;
+                mergedSubjects[`${classPrefix}code_${bnCode}`] = s.coverImage;
+                mergedSubjects[`${classPrefix}code_${enCode}`] = s.coverImage;
+                mergedSubjects[`${classPrefix}${rawCode}`] = s.coverImage;
+                mergedSubjects[`${classPrefix}${bnCode}`] = s.coverImage;
+                mergedSubjects[`${classPrefix}${enCode}`] = s.coverImage;
+              }
             }
           });
         }
@@ -507,7 +529,16 @@ function SubjectDetailsContent() {
       covers.classes?.[selectedClass] ||
       covers.classes?.[String(selectedClass)] ||
       "";
-    const subjectCover = resolveSubjectCover(covers.subjects, selectedClass, selectedSubject);
+    const matchedSubjectObj = getSubjectsForClassAndGroup(selectedClass, "all").find(
+      (s) => s.name === selectedSubject || s.name.startsWith(selectedSubject) || selectedSubject.startsWith(s.name)
+    );
+    const subjectCover = resolveSubjectCover(
+      covers.subjects,
+      selectedClass,
+      selectedSubject,
+      undefined,
+      (matchedSubjectObj as any)?.code
+    );
 
     // 1. 🎁 Class-wise Free Model Test for this subject
     list.push({

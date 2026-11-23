@@ -30,10 +30,14 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# local env files (protect database credentials)
+# local & production env files (protect database credentials)
 .env
+.env.*
+!.env.example
 .env*.local
 .env.local
+.env.production
+.env.production.local
 
 # vercel
 .vercel/

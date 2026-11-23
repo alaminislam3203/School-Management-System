@@ -190,8 +190,9 @@ export default function BranchContactSection() {
           চলুন কথা বলি
         </h2>
         <p className="text-xs sm:text-sm md:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
-          শিক্ষানোভা একাডেমি, ৪র্থ-দ্বাদশ শ্রেণি ভর্তি, অধ্যায়ভিত্তিক রঙিন শিট কিংবা
-          পরীক্ষার রেজাল্ট নিয়ে যেকোনো প্রশ্ন থাকলে নির্দ্বিধায় বার্তা দিন।
+          শিক্ষানোভা একাডেমি, ৪র্থ-দ্বাদশ শ্রেণি ভর্তি, অধ্যায়ভিত্তিক রঙিন শিট
+          কিংবা পরীক্ষার রেজাল্ট নিয়ে যেকোনো প্রশ্ন থাকলে নির্দ্বিধায় বার্তা
+          দিন।
         </p>
       </div>
 
@@ -528,7 +529,7 @@ export default function BranchContactSection() {
               </p>
             </div>
             <a
-              href="https://maps.google.com?q=Jummapara,Nilphamari"
+              href="https://www.google.com/maps/dir//Shikkha+Nova+Coaching,+Sadar+-+%E0%A6%9C%E0%A7%81%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%BE%E0%A6%AA%E0%A6%BE%E0%A7%9C%E0%A6%BE,+Nilphamari+5300/@23.7746479,90.4031033,8z/data=!4m17!1m8!3m7!1s0x39e3596309b60cbb:0xe9eea40b055658ba!2sShikkha+Nova+Coaching!8m2!3d25.9292609!4d88.8521713!15sCgxzaGlra2hhIG5vdmGSAQ9jb2FjaGluZ19jZW50ZXLgAQA!16s%2Fg%2F11_0hdzdv6!4m7!1m0!1m5!1m1!1s0x39e3596309b60cbb:0xe9eea40b055658ba!2m2!1d88.8521713!2d25.9292609?entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D"
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs font-bold text-[#C8102E] hover:underline"
@@ -539,7 +540,7 @@ export default function BranchContactSection() {
           <div className="relative h-[240px] sm:h-[300px] md:h-[350px]">
             <iframe
               title="Shikkha Nova Location"
-              src="https://www.google.com/maps?q=Jummapara,Nilphamari&output=embed"
+              src="https://www.google.com/maps/dir//Shikkha+Nova+Coaching,+Sadar+-+%E0%A6%9C%E0%A7%81%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%BE%E0%A6%AA%E0%A6%BE%E0%A7%9C%E0%A6%BE,+Nilphamari+5300/@23.7746479,90.4031033,8z/data=!4m17!1m8!3m7!1s0x39e3596309b60cbb:0xe9eea40b055658ba!2sShikkha+Nova+Coaching!8m2!3d25.9292609!4d88.8521713!15sCgxzaGlra2hhIG5vdmGSAQ9jb2FjaGluZ19jZW50ZXLgAQA!16s%2Fg%2F11_0hdzdv6!4m7!1m0!1m5!1m1!1s0x39e3596309b60cbb:0xe9eea40b055658ba!2m2!1d88.8521713!2d25.9292609?entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D"
               className="w-full h-full grayscale-25 opacity-90 hover:grayscale-0 hover:opacity-100 transition-all duration-500"
               style={{ border: 0 }}
               loading="lazy"

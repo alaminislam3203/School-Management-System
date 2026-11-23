@@ -416,13 +416,12 @@ function SubjectDetailsContent() {
           .then((r) => r.json())
           .catch(() => ({ questions: [] }));
 
-        // 3. Fetch Covers & Subjects (with timestamp cache buster for mobile)
-        const now = Date.now();
-        const coversPromise = fetch(`/api/quiz/covers?t=${now}`, { cache: "no-store" })
+        // 3. Fetch Covers & Subjects
+        const coversPromise = fetch(`/api/quiz/covers`)
           .then((r) => r.json())
           .catch(() => ({ covers: DEFAULT_QUIZ_COVERS }));
 
-        const subjectsPromise = fetch(`/api/subjects?t=${now}`, { cache: "no-store" })
+        const subjectsPromise = fetch(`/api/subjects`)
           .then((r) => r.json())
           .catch(() => ({ subjects: [] }));
 
@@ -482,10 +481,6 @@ function SubjectDetailsContent() {
         if (subjectsRes?.subjects && Array.isArray(subjectsRes.subjects)) {
           subjectsRes.subjects.forEach((s: any) => {
             if (s.coverImage && s.classGrade) {
-              // Ignore non-existent mock placeholders
-              if (typeof s.coverImage === 'string' && s.coverImage.includes('/shikkha_nova/subject_covers/')) {
-                return;
-              }
               const classPrefix = `${s.classGrade}_`;
               const allAliases = generateSubjectAliases(s.classGrade, s.subjectName, s.bookTitle);
               allAliases.forEach((aliasKey) => {
@@ -2214,12 +2209,7 @@ function SubjectDetailsContent() {
                             alt={exam.title}
                             loading="lazy"
                             onError={(e) => {
-                              const target = e.currentTarget as HTMLImageElement;
-                              if (!target.src.includes('/books/')) {
-                                target.src = '/books/bangla.svg';
-                              } else {
-                                target.style.display = 'none';
-                              }
+                              (e.currentTarget as HTMLElement).style.display = 'none';
                             }}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           />

@@ -170,6 +170,17 @@ export interface UserQuizPurchase {
   packageName?: string;
 }
 
+function optimizeCoverUrl(url: string, width = 360): string {
+  if (!url || typeof url !== "string") return "";
+  if (url.includes("cloudinary.com") && url.includes("/upload/")) {
+    const parts = url.split("/upload/");
+    const base = parts[0] + "/upload/";
+    const after = parts[1].replace(/^(?:f_auto,q_auto(?:[:a-z]+)?,w_\d+,c_[a-z]+\/)+/, "");
+    return `${base}f_auto,q_auto:eco,w_${width},c_limit/${after}`;
+  }
+  return url;
+}
+
 function SubjectCoverCard({
   cover,
   subjectName,
@@ -179,37 +190,17 @@ function SubjectCoverCard({
   subjectName: string;
   icon?: string;
 }) {
-  const [imgSrc, setImgSrc] = useState(cover);
-  const [failed, setFailed] = useState(!cover);
+  const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    setImgSrc(cover);
-    setFailed(!cover);
+    setLoading(true);
+    setFailed(false);
   }, [cover]);
 
-  const getFallbackSvg = (name: string): string => {
-    const lower = name.toLowerCase();
-    if (name.includes("বাংলা")) return "/books/bangla.svg";
-    if (lower.includes("english") || name.includes("ইংরেজি")) return "/books/english.svg";
-    if (name.includes("গণিত")) return "/books/math.svg";
-    if (name.includes("বিজ্ঞান") || name.includes("পদার্থ") || name.includes("রসায়ন") || name.includes("জীব")) return "/books/science.svg";
-    if (name.includes("বাংলাদেশ") || name.includes("ইতিহাস") || name.includes("পৌরনীতি")) return "/books/bgs.svg";
-    if (name.includes("ইসলাম")) return "/books/islam.svg";
-    if (name.includes("ICT") || name.includes("তথ্য")) return "/books/ict.svg";
-    if (name.includes("হিসাব") || name.includes("ব্যবসায়") || name.includes("ফিন্যান্স") || name.includes("অর্থনীতি")) return "/books/accounting.svg";
-    return "/books/science.svg";
-  };
+  const optimizedUrl = useMemo(() => optimizeCoverUrl(cover, 360), [cover]);
 
-  const handleError = () => {
-    const localFallback = getFallbackSvg(subjectName);
-    if (imgSrc && imgSrc !== localFallback && !imgSrc.startsWith("/books/")) {
-      setImgSrc(localFallback);
-    } else {
-      setFailed(true);
-    }
-  };
-
-  if (failed || !imgSrc) {
+  if (!cover || failed) {
     return (
       <div className="w-full h-full flex flex-col items-center justify-center p-3 text-center bg-gradient-to-br from-slate-800 to-slate-900 text-white relative select-none">
         <div className="text-3xl mb-2 transition-transform group-hover:scale-110">
@@ -226,13 +217,24 @@ function SubjectCoverCard({
   }
 
   return (
-    <img
-      src={imgSrc}
-      alt={subjectName}
-      loading="lazy"
-      onError={handleError}
-      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-    />
+    <div className="w-full h-full relative overflow-hidden bg-slate-100">
+      {loading && (
+        <div className="absolute inset-0 bg-slate-200 animate-pulse flex items-center justify-center text-slate-400">
+          <span className="text-2xl">{icon || "📚"}</span>
+        </div>
+      )}
+      <img
+        src={optimizedUrl}
+        alt={subjectName}
+        loading="lazy"
+        decoding="async"
+        onLoad={() => setLoading(false)}
+        onError={() => setFailed(true)}
+        className={`w-full h-full object-cover group-hover:scale-105 transition-all duration-300 ${
+          loading ? "opacity-0" : "opacity-100"
+        }`}
+      />
+    </div>
   );
 }
 
@@ -504,13 +506,12 @@ export default function QuizPage() {
       }
     } catch {}
 
-    // Live sync quiz covers and individual subject book covers together via Promise.all (with cache buster for mobile)
-    const now = Date.now();
+    // Live sync quiz covers and individual subject book covers together via Promise.all
     Promise.all([
-      fetch(`/api/quiz/covers?t=${now}`, { cache: "no-store" })
+      fetch("/api/quiz/covers")
         .then((res) => res.json())
         .catch(() => ({ covers: null })),
-      fetch(`/api/subjects?t=${now}`, { cache: "no-store" })
+      fetch("/api/subjects")
         .then((res) => res.json())
         .catch(() => ({ subjects: [] })),
     ])
@@ -521,10 +522,6 @@ export default function QuizPage() {
         if (subjectsData?.subjects && Array.isArray(subjectsData.subjects)) {
           subjectsData.subjects.forEach((s: any) => {
             if (s.coverImage && s.classGrade) {
-              // Ignore non-existent mock placeholders
-              if (typeof s.coverImage === 'string' && s.coverImage.includes('/shikkha_nova/subject_covers/')) {
-                return;
-              }
               const classPrefix = `${s.classGrade}_`;
 
               // 1. Strict Index by Subject Code (Bengali & English digits)

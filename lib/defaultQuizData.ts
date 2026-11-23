@@ -624,131 +624,132 @@ export interface QuizSubjectItem {
   icon: string;
   color: string;
   group?: AcademicGroup;
+  code?: string;
 }
 
 // ─── Class 4 & 5 Subjects (NCTB Primary) ───
 export const CLASS_4_SUBJECTS: QuizSubjectItem[] = [
-  { name: 'বাংলা', icon: '📖', color: 'from-rose-500 to-red-600' },
-  { name: 'ইংরেজি', icon: '🔤', color: 'from-blue-500 to-indigo-600' },
-  { name: 'প্রাথমিক গণিত', icon: '➗', color: 'from-emerald-500 to-teal-600' },
-  { name: 'প্রাথমিক বিজ্ঞান', icon: '🔬', color: 'from-purple-500 to-violet-600' },
-  { name: 'বাংলাদেশ ও বিশ্বপরিচয়', icon: '🌍', color: 'from-amber-500 to-orange-600' },
-  { name: 'ইসলাম ও নৈতিক শিক্ষা', icon: '🕌', color: 'from-emerald-600 to-green-700' },
-  { name: 'হিন্দুধর্ম ও নৈতিক শিক্ষা', icon: '🛕', color: 'from-amber-600 to-orange-700' },
+  { name: 'বাংলা', icon: '📖', color: 'from-rose-500 to-red-600', code: '101' },
+  { name: 'ইংরেজি', icon: '🔤', color: 'from-blue-500 to-indigo-600', code: '102' },
+  { name: 'প্রাথমিক গণিত', icon: '➗', color: 'from-emerald-500 to-teal-600', code: '103' },
+  { name: 'প্রাথমিক বিজ্ঞান', icon: '🔬', color: 'from-purple-500 to-violet-600', code: '104' },
+  { name: 'বাংলাদেশ ও বিশ্বপরিচয়', icon: '🌍', color: 'from-amber-500 to-orange-600', code: '105' },
+  { name: 'ইসলাম ও নৈতিক শিক্ষা', icon: '🕌', color: 'from-emerald-600 to-green-700', code: '106' },
+  { name: 'হিন্দুধর্ম ও নৈতিক শিক্ষা', icon: '🛕', color: 'from-amber-600 to-orange-700', code: '107' },
 ];
 
 export const CLASS_5_SUBJECTS: QuizSubjectItem[] = [
-  { name: 'বাংলা', icon: '📖', color: 'from-rose-500 to-red-600' },
-  { name: 'ইংরেজি', icon: '🔤', color: 'from-blue-500 to-indigo-600' },
-  { name: 'প্রাথমিক গণিত', icon: '➗', color: 'from-emerald-500 to-teal-600' },
-  { name: 'প্রাথমিক বিজ্ঞান', icon: '🔬', color: 'from-purple-500 to-violet-600' },
-  { name: 'বাংলাদেশ ও বিশ্বপরিচয়', icon: '🌍', color: 'from-amber-500 to-orange-600' },
-  { name: 'ইসলাম ও নৈতিক শিক্ষা', icon: '🕌', color: 'from-emerald-600 to-green-700' },
-  { name: 'হিন্দুধর্ম ও নৈতিক শিক্ষা', icon: '🛕', color: 'from-amber-600 to-orange-700' },
+  { name: 'বাংলা', icon: '📖', color: 'from-rose-500 to-red-600', code: '101' },
+  { name: 'ইংরেজি', icon: '🔤', color: 'from-blue-500 to-indigo-600', code: '102' },
+  { name: 'প্রাথমিক গণিত', icon: '➗', color: 'from-emerald-500 to-teal-600', code: '103' },
+  { name: 'প্রাথমিক বিজ্ঞান', icon: '🔬', color: 'from-purple-500 to-violet-600', code: '104' },
+  { name: 'বাংলাদেশ ও বিশ্বপরিচয়', icon: '🌍', color: 'from-amber-500 to-orange-600', code: '105' },
+  { name: 'ইসলাম ও নৈতিক শিক্ষা', icon: '🕌', color: 'from-emerald-600 to-green-700', code: '106' },
+  { name: 'হিন্দুধর্ম ও নৈতিক শিক্ষা', icon: '🛕', color: 'from-amber-600 to-orange-700', code: '107' },
 ];
 
 // ─── Class 9-10 (SSC Secondary) ───
 export const COMPULSORY_SUBJECTS_9_10: QuizSubjectItem[] = [
-  { name: 'বাংলা ১ম পত্র', icon: '📖', color: 'from-rose-500 to-red-600', group: 'compulsory' },
-  { name: 'বাংলা ২য় পত্র', icon: '📝', color: 'from-amber-500 to-rose-600', group: 'compulsory' },
-  { name: 'ইংরেজি ১ম পত্র', icon: '🔤', color: 'from-blue-500 to-indigo-600', group: 'compulsory' },
-  { name: 'ইংরেজি ২য় পত্র', icon: '✍️', color: 'from-cyan-500 to-sky-600', group: 'compulsory' },
-  { name: 'সাধারণ গণিত', icon: '➗', color: 'from-emerald-500 to-teal-600', group: 'compulsory' },
-  { name: 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)', icon: '💻', color: 'from-cyan-500 to-blue-600', group: 'compulsory' },
-  { name: 'ইসলাম ও নৈতিক শিক্ষা', icon: '🕌', color: 'from-emerald-600 to-green-700', group: 'compulsory' },
-  { name: 'হিন্দুধর্ম ও নৈতিক শিক্ষা', icon: '🛕', color: 'from-amber-600 to-orange-700', group: 'compulsory' },
+  { name: 'বাংলা ১ম পত্র', icon: '📖', color: 'from-rose-500 to-red-600', group: 'compulsory', code: '101' },
+  { name: 'বাংলা ২য় পত্র', icon: '📝', color: 'from-amber-500 to-rose-600', group: 'compulsory', code: '102' },
+  { name: 'ইংরেজি ১ম পত্র', icon: '🔤', color: 'from-blue-500 to-indigo-600', group: 'compulsory', code: '107' },
+  { name: 'ইংরেজি ২য় পত্র', icon: '✍️', color: 'from-cyan-500 to-sky-600', group: 'compulsory', code: '108' },
+  { name: 'সাধারণ গণিত', icon: '➗', color: 'from-emerald-500 to-teal-600', group: 'compulsory', code: '109' },
+  { name: 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)', icon: '💻', color: 'from-cyan-500 to-blue-600', group: 'compulsory', code: '154' },
+  { name: 'ইসলাম ও নৈতিক শিক্ষা', icon: '🕌', color: 'from-emerald-600 to-green-700', group: 'compulsory', code: '111' },
+  { name: 'হিন্দুধর্ম ও নৈতিক শিক্ষা', icon: '🛕', color: 'from-amber-600 to-orange-700', group: 'compulsory', code: '112' },
 ];
 
 export const SCIENCE_SUBJECTS_9_10: QuizSubjectItem[] = [
-  { name: 'পদার্থবিজ্ঞান', icon: '⚛️', color: 'from-sky-500 to-blue-700', group: 'science' },
-  { name: 'রসায়ন', icon: '🧪', color: 'from-emerald-500 to-teal-700', group: 'science' },
-  { name: 'জীববিজ্ঞান', icon: '🧬', color: 'from-green-500 to-emerald-700', group: 'science' },
-  { name: 'উচ্চতর গণিত', icon: '📐', color: 'from-indigo-500 to-purple-700', group: 'science' },
-  { name: 'কৃষিশিক্ষা', icon: '🌾', color: 'from-emerald-600 to-green-800', group: 'science' },
-  { name: 'গার্হস্থ্য বিজ্ঞান', icon: '🏡', color: 'from-pink-500 to-rose-700', group: 'science' },
-  { name: 'বাংলাদেশ ও বিশ্বপরিচয়', icon: '🌍', color: 'from-amber-500 to-orange-600', group: 'science' },
+  { name: 'পদার্থবিজ্ঞান', icon: '⚛️', color: 'from-sky-500 to-blue-700', group: 'science', code: '136' },
+  { name: 'রসায়ন', icon: '🧪', color: 'from-emerald-500 to-teal-700', group: 'science', code: '137' },
+  { name: 'জীববিজ্ঞান', icon: '🧬', color: 'from-green-500 to-emerald-700', group: 'science', code: '138' },
+  { name: 'উচ্চতর গণিত', icon: '📐', color: 'from-indigo-500 to-purple-700', group: 'science', code: '126' },
+  { name: 'কৃষিশিক্ষা', icon: '🌾', color: 'from-emerald-600 to-green-800', group: 'science', code: '134' },
+  { name: 'গার্হস্থ্য বিজ্ঞান', icon: '🏡', color: 'from-pink-500 to-rose-700', group: 'science', code: '151' },
+  { name: 'বাংলাদেশ ও বিশ্বপরিচয়', icon: '🌍', color: 'from-amber-500 to-orange-600', group: 'science', code: '150' },
 ];
 
 export const HUMANITIES_SUBJECTS_9_10: QuizSubjectItem[] = [
-  { name: 'বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা', icon: '🏛️', color: 'from-amber-600 to-yellow-800', group: 'humanities' },
-  { name: 'ভূগোল ও পরিবেশ', icon: '🗺️', color: 'from-teal-500 to-emerald-700', group: 'humanities' },
-  { name: 'পৌরনীতি ও নাগরিকতা', icon: '⚖️', color: 'from-rose-500 to-red-700', group: 'humanities' },
-  { name: 'অর্থনীতি', icon: '📈', color: 'from-blue-500 to-cyan-700', group: 'humanities' },
-  { name: 'কৃষিশিক্ষা', icon: '🌾', color: 'from-emerald-600 to-green-800', group: 'humanities' },
-  { name: 'গার্হস্থ্য বিজ্ঞান', icon: '🏡', color: 'from-pink-500 to-rose-700', group: 'humanities' },
-  { name: 'সাধারণ বিজ্ঞান', icon: '🔬', color: 'from-purple-500 to-violet-700', group: 'humanities' },
+  { name: 'বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা', icon: '🏛️', color: 'from-amber-600 to-yellow-800', group: 'humanities', code: '153' },
+  { name: 'ভূগোল ও পরিবেশ', icon: '🗺️', color: 'from-teal-500 to-emerald-700', group: 'humanities', code: '110' },
+  { name: 'পৌরনীতি ও নাগরিকতা', icon: '⚖️', color: 'from-rose-500 to-red-700', group: 'humanities', code: '140' },
+  { name: 'অর্থনীতি', icon: '📈', color: 'from-blue-500 to-cyan-700', group: 'humanities', code: '141' },
+  { name: 'কৃষিশিক্ষা', icon: '🌾', color: 'from-emerald-600 to-green-800', group: 'humanities', code: '134' },
+  { name: 'গার্হস্থ্য বিজ্ঞান', icon: '🏡', color: 'from-pink-500 to-rose-700', group: 'humanities', code: '151' },
+  { name: 'সাধারণ বিজ্ঞান', icon: '🔬', color: 'from-purple-500 to-violet-700', group: 'humanities', code: '127' },
 ];
 
 export const COMMERCE_SUBJECTS_9_10: QuizSubjectItem[] = [
-  { name: 'হিসাববিজ্ঞান', icon: '📊', color: 'from-emerald-600 to-teal-800', group: 'commerce' },
-  { name: 'ব্যবসায় উদ্যোগ', icon: '🏢', color: 'from-indigo-600 to-blue-800', group: 'commerce' },
-  { name: 'ফিন্যান্স ও ব্যাংকিং', icon: '🏦', color: 'from-cyan-600 to-sky-800', group: 'commerce' },
-  { name: 'কৃষিশিক্ষা', icon: '🌾', color: 'from-emerald-600 to-green-800', group: 'commerce' },
-  { name: 'গার্হস্থ্য বিজ্ঞান', icon: '🏡', color: 'from-pink-500 to-rose-700', group: 'commerce' },
-  { name: 'সাধারণ বিজ্ঞান', icon: '🔬', color: 'from-purple-500 to-violet-700', group: 'commerce' },
+  { name: 'হিসাববিজ্ঞান', icon: '📊', color: 'from-emerald-600 to-teal-800', group: 'commerce', code: '146' },
+  { name: 'ব্যবসায় উদ্যোগ', icon: '🏢', color: 'from-indigo-600 to-blue-800', group: 'commerce', code: '143' },
+  { name: 'ফিন্যান্স ও ব্যাংকিং', icon: '🏦', color: 'from-cyan-600 to-sky-800', group: 'commerce', code: '152' },
+  { name: 'কৃষিশিক্ষা', icon: '🌾', color: 'from-emerald-600 to-green-800', group: 'commerce', code: '134' },
+  { name: 'গার্হস্থ্য বিজ্ঞান', icon: '🏡', color: 'from-pink-500 to-rose-700', group: 'commerce', code: '151' },
+  { name: 'সাধারণ বিজ্ঞান', icon: '🔬', color: 'from-purple-500 to-violet-700', group: 'commerce', code: '127' },
 ];
 
 // ─── Class 11-12 (HSC / Higher Secondary / Intermediate) ───
 export const HSC_COMPULSORY_SUBJECTS: QuizSubjectItem[] = [
-  { name: 'বাংলা ১ম পত্র', icon: '📖', color: 'from-rose-500 to-red-600', group: 'compulsory' },
-  { name: 'বাংলা ২য় পত্র', icon: '📝', color: 'from-amber-500 to-rose-600', group: 'compulsory' },
-  { name: 'ইংরেজি ১ম পত্র', icon: '🔤', color: 'from-blue-500 to-indigo-600', group: 'compulsory' },
-  { name: 'ইংরেজি ২য় পত্র', icon: '✍️', color: 'from-cyan-500 to-sky-600', group: 'compulsory' },
-  { name: 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)', icon: '💻', color: 'from-cyan-500 to-blue-600', group: 'compulsory' },
+  { name: 'বাংলা ১ম পত্র', icon: '📖', color: 'from-rose-500 to-red-600', group: 'compulsory', code: '101' },
+  { name: 'বাংলা ২য় পত্র', icon: '📝', color: 'from-amber-500 to-rose-600', group: 'compulsory', code: '102' },
+  { name: 'ইংরেজি ১ম পত্র', icon: '🔤', color: 'from-blue-500 to-indigo-600', group: 'compulsory', code: '107' },
+  { name: 'ইংরেজি ২য় পত্র', icon: '✍️', color: 'from-cyan-500 to-sky-600', group: 'compulsory', code: '108' },
+  { name: 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)', icon: '💻', color: 'from-cyan-500 to-blue-600', group: 'compulsory', code: '275' },
 ];
 
 export const HSC_SCIENCE_SUBJECTS: QuizSubjectItem[] = [
-  { name: 'পদার্থবিজ্ঞান ১ম পত্র', icon: '⚛️', color: 'from-sky-500 to-blue-700', group: 'science' },
-  { name: 'পদার্থবিজ্ঞান ২য় পত্র', icon: '⚡', color: 'from-blue-600 to-indigo-800', group: 'science' },
-  { name: 'রসায়ন ১ম পত্র', icon: '🧪', color: 'from-emerald-500 to-teal-700', group: 'science' },
-  { name: 'রসায়ন ২য় পত্র', icon: '🧫', color: 'from-teal-600 to-cyan-800', group: 'science' },
-  { name: 'জীববিজ্ঞান ১ম পত্র', icon: '🌱', color: 'from-green-500 to-emerald-700', group: 'science' },
-  { name: 'জীববিজ্ঞান ২য় পত্র', icon: '🧬', color: 'from-emerald-600 to-teal-800', group: 'science' },
-  { name: 'উচ্চতর গণিত ১ম পত্র', icon: '📐', color: 'from-indigo-500 to-purple-700', group: 'science' },
-  { name: 'উচ্চতর গণিত ২য় পত্র', icon: '📊', color: 'from-purple-600 to-violet-800', group: 'science' },
+  { name: 'পদার্থবিজ্ঞান ১ম পত্র', icon: '⚛️', color: 'from-sky-500 to-blue-700', group: 'science', code: '174' },
+  { name: 'পদার্থবিজ্ঞান ২য় পত্র', icon: '⚡', color: 'from-blue-600 to-indigo-800', group: 'science', code: '175' },
+  { name: 'রসায়ন ১ম পত্র', icon: '🧪', color: 'from-emerald-500 to-teal-700', group: 'science', code: '176' },
+  { name: 'রসায়ন ২য় পত্র', icon: '🧫', color: 'from-teal-600 to-cyan-800', group: 'science', code: '177' },
+  { name: 'জীববিজ্ঞান ১ম পত্র', icon: '🌱', color: 'from-green-500 to-emerald-700', group: 'science', code: '178' },
+  { name: 'জীববিজ্ঞান ২য় পত্র', icon: '🧬', color: 'from-emerald-600 to-teal-800', group: 'science', code: '179' },
+  { name: 'উচ্চতর গণিত ১ম পত্র', icon: '📐', color: 'from-indigo-500 to-purple-700', group: 'science', code: '265' },
+  { name: 'উচ্চতর গণিত ২য় পত্র', icon: '📊', color: 'from-purple-600 to-violet-800', group: 'science', code: '266' },
 ];
 
 export const HSC_HUMANITIES_SUBJECTS: QuizSubjectItem[] = [
-  { name: 'পৌরনীতি ও সুশাসন ১ম পত্র', icon: '⚖️', color: 'from-rose-500 to-red-700', group: 'humanities' },
-  { name: 'পৌরনীতি ও সুশাসন ২য় পত্র', icon: '🏛️', color: 'from-red-600 to-rose-800', group: 'humanities' },
-  { name: 'অর্থনীতি ১ম পত্র', icon: '📈', color: 'from-blue-500 to-cyan-700', group: 'humanities' },
-  { name: 'অর্থনীতি ২য় পত্র', icon: '📉', color: 'from-cyan-600 to-blue-800', group: 'humanities' },
-  { name: 'ইসলামের ইতিহাস ও সংস্কৃতি ১ম পত্র', icon: '🕌', color: 'from-amber-600 to-yellow-800', group: 'humanities' },
-  { name: 'ইসলামের ইতিহাস ও সংস্কৃতি ২য় পত্র', icon: '📜', color: 'from-amber-700 to-orange-800', group: 'humanities' },
-  { name: 'ইতিহাস ১ম পত্র', icon: '🏺', color: 'from-orange-600 to-amber-800', group: 'humanities' },
-  { name: 'ইতিহাস ২য় পত্র', icon: '🗺️', color: 'from-amber-800 to-yellow-900', group: 'humanities' },
-  { name: 'সমাজবিজ্ঞান ১ম পত্র', icon: '👥', color: 'from-teal-500 to-emerald-700', group: 'humanities' },
-  { name: 'সমাজবিজ্ঞান ২য় পত্র', icon: '🤝', color: 'from-teal-600 to-emerald-800', group: 'humanities' },
-  { name: 'যুক্তিবিদ্যা ১ম পত্র', icon: '💡', color: 'from-purple-500 to-violet-700', group: 'humanities' },
-  { name: 'যুক্তিবিদ্যা ২য় পত্র', icon: '🧠', color: 'from-purple-600 to-indigo-800', group: 'humanities' },
-  { name: 'ভূগোল ১ম পত্র', icon: '🌏', color: 'from-emerald-500 to-teal-700', group: 'humanities' },
-  { name: 'ভূগোল ২য় পত্র', icon: '🧭', color: 'from-emerald-600 to-teal-800', group: 'humanities' },
+  { name: 'পৌরনীতি ও সুশাসন ১ম পত্র', icon: '⚖️', color: 'from-rose-500 to-red-700', group: 'humanities', code: '269' },
+  { name: 'পৌরনীতি ও সুশাসন ২য় পত্র', icon: '🏛️', color: 'from-red-600 to-rose-800', group: 'humanities', code: '270' },
+  { name: 'অর্থনীতি ১ম পত্র', icon: '📈', color: 'from-blue-500 to-cyan-700', group: 'humanities', code: '109' },
+  { name: 'অর্থনীতি ২য় পত্র', icon: '📉', color: 'from-cyan-600 to-blue-800', group: 'humanities', code: '110' },
+  { name: 'ইসলামের ইতিহাস ও সংস্কৃতি ১ম পত্র', icon: '🕌', color: 'from-amber-600 to-yellow-800', group: 'humanities', code: '267' },
+  { name: 'ইসলামের ইতিহাস ও সংস্কৃতি ২য় পত্র', icon: '📜', color: 'from-amber-700 to-orange-800', group: 'humanities', code: '268' },
+  { name: 'ইতিহাস ১ম পত্র', icon: '🏺', color: 'from-orange-600 to-amber-800', group: 'humanities', code: '304' },
+  { name: 'ইতিহাস ২য় পত্র', icon: '🗺️', color: 'from-amber-800 to-yellow-900', group: 'humanities', code: '305' },
+  { name: 'সমাজবিজ্ঞান ১ম পত্র', icon: '👥', color: 'from-teal-500 to-emerald-700', group: 'humanities', code: '117' },
+  { name: 'সমাজবিজ্ঞান ২য় পত্র', icon: '🤝', color: 'from-teal-600 to-emerald-800', group: 'humanities', code: '118' },
+  { name: 'যুক্তিবিদ্যা ১ম পত্র', icon: '💡', color: 'from-purple-500 to-violet-700', group: 'humanities', code: '121' },
+  { name: 'যুক্তিবিদ্যা ২য় পত্র', icon: '🧠', color: 'from-purple-600 to-indigo-800', group: 'humanities', code: '122' },
+  { name: 'ভূগোল ১ম পত্র', icon: '🌏', color: 'from-emerald-500 to-teal-700', group: 'humanities', code: '125' },
+  { name: 'ভূগোল ২য় পত্র', icon: '🧭', color: 'from-emerald-600 to-teal-800', group: 'humanities', code: '126' },
 ];
 
 export const HSC_COMMERCE_SUBJECTS: QuizSubjectItem[] = [
-  { name: 'হিসাববিজ্ঞান ১ম পত্র', icon: '📊', color: 'from-emerald-600 to-teal-800', group: 'commerce' },
-  { name: 'হিসাববিজ্ঞান ২য় পত্র', icon: '📑', color: 'from-teal-700 to-emerald-900', group: 'commerce' },
-  { name: 'ব্যবসায় সংগঠন ও ব্যবস্থাপনা ১ম পত্র', icon: '🏢', color: 'from-indigo-600 to-blue-800', group: 'commerce' },
-  { name: 'ব্যবসায় সংগঠন ও ব্যবস্থাপনা ২য় পত্র', icon: '📈', color: 'from-blue-700 to-indigo-900', group: 'commerce' },
-  { name: 'ফিন্যান্স ব্যাংকিং ও বিমা ১ম পত্র', icon: '🏦', color: 'from-cyan-600 to-sky-800', group: 'commerce' },
-  { name: 'ফিন্যান্স ব্যাংকিং ও বিমা ২য় পত্র', icon: '💳', color: 'from-sky-700 to-blue-900', group: 'commerce' },
-  { name: 'উৎপাদন ব্যবস্থাপনা ও বিপণন ১ম পত্র', icon: '📦', color: 'from-amber-600 to-orange-800', group: 'commerce' },
-  { name: 'উৎপাদন ব্যবস্থাপনা ও বিপণন ২য় পত্র', icon: '🏷️', color: 'from-orange-600 to-amber-900', group: 'commerce' },
+  { name: 'হিসাববিজ্ঞান ১ম পত্র', icon: '📊', color: 'from-emerald-600 to-teal-800', group: 'commerce', code: '253' },
+  { name: 'হিসাববিজ্ঞান ২য় পত্র', icon: '📑', color: 'from-teal-700 to-emerald-900', group: 'commerce', code: '254' },
+  { name: 'ব্যবসায় সংগঠন ও ব্যবস্থাপনা ১ম পত্র', icon: '🏢', color: 'from-indigo-600 to-blue-800', group: 'commerce', code: '277' },
+  { name: 'ব্যবসায় সংগঠন ও ব্যবস্থাপনা ২য় পত্র', icon: '📈', color: 'from-blue-700 to-indigo-900', group: 'commerce', code: '278' },
+  { name: 'ফিন্যান্স ব্যাংকিং ও বিমা ১ম পত্র', icon: '🏦', color: 'from-cyan-600 to-sky-800', group: 'commerce', code: '292' },
+  { name: 'ফিন্যান্স ব্যাংকিং ও বিমা ২য় পত্র', icon: '💳', color: 'from-sky-700 to-blue-900', group: 'commerce', code: '293' },
+  { name: 'উৎপাদন ব্যবস্থাপনা ও বিপণন ১ম পত্র', icon: '📦', color: 'from-amber-600 to-orange-800', group: 'commerce', code: '286' },
+  { name: 'উৎপাদন ব্যবস্থাপনা ও বিপণন ২য় পত্র', icon: '🏷️', color: 'from-orange-600 to-amber-900', group: 'commerce', code: '287' },
 ];
 
 export const JUNIOR_SUBJECTS_5_8: QuizSubjectItem[] = [
-  { name: 'বাংলা ১ম পত্র', icon: '📖', color: 'from-rose-500 to-red-600' },
-  { name: 'বাংলা ২য় পত্র', icon: '📝', color: 'from-amber-500 to-rose-600' },
-  { name: 'ইংরেজি ১ম পত্র', icon: '🔤', color: 'from-blue-500 to-indigo-600' },
-  { name: 'ইংরেজি ২য় পত্র', icon: '✍️', color: 'from-cyan-500 to-sky-600' },
-  { name: 'গণিত', icon: '➗', color: 'from-emerald-500 to-teal-600' },
-  { name: 'বিজ্ঞান', icon: '🔬', color: 'from-purple-500 to-violet-600' },
-  { name: 'বাংলাদেশ ও বিশ্বপরিচয়', icon: '🌍', color: 'from-amber-500 to-orange-600' },
-  { name: 'ICT', icon: '💻', color: 'from-cyan-500 to-blue-600' },
-  { name: 'ইসলাম ও নৈতিক শিক্ষা', icon: '🕌', color: 'from-emerald-600 to-green-700' },
-  { name: 'হিন্দুধর্ম ও নৈতিক শিক্ষা', icon: '🛕', color: 'from-amber-600 to-orange-700' },
-  { name: 'কৃষিশিক্ষা', icon: '🌾', color: 'from-emerald-600 to-green-800' },
-  { name: 'গার্হস্থ্য বিজ্ঞান', icon: '🏡', color: 'from-pink-500 to-rose-700' },
+  { name: 'বাংলা ১ম পত্র', icon: '📖', color: 'from-rose-500 to-red-600', code: '101' },
+  { name: 'বাংলা ২য় পত্র', icon: '📝', color: 'from-amber-500 to-rose-600', code: '102' },
+  { name: 'ইংরেজি ১ম পত্র', icon: '🔤', color: 'from-blue-500 to-indigo-600', code: '107' },
+  { name: 'ইংরেজি ২য় পত্র', icon: '✍️', color: 'from-cyan-500 to-sky-600', code: '108' },
+  { name: 'গণিত', icon: '➗', color: 'from-emerald-500 to-teal-600', code: '109' },
+  { name: 'বিজ্ঞান', icon: '🔬', color: 'from-purple-500 to-violet-600', code: '127' },
+  { name: 'বাংলাদেশ ও বিশ্বপরিচয়', icon: '🌍', color: 'from-amber-500 to-orange-600', code: '150' },
+  { name: 'ICT', icon: '💻', color: 'from-cyan-500 to-blue-600', code: '154' },
+  { name: 'ইসলাম ও নৈতিক শিক্ষা', icon: '🕌', color: 'from-emerald-600 to-green-700', code: '111' },
+  { name: 'হিন্দুধর্ম ও নৈতিক শিক্ষা', icon: '🛕', color: 'from-amber-600 to-orange-700', code: '112' },
+  { name: 'কৃষিশিক্ষা', icon: '🌾', color: 'from-emerald-600 to-green-800', code: '134' },
+  { name: 'গার্হস্থ্য বিজ্ঞান', icon: '🏡', color: 'from-pink-500 to-rose-700', code: '151' },
 ];
 
 export const CLASS_LIST = [4, 5, 6, 7, 8, 9, 10, 11, 12];

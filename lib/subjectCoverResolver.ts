@@ -289,19 +289,45 @@ export function isRealUploadedCover(url?: string): boolean {
 /**
  * Resolves the best cover image for a given class and subject from the covers dictionary.
  * STRICT CLASS ISOLATION RULES:
- * 1. Only a cover with key matching `${classGrade}_<alias>` can provide a real uploaded textbook image.
- * 2. Cross-class borrowing (e.g., class 7 taking class 4 math cover) is strictly prohibited.
- * 3. If no uploaded book cover exists for this class, fallback to neutral SVG icon or empty string.
+ * 1. Priority 0: Exact match by `${classGrade}_${subjectCode}` (both Bengali & English digits)
+ * 2. Priority 1: Match by `${classGrade}_${subjectAlias}`
+ * 3. Cross-class borrowing is strictly prohibited.
+ * 4. Fallback to neutral SVG icon or empty string.
  */
 export function resolveSubjectCover(
   coversMap: Record<string, string> | undefined | null,
   classGrade: number | string,
   subjectName: string,
-  bookTitle?: string
+  bookTitle?: string,
+  subjectCode?: string | number
 ): string {
   if (!coversMap || typeof coversMap !== 'object') return '';
 
   const c = String(classGrade).trim();
+
+  // Priority 0: Exact Match by classGrade + subjectCode
+  if (subjectCode !== undefined && subjectCode !== null && String(subjectCode).trim()) {
+    const rawCode = String(subjectCode).trim();
+    const bnCode = rawCode.replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
+    const enCode = rawCode.replace(/[০-৯]/g, (d) => String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
+
+    const codeKeys = [
+      `${c}_code_${rawCode}`,
+      `${c}_code_${bnCode}`,
+      `${c}_code_${enCode}`,
+      `${c}_${rawCode}`,
+      `${c}_${bnCode}`,
+      `${c}_${enCode}`,
+    ];
+
+    for (const key of codeKeys) {
+      const cover = coversMap[key];
+      if (isRealUploadedCover(cover)) {
+        return cover;
+      }
+    }
+  }
+
   const aliases = generateSubjectAliases(classGrade, subjectName, bookTitle);
 
   // Phase 1: Look for an uploaded REAL image with class-specific key `${c}_...`

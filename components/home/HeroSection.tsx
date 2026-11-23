@@ -48,12 +48,8 @@ export function getOptimizedBannerSrc(imageUrl: string, isMobile: boolean): stri
 }
 
 export default function HeroSection() {
-  // 1. Pinned Top 3 Notices State (Vertical Swipe-Up)
-  const [pinnedNotices, setPinnedNotices] = useState<NoticeItem[]>(() => {
-    const pinned = DEFAULT_NOTICES.filter((n) => n.isPinned);
-    const rest = DEFAULT_NOTICES.filter((n) => !n.isPinned);
-    return [...pinned, ...rest].slice(0, 3);
-  });
+  // 1. Pinned Top Notices State (Vertical Swipe-Up)
+  const [pinnedNotices, setPinnedNotices] = useState<NoticeItem[]>([]);
 
   const [noticeIndex, setNoticeIndex] = useState<number>(0);
   const [noticeTransitioning, setNoticeTransitioning] = useState<boolean>(true);
@@ -68,26 +64,31 @@ export default function HeroSection() {
   const touchStartXRef = useRef<number | null>(null);
 
   useEffect(() => {
-    // Non-blocking background sync after initial page paint and hydration
-    const timer = setTimeout(() => {
-      fetch('/api/notices')
+    const fetchLatestNotices = () => {
+      fetch(`/api/notices?_t=${Date.now()}`, { cache: 'no-store' })
         .then((res) => res.json())
         .then((data) => {
-          if (data.notices && Array.isArray(data.notices) && data.notices.length > 0) {
+          if (data.notices && Array.isArray(data.notices)) {
             const all: NoticeItem[] = data.notices;
             const pinned = all.filter((n) => Boolean(n.isPinned));
             const unpinned = all.filter((n) => !n.isPinned);
-            const topThree = [...pinned, ...unpinned].slice(0, 3);
-            if (topThree.length > 0) {
-              setPinnedNotices(topThree);
-            }
+            const topNotices = [...pinned, ...unpinned].slice(0, 5);
+            setPinnedNotices(topNotices);
           }
         })
         .catch(() => {});
+    };
 
-      fetch('/api/banners')
-        .then((res) => res.json())
-        .then((data) => {
+    fetchLatestNotices();
+
+    const handleUpdate = () => {
+      fetchLatestNotices();
+    };
+    window.addEventListener('noticesUpdated', handleUpdate);
+
+    fetch('/api/banners', { cache: 'no-store' })
+      .then((res) => res.json())
+      .then((data) => {
           if (data.banners && Array.isArray(data.banners)) {
             const activeList = data.banners
               .filter((b: BannerItem) => b.isActive)
@@ -118,9 +119,10 @@ export default function HeroSection() {
           }
         })
         .catch(() => {});
-    }, 1500);
 
-    return () => clearTimeout(timer);
+    return () => {
+      window.removeEventListener('noticesUpdated', handleUpdate);
+    };
   }, []);
 
   // --- Notice Vertical Swipe-Up Logic ---
@@ -247,34 +249,51 @@ export default function HeroSection() {
             }}
             className="w-full h-full"
           >
-            {extendedNotices.map((notice, idx) => (
-              <div
-                key={`${notice.id}-${idx}`}
-                className="w-full h-9 sm:h-10 flex items-center justify-between gap-3 pr-1"
-              >
+            {totalNotices === 0 ? (
+              <div className="w-full h-9 sm:h-10 flex items-center pr-1">
                 <Link
                   href="/notices"
                   className="flex items-center gap-2 min-w-0 flex-1 group/item"
                 >
                   <span className="inline-flex items-center gap-1 bg-red-50 text-[#C8102E] border border-red-200/80 text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-md shrink-0">
                     <FaThumbtack className="w-2.5 h-2.5 -rotate-45 text-[#C8102E]" />
-                    <span className="hidden xs:inline">
-                      {notice.categoryLabel || 'জরুরি নোটিশ'}
-                    </span>
+                    <span className="hidden xs:inline">নোটিশ</span>
                   </span>
-
-                  <span className="text-xs sm:text-sm font-bold text-[#0A1E3C] group-hover/item:text-[#C8102E] truncate transition-colors">
-                    {notice.title}
+                  <span className="text-xs sm:text-sm font-semibold text-slate-600 truncate">
+                    শিক্ষা নোভা একাডেমির অফিসিয়াল নোটিশ বোর্ডে স্বাগতম
                   </span>
                 </Link>
-
-                {notice.date && (
-                  <span className="hidden lg:inline-block text-[11px] font-semibold text-slate-600 bg-slate-50 px-2.5 py-0.5 rounded-md border border-slate-200/70 shrink-0">
-                    {notice.date}
-                  </span>
-                )}
               </div>
-            ))}
+            ) : (
+              extendedNotices.map((notice, idx) => (
+                <div
+                  key={`${notice.id}-${idx}`}
+                  className="w-full h-9 sm:h-10 flex items-center justify-between gap-3 pr-1"
+                >
+                  <Link
+                    href="/notices"
+                    className="flex items-center gap-2 min-w-0 flex-1 group/item"
+                  >
+                    <span className="inline-flex items-center gap-1 bg-red-50 text-[#C8102E] border border-red-200/80 text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-md shrink-0">
+                      <FaThumbtack className="w-2.5 h-2.5 -rotate-45 text-[#C8102E]" />
+                      <span className="hidden xs:inline">
+                        {notice.categoryLabel || 'জরুরি নোটিশ'}
+                      </span>
+                    </span>
+
+                    <span className="text-xs sm:text-sm font-bold text-[#0A1E3C] group-hover/item:text-[#C8102E] truncate transition-colors">
+                      {notice.title}
+                    </span>
+                  </Link>
+
+                  {notice.date && (
+                    <span className="hidden lg:inline-block text-[11px] font-semibold text-slate-600 bg-slate-50 px-2.5 py-0.5 rounded-md border border-slate-200/70 shrink-0">
+                      {notice.date}
+                    </span>
+                  )}
+                </div>
+              ))
+            )}
           </div>
         </div>
 

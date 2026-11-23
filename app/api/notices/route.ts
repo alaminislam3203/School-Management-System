@@ -45,12 +45,12 @@ function readLocalNotices(): NoticeItem[] {
     if (fs.existsSync(LOCAL_FILE_PATH)) {
       const raw = fs.readFileSync(LOCAL_FILE_PATH, 'utf-8');
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length > 0) {
+      if (Array.isArray(parsed)) {
         return parsed.map(normalizeNotice);
       }
     }
   } catch {}
-  return DEFAULT_NOTICES.map(normalizeNotice);
+  return [];
 }
 
 function writeLocalNotices(notices: NoticeItem[]) {
@@ -108,33 +108,8 @@ async function ensureNoticeTableAndSeed(): Promise<NoticeItem[]> {
     }
 
     if (!existing || existing.length === 0) {
-      for (const item of DEFAULT_NOTICES) {
-        await prisma.$executeRawUnsafe(
-          `INSERT INTO "Notice" ("id", "title", "content", "date", "category", "categoryLabel", "targetClass", "isPinned", "summary", "details", "attachmentUrl", "createdAt", "updatedAt")
-           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
-           ON CONFLICT ("id") DO NOTHING`,
-          item.id,
-          item.title,
-          item.details || item.summary,
-          item.date,
-          item.category,
-          item.categoryLabel,
-          item.targetClass,
-          Boolean(item.isPinned),
-          item.summary,
-          item.details,
-          item.attachmentUrl || '',
-          new Date(item.createdAt || Date.now()),
-          new Date(item.createdAt || Date.now())
-        );
-      }
-
-      const seeded: any[] = await prisma.$queryRawUnsafe(
-        `SELECT * FROM "Notice" ORDER BY "updatedAt" DESC, "createdAt" DESC`
-      );
-      const normalized = seeded.map(normalizeNotice);
-      writeLocalNotices(normalized);
-      return normalized;
+      writeLocalNotices([]);
+      return [];
     }
 
     const normalized = existing.map(normalizeNotice);
@@ -342,7 +317,6 @@ export async function DELETE(req: Request) {
     }
 
     try {
-      await ensureNoticeTableAndSeed();
       await prisma.$executeRawUnsafe(`DELETE FROM "Notice" WHERE "id" = $1`, id);
     } catch {}
 

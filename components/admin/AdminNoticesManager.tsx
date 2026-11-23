@@ -16,7 +16,7 @@ import toast from 'react-hot-toast';
 import { DEFAULT_NOTICES, CATEGORY_LABELS, NoticeItem, formatNoticeDate } from '@/lib/defaultNotices';
 
 export default function AdminNoticesManager() {
-  const [notices, setNotices] = useState<NoticeItem[]>(DEFAULT_NOTICES);
+  const [notices, setNotices] = useState<NoticeItem[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -44,16 +44,13 @@ export default function AdminNoticesManager() {
   const fetchNotices = async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/notices', { cache: 'no-store' });
+      const res = await fetch(`/api/notices?_t=${Date.now()}`, { cache: 'no-store' });
       const data = await res.json();
-      if (data.notices && Array.isArray(data.notices) && data.notices.length > 0) {
+      if (data.notices && Array.isArray(data.notices)) {
         setNotices(data.notices);
-        try {
-          sessionStorage.setItem('sn_notices_cache_v1', JSON.stringify(data.notices));
-        } catch {}
       }
     } catch {
-      // Keep default notices
+      // Empty
     } finally {
       setLoading(false);
     }
@@ -129,6 +126,9 @@ export default function AdminNoticesManager() {
       if (data.notice) {
         setNotices((prev) => [data.notice, ...prev.filter((n) => n.id !== data.notice.id)]);
       }
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new Event('noticesUpdated'));
+      }
       resetForm();
       await fetchNotices();
     } catch (err: any) {
@@ -150,6 +150,9 @@ export default function AdminNoticesManager() {
       });
       if (!res.ok) throw new Error('আপডেট ব্যর্থ হয়েছে');
       toast.success(!notice.isPinned ? 'নোটিশটি পিন করা হয়েছে!' : 'নোটিশ আনপিন করা হয়েছে');
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new Event('noticesUpdated'));
+      }
       await fetchNotices();
     } catch {
       toast.error('পিন স্ট্যাটাস পরিবর্তন করা যায়নি');
@@ -187,6 +190,10 @@ export default function AdminNoticesManager() {
                   });
                   if (!res.ok) throw new Error('ডিলিট ব্যর্থ হয়েছে');
                   toast.success('নোটিশ সফলভাবে মুছে ফেলা হয়েছে!');
+                  setNotices((prev) => prev.filter((n) => n.id !== notice.id));
+                  if (typeof window !== 'undefined') {
+                    window.dispatchEvent(new Event('noticesUpdated'));
+                  }
                   await fetchNotices();
                 } catch {
                   toast.error('নোটিশ ডিলিট করতে সমস্যা হয়েছে');
@@ -374,7 +381,18 @@ export default function AdminNoticesManager() {
         </div>
 
         <div className="space-y-3">
-          {notices.map((notice) => (
+          {loading ? (
+            <div className="p-8 text-center text-xs font-bold text-slate-500 animate-pulse">
+              নোটিশ লোড হচ্ছে...
+            </div>
+          ) : notices.length === 0 ? (
+            <div className="p-10 text-center bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200 space-y-2">
+              <FaBell className="w-8 h-8 text-slate-300 mx-auto" />
+              <h4 className="text-sm font-bold text-slate-700">বর্তমানে কোনো নোটিশ নেই</h4>
+              <p className="text-xs text-slate-500">ওপরের ফর্মটি পূরণ করে নতুন নোটিশ প্রকাশ করুন।</p>
+            </div>
+          ) : (
+            notices.map((notice) => (
             <div
               key={notice.id}
               className={`p-4 sm:p-5 rounded-2xl border transition flex flex-col md:flex-row md:items-center justify-between gap-4 ${
@@ -441,7 +459,7 @@ export default function AdminNoticesManager() {
                 </button>
               </div>
             </div>
-          ))}
+          )))}
         </div>
       </div>
     </div>

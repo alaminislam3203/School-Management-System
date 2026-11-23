@@ -18,30 +18,21 @@ import { DEFAULT_NOTICES, NoticeItem, formatNoticeDate } from '@/lib/defaultNoti
 
 export default function NoticesPage() {
   const { data: session } = useSession();
-  const [notices, setNotices] = useState<NoticeItem[]>(DEFAULT_NOTICES);
+  const [notices, setNotices] = useState<NoticeItem[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [activeNotice, setActiveNotice] = useState<NoticeItem | null>(null);
 
   useEffect(() => {
     try {
-      const cached = sessionStorage.getItem('sn_notices_cache_v1');
-      if (cached) {
-        const parsed = JSON.parse(cached);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          setNotices(parsed);
-        }
-      }
+      sessionStorage.removeItem('sn_notices_cache_v1');
     } catch {}
 
-    fetch('/api/notices', { cache: 'no-store' })
+    fetch(`/api/notices?_t=${Date.now()}`, { cache: 'no-store' })
       .then((res) => res.json())
       .then((data) => {
-        if (data.notices && Array.isArray(data.notices) && data.notices.length > 0) {
+        if (data.notices && Array.isArray(data.notices)) {
           setNotices(data.notices);
-          try {
-            sessionStorage.setItem('sn_notices_cache_v1', JSON.stringify(data.notices));
-          } catch {}
         }
       })
       .catch(() => {});

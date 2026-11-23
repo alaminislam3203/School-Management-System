@@ -482,6 +482,10 @@ function SubjectDetailsContent() {
         if (subjectsRes?.subjects && Array.isArray(subjectsRes.subjects)) {
           subjectsRes.subjects.forEach((s: any) => {
             if (s.coverImage && s.classGrade) {
+              // Ignore non-existent mock placeholders
+              if (typeof s.coverImage === 'string' && s.coverImage.includes('/shikkha_nova/subject_covers/')) {
+                return;
+              }
               const classPrefix = `${s.classGrade}_`;
               const allAliases = generateSubjectAliases(s.classGrade, s.subjectName, s.bookTitle);
               allAliases.forEach((aliasKey) => {
@@ -2208,6 +2212,15 @@ function SubjectDetailsContent() {
                           <img
                             src={cardImage}
                             alt={exam.title}
+                            loading="lazy"
+                            onError={(e) => {
+                              const target = e.currentTarget as HTMLImageElement;
+                              if (!target.src.includes('/books/')) {
+                                target.src = '/books/bangla.svg';
+                              } else {
+                                target.style.display = 'none';
+                              }
+                            }}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           />
                         </div>

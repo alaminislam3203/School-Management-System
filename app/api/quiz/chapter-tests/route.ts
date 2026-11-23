@@ -5,14 +5,50 @@ import {
   findChapterTestById,
   ChapterTest,
 } from '@/lib/allChapterTestsLoader';
+import { getAllBangla5ChapterTests } from '@/lib/bangla5ChapterTests';
+import { getAllBdwp5ChapterTests } from '@/lib/bdwp5ChapterTests';
 import { getAllBdwp6ChapterTests } from '@/lib/bdwp6ChapterTests';
 import { getAllBdwp7ChapterTests } from '@/lib/bdwp7ChapterTests';
+import { getAllScience5ChapterTests } from '@/lib/science5ChapterTests';
+import { getAllMath5ChapterTests } from '@/lib/math5ChapterTests';
+import { getAllIslam5ChapterTests } from '@/lib/islam5ChapterTests';
+import { getAllHindu5ChapterTests } from '@/lib/hindu5ChapterTests';
 import fs from 'fs';
 import path from 'path';
 
 export const dynamic = 'force-dynamic';
 
-// Pre-extract Class 6 and Class 7 BGS tests if HTML files exist and caches don't
+// Pre-extract Class 5 Bangla, Math, Science & BGS, Class 6 and Class 7 BGS tests if HTML files exist and caches don't
+try {
+  getAllBangla5ChapterTests();
+} catch (e) {
+  console.error('Error auto-extracting Bangla 5:', e);
+}
+try {
+  getAllMath5ChapterTests();
+} catch (e) {
+  console.error('Error auto-extracting Math 5:', e);
+}
+try {
+  getAllIslam5ChapterTests();
+} catch (e) {
+  console.error('Error auto-extracting Islam 5:', e);
+}
+try {
+  getAllHindu5ChapterTests();
+} catch (e) {
+  console.error('Error auto-extracting Hindu 5:', e);
+}
+try {
+  getAllScience5ChapterTests();
+} catch (e) {
+  console.error('Error auto-extracting Science 5:', e);
+}
+try {
+  getAllBdwp5ChapterTests();
+} catch (e) {
+  console.error('Error auto-extracting BGS 5:', e);
+}
 try {
   getAllBdwp6ChapterTests();
 } catch (e) {
@@ -59,6 +95,21 @@ try {
   if (fs.existsSync(cachePath6)) {
     if (fs.existsSync(legacyHtml6_1)) fs.unlinkSync(legacyHtml6_1);
     if (fs.existsSync(legacyHtml6_2)) fs.unlinkSync(legacyHtml6_2);
+  }
+} catch {}
+try {
+  const legacyHtml5_1 = path.join(process.cwd(), 'MCQ-FILE', 'BGS5_Unified_Model_৫ম বাংলাদেশ ও বিশ্বপরিচয়.html');
+  const legacyHtml5_2 = path.join(process.cwd(), 'BGS5_Unified_Model_৫ম বাংলাদেশ ও বিশ্বপরিচয়.html');
+  const cachePath5 = path.join(process.cwd(), 'data', 'bdwp_5_chapter_tests.json');
+  if (fs.existsSync(cachePath5)) {
+    if (fs.existsSync(legacyHtml5_1)) fs.unlinkSync(legacyHtml5_1);
+    if (fs.existsSync(legacyHtml5_2)) fs.unlinkSync(legacyHtml5_2);
+  }
+} catch {}
+try {
+  const mcqFileDir = path.join(process.cwd(), 'MCQ-FILE');
+  if (fs.existsSync(mcqFileDir) && fs.readdirSync(mcqFileDir).length === 0) {
+    fs.rmdirSync(mcqFileDir);
   }
 } catch {}
 try {

@@ -1,13 +1,19 @@
 import fs from 'fs';
 import path from 'path';
 import { getAllBanglaChapterTests } from './banglaChapterTests';
+import { getAllBangla5ChapterTests } from './bangla5ChapterTests';
 import { getAllBanglaGrammarChapterTests } from './banglaGrammarChapterTests';
 import { getAllBanglaGrammar6ChapterTests } from './banglaGrammar6ChapterTests';
 import { getAllBanglaGrammar7ChapterTests } from './banglaGrammar7ChapterTests';
 import { getAllBanglaGrammar8ChapterTests } from './banglaGrammar8ChapterTests';
 import { getAllBdwpChapterTests } from './bdwpChapterTests';
+import { getAllBdwp5ChapterTests } from './bdwp5ChapterTests';
 import { getAllBdwp6ChapterTests } from './bdwp6ChapterTests';
 import { getAllBdwp7ChapterTests } from './bdwp7ChapterTests';
+import { getAllScience5ChapterTests } from './science5ChapterTests';
+import { getAllMath5ChapterTests } from './math5ChapterTests';
+import { getAllIslam5ChapterTests } from './islam5ChapterTests';
+import { getAllHindu5ChapterTests } from './hindu5ChapterTests';
 
 export interface ChapterQuestion {
   id: string;
@@ -71,6 +77,9 @@ export function resolveSubjectKey(
     s.includes('বাংলা') &&
     (p === '1' || s.includes('১') || s.includes('1') || s.includes('প্রথম') || (!s.includes('২') && !s.includes('2')))
   ) {
+    if (classGrade === 5) {
+      return 'bangla_5';
+    }
     return 'bangla_1st';
   }
 
@@ -81,6 +90,9 @@ export function resolveSubjectKey(
     s.includes('বাবি') ||
     s.includes('bdwp')
   ) {
+    if (classGrade === 5) {
+      return 'bdwp_5';
+    }
     if (classGrade === 6) {
       return 'bdwp_6';
     }
@@ -112,6 +124,9 @@ export function resolveSubjectKey(
 
   // 8. General Math
   if (s.includes('গণিত') || s.includes('math')) {
+    if (classGrade === 5) {
+      return 'general_math_5';
+    }
     return 'general_math';
   }
 
@@ -137,6 +152,9 @@ export function resolveSubjectKey(
 
   // 13. General Science
   if (s.includes('সাধারণ বিজ্ঞান') || (s.includes('বিজ্ঞান') && !s.includes('জীব') && !s.includes('গার্হস্থ্য'))) {
+    if (classGrade === 5) {
+      return 'science_5';
+    }
     return 'general_science';
   }
 
@@ -152,11 +170,17 @@ export function resolveSubjectKey(
 
   // 16. Islam & Moral Education
   if (s.includes('ইসলাম') || s.includes('islam')) {
+    if (classGrade === 5) {
+      return 'islam_5';
+    }
     return 'islam';
   }
 
   // 17. Hindu Religion & Moral Education
   if (s.includes('হিন্দু') || s.includes('hindu')) {
+    if (classGrade === 5) {
+      return 'hindu_5';
+    }
     return 'hindu';
   }
 
@@ -176,6 +200,8 @@ export function getTestsBySubjectKey(key: string, classGrade?: number | null): C
     actualKey = 'bangla_grammar_7';
   } else if (key === 'bangla_grammar' && classGrade === 8) {
     actualKey = 'bangla_grammar_8';
+  } else if (key === 'bdwp' && classGrade === 5) {
+    actualKey = 'bdwp_5';
   } else if (key === 'bdwp' && classGrade === 6) {
     actualKey = 'bdwp_6';
   } else if (key === 'bdwp' && classGrade === 7) {
@@ -203,6 +229,8 @@ export function getTestsBySubjectKey(key: string, classGrade?: number | null): C
       path.join(process.cwd(), 'data', `${actualKey}_${gradeNum}_chapter_tests.json`),
       path.join(process.cwd(), 'data', `science_${gradeNum}_chapter_tests.json`),
       path.join(process.cwd(), 'data', `general_math_${gradeNum}_chapter_tests.json`),
+      path.join(process.cwd(), 'data', `islam_${gradeNum}_chapter_tests.json`),
+      path.join(process.cwd(), 'data', `hindu_${gradeNum}_chapter_tests.json`),
     ];
     for (const cp of candidatePaths) {
       try {
@@ -219,6 +247,11 @@ export function getTestsBySubjectKey(key: string, classGrade?: number | null): C
   }
 
   // 2. Pre-existing subjects with specialized loaders (primarily Secondary / Class 9-10)
+  if (actualKey === 'bangla_5') {
+    tests = getAllBangla5ChapterTests() as ChapterTest[];
+    subjectCache.set(actualKey, tests);
+    return tests;
+  }
   if (actualKey === 'bangla_1st') {
     tests = getAllBanglaChapterTests() as ChapterTest[];
     subjectCache.set(actualKey, tests);
@@ -244,6 +277,11 @@ export function getTestsBySubjectKey(key: string, classGrade?: number | null): C
     subjectCache.set(actualKey, tests);
     return tests;
   }
+  if (actualKey === 'bdwp_5') {
+    tests = getAllBdwp5ChapterTests() as ChapterTest[];
+    subjectCache.set(actualKey, tests);
+    return tests;
+  }
   if (actualKey === 'bdwp_6') {
     tests = getAllBdwp6ChapterTests() as ChapterTest[];
     subjectCache.set(actualKey, tests);
@@ -256,6 +294,26 @@ export function getTestsBySubjectKey(key: string, classGrade?: number | null): C
   }
   if (actualKey === 'bdwp') {
     tests = getAllBdwpChapterTests() as ChapterTest[];
+    subjectCache.set(actualKey, tests);
+    return tests;
+  }
+  if (actualKey === 'science_5') {
+    tests = getAllScience5ChapterTests() as ChapterTest[];
+    subjectCache.set(actualKey, tests);
+    return tests;
+  }
+  if (actualKey === 'general_math_5') {
+    tests = getAllMath5ChapterTests() as ChapterTest[];
+    subjectCache.set(actualKey, tests);
+    return tests;
+  }
+  if (actualKey === 'islam_5') {
+    tests = getAllIslam5ChapterTests() as ChapterTest[];
+    subjectCache.set(actualKey, tests);
+    return tests;
+  }
+  if (actualKey === 'hindu_5') {
+    tests = getAllHindu5ChapterTests() as ChapterTest[];
     subjectCache.set(actualKey, tests);
     return tests;
   }
@@ -295,6 +353,12 @@ export function findChapterTestById(testId: string): ChapterTest | null {
     const found = tests.find(
       (t) =>
         t.id === testId ||
+        t.id === `c5-math-${testId}` ||
+        t.id === `c5-sci-${testId}` ||
+        t.id === `c5-bn-${testId}` ||
+        t.id === `c5-bgs-${testId}` ||
+        t.id === `c5-islam-${testId}` ||
+        t.id === `c5-hindu-${testId}` ||
         t.id === `c6-bn2-${testId}` ||
         t.id === `c7-bn2-${testId}` ||
         t.id === `c8-bn2-${testId}` ||
@@ -308,24 +372,30 @@ export function findChapterTestById(testId: string): ChapterTest | null {
 
   // Check standard subject keys
   const allKeys = [
+    'bangla_5',
     'bangla_1st',
     'bangla_grammar_6',
     'bangla_grammar_7',
     'bangla_grammar_8',
     'bangla_grammar',
+    'bdwp_5',
     'bdwp_6',
     'bdwp_7',
     'bdwp',
+    'science_5',
+    'general_science',
+    'general_math_5',
+    'general_math',
+    'islam_5',
+    'hindu_5',
     'chemistry',
     'physics',
     'biology',
     'higher_math',
-    'general_math',
     'geography',
     'history',
     'economics',
     'ict',
-    'general_science',
     'agriculture',
     'home_science',
     'islam',
@@ -333,8 +403,10 @@ export function findChapterTestById(testId: string): ChapterTest | null {
   ];
 
   // Check by class grades if not in top-level cache
-  const gradesToSearch: (number | null)[] = [null, 6, 7, 8];
-  if (testId.includes('c6') || testId.includes('class6')) {
+  const gradesToSearch: (number | null)[] = [null, 5, 6, 7, 8];
+  if (testId.includes('c5') || testId.includes('class5')) {
+    gradesToSearch.unshift(5);
+  } else if (testId.includes('c6') || testId.includes('class6')) {
     gradesToSearch.unshift(6);
   } else if (testId.includes('c7') || testId.includes('class7')) {
     gradesToSearch.unshift(7);
@@ -348,6 +420,12 @@ export function findChapterTestById(testId: string): ChapterTest | null {
       const found = tests.find(
         (t) =>
           t.id === testId ||
+          t.id === `c5-math-${testId}` ||
+          t.id === `c5-sci-${testId}` ||
+          t.id === `c5-bn-${testId}` ||
+          t.id === `c5-bgs-${testId}` ||
+          t.id === `c5-islam-${testId}` ||
+          t.id === `c5-hindu-${testId}` ||
           t.id === `c6-bn2-${testId}` ||
           t.id === `c7-bn2-${testId}` ||
           t.id === `c8-bn2-${testId}` ||

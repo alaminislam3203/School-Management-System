@@ -610,7 +610,8 @@ export default function AdminPage() {
   return (
     <div
       suppressHydrationWarning
-      className="min-h-screen w-full max-w-full bg-slate-100/80 flex flex-col lg:flex-row items-start overflow-x-hidden"
+      className="admin-layout w-full max-w-full flex h-screen h-[100dvh] overflow-hidden bg-slate-100/80"
+      style={{ height: '100vh', overflow: 'hidden' }}
     >
       {/* Hidden File Input for Quick Admin Photo Upload from Anywhere in Admin Panel */}
       <input
@@ -636,8 +637,18 @@ export default function AdminPage() {
         onTriggerPhotoUpload={() => photoInputRef.current?.click()}
       />
 
-      {/* Main Content Area with MerxoDev-Style AdminTopNav */}
-      <div className="flex-1 flex flex-col min-w-0 w-full max-w-full overflow-x-hidden">
+      {/* Main Content Column with Permanently Sticky TopNav (Exact MerxoDev Layout Shell) */}
+      <div
+        className="flex-1 flex flex-col min-w-0 h-screen h-[100dvh] overflow-hidden"
+        style={{
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          minWidth: 0,
+          height: '100vh',
+          overflow: 'hidden',
+        }}
+      >
         <AdminTopNav
           activeTab={activeTab}
           onSelectTab={handleTabChange}
@@ -653,7 +664,15 @@ export default function AdminPage() {
           onToggleSound={handleToggleSound}
         />
 
-        <main className="flex-1 w-full max-w-full min-w-0 p-2 sm:p-6 lg:p-8 pb-24 sm:pb-28 lg:pb-8 space-y-3 sm:space-y-6 overflow-x-hidden">
+        <main
+          className="admin-main admin-main-responsive flex-1 w-full max-w-full min-w-0 p-2 sm:p-6 lg:p-8 pb-24 sm:pb-28 lg:pb-8 space-y-3 sm:space-y-6 overflow-y-auto relative"
+          style={{
+            flex: 1,
+            overflowY: 'auto',
+            minHeight: 0,
+            position: 'relative',
+          }}
+        >
           {/* Executive Greeting Header Card (Clean & Compact on Mobile) */}
           <div className={`${activeTab === "dashboard" ? "hidden md:flex" : "flex"} bg-gradient-to-r from-white via-white to-slate-50/80 rounded-2xl sm:rounded-3xl p-3 sm:p-6 border border-slate-200/90 shadow-xs flex-col md:flex-row md:items-center md:justify-between gap-3 sm:gap-4`}>
             <div className="space-y-1">

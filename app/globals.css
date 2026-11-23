@@ -218,11 +218,46 @@ input, select, textarea, button, optgroup, option {
    Admin Panel Navigation & Sidebar (Inspired by MerxoDevSolutions)
    ========================================================================== */
 
-/* Admin TopNav */
+/* Admin Layout (Full viewport shell with zero body scrolling) */
+.admin-layout {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+/* Admin TopNav (Permanently sticky top bar) */
 .admin-topnav {
   height: 52px;
   min-height: 52px;
   max-height: 52px;
+  position: sticky;
+  top: 0;
+  z-index: 80;
+}
+
+.admin-topnav-search-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+}
+
+.admin-topnav-search-btn:hover {
+  border-color: #C8102E;
+  color: #0f172a;
 }
 
 .admin-mobile-menu-btn {

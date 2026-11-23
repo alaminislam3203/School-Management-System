@@ -4,7 +4,6 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useSession } from 'next-auth/react';
 import { confirmSignOut } from '@/lib/logout';
-import Logo from '@/components/common/Logo';
 import {
   FiX,
   FiChevronLeft,
@@ -12,7 +11,6 @@ import {
   FiExternalLink,
   FiLogOut,
   FiCamera,
-  FiSettings,
 } from 'react-icons/fi';
 import {
   FaAward,
@@ -221,7 +219,7 @@ export default function AdminSidebar({
 
   return (
     <>
-      {/* Mobile Backdrop (Inspired by MerxoDev) */}
+      {/* Mobile Backdrop (MerxoDev Style) */}
       {isOpen && (
         <div
           className="admin-sidebar-mobile-backdrop"
@@ -238,7 +236,7 @@ export default function AdminSidebar({
           (isOpen ? ' admin-sidebar-mobile-open' : '')
         }
       >
-        {/* Brand Header */}
+        {/* Brand Header with icon.svg */}
         <div className="admin-sidebar-brand">
           <Link
             href="/admin"
@@ -246,8 +244,13 @@ export default function AdminSidebar({
             className="flex items-center gap-2.5 no-underline min-w-0 flex-1 overflow-hidden"
             title="শিক্ষা নোভা অ্যাডমিন প্যানেল"
           >
-            <div className="w-8 h-8 rounded-lg bg-white border border-slate-200/80 shadow-xs flex items-center justify-center shrink-0 overflow-hidden">
-              <Logo size="xs" clickable={false} />
+            {/* icon.svg Brand Icon */}
+            <div className="w-8 h-8 rounded-lg bg-white border border-slate-200/90 shadow-2xs flex items-center justify-center shrink-0 overflow-hidden p-1">
+              <img
+                src="/icon.svg"
+                alt="শিক্ষা নোভা"
+                className="w-full h-full object-contain"
+              />
             </div>
 
             {!isCollapsed && (
@@ -348,12 +351,12 @@ export default function AdminSidebar({
           })}
         </nav>
 
-        {/* Bottom Profile & Footer Section */}
-        <div className="admin-sidebar-bottom">
-          {/* Admin Profile Card */}
+        {/* Bottom Profile & Footer Section - Sleek & Compact */}
+        <div className="admin-sidebar-bottom p-2 pt-2 border-t border-slate-100 space-y-1.5">
+          {/* Admin Profile Card - Small & Compact */}
           <div
-            className={`bg-slate-50 border border-slate-200/80 rounded-xl transition ${
-              isCollapsed ? 'p-1.5 flex justify-center' : 'p-2.5 flex items-center gap-2.5'
+            className={`bg-slate-50 border border-slate-200/80 rounded-lg transition ${
+              isCollapsed ? 'p-1 flex justify-center' : 'p-1.5 px-2 flex items-center gap-2'
             }`}
           >
             <div className="relative shrink-0" title={displayName}>
@@ -362,7 +365,7 @@ export default function AdminSidebar({
                   setActiveTab('settings');
                   onClose();
                 }}
-                className="w-9 h-9 rounded-xl overflow-hidden border border-[#C8102E]/40 bg-red-50 flex items-center justify-center shadow-xs cursor-pointer shrink-0"
+                className="w-7 h-7 rounded-lg overflow-hidden border border-[#C8102E]/40 bg-red-50 flex items-center justify-center shadow-2xs cursor-pointer shrink-0"
               >
                 {displayImage ? (
                   <img
@@ -371,7 +374,7 @@ export default function AdminSidebar({
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <span className="font-black text-xs text-[#C8102E]">
+                  <span className="font-black text-[11px] text-[#C8102E]">
                     {displayName.charAt(0) || 'A'}
                   </span>
                 )}
@@ -381,34 +384,34 @@ export default function AdminSidebar({
                 <button
                   type="button"
                   onClick={onTriggerPhotoUpload}
-                  title="প্রোফাইল ছবি পরিবর্তন"
-                  className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[#C8102E] hover:bg-rose-700 text-white flex items-center justify-center shadow-xs border border-white transition cursor-pointer"
+                  title="ছবি পরিবর্তন"
+                  className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#C8102E] hover:bg-rose-700 text-white flex items-center justify-center shadow-2xs border border-white transition cursor-pointer"
                 >
-                  <FiCamera className="w-2 h-2" />
+                  <FiCamera className="w-1.5 h-1.5" />
                 </button>
               )}
             </div>
 
             {!isCollapsed && (
               <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-                  <p className="text-xs font-bold text-slate-800 truncate">{displayName}</p>
+                  <p className="text-[11px] font-bold text-slate-800 truncate leading-tight">{displayName}</p>
                 </div>
-                <p className="text-[10px] text-slate-400 font-mono truncate">{displayEmail}</p>
+                <p className="text-[9.5px] text-slate-400 font-mono truncate leading-tight mt-0.5">{displayEmail}</p>
               </div>
             )}
           </div>
 
-          {/* Quick Action Links: Website & Sign out */}
-          <div className={`grid gap-1.5 mt-2 ${isCollapsed ? 'grid-cols-1' : 'grid-cols-2'}`}>
+          {/* Quick Action Links: Website & Sign out - Small & Compact */}
+          <div className={`grid gap-1 ${isCollapsed ? 'grid-cols-1' : 'grid-cols-2'}`}>
             <Link
               href="/"
               target="_blank"
               title="ওয়েবসাইটে যান"
-              className="inline-flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-1.5 px-2 rounded-lg text-[11px] transition"
+              className="inline-flex items-center justify-center gap-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-1 px-1.5 rounded-md text-[10.5px] transition"
             >
-              <FiExternalLink className="w-3 h-3 shrink-0" />
+              <FiExternalLink className="w-2.5 h-2.5 shrink-0" />
               {!isCollapsed && <span>ওয়েবসাইট</span>}
             </Link>
 
@@ -416,9 +419,9 @@ export default function AdminSidebar({
               type="button"
               onClick={() => confirmSignOut()}
               title="লগআউট"
-              className="inline-flex items-center justify-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-[#C8102E] font-bold py-1.5 px-2 rounded-lg text-[11px] transition cursor-pointer"
+              className="inline-flex items-center justify-center gap-1 bg-rose-50 hover:bg-rose-100 text-[#C8102E] font-semibold py-1 px-1.5 rounded-md text-[10.5px] transition cursor-pointer"
             >
-              <FiLogOut className="w-3 h-3 shrink-0" />
+              <FiLogOut className="w-2.5 h-2.5 shrink-0" />
               {!isCollapsed && <span>লগআউট</span>}
             </button>
           </div>

@@ -15,7 +15,6 @@ import {
   FiExternalLink,
   FiCheck,
   FiX,
-  FiActivity,
   FiLayers,
   FiUser,
   FiLogOut,
@@ -37,21 +36,21 @@ export interface RouteMeta {
 }
 
 export const ADMIN_TAB_META: Record<AdminTab, RouteMeta> = {
-  dashboard: { title: 'ড্যাশবোর্ড ওভারভিউ', category: 'মেইন' },
-  banners: { title: 'ব্যানার স্লাইডার', category: 'হোমপেজ' },
-  achievers: { title: 'আমাদের সাফল্য গাঁথা', category: 'হোমপেজ' },
-  purchases: { title: 'শিট পেমেন্ট যাচাই', category: 'অ্যাকাউন্টিং' },
-  coachingFees: { title: 'কোচিং মাসিক ফি (৳১২০০)', category: 'অ্যাকাউন্টিং' },
-  addPdf: { title: 'পিডিএফ শিট ও কার্ড', category: 'শিক্ষা উপকরণ' },
-  mcqQuiz: { title: 'অনলাইন কুইজ টেস্ট', category: 'পরীক্ষা' },
-  addResult: { title: 'রেজাল্ট আপলোড', category: 'পরীক্ষা' },
-  gallery: { title: 'ফটো গ্যালারি', category: 'মিডিয়া' },
-  notices: { title: 'নোটিশ বোর্ড', category: 'যোগাযোগ' },
-  students: { title: 'শিক্ষার্থী তালিকা ও ভর্তি', category: 'ডাটাবেস' },
-  subjects: { title: 'বিষয় ও NCTB পাঠ্যবই', category: 'শিক্ষা উপকরণ' },
-  attendance: { title: 'দৈনিক হাজিরা শিট', category: 'একাডেমিক' },
-  sms: { title: 'বাল্ক এসএমএস সেন্টার', category: 'যোগাযোগ' },
-  settings: { title: 'অ্যাডমিন প্রোফাইল সেটিংস', category: 'কনফিগ' },
+  dashboard: { title: 'Dashboard', category: 'Core' },
+  banners: { title: 'Banners Slider', category: 'Marketing' },
+  achievers: { title: 'Achievers', category: 'Social Proof' },
+  purchases: { title: 'Sheet Payments', category: 'Accounting' },
+  coachingFees: { title: 'Coaching Fees', category: 'Accounting' },
+  addPdf: { title: 'PDF Materials', category: 'Content' },
+  mcqQuiz: { title: 'Online Quiz & MCQ', category: 'Exam' },
+  addResult: { title: 'Exam Results', category: 'Exam' },
+  gallery: { title: 'Photo Gallery', category: 'Media' },
+  notices: { title: 'Notice Board', category: 'Communication' },
+  students: { title: 'Student Database', category: 'Records' },
+  subjects: { title: 'NCTB Books & Subjects', category: 'Academics' },
+  attendance: { title: 'Daily Attendance', category: 'Academics' },
+  sms: { title: 'Bulk SMS Center', category: 'Communication' },
+  settings: { title: 'Admin Settings', category: 'System' },
 };
 
 interface AdminTopNavProps {
@@ -96,13 +95,13 @@ export default function AdminTopNav({
   const gKeyPressedRef = useRef<boolean>(false);
 
   const currentTabMeta = ADMIN_TAB_META[activeTab] || {
-    title: 'অ্যাডমিন কনসোল',
-    category: 'মেইন',
+    title: 'Console',
+    category: 'Admin',
   };
 
   const totalAlerts = dismissedNotifs ? 0 : pendingCount + feePendingCount;
 
-  // Close dropdowns when clicking outside
+  // Close dropdown on outside click
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(e.target as Node)) {
@@ -113,7 +112,7 @@ export default function AdminTopNav({
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Keyboard Shortcuts Handler (? for shortcuts, G+Key navigation)
+  // Global Keyboard Shortcuts (Ctrl+K, ?, G+Key Navigation)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const activeTag = document.activeElement?.tagName?.toLowerCase();
@@ -190,70 +189,84 @@ export default function AdminTopNav({
     <>
       <header
         ref={navRef}
-        className="admin-topnav sticky top-0 z-30 bg-white/95 backdrop-blur-md px-3 sm:px-6 border-b border-slate-200/90 flex items-center justify-between gap-2 transition-all w-full max-w-full"
+        style={{
+          height: 52,
+          minHeight: 52,
+          maxHeight: 52,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          padding: '0 18px',
+          background: 'rgba(255, 255, 255, 0.95)',
+          backdropFilter: 'blur(14px)',
+          WebkitBackdropFilter: 'blur(14px)',
+          borderBottom: '1px solid #e2e8f0',
+          boxShadow: '0 2px 10px -2px rgba(0, 0, 0, 0.03)',
+          transition: 'all 0.2s ease',
+          zIndex: 80,
+          position: 'sticky',
+          top: 0,
+          width: '100%',
+        }}
+        className="admin-topnav"
       >
-        {/* =========================================================================
-            LEFT SECTION: Mobile Drawer Trigger, Breadcrumbs & Search
-            ========================================================================= */}
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-          {/* Mobile Hamburger Drawer Trigger (Inspired by MerxoDev) */}
+        {/* Left Side: Mobile Hamburger, Breadcrumb & Search Bar */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+          {/* Mobile Drawer Hamburger Button (Exact MerxoDev style) */}
           <button
             type="button"
             onClick={onOpenMobileMenu}
             className="admin-mobile-menu-btn lg:hidden"
-            title="মেন্যু ড্রয়ার খুলুন"
-            aria-label="Open Navigation Drawer"
+            aria-label="Open mobile navigation drawer"
+            title="Open Menu"
           >
-            <FiMenu className="w-4 h-4 text-slate-700" />
+            <FiMenu size={18} />
           </button>
 
-          {/* Dynamic Breadcrumbs (Hidden on mobile < 768px, clean on desktop) */}
-          <div className="admin-topnav-breadcrumb hidden md:flex items-center gap-1.5 text-xs font-semibold text-slate-500 pr-3 border-r border-slate-200 shrink-0">
+          {/* Breadcrumb Navigation Indicator */}
+          <div
+            className="admin-topnav-breadcrumb hidden md:flex items-center gap-1.5 text-[12.5px] font-medium pr-3 border-r border-slate-200 shrink-0 whitespace-nowrap text-slate-500"
+          >
             <button
               type="button"
               onClick={() => onSelectTab('dashboard')}
-              className="hover:text-[#C8102E] transition cursor-pointer"
+              className="text-slate-500 hover:text-slate-900 transition cursor-pointer"
             >
-              অ্যাডমিন
+              Admin
             </button>
-            <FiChevronRight className="w-3.5 h-3.5 text-slate-400" />
-            <span className="text-slate-400 font-medium">{currentTabMeta.category}</span>
-            <FiChevronRight className="w-3.5 h-3.5 text-slate-400" />
-            <span className="font-bold text-slate-900 truncate max-w-[180px] lg:max-w-[240px]">
+            <FiChevronRight size={13} className="text-slate-400 opacity-60" />
+            <span className="font-bold text-slate-900">
               {currentTabMeta.title}
             </span>
           </div>
 
           {/* Mobile Page Title display */}
-          <div className="md:hidden min-w-0 flex items-center gap-1.5">
+          <div className="md:hidden flex items-center gap-1.5 min-w-0">
             <span className="w-1.5 h-1.5 rounded-full bg-[#C8102E] shrink-0" />
-            <h1 className="text-xs sm:text-sm font-black text-slate-800 truncate leading-tight max-w-[130px] sm:max-w-[200px]">
+            <h1 className="text-xs font-bold text-slate-800 truncate leading-tight max-w-[130px] sm:max-w-[200px]">
               {currentTabMeta.title}
             </h1>
           </div>
 
-          {/* Spotlight Search Trigger Button (Desktop & Tablet) */}
+          {/* Search Button matching reference MerxoDev topnav */}
           <button
             type="button"
             onClick={onOpenCommandPalette}
-            className="hidden sm:flex items-center justify-between gap-3 h-8.5 px-3 rounded-lg bg-slate-100 hover:bg-slate-200/70 border border-slate-200 text-slate-500 hover:text-slate-800 transition text-xs font-medium cursor-pointer w-40 lg:w-64 shrink-0 group"
-            title="স্পটলাইট কমান্ড ও সার্চ (Ctrl + K)"
+            className="admin-topnav-search-btn hidden sm:flex items-center gap-2.5 h-9 px-3.5 rounded-lg bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-slate-500 hover:text-slate-800 transition text-[13px] cursor-pointer text-left shrink-0 group"
+            style={{ width: 'clamp(180px, 24vw, 320px)' }}
+            title="Search (Ctrl + K)"
           >
-            <div className="flex items-center gap-2 min-w-0 truncate">
-              <FiSearch className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#C8102E] shrink-0 transition" />
-              <span className="truncate">কমান্ড বা সার্চ...</span>
-            </div>
-            <kbd className="text-[10px] font-bold text-slate-500 bg-white border border-slate-200 px-1.5 py-0.2 rounded shadow-2xs shrink-0 font-mono">
-              Ctrl+K
+            <FiSearch size={15} className="text-slate-400 group-hover:text-[#C8102E] shrink-0 transition" />
+            <span className="admin-topnav-search-label flex-1 font-normal truncate">Search</span>
+            <kbd className="admin-topnav-search-kbd text-[10.5px] font-semibold px-1.5 py-0.5 rounded bg-slate-200/80 text-slate-600 border border-slate-300 font-mono shrink-0">
+              Ctrl + K
             </kbd>
           </button>
         </div>
 
-        {/* =========================================================================
-            RIGHT SECTION: Revenue, Search(mobile), Sound, Apps, Bell, Plus, Profile
-            ========================================================================= */}
-        <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
-          {/* Revenue Pill (Desktop ≥ 1280px) */}
+        {/* Right Side: Revenue, Mobile Search, Fullscreen, Sound, Help, Bell, Plus & Profile */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+          {/* Revenue Pill (Desktop) */}
           {totalRevenue > 0 && (
             <div
               title="শিট বিক্রয় বাবদ মোট সংগৃহীত আয়"
@@ -269,21 +282,31 @@ export default function AdminTopNav({
             type="button"
             onClick={onOpenCommandPalette}
             className="sm:hidden w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition cursor-pointer active:scale-95 shrink-0"
-            title="সার্চ ও কমান্ড প্যালেট"
+            title="Search"
           >
-            <FiSearch className="w-3.5 h-3.5 text-slate-600" />
+            <FiSearch size={15} className="text-slate-600" />
           </button>
 
-          {/* Sound Alerts Chime Toggle */}
+          {/* Fullscreen Toggle */}
+          <button
+            type="button"
+            onClick={onToggleFullscreen}
+            title={isFullscreen ? 'Exit Fullscreen' : 'Full Screen'}
+            className="hidden sm:flex w-8 h-8 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 items-center justify-center transition cursor-pointer active:scale-95 shrink-0"
+          >
+            {isFullscreen ? (
+              <FiMinimize size={16} className="text-sky-600" />
+            ) : (
+              <FiMaximize size={16} />
+            )}
+          </button>
+
+          {/* Sound Alerts Toggle */}
           <button
             type="button"
             onClick={onToggleSound}
-            title={soundEnabled ? 'সাউন্ড অ্যালার্ট চালু (ক্লিক করে মিউট করুন)' : 'সাউন্ড অ্যালার্ট মিউট করা'}
-            className={`hidden sm:flex w-8.5 h-8.5 rounded-lg border items-center justify-center transition cursor-pointer active:scale-95 shrink-0 ${
-              soundEnabled
-                ? 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700'
-                : 'bg-amber-50 hover:bg-amber-100 border-amber-200 text-amber-700'
-            }`}
+            title={soundEnabled ? 'Sound Alerts: On' : 'Sound Alerts: Muted'}
+            className="hidden sm:flex w-8 h-8 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 items-center justify-center transition cursor-pointer active:scale-95 shrink-0"
           >
             {soundEnabled ? (
               <FaVolumeHigh className="w-3.5 h-3.5 text-slate-600" />
@@ -292,115 +315,157 @@ export default function AdminTopNav({
             )}
           </button>
 
-          {/* Fullscreen Toggle (Hidden on small mobile) */}
-          <button
-            type="button"
-            onClick={onToggleFullscreen}
-            title={isFullscreen ? 'ফুলস্ক্রিন বন্ধ করুন (Esc)' : 'ফুলস্ক্রিন মোড চালু করুন'}
-            className="hidden sm:flex w-8.5 h-8.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 items-center justify-center transition cursor-pointer active:scale-95 shrink-0"
-          >
-            {isFullscreen ? (
-              <FiMinimize className="w-3.5 h-3.5 text-sky-600" />
-            ) : (
-              <FiMaximize className="w-3.5 h-3.5 text-slate-600" />
-            )}
-          </button>
-
-          {/* Keyboard Shortcuts Help Button */}
+          {/* Keyboard Shortcuts Help Icon */}
           <button
             type="button"
             onClick={() => setShortcutsModalOpen(true)}
-            title="কীবোর্ড শর্টকাট গাইড (?)"
-            className="hidden lg:flex w-8.5 h-8.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 items-center justify-center transition cursor-pointer active:scale-95 shrink-0"
+            className="hidden lg:flex w-8 h-8 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 items-center justify-center transition cursor-pointer active:scale-95 shrink-0"
+            title="Keyboard Shortcuts (?)"
           >
-            <FiHelpCircle className="w-3.5 h-3.5 text-slate-600" />
+            <FiHelpCircle size={16} />
           </button>
 
-          {/* Notifications Center Bell */}
-          <div className="relative">
+          {/* Notifications Center Bell with indicator dot */}
+          <div style={{ position: 'relative' }}>
             <button
               type="button"
               onClick={() => {
                 toggleDropdown('notifications');
                 setDismissedNotifs(false);
               }}
-              title="নোটিফিকেশন সেন্টার"
-              className={`relative w-8 h-8 sm:w-8.5 sm:h-8.5 rounded-lg border flex items-center justify-center transition cursor-pointer active:scale-95 shrink-0 ${
+              title="Notifications"
+              className={`w-8 h-8 rounded-lg flex items-center justify-center transition cursor-pointer relative ${
                 activeDropdown === 'notifications'
-                  ? 'bg-red-50 border-red-300 text-[#C8102E]'
-                  : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700'
+                  ? 'bg-slate-200 text-slate-900'
+                  : 'text-slate-500 hover:text-slate-800 hover:bg-slate-100'
               }`}
             >
-              <FiBell className="w-3.5 h-3.5 text-slate-700" />
-              {totalAlerts > 0 && (
-                <span className="absolute -top-1 -right-1 min-w-[16px] h-4 bg-[#C8102E] text-white text-[9.5px] font-black rounded-full flex items-center justify-center px-1 shadow-xs animate-pulse">
-                  {totalAlerts}
-                </span>
-              )}
+              <FiBell size={16} />
+              {/* Alert Indicator Dot */}
+              <span
+                style={{
+                  position: 'absolute',
+                  top: 6,
+                  right: 6,
+                  width: 7,
+                  height: 7,
+                  borderRadius: '50%',
+                  background: totalAlerts > 0 ? '#ef4444' : '#3b82f6',
+                  border: '1.5px solid #ffffff',
+                }}
+              />
             </button>
 
-            {/* Notifications Popover (Responsive Clamped) */}
+            {/* Notifications Popover */}
             {activeDropdown === 'notifications' && (
-              <div className="admin-topnav-dropdown-menu fixed inset-x-3 top-14 sm:inset-auto sm:absolute sm:right-0 sm:top-full sm:mt-2 w-auto sm:w-88 bg-white rounded-2xl border border-slate-200 shadow-2xl p-4 z-50 animate-in fade-in slide-in-from-top-2 duration-150 text-slate-800">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-slate-900">
-                      নোটিফিকেশন ও অ্যালার্ট
+              <div
+                className="admin-topnav-dropdown-menu"
+                style={{
+                  position: 'absolute',
+                  top: 40,
+                  right: 0,
+                  width: 320,
+                  maxWidth: 'calc(100vw - 24px)',
+                  background: '#ffffff',
+                  border: '1px solid #e2e8f0',
+                  borderRadius: 12,
+                  boxShadow: '0 15px 35px -5px rgba(0,0,0,0.12)',
+                  padding: '12px 14px',
+                  zIndex: 99,
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <span style={{ fontSize: 13, fontWeight: 700, color: '#0f172a' }}>
+                      নোটিফিকেশন
                     </span>
                     {totalAlerts > 0 && (
-                      <span className="text-[10px] font-black bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full">
-                        {totalAlerts} টি নতুন
+                      <span
+                        style={{
+                          fontSize: 10,
+                          fontWeight: 700,
+                          padding: '1px 6px',
+                          borderRadius: 999,
+                          background: '#ef4444',
+                          color: '#fff',
+                        }}
+                      >
+                        {totalAlerts} new
                       </span>
                     )}
                   </div>
                   <button
                     type="button"
                     onClick={() => setDismissedNotifs(true)}
-                    className="text-xs font-semibold text-[#C8102E] hover:underline cursor-pointer"
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      color: '#C8102E',
+                      fontSize: 11,
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                      padding: 0,
+                    }}
                   >
                     সব পঠিত করুন
                   </button>
                 </div>
 
-                {/* Filter Tabs */}
-                <div className="flex gap-1.5 my-3 p-1 bg-slate-100 rounded-xl text-xs font-bold text-slate-600">
-                  {(['all', 'purchases', 'fees'] as const).map((filterKey) => (
+                {/* Filter tabs */}
+                <div
+                  style={{
+                    display: 'flex',
+                    gap: 4,
+                    marginBottom: 10,
+                    padding: 3,
+                    borderRadius: 8,
+                    background: '#f1f5f9',
+                  }}
+                >
+                  {(['all', 'purchases', 'fees'] as const).map((f) => (
                     <button
-                      key={filterKey}
+                      key={f}
                       type="button"
-                      onClick={() => setNotifFilter(filterKey)}
-                      className={`flex-1 py-1 rounded-lg transition capitalize cursor-pointer text-center ${
-                        notifFilter === filterKey
-                          ? 'bg-white text-slate-900 shadow-xs'
-                          : 'hover:text-slate-900'
-                      }`}
+                      onClick={() => setNotifFilter(f)}
+                      style={{
+                        flex: 1,
+                        background: notifFilter === f ? '#ffffff' : 'transparent',
+                        border: 'none',
+                        color: notifFilter === f ? '#0f172a' : '#64748b',
+                        fontSize: 11,
+                        fontWeight: 600,
+                        padding: '4px 0',
+                        borderRadius: 6,
+                        cursor: 'pointer',
+                        boxShadow: notifFilter === f ? '0 1px 3px rgba(0,0,0,0.06)' : 'none',
+                      }}
                     >
-                      {filterKey === 'all' && 'সবগুলো'}
-                      {filterKey === 'purchases' && `শিট (${pendingCount})`}
-                      {filterKey === 'fees' && `কোচিং ফি (${feePendingCount})`}
+                      {f === 'all' && 'সবগুলো'}
+                      {f === 'purchases' && `শিট (${pendingCount})`}
+                      {f === 'fees' && `ফি (${feePendingCount})`}
                     </button>
                   ))}
                 </div>
 
                 {/* Notifications list */}
-                <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
+                <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
                   {(notifFilter === 'all' || notifFilter === 'purchases') && pendingCount > 0 && (
                     <div
                       onClick={() => {
                         onSelectTab('purchases');
                         setActiveDropdown(null);
                       }}
-                      className="p-3 rounded-xl bg-amber-50/70 hover:bg-amber-100/70 border border-amber-200/80 transition cursor-pointer flex items-start gap-3"
+                      className="p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100/80 border border-amber-200/80 transition cursor-pointer flex items-start gap-2.5"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-amber-200/80 text-amber-800 flex items-center justify-center shrink-0 mt-0.5">
+                      <div className="w-7 h-7 rounded-lg bg-amber-200 text-amber-800 flex items-center justify-center shrink-0 mt-0.5">
                         <TbCashBanknote className="w-4 h-4" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-xs font-bold text-slate-900 leading-snug">
                           {pendingCount}টি শিট ক্রয় অনুরোধ অপেক্ষমাণ!
                         </p>
-                        <p className="text-[11px] text-slate-500 mt-0.5">
-                          শিক্ষার্থীদের ট্রানজেকশন আইডি যাচাই করে অনুমোদন দিন।
+                        <p className="text-[10.5px] text-slate-500 mt-0.5">
+                          ট্রানজেকশন আইডি যাচাই করে অনুমোদন দিন।
                         </p>
                       </div>
                     </div>
@@ -412,17 +477,17 @@ export default function AdminTopNav({
                         onSelectTab('coachingFees');
                         setActiveDropdown(null);
                       }}
-                      className="p-3 rounded-xl bg-emerald-50/70 hover:bg-emerald-100/70 border border-emerald-200/80 transition cursor-pointer flex items-start gap-3"
+                      className="p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200/80 transition cursor-pointer flex items-start gap-2.5"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-emerald-200/80 text-emerald-800 flex items-center justify-center shrink-0 mt-0.5">
+                      <div className="w-7 h-7 rounded-lg bg-emerald-200 text-emerald-800 flex items-center justify-center shrink-0 mt-0.5">
                         <FiAward className="w-4 h-4" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-xs font-bold text-slate-900 leading-snug">
-                          {feePendingCount}টি কোচিং মাসিক ফি যাচাইয়ের জন্য জমা পড়েছে!
+                          {feePendingCount}টি মাসিক ফি জমা পড়েছে!
                         </p>
-                        <p className="text-[11px] text-slate-500 mt-0.5">
-                          বিকাশ/নগদ পেমেন্ট রিসিট ভেরিফাই করে অনুমোদন করুন।
+                        <p className="text-[10.5px] text-slate-500 mt-0.5">
+                          পেমেন্ট রসিদ ভেরিফাই করে অনুমোদন করুন।
                         </p>
                       </div>
                     </div>
@@ -432,7 +497,7 @@ export default function AdminTopNav({
                     <div className="py-6 text-center text-slate-400 space-y-1">
                       <FiCheck className="w-6 h-6 mx-auto text-emerald-500" />
                       <p className="text-xs font-bold text-slate-600">সবকিছু আপ-টু-ডেট আছে!</p>
-                      <p className="text-[11px] text-slate-400">এই মুহূর্তে কোনো অপেক্ষমাণ পেমেন্ট নেই।</p>
+                      <p className="text-[11px] text-slate-400">কোনো অপেক্ষমাণ পেমেন্ট নেই।</p>
                     </div>
                   )}
                 </div>
@@ -440,21 +505,54 @@ export default function AdminTopNav({
             )}
           </div>
 
-          {/* Quick Plus Action Button (Crimson Gradient) */}
-          <div className="relative">
+          {/* Circular Red Plus Button (MerxoDev style) */}
+          <div style={{ position: 'relative' }}>
             <button
               type="button"
               onClick={() => toggleDropdown('plus')}
-              title="নতুন কিছু যোগ করুন..."
-              className="w-7.5 h-7.5 sm:w-8 sm:h-8 rounded-lg bg-[#C8102E] hover:bg-rose-700 text-white flex items-center justify-center transition shadow-xs active:scale-95 cursor-pointer shrink-0"
+              title="Quick Add..."
+              style={{
+                width: 30,
+                height: 30,
+                borderRadius: '50%',
+                background: 'linear-gradient(135deg, #C8102E 0%, #e11d48 100%)',
+                border: 'none',
+                color: '#ffffff',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                boxShadow: '0 2px 10px rgba(200, 16, 46, 0.35)',
+                transition: 'transform 0.15s ease, box-shadow 0.15s ease',
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.08)')}
+              onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
             >
-              <FiPlus className="w-4 h-4" />
+              <FiPlus size={16} strokeWidth={2.6} />
             </button>
 
             {activeDropdown === 'plus' && (
-              <div className="admin-topnav-dropdown-menu fixed inset-x-3 top-14 sm:inset-auto sm:absolute sm:right-0 sm:top-full sm:mt-2 w-auto sm:w-56 bg-white rounded-2xl border border-slate-200 shadow-2xl p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150 text-slate-700">
-                <div className="px-3 py-1 text-[10px] font-black uppercase tracking-wider text-slate-400">
-                  কুইক অ্যাকশন
+              <div
+                className="admin-topnav-dropdown-menu"
+                style={{
+                  position: 'absolute',
+                  top: 40,
+                  right: 0,
+                  width: 210,
+                  maxWidth: 'calc(100vw - 24px)',
+                  background: '#ffffff',
+                  border: '1px solid #e2e8f0',
+                  borderRadius: 12,
+                  boxShadow: '0 15px 35px -5px rgba(0,0,0,0.12)',
+                  padding: 8,
+                  zIndex: 99,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 3,
+                }}
+              >
+                <div style={{ fontSize: 11, fontWeight: 700, color: '#64748b', padding: '4px 8px', textTransform: 'uppercase' }}>
+                  Quick Action
                 </div>
                 <button
                   type="button"
@@ -462,9 +560,9 @@ export default function AdminTopNav({
                     onSelectTab('subjects');
                     setActiveDropdown(null);
                   }}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold hover:bg-red-50 hover:text-[#C8102E] transition text-left cursor-pointer"
+                  className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-[#C8102E] transition text-left cursor-pointer"
                 >
-                  <FiBook className="w-3.5 h-3.5 text-emerald-600" />
+                  <FiBook size={14} className="text-emerald-600" />
                   <span>নতুন বিষয়/বই যোগ</span>
                 </button>
                 <button
@@ -473,9 +571,9 @@ export default function AdminTopNav({
                     onSelectTab('addResult');
                     setActiveDropdown(null);
                   }}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold hover:bg-red-50 hover:text-[#C8102E] transition text-left cursor-pointer"
+                  className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-[#C8102E] transition text-left cursor-pointer"
                 >
-                  <FiAward className="w-3.5 h-3.5 text-amber-600" />
+                  <FiAward size={14} className="text-amber-600" />
                   <span>রেজাল্ট আপলোড করুন</span>
                 </button>
                 <button
@@ -484,10 +582,10 @@ export default function AdminTopNav({
                     onSelectTab('addPdf');
                     setActiveDropdown(null);
                   }}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold hover:bg-red-50 hover:text-[#C8102E] transition text-left cursor-pointer"
+                  className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-[#C8102E] transition text-left cursor-pointer"
                 >
-                  <FiFileText className="w-3.5 h-3.5 text-sky-600" />
-                  <span>নতুন পিডিএফ শিট যুক্ত</span>
+                  <FiFileText size={14} className="text-sky-600" />
+                  <span>নতুন পিডিএফ যুক্ত</span>
                 </button>
                 <button
                   type="button"
@@ -495,9 +593,9 @@ export default function AdminTopNav({
                     onSelectTab('mcqQuiz');
                     setActiveDropdown(null);
                   }}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold hover:bg-red-50 hover:text-[#C8102E] transition text-left cursor-pointer"
+                  className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-[#C8102E] transition text-left cursor-pointer"
                 >
-                  <FiLayers className="w-3.5 h-3.5 text-indigo-600" />
+                  <FiLayers size={14} className="text-indigo-600" />
                   <span>কুইজ টেস্ট তৈরি করুন</span>
                 </button>
                 <button
@@ -506,88 +604,155 @@ export default function AdminTopNav({
                     onSelectTab('sms');
                     setActiveDropdown(null);
                   }}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold hover:bg-red-50 hover:text-[#C8102E] transition text-left cursor-pointer"
+                  className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-[#C8102E] transition text-left cursor-pointer"
                 >
-                  <FiMessageSquare className="w-3.5 h-3.5 text-purple-600" />
+                  <FiMessageSquare size={14} className="text-purple-600" />
                   <span>এসএমএস পাঠান</span>
                 </button>
               </div>
             )}
           </div>
 
-          <div className="w-[1px] h-4 bg-slate-200 mx-0.5 hidden sm:block" />
+          <div style={{ width: 1, height: 18, background: '#e2e8f0', margin: '0 2px' }} className="hidden sm:block" />
 
-          {/* Admin Avatar & Profile Dropdown */}
-          <div className="relative shrink-0">
+          {/* Admin Avatar & Profile Dropdown (Exact MerxoDev style) */}
+          <div style={{ position: 'relative' }}>
             <button
               type="button"
               onClick={() => toggleDropdown('profile')}
-              title="অ্যাডমিন প্রোফাইল মেন্যু"
-              className="w-7.5 h-7.5 sm:w-8 sm:h-8 rounded-lg overflow-hidden border border-slate-200 bg-red-50 flex items-center justify-center shrink-0 cursor-pointer relative"
+              title={`Logged in as ${adminProfile.name}`}
+              style={{
+                width: 32,
+                height: 32,
+                borderRadius: '50%',
+                background: 'linear-gradient(135deg, #C8102E 0%, #e11d48 100%)',
+                border: '2px solid #fee2e2',
+                color: '#ffffff',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: 13,
+                fontWeight: 700,
+                position: 'relative',
+                padding: 0,
+                boxShadow: '0 2px 8px rgba(200, 16, 46, 0.25)',
+              }}
             >
               {adminProfile.image ? (
                 <img
                   src={adminProfile.image}
                   alt={adminProfile.name}
-                  className="w-full h-full object-cover"
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    borderRadius: '50%',
+                    objectFit: 'cover',
+                  }}
                 />
               ) : (
-                <span className="text-xs font-black text-[#C8102E]">
-                  {adminProfile.name.charAt(0) || 'A'}
-                </span>
+                adminProfile.name.charAt(0) || 'A'
               )}
-              {/* Online Green Pulsing Status Dot */}
-              <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-emerald-500 border border-white pointer-events-none" />
+              {/* Online Green Status Dot */}
+              <span
+                style={{
+                  position: 'absolute',
+                  bottom: -1,
+                  right: -1,
+                  width: 8,
+                  height: 8,
+                  borderRadius: '50%',
+                  background: '#10b981',
+                  border: '1.5px solid #ffffff',
+                }}
+              />
             </button>
 
             {activeDropdown === 'profile' && (
-              <div className="admin-topnav-dropdown-menu fixed inset-x-3 top-14 sm:inset-auto sm:absolute sm:right-0 sm:top-full sm:mt-2 w-auto sm:w-64 bg-white rounded-2xl border border-slate-200 shadow-2xl p-3 z-50 animate-in fade-in slide-in-from-top-2 duration-150 text-slate-800">
+              <div
+                className="admin-topnav-dropdown-menu"
+                style={{
+                  position: 'absolute',
+                  top: 40,
+                  right: 0,
+                  width: 250,
+                  maxWidth: 'calc(100vw - 24px)',
+                  background: '#ffffff',
+                  border: '1px solid #e2e8f0',
+                  borderRadius: 12,
+                  boxShadow: '0 15px 35px -5px rgba(0,0,0,0.12)',
+                  padding: 12,
+                  zIndex: 99,
+                }}
+              >
                 {/* User Info Header */}
-                <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
-                  <div className="w-9 h-9 rounded-lg overflow-hidden border border-[#C8102E]/30 bg-red-50 flex items-center justify-center shrink-0">
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 10,
+                    paddingBottom: 10,
+                    borderBottom: '1px solid #e2e8f0',
+                  }}
+                >
+                  <div
+                    style={{
+                      width: 36,
+                      height: 36,
+                      borderRadius: '50%',
+                      overflow: 'hidden',
+                      border: '2px solid #fee2e2',
+                      background: '#C8102E',
+                      color: '#fff',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontWeight: 700,
+                      fontSize: 14,
+                      flexShrink: 0,
+                    }}
+                  >
                     {adminProfile.image ? (
                       <img
                         src={adminProfile.image}
                         alt={adminProfile.name}
-                        className="w-full h-full object-cover"
+                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                       />
                     ) : (
-                      <span className="text-xs font-black text-[#C8102E]">
-                        {adminProfile.name.charAt(0) || 'A'}
-                      </span>
+                      adminProfile.name.charAt(0) || 'A'
                     )}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h4 className="text-xs font-black text-slate-900 truncate">
-                      {adminProfile.name || 'অ্যাডমিনিস্ট্রেটর'}
+                    <h4 className="text-xs font-bold text-slate-900 truncate">
+                      {adminProfile.name}
                     </h4>
                     <button
                       type="button"
                       onClick={handleCopyEmail}
-                      title="ক্লিক করে ইমেইল কপি করুন"
-                      className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-slate-500 hover:text-[#C8102E] transition font-mono truncate max-w-full cursor-pointer"
+                      title="কপি করুন"
+                      className="inline-flex items-center gap-1 text-[10.5px] text-slate-500 hover:text-[#C8102E] font-mono truncate max-w-full cursor-pointer mt-0.5"
                     >
                       <span className="truncate">{adminProfile.email}</span>
                       {emailCopied ? (
-                        <FiCheck className="w-3 h-3 text-emerald-600 shrink-0" />
+                        <FiCheck size={11} className="text-emerald-600 shrink-0" />
                       ) : (
-                        <FiCopy className="w-3 h-3 text-slate-400 shrink-0" />
+                        <FiCopy size={11} className="text-slate-400 shrink-0" />
                       )}
                     </button>
                   </div>
                 </div>
 
                 {/* Profile Links */}
-                <div className="py-2 space-y-1">
+                <div className="py-1.5 space-y-0.5">
                   <button
                     type="button"
                     onClick={() => {
                       onSelectTab('settings');
                       setActiveDropdown(null);
                     }}
-                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-[#C8102E] transition cursor-pointer text-left"
+                    className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-[#C8102E] transition cursor-pointer text-left"
                   >
-                    <FiSettings className="w-3.5 h-3.5 text-slate-500" />
+                    <FiSettings size={14} className="text-slate-500" />
                     <span>প্রোফাইল সেটিংস</span>
                   </button>
 
@@ -595,24 +760,24 @@ export default function AdminTopNav({
                     href="/"
                     target="_blank"
                     onClick={() => setActiveDropdown(null)}
-                    className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-[#C8102E] transition text-left"
+                    className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-[#C8102E] transition text-left"
                   >
-                    <FiExternalLink className="w-3.5 h-3.5 text-slate-500" />
+                    <FiExternalLink size={14} className="text-slate-500" />
                     <span>মেইন ওয়েবসাইট ভিজিট</span>
                   </Link>
                 </div>
 
                 {/* Sign Out Action */}
-                <div className="pt-2 border-t border-slate-100">
+                <div className="pt-1.5 border-t border-slate-100">
                   <button
                     type="button"
                     onClick={() => {
                       setActiveDropdown(null);
                       confirmSignOut();
                     }}
-                    className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 transition cursor-pointer text-left"
+                    className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 transition cursor-pointer text-left"
                   >
-                    <FiLogOut className="w-3.5 h-3.5" />
+                    <FiLogOut size={14} />
                     <span>সাইন আউট (Logout)</span>
                   </button>
                 </div>
@@ -622,9 +787,7 @@ export default function AdminTopNav({
         </div>
       </header>
 
-      {/* =========================================================================
-          KEYBOARD SHORTCUTS MODAL (?)
-          ========================================================================= */}
+      {/* Keyboard Shortcuts Modal (?) */}
       {shortcutsModalOpen && (
         <div
           onClick={() => setShortcutsModalOpen(false)}
@@ -642,10 +805,10 @@ export default function AdminTopNav({
                 </div>
                 <div>
                   <h3 className="text-sm font-black text-slate-900 leading-tight">
-                    কীবোর্ড শর্টকাট গাইড
+                    Keyboard Shortcuts Guide
                   </h3>
                   <p className="text-[11px] text-slate-500">
-                    দ্রুত কাজের জন্য কীবোর্ডের নিচের বাটনগুলো ব্যবহার করুন
+                    Use these keys to navigate rapidly across admin features
                   </p>
                 </div>
               </div>
@@ -661,23 +824,23 @@ export default function AdminTopNav({
             {/* Global Actions */}
             <div className="space-y-1.5">
               <h4 className="text-[10px] font-black text-[#C8102E] uppercase tracking-wider">
-                গ্লোবাল কমান্ড
+                Global Keys
               </h4>
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div className="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-100 font-semibold text-[11.5px]">
-                  <span>স্পটলাইট সার্চ</span>
+                  <span>Command Search</span>
                   <kbd className="px-1.5 py-0.5 bg-white border border-slate-200 rounded font-mono font-bold text-[9.5px]">
                     Ctrl + K
                   </kbd>
                 </div>
                 <div className="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-100 font-semibold text-[11.5px]">
-                  <span>শর্টকাট হেল্প</span>
+                  <span>Help Cheat Sheet</span>
                   <kbd className="px-1.5 py-0.5 bg-white border border-slate-200 rounded font-mono font-bold text-[9.5px]">
                     ?
                   </kbd>
                 </div>
                 <div className="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-100 font-semibold text-[11.5px]">
-                  <span>উইন্ডো বন্ধ</span>
+                  <span>Close Window</span>
                   <kbd className="px-1.5 py-0.5 bg-white border border-slate-200 rounded font-mono font-bold text-[9.5px]">
                     Esc
                   </kbd>
@@ -688,18 +851,18 @@ export default function AdminTopNav({
             {/* Linear Rapid Navigation (G then Key) */}
             <div className="space-y-1.5">
               <h4 className="text-[10px] font-black text-[#C8102E] uppercase tracking-wider">
-                দ্রুত নেভিগেশন (G চেপে তারপর বাটন চাপুন)
+                Rapid Navigation (Press G then Key)
               </h4>
               <div className="grid grid-cols-2 gap-2 text-xs">
                 {[
-                  { label: 'ড্যাশবোর্ড', key: 'G then D' },
-                  { label: 'NCTB বিষয় ও বই', key: 'G then S' },
-                  { label: 'অনলাইন কুইজ', key: 'G then Q' },
-                  { label: 'শিট পেমেন্ট যাচাই', key: 'G then P' },
-                  { label: 'কোচিং মাসিক ফি', key: 'G then F' },
-                  { label: 'রেজাল্ট আপলোড', key: 'G then R' },
-                  { label: 'নোটিশ বোর্ড', key: 'G then N' },
-                  { label: 'এসএমএস সেন্টার', key: 'G then M' },
+                  { label: 'Dashboard', key: 'G then D' },
+                  { label: 'NCTB Books', key: 'G then S' },
+                  { label: 'MCQ Quizzes', key: 'G then Q' },
+                  { label: 'Sheet Purchases', key: 'G then P' },
+                  { label: 'Coaching Fees', key: 'G then F' },
+                  { label: 'Exam Results', key: 'G then R' },
+                  { label: 'Notice Board', key: 'G then N' },
+                  { label: 'Bulk SMS', key: 'G then M' },
                 ].map((item) => (
                   <div
                     key={item.label}
@@ -715,7 +878,7 @@ export default function AdminTopNav({
             </div>
 
             <div className="pt-2 text-center text-[10px] text-slate-400">
-              শিক্ষা নোভা অ্যাডমিন প্যানেল • Press Esc to close
+              Shikkha Nova ERP Console • Press Esc to close
             </div>
           </div>
         </div>

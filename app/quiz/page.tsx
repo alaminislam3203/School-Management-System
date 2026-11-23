@@ -170,6 +170,72 @@ export interface UserQuizPurchase {
   packageName?: string;
 }
 
+function SubjectCoverCard({
+  cover,
+  subjectName,
+  icon,
+}: {
+  cover: string;
+  subjectName: string;
+  icon?: string;
+}) {
+  const [imgSrc, setImgSrc] = useState(cover);
+  const [failed, setFailed] = useState(!cover);
+
+  useEffect(() => {
+    setImgSrc(cover);
+    setFailed(!cover);
+  }, [cover]);
+
+  const getFallbackSvg = (name: string): string => {
+    const lower = name.toLowerCase();
+    if (name.includes("বাংলা")) return "/books/bangla.svg";
+    if (lower.includes("english") || name.includes("ইংরেজি")) return "/books/english.svg";
+    if (name.includes("গণিত")) return "/books/math.svg";
+    if (name.includes("বিজ্ঞান") || name.includes("পদার্থ") || name.includes("রসায়ন") || name.includes("জীব")) return "/books/science.svg";
+    if (name.includes("বাংলাদেশ") || name.includes("ইতিহাস") || name.includes("পৌরনীতি")) return "/books/bgs.svg";
+    if (name.includes("ইসলাম")) return "/books/islam.svg";
+    if (name.includes("ICT") || name.includes("তথ্য")) return "/books/ict.svg";
+    if (name.includes("হিসাব") || name.includes("ব্যবসায়") || name.includes("ফিন্যান্স") || name.includes("অর্থনীতি")) return "/books/accounting.svg";
+    return "/books/science.svg";
+  };
+
+  const handleError = () => {
+    const localFallback = getFallbackSvg(subjectName);
+    if (imgSrc && imgSrc !== localFallback && !imgSrc.startsWith("/books/")) {
+      setImgSrc(localFallback);
+    } else {
+      setFailed(true);
+    }
+  };
+
+  if (failed || !imgSrc) {
+    return (
+      <div className="w-full h-full flex flex-col items-center justify-center p-3 text-center bg-gradient-to-br from-slate-800 to-slate-900 text-white relative select-none">
+        <div className="text-3xl mb-2 transition-transform group-hover:scale-110">
+          {icon || "📚"}
+        </div>
+        <span className="text-xs font-black tracking-wide line-clamp-2">
+          {subjectName}
+        </span>
+        <span className="text-[10px] text-amber-300 font-semibold mt-1">
+          NCTB পাঠ্যবই
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={imgSrc}
+      alt={subjectName}
+      loading="lazy"
+      onError={handleError}
+      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+    />
+  );
+}
+
 export default function QuizPage() {
   const { data: session } = useSession();
   const router = useRouter();

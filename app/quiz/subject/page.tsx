@@ -149,8 +149,10 @@ function SubjectDetailsContent() {
   const isBdwpSubject =
     selectedSubject.includes("বাংলাদেশ ও বিশ্বপরিচয়") ||
     selectedSubject.includes("বাংলাদেশ ও বিশ্ব পরিচয়") ||
+    selectedSubject.includes("বাংলাদেশ ও বিশ্ব") ||
     selectedSubject.includes("বাবি") ||
-    selectedSubject.toLowerCase().includes("bdwp");
+    selectedSubject.toLowerCase().includes("bdwp") ||
+    selectedSubject === "বাংলাদেশ";
 
   const isGrammarSubject =
     !isBdwpSubject &&
@@ -158,7 +160,8 @@ function SubjectDetailsContent() {
       selectedSubject.includes("2") ||
       selectedSubject.includes("ব্যাকরণ"));
 
-  const isBangla1st = selectedSubject.includes("বাংলা") && !isGrammarSubject;
+  const isBangla1st =
+    !isBdwpSubject && selectedSubject.includes("বাংলা") && !isGrammarSubject;
 
   const availableChapterTypes = useMemo(() => {
     const set = new Set<string>();

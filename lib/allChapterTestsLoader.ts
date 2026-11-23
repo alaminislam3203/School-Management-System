@@ -54,11 +54,35 @@ export function resolveSubjectKey(
   const s = (subjectName || '').trim().toLowerCase();
   const p = (paperParam || '').trim();
 
-  // 1. Bangla 2nd / Grammar
+  // 1. Bangladesh & Global Studies (BDWP) - Must check before Bangla because "বাংলাদেশ" includes the substring "বাংলা"
   if (
-    p === '2' ||
-    s.includes('ব্যাকরণ') ||
-    (s.includes('বাংলা') && (s.includes('২') || s.includes('2') || s.includes('দ্বিতীয়') || s.includes('দ্বিতীয়')))
+    s.includes('বাংলাদেশ ও বিশ্বপরিচয়') ||
+    s.includes('বাংলাদেশ ও বিশ্ব পরিচয়') ||
+    s.includes('বাংলাদেশ ও বিশ্ব') ||
+    s.includes('বাবি') ||
+    s.includes('bdwp') ||
+    s === 'বাংলাদেশ'
+  ) {
+    if (classGrade === 5) {
+      return 'bdwp_5';
+    }
+    if (classGrade === 6) {
+      return 'bdwp_6';
+    }
+    if (classGrade === 7) {
+      return 'bdwp_7';
+    }
+    return 'bdwp';
+  }
+
+  // 2. Bangla 2nd / Grammar
+  if (
+    !s.includes('বাংলাদেশ') &&
+    !s.includes('bdwp') &&
+    !s.includes('বাবি') &&
+    (p === '2' ||
+      s.includes('ব্যাকরণ') ||
+      (s.includes('বাংলা') && (s.includes('২') || s.includes('2') || s.includes('দ্বিতীয়') || s.includes('দ্বিতীয়'))))
   ) {
     if (classGrade === 6) {
       return 'bangla_grammar_6';
@@ -72,8 +96,11 @@ export function resolveSubjectKey(
     return 'bangla_grammar';
   }
 
-  // 2. Bangla 1st
+  // 3. Bangla 1st
   if (
+    !s.includes('বাংলাদেশ') &&
+    !s.includes('bdwp') &&
+    !s.includes('বাবি') &&
     s.includes('বাংলা') &&
     (p === '1' || s.includes('১') || s.includes('1') || s.includes('প্রথম') || (!s.includes('২') && !s.includes('2')))
   ) {
@@ -81,25 +108,6 @@ export function resolveSubjectKey(
       return 'bangla_5';
     }
     return 'bangla_1st';
-  }
-
-  // 3. Bangladesh & Global Studies (BDWP)
-  if (
-    s.includes('বাংলাদেশ ও বিশ্বপরিচয়') ||
-    s.includes('বাংলাদেশ ও বিশ্ব পরিচয়') ||
-    s.includes('বাবি') ||
-    s.includes('bdwp')
-  ) {
-    if (classGrade === 5) {
-      return 'bdwp_5';
-    }
-    if (classGrade === 6) {
-      return 'bdwp_6';
-    }
-    if (classGrade === 7) {
-      return 'bdwp_7';
-    }
-    return 'bdwp';
   }
 
   // 4. Chemistry

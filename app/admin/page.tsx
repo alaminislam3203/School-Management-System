@@ -719,6 +719,14 @@ export default function AdminPage() {
 
             {/* Quick telemetry badges */}
             <div className="flex items-center gap-2 flex-wrap shrink-0">
+              <Link
+                href="/admin/migrate"
+                className="bg-red-50 hover:bg-red-100 border border-red-200 text-[#C8102E] px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs font-bold transition shadow-2xs"
+                title="পুরাতন নিওন ডাটাবেজ থেকে বর্তমান ডাটাবেজে ডাটা সিঙ্ক করুন"
+              >
+                <FaBolt className="text-[#C8102E]" />
+                <span>ডাটাবেজ সিঙ্ক/মাইগ্রেশন</span>
+              </Link>
               <button
                 type="button"
                 onClick={() => handleTabChange("addPdf")}

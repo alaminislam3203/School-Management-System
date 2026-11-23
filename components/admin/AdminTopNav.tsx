@@ -329,6 +329,15 @@ export default function AdminTopNav({
                   <span>লাইভ ওয়েবসাইট</span>
                 </Link>
 
+                <Link
+                  href="/admin/migrate"
+                  onClick={() => setActiveDropdown(null)}
+                  className="flex flex-col items-center justify-center p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100/80 hover:text-amber-900 border border-amber-200 text-xs font-bold transition text-center gap-1.5 group"
+                >
+                  <FiActivity className="w-4 h-4 text-amber-600 group-hover:scale-110 transition" />
+                  <span>ডাটা মাইগ্রেশন</span>
+                </Link>
+
                 <button
                   type="button"
                   onClick={() => {

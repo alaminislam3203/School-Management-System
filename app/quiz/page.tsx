@@ -423,10 +423,11 @@ export default function QuizPage() {
       })
       .catch(() => {});
 
-    // Clean legacy corrupted storage to prevent browser cache leaks
+    // Clean legacy corrupted storage to prevent browser cache leaks on mobile & desktop
     try {
-      localStorage.removeItem("sn_quiz_covers_v1");
       localStorage.removeItem("sn_quiz_covers");
+      localStorage.removeItem("sn_quiz_covers_v1");
+      localStorage.removeItem("sn_quiz_covers_v2");
     } catch {}
 
     try {
@@ -436,12 +437,13 @@ export default function QuizPage() {
       }
     } catch {}
 
-    // Live sync quiz covers and individual subject book covers together via Promise.all
+    // Live sync quiz covers and individual subject book covers together via Promise.all (with cache buster for mobile)
+    const now = Date.now();
     Promise.all([
-      fetch("/api/quiz/covers", { cache: "no-store" })
+      fetch(`/api/quiz/covers?t=${now}`, { cache: "no-store" })
         .then((res) => res.json())
         .catch(() => ({ covers: null })),
-      fetch("/api/subjects", { cache: "no-store" })
+      fetch(`/api/subjects?t=${now}`, { cache: "no-store" })
         .then((res) => res.json())
         .catch(() => ({ subjects: [] })),
     ])
@@ -1995,7 +1997,6 @@ export default function QuizPage() {
                             src={cover}
                             alt={sub.name}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                            loading="lazy"
                           />
                         );
                       }

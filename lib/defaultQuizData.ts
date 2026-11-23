@@ -1891,7 +1891,7 @@ export const DEFAULT_QUIZ_COVERS: QuizCovers = {
 export function getStoredQuizCovers(): QuizCovers {
   if (typeof window === 'undefined') return DEFAULT_QUIZ_COVERS;
   try {
-    const raw = localStorage.getItem('sn_quiz_covers_v2') || localStorage.getItem('sn_quiz_covers_v1');
+    const raw = localStorage.getItem('sn_quiz_covers_v3');
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object') {
@@ -1920,7 +1920,7 @@ export function getStoredQuizCovers(): QuizCovers {
 export function saveStoredQuizCovers(covers: QuizCovers): void {
   if (typeof window === 'undefined') return;
   try {
-    localStorage.setItem('sn_quiz_covers_v2', JSON.stringify(covers));
+    localStorage.setItem('sn_quiz_covers_v3', JSON.stringify(covers));
   } catch {}
 }
 

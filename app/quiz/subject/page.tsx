@@ -372,8 +372,9 @@ function SubjectDetailsContent() {
   // Load Quiz Prices & Clear Legacy Caches
   useEffect(() => {
     try {
-      localStorage.removeItem("sn_quiz_covers_v1");
       localStorage.removeItem("sn_quiz_covers");
+      localStorage.removeItem("sn_quiz_covers_v1");
+      localStorage.removeItem("sn_quiz_covers_v2");
     } catch {}
 
     try {
@@ -415,12 +416,13 @@ function SubjectDetailsContent() {
           .then((r) => r.json())
           .catch(() => ({ questions: [] }));
 
-        // 3. Fetch Covers & Subjects
-        const coversPromise = fetch("/api/quiz/covers", { cache: "no-store" })
+        // 3. Fetch Covers & Subjects (with timestamp cache buster for mobile)
+        const now = Date.now();
+        const coversPromise = fetch(`/api/quiz/covers?t=${now}`, { cache: "no-store" })
           .then((r) => r.json())
           .catch(() => ({ covers: DEFAULT_QUIZ_COVERS }));
 
-        const subjectsPromise = fetch("/api/subjects", { cache: "no-store" })
+        const subjectsPromise = fetch(`/api/subjects?t=${now}`, { cache: "no-store" })
           .then((r) => r.json())
           .catch(() => ({ subjects: [] }));
 

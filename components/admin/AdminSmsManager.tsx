@@ -49,6 +49,11 @@ export default function AdminSmsManager() {
   >("mock");
   const [loadingBalance, setLoadingBalance] = useState<boolean>(false);
 
+  // Global Bulk SMS Toggle Switch State
+  const [isSmsEnabled, setIsSmsEnabled] = useState<boolean>(true);
+  const [loadingSmsSetting, setLoadingSmsSetting] = useState<boolean>(false);
+  const [togglingSms, setTogglingSms] = useState<boolean>(false);
+
   // Broadcast Tab State
   const [selectedClass, setSelectedClass] = useState<string>("all");
   const [broadcastType, setBroadcastType] = useState<string>("announcement");
@@ -116,9 +121,54 @@ export default function AdminSmsManager() {
     }
   };
 
+  // Fetch Global Bulk SMS Enable/Disable Setting
+  const fetchSmsSettings = async () => {
+    setLoadingSmsSetting(true);
+    try {
+      const res = await fetch("/api/sms/settings", { cache: "no-store" });
+      const data = await res.json();
+      if (data && typeof data.isSmsEnabled === "boolean") {
+        setIsSmsEnabled(data.isSmsEnabled);
+      }
+    } catch {
+    } finally {
+      setLoadingSmsSetting(false);
+    }
+  };
+
+  // Toggle Bulk SMS Service ON/OFF
+  const handleToggleSms = async () => {
+    const nextState = !isSmsEnabled;
+    setTogglingSms(true);
+    try {
+      const res = await fetch("/api/sms/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ isSmsEnabled: nextState }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setIsSmsEnabled(nextState);
+        toast.success(
+          nextState
+            ? "বাল্ক এসএমএস সার্ভিস সফলভাবে চালু (ON) করা হয়েছে! এখন সকল বাল্ক এসএমএস যাবে।"
+            : "বাল্ক এসএমএস সার্ভিস সফলভাবে বন্ধ (OFF) করা হয়েছে! এখন কোনো বাল্ক এসএমএস যাবে না।",
+          { icon: nextState ? "🟢" : "🔴", duration: 4000 }
+        );
+      } else {
+        toast.error(data.error || "সেটিংস পরিবর্তন ব্যর্থ হয়েছে");
+      }
+    } catch {
+      toast.error("সার্ভার এরর");
+    } finally {
+      setTogglingSms(false);
+    }
+  };
+
   useEffect(() => {
     fetchBalance();
     fetchLogs();
+    fetchSmsSettings();
   }, []);
 
   // Update default fee message when fee details change
@@ -182,6 +232,14 @@ export default function AdminSmsManager() {
 
   // 1. Send Class-wise Broadcast SMS
   const handleSendBroadcast = async () => {
+    if (!isSmsEnabled) {
+      toast.error(
+        "বাল্ক এসএমএস সার্ভিস বর্তমানে বন্ধ (OFF) রয়েছে! এসএমএস পাঠাতে আগে উপরের সুইচটি অন (ON) করুন।",
+        { icon: "⚠️", duration: 4000 }
+      );
+      return;
+    }
+
     if (!broadcastMessage.trim()) {
       toast.error("অনুগ্রহ করে এসএমএস বার্তা লিখুন");
       return;
@@ -229,6 +287,14 @@ export default function AdminSmsManager() {
 
   // 2. Send Direct Quick SMS
   const handleSendDirect = async () => {
+    if (!isSmsEnabled) {
+      toast.error(
+        "বাল্ক এসএমএস সার্ভিস বর্তমানে বন্ধ (OFF) রয়েছে! এসএমএস পাঠাতে আগে উপরের সুইচটি অন (ON) করুন।",
+        { icon: "⚠️", duration: 4000 }
+      );
+      return;
+    }
+
     if (!directNumbers.trim() || !directMessage.trim()) {
       toast.error("মোবাইল নম্বর ও বার্তা পূরণ করুন");
       return;
@@ -264,6 +330,14 @@ export default function AdminSmsManager() {
 
   // 3. Send Monthly Fee Reminders
   const handleSendFeeReminder = async () => {
+    if (!isSmsEnabled) {
+      toast.error(
+        "বাল্ক এসএমএস সার্ভিস বর্তমানে বন্ধ (OFF) রয়েছে! এসএমএস পাঠাতে আগে উপরের সুইচটি অন (ON) করুন।",
+        { icon: "⚠️", duration: 4000 }
+      );
+      return;
+    }
+
     if (!feeCustomMessage.trim()) {
       toast.error("রিমাইন্ডার বার্তা পূরণ করুন");
       return;
@@ -308,6 +382,14 @@ export default function AdminSmsManager() {
 
   // 4. Send Test SMS
   const handleSendTest = async () => {
+    if (!isSmsEnabled) {
+      toast.error(
+        "বাল্ক এসএমএস সার্ভিস বর্তমানে বন্ধ (OFF) রয়েছে! এসএমএস পাঠাতে আগে উপরের সুইচটি অন (ON) করুন।",
+        { icon: "⚠️", duration: 4000 }
+      );
+      return;
+    }
+
     if (!testNumber.trim() || !testMessage.trim()) {
       toast.error("টেস্ট নম্বর ও বার্তা দিন");
       return;
@@ -381,53 +463,152 @@ export default function AdminSmsManager() {
             </p>
           </div>
 
-          {/* Live Balance Box */}
-          <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:p-5 flex items-center gap-4 shrink-0 shadow-inner">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 text-slate-900 flex items-center justify-center font-black shadow-md">
-              <FaCoins className="w-6 h-6" />
-            </div>
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-slate-300">
-                  অবশিষ্ট এসএমএস
-                </span>
-                <button
-                  type="button"
-                  onClick={fetchBalance}
-                  disabled={loadingBalance}
-                  className="text-slate-400 hover:text-white transition cursor-pointer"
-                  title="ব্যালেন্স রিফ্রেশ করুন"
-                >
-                  <FaRotate
-                    className={`w-3 h-3 ${loadingBalance ? "animate-spin" : ""}`}
-                  />
-                </button>
+          {/* Right Action Container: Master Toggle Switch Box + Live Balance Box */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto shrink-0">
+            {/* Master Bulk SMS Toggle Switch Box */}
+            <div
+              className={`backdrop-blur-md border rounded-2xl p-4 flex items-center justify-between gap-4 shadow-inner transition-all ${
+                isSmsEnabled
+                  ? "bg-emerald-950/40 border-emerald-500/40"
+                  : "bg-rose-950/40 border-rose-500/40"
+              }`}
+            >
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-bold text-slate-200">
+                    বাল্ক এসএমএস সুইচ
+                  </span>
+                  <span
+                    className={`text-[10px] font-black px-2 py-0.5 rounded-full border ${
+                      isSmsEnabled
+                        ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/30"
+                        : "bg-rose-500/20 text-rose-300 border-rose-400/30"
+                    }`}
+                  >
+                    {isSmsEnabled ? "অন (ON)" : "বন্ধ (OFF)"}
+                  </span>
+                </div>
+                <p className="text-[11px] text-slate-300 max-w-[180px] leading-tight">
+                  {isSmsEnabled
+                    ? "সুইচ অন রয়েছে, বাল্ক এসএমএস যাবে।"
+                    : "সুইচ অফ রয়েছে, কোনো এসএমএস যাবে না।"}
+                </p>
               </div>
-              <div className="text-xl sm:text-2xl font-black font-mono tracking-tight text-amber-300">
-                {balance}
-              </div>
-              <div className="flex items-center gap-1.5 text-[11px] font-bold">
+
+              {/* The Toggle Switch */}
+              <button
+                type="button"
+                onClick={handleToggleSms}
+                disabled={togglingSms}
+                title={
+                  isSmsEnabled
+                    ? "বাল্ক এসএমএস বন্ধ করতে ক্লিক করুন"
+                    : "বাল্ক এসএমএস চালু করতে ক্লিক করুন"
+                }
+                className={`relative inline-flex h-7 w-14 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden disabled:opacity-50 ${
+                  isSmsEnabled ? "bg-emerald-500" : "bg-slate-600"
+                }`}
+              >
+                <span className="sr-only">Toggle Bulk SMS</span>
                 <span
-                  className={`w-2 h-2 rounded-full ${
-                    balanceStatus === "active"
-                      ? "bg-emerald-400 animate-pulse"
-                      : balanceStatus === "mock"
-                        ? "bg-amber-400"
-                        : "bg-rose-400"
+                  className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out flex items-center justify-center text-[10px] font-bold ${
+                    isSmsEnabled
+                      ? "translate-x-7 text-emerald-700"
+                      : "translate-x-0 text-slate-500"
                   }`}
-                />
-                <span className="text-slate-300">
-                  {balanceStatus === "active"
-                    ? "গেটওয়ে সক্রিয়"
-                    : balanceStatus === "mock"
-                      ? "সিমুলেশন মোড (Mock)"
-                      : "অপ্রতুল ব্যালেন্স"}
+                >
+                  {togglingSms ? (
+                    <FaRotate className="w-2.5 h-2.5 animate-spin" />
+                  ) : isSmsEnabled ? (
+                    <FaCheck className="w-2.5 h-2.5" />
+                  ) : (
+                    "✕"
+                  )}
                 </span>
+              </button>
+            </div>
+
+            {/* Live Balance Box */}
+            <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex items-center gap-4 shrink-0 shadow-inner">
+              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 text-slate-900 flex items-center justify-center font-black shadow-md">
+                <FaCoins className="w-6 h-6" />
+              </div>
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-bold text-slate-300">
+                    অবশিষ্ট এসএমএস
+                  </span>
+                  <button
+                    type="button"
+                    onClick={fetchBalance}
+                    disabled={loadingBalance}
+                    className="text-slate-400 hover:text-white transition cursor-pointer"
+                    title="ব্যালেন্স রিফ্রেশ করুন"
+                  >
+                    <FaRotate
+                      className={`w-3 h-3 ${loadingBalance ? "animate-spin" : ""}`}
+                    />
+                  </button>
+                </div>
+                <div className="text-xl sm:text-2xl font-black font-mono tracking-tight text-amber-300">
+                  {balance}
+                </div>
+                <div className="flex items-center gap-1.5 text-[11px] font-bold">
+                  <span
+                    className={`w-2 h-2 rounded-full ${
+                      balanceStatus === "active"
+                        ? "bg-emerald-400 animate-pulse"
+                        : balanceStatus === "mock"
+                          ? "bg-amber-400"
+                          : "bg-rose-400"
+                    }`}
+                  />
+                  <span className="text-slate-300">
+                    {balanceStatus === "active"
+                      ? "গেটওয়ে সক্রিয়"
+                      : balanceStatus === "mock"
+                        ? "সিমুলেশন মোড (Mock)"
+                        : "অপ্রতুল ব্যালেন্স"}
+                  </span>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      {/* Warning Banner when Bulk SMS is turned OFF */}
+      {!isSmsEnabled && (
+        <div className="bg-rose-50 border-2 border-rose-300 rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-rose-950 shadow-md">
+          <div className="flex items-start sm:items-center gap-3.5">
+            <div className="w-10 h-10 rounded-2xl bg-rose-600 text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5 sm:mt-0">
+              <FaCircleExclamation className="w-5 h-5" />
+            </div>
+            <div className="space-y-0.5">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h4 className="text-sm font-black text-rose-900">
+                  বাল্ক এসএমএস সার্ভিস বর্তমানে বন্ধ (OFF) রাখা হয়েছে
+                </h4>
+                <span className="px-2 py-0.5 text-[10px] font-black rounded-full bg-rose-200 text-rose-800">
+                  নিষ্ক্রিয়
+                </span>
+              </div>
+              <p className="text-xs text-rose-700 leading-relaxed">
+                এই সুইচটি বন্ধ থাকায় নোটিশ, ফি রিমাইন্ডার বা অন্য কোনো বাল্ক এসএমএস শিক্ষার্থীর ফোনে যাবে না। এসএমএস চালু করতে সুইচটি অন (ON) করুন।
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={handleToggleSms}
+            disabled={togglingSms}
+            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-2 cursor-pointer shrink-0"
+          >
+            <FaCheck className="w-3.5 h-3.5" />
+            <span>সুইচ অন (ON) করুন</span>
+          </button>
+        </div>
+      )}
 
       {/* 2. Sub-tab Navigation */}
       <div className="bg-white rounded-2xl border border-slate-200/90 p-2 shadow-xs flex flex-wrap gap-2">
@@ -691,12 +872,21 @@ export default function AdminSmsManager() {
               type="button"
               onClick={handleSendBroadcast}
               disabled={sendingBroadcast || !broadcastMessage.trim()}
-              className="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#0A1E3C] to-[#C8102E] hover:opacity-95 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md transition disabled:opacity-50 cursor-pointer"
+              className={`px-6 py-3 rounded-2xl text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md transition disabled:opacity-50 cursor-pointer ${
+                !isSmsEnabled
+                  ? "bg-rose-700 hover:bg-rose-800"
+                  : "bg-gradient-to-r from-[#0A1E3C] to-[#C8102E] hover:opacity-95"
+              }`}
             >
               {sendingBroadcast ? (
                 <>
                   <FaRotate className="w-4 h-4 animate-spin" />
                   <span>এসএমএস পাঠানো হচ্ছে...</span>
+                </>
+              ) : !isSmsEnabled ? (
+                <>
+                  <FaCircleExclamation className="w-4 h-4 text-amber-300" />
+                  <span>বাল্ক এসএমএস বন্ধ রয়েছে (সুইচ অন করুন)</span>
                 </>
               ) : (
                 <>
@@ -774,12 +964,21 @@ export default function AdminSmsManager() {
                   !directNumbers.trim() ||
                   !directMessage.trim()
                 }
-                className="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md transition disabled:opacity-50 cursor-pointer"
+                className={`px-6 py-3 rounded-2xl text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md transition disabled:opacity-50 cursor-pointer ${
+                  !isSmsEnabled
+                    ? "bg-rose-700 hover:bg-rose-800"
+                    : "bg-emerald-600 hover:bg-emerald-700"
+                }`}
               >
                 {sendingDirect ? (
                   <>
                     <FaRotate className="w-4 h-4 animate-spin" />
                     <span>পাঠানো হচ্ছে...</span>
+                  </>
+                ) : !isSmsEnabled ? (
+                  <>
+                    <FaCircleExclamation className="w-4 h-4 text-amber-300" />
+                    <span>বাল্ক এসএমএস বন্ধ রয়েছে (সুইচ অন করুন)</span>
                   </>
                 ) : (
                   <>
@@ -920,12 +1119,21 @@ export default function AdminSmsManager() {
               type="button"
               onClick={handleSendFeeReminder}
               disabled={sendingFee || !feeCustomMessage.trim()}
-              className="px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 hover:opacity-95 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md transition disabled:opacity-50 cursor-pointer"
+              className={`px-6 py-3 rounded-2xl text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md transition disabled:opacity-50 cursor-pointer ${
+                !isSmsEnabled
+                  ? "bg-rose-700 hover:bg-rose-800"
+                  : "bg-gradient-to-r from-amber-500 to-orange-600 hover:opacity-95"
+              }`}
             >
               {sendingFee ? (
                 <>
                   <FaRotate className="w-4 h-4 animate-spin" />
                   <span>রিমাইন্ডার পাঠানো হচ্ছে...</span>
+                </>
+              ) : !isSmsEnabled ? (
+                <>
+                  <FaCircleExclamation className="w-4 h-4 text-amber-300" />
+                  <span>বাল্ক এসএমএস বন্ধ রয়েছে (সুইচ অন করুন)</span>
                 </>
               ) : (
                 <>
@@ -1101,6 +1309,63 @@ export default function AdminSmsManager() {
             </div>
 
             <div className="space-y-4">
+              {/* Master Bulk SMS Toggle in Settings */}
+              <div
+                className={`p-4 sm:p-5 rounded-2xl border transition-all flex items-center justify-between gap-4 ${
+                  isSmsEnabled
+                    ? "bg-emerald-50/70 border-emerald-300"
+                    : "bg-rose-50/70 border-rose-300"
+                }`}
+              >
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-black text-slate-800">
+                      বাল্ক এসএমএস পাওয়ার সুইচ
+                    </span>
+                    <span
+                      className={`text-xs font-black px-2.5 py-0.5 rounded-full border ${
+                        isSmsEnabled
+                          ? "bg-emerald-100 text-emerald-800 border-emerald-300"
+                          : "bg-rose-100 text-rose-800 border-rose-300"
+                      }`}
+                    >
+                      {isSmsEnabled ? "সক্রিয় (ON)" : "বন্ধ (OFF)"}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed max-w-md">
+                    {isSmsEnabled
+                      ? "বাল্ক এসএমএস সার্ভিস বর্তমানে সক্রিয় আছে। সকল বাল্ক নোটিশ, ফি রিমাইন্ডার এবং এসএমএস স্বয়ংক্রিয়ভাবে শিক্ষার্থীদের ফোনে পাঠানো হবে।"
+                      : "বাল্ক এসএমএস সার্ভিস বর্তমানে সম্পূর্ণ বন্ধ (OFF) আছে। কোনো প্রকার বাল্ক এসএমএস পাঠানো হবে না। চালু করতে সুইচটিতে ক্লিক করুন।"}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleToggleSms}
+                  disabled={togglingSms}
+                  className={`relative inline-flex h-8 w-16 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden disabled:opacity-50 ${
+                    isSmsEnabled ? "bg-emerald-600" : "bg-slate-400"
+                  }`}
+                >
+                  <span className="sr-only">Toggle SMS State</span>
+                  <span
+                    className={`pointer-events-none inline-block h-7 w-7 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out flex items-center justify-center text-xs font-bold ${
+                      isSmsEnabled
+                        ? "translate-x-8 text-emerald-700"
+                        : "translate-x-0 text-slate-500"
+                    }`}
+                  >
+                    {togglingSms ? (
+                      <FaRotate className="w-3 h-3 animate-spin" />
+                    ) : isSmsEnabled ? (
+                      <FaCheck className="w-3 h-3" />
+                    ) : (
+                      "✕"
+                    )}
+                  </span>
+                </button>
+              </div>
+
               <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2">
                 <span className="text-xs font-bold text-slate-700">
                   বর্তমান সেটআপ ফাইল:
@@ -1240,12 +1505,21 @@ export default function AdminSmsManager() {
                 disabled={
                   sendingTest || !testNumber.trim() || !testMessage.trim()
                 }
-                className="w-full py-2.5 rounded-xl bg-[#C8102E] hover:bg-[#A60D26] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-xs transition disabled:opacity-50 cursor-pointer"
+                className={`w-full py-2.5 rounded-xl text-white text-xs font-bold flex items-center justify-center gap-2 shadow-xs transition disabled:opacity-50 cursor-pointer ${
+                  !isSmsEnabled
+                    ? "bg-rose-700 hover:bg-rose-800"
+                    : "bg-[#C8102E] hover:bg-[#A60D26]"
+                }`}
               >
                 {sendingTest ? (
                   <>
                     <FaRotate className="w-3.5 h-3.5 animate-spin" />
                     <span>পাঠানো হচ্ছে...</span>
+                  </>
+                ) : !isSmsEnabled ? (
+                  <>
+                    <FaCircleExclamation className="w-3.5 h-3.5 text-amber-300" />
+                    <span>বাল্ক এসএমএস বন্ধ রয়েছে (সুইচ অন করুন)</span>
                   </>
                 ) : (
                   <>

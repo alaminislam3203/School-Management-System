@@ -29,7 +29,6 @@ import {
   DEFAULT_QUIZ_COVERS,
   getStoredQuizCovers,
   saveStoredQuizCovers,
-  UserQuizPurchase,
 } from "@/lib/defaultQuizData";
 import { generateSubjectAliases, resolveSubjectCover } from "@/lib/subjectCoverResolver";
 import {

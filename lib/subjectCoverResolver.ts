@@ -363,3 +363,16 @@ export function resolveSubjectCover(
 
   return '';
 }
+
+export function toBengaliDigits(num: number | string): string {
+  const bn = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+  return String(num).replace(/\d/g, (d) => bn[parseInt(d, 10)]);
+}
+
+export function toEnglishDigits(str: string): string {
+  const en: Record<string, string> = {
+    '০': '0', '১': '1', '২': '2', '৩': '3', '৪': '4',
+    '৫': '5', '৬': '6', '৭': '7', '৮': '8', '৯': '9',
+  };
+  return String(str).replace(/[০-৯]/g, (d) => en[d] || d);
+}

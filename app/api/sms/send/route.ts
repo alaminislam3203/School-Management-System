@@ -4,7 +4,7 @@ import { authOptions } from '@/lib/auth';
 import prisma from '@/lib/prisma';
 import fs from 'fs';
 import path from 'path';
-import { sendBulkSms, formatBdPhone } from '@/lib/smsService';
+import { sendBulkSms, formatBdPhone, isBulkSmsEnabled } from '@/lib/smsService';
 import { getStudentProfile } from '@/lib/studentProfiles';
 
 export const dynamic = 'force-dynamic';
@@ -15,6 +15,19 @@ export async function POST(req: Request) {
     if (!session || session.user.role !== 'ADMIN') {
       return NextResponse.json(
         { error: 'শুধুমাত্র অ্যাডমিন এসএমএস পাঠাতে পারবেন' },
+        { status: 403 }
+      );
+    }
+
+    // Check if Bulk SMS is globally enabled
+    const isEnabled = await isBulkSmsEnabled();
+    if (!isEnabled) {
+      return NextResponse.json(
+        {
+          error: 'বাল্ক এসএমএস সার্ভিস বর্তমানে অ্যাডমিন প্যানেল থেকে বন্ধ (OFF) রাখা হয়েছে। এসএমএস পাঠাতে আগে সুইচটি অন (ON) করুন।',
+          success: false,
+          isSmsEnabled: false,
+        },
         { status: 403 }
       );
     }

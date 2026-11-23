@@ -1,4 +1,25 @@
 import prisma from '@/lib/prisma';
+import { getDbSetting, setDbSetting } from '@/lib/dbSettings';
+
+export const BULK_SMS_ENABLED_KEY = 'is_bulk_sms_enabled';
+
+/**
+ * Checks if the Bulk SMS service is globally enabled in system settings
+ */
+export async function isBulkSmsEnabled(): Promise<boolean> {
+  try {
+    return await getDbSetting<boolean>(BULK_SMS_ENABLED_KEY, true);
+  } catch {
+    return true;
+  }
+}
+
+/**
+ * Updates the global Bulk SMS toggle state in system settings
+ */
+export async function setBulkSmsEnabled(enabled: boolean): Promise<boolean> {
+  return await setDbSetting<boolean>(BULK_SMS_ENABLED_KEY, Boolean(enabled));
+}
 
 export interface SmsSendParams {
   numbers: string | string[];
@@ -190,6 +211,16 @@ export async function sendBulkSms(params: SmsSendParams): Promise<{
   response?: any;
 }> {
   const { numbers, message, senderId, type = 'custom' } = params;
+
+  // Master Toggle: Check if Bulk SMS is globally enabled
+  const isEnabled = await isBulkSmsEnabled();
+  if (!isEnabled) {
+    return {
+      success: false,
+      message: 'বাল্ক এসএমএস সার্ভিস বর্তমানে অ্যাডমিন প্যানেল থেকে বন্ধ (OFF) রাখা হয়েছে। কোনো এসএমএস পাঠানো হয়নি।',
+      sentCount: 0,
+    };
+  }
 
   // Normalize numbers array
   const rawList = Array.isArray(numbers)

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import prisma from '@/lib/prisma';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
@@ -9,6 +10,7 @@ import fs from 'fs';
 import path from 'path';
 
 export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 const LOCAL_SUBJECTS_FILE = path.join(process.cwd(), 'data', 'subjects.json');
 
@@ -214,7 +216,14 @@ export async function GET(req: Request) {
     ? syncedAll.filter((s) => Number(s.classGrade) === Number(classGradeParam))
     : syncedAll;
 
-  return NextResponse.json({ subjects: filtered });
+  return NextResponse.json(
+    { subjects: filtered },
+    {
+      headers: {
+        'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+      },
+    }
+  );
 }
 
 async function checkIsAdmin(): Promise<boolean> {
@@ -411,6 +420,12 @@ export async function POST(req: Request) {
     } else {
       writeLocalSubjects([...current, newItem]);
     }
+
+    try {
+      revalidatePath('/quiz');
+      revalidatePath('/quiz/subject');
+      revalidatePath('/admin');
+    } catch {}
 
     return NextResponse.json({
       message: 'নতুন বিষয় ও NCTB বই সফলভাবে যুক্ত হয়েছে!',
@@ -615,6 +630,12 @@ export async function PATCH(req: Request) {
       return s;
     });
     writeLocalSubjects(current);
+
+    try {
+      revalidatePath('/quiz');
+      revalidatePath('/quiz/subject');
+      revalidatePath('/admin');
+    } catch {}
 
     return NextResponse.json({
       message: 'বিষয় ও NCTB বই আপডেট হয়েছে!',

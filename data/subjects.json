@@ -893,7 +893,7 @@
     "fullMarks": 100,
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "coverImage": null,
+    "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795428329/nctb_books/image-1795428328664.webp",
     "createdAt": "2026-11-22T19:59:22.536Z"
   },
   {
@@ -1166,7 +1166,7 @@
     "fullMarks": 100,
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "coverImage": null,
+    "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795428329/nctb_books/image-1795428328664.webp",
     "createdAt": "2026-11-22T19:59:22.863Z"
   },
   {

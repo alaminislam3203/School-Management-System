@@ -70,6 +70,8 @@ export default function AdminSubjectsManager() {
   const [saving, setSaving] = useState<boolean>(false);
   const [uploadingCover, setUploadingCover] = useState<boolean>(false);
   const [isDragOver, setIsDragOver] = useState<boolean>(false);
+  const [dragOverCardId, setDragOverCardId] = useState<string | null>(null);
+  const [uploadingCardId, setUploadingCardId] = useState<string | null>(null);
 
   const [selectedClassFilter, setSelectedClassFilter] = useState<string>('all');
   const [selectedGroupFilter, setSelectedGroupFilter] = useState<string>('all');
@@ -133,76 +135,200 @@ export default function AdminSubjectsManager() {
     });
   };
 
+  // Helper to compress and upload image file to Cloudinary nctb_books
+  const uploadAndOptimizeFile = async (file: File): Promise<string> => {
+    let fileToUpload = file;
+    if (file.size > 200 * 1024 && file.type !== 'image/svg+xml') {
+      try {
+        fileToUpload = await new Promise<File>((resolve) => {
+          const reader = new FileReader();
+          reader.readAsDataURL(file);
+          reader.onload = (e) => {
+            const img = new Image();
+            img.src = e.target?.result as string;
+            img.onload = () => {
+              const maxDim = 800;
+              let w = img.width;
+              let h = img.height;
+              if (w > maxDim) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              if (!ctx) return resolve(file);
+              ctx.drawImage(img, 0, 0, w, h);
+              canvas.toBlob(
+                (blob) => {
+                  if (!blob || blob.size >= file.size) return resolve(file);
+                  const cleanName = file.name.replace(/\.[^/.]+$/, '') + '.webp';
+                  resolve(new File([blob], cleanName, { type: 'image/webp' }));
+                },
+                'image/webp',
+                0.82
+              );
+            };
+            img.onerror = () => resolve(file);
+          };
+          reader.onerror = () => resolve(file);
+        });
+      } catch {}
+    }
+
+    const data = new FormData();
+    data.append('file', fileToUpload);
+    data.append('folder', 'nctb_books');
+    const res = await fetch('/api/upload', {
+      method: 'POST',
+      body: data,
+    });
+    const resData = await res.json();
+    if (res.ok && resData.url) {
+      let finalUrl = resData.url;
+      if (finalUrl.includes('cloudinary.com') && finalUrl.includes('/upload/') && !finalUrl.includes('/f_auto')) {
+        finalUrl = finalUrl.replace('/upload/', '/upload/f_auto,q_auto,w_600,c_limit/');
+      }
+      return finalUrl;
+    }
+    throw new Error(resData.error || 'ছবি আপলোড ব্যর্থ হয়েছে');
+  };
+
   const handleUploadCover = async (file: File) => {
     if (!file) return;
     setUploadingCover(true);
     const toastId = toast.loading('বইয়ের ছবি সাইজ অপ্টিমাইজ ও আপলোড হচ্ছে...');
     try {
-      // 1. Client-side Canvas Compression (resizes heavy multi-MB photos down to compact WebP)
-      let fileToUpload = file;
-      if (file.size > 200 * 1024 && file.type !== 'image/svg+xml') {
-        try {
-          fileToUpload = await new Promise<File>((resolve) => {
-            const reader = new FileReader();
-            reader.readAsDataURL(file);
-            reader.onload = (e) => {
-              const img = new Image();
-              img.src = e.target?.result as string;
-              img.onload = () => {
-                const maxDim = 800;
-                let w = img.width;
-                let h = img.height;
-                if (w > maxDim) {
-                  h = Math.round((h * maxDim) / w);
-                  w = maxDim;
-                }
-                const canvas = document.createElement('canvas');
-                canvas.width = w;
-                canvas.height = h;
-                const ctx = canvas.getContext('2d');
-                if (!ctx) return resolve(file);
-                ctx.drawImage(img, 0, 0, w, h);
-                canvas.toBlob(
-                  (blob) => {
-                    if (!blob || blob.size >= file.size) return resolve(file);
-                    const cleanName = file.name.replace(/\.[^/.]+$/, '') + '.webp';
-                    resolve(new File([blob], cleanName, { type: 'image/webp' }));
-                  },
-                  'image/webp',
-                  0.82
-                );
-              };
-              img.onerror = () => resolve(file);
-            };
-            reader.onerror = () => resolve(file);
-          });
-        } catch {}
-      }
-
-      // 2. Upload to Cloudinary
-      const data = new FormData();
-      data.append('file', fileToUpload);
-      data.append('folder', 'nctb_books');
-      const res = await fetch('/api/upload', {
-        method: 'POST',
-        body: data,
-      });
-      const resData = await res.json();
-      if (res.ok && resData.url) {
-        // 3. Ensure Cloudinary auto-optimization parameters (f_auto, q_auto, w_600)
-        let finalUrl = resData.url;
-        if (finalUrl.includes('cloudinary.com') && finalUrl.includes('/upload/') && !finalUrl.includes('/f_auto')) {
-          finalUrl = finalUrl.replace('/upload/', '/upload/f_auto,q_auto,w_600,c_limit/');
-        }
-        setFormData((prev) => ({ ...prev, coverImage: finalUrl }));
-        toast.success('কভার ছবি সফলভাবে অপ্টিমাইজ ও আপলোড হয়েছে!', { id: toastId });
-      } else {
-        toast.error(resData.error || 'ছবি আপলোড ব্যর্থ হয়েছে', { id: toastId });
-      }
-    } catch {
-      toast.error('ছবি আপলোডে সমস্যা হয়েছে', { id: toastId });
+      const finalUrl = await uploadAndOptimizeFile(file);
+      setFormData((prev) => ({ ...prev, coverImage: finalUrl }));
+      toast.success('কভার ছবি সফলভাবে অপ্টিমাইজ ও আপলোড হয়েছে!', { id: toastId });
+    } catch (err: any) {
+      toast.error(err.message || 'ছবি আপলোডে সমস্যা হয়েছে', { id: toastId });
     } finally {
       setUploadingCover(false);
+    }
+  };
+
+  // Drag and Drop directly onto any Subject Card -> Automatically uploads and saves cover to DB
+  const handleCardDrop = async (item: NctbSubjectItem, e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDragOverCardId(null);
+
+    let droppedFile: File | null = null;
+    let droppedUrl: string | null = null;
+
+    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+      const file = e.dataTransfer.files[0];
+      if (file.type.startsWith('image/')) {
+        droppedFile = file;
+      }
+    }
+
+    if (!droppedFile) {
+      const uriList = e.dataTransfer.getData('text/uri-list');
+      const plainText = e.dataTransfer.getData('text/plain');
+      const text = (uriList || plainText || '').trim();
+      if (
+        text &&
+        (text.startsWith('http://') ||
+          text.startsWith('https://') ||
+          text.startsWith('/'))
+      ) {
+        droppedUrl = text;
+      }
+    }
+
+    if (!droppedFile && !droppedUrl) {
+      toast.error('ড্রপ করা ফাইলে কোনো ছবি পাওয়া যায়নি (ছবির ফাইল ড্র্যাগ করুন)');
+      return;
+    }
+
+    setUploadingCardId(item.id);
+    const toastId = toast.loading(`"${item.subjectName}"-এর কভার ছবি আপলোড ও সেভ হচ্ছে...`);
+
+    try {
+      let finalUrl = droppedUrl;
+      if (droppedFile) {
+        finalUrl = await uploadAndOptimizeFile(droppedFile);
+      } else if (finalUrl) {
+        if (
+          finalUrl.includes('cloudinary.com') &&
+          finalUrl.includes('/upload/') &&
+          !finalUrl.includes('/f_auto')
+        ) {
+          finalUrl = finalUrl.replace(
+            '/upload/',
+            '/upload/f_auto,q_auto,w_600,c_limit/'
+          );
+        }
+      }
+
+      if (!finalUrl) {
+        throw new Error('কভার ইমেজ তৈরি করা যায়নি');
+      }
+
+      // Auto-save via PATCH to /api/subjects
+      const res = await fetch('/api/subjects', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: item.id,
+          classGrade: item.classGrade,
+          subjectName: item.subjectName,
+          bookTitle: item.bookTitle,
+          subjectCode: item.subjectCode,
+          group: item.group,
+          fullMarks: item.fullMarks,
+          isCompulsory: item.isCompulsory,
+          nctbBookUrl: item.nctbBookUrl,
+          coverImage: finalUrl,
+        }),
+      });
+
+      const resData = await res.json();
+      if (!res.ok) {
+        throw new Error(resData.error || 'কভার ছবি সেভ করা যায়নি');
+      }
+
+      // Update state locally immediately
+      setSubjects((prev) =>
+        prev.map((s) => {
+          if (s.id === item.id) {
+            return { ...s, coverImage: finalUrl };
+          }
+          const itemGrade = Number(item.classGrade);
+          const sGrade = Number(s.classGrade);
+          const isPaired =
+            (itemGrade === 9 && sGrade === 10) ||
+            (itemGrade === 10 && sGrade === 9) ||
+            (itemGrade === 11 && sGrade === 12) ||
+            (itemGrade === 12 && sGrade === 11);
+          if (
+            isPaired &&
+            (s.subjectCode === item.subjectCode ||
+              s.subjectName.trim() === item.subjectName.trim())
+          ) {
+            return { ...s, coverImage: finalUrl };
+          }
+          return s;
+        })
+      );
+
+      if (editingId === item.id) {
+        setFormData((prev) => ({ ...prev, coverImage: finalUrl }));
+      }
+
+      if (resData.pairedSync) {
+        toast.success(`"${item.subjectName}" কভার সেভ হয়েছে! (${resData.pairedSync})`, { id: toastId });
+      } else {
+        toast.success(`"${item.subjectName}"-এর কভার ছবি সফলভাবে সেভ হয়েছে!`, { id: toastId });
+      }
+    } catch (err: any) {
+      toast.error(err.message || 'কভার ছবি আপলোড ও সেভ করতে সমস্যা হয়েছে', { id: toastId });
+    } finally {
+      setUploadingCardId(null);
     }
   };
 
@@ -1075,8 +1201,26 @@ export default function AdminSubjectsManager() {
               {filteredSubjects.map((item) => (
                 <div
                   key={item.id}
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (dragOverCardId !== item.id) {
+                      setDragOverCardId(item.id);
+                    }
+                  }}
+                  onDragLeave={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (e.currentTarget.contains(e.relatedTarget as Node)) return;
+                    if (dragOverCardId === item.id) {
+                      setDragOverCardId(null);
+                    }
+                  }}
+                  onDrop={(e) => handleCardDrop(item, e)}
                   className={`rounded-2xl border p-4 flex flex-col justify-between space-y-3 transition ${
-                    editingId === item.id
+                    dragOverCardId === item.id
+                      ? 'border-[#C8102E] bg-red-50/40 ring-2 ring-[#C8102E]/30 scale-[1.01]'
+                      : editingId === item.id
                       ? 'border-[#C8102E] bg-red-50/30 ring-2 ring-[#C8102E]/20'
                       : 'border-slate-200 bg-slate-50/50 hover:bg-white hover:shadow-md'
                   }`}
@@ -1085,7 +1229,14 @@ export default function AdminSubjectsManager() {
                     {/* NCTB Book Cover (3:4 portrait ratio) */}
                     <div className="w-16 sm:w-18 aspect-[3/4] rounded-lg overflow-hidden bg-white border border-slate-200 shadow-xs relative shrink-0">
                       <div className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-r from-black/25 to-transparent z-10 pointer-events-none" />
-                      {item.coverImage ? (
+                      {uploadingCardId === item.id ? (
+                        <div className="w-full h-full flex flex-col items-center justify-center bg-slate-100 text-[#C8102E] p-1 text-center">
+                          <FaClock className="w-4 h-4 mb-0.5 animate-spin" />
+                          <span className="text-[8px] font-bold leading-tight">
+                            সেভ হচ্ছে...
+                          </span>
+                        </div>
+                      ) : item.coverImage ? (
                         <img
                           src={item.coverImage}
                           alt={item.subjectName}

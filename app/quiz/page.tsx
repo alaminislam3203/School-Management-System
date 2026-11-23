@@ -467,11 +467,17 @@ export default function QuizPage() {
     try {
       if (typeof window !== "undefined") {
         const params = new URLSearchParams(window.location.search);
-        const cls = params.get("class");
+        const cls = params.get("class") || params.get("classGrade");
         if (cls) {
           const parsed = parseInt(cls, 10);
-          if (parsed >= 5 && parsed <= 10) {
+          if (parsed >= 4 && parsed <= 12) {
             setSelectedClass(parsed);
+            setTimeout(() => {
+              const el = document.getElementById("class-selection-section");
+              if (el) {
+                el.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            }, 300);
           }
         }
       }
@@ -1437,7 +1443,7 @@ export default function QuizPage() {
       {/* ─────────────────────────────────────────────────────────────
           2. CLASS SELECTION TABS
       ───────────────────────────────────────────────────────────── */}
-      <section className="space-y-4">
+      <section id="class-selection-section" className="space-y-4">
         <div className="text-center space-y-1">
           <h2 className="text-xl sm:text-2xl font-black text-[#0A1E3C]">
             শ্রেণি নির্বাচন করুন

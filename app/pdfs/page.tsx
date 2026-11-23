@@ -34,9 +34,15 @@ export default function PdfsPage() {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
-      const cls = params.get('classGrade');
-      if (cls && ['5', '6', '7', '8', '9', '10'].includes(cls)) {
+      const cls = params.get('classGrade') || params.get('class');
+      if (cls && ['4', '5', '6', '7', '8', '9', '10', '11', '12'].includes(cls)) {
         setSelectedClass(cls);
+        setTimeout(() => {
+          const el = document.getElementById('pdfs-filter-section');
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 300);
       }
     }
     try {
@@ -284,7 +290,7 @@ export default function PdfsPage() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-5 border border-slate-200 shadow-sm space-y-3 sm:space-y-4">
+      <div id="pdfs-filter-section" className="bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-5 border border-slate-200 shadow-sm space-y-3 sm:space-y-4">
         
         <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3">
           

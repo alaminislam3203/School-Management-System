@@ -423,6 +423,12 @@ export default function QuizPage() {
       })
       .catch(() => {});
 
+    // Clean legacy corrupted storage to prevent browser cache leaks
+    try {
+      localStorage.removeItem("sn_quiz_covers_v1");
+      localStorage.removeItem("sn_quiz_covers");
+    } catch {}
+
     try {
       const storedCovers = getStoredQuizCovers();
       if (storedCovers) {
@@ -461,13 +467,27 @@ export default function QuizPage() {
             data.subjects.forEach((s: any) => {
               if (s.coverImage && s.classGrade) {
                 const classPrefix = `${s.classGrade}_`;
+
+                // 1. Strict Index by Subject Code (Bengali & English digits)
+                if (s.subjectCode) {
+                  const rawCode = String(s.subjectCode).trim();
+                  const bnCode = rawCode.replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
+                  const enCode = rawCode.replace(/[০-৯]/g, (d) => String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
+                  nextSubjects[`${classPrefix}code_${rawCode}`] = s.coverImage;
+                  nextSubjects[`${classPrefix}code_${bnCode}`] = s.coverImage;
+                  nextSubjects[`${classPrefix}code_${enCode}`] = s.coverImage;
+                  nextSubjects[`${classPrefix}${rawCode}`] = s.coverImage;
+                  nextSubjects[`${classPrefix}${bnCode}`] = s.coverImage;
+                  nextSubjects[`${classPrefix}${enCode}`] = s.coverImage;
+                }
+
+                // 2. Strict Index by Subject Name & Canonical Aliases
                 const allAliases = generateSubjectAliases(s.classGrade, s.subjectName, s.bookTitle);
                 allAliases.forEach((aliasKey) => {
-                  // STRICT: Only save with class grade prefix to guarantee zero cross-class bleeding
                   const scopedKey = aliasKey.startsWith(classPrefix) ? aliasKey : `${classPrefix}${aliasKey}`;
                   nextSubjects[scopedKey] = s.coverImage;
                 });
-                // Also add direct (classGrade, subjectName) keys
+
                 nextSubjects[`${classPrefix}${s.subjectName}`] = s.coverImage;
                 nextSubjects[`${classPrefix}${s.subjectName.split(' (')[0].trim()}`] = s.coverImage;
               }
@@ -1978,7 +1998,7 @@ export default function QuizPage() {
                     <div className="absolute inset-y-0 right-0 w-[1.5px] bg-white/40 z-10 pointer-events-none" />
 
                     {(() => {
-                      const cover = resolveSubjectCover(quizCovers.subjects, selectedClass, sub.name);
+                      const cover = resolveSubjectCover(quizCovers.subjects, selectedClass, sub.name, undefined, (sub as any).code);
 
                       if (cover) {
                         return (

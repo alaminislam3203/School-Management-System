@@ -31,7 +31,7 @@ function readLocalLandingContent(): LandingContent {
   return DEFAULT_LANDING_CONTENT;
 }
 
-export async function getLandingContent(): Promise<LandingContent> {
+async function getLandingContent(): Promise<LandingContent> {
   // 1. Read from PostgreSQL Database first
   try {
     const dbData = await getDbSetting<LandingContent | null>('landing_content', null);

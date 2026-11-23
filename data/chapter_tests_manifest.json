@@ -43,6 +43,10 @@
     "tests": 41,
     "questions": 1230
   },
+  "hsc_ict": {
+    "tests": 68,
+    "questions": 2040
+  },
   "general_science": {
     "tests": 63,
     "questions": 1890

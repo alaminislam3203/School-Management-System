@@ -155,6 +155,9 @@ export function resolveSubjectKey(
 
   // 12. ICT
   if (s.includes('তথ্য ও যোগাযোগ') || s.includes('আইসিটি') || s.includes('ict')) {
+    if (classGrade === 11 || classGrade === 12) {
+      return 'hsc_ict';
+    }
     return 'ict';
   }
 
@@ -214,6 +217,8 @@ export function getTestsBySubjectKey(key: string, classGrade?: number | null): C
     actualKey = 'bdwp_6';
   } else if (key === 'bdwp' && classGrade === 7) {
     actualKey = 'bdwp_7';
+  } else if ((key === 'ict' || key === 'hsc_ict') && (classGrade === 11 || classGrade === 12)) {
+    actualKey = 'hsc_ict';
   }
 
   const cacheKey = classGrade ? `${actualKey}_${classGrade}` : actualKey;
@@ -232,9 +237,13 @@ export function getTestsBySubjectKey(key: string, classGrade?: number | null): C
     const candidatePaths = [
       path.join(process.cwd(), 'data', `class_${gradeNum}`, `${subKey}.json`),
       path.join(process.cwd(), 'data', `class_${gradeNum}`, `${actualKey}.json`),
+      path.join(process.cwd(), 'data', `class_${gradeNum}`, 'ict.json'),
       path.join(process.cwd(), 'data', 'chapter_tests', `class${gradeNum}_${actualKey}.json`),
       path.join(process.cwd(), 'data', 'chapter_tests', `class${gradeNum}_${subKey}.json`),
+      path.join(process.cwd(), 'data', 'chapter_tests', `class${gradeNum}_ict.json`),
       path.join(process.cwd(), 'data', `${actualKey}_${gradeNum}_chapter_tests.json`),
+      path.join(process.cwd(), 'data', `${actualKey}_chapter_tests.json`),
+      path.join(process.cwd(), 'data', 'hsc_ict_chapter_tests.json'),
       path.join(process.cwd(), 'data', `science_${gradeNum}_chapter_tests.json`),
       path.join(process.cwd(), 'data', `general_math_${gradeNum}_chapter_tests.json`),
       path.join(process.cwd(), 'data', `islam_${gradeNum}_chapter_tests.json`),
@@ -357,9 +366,9 @@ export function findChapterTestById(testId: string): ChapterTest | null {
   if (!testId) return null;
 
   // Check already cached subjects first
-  for (const [, tests] of subjectCache.entries()) {
+  for (const tests of Array.from(subjectCache.values())) {
     const found = tests.find(
-      (t) =>
+      (t: ChapterTest) =>
         t.id === testId ||
         t.id === `c5-math-${testId}` ||
         t.id === `c5-sci-${testId}` ||
@@ -372,6 +381,8 @@ export function findChapterTestById(testId: string): ChapterTest | null {
         t.id === `c8-bn2-${testId}` ||
         t.id === `c6-bgs-${testId}` ||
         t.id === `c7-bgs-${testId}` ||
+        t.id === `c11-ict-${testId}` ||
+        t.id === `c12-ict-${testId}` ||
         testId.endsWith(t.id) ||
         t.id.endsWith(testId)
     );
@@ -403,6 +414,7 @@ export function findChapterTestById(testId: string): ChapterTest | null {
     'geography',
     'history',
     'economics',
+    'hsc_ict',
     'ict',
     'agriculture',
     'home_science',
@@ -411,7 +423,7 @@ export function findChapterTestById(testId: string): ChapterTest | null {
   ];
 
   // Check by class grades if not in top-level cache
-  const gradesToSearch: (number | null)[] = [null, 5, 6, 7, 8];
+  const gradesToSearch: (number | null)[] = [null, 5, 6, 7, 8, 11, 12];
   if (testId.includes('c5') || testId.includes('class5')) {
     gradesToSearch.unshift(5);
   } else if (testId.includes('c6') || testId.includes('class6')) {
@@ -420,13 +432,17 @@ export function findChapterTestById(testId: string): ChapterTest | null {
     gradesToSearch.unshift(7);
   } else if (testId.includes('c8') || testId.includes('class8')) {
     gradesToSearch.unshift(8);
+  } else if (testId.includes('c11') || testId.includes('class11')) {
+    gradesToSearch.unshift(11);
+  } else if (testId.includes('c12') || testId.includes('class12') || testId.includes('hsc')) {
+    gradesToSearch.unshift(12);
   }
 
   for (const g of Array.from(new Set(gradesToSearch))) {
     for (const k of allKeys) {
       const tests = getTestsBySubjectKey(k, g);
       const found = tests.find(
-        (t) =>
+        (t: ChapterTest) =>
           t.id === testId ||
           t.id === `c5-math-${testId}` ||
           t.id === `c5-sci-${testId}` ||
@@ -439,6 +455,8 @@ export function findChapterTestById(testId: string): ChapterTest | null {
           t.id === `c8-bn2-${testId}` ||
           t.id === `c6-bgs-${testId}` ||
           t.id === `c7-bgs-${testId}` ||
+          t.id === `c11-ict-${testId}` ||
+          t.id === `c12-ict-${testId}` ||
           testId.endsWith(t.id) ||
           t.id.endsWith(testId)
       );

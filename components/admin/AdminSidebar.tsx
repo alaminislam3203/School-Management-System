@@ -242,7 +242,7 @@ export default function AdminSidebar({
         {/* Brand Header with icon.svg */}
         <div className="admin-sidebar-brand">
           <Link
-            href="/admin"
+            href="/"
             onClick={onClose}
             className="flex items-center gap-2.5 no-underline min-w-0 flex-1 overflow-hidden"
             title="শিক্ষা নোভা অ্যাডমিন প্যানেল"

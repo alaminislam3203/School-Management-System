@@ -235,28 +235,38 @@ export function getTestsBySubjectKey(key: string, classGrade?: number | null): C
 
   let tests: ChapterTest[] = [];
 
-  // 1. Try class-specific load from data/class_{grade}/{key}.json or data/class_11_12/{key}.json
+  // 1. Try class-specific load from data/class_11_12/{key}.json or data/class_{grade}/{key}.json
   if (classGrade) {
     const gradeNum = Number(classGrade);
-    const subKey = actualKey.replace(/_\d+$/, ''); // e.g. bdwp_6 -> bdwp, bangla_grammar_6 -> bangla_grammar
+    const subKey = actualKey.replace(/^hsc_/, '').replace(/_\d+$/, ''); // e.g. hsc_ict -> ict, hsc_bangla_1st -> bangla_1st, bdwp_6 -> bdwp
+
+    // For Class 11 and 12 (HSC), always load from data/class_11_12/
+    if (gradeNum === 11 || gradeNum === 12) {
+      const hscPaths = [
+        path.join(process.cwd(), 'data', 'class_11_12', `${subKey}.json`),
+        path.join(process.cwd(), 'data', 'class_11_12', `${actualKey}.json`),
+      ];
+      for (const cp of hscPaths) {
+        try {
+          if (fs.existsSync(cp)) {
+            const content = fs.readFileSync(cp, 'utf-8');
+            const parsed = JSON.parse(content);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              subjectCache.set(cacheKey, parsed);
+              return parsed;
+            }
+          }
+        } catch {}
+      }
+    }
+
     const candidatePaths = [
-      path.join(process.cwd(), 'data', 'class_11_12', `${subKey}.json`),
-      path.join(process.cwd(), 'data', 'class_11_12', `${actualKey}.json`),
-      path.join(process.cwd(), 'data', 'class_11_12', 'bangla_1st.json'),
-      path.join(process.cwd(), 'data', 'class_11_12', 'ict.json'),
       path.join(process.cwd(), 'data', `class_${gradeNum}`, `${subKey}.json`),
       path.join(process.cwd(), 'data', `class_${gradeNum}`, `${actualKey}.json`),
-      path.join(process.cwd(), 'data', `class_${gradeNum}`, 'bangla_1st.json'),
-      path.join(process.cwd(), 'data', `class_${gradeNum}`, 'ict.json'),
       path.join(process.cwd(), 'data', 'chapter_tests', `class${gradeNum}_${actualKey}.json`),
       path.join(process.cwd(), 'data', 'chapter_tests', `class${gradeNum}_${subKey}.json`),
-      path.join(process.cwd(), 'data', 'chapter_tests', `class${gradeNum}_ict.json`),
-      path.join(process.cwd(), 'data', 'chapter_tests', `class11_12_${subKey}.json`),
-      path.join(process.cwd(), 'data', 'chapter_tests', `class11_12_${actualKey}.json`),
       path.join(process.cwd(), 'data', `${actualKey}_${gradeNum}_chapter_tests.json`),
       path.join(process.cwd(), 'data', `${actualKey}_chapter_tests.json`),
-      path.join(process.cwd(), 'data', 'hsc_bangla_1st_chapter_tests.json'),
-      path.join(process.cwd(), 'data', 'hsc_ict_chapter_tests.json'),
       path.join(process.cwd(), 'data', `science_${gradeNum}_chapter_tests.json`),
       path.join(process.cwd(), 'data', `general_math_${gradeNum}_chapter_tests.json`),
       path.join(process.cwd(), 'data', `islam_${gradeNum}_chapter_tests.json`),

@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';
     priority: number;
   }> = [
+    // Main Landing & Core Features
     { path: '', changeFrequency: 'daily', priority: 1.0 },
     { path: '/quiz', changeFrequency: 'daily', priority: 0.95 },
     { path: '/pdfs', changeFrequency: 'daily', priority: 0.95 },
@@ -23,6 +24,37 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/terms-and-conditions', changeFrequency: 'yearly', priority: 0.50 },
     { path: '/login', changeFrequency: 'monthly', priority: 0.40 },
     { path: '/register', changeFrequency: 'monthly', priority: 0.40 },
+
+    // Class specific Quiz Landing Pages for SEO
+    { path: '/quiz?class=class_4', changeFrequency: 'daily', priority: 0.85 },
+    { path: '/quiz?class=class_5', changeFrequency: 'daily', priority: 0.85 },
+    { path: '/quiz?class=class_6', changeFrequency: 'daily', priority: 0.85 },
+    { path: '/quiz?class=class_7', changeFrequency: 'daily', priority: 0.85 },
+    { path: '/quiz?class=class_8', changeFrequency: 'daily', priority: 0.85 },
+    { path: '/quiz?class=class_9_10', changeFrequency: 'daily', priority: 0.90 },
+    { path: '/quiz?class=class_11_12', changeFrequency: 'daily', priority: 0.90 },
+
+    // Key Subject Quiz Direct Routes (HSC & SSC & High Value)
+    { path: '/quiz/subject?class=class_11_12&subject=ict', changeFrequency: 'daily', priority: 0.90 },
+    { path: '/quiz/subject?class=class_11_12&subject=bangla_1st', changeFrequency: 'daily', priority: 0.90 },
+    { path: '/quiz/subject?class=class_9_10&subject=general_math', changeFrequency: 'daily', priority: 0.85 },
+    { path: '/quiz/subject?class=class_9_10&subject=bangla_1st', changeFrequency: 'daily', priority: 0.85 },
+    { path: '/quiz/subject?class=class_9_10&subject=english_1st', changeFrequency: 'daily', priority: 0.85 },
+    { path: '/quiz/subject?class=class_9_10&subject=physics', changeFrequency: 'daily', priority: 0.85 },
+    { path: '/quiz/subject?class=class_9_10&subject=chemistry', changeFrequency: 'daily', priority: 0.85 },
+    { path: '/quiz/subject?class=class_9_10&subject=biology', changeFrequency: 'daily', priority: 0.85 },
+    { path: '/quiz/subject?class=class_9_10&subject=general_science', changeFrequency: 'daily', priority: 0.85 },
+    { path: '/quiz/subject?class=class_8&subject=math', changeFrequency: 'daily', priority: 0.80 },
+    { path: '/quiz/subject?class=class_5&subject=primary_scholarship', changeFrequency: 'daily', priority: 0.80 },
+
+    // PDF Handnotes category routes
+    { path: '/pdfs?class=class_4', changeFrequency: 'weekly', priority: 0.80 },
+    { path: '/pdfs?class=class_5', changeFrequency: 'weekly', priority: 0.80 },
+    { path: '/pdfs?class=class_6', changeFrequency: 'weekly', priority: 0.80 },
+    { path: '/pdfs?class=class_7', changeFrequency: 'weekly', priority: 0.80 },
+    { path: '/pdfs?class=class_8', changeFrequency: 'weekly', priority: 0.80 },
+    { path: '/pdfs?class=class_9_10', changeFrequency: 'weekly', priority: 0.85 },
+    { path: '/pdfs?class=class_11_12', changeFrequency: 'weekly', priority: 0.85 },
   ];
 
   return routes.map((item) => ({

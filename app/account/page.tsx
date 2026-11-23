@@ -110,6 +110,8 @@ export default function AccountPage() {
           motherName: '',
           schoolName: '',
           dateOfBirth: '',
+          religion: 'ইসলাম',
+          fourthSubject: 'উচ্চতর গণিত',
           image: session.user.image || '',
           role: session.user.role || 'STUDENT',
         });

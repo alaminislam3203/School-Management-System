@@ -10,7 +10,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374764/shikkha_nova/subject_covers/nctb-c4-___-1795374764380.jpg",
-    "createdAt": "2026-11-22T19:59:21.430Z"
+    "createdAt": "2026-11-23T07:24:29.647Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:21.227Z"
   },
   {
     "id": "nctb-c4-2",
@@ -23,7 +27,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374671/shikkha_nova/subject_covers/nctb-c4-___-1795374671425.jpg",
-    "createdAt": "2026-11-22T19:59:21.445Z"
+    "createdAt": "2026-11-23T07:24:29.662Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:08.623Z"
   },
   {
     "id": "nctb-c4-3",
@@ -36,7 +44,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374655/shikkha_nova/subject_covers/nctb-c4-___-1795374655583.jpg",
-    "createdAt": "2026-11-22T19:59:21.461Z"
+    "createdAt": "2026-11-23T07:24:29.678Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:07.707Z"
   },
   {
     "id": "nctb-c4-4",
@@ -49,7 +61,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374781/shikkha_nova/subject_covers/nctb-c4-___-1795374780298.jpg",
-    "createdAt": "2026-11-22T19:59:21.477Z"
+    "createdAt": "2026-11-23T07:24:29.694Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:23.113Z"
   },
   {
     "id": "nctb-c4-5",
@@ -62,7 +78,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374661/shikkha_nova/subject_covers/nctb-c4-___-1795374660736.jpg",
-    "createdAt": "2026-11-22T19:59:21.493Z"
+    "createdAt": "2026-11-23T07:24:29.710Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:08.011Z"
   },
   {
     "id": "nctb-c4-6",
@@ -75,7 +95,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374793/shikkha_nova/subject_covers/nctb-c4-___-1795374792103.jpg",
-    "createdAt": "2026-11-22T19:59:21.509Z"
+    "createdAt": "2026-11-23T07:24:29.725Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:24.939Z"
   },
   {
     "id": "nctb-c4-7",
@@ -88,7 +112,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374666/shikkha_nova/subject_covers/nctb-c4-___-1795374666906.jpg",
-    "createdAt": "2026-11-22T19:59:21.525Z"
+    "createdAt": "2026-11-23T07:24:29.741Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:08.318Z"
   },
   {
     "id": "nctb-c5-1",
@@ -101,7 +129,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795356550/nctb_books/image-1795356540767.webp",
-    "createdAt": "2026-11-22T19:59:21.541Z"
+    "createdAt": "2026-11-23T07:24:29.757Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:21.558Z"
   },
   {
     "id": "nctb-c5-2",
@@ -114,7 +146,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374395/shikkha_nova/subject_covers/nctb-c5-___-1795374394735.jpg",
-    "createdAt": "2026-11-22T19:59:21.556Z"
+    "createdAt": "2026-11-23T07:24:29.772Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:32.345Z"
   },
   {
     "id": "nctb-c5-3",
@@ -127,7 +163,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374769/shikkha_nova/subject_covers/nctb-c5-___-1795374769306.png",
-    "createdAt": "2026-11-22T19:59:21.571Z"
+    "createdAt": "2026-11-23T07:24:29.788Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:22.809Z"
   },
   {
     "id": "nctb-c5-4",
@@ -140,7 +180,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374402/shikkha_nova/subject_covers/nctb-c5-___-1795374401113.jpg",
-    "createdAt": "2026-11-22T19:59:21.587Z"
+    "createdAt": "2026-11-23T07:24:29.804Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:17:53.791Z"
   },
   {
     "id": "nctb-c5-5",
@@ -153,7 +197,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374759/shikkha_nova/subject_covers/nctb-c5-___-1795374758220.jpg",
-    "createdAt": "2026-11-22T19:59:21.602Z"
+    "createdAt": "2026-11-23T07:24:29.819Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:22.506Z"
   },
   {
     "id": "nctb-c5-6",
@@ -166,7 +214,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374414/shikkha_nova/subject_covers/nctb-c5-___-1795374413635.jpg",
-    "createdAt": "2026-11-22T19:59:21.618Z"
+    "createdAt": "2026-11-23T07:24:29.835Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:17:54.398Z"
   },
   {
     "id": "nctb-c5-7",
@@ -179,7 +231,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374775/shikkha_nova/subject_covers/nctb-c5-___-1795374774026.jpg",
-    "createdAt": "2026-11-22T19:59:21.633Z"
+    "createdAt": "2026-11-23T07:24:29.851Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:21.895Z"
   },
   {
     "id": "nctb-c6-1",
@@ -192,7 +248,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374408/shikkha_nova/subject_covers/nctb-c6-___-1795374408028.png",
-    "createdAt": "2026-11-22T19:59:21.649Z"
+    "createdAt": "2026-11-23T07:24:29.867Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:17:54.096Z"
   },
   {
     "id": "nctb-c6-2",
@@ -205,7 +265,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374797/shikkha_nova/subject_covers/nctb-c6-___-1795374797925.jpg",
-    "createdAt": "2026-11-22T19:59:21.664Z"
+    "createdAt": "2026-11-23T07:24:29.882Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:25.247Z"
   },
   {
     "id": "nctb-c6-3",
@@ -218,7 +282,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374420/shikkha_nova/subject_covers/nctb-c6-___-1795374419621.jpg",
-    "createdAt": "2026-11-22T19:59:21.680Z"
+    "createdAt": "2026-11-23T07:24:29.898Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:17:54.703Z"
   },
   {
     "id": "nctb-c6-4",
@@ -231,7 +299,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374424/shikkha_nova/subject_covers/nctb-c6-___-1795374425174.jpg",
-    "createdAt": "2026-11-22T19:59:21.696Z"
+    "createdAt": "2026-11-23T07:24:29.914Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:17:55.006Z"
   },
   {
     "id": "nctb-c6-5",
@@ -244,7 +316,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374429/shikkha_nova/subject_covers/nctb-c6-___-1795374429841.jpg",
-    "createdAt": "2026-11-22T19:59:21.712Z"
+    "createdAt": "2026-11-23T07:24:29.929Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:17:55.311Z"
   },
   {
     "id": "nctb-c6-9",
@@ -257,7 +333,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374446/shikkha_nova/subject_covers/nctb-c6-___-1795374445675.jpg",
-    "createdAt": "2026-11-22T19:59:21.774Z"
+    "createdAt": "2026-11-23T07:24:29.993Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:17:55.930Z"
   },
   {
     "id": "nctb-c6-9h",
@@ -270,7 +350,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374650/shikkha_nova/subject_covers/nctb-c6-___-1795374650246.jpg",
-    "createdAt": "2026-11-22T19:59:21.790Z"
+    "createdAt": "2026-11-23T07:24:30.009Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:33.255Z"
   },
   {
     "id": "nctb-c6-6",
@@ -283,7 +367,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374440/shikkha_nova/subject_covers/nctb-c6-___-1795374440561.jpg",
-    "createdAt": "2026-11-22T19:59:21.727Z"
+    "createdAt": "2026-11-23T07:24:29.945Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:17:55.624Z"
   },
   {
     "id": "nctb-c6-10",
@@ -296,7 +384,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374808/shikkha_nova/subject_covers/nctb-c6-___-1795374807525.jpg",
-    "createdAt": "2026-11-22T19:59:21.806Z"
+    "createdAt": "2026-11-23T07:24:30.024Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:25.867Z"
   },
   {
     "id": "nctb-c6-7",
@@ -309,7 +401,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374435/shikkha_nova/subject_covers/nctb-c6-___-1795374434658.jpg",
-    "createdAt": "2026-11-22T19:59:21.743Z"
+    "createdAt": "2026-11-23T07:24:29.962Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:32.648Z"
   },
   {
     "id": "nctb-c6-10h",
@@ -321,8 +417,12 @@
     "fullMarks": 100,
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "coverImage": null,
-    "createdAt": "2026-11-22T19:59:21.822Z"
+    "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795428810/nctb_books/image-1795428810186.webp",
+    "createdAt": "2026-11-23T07:24:30.040Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:29.865Z"
   },
   {
     "id": "nctb-c6-8",
@@ -335,7 +435,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374802/shikkha_nova/subject_covers/nctb-c6-___-1795374802481.jpg",
-    "createdAt": "2026-11-22T19:59:21.759Z"
+    "createdAt": "2026-11-23T07:24:29.978Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:25.559Z"
   },
   {
     "id": "nctb-c7-1",
@@ -347,8 +451,12 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374452/shikkha_nova/subject_covers/nctb-c7-___-1795374451880.jpg",
-    "createdAt": "2026-11-22T19:59:21.837Z"
+    "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795428674/nctb_books/image-1795428674495.png",
+    "createdAt": "2026-11-23T07:24:30.056Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:17:56.232Z"
   },
   {
     "id": "nctb-c7-2",
@@ -361,7 +469,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374815/shikkha_nova/subject_covers/nctb-c7-___-1795374814303.jpg",
-    "createdAt": "2026-11-22T19:59:21.853Z"
+    "createdAt": "2026-11-23T07:24:30.071Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:26.169Z"
   },
   {
     "id": "nctb-c7-3",
@@ -374,7 +486,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374458/shikkha_nova/subject_covers/nctb-c7-___-1795374457603.jpg",
-    "createdAt": "2026-11-22T19:59:21.868Z"
+    "createdAt": "2026-11-23T07:24:30.087Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:17:56.537Z"
   },
   {
     "id": "nctb-c7-4",
@@ -387,7 +503,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374463/shikkha_nova/subject_covers/nctb-c7-___-1795374464285.jpg",
-    "createdAt": "2026-11-22T19:59:21.884Z"
+    "createdAt": "2026-11-23T07:24:30.102Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:17:56.844Z"
   },
   {
     "id": "nctb-c7-5",
@@ -400,7 +520,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374820/shikkha_nova/subject_covers/nctb-c7-___-1795374820540.jpg",
-    "createdAt": "2026-11-22T19:59:21.900Z"
+    "createdAt": "2026-11-23T07:24:30.118Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:26.482Z"
   },
   {
     "id": "nctb-c7-9",
@@ -413,7 +537,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374470/shikkha_nova/subject_covers/nctb-c7-___-1795374469722.jpg",
-    "createdAt": "2026-11-22T19:59:21.963Z"
+    "createdAt": "2026-11-23T07:24:30.181Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:17:57.152Z"
   },
   {
     "id": "nctb-c7-9h",
@@ -426,7 +554,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374828/shikkha_nova/subject_covers/nctb-c7-___-1795374827781.jpg",
-    "createdAt": "2026-11-22T19:59:21.978Z"
+    "createdAt": "2026-11-23T07:24:30.197Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:26.793Z"
   },
   {
     "id": "nctb-c7-6",
@@ -439,7 +571,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374476/shikkha_nova/subject_covers/nctb-c7-___-1795374475750.png",
-    "createdAt": "2026-11-22T19:59:21.915Z"
+    "createdAt": "2026-11-23T07:24:30.134Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:17:57.473Z"
   },
   {
     "id": "nctb-c7-10",
@@ -452,7 +588,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374835/shikkha_nova/subject_covers/nctb-c7-___-1795374834712.jpg",
-    "createdAt": "2026-11-22T19:59:21.994Z"
+    "createdAt": "2026-11-23T07:24:30.212Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:27.097Z"
   },
   {
     "id": "nctb-c7-7",
@@ -465,7 +605,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374483/shikkha_nova/subject_covers/nctb-c7-___-1795374482573.jpg",
-    "createdAt": "2026-11-22T19:59:21.931Z"
+    "createdAt": "2026-11-23T07:24:30.149Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:17:57.774Z"
   },
   {
     "id": "nctb-c7-10h",
@@ -477,8 +621,12 @@
     "fullMarks": 100,
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "coverImage": null,
-    "createdAt": "2026-11-22T19:59:22.009Z"
+    "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795428737/nctb_books/image-1795428737638.webp",
+    "createdAt": "2026-11-23T07:24:30.228Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:30.171Z"
   },
   {
     "id": "nctb-c7-8",
@@ -491,7 +639,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374841/shikkha_nova/subject_covers/nctb-c7-___-1795374841084.jpg",
-    "createdAt": "2026-11-22T19:59:21.947Z"
+    "createdAt": "2026-11-23T07:24:30.165Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:27.408Z"
   },
   {
     "id": "nctb-c8-1",
@@ -504,7 +656,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374490/shikkha_nova/subject_covers/nctb-c8-___-1795374488971.jpg",
-    "createdAt": "2026-11-22T19:59:22.025Z"
+    "createdAt": "2026-11-23T07:24:30.244Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:17:58.077Z"
   },
   {
     "id": "nctb-c8-2",
@@ -517,7 +673,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374495/shikkha_nova/subject_covers/nctb-c8-___-1795374495691.jpg",
-    "createdAt": "2026-11-22T19:59:22.041Z"
+    "createdAt": "2026-11-23T07:24:30.260Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:17:58.387Z"
   },
   {
     "id": "nctb-c8-3",
@@ -530,7 +690,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374501/shikkha_nova/subject_covers/nctb-c8-___-1795374500661.png",
-    "createdAt": "2026-11-22T19:59:22.056Z"
+    "createdAt": "2026-11-23T07:24:30.276Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:17:58.694Z"
   },
   {
     "id": "nctb-c8-4",
@@ -543,7 +707,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374849/shikkha_nova/subject_covers/nctb-c8-___-1795374847581.jpg",
-    "createdAt": "2026-11-22T19:59:22.072Z"
+    "createdAt": "2026-11-23T07:24:30.291Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:27.713Z"
   },
   {
     "id": "nctb-c8-5",
@@ -556,7 +724,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374509/shikkha_nova/subject_covers/nctb-c8-___-1795374508031.png",
-    "createdAt": "2026-11-22T19:59:22.088Z"
+    "createdAt": "2026-11-23T07:24:30.307Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:17:59.001Z"
   },
   {
     "id": "nctb-c8-9",
@@ -569,7 +741,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374855/shikkha_nova/subject_covers/nctb-c8-___-1795374855357.jpg",
-    "createdAt": "2026-11-22T19:59:22.150Z"
+    "createdAt": "2026-11-23T07:24:30.370Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:28.019Z"
   },
   {
     "id": "nctb-c8-9h",
@@ -582,7 +758,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374675/shikkha_nova/subject_covers/nctb-c8-___-1795374676072.jpg",
-    "createdAt": "2026-11-22T19:59:22.166Z"
+    "createdAt": "2026-11-23T07:24:30.386Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:08.931Z"
   },
   {
     "id": "nctb-c8-6",
@@ -595,7 +775,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374515/shikkha_nova/subject_covers/nctb-c8-___-1795374514457.jpg",
-    "createdAt": "2026-11-22T19:59:22.103Z"
+    "createdAt": "2026-11-23T07:24:30.323Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:17:59.311Z"
   },
   {
     "id": "nctb-c8-10",
@@ -608,7 +792,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374862/shikkha_nova/subject_covers/nctb-c8-___-1795374862300.jpg",
-    "createdAt": "2026-11-22T19:59:22.195Z"
+    "createdAt": "2026-11-23T07:24:30.416Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:33.862Z"
   },
   {
     "id": "nctb-c8-7",
@@ -621,7 +809,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374523/shikkha_nova/subject_covers/nctb-c8-___-1795374522450.jpg",
-    "createdAt": "2026-11-22T19:59:22.119Z"
+    "createdAt": "2026-11-23T07:24:30.339Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:17:59.619Z"
   },
   {
     "id": "nctb-c8-10h",
@@ -633,8 +825,12 @@
     "fullMarks": 100,
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "coverImage": null,
-    "createdAt": "2026-11-22T19:59:22.211Z"
+    "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795428594/nctb_books/image-1795428594295.webp",
+    "createdAt": "2026-11-23T07:24:30.432Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:30.477Z"
   },
   {
     "id": "nctb-c8-8",
@@ -647,7 +843,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374527/shikkha_nova/subject_covers/nctb-c8-___-1795374528253.jpg",
-    "createdAt": "2026-11-22T19:59:22.134Z"
+    "createdAt": "2026-11-23T07:24:30.354Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:17:59.936Z"
   },
   {
     "id": "sub-c9-1795370127152",
@@ -658,9 +858,13 @@
     "group": "সকল বিভাগ (Common)",
     "fullMarks": 100,
     "isCompulsory": true,
-    "nctbBookUrl": "https://nctb.portal.gov.bd",
+    "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374987/shikkha_nova/subject_covers/nctb-c9-112-1795374986720.jpg",
-    "createdAt": "2026-11-22T20:08:29.197Z"
+    "createdAt": "2026-11-22T17:55:27.417Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:35.692Z"
   },
   {
     "id": "nctb-c9-1",
@@ -673,7 +877,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374867/shikkha_nova/subject_covers/nctb-c9-___-1795374867590.jpg",
-    "createdAt": "2026-11-22T19:59:22.227Z"
+    "createdAt": "2026-11-23T07:24:30.448Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:34.470Z"
   },
   {
     "id": "nctb-c9-2",
@@ -686,7 +894,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374874/shikkha_nova/subject_covers/nctb-c10-___-1795374873407.jpg",
-    "createdAt": "2026-11-22T19:59:22.242Z"
+    "createdAt": "2026-11-23T07:24:30.463Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:05.256Z"
   },
   {
     "id": "nctb-c9-3",
@@ -699,7 +911,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374554/shikkha_nova/subject_covers/nctb-c10-___-1795374554443.png",
-    "createdAt": "2026-11-22T19:59:22.258Z"
+    "createdAt": "2026-11-23T07:24:30.479Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:01.528Z"
   },
   {
     "id": "nctb-c9-4",
@@ -712,7 +928,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374881/shikkha_nova/subject_covers/nctb-c10-___-1795374880767.jpg",
-    "createdAt": "2026-11-22T19:59:22.273Z"
+    "createdAt": "2026-11-23T07:24:30.494Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:00.912Z"
   },
   {
     "id": "nctb-c9-5",
@@ -724,8 +944,12 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374596/shikkha_nova/subject_covers/nctb-c10-___-1795374596350.jpg",
-    "createdAt": "2026-11-22T19:59:22.289Z"
+    "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795428434/nctb_books/Screenshot-2026-11-22-232356-1795428434173.png",
+    "createdAt": "2026-11-23T07:24:30.510Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:01.216Z"
   },
   {
     "id": "nctb-c9-14",
@@ -738,7 +962,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374683/shikkha_nova/subject_covers/nctb-c10-___-1795374682346.jpg",
-    "createdAt": "2026-11-22T19:59:22.427Z"
+    "createdAt": "2026-11-23T07:24:30.652Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:03.709Z"
   },
   {
     "id": "nctb-c9-19",
@@ -751,7 +979,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374905/shikkha_nova/subject_covers/nctb-c10-___-1795374904457.jpg",
-    "createdAt": "2026-11-22T19:59:22.505Z"
+    "createdAt": "2026-11-23T07:24:30.731Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:01.831Z"
   },
   {
     "id": "nctb-c9-10",
@@ -764,7 +996,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374590/shikkha_nova/subject_covers/nctb-c9-___-1795374590025.jpg",
-    "createdAt": "2026-11-22T19:59:22.366Z"
+    "createdAt": "2026-11-23T07:24:30.589Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:03.085Z"
   },
   {
     "id": "nctb-c9-12",
@@ -777,7 +1013,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374720/shikkha_nova/subject_covers/nctb-c10-___-1795374719171.jpg",
-    "createdAt": "2026-11-22T19:59:22.396Z"
+    "createdAt": "2026-11-23T07:24:30.621Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:04.626Z"
   },
   {
     "id": "nctb-c9-20",
@@ -789,8 +1029,12 @@
     "fullMarks": 100,
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "coverImage": null,
-    "createdAt": "2026-11-22T19:59:22.520Z"
+    "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795428493/nctb_books/image-1795428493910.webp",
+    "createdAt": "2026-11-23T07:24:30.747Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:30.784Z"
   },
   {
     "id": "nctb-c9-7",
@@ -803,7 +1047,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374913/shikkha_nova/subject_covers/nctb-c9-___-1795374912064.jpg",
-    "createdAt": "2026-11-22T19:59:22.319Z"
+    "createdAt": "2026-11-23T07:24:30.542Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:24.331Z"
   },
   {
     "id": "nctb-c9-8",
@@ -816,7 +1064,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374690/shikkha_nova/subject_covers/nctb-c10-___-1795374689599.jpg",
-    "createdAt": "2026-11-22T19:59:22.335Z"
+    "createdAt": "2026-11-23T07:24:30.557Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:02.440Z"
   },
   {
     "id": "nctb-c9-9",
@@ -829,7 +1081,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374921/shikkha_nova/subject_covers/nctb-c9-___-1795374919965.jpg",
-    "createdAt": "2026-11-22T19:59:22.350Z"
+    "createdAt": "2026-11-23T07:24:30.573Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:35.082Z"
   },
   {
     "id": "nctb-c9-15",
@@ -842,7 +1098,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374727/shikkha_nova/subject_covers/nctb-c10-___-1795374726356.jpg",
-    "createdAt": "2026-11-22T19:59:22.443Z"
+    "createdAt": "2026-11-23T07:24:30.668Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:04.930Z"
   },
   {
     "id": "nctb-c9-18",
@@ -855,7 +1115,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374929/shikkha_nova/subject_covers/nctb-c10-___-1795374927882.jpg",
-    "createdAt": "2026-11-22T19:59:22.489Z"
+    "createdAt": "2026-11-23T07:24:30.715Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:04.015Z"
   },
   {
     "id": "nctb-c9-16",
@@ -868,7 +1132,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374712/shikkha_nova/subject_covers/nctb-c10-___-1795374711555.jpg",
-    "createdAt": "2026-11-22T19:59:22.458Z"
+    "createdAt": "2026-11-23T07:24:30.683Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:04.320Z"
   },
   {
     "id": "nctb-c9-11",
@@ -881,7 +1149,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374697/shikkha_nova/subject_covers/nctb-c10-___-1795374696406.jpg",
-    "createdAt": "2026-11-22T19:59:22.381Z"
+    "createdAt": "2026-11-23T07:24:30.605Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:02.137Z"
   },
   {
     "id": "nctb-c9-21",
@@ -893,8 +1165,12 @@
     "fullMarks": 100,
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795428329/nctb_books/image-1795428328664.webp",
-    "createdAt": "2026-11-22T19:59:22.536Z"
+    "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795428474/nctb_books/image-1795428474250.webp",
+    "createdAt": "2026-11-23T07:24:30.762Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:31.427Z"
   },
   {
     "id": "nctb-c9-17",
@@ -907,7 +1183,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374945/shikkha_nova/subject_covers/nctb-c10-___-1795374944710.jpg",
-    "createdAt": "2026-11-22T19:59:22.474Z"
+    "createdAt": "2026-11-23T07:24:30.699Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:29.241Z"
   },
   {
     "id": "nctb-c9-13",
@@ -920,7 +1200,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374962/shikkha_nova/subject_covers/nctb-c9-___-1795374961020.jpg",
-    "createdAt": "2026-11-22T19:59:22.412Z"
+    "createdAt": "2026-11-23T07:24:30.636Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:33.558Z"
   },
   {
     "id": "nctb-c9-6",
@@ -933,7 +1217,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374898/shikkha_nova/subject_covers/nctb-c10-___-1795374896841.jpg",
-    "createdAt": "2026-11-22T19:59:22.304Z"
+    "createdAt": "2026-11-23T07:24:30.526Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:28.325Z"
   },
   {
     "id": "nctb-c10-1",
@@ -946,7 +1234,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374867/shikkha_nova/subject_covers/nctb-c9-___-1795374867590.jpg",
-    "createdAt": "2026-11-22T19:59:22.551Z"
+    "createdAt": "2026-11-23T07:24:30.778Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:34.166Z"
   },
   {
     "id": "nctb-c10-2",
@@ -959,7 +1251,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374874/shikkha_nova/subject_covers/nctb-c10-___-1795374873407.jpg",
-    "createdAt": "2026-11-22T19:59:22.567Z"
+    "createdAt": "2026-11-23T07:24:30.794Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:23.416Z"
   },
   {
     "id": "nctb-c10-3",
@@ -972,7 +1268,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374554/shikkha_nova/subject_covers/nctb-c10-___-1795374554443.png",
-    "createdAt": "2026-11-22T19:59:22.582Z"
+    "createdAt": "2026-11-23T07:24:30.810Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:00.601Z"
   },
   {
     "id": "nctb-c10-4",
@@ -985,7 +1285,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374881/shikkha_nova/subject_covers/nctb-c10-___-1795374880767.jpg",
-    "createdAt": "2026-11-22T19:59:22.598Z"
+    "createdAt": "2026-11-23T07:24:30.825Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:23.722Z"
   },
   {
     "id": "nctb-c10-5",
@@ -997,8 +1301,12 @@
     "fullMarks": 100,
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374596/shikkha_nova/subject_covers/nctb-c10-___-1795374596350.jpg",
-    "createdAt": "2026-11-22T19:59:22.613Z"
+    "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795428434/nctb_books/Screenshot-2026-11-22-232356-1795428434173.png",
+    "createdAt": "2026-11-23T07:24:30.841Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:03.399Z"
   },
   {
     "id": "nctb-c10-14",
@@ -1011,7 +1319,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374683/shikkha_nova/subject_covers/nctb-c10-___-1795374682346.jpg",
-    "createdAt": "2026-11-22T19:59:22.753Z"
+    "createdAt": "2026-11-23T07:24:30.984Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:09.541Z"
   },
   {
     "id": "nctb-c10-19",
@@ -1024,7 +1336,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374905/shikkha_nova/subject_covers/nctb-c10-___-1795374904457.jpg",
-    "createdAt": "2026-11-22T19:59:22.832Z"
+    "createdAt": "2026-11-23T07:24:31.062Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:24.027Z"
   },
   {
     "id": "nctb-c10-10",
@@ -1037,7 +1353,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374590/shikkha_nova/subject_covers/nctb-c9-___-1795374590025.jpg",
-    "createdAt": "2026-11-22T19:59:22.691Z"
+    "createdAt": "2026-11-23T07:24:30.920Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:32.953Z"
   },
   {
     "id": "nctb-c10-12",
@@ -1050,7 +1370,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374720/shikkha_nova/subject_covers/nctb-c10-___-1795374719171.jpg",
-    "createdAt": "2026-11-22T19:59:22.722Z"
+    "createdAt": "2026-11-23T07:24:30.951Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:10.457Z"
   },
   {
     "id": "nctb-c10-20",
@@ -1062,8 +1386,12 @@
     "fullMarks": 100,
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "coverImage": null,
-    "createdAt": "2026-11-22T19:59:22.848Z"
+    "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795428493/nctb_books/image-1795428493910.webp",
+    "createdAt": "2026-11-23T07:24:31.078Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:31.735Z"
   },
   {
     "id": "nctb-c10-7",
@@ -1076,7 +1404,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374913/shikkha_nova/subject_covers/nctb-c9-___-1795374912064.jpg",
-    "createdAt": "2026-11-22T19:59:22.644Z"
+    "createdAt": "2026-11-23T07:24:30.873Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:02.769Z"
   },
   {
     "id": "nctb-c10-8",
@@ -1089,7 +1421,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374690/shikkha_nova/subject_covers/nctb-c10-___-1795374689599.jpg",
-    "createdAt": "2026-11-22T19:59:22.660Z"
+    "createdAt": "2026-11-23T07:24:30.888Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:11.069Z"
   },
   {
     "id": "nctb-c10-9",
@@ -1102,7 +1438,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374921/shikkha_nova/subject_covers/nctb-c9-___-1795374919965.jpg",
-    "createdAt": "2026-11-22T19:59:22.675Z"
+    "createdAt": "2026-11-23T07:24:30.904Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:11.374Z"
   },
   {
     "id": "nctb-c10-15",
@@ -1115,7 +1455,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374727/shikkha_nova/subject_covers/nctb-c10-___-1795374726356.jpg",
-    "createdAt": "2026-11-22T19:59:22.769Z"
+    "createdAt": "2026-11-23T07:24:30.999Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:10.765Z"
   },
   {
     "id": "nctb-c10-18",
@@ -1128,7 +1472,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374929/shikkha_nova/subject_covers/nctb-c10-___-1795374927882.jpg",
-    "createdAt": "2026-11-22T19:59:22.816Z"
+    "createdAt": "2026-11-23T07:24:31.047Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:28.630Z"
   },
   {
     "id": "nctb-c10-16",
@@ -1141,7 +1489,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374712/shikkha_nova/subject_covers/nctb-c10-___-1795374711555.jpg",
-    "createdAt": "2026-11-22T19:59:22.785Z"
+    "createdAt": "2026-11-23T07:24:31.015Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:09.845Z"
   },
   {
     "id": "nctb-c10-11",
@@ -1154,7 +1506,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374697/shikkha_nova/subject_covers/nctb-c10-___-1795374696406.jpg",
-    "createdAt": "2026-11-22T19:59:22.706Z"
+    "createdAt": "2026-11-23T07:24:30.936Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:09.236Z"
   },
   {
     "id": "nctb-c10-21",
@@ -1166,8 +1522,12 @@
     "fullMarks": 100,
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
-    "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795428329/nctb_books/image-1795428328664.webp",
-    "createdAt": "2026-11-22T19:59:22.863Z"
+    "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795428474/nctb_books/image-1795428474250.webp",
+    "createdAt": "2026-11-23T07:24:31.094Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:32.041Z"
   },
   {
     "id": "nctb-c10-17",
@@ -1180,7 +1540,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374945/shikkha_nova/subject_covers/nctb-c10-___-1795374944710.jpg",
-    "createdAt": "2026-11-22T19:59:22.801Z"
+    "createdAt": "2026-11-23T07:24:31.031Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:28.934Z"
   },
   {
     "id": "nctb-c10-13",
@@ -1193,7 +1557,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374962/shikkha_nova/subject_covers/nctb-c9-___-1795374961020.jpg",
-    "createdAt": "2026-11-22T19:59:22.737Z"
+    "createdAt": "2026-11-23T07:24:30.967Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:11.682Z"
   },
   {
     "id": "nctb-c10-6",
@@ -1206,7 +1574,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374898/shikkha_nova/subject_covers/nctb-c10-___-1795374896841.jpg",
-    "createdAt": "2026-11-22T19:59:22.629Z"
+    "createdAt": "2026-11-23T07:24:30.857Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:24.635Z"
   },
   {
     "id": "nctb-c11-1",
@@ -1219,7 +1591,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374978/shikkha_nova/subject_covers/nctb-c12-___-1795374978154.jpg",
-    "createdAt": "2026-11-22T19:59:22.879Z"
+    "createdAt": "2026-11-23T07:24:31.110Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:35.389Z"
   },
   {
     "id": "nctb-c11-2",
@@ -1232,7 +1608,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:22.895Z"
+    "createdAt": "2026-11-23T07:24:31.126Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:05.860Z"
   },
   {
     "id": "nctb-c11-3",
@@ -1245,7 +1625,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374785/shikkha_nova/subject_covers/nctb-c12-___-1795374785754.jpg",
-    "createdAt": "2026-11-22T19:59:22.910Z"
+    "createdAt": "2026-11-23T07:24:31.142Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:07.404Z"
   },
   {
     "id": "nctb-c11-4",
@@ -1258,7 +1642,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:22.926Z"
+    "createdAt": "2026-11-23T07:24:31.157Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:06.164Z"
   },
   {
     "id": "nctb-c11-15",
@@ -1271,7 +1659,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.096Z"
+    "createdAt": "2026-11-23T07:24:31.331Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:07.099Z"
   },
   {
     "id": "nctb-c11-16",
@@ -1284,7 +1676,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.112Z"
+    "createdAt": "2026-11-23T07:24:31.347Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:15.988Z"
   },
   {
     "id": "nctb-c11-19",
@@ -1297,7 +1693,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.158Z"
+    "createdAt": "2026-11-23T07:24:31.394Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:16.938Z"
   },
   {
     "id": "nctb-c11-20",
@@ -1310,7 +1710,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.173Z"
+    "createdAt": "2026-11-23T07:24:31.410Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:17.240Z"
   },
   {
     "id": "nctb-c11-6",
@@ -1323,7 +1727,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:22.957Z"
+    "createdAt": "2026-11-23T07:24:31.189Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:06.479Z"
   },
   {
     "id": "nctb-c11-7",
@@ -1336,7 +1744,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:22.972Z"
+    "createdAt": "2026-11-23T07:24:31.205Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:06.784Z"
   },
   {
     "id": "nctb-c11-8",
@@ -1349,7 +1761,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:22.988Z"
+    "createdAt": "2026-11-23T07:24:31.221Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:11.987Z"
   },
   {
     "id": "nctb-c11-10",
@@ -1362,7 +1778,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.019Z"
+    "createdAt": "2026-11-23T07:24:31.253Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:12.616Z"
   },
   {
     "id": "nctb-c11-9",
@@ -1375,7 +1795,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.003Z"
+    "createdAt": "2026-11-23T07:24:31.237Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:12.310Z"
   },
   {
     "id": "nctb-c11-17",
@@ -1388,7 +1812,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.127Z"
+    "createdAt": "2026-11-23T07:24:31.362Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:16.302Z"
   },
   {
     "id": "nctb-c11-14",
@@ -1401,7 +1829,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.081Z"
+    "createdAt": "2026-11-23T07:24:31.315Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:13.831Z"
   },
   {
     "id": "nctb-c11-5",
@@ -1414,7 +1846,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374953/shikkha_nova/subject_covers/nctb-c12-___-1795374952451.jpg",
-    "createdAt": "2026-11-22T19:59:22.941Z"
+    "createdAt": "2026-11-23T07:24:31.173Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:10.151Z"
   },
   {
     "id": "nctb-c11-11",
@@ -1427,7 +1863,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.034Z"
+    "createdAt": "2026-11-23T07:24:31.268Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:12.920Z"
   },
   {
     "id": "nctb-c11-13",
@@ -1440,7 +1880,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.065Z"
+    "createdAt": "2026-11-23T07:24:31.300Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:13.529Z"
   },
   {
     "id": "nctb-c11-12",
@@ -1453,7 +1897,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.050Z"
+    "createdAt": "2026-11-23T07:24:31.284Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:13.224Z"
   },
   {
     "id": "nctb-c11-18",
@@ -1466,7 +1914,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.142Z"
+    "createdAt": "2026-11-23T07:24:31.378Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:16.607Z"
   },
   {
     "id": "nctb-c12-1",
@@ -1479,7 +1931,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374978/shikkha_nova/subject_covers/nctb-c12-___-1795374978154.jpg",
-    "createdAt": "2026-11-22T19:59:23.189Z"
+    "createdAt": "2026-11-23T07:24:31.426Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:34.777Z"
   },
   {
     "id": "nctb-c12-2",
@@ -1492,7 +1948,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.204Z"
+    "createdAt": "2026-11-23T07:24:31.442Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:17.545Z"
   },
   {
     "id": "nctb-c12-3",
@@ -1505,7 +1965,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374785/shikkha_nova/subject_covers/nctb-c12-___-1795374785754.jpg",
-    "createdAt": "2026-11-22T19:59:23.220Z"
+    "createdAt": "2026-11-23T07:24:31.457Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:22.199Z"
   },
   {
     "id": "nctb-c12-4",
@@ -1518,7 +1982,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.235Z"
+    "createdAt": "2026-11-23T07:24:31.473Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:17.848Z"
   },
   {
     "id": "nctb-c12-15",
@@ -1531,7 +1999,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.407Z"
+    "createdAt": "2026-11-23T07:24:31.646Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:20.917Z"
   },
   {
     "id": "nctb-c12-16",
@@ -1544,7 +2016,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.422Z"
+    "createdAt": "2026-11-23T07:24:31.662Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:14.137Z"
   },
   {
     "id": "nctb-c12-19",
@@ -1557,7 +2033,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.470Z"
+    "createdAt": "2026-11-23T07:24:31.710Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:15.077Z"
   },
   {
     "id": "nctb-c12-20",
@@ -1570,7 +2050,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.485Z"
+    "createdAt": "2026-11-23T07:24:31.726Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:15.380Z"
   },
   {
     "id": "nctb-c12-6",
@@ -1583,7 +2067,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.266Z"
+    "createdAt": "2026-11-23T07:24:31.504Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:18.151Z"
   },
   {
     "id": "nctb-c12-7",
@@ -1596,7 +2084,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.282Z"
+    "createdAt": "2026-11-23T07:24:31.520Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:18.456Z"
   },
   {
     "id": "nctb-c12-8",
@@ -1609,7 +2101,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.297Z"
+    "createdAt": "2026-11-23T07:24:31.536Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:18.760Z"
   },
   {
     "id": "nctb-c12-10",
@@ -1622,7 +2118,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.329Z"
+    "createdAt": "2026-11-23T07:24:31.568Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:19.377Z"
   },
   {
     "id": "nctb-c12-9",
@@ -1635,7 +2135,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.313Z"
+    "createdAt": "2026-11-23T07:24:31.552Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:19.068Z"
   },
   {
     "id": "nctb-c12-17",
@@ -1648,7 +2152,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.438Z"
+    "createdAt": "2026-11-23T07:24:31.679Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:14.466Z"
   },
   {
     "id": "nctb-c12-14",
@@ -1661,7 +2169,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.391Z"
+    "createdAt": "2026-11-23T07:24:31.631Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:20.605Z"
   },
   {
     "id": "nctb-c12-5",
@@ -1674,7 +2186,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": "https://res.cloudinary.com/taztor2v/image/upload/f_auto,q_auto,w_600,c_limit/v1795374953/shikkha_nova/subject_covers/nctb-c12-___-1795374952451.jpg",
-    "createdAt": "2026-11-22T19:59:23.251Z"
+    "createdAt": "2026-11-23T07:24:31.489Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:29.548Z"
   },
   {
     "id": "nctb-c12-11",
@@ -1687,7 +2203,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.344Z"
+    "createdAt": "2026-11-23T07:24:31.584Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:19.683Z"
   },
   {
     "id": "nctb-c12-13",
@@ -1700,7 +2220,11 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.376Z"
+    "createdAt": "2026-11-23T07:24:31.615Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:20.301Z"
   },
   {
     "id": "nctb-c12-12",
@@ -1713,7 +2237,11 @@
     "isCompulsory": true,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.360Z"
+    "createdAt": "2026-11-23T07:24:31.599Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:19.995Z"
   },
   {
     "id": "nctb-c12-18",
@@ -1726,6 +2254,10 @@
     "isCompulsory": false,
     "nctbBookUrl": "https://nctb.gov.bd",
     "coverImage": null,
-    "createdAt": "2026-11-22T19:59:23.454Z"
+    "createdAt": "2026-11-23T07:24:31.694Z",
+    "pdfUrl": null,
+    "displayOrder": 1,
+    "isActive": true,
+    "updatedAt": "2026-11-23T08:18:14.770Z"
   }
 ]

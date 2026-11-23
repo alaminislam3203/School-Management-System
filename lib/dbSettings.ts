@@ -24,6 +24,7 @@ const PACKAGES_FILE_PATH = path.join(DATA_DIR, 'quiz-packages.json');
  * Ensures that the SystemSetting table exists in the PostgreSQL database
  */
 export async function ensureSettingsTable(): Promise<void> {
+  if (tableReady) return;
   try {
     await prisma.$executeRawUnsafe(`
       CREATE TABLE IF NOT EXISTS "SystemSetting" (
@@ -32,8 +33,9 @@ export async function ensureSettingsTable(): Promise<void> {
         "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
       );
     `);
+    tableReady = true;
   } catch (err) {
-    // Non-blocking fallback
+    console.error('Failed to create or verify SystemSetting table in database:', err);
   }
 }
 

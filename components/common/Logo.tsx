@@ -18,7 +18,7 @@ export default function Logo({
   const sizeClasses = {
     xs: 'h-8 sm:h-9 w-auto',
     sm: 'h-10 sm:h-11 w-auto',
-    md: 'h-11 sm:h-12 lg:h-[46px] w-auto lg:w-[132px]',
+    md: 'h-11 sm:h-12 lg:h-[46px] w-auto',
     lg: 'h-16 sm:h-20 w-auto',
   };
 
@@ -27,7 +27,7 @@ export default function Logo({
       <img
         src="/logo.svg"
         alt="শিক্ষা নোভা - শিখবো, জিতবো"
-        width={132}
+        width={140}
         height={46}
         decoding="async"
         className={`${sizeClasses[size]} object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-xs`}

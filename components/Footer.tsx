@@ -143,7 +143,7 @@ export default function Footer() {
                   navigator.clipboard?.writeText("01712592519");
                   toast.success("হেল্পলাইন নম্বর (01712592519) কপি হয়েছে!");
                 }}
-                className="w-9 h-9 rounded-xl bg-rose-50 hover:bg-[#C8102E] text-[#C8102E] hover:text-white flex items-center justify-center transition border border-rose-100 shadow-2xs cursor-pointer"
+                className="w-9 h-9 rounded-xl bg-rose-50 hover:bg-[#0d6efd] text-[#C8102E] hover:text-white flex items-center justify-center transition border border-rose-100 shadow-2xs cursor-pointer"
                 title="কল ও কপি করুন (০১৭১২৫৯২৫১৯)"
               >
                 <FaPhone className="w-3.5 h-3.5" />
@@ -252,7 +252,7 @@ export default function Footer() {
                   href="/quiz"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-400 group-hover:bg-[#C8102E]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-red-400 group-hover:bg-[#0d6efd]" />
                   <span>অনলাইন কুইজ ও মডেল টেস্ট</span>
                 </Link>
               </li>
@@ -261,7 +261,7 @@ export default function Footer() {
                   href="/results"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-400 group-hover:bg-[#C8102E]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-red-400 group-hover:bg-[#0d6efd]" />
                   <span>কোচিং পরীক্ষার ফলাফল ও মার্কশিট</span>
                 </Link>
               </li>
@@ -270,7 +270,7 @@ export default function Footer() {
                   href="/pdfs"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-400 group-hover:bg-[#C8102E]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-red-400 group-hover:bg-[#0d6efd]" />
                   <span>অধ্যায়ভিত্তিক শিট ও রঙিন হ্যান্ডনোট</span>
                 </Link>
               </li>
@@ -279,7 +279,7 @@ export default function Footer() {
                   href="/about"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-400 group-hover:bg-[#C8102E]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-red-400 group-hover:bg-[#0d6efd]" />
                   <span>৪র্থ থেকে দ্বাদশ শ্রেণির ব্যাচসমূহ</span>
                 </Link>
               </li>
@@ -288,7 +288,7 @@ export default function Footer() {
                   href="/pdfs"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-400 group-hover:bg-[#C8102E]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-red-400 group-hover:bg-[#0d6efd]" />
                   <span>মডেল টেস্ট ও স্পেশাল সাজেশন</span>
                 </Link>
               </li>
@@ -297,7 +297,7 @@ export default function Footer() {
                   href="/account"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-400 group-hover:bg-[#C8102E]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-red-400 group-hover:bg-[#0d6efd]" />
                   <span>শিক্ষার্থী ও শিক্ষক ড্যাশবোর্ড</span>
                 </Link>
               </li>
@@ -418,7 +418,7 @@ export default function Footer() {
                 />
                 <button
                   type="submit"
-                  className="bg-[#C8102E] hover:bg-[#A50D26] active:scale-95 text-white font-bold py-2 px-3.5 rounded-xl text-xs transition shadow-md flex items-center justify-center shrink-0"
+                  className="bg-[#0d6efd] hover:bg-[#A50D26] active:scale-95 text-white font-bold py-2 px-3.5 rounded-xl text-xs transition shadow-md flex items-center justify-center shrink-0"
                   aria-label="যুক্ত হোন"
                 >
                   <FaArrowRight className="w-3.5 h-3.5" />

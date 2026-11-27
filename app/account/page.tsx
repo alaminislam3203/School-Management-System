@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect, useRef } from 'react';
-import { useSession, signOut } from 'next-auth/react';
-import { confirmSignOut } from '@/lib/logout';
-import { useRouter } from 'next/navigation';
-import Link from 'next/link';
-import toast from 'react-hot-toast';
+import React, { useState, useEffect, useRef } from "react";
+import { useSession, signOut } from "next-auth/react";
+import { confirmSignOut } from "@/lib/logout";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import toast from "react-hot-toast";
 import {
   FaUser,
   FaCamera,
@@ -31,9 +31,9 @@ import {
   FaTrophy,
   FaCopy,
   FaXmark,
-} from 'react-icons/fa6';
-import { TbCashBanknote } from 'react-icons/tb';
-import { HiSparkles } from 'react-icons/hi2';
+} from "react-icons/fa6";
+import { TbCashBanknote } from "react-icons/tb";
+import { HiSparkles } from "react-icons/hi2";
 
 export default function AccountPage() {
   const { data: session, status, update } = useSession();
@@ -43,35 +43,38 @@ export default function AccountPage() {
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
   const [savingProfile, setSavingProfile] = useState(false);
-  const [msg, setMsg] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
+  const [msg, setMsg] = useState<{
+    text: string;
+    type: "success" | "error";
+  } | null>(null);
 
   // Profile Form State
   const [profile, setProfile] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    classGrade: '7',
-    rollNumber: '',
-    fatherName: '',
-    motherName: '',
-    schoolName: '',
-    dateOfBirth: '',
-    religion: 'ইসলাম',
-    fourthSubject: 'উচ্চতর গণিত',
-    image: '',
-    role: 'STUDENT',
+    name: "",
+    email: "",
+    phone: "",
+    classGrade: "7",
+    rollNumber: "",
+    fatherName: "",
+    motherName: "",
+    schoolName: "",
+    dateOfBirth: "",
+    religion: "ইসলাম",
+    fourthSubject: "উচ্চতর গণিত",
+    image: "",
+    role: "STUDENT",
   });
 
   useEffect(() => {
-    if (status === 'unauthenticated') {
-      router.push('/login');
+    if (status === "unauthenticated") {
+      router.push("/login");
     }
   }, [status, router]);
 
   useEffect(() => {
     if (session?.user) {
       fetchUserProfile();
-    } else if (status === 'unauthenticated') {
+    } else if (status === "unauthenticated") {
       setLoading(false);
     }
   }, [session, status]);
@@ -79,41 +82,49 @@ export default function AccountPage() {
   const fetchUserProfile = async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/user/profile');
+      const res = await fetch("/api/user/profile");
       const data = await res.json();
       if (data.user) {
         setProfile({
-          name: data.user.name || '',
-          email: data.user.email || '',
-          phone: data.user.phone || '',
-          classGrade: data.user.classGrade ? data.user.classGrade.toString() : '7',
-          rollNumber: data.user.rollNumber ? data.user.rollNumber.toString() : '',
-          fatherName: data.user.fatherName || '',
-          motherName: data.user.motherName || '',
-          schoolName: data.user.schoolName || '',
-          dateOfBirth: data.user.dateOfBirth || '',
-          religion: data.user.religion || 'ইসলাম',
-          fourthSubject: data.user.fourthSubject || 'উচ্চতর গণিত',
-          image: data.user.image || session?.user?.image || '',
-          role: data.user.role || 'STUDENT',
+          name: data.user.name || "",
+          email: data.user.email || "",
+          phone: data.user.phone || "",
+          classGrade: data.user.classGrade
+            ? data.user.classGrade.toString()
+            : "7",
+          rollNumber: data.user.rollNumber
+            ? data.user.rollNumber.toString()
+            : "",
+          fatherName: data.user.fatherName || "",
+          motherName: data.user.motherName || "",
+          schoolName: data.user.schoolName || "",
+          dateOfBirth: data.user.dateOfBirth || "",
+          religion: data.user.religion || "ইসলাম",
+          fourthSubject: data.user.fourthSubject || "উচ্চতর গণিত",
+          image: data.user.image || session?.user?.image || "",
+          role: data.user.role || "STUDENT",
         });
       }
     } catch {
       if (session?.user) {
         setProfile({
-          name: session.user.name || '',
-          email: session.user.email || '',
-          phone: session.user.phone || '',
-          classGrade: session.user.classGrade ? session.user.classGrade.toString() : '7',
-          rollNumber: session.user.rollNumber ? session.user.rollNumber.toString() : '',
-          fatherName: '',
-          motherName: '',
-          schoolName: '',
-          dateOfBirth: '',
-          religion: 'ইসলাম',
-          fourthSubject: 'উচ্চতর গণিত',
-          image: session.user.image || '',
-          role: session.user.role || 'STUDENT',
+          name: session.user.name || "",
+          email: session.user.email || "",
+          phone: session.user.phone || "",
+          classGrade: session.user.classGrade
+            ? session.user.classGrade.toString()
+            : "7",
+          rollNumber: session.user.rollNumber
+            ? session.user.rollNumber.toString()
+            : "",
+          fatherName: "",
+          motherName: "",
+          schoolName: "",
+          dateOfBirth: "",
+          religion: "ইসলাম",
+          fourthSubject: "উচ্চতর গণিত",
+          image: session.user.image || "",
+          role: session.user.role || "STUDENT",
         });
       }
     } finally {
@@ -126,13 +137,16 @@ export default function AccountPage() {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (!file.type.startsWith('image/')) {
-      setMsg({ text: 'অনুগ্রহ করে শুধুমাত্র ছবি ফাইল (JPG, PNG, WebP) নির্বাচন করুন', type: 'error' });
+    if (!file.type.startsWith("image/")) {
+      setMsg({
+        text: "অনুগ্রহ করে শুধুমাত্র ছবি ফাইল (JPG, PNG, WebP) নির্বাচন করুন",
+        type: "error",
+      });
       return;
     }
 
     if (file.size > 5 * 1024 * 1024) {
-      setMsg({ text: 'ছবি সর্বোচ্চ ৫ মেগাবাইট হতে পারবে', type: 'error' });
+      setMsg({ text: "ছবি সর্বোচ্চ ৫ মেগাবাইট হতে পারবে", type: "error" });
       return;
     }
 
@@ -140,17 +154,17 @@ export default function AccountPage() {
     setMsg(null);
 
     const formData = new FormData();
-    formData.append('file', file);
+    formData.append("file", file);
 
     try {
-      const res = await fetch('/api/user/upload-photo', {
-        method: 'POST',
+      const res = await fetch("/api/user/upload-photo", {
+        method: "POST",
         body: formData,
       });
 
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || 'ছবি আপলোড করা যায়নি');
+        throw new Error(data.error || "ছবি আপলোড করা যায়নি");
       }
 
       setProfile((prev) => ({ ...prev, image: data.url }));
@@ -163,13 +177,13 @@ export default function AccountPage() {
         });
       }
 
-      setMsg({ text: 'প্রোফাইল ছবি সফলভাবে আপডেট হয়েছে!', type: 'success' });
+      setMsg({ text: "প্রোফাইল ছবি সফলভাবে আপডেট হয়েছে!", type: "success" });
     } catch (err: any) {
-      setMsg({ text: err.message || 'ছবি আপলোডে সমস্যা হয়েছে', type: 'error' });
+      setMsg({ text: err.message || "ছবি আপলোডে সমস্যা হয়েছে", type: "error" });
     } finally {
       setUploading(false);
       if (fileInputRef.current) {
-        fileInputRef.current.value = '';
+        fileInputRef.current.value = "";
       }
     }
   };
@@ -181,9 +195,9 @@ export default function AccountPage() {
     setMsg(null);
 
     try {
-      const res = await fetch('/api/user/profile', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+      const res = await fetch("/api/user/profile", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: profile.name,
           phone: profile.phone,
@@ -200,10 +214,10 @@ export default function AccountPage() {
 
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || 'তথ্য সংরক্ষণ করা যায়নি');
+        throw new Error(data.error || "তথ্য সংরক্ষণ করা যায়নি");
       }
 
-      setMsg({ text: 'প্রোফাইল তথ্য সফলভাবে আপডেট হয়েছে!', type: 'success' });
+      setMsg({ text: "প্রোফাইল তথ্য সফলভাবে আপডেট হয়েছে!", type: "success" });
 
       if (update) {
         await update({
@@ -211,22 +225,26 @@ export default function AccountPage() {
             name: profile.name,
             phone: profile.phone,
             classGrade: parseInt(profile.classGrade),
-            rollNumber: profile.rollNumber ? parseInt(profile.rollNumber) : null,
+            rollNumber: profile.rollNumber
+              ? parseInt(profile.rollNumber)
+              : null,
           },
         });
       }
     } catch (err: any) {
-      setMsg({ text: err.message || 'সমস্যা হয়েছে', type: 'error' });
+      setMsg({ text: err.message || "সমস্যা হয়েছে", type: "error" });
     } finally {
       setSavingProfile(false);
     }
   };
 
-  if (status === 'loading' || loading) {
+  if (status === "loading" || loading) {
     return (
       <div className="py-24 text-center space-y-3">
         <FaClock className="w-8 h-8 text-brand-600 animate-spin mx-auto" />
-        <p className="text-sm font-bold text-slate-600">অ্যাকাউন্ট তথ্য লোড হচ্ছে...</p>
+        <p className="text-sm font-bold text-slate-600">
+          অ্যাকাউন্ট তথ্য লোড হচ্ছে...
+        </p>
       </div>
     );
   }
@@ -235,58 +253,58 @@ export default function AccountPage() {
 
   const sideMenuItems = [
     {
-      id: 'profile',
-      label: 'প্রোফাইল ও একাডেমিক তথ্য',
-      sublabel: 'নাম, শ্রেণি, রোল ও মোবাইল আপডেট',
-      href: '/account',
+      id: "profile",
+      label: "প্রোফাইল ও একাডেমিক তথ্য",
+      sublabel: "নাম, শ্রেণি, রোল ও মোবাইল আপডেট",
+      href: "/account",
       icon: FaUser,
       active: true,
     },
     {
-      id: 'security',
-      label: 'নিরাপত্তা ও পাসওয়ার্ড',
-      sublabel: 'পাসওয়ার্ড পরিবর্তন করুন',
-      href: '/password',
+      id: "security",
+      label: "নিরাপত্তা ও পাসওয়ার্ড",
+      sublabel: "পাসওয়ার্ড পরিবর্তন করুন",
+      href: "/password",
       icon: FaShieldHalved,
       active: false,
     },
     {
-      id: 'notes',
-      label: 'আমার শিট ও ফলাফল',
-      sublabel: 'সংগৃহীত শিট ও মার্কশিট',
-      href: '/my-notes',
+      id: "notes",
+      label: "আমার শিট ও ফলাফল",
+      sublabel: "সংগৃহীত শিট ও মার্কশিট",
+      href: "/my-notes",
       icon: FaBookOpen,
       active: false,
     },
     {
-      id: 'fee',
-      label: 'কোচিং মাসিক ফি (৳১২০০)',
-      sublabel: 'অনলাইন ফি জমা ও রসিদ ডাউনলোড',
-      href: '/pay-fee',
+      id: "fee",
+      label: "কোচিং মাসিক ফি (৳১২০০)",
+      sublabel: "অনলাইন ফি জমা ও রসিদ ডাউনলোড",
+      href: "/pay-fee",
       icon: TbCashBanknote,
       active: false,
     },
     {
-      id: 'card',
-      label: 'শিক্ষার্থী প্রোফাইল কার্ড',
-      sublabel: 'অফিশিয়াল পরিচিতিপত্র দেখুন',
-      href: '/profile',
+      id: "card",
+      label: "শিক্ষার্থী প্রোফাইল কার্ড",
+      sublabel: "অফিশিয়াল পরিচিতিপত্র দেখুন",
+      href: "/profile",
       icon: FaGraduationCap,
       active: false,
     },
     {
-      id: 'results',
-      label: 'পরীক্ষার রেজাল্ট অনুসন্ধান',
-      sublabel: 'রোল ও শ্রেণি অনুযায়ী গ্রেডশিট',
-      href: '/results',
+      id: "results",
+      label: "পরীক্ষার রেজাল্ট অনুসন্ধান",
+      sublabel: "রোল ও শ্রেণি অনুযায়ী গ্রেডশিট",
+      href: "/results",
       icon: FaAward,
       active: false,
     },
     {
-      id: 'leaderboard',
-      label: 'কুইজ লিডারবোর্ড',
-      sublabel: 'মেধাতালিকা ও সেরা র‍্যাঙ্কিং স্কোর',
-      href: '/leaderboard',
+      id: "leaderboard",
+      label: "কুইজ লিডারবোর্ড",
+      sublabel: "মেধাতালিকা ও সেরা র‍্যাঙ্কিং স্কোর",
+      href: "/leaderboard",
       icon: FaTrophy,
       active: false,
     },
@@ -294,19 +312,17 @@ export default function AccountPage() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-4 sm:space-y-6">
-      
       {/* Main Layout: Desktop 2-Column Side Menu System (lg:grid-cols-12) */}
       <div className="lg:grid lg:grid-cols-12 lg:gap-8 items-start space-y-6 lg:space-y-0">
-        
         {/* ========================================================= */}
         {/* DESKTOP SIDE MENU (Hidden on Mobile, Visible on Desktop) */}
         {/* ========================================================= */}
         <aside className="hidden lg:block lg:col-span-4 xl:col-span-4 space-y-4 lg:sticky lg:top-24">
-          
           {/* User Profile Summary Card */}
           <div
             style={{
-              background: 'linear-gradient(135deg, #071426 0%, #0A1E3C 60%, #2A0B1E 100%)',
+              background:
+                "linear-gradient(135deg, #071426 0%, #0A1E3C 60%, #2A0B1E 100%)",
             }}
             className="rounded-2xl sm:rounded-3xl p-5 sm:p-6 text-white shadow-premium border-b-4 border-[#C8102E] relative overflow-hidden"
           >
@@ -325,7 +341,7 @@ export default function AccountPage() {
                       />
                     ) : (
                       <span className="text-3xl font-black text-white">
-                        {profile.name ? profile.name.charAt(0) : 'S'}
+                        {profile.name ? profile.name.charAt(0) : "S"}
                       </span>
                     )}
 
@@ -354,12 +370,14 @@ export default function AccountPage() {
                   <h2 className="text-lg font-black text-white truncate max-w-[220px]">
                     {profile.name}
                   </h2>
-                  <span className="bg-[#C8102E] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shrink-0">
-                    {profile.role === 'ADMIN' ? 'অ্যাডমিন' : 'শিক্ষার্থী'}
+                  <span className="bg-[#0d6efd] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shrink-0">
+                    {profile.role === "ADMIN" ? "অ্যাডমিন" : "শিক্ষার্থী"}
                   </span>
                 </div>
 
-                <p className="text-xs text-blue-200 font-mono truncate">{profile.email}</p>
+                <p className="text-xs text-blue-200 font-mono truncate">
+                  {profile.email}
+                </p>
 
                 <div className="flex items-center justify-center gap-1.5 pt-1 text-[11px] text-slate-300">
                   {profile.classGrade && (
@@ -391,25 +409,29 @@ export default function AccountPage() {
                   href={item.href}
                   className={`flex items-center justify-between p-3 rounded-xl transition-all duration-150 group ${
                     item.active
-                      ? 'bg-[#0A1E3C] text-white font-bold shadow-xs'
-                      : 'text-slate-700 hover:bg-slate-50 hover:text-[#0A1E3C]'
+                      ? "bg-[#0A1E3C] text-white font-bold shadow-xs"
+                      : "text-slate-700 hover:bg-slate-50 hover:text-[#0A1E3C]"
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div
                       className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition ${
                         item.active
-                          ? 'bg-white/15 text-white'
-                          : 'bg-slate-100 text-slate-500 group-hover:bg-red-50 group-hover:text-[#C8102E]'
+                          ? "bg-white/15 text-white"
+                          : "bg-slate-100 text-slate-500 group-hover:bg-red-50 group-hover:text-[#C8102E]"
                       }`}
                     >
                       <Icon className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <p className={`text-xs font-bold truncate ${item.active ? 'text-white' : 'text-slate-800'}`}>
+                      <p
+                        className={`text-xs font-bold truncate ${item.active ? "text-white" : "text-slate-800"}`}
+                      >
                         {item.label}
                       </p>
-                      <p className={`text-[10px] truncate ${item.active ? 'text-blue-200' : 'text-slate-400'}`}>
+                      <p
+                        className={`text-[10px] truncate ${item.active ? "text-blue-200" : "text-slate-400"}`}
+                      >
                         {item.sublabel}
                       </p>
                     </div>
@@ -418,8 +440,8 @@ export default function AccountPage() {
                   <FaChevronRight
                     className={`w-3 h-3 shrink-0 transition-transform ${
                       item.active
-                        ? 'text-white/70'
-                        : 'text-slate-300 group-hover:text-[#0A1E3C] group-hover:translate-x-0.5'
+                        ? "text-white/70"
+                        : "text-slate-300 group-hover:text-[#0A1E3C] group-hover:translate-x-0.5"
                     }`}
                   />
                 </Link>
@@ -427,7 +449,7 @@ export default function AccountPage() {
             })}
 
             {/* Admin Link if role === 'ADMIN' */}
-            {session.user.role === 'ADMIN' && (
+            {session.user.role === "ADMIN" && (
               <Link
                 href="/admin"
                 className="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200/80 hover:border-emerald-300 text-emerald-800 transition group mt-2"
@@ -437,8 +459,12 @@ export default function AccountPage() {
                     <FaUserShield className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-emerald-950">অ্যাডমিন প্যানেল</p>
-                    <p className="text-[10px] text-emerald-700">সকল মডিউল ও ডাটা ম্যানেজ</p>
+                    <p className="text-xs font-bold text-emerald-950">
+                      অ্যাডমিন প্যানেল
+                    </p>
+                    <p className="text-[10px] text-emerald-700">
+                      সকল মডিউল ও ডাটা ম্যানেজ
+                    </p>
                   </div>
                 </div>
                 <FaArrowRight className="w-3.5 h-3.5 text-emerald-600 group-hover:translate-x-0.5 transition-transform" />
@@ -465,7 +491,9 @@ export default function AccountPage() {
                 <FaPhone className="w-4 h-4" />
               </div>
               <div className="min-w-0">
-                <p className="text-[11px] text-slate-300">সাহায্য বা অনুসন্ধানের জন্য:</p>
+                <p className="text-[11px] text-slate-300">
+                  সাহায্য বা অনুসন্ধানের জন্য:
+                </p>
                 <a
                   href="tel:01712592519"
                   onClick={() => {
@@ -481,18 +509,17 @@ export default function AccountPage() {
               </div>
             </div>
           </div>
-
         </aside>
 
         {/* ========================================================= */}
         {/* MAIN CONTENT AREA (Col 5-12)                               */}
         {/* ========================================================= */}
         <main className="lg:col-span-8 xl:col-span-8 space-y-5 sm:space-y-6">
-          
           {/* Header Banner */}
           <div
             style={{
-              background: 'linear-gradient(135deg, #071426 0%, #0A1E3C 55%, #2A0B1E 100%)',
+              background:
+                "linear-gradient(135deg, #071426 0%, #0A1E3C 55%, #2A0B1E 100%)",
             }}
             className="rounded-2xl sm:rounded-3xl p-5 sm:p-7 text-white shadow-premium border-b-4 border-[#C8102E] relative overflow-hidden"
           >
@@ -500,21 +527,22 @@ export default function AccountPage() {
 
             <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
-                <span className="inline-flex items-center gap-1.5 bg-[#C8102E] text-white text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-1.5 shadow-xs">
+                <span className="inline-flex items-center gap-1.5 bg-[#0d6efd] text-white text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-1.5 shadow-xs">
                   <FaGear className="w-3 h-3 text-amber-300" /> একাউন্ট সেটিংস
                 </span>
                 <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight">
                   ব্যক্তিগত ও একাডেমিক তথ্য পরিবর্তন
                 </h1>
                 <p className="text-xs text-blue-200 mt-1 max-w-xl">
-                  আপনার ছবি, মোবাইল নম্বর এবং শ্রেণি-রোল আপডেট করে সবসময় হালনাগাদ রাখুন।
+                  আপনার ছবি, মোবাইল নম্বর এবং শ্রেণি-রোল আপডেট করে সবসময়
+                  হালনাগাদ রাখুন।
                 </p>
               </div>
 
               <div className="shrink-0 flex items-center gap-2 flex-wrap">
                 <Link
                   href="/pay-fee"
-                  className="inline-flex items-center gap-1.5 bg-[#C8102E] hover:bg-[#a00d24] active:scale-98 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition shadow-xs"
+                  className="inline-flex items-center gap-1.5 bg-[#0d6efd] hover:bg-[#a00d24] active:scale-98 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition shadow-xs"
                 >
                   <TbCashBanknote className="w-3.5 h-3.5 text-amber-300" />
                   <span>কোচিং ফি জমা (৳১২০০)</span>
@@ -534,20 +562,23 @@ export default function AccountPage() {
           {msg && (
             <div
               className={`p-3.5 sm:p-4 rounded-2xl text-xs sm:text-sm font-bold transition flex items-center justify-between shadow-sm animate-in fade-in duration-200 ${
-                msg.type === 'success'
-                  ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                  : 'bg-rose-50 text-rose-800 border border-rose-200'
+                msg.type === "success"
+                  ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                  : "bg-rose-50 text-rose-800 border border-rose-200"
               }`}
             >
               <div className="flex items-center gap-2">
-                {msg.type === 'success' ? (
+                {msg.type === "success" ? (
                   <FaCircleCheck className="text-emerald-600 shrink-0 w-4 h-4" />
                 ) : (
                   <FaCircleExclamation className="text-rose-600 shrink-0 w-4 h-4" />
                 )}
                 <span>{msg.text}</span>
               </div>
-              <button onClick={() => setMsg(null)} className="text-xs opacity-70 hover:opacity-100 p-1 cursor-pointer">
+              <button
+                onClick={() => setMsg(null)}
+                className="text-xs opacity-70 hover:opacity-100 p-1 cursor-pointer"
+              >
                 <FaXmark className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -555,19 +586,26 @@ export default function AccountPage() {
 
           {/* Main Profile Edit Form Card */}
           <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-slate-200/90 shadow-sm space-y-6">
-            
             {/* Photo Upload Box inside Form */}
             <div className="p-4 bg-gradient-to-r from-slate-50 to-blue-50/50 rounded-2xl border border-slate-200/90 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-3.5 w-full sm:w-auto">
                 <div className="w-14 h-14 rounded-2xl overflow-hidden border-2 border-brand-600 bg-brand-50 flex items-center justify-center shadow-md shrink-0">
                   {profile.image ? (
-                    <img src={profile.image} alt={profile.name} className="w-full h-full object-cover" />
+                    <img
+                      src={profile.image}
+                      alt={profile.name}
+                      className="w-full h-full object-cover"
+                    />
                   ) : (
-                    <span className="text-2xl font-black text-brand-700">{profile.name?.charAt(0) || 'U'}</span>
+                    <span className="text-2xl font-black text-brand-700">
+                      {profile.name?.charAt(0) || "U"}
+                    </span>
                   )}
                 </div>
                 <div>
-                  <h3 className="text-sm font-black text-slate-800">প্রোফাইল ছবি পরিবর্তন</h3>
+                  <h3 className="text-sm font-black text-slate-800">
+                    প্রোফাইল ছবি পরিবর্তন
+                  </h3>
                   <p className="text-[11px] text-slate-500 mt-0.5">
                     JPG, PNG বা WebP ফরম্যাট (সর্বোচ্চ ৫ মেগাবাইট)
                   </p>
@@ -603,8 +641,10 @@ export default function AccountPage() {
             </div>
 
             {/* Profile Fields Form */}
-            <form onSubmit={handleProfileSubmit} className="space-y-4 text-xs sm:text-sm">
-              
+            <form
+              onSubmit={handleProfileSubmit}
+              className="space-y-4 text-xs sm:text-sm"
+            >
               <div>
                 <label className="block font-bold text-slate-700 mb-1.5">
                   শিক্ষার্থীর পূর্ণ নাম <span className="text-rose-500">*</span>
@@ -613,7 +653,9 @@ export default function AccountPage() {
                   type="text"
                   required
                   value={profile.name}
-                  onChange={(e) => setProfile({ ...profile, name: e.target.value })}
+                  onChange={(e) =>
+                    setProfile({ ...profile, name: e.target.value })
+                  }
                   placeholder="আপনার পূর্ণ নাম লিখুন"
                   className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white transition"
                 />
@@ -621,7 +663,10 @@ export default function AccountPage() {
 
               <div>
                 <label className="block font-bold text-slate-700 mb-1.5">
-                  নিবন্ধিত ইমেইল ঠিকানা <span className="text-slate-400 font-normal">(অপরিবর্তনযোগ্য)</span>
+                  নিবন্ধিত ইমেইল ঠিকানা{" "}
+                  <span className="text-slate-400 font-normal">
+                    (অপরিবর্তনযোগ্য)
+                  </span>
                 </label>
                 <input
                   type="email"
@@ -633,10 +678,14 @@ export default function AccountPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1.5">শ্রেণি (Class 4 - 12)</label>
+                  <label className="block font-bold text-slate-700 mb-1.5">
+                    শ্রেণি (Class 4 - 12)
+                  </label>
                   <select
                     value={profile.classGrade}
-                    onChange={(e) => setProfile({ ...profile, classGrade: e.target.value })}
+                    onChange={(e) =>
+                      setProfile({ ...profile, classGrade: e.target.value })
+                    }
                     className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white transition text-xs sm:text-sm"
                   >
                     <option value="4">৪র্থ শ্রেণি</option>
@@ -652,21 +701,29 @@ export default function AccountPage() {
                 </div>
 
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1.5">শ্রেণির রোল নম্বর</label>
+                  <label className="block font-bold text-slate-700 mb-1.5">
+                    শ্রেণির রোল নম্বর
+                  </label>
                   <input
                     type="number"
                     value={profile.rollNumber}
-                    onChange={(e) => setProfile({ ...profile, rollNumber: e.target.value })}
+                    onChange={(e) =>
+                      setProfile({ ...profile, rollNumber: e.target.value })
+                    }
                     placeholder="যেমন: 1, 5, 12"
                     className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white transition text-xs sm:text-sm"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1.5">ধর্ম (ধর্মীয় বই নির্ধারণ)</label>
+                  <label className="block font-bold text-slate-700 mb-1.5">
+                    ধর্ম (ধর্মীয় বই নির্ধারণ)
+                  </label>
                   <select
-                    value={profile.religion || 'ইসলাম'}
-                    onChange={(e) => setProfile({ ...profile, religion: e.target.value })}
+                    value={profile.religion || "ইসলাম"}
+                    onChange={(e) =>
+                      setProfile({ ...profile, religion: e.target.value })
+                    }
                     className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white transition text-xs sm:text-sm"
                   >
                     <option value="ইসলাম">ইসলাম</option>
@@ -676,7 +733,7 @@ export default function AccountPage() {
               </div>
 
               {/* 4th Subject (ঐচ্ছিক বিষয়) for Class 9 & 10 */}
-              {(profile.classGrade === '9' || profile.classGrade === '10') && (
+              {(profile.classGrade === "9" || profile.classGrade === "10") && (
                 <div className="p-3.5 bg-gradient-to-r from-purple-50 to-indigo-50/60 rounded-2xl border border-purple-200/90 shadow-xs space-y-1.5">
                   <div className="flex items-center justify-between">
                     <label className="block font-black text-purple-900 text-xs sm:text-sm">
@@ -687,13 +744,21 @@ export default function AccountPage() {
                     </span>
                   </div>
                   <select
-                    value={profile.fourthSubject || 'উচ্চতর গণিত'}
-                    onChange={(e) => setProfile({ ...profile, fourthSubject: e.target.value })}
+                    value={profile.fourthSubject || "উচ্চতর গণিত"}
+                    onChange={(e) =>
+                      setProfile({ ...profile, fourthSubject: e.target.value })
+                    }
                     className="w-full bg-white border border-purple-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-purple-600 transition text-xs sm:text-sm cursor-pointer shadow-xs"
                   >
-                    <option value="উচ্চতর গণিত">উচ্চতর গণিত (Higher Mathematics) — কোড: ১২৬</option>
-                    <option value="কৃষিশিক্ষা">কৃষিশিক্ষা (Agricultural Studies) — কোড: ১৩৪</option>
-                    <option value="গার্হস্থ্য বিজ্ঞান">গার্হস্থ্য বিজ্ঞান (Home Science) — কোড: ১৫১</option>
+                    <option value="উচ্চতর গণিত">
+                      উচ্চতর গণিত (Higher Mathematics) — কোড: ১২৬
+                    </option>
+                    <option value="কৃষিশিক্ষা">
+                      কৃষিশিক্ষা (Agricultural Studies) — কোড: ১৩৪
+                    </option>
+                    <option value="গার্হস্থ্য বিজ্ঞান">
+                      গার্হস্থ্য বিজ্ঞান (Home Science) — কোড: ১৫১
+                    </option>
                   </select>
                 </div>
               )}
@@ -707,7 +772,9 @@ export default function AccountPage() {
                   <input
                     type="text"
                     value={profile.fatherName}
-                    onChange={(e) => setProfile({ ...profile, fatherName: e.target.value })}
+                    onChange={(e) =>
+                      setProfile({ ...profile, fatherName: e.target.value })
+                    }
                     placeholder="যেমন: মো: রফিকুল ইসলাম"
                     className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white transition text-xs sm:text-sm"
                   />
@@ -720,7 +787,9 @@ export default function AccountPage() {
                   <input
                     type="text"
                     value={profile.motherName}
-                    onChange={(e) => setProfile({ ...profile, motherName: e.target.value })}
+                    onChange={(e) =>
+                      setProfile({ ...profile, motherName: e.target.value })
+                    }
                     placeholder="যেমন: মোসা: রোকেয়া বেগম"
                     className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white transition text-xs sm:text-sm"
                   />
@@ -736,7 +805,9 @@ export default function AccountPage() {
                   <input
                     type="text"
                     value={profile.schoolName}
-                    onChange={(e) => setProfile({ ...profile, schoolName: e.target.value })}
+                    onChange={(e) =>
+                      setProfile({ ...profile, schoolName: e.target.value })
+                    }
                     placeholder="যেমন: নীলফামারী সরকারি উচ্চ বিদ্যালয়"
                     className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white transition text-xs sm:text-sm"
                   />
@@ -749,7 +820,9 @@ export default function AccountPage() {
                   <input
                     type="text"
                     value={profile.dateOfBirth}
-                    onChange={(e) => setProfile({ ...profile, dateOfBirth: e.target.value })}
+                    onChange={(e) =>
+                      setProfile({ ...profile, dateOfBirth: e.target.value })
+                    }
                     placeholder="DD/MM/YYYY"
                     className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white transition text-xs sm:text-sm"
                   />
@@ -763,7 +836,9 @@ export default function AccountPage() {
                 <input
                   type="tel"
                   value={profile.phone}
-                  onChange={(e) => setProfile({ ...profile, phone: e.target.value })}
+                  onChange={(e) =>
+                    setProfile({ ...profile, phone: e.target.value })
+                  }
                   placeholder="01XXXXXXXXX"
                   className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-mono font-bold text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white transition"
                 />
@@ -773,7 +848,7 @@ export default function AccountPage() {
                 <button
                   type="submit"
                   disabled={savingProfile}
-                  className="w-full sm:w-auto bg-[#C8102E] hover:bg-[#A00D24] text-white font-bold px-8 py-2.5 sm:py-3 rounded-xl shadow-xs transition active:scale-98 flex items-center justify-center gap-2 disabled:opacity-60"
+                  className="w-full sm:w-auto bg-[#0d6efd] hover:bg-[#A00D24] text-white font-bold px-8 py-2.5 sm:py-3 rounded-xl shadow-xs transition active:scale-98 flex items-center justify-center gap-2 disabled:opacity-60"
                 >
                   {savingProfile ? (
                     <>
@@ -788,14 +863,11 @@ export default function AccountPage() {
                   )}
                 </button>
               </div>
-
             </form>
-
           </div>
 
           {/* Quick Shortcuts Cards Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-            
             <Link
               href="/password"
               className="p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-[#0A1E3C] shadow-xs hover:shadow-md transition flex items-center justify-between group"
@@ -808,7 +880,9 @@ export default function AccountPage() {
                   <p className="text-xs sm:text-sm font-black text-slate-800 group-hover:text-[#C8102E] transition">
                     পাসওয়ার্ড ও নিরাপত্তা
                   </p>
-                  <p className="text-[10px] text-slate-500">পাসওয়ার্ড পরিবর্তন করুন</p>
+                  <p className="text-[10px] text-slate-500">
+                    পাসওয়ার্ড পরিবর্তন করুন
+                  </p>
                 </div>
               </div>
               <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-1 transition-transform" />
@@ -819,14 +893,16 @@ export default function AccountPage() {
               className="p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-[#C8102E] shadow-xs hover:shadow-md transition flex items-center justify-between group"
             >
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-rose-50 text-[#C8102E] flex items-center justify-center shrink-0 group-hover:bg-[#C8102E] group-hover:text-white transition">
+                <div className="w-10 h-10 rounded-xl bg-rose-50 text-[#C8102E] flex items-center justify-center shrink-0 group-hover:bg-[#0d6efd] group-hover:text-white transition">
                   <FaFilePdf className="w-4 h-4" />
                 </div>
                 <div>
                   <p className="text-xs sm:text-sm font-black text-slate-800 group-hover:text-[#C8102E] transition">
                     সংগৃহীত শিট ও নোট
                   </p>
-                  <p className="text-[10px] text-slate-500">ক্রয়কৃত শিট ডাউনলোড</p>
+                  <p className="text-[10px] text-slate-500">
+                    ক্রয়কৃত শিট ডাউনলোড
+                  </p>
                 </div>
               </div>
               <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-1 transition-transform" />
@@ -844,18 +920,16 @@ export default function AccountPage() {
                   <p className="text-xs sm:text-sm font-black text-slate-800 group-hover:text-amber-700 transition">
                     কুইজ লিডারবোর্ড
                   </p>
-                  <p className="text-[10px] text-slate-500">মেধাতালিকা ও র‍্যাঙ্কিং</p>
+                  <p className="text-[10px] text-slate-500">
+                    মেধাতালিকা ও র‍্যাঙ্কিং
+                  </p>
                 </div>
               </div>
               <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-1 transition-transform" />
             </Link>
-
           </div>
-
         </main>
-
       </div>
-
     </div>
   );
 }

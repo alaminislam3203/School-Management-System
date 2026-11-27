@@ -175,7 +175,7 @@ export default function ContactUsPage() {
                 rel="noopener noreferrer"
                 className="group relative bg-white rounded-2xl p-6 sm:p-7 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
               >
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5 text-white bg-[#0F2C59] group-hover:scale-105 group-hover:bg-[#C8102E] transition-all duration-300 shadow-md">
+                <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5 text-white bg-[#0F2C59] group-hover:scale-105 group-hover:bg-[#0d6efd] transition-all duration-300 shadow-md">
                   <IconComponent size={20} />
                 </div>
                 <div>

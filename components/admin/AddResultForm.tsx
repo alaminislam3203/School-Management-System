@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from "react";
 import {
   FaUserGraduate,
   FaAward,
@@ -21,13 +21,13 @@ import {
   FaXmark,
   FaStar,
   FaTriangleExclamation,
-} from 'react-icons/fa6';
-import { DEFAULT_NCTB_SUBJECTS, NctbSubjectItem } from '@/lib/nctbSubjects';
+} from "react-icons/fa6";
+import { DEFAULT_NCTB_SUBJECTS, NctbSubjectItem } from "@/lib/nctbSubjects";
 import {
   SubjectMarkEntry,
   calculateSubjectGradeAndGpa,
   calculateOverallResult,
-} from '@/lib/gradingUtils';
+} from "@/lib/gradingUtils";
 
 export interface ResultFormData {
   examTitle: string;
@@ -48,28 +48,40 @@ interface AddResultFormProps {
 }
 
 const EXAM_PRESETS = [
-  '১ম সাময়িক মূল্যায়ন পরীক্ষা ২০২৬',
-  'অর্ধ-বার্ষিক পরীক্ষা ২০২৬',
-  'মাসিক মডেল টেস্ট ২০২৬',
-  'নির্বাচনী পরীক্ষা (Test Exam)',
-  'বার্ষিক মূল্যায়ন পরীক্ষা ২০২৬',
+  "১ম সাময়িক মূল্যায়ন পরীক্ষা ২০২৬",
+  "অর্ধ-বার্ষিক পরীক্ষা ২০২৬",
+  "মাসিক মডেল টেস্ট ২০২৬",
+  "নির্বাচনী পরীক্ষা (Test Exam)",
+  "বার্ষিক মূল্যায়ন পরীক্ষা ২০২৬",
 ];
 
 const GROUP_OPTIONS = [
-  { id: 'সকল বিভাগ', label: 'সকল বিভাগ (Common)' },
-  { id: 'বিজ্ঞান', label: 'বিজ্ঞান বিভাগ (Science)' },
-  { id: 'ব্যবসায় শিক্ষা', label: 'ব্যবসায় শিক্ষা (Business)' },
-  { id: 'মানবিক', label: 'মানবিক বিভাগ (Humanities)' },
+  { id: "সকল বিভাগ", label: "সকল বিভাগ (Common)" },
+  { id: "বিজ্ঞান", label: "বিজ্ঞান বিভাগ (Science)" },
+  { id: "ব্যবসায় শিক্ষা", label: "ব্যবসায় শিক্ষা (Business)" },
+  { id: "মানবিক", label: "মানবিক বিভাগ (Humanities)" },
 ];
 
-export default function AddResultForm({ formData, onChange, onSubmit }: AddResultFormProps) {
+export default function AddResultForm({
+  formData,
+  onChange,
+  onSubmit,
+}: AddResultFormProps) {
   // Main Configuration States
-  const [examTitle, setExamTitle] = useState<string>(formData?.examTitle || EXAM_PRESETS[0]);
-  const [classGrade, setClassGrade] = useState<number>(formData?.classGrade || 7);
-  const [group, setGroup] = useState<string>('সকল বিভাগ');
-  const [rollNumber, setRollNumber] = useState<string>(formData?.rollNumber || '1');
-  const [studentName, setStudentName] = useState<string>(formData?.studentName || '');
-  const [religion, setReligion] = useState<'ইসলাম' | 'হিন্দু'>('ইসলাম');
+  const [examTitle, setExamTitle] = useState<string>(
+    formData?.examTitle || EXAM_PRESETS[0],
+  );
+  const [classGrade, setClassGrade] = useState<number>(
+    formData?.classGrade || 7,
+  );
+  const [group, setGroup] = useState<string>("সকল বিভাগ");
+  const [rollNumber, setRollNumber] = useState<string>(
+    formData?.rollNumber || "1",
+  );
+  const [studentName, setStudentName] = useState<string>(
+    formData?.studentName || "",
+  );
+  const [religion, setReligion] = useState<"ইসলাম" | "হিন্দু">("ইসলাম");
   const [editingResultId, setEditingResultId] = useState<string | null>(null);
   const [sendResultSms, setSendResultSms] = useState<boolean>(true);
 
@@ -86,7 +98,7 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
       religion?: string;
     }>
   >([]);
-  const [studentSearchQuery, setStudentSearchQuery] = useState<string>('');
+  const [studentSearchQuery, setStudentSearchQuery] = useState<string>("");
 
   // Filter students based on search query (by roll or name)
   const filteredClassStudents = useMemo(() => {
@@ -95,7 +107,7 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
     return classStudents.filter(
       (std) =>
         std.name.toLowerCase().includes(q) ||
-        String(std.rollNumber).includes(q)
+        String(std.rollNumber).includes(q),
     );
   }, [classStudents, studentSearchQuery]);
 
@@ -106,13 +118,19 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
   const [existingResults, setExistingResults] = useState<any[]>([]);
   const [loadingResults, setLoadingResults] = useState<boolean>(false);
   const [saving, setSaving] = useState<boolean>(false);
-  const [msg, setMsg] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
+  const [msg, setMsg] = useState<{
+    text: string;
+    type: "success" | "error";
+  } | null>(null);
 
   // Load students for the selected class
   useEffect(() => {
     const loadClassStudents = async () => {
       try {
-        const res = await fetch(`/api/admin/students?classGrade=${classGrade}`, { cache: 'no-store' });
+        const res = await fetch(
+          `/api/admin/students?classGrade=${classGrade}`,
+          { cache: "no-store" },
+        );
         const data = await res.json();
         if (data.students && Array.isArray(data.students)) {
           setClassStudents(data.students);
@@ -131,7 +149,10 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
   const loadExistingResults = async () => {
     setLoadingResults(true);
     try {
-      const res = await fetch(`/api/results?classGrade=${classGrade}&all=true`, { cache: 'no-store' });
+      const res = await fetch(
+        `/api/results?classGrade=${classGrade}&all=true`,
+        { cache: "no-store" },
+      );
       const data = await res.json();
       if (data.results && Array.isArray(data.results)) {
         setExistingResults(data.results);
@@ -152,7 +173,7 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
     const availableNctb = DEFAULT_NCTB_SUBJECTS.filter((s) => {
       if (s.classGrade !== classGrade) return false;
       if (classGrade >= 9) {
-        if (s.group !== 'সকল বিভাগ' && s.group !== group) return false;
+        if (s.group !== "সকল বিভাগ" && s.group !== group) return false;
       }
       if (s.religion) {
         return s.religion === religion;
@@ -171,7 +192,9 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
         obtained: initialObtained,
         grade,
         gpa,
-        isOptional: sub.subjectName.includes('উচ্চতর গণিত') || sub.subjectName.includes('কৃষি শিক্ষা'),
+        isOptional:
+          sub.subjectName.includes("উচ্চতর গণিত") ||
+          sub.subjectName.includes("কৃষি শিক্ষা"),
       };
     });
 
@@ -181,27 +204,44 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
   // Match student name and religion on roll number change
   const handleRollChange = (rollVal: string) => {
     setRollNumber(rollVal);
-    const matched = classStudents.find((s) => String(s.rollNumber) === rollVal.trim());
+    const matched = classStudents.find(
+      (s) => String(s.rollNumber) === rollVal.trim(),
+    );
     if (matched) {
       setStudentName(matched.name);
       if (matched.religion) {
-        setReligion(matched.religion === 'হিন্দু' ? 'হিন্দু' : 'ইসলাম');
+        setReligion(matched.religion === "হিন্দু" ? "হিন্দু" : "ইসলাম");
       }
     }
   };
 
   // Handle CQ (সৃজনশীল) mark change
   const handleCqChange = (index: number, val: string) => {
-    const numericCq = val === '' ? undefined : Math.max(0, parseFloat(val) || 0);
+    const numericCq =
+      val === "" ? undefined : Math.max(0, parseFloat(val) || 0);
     setSubjectRows((prev) => {
       const updated = [...prev];
       const target = updated[index];
-      const isBangla2nd = target.subject.includes('বাংলা ২য় পত্র');
-      const maxCq = target.fullMarks === 100 ? 70 : target.fullMarks === 50 ? (isBangla2nd ? 30 : 25) : target.fullMarks;
-      const cappedCq = numericCq !== undefined ? Math.min(maxCq, numericCq) : undefined;
+      const isBangla2nd = target.subject.includes("বাংলা ২য় পত্র");
+      const maxCq =
+        target.fullMarks === 100
+          ? 70
+          : target.fullMarks === 50
+            ? isBangla2nd
+              ? 30
+              : 25
+            : target.fullMarks;
+      const cappedCq =
+        numericCq !== undefined ? Math.min(maxCq, numericCq) : undefined;
       const mcqVal = target.mcq || 0;
-      const totalObtained = Math.min(target.fullMarks, (cappedCq || 0) + mcqVal);
-      const { grade, gpa } = calculateSubjectGradeAndGpa(totalObtained, target.fullMarks);
+      const totalObtained = Math.min(
+        target.fullMarks,
+        (cappedCq || 0) + mcqVal,
+      );
+      const { grade, gpa } = calculateSubjectGradeAndGpa(
+        totalObtained,
+        target.fullMarks,
+      );
       updated[index] = {
         ...target,
         cq: cappedCq,
@@ -215,16 +255,31 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
 
   // Handle MCQ (নৈর্ব্যক্তিক) mark change
   const handleMcqChange = (index: number, val: string) => {
-    const numericMcq = val === '' ? undefined : Math.max(0, parseFloat(val) || 0);
+    const numericMcq =
+      val === "" ? undefined : Math.max(0, parseFloat(val) || 0);
     setSubjectRows((prev) => {
       const updated = [...prev];
       const target = updated[index];
-      const isBangla2nd = target.subject.includes('বাংলা ২য় পত্র');
-      const maxMcq = target.fullMarks === 100 ? 30 : target.fullMarks === 50 ? (isBangla2nd ? 20 : 25) : Math.round(target.fullMarks * 0.3);
-      const cappedMcq = numericMcq !== undefined ? Math.min(maxMcq, numericMcq) : undefined;
+      const isBangla2nd = target.subject.includes("বাংলা ২য় পত্র");
+      const maxMcq =
+        target.fullMarks === 100
+          ? 30
+          : target.fullMarks === 50
+            ? isBangla2nd
+              ? 20
+              : 25
+            : Math.round(target.fullMarks * 0.3);
+      const cappedMcq =
+        numericMcq !== undefined ? Math.min(maxMcq, numericMcq) : undefined;
       const cqVal = target.cq || 0;
-      const totalObtained = Math.min(target.fullMarks, cqVal + (cappedMcq || 0));
-      const { grade, gpa } = calculateSubjectGradeAndGpa(totalObtained, target.fullMarks);
+      const totalObtained = Math.min(
+        target.fullMarks,
+        cqVal + (cappedMcq || 0),
+      );
+      const { grade, gpa } = calculateSubjectGradeAndGpa(
+        totalObtained,
+        target.fullMarks,
+      );
       updated[index] = {
         ...target,
         mcq: cappedMcq,
@@ -243,7 +298,10 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
       const updated = [...prev];
       const target = updated[index];
       const cappedVal = Math.min(target.fullMarks, numericVal);
-      const { grade, gpa } = calculateSubjectGradeAndGpa(cappedVal, target.fullMarks);
+      const { grade, gpa } = calculateSubjectGradeAndGpa(
+        cappedVal,
+        target.fullMarks,
+      );
       updated[index] = {
         ...target,
         obtained: cappedVal,
@@ -274,12 +332,23 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
         subjectMarks: JSON.stringify(subjectRows),
       });
     }
-  }, [summary, examTitle, classGrade, rollNumber, studentName, subjectRows, onChange]);
+  }, [
+    summary,
+    examTitle,
+    classGrade,
+    rollNumber,
+    studentName,
+    subjectRows,
+    onChange,
+  ]);
 
   // Save Result to Database / API
   const handleSaveResult = async (advanceNextRoll: boolean = false) => {
     if (!examTitle.trim() || !rollNumber.trim() || !studentName.trim()) {
-      setMsg({ text: 'পরীক্ষার নাম, রোল নম্বর এবং শিক্ষার্থীর নাম আবশ্যক', type: 'error' });
+      setMsg({
+        text: "পরীক্ষার নাম, রোল নম্বর এবং শিক্ষার্থীর নাম আবশ্যক",
+        type: "error",
+      });
       return;
     }
 
@@ -301,20 +370,20 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
     };
 
     try {
-      const res = await fetch('/api/results', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      const res = await fetch("/api/results", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
 
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || 'ফলাফল সংরক্ষণ ব্যর্থ হয়েছে');
+        throw new Error(data.error || "ফলাফল সংরক্ষণ ব্যর্থ হয়েছে");
       }
 
       setMsg({
         text: `রোল ${rollNumber} (${studentName})-এর ফলাফল সফলভাবে সংরক্ষণ করা হয়েছে! GPA: ${summary.gpa.toFixed(2)} (${summary.grade})`,
-        type: 'success',
+        type: "success",
       });
 
       setEditingResultId(null);
@@ -324,19 +393,21 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
         // Increment roll number for next entry
         const nextRoll = parseInt(rollNumber) + 1;
         setRollNumber(String(nextRoll));
-        const nextMatched = classStudents.find((s) => s.rollNumber === nextRoll);
-        setStudentName(nextMatched ? nextMatched.name : '');
+        const nextMatched = classStudents.find(
+          (s) => s.rollNumber === nextRoll,
+        );
+        setStudentName(nextMatched ? nextMatched.name : "");
 
         // Reset obtained marks for next student
         setSubjectRows((prev) =>
           prev.map((r) => {
             const { grade, gpa } = calculateSubjectGradeAndGpa(0, r.fullMarks);
             return { ...r, obtained: 0, grade, gpa };
-          })
+          }),
         );
       }
     } catch (err: any) {
-      setMsg({ text: err.message || 'সমস্যা হয়েছে', type: 'error' });
+      setMsg({ text: err.message || "সমস্যা হয়েছে", type: "error" });
     } finally {
       setSaving(false);
     }
@@ -351,38 +422,50 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
     setStudentName(resItem.studentName);
 
     try {
-      const parsedSubs: SubjectMarkEntry[] = typeof resItem.subjectMarks === 'string'
-        ? JSON.parse(resItem.subjectMarks)
-        : resItem.subjectMarks;
+      const parsedSubs: SubjectMarkEntry[] =
+        typeof resItem.subjectMarks === "string"
+          ? JSON.parse(resItem.subjectMarks)
+          : resItem.subjectMarks;
       if (Array.isArray(parsedSubs) && parsedSubs.length > 0) {
         setSubjectRows(parsedSubs);
       }
     } catch {}
 
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    setMsg({ text: `রোল ${resItem.rollNumber} (${resItem.studentName})-এর ফলাফল সম্পাদনা করা হচ্ছে...`, type: 'success' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setMsg({
+      text: `রোল ${resItem.rollNumber} (${resItem.studentName})-এর ফলাফল সম্পাদনা করা হচ্ছে...`,
+      type: "success",
+    });
   };
 
   // Delete result
   const handleDeleteClick = async (id: string, name: string, roll: number) => {
-    if (!confirm(`আপনি কি নিশ্চিত যে রোল ${roll} (${name})-এর ফলাফল মুছে ফেলতে চান?`)) {
+    if (
+      !confirm(
+        `আপনি কি নিশ্চিত যে রোল ${roll} (${name})-এর ফলাফল মুছে ফেলতে চান?`,
+      )
+    ) {
       return;
     }
 
     try {
-      const res = await fetch(`/api/results?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
+      const res = await fetch(`/api/results?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'মুছে ফেলা সম্ভব হয়নি');
-      setMsg({ text: `রোল ${roll}-এর ফলাফল মুছে ফেলা হয়েছে`, type: 'success' });
+      if (!res.ok) throw new Error(data.error || "মুছে ফেলা সম্ভব হয়নি");
+      setMsg({ text: `রোল ${roll}-এর ফলাফল মুছে ফেলা হয়েছে`, type: "success" });
       await loadExistingResults();
     } catch (err: any) {
-      setMsg({ text: err.message || 'মুছতে সমস্যা হয়েছে', type: 'error' });
+      setMsg({ text: err.message || "মুছতে সমস্যা হয়েছে", type: "error" });
     }
   };
 
   return (
-    <div suppressHydrationWarning className="space-y-6 sm:space-y-8 max-w-4xl mx-auto">
-      
+    <div
+      suppressHydrationWarning
+      className="space-y-6 sm:space-y-8 max-w-4xl mx-auto"
+    >
       {/* ─────────────────────────────────────────────────────────────
           1. HEADER BANNER
       ───────────────────────────────────────────────────────────── */}
@@ -396,7 +479,8 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
             শিক্ষার্থীর বিষয়ভিত্তিক ফলাফল ও মার্কশিট এন্ট্রি
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl">
-            শ্রেণি অনুযায়ী স্বয়ংক্রিয় NCTB বিষয় লোড, প্রাপ্ত নম্বর ইনপুট এবং স্বয়ংক্রিয় GPA ও লেটার গ্রেড ক্যালকুলেশন।
+            শ্রেণি অনুযায়ী স্বয়ংক্রিয় NCTB বিষয় লোড, প্রাপ্ত নম্বর ইনপুট এবং
+            স্বয়ংক্রিয় GPA ও লেটার গ্রেড ক্যালকুলেশন।
           </p>
         </div>
 
@@ -414,20 +498,23 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
       {msg && (
         <div
           className={`p-4 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-between shadow-xs transition animate-in fade-in duration-200 ${
-            msg.type === 'success'
-              ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-              : 'bg-rose-50 text-rose-800 border border-rose-200'
+            msg.type === "success"
+              ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+              : "bg-rose-50 text-rose-800 border border-rose-200"
           }`}
         >
           <div className="flex items-center gap-2">
-            {msg.type === 'success' ? (
+            {msg.type === "success" ? (
               <FaCircleCheck className="text-emerald-600 shrink-0 w-4 h-4" />
             ) : (
               <FaCircleExclamation className="text-rose-600 shrink-0 w-4 h-4" />
             )}
             <span>{msg.text}</span>
           </div>
-          <button onClick={() => setMsg(null)} className="text-xs opacity-70 hover:opacity-100 p-0.5">
+          <button
+            onClick={() => setMsg(null)}
+            className="text-xs opacity-70 hover:opacity-100 p-0.5"
+          >
             <FaXmark className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -437,7 +524,6 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
           2. EXAM & STUDENT CONFIGURATION CARD
       ───────────────────────────────────────────────────────────── */}
       <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-slate-200/90 shadow-sm space-y-5">
-        
         <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
           <h3 className="text-base font-black text-slate-800 flex items-center gap-2">
             <FaLayerGroup className="text-[#C8102E]" />
@@ -466,7 +552,9 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
 
           {/* Quick Preset Buttons */}
           <div className="flex items-center gap-1.5 flex-wrap pt-1">
-            <span className="text-[10px] text-slate-400 font-bold">কুইক সিলেক্ট:</span>
+            <span className="text-[10px] text-slate-400 font-bold">
+              কুইক সিলেক্ট:
+            </span>
             {EXAM_PRESETS.map((preset) => (
               <button
                 key={preset}
@@ -474,8 +562,8 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
                 onClick={() => setExamTitle(preset)}
                 className={`text-[10px] sm:text-[11px] px-2.5 py-0.5 rounded-lg font-semibold transition border ${
                   examTitle === preset
-                    ? 'bg-[#C8102E] text-white border-[#C8102E]'
-                    : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border-slate-200'
+                    ? "bg-[#0d6efd] text-white border-[#C8102E]"
+                    : "bg-slate-50 text-slate-600 hover:bg-slate-100 border-slate-200"
                 }`}
               >
                 {preset}
@@ -486,10 +574,11 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
 
         {/* Class, Group, Religion, Roll, and Name Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-          
           {/* Class Grade */}
           <div className="space-y-1">
-            <label className="block text-xs font-bold text-slate-700">শ্রেণি</label>
+            <label className="block text-xs font-bold text-slate-700">
+              শ্রেণি
+            </label>
             <select
               value={classGrade}
               onChange={(e) => {
@@ -513,7 +602,12 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
           {/* Group (Only for Class 9 and 10) */}
           <div className="space-y-1">
             <label className="block text-xs font-bold text-slate-700">
-              বিভাগ / গ্রুপ {classGrade < 9 && <span className="text-slate-400 font-normal">(প্রযোজ্য নয়)</span>}
+              বিভাগ / গ্রুপ{" "}
+              {classGrade < 9 && (
+                <span className="text-slate-400 font-normal">
+                  (প্রযোজ্য নয়)
+                </span>
+              )}
             </label>
             <select
               disabled={classGrade < 9}
@@ -536,7 +630,9 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
             </label>
             <select
               value={religion}
-              onChange={(e) => setReligion(e.target.value as 'ইসলাম' | 'হিন্দু')}
+              onChange={(e) =>
+                setReligion(e.target.value as "ইসলাম" | "হিন্দু")
+              }
               className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold bg-white focus:border-[#C8102E] focus:outline-none text-slate-800"
             >
               <option value="ইসলাম">ইসলাম</option>
@@ -573,7 +669,6 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
               className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold focus:border-[#C8102E] focus:outline-none"
             />
           </div>
-
         </div>
 
         {/* Quick Student Selection & Search from Class Roster */}
@@ -582,7 +677,10 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <span className="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
                 <FaUserGraduate className="text-[#C8102E]" />
-                <span>শ্রেণি {classGrade}-এর শিক্ষার্থী তালিকা থেকে সার্চ বা দ্রুত নির্বাচন:</span>
+                <span>
+                  শ্রেণি {classGrade}-এর শিক্ষার্থী তালিকা থেকে সার্চ বা দ্রুত
+                  নির্বাচন:
+                </span>
                 <span className="text-[10px] bg-slate-200 text-slate-700 font-extrabold px-2 py-0.5 rounded-full">
                   মোট {classStudents.length} জন
                 </span>
@@ -603,7 +701,7 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
                 {studentSearchQuery && (
                   <button
                     type="button"
-                    onClick={() => setStudentSearchQuery('')}
+                    onClick={() => setStudentSearchQuery("")}
                     className="absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-600"
                     title="সার্চ মুছুন"
                   >
@@ -617,7 +715,8 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
             {filteredClassStudents.length > 0 ? (
               <div className="flex items-center gap-1.5 flex-wrap max-h-32 overflow-y-auto pt-1 pr-1">
                 {filteredClassStudents.map((std) => {
-                  const isSelected = String(rollNumber) === String(std.rollNumber);
+                  const isSelected =
+                    String(rollNumber) === String(std.rollNumber);
                   return (
                     <button
                       key={std.id}
@@ -628,8 +727,8 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
                       }}
                       className={`text-[11px] px-2.5 py-1 rounded-lg font-bold transition border flex items-center gap-1.5 ${
                         isSelected
-                          ? 'bg-[#C8102E] text-white border-[#C8102E] shadow-xs'
-                          : 'bg-white text-slate-700 hover:bg-red-50 hover:border-red-200 border-slate-200'
+                          ? "bg-[#0d6efd] text-white border-[#C8102E] shadow-xs"
+                          : "bg-white text-slate-700 hover:bg-red-50 hover:border-red-200 border-slate-200"
                       }`}
                     >
                       <span className="font-mono">রোল {std.rollNumber}:</span>
@@ -647,23 +746,26 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
             ) : (
               <div className="py-2.5 px-3 bg-white rounded-xl border border-dashed border-slate-200 text-center">
                 <p className="text-xs text-slate-500 font-semibold">
-                  &ldquo;<span className="text-rose-600 font-bold">{studentSearchQuery}</span>&rdquo; দিয়ে কোনো শিক্ষার্থী খুঁজে পাওয়া যায়নি।
+                  &ldquo;
+                  <span className="text-rose-600 font-bold">
+                    {studentSearchQuery}
+                  </span>
+                  &rdquo; দিয়ে কোনো শিক্ষার্থী খুঁজে পাওয়া যায়নি।
                 </p>
                 <p className="text-[10px] text-slate-400 mt-0.5">
-                  আপনি উপরের বক্সে সরাসরি যেকোনো নাম ও রোল লিখে রেজাল্ট যোগ করতে পারবেন।
+                  আপনি উপরের বক্সে সরাসরি যেকোনো নাম ও রোল লিখে রেজাল্ট যোগ করতে
+                  পারবেন।
                 </p>
               </div>
             )}
           </div>
         )}
-
       </div>
 
       {/* ─────────────────────────────────────────────────────────────
           3. DYNAMIC NCTB SUBJECT-BY-SUBJECT MARKS INPUT TABLE
       ───────────────────────────────────────────────────────────── */}
       <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden space-y-4 p-5 sm:p-7">
-        
         <div className="border-b border-slate-100 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h3 className="text-base font-black text-slate-800 flex items-center gap-2">
@@ -671,7 +773,8 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
               <span>ধাপ ২: NCTB বিষয়ভিত্তিক প্রাপ্ত নম্বর ইনপুট</span>
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
-              প্রতিটি বিষয়ের নম্বর লিখলে পাশে স্বয়ংক্রিয়ভাবে লেটার গ্রেড ও জিপিএ হিসাব হবে।
+              প্রতিটি বিষয়ের নম্বর লিখলে পাশে স্বয়ংক্রিয়ভাবে লেটার গ্রেড ও জিপিএ
+              হিসাব হবে।
             </p>
           </div>
 
@@ -706,7 +809,7 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
                   </>
                 )}
                 <th className="py-3 px-2 text-center w-28 bg-emerald-50/70 text-emerald-950 font-black">
-                  {classGrade === 5 ? 'প্রাপ্ত নম্বর' : 'মোট প্রাপ্ত'}
+                  {classGrade === 5 ? "প্রাপ্ত নম্বর" : "মোট প্রাপ্ত"}
                 </th>
                 <th className="py-3 px-2.5 text-center w-20">গ্রেড</th>
                 <th className="py-3 px-2.5 text-center w-20">জিপিএ</th>
@@ -714,18 +817,35 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
             </thead>
             <tbody className="divide-y divide-slate-100">
               {subjectRows.map((row, idx) => {
-                const isFailed = row.obtained > 0 && row.grade === 'F';
+                const isFailed = row.obtained > 0 && row.grade === "F";
                 const isClass5 = classGrade === 5;
-                const isEnglish = row.subject.toLowerCase().includes('english') || row.subject.toLowerCase().includes('ইংরেজি');
+                const isEnglish =
+                  row.subject.toLowerCase().includes("english") ||
+                  row.subject.toLowerCase().includes("ইংরেজি");
                 const noCqMcq = isClass5 || isEnglish;
-                const isBangla2nd50 = row.subject.includes('বাংলা') && row.fullMarks === 50;
-                const maxCq = row.fullMarks === 100 ? 70 : isBangla2nd50 ? 30 : row.fullMarks === 50 ? 25 : row.fullMarks;
-                const maxMcq = row.fullMarks === 100 ? 30 : isBangla2nd50 ? 20 : row.fullMarks === 50 ? 25 : Math.round(row.fullMarks * 0.3);
+                const isBangla2nd50 =
+                  row.subject.includes("বাংলা") && row.fullMarks === 50;
+                const maxCq =
+                  row.fullMarks === 100
+                    ? 70
+                    : isBangla2nd50
+                      ? 30
+                      : row.fullMarks === 50
+                        ? 25
+                        : row.fullMarks;
+                const maxMcq =
+                  row.fullMarks === 100
+                    ? 30
+                    : isBangla2nd50
+                      ? 20
+                      : row.fullMarks === 50
+                        ? 25
+                        : Math.round(row.fullMarks * 0.3);
 
                 return (
                   <tr
                     key={row.code || idx}
-                    className={`hover:bg-slate-50/70 transition ${isFailed ? 'bg-rose-50/40' : ''}`}
+                    className={`hover:bg-slate-50/70 transition ${isFailed ? "bg-rose-50/40" : ""}`}
                   >
                     {/* Subject Code */}
                     <td className="py-2.5 px-3 text-center font-mono font-bold text-slate-500">
@@ -754,15 +874,26 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
                       <>
                         <td className="py-2 px-2 text-center">
                           {noCqMcq ? (
-                            <span className="text-slate-400 font-bold text-xs" title="ইংরেজি বিষয়ের ক্ষেত্রে পৃথক CQ/MCQ প্রযোজ্য নয়">—</span>
+                            <span
+                              className="text-slate-400 font-bold text-xs"
+                              title="ইংরেজি বিষয়ের ক্ষেত্রে পৃথক CQ/MCQ প্রযোজ্য নয়"
+                            >
+                              —
+                            </span>
                           ) : (
                             <div className="relative inline-block w-20">
                               <input
                                 type="number"
                                 min="0"
                                 max={maxCq}
-                                value={row.cq === undefined || row.cq === 0 ? '' : row.cq}
-                                onChange={(e) => handleCqChange(idx, e.target.value)}
+                                value={
+                                  row.cq === undefined || row.cq === 0
+                                    ? ""
+                                    : row.cq
+                                }
+                                onChange={(e) =>
+                                  handleCqChange(idx, e.target.value)
+                                }
                                 placeholder={`max ${maxCq}`}
                                 className="w-full px-2 py-1.5 rounded-lg border border-amber-300 bg-amber-50/40 text-slate-900 text-center font-black text-xs focus:outline-none focus:ring-2 focus:ring-amber-400"
                               />
@@ -772,15 +903,26 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
 
                         <td className="py-2 px-2 text-center">
                           {noCqMcq ? (
-                            <span className="text-slate-400 font-bold text-xs" title="ইংরেজি বিষয়ের ক্ষেত্রে পৃথক CQ/MCQ প্রযোজ্য নয়">—</span>
+                            <span
+                              className="text-slate-400 font-bold text-xs"
+                              title="ইংরেজি বিষয়ের ক্ষেত্রে পৃথক CQ/MCQ প্রযোজ্য নয়"
+                            >
+                              —
+                            </span>
                           ) : (
                             <div className="relative inline-block w-20">
                               <input
                                 type="number"
                                 min="0"
                                 max={maxMcq}
-                                value={row.mcq === undefined || row.mcq === 0 ? '' : row.mcq}
-                                onChange={(e) => handleMcqChange(idx, e.target.value)}
+                                value={
+                                  row.mcq === undefined || row.mcq === 0
+                                    ? ""
+                                    : row.mcq
+                                }
+                                onChange={(e) =>
+                                  handleMcqChange(idx, e.target.value)
+                                }
                                 placeholder={`max ${maxMcq}`}
                                 className="w-full px-2 py-1.5 rounded-lg border border-blue-300 bg-blue-50/40 text-slate-900 text-center font-black text-xs focus:outline-none focus:ring-2 focus:ring-blue-400"
                               />
@@ -797,13 +939,15 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
                           type="number"
                           min="0"
                           max={row.fullMarks}
-                          value={row.obtained === 0 ? '' : row.obtained}
-                          onChange={(e) => handleSubjectMarkChange(idx, e.target.value)}
+                          value={row.obtained === 0 ? "" : row.obtained}
+                          onChange={(e) =>
+                            handleSubjectMarkChange(idx, e.target.value)
+                          }
                           placeholder="0"
                           className={`w-full px-2 py-1.5 rounded-lg border text-center font-black text-xs transition focus:outline-none ${
-                            row.obtained > 0 && row.grade === 'F'
-                              ? 'border-rose-400 bg-rose-50 text-rose-700 focus:ring-2 focus:ring-rose-200'
-                              : 'border-slate-300 bg-white text-slate-900 focus:border-[#C8102E] focus:ring-2 focus:ring-[#C8102E]/20'
+                            row.obtained > 0 && row.grade === "F"
+                              ? "border-rose-400 bg-rose-50 text-rose-700 focus:ring-2 focus:ring-rose-200"
+                              : "border-slate-300 bg-white text-slate-900 focus:border-[#C8102E] focus:ring-2 focus:ring-[#C8102E]/20"
                           }`}
                         />
                       </div>
@@ -813,19 +957,19 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
                     <td className="py-2.5 px-2.5 text-center">
                       <span
                         className={`inline-block px-2.5 py-0.5 rounded-md font-black text-xs ${
-                          row.grade === 'A+'
-                            ? 'bg-emerald-100 text-emerald-800'
-                            : row.grade === 'A'
-                            ? 'bg-emerald-50 text-emerald-700'
-                            : row.grade === 'A-'
-                            ? 'bg-blue-50 text-blue-700'
-                            : row.grade === 'B'
-                            ? 'bg-amber-50 text-amber-800'
-                            : row.grade === 'C'
-                            ? 'bg-orange-50 text-orange-800'
-                            : row.grade === 'D'
-                            ? 'bg-purple-50 text-purple-800'
-                            : 'bg-rose-100 text-rose-800'
+                          row.grade === "A+"
+                            ? "bg-emerald-100 text-emerald-800"
+                            : row.grade === "A"
+                              ? "bg-emerald-50 text-emerald-700"
+                              : row.grade === "A-"
+                                ? "bg-blue-50 text-blue-700"
+                                : row.grade === "B"
+                                  ? "bg-amber-50 text-amber-800"
+                                  : row.grade === "C"
+                                    ? "bg-orange-50 text-orange-800"
+                                    : row.grade === "D"
+                                      ? "bg-purple-50 text-purple-800"
+                                      : "bg-rose-100 text-rose-800"
                         }`}
                       >
                         {row.grade}
@@ -849,70 +993,90 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
         <div
           style={{
             background: summary.hasFailedSubject
-              ? 'linear-gradient(135deg, #FFF1F2 0%, #FFE4E6 100%)'
-              : 'linear-gradient(135deg, #071426 0%, #0A1E3C 60%, #1A0A16 100%)',
+              ? "linear-gradient(135deg, #FFF1F2 0%, #FFE4E6 100%)"
+              : "linear-gradient(135deg, #071426 0%, #0A1E3C 60%, #1A0A16 100%)",
           }}
           className={`rounded-2xl p-4 sm:p-5 border transition-all duration-300 shadow-md ${
             summary.hasFailedSubject
-              ? 'border-rose-300 text-rose-950'
-              : 'border-[#C8102E] text-white'
+              ? "border-rose-300 text-rose-950"
+              : "border-[#C8102E] text-white"
           }`}
         >
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <FaCalculator className={summary.hasFailedSubject ? 'text-rose-600' : 'text-amber-400'} />
+                <FaCalculator
+                  className={
+                    summary.hasFailedSubject
+                      ? "text-rose-600"
+                      : "text-amber-400"
+                  }
+                />
                 <h4 className="text-sm font-black uppercase tracking-wider">
-                  {summary.hasFailedSubject ? 'ফলাফল অবস্থা: অনুত্তীর্ণ (Failed)' : 'স্বয়ংক্রিয় সার্বিক ফলাফল সামারি'}
+                  {summary.hasFailedSubject
+                    ? "ফলাফল অবস্থা: অনুত্তীর্ণ (Failed)"
+                    : "স্বয়ংক্রিয় সার্বিক ফলাফল সামারি"}
                 </h4>
               </div>
 
               {summary.hasFailedSubject ? (
                 <p className="text-xs text-rose-700 font-semibold flex items-center gap-1.5">
                   <FaTriangleExclamation className="w-3.5 h-3.5 text-rose-600 shrink-0" />
-                  <span>{summary.failedCount}টি আবশ্যিক বিষয়ে ৩৩ নম্বরের নিচে পাওয়ার কারণে ওভারঅল গ্রেড F (০.০০) নির্ধারিত হয়েছে।</span>
+                  <span>
+                    {summary.failedCount}টি আবশ্যিক বিষয়ে ৩৩ নম্বরের নিচে পাওয়ার
+                    কারণে ওভারঅল গ্রেড F (০.০০) নির্ধারিত হয়েছে।
+                  </span>
                 </p>
               ) : (
                 <p className="text-xs text-blue-200">
-                  বাংলাদেশ শিক্ষা বোর্ডের নিয়মানুযায়ী জিপিএ ও লেটার গ্রেড নির্ধারিত হয়েছে।
+                  বাংলাদেশ শিক্ষা বোর্ডের নিয়মানুযায়ী জিপিএ ও লেটার গ্রেড
+                  নির্ধারিত হয়েছে।
                 </p>
               )}
             </div>
 
             {/* 4 Stats Chips */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full sm:w-auto">
-              
               <div className="bg-white/10 backdrop-blur-md px-3 py-2 rounded-xl text-center border border-white/15">
-                <span className="text-[10px] uppercase font-bold opacity-75 block">মোট নম্বর</span>
+                <span className="text-[10px] uppercase font-bold opacity-75 block">
+                  মোট নম্বর
+                </span>
                 <span className="text-sm sm:text-base font-black">
                   {summary.totalObtainedMarks} / {summary.totalFullMarks}
                 </span>
               </div>
 
               <div className="bg-white/10 backdrop-blur-md px-3 py-2 rounded-xl text-center border border-white/15">
-                <span className="text-[10px] uppercase font-bold opacity-75 block">শতকরা</span>
+                <span className="text-[10px] uppercase font-bold opacity-75 block">
+                  শতকরা
+                </span>
                 <span className="text-sm sm:text-base font-black">
                   {summary.percentage}%
                 </span>
               </div>
 
               <div className="bg-white/10 backdrop-blur-md px-3 py-2 rounded-xl text-center border border-white/15">
-                <span className="text-[10px] uppercase font-bold opacity-75 block">গ্রেড</span>
-                <span className={`text-sm sm:text-base font-black ${summary.grade === 'A+' ? 'text-amber-300' : ''}`}>
+                <span className="text-[10px] uppercase font-bold opacity-75 block">
+                  গ্রেড
+                </span>
+                <span
+                  className={`text-sm sm:text-base font-black ${summary.grade === "A+" ? "text-amber-300" : ""}`}
+                >
                   {summary.grade}
                 </span>
               </div>
 
               <div className="bg-white/10 backdrop-blur-md px-3 py-2 rounded-xl text-center border border-white/15">
-                <span className="text-[10px] uppercase font-bold opacity-75 block">জিপিএ (GPA)</span>
-                <span className={`text-base sm:text-lg font-black ${summary.gpa === 5 ? 'text-amber-300' : ''}`}>
+                <span className="text-[10px] uppercase font-bold opacity-75 block">
+                  জিপিএ (GPA)
+                </span>
+                <span
+                  className={`text-base sm:text-lg font-black ${summary.gpa === 5 ? "text-amber-300" : ""}`}
+                >
                   {summary.gpa.toFixed(2)}
                 </span>
               </div>
-
             </div>
-
           </div>
         </div>
 
@@ -931,71 +1095,72 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
           </label>
 
           <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
-          
-          {editingResultId && (
-            <button
-              type="button"
-              onClick={() => {
-                setEditingResultId(null);
-                setRollNumber('1');
-                setStudentName('');
-              }}
-              className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-600 hover:bg-slate-50 transition"
-            >
-              এডিট বাতিল করুন
-            </button>
-          )}
-
-          <button
-            type="button"
-            disabled={saving}
-            onClick={() => handleSaveResult(false)}
-            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-900 hover:bg-black text-white text-xs sm:text-sm font-bold shadow-md transition active:scale-95 disabled:opacity-60 flex items-center justify-center gap-2"
-          >
-            {saving ? (
-              <>
-                <FaClock className="w-4 h-4 animate-spin text-amber-300" />
-                <span>সংরক্ষণ হচ্ছে...</span>
-              </>
-            ) : (
-              <>
-                <FaCheck className="w-4 h-4 text-emerald-400" />
-                <span>{editingResultId ? 'আপডেট সম্পন্ন করুন' : 'ফলাফল সংরক্ষণ করুন'}</span>
-              </>
+            {editingResultId && (
+              <button
+                type="button"
+                onClick={() => {
+                  setEditingResultId(null);
+                  setRollNumber("1");
+                  setStudentName("");
+                }}
+                className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-600 hover:bg-slate-50 transition"
+              >
+                এডিট বাতিল করুন
+              </button>
             )}
-          </button>
 
-          {!editingResultId && (
             <button
               type="button"
               disabled={saving}
-              onClick={() => handleSaveResult(true)}
-              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#C8102E] hover:bg-[#A00D24] text-white text-xs sm:text-sm font-bold shadow-md transition active:scale-95 disabled:opacity-60 flex items-center justify-center gap-2"
-              title="বর্তমান শিক্ষার্থীর নম্বর সেভ করে স্বয়ংক্রিয়ভাবে পরবর্তী রোলে এগিয়ে যান"
+              onClick={() => handleSaveResult(false)}
+              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-900 hover:bg-black text-white text-xs sm:text-sm font-bold shadow-md transition active:scale-95 disabled:opacity-60 flex items-center justify-center gap-2"
             >
-              <FaForwardStep className="w-4 h-4 text-white" />
-              <span>সংরক্ষণ ও পরবর্তী রোল (Save & Next)</span>
+              {saving ? (
+                <>
+                  <FaClock className="w-4 h-4 animate-spin text-amber-300" />
+                  <span>সংরক্ষণ হচ্ছে...</span>
+                </>
+              ) : (
+                <>
+                  <FaCheck className="w-4 h-4 text-emerald-400" />
+                  <span>
+                    {editingResultId
+                      ? "আপডেট সম্পন্ন করুন"
+                      : "ফলাফল সংরক্ষণ করুন"}
+                  </span>
+                </>
+              )}
             </button>
-          )}
 
+            {!editingResultId && (
+              <button
+                type="button"
+                disabled={saving}
+                onClick={() => handleSaveResult(true)}
+                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#0d6efd] hover:bg-[#A00D24] text-white text-xs sm:text-sm font-bold shadow-md transition active:scale-95 disabled:opacity-60 flex items-center justify-center gap-2"
+                title="বর্তমান শিক্ষার্থীর নম্বর সেভ করে স্বয়ংক্রিয়ভাবে পরবর্তী রোলে এগিয়ে যান"
+              >
+                <FaForwardStep className="w-4 h-4 text-white" />
+                <span>সংরক্ষণ ও পরবর্তী রোল (Save & Next)</span>
+              </button>
+            )}
           </div>
-
         </div>
-
       </div>
 
       {/* ─────────────────────────────────────────────────────────────
           6. SAVED RESULTS MANAGEMENT TABLE FOR SELECTED CLASS
       ───────────────────────────────────────────────────────────── */}
       <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-slate-200/90 shadow-sm space-y-4">
-        
         <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
           <div>
             <h3 className="text-base font-black text-slate-800">
-              শ্রেণি {classGrade}-এর সংরক্ষিত ফলাফল তালিকা ({existingResults.length} জন)
+              শ্রেণি {classGrade}-এর সংরক্ষিত ফলাফল তালিকা (
+              {existingResults.length} জন)
             </h3>
             <p className="text-xs text-slate-400">
-              শিক্ষার্থীদের মার্কশিট ও নম্বর পরিবর্তনের জন্য এডিট বা ডিলিট অপশন ব্যবহার করুন
+              শিক্ষার্থীদের মার্কশিট ও নম্বর পরিবর্তনের জন্য এডিট বা ডিলিট অপশন
+              ব্যবহার করুন
             </p>
           </div>
 
@@ -1016,7 +1181,9 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
         ) : existingResults.length === 0 ? (
           <div className="py-12 text-center text-slate-400 space-y-2">
             <FaAward className="w-10 h-10 mx-auto text-slate-300" />
-            <p className="text-xs font-bold">এই শ্রেণিতে এখনো কোনো ফলাফল সংরক্ষণ করা হয়নি</p>
+            <p className="text-xs font-bold">
+              এই শ্রেণিতে এখনো কোনো ফলাফল সংরক্ষণ করা হয়নি
+            </p>
           </div>
         ) : (
           <div className="overflow-x-auto rounded-xl border border-slate-200">
@@ -1050,11 +1217,11 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
                     <td className="py-2.5 px-3.5 text-center">
                       <span
                         className={`inline-block px-2 py-0.5 rounded font-black text-[11px] ${
-                          rItem.grade === 'A+'
-                            ? 'bg-emerald-100 text-emerald-800'
-                            : rItem.grade === 'F'
-                            ? 'bg-rose-100 text-rose-800'
-                            : 'bg-blue-50 text-blue-800'
+                          rItem.grade === "A+"
+                            ? "bg-emerald-100 text-emerald-800"
+                            : rItem.grade === "F"
+                              ? "bg-rose-100 text-rose-800"
+                              : "bg-blue-50 text-blue-800"
                         }`}
                       >
                         {rItem.grade}
@@ -1075,7 +1242,13 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
                         </button>
                         <button
                           type="button"
-                          onClick={() => handleDeleteClick(rItem.id, rItem.studentName, rItem.rollNumber)}
+                          onClick={() =>
+                            handleDeleteClick(
+                              rItem.id,
+                              rItem.studentName,
+                              rItem.rollNumber,
+                            )
+                          }
                           className="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition"
                           title="মুছে ফেলুন"
                         >
@@ -1089,9 +1262,7 @@ export default function AddResultForm({ formData, onChange, onSubmit }: AddResul
             </table>
           </div>
         )}
-
       </div>
-
     </div>
   );
 }

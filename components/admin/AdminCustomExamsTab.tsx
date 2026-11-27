@@ -39,9 +39,13 @@ interface AdminCustomExamsTabProps {
   onNavigateToResults?: (examId: string) => void;
 }
 
-export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustomExamsTabProps) {
+export default function AdminCustomExamsTab({
+  onNavigateToResults,
+}: AdminCustomExamsTabProps) {
   const [exams, setExams] = useState<CustomExam[]>([]);
-  const [submissionsCountMap, setSubmissionsCountMap] = useState<Record<string, number>>({});
+  const [submissionsCountMap, setSubmissionsCountMap] = useState<
+    Record<string, number>
+  >({});
   const [loading, setLoading] = useState<boolean>(true);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [isSaving, setIsSaving] = useState<boolean>(false);
@@ -55,14 +59,18 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
   const [formCode, setFormCode] = useState<string>("");
   const [formDuration, setFormDuration] = useState<number>(20);
   const [formQuestionCount, setFormQuestionCount] = useState<number>(20);
-  const [formSourceType, setFormSourceType] = useState<"auto_bank" | "custom">("auto_bank");
+  const [formSourceType, setFormSourceType] = useState<"auto_bank" | "custom">(
+    "auto_bank",
+  );
   const [formIsActive, setFormIsActive] = useState<boolean>(true);
   const [formIsPaid, setFormIsPaid] = useState<boolean>(false);
   const [formPrice, setFormPrice] = useState<number>(50);
   const [formBadge, setFormBadge] = useState<string>("ফ্রি");
 
   // Question Management Modal State for a Specific Exam
-  const [questionModalExam, setQuestionModalExam] = useState<CustomExam | null>(null);
+  const [questionModalExam, setQuestionModalExam] = useState<CustomExam | null>(
+    null,
+  );
   const [examQuestions, setExamQuestions] = useState<RawQuestion[]>([]);
   const [isSavingQuestions, setIsSavingQuestions] = useState<boolean>(false);
 
@@ -88,7 +96,10 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
 
   // Keep formSubject valid
   useEffect(() => {
-    if (availableSubjects.length > 0 && !availableSubjects.some((s) => s.name === formSubject)) {
+    if (
+      availableSubjects.length > 0 &&
+      !availableSubjects.some((s) => s.name === formSubject)
+    ) {
       setFormSubject(availableSubjects[0].name);
     }
   }, [availableSubjects, formSubject]);
@@ -96,14 +107,18 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
   const loadData = async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/quiz/custom-exams?activeOnly=false", { cache: "no-store" });
+      const res = await fetch("/api/quiz/custom-exams?activeOnly=false", {
+        cache: "no-store",
+      });
       const data = await res.json();
       if (Array.isArray(data?.exams)) {
         setExams(data.exams);
       }
 
       // Fetch submissions count per exam
-      const subRes = await fetch("/api/quiz/submissions", { cache: "no-store" });
+      const subRes = await fetch("/api/quiz/submissions", {
+        cache: "no-store",
+      });
       const subData = await subRes.json();
       if (Array.isArray(subData?.submissions)) {
         const counts: Record<string, number> = {};
@@ -211,9 +226,12 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
       confirmText: "হ্যাঁ, মুছে ফেলুন",
       cancelText: "বাতিল",
       onConfirm: async () => {
-        const res = await fetch(`/api/quiz/custom-exams?id=${encodeURIComponent(id)}`, {
-          method: "DELETE",
-        });
+        const res = await fetch(
+          `/api/quiz/custom-exams?id=${encodeURIComponent(id)}`,
+          {
+            method: "DELETE",
+          },
+        );
         if (res.ok) {
           toast.success("পরীক্ষাটি সফলভাবে মুছে ফেলা হয়েছে।");
           loadData();
@@ -254,7 +272,7 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
         toast.success(
           nextStatus
             ? `"${exam.title}" পরীক্ষাটি চালু করা হয়েছে।`
-            : `"${exam.title}" পরীক্ষাটি বন্ধ করা হয়েছে।`
+            : `"${exam.title}" পরীক্ষাটি বন্ধ করা হয়েছে।`,
         );
         loadData();
       }
@@ -337,7 +355,12 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
               const qText = item?.q || item?.question;
               const opts = item?.o || item?.options;
               if (qText && Array.isArray(opts) && opts.length >= 2) {
-                const ans = typeof item.a === "number" ? item.a : typeof item.ans === "number" ? item.ans : 0;
+                const ans =
+                  typeof item.a === "number"
+                    ? item.a
+                    : typeof item.ans === "number"
+                      ? item.ans
+                      : 0;
                 list.push({
                   q: String(qText).trim(),
                   options: [
@@ -347,7 +370,10 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
                     String(opts[3] || "—"),
                   ],
                   ans: ans >= 0 && ans <= 3 ? ans : 0,
-                  explanation: item.e || item.explanation ? String(item.e || item.explanation).trim() : undefined,
+                  explanation:
+                    item.e || item.explanation
+                      ? String(item.e || item.explanation).trim()
+                      : undefined,
                 });
               } else if (item && typeof item === "object") {
                 list.push(...extractQuestions(item));
@@ -357,7 +383,8 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
           }
 
           if (typeof input === "object") {
-            if (Array.isArray(input.questions)) return extractQuestions(input.questions);
+            if (Array.isArray(input.questions))
+              return extractQuestions(input.questions);
             if (Array.isArray(input.tests)) {
               for (const t of input.tests) {
                 if (Array.isArray(t?.qs)) list.push(...extractQuestions(t.qs));
@@ -375,14 +402,20 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
 
         const extracted = extractQuestions(parsed);
         if (extracted.length === 0) {
-          toast.error("ফাইলে কোনো সঠিক MCQ প্রশ্ন পাওয়া যায়নি। অনুগ্রহ করে সঠিক ফরম্যাটের JSON ফাইল নির্বাচন করুন।");
+          toast.error(
+            "ফাইলে কোনো সঠিক MCQ প্রশ্ন পাওয়া যায়নি। অনুগ্রহ করে সঠিক ফরম্যাটের JSON ফাইল নির্বাচন করুন।",
+          );
           return;
         }
 
         setExamQuestions((prev) => [...prev, ...extracted]);
-        toast.success(`ফাইল থেকে মোট ${extracted.length}টি প্রশ্ন সফলভাবে যোগ করা হয়েছে!`);
+        toast.success(
+          `ফাইল থেকে মোট ${extracted.length}টি প্রশ্ন সফলভাবে যোগ করা হয়েছে!`,
+        );
       } catch {
-        toast.error("JSON ফাইল রিড বা পার্স করতে সমস্যা হয়েছে। ফাইলের সিনট্যাক্স চেক করুন।");
+        toast.error(
+          "JSON ফাইল রিড বা পার্স করতে সমস্যা হয়েছে। ফাইলের সিনট্যাক্স চেক করুন।",
+        );
       }
     };
     reader.readAsText(file);
@@ -400,13 +433,15 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
           q: "বৃত্তের পরিধি ও ব্যাসের অনুপাতকে কী বলে?",
           options: ["পাই (π)", "থিটা (θ)", "আলফা (α)", "রেডিয়ান"],
           ans: 0,
-          explanation: "বৃত্তের পরিধি ও ব্যাসের অনুপাত একটি ধ্রুবক সংখ্যা, যাকে পাই (π) বলা হয় (মান প্রায় ৩.১৪১৬)।",
+          explanation:
+            "বৃত্তের পরিধি ও ব্যাসের অনুপাত একটি ধ্রুবক সংখ্যা, যাকে পাই (π) বলা হয় (মান প্রায় ৩.১৪১৬)।",
         },
         {
           q: "ত্রিভুজের তিন কোণের সমষ্টি কত ডিগ্রি?",
           options: ["৯০°", "১২০°", "১৮০°", "৩৬০°"],
           ans: 2,
-          explanation: "ইউক্লিডীয় জ্যামিতিতে যেকোনো ত্রিভুজের তিনটি কোণের যোগফল দুই সমকোণ বা ১৮০ ডিগ্রি।",
+          explanation:
+            "ইউক্লিডীয় জ্যামিতিতে যেকোনো ত্রিভুজের তিনটি কোণের যোগফল দুই সমকোণ বা ১৮০ ডিগ্রি।",
         },
         {
           q: "পানির রাসায়নিক সংকেত কোনটি?",
@@ -436,7 +471,9 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
     if (!questionModalExam) return;
 
     if (examQuestions.length === 0) {
-      toast.error("অনুগ্রহ করে কমপক্ষে ১টি প্রশ্ন যোগ করুন অথবা প্রশ্ন ব্যাংক থেকে ব্যবহারের জন্য অটো-পিক রাখুন।");
+      toast.error(
+        "অনুগ্রহ করে কমপক্ষে ১টি প্রশ্ন যোগ করুন অথবা প্রশ্ন ব্যাংক থেকে ব্যবহারের জন্য অটো-পিক রাখুন।",
+      );
       return;
     }
 
@@ -455,7 +492,9 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
 
       const data = await res.json();
       if (res.ok) {
-        toast.success(`"${questionModalExam.title}"-এ মোট ${examQuestions.length}টি প্রশ্ন সফলভাবে সংরক্ষিত হয়েছে!`);
+        toast.success(
+          `"${questionModalExam.title}"-এ মোট ${examQuestions.length}টি প্রশ্ন সফলভাবে সংরক্ষিত হয়েছে!`,
+        );
         setQuestionModalExam(null);
         loadData();
       } else {
@@ -469,14 +508,17 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
   };
 
   const activeCount = exams.filter((e) => e.isActive).length;
-  const totalSubmissions = Object.values(submissionsCountMap).reduce((a, b) => a + b, 0);
+  const totalSubmissions = Object.values(submissionsCountMap).reduce(
+    (a, b) => a + b,
+    0,
+  );
 
   return (
     <div className="space-y-6">
       {/* 1. TOP HEADER & STATS */}
       <div className="bg-gradient-to-r from-[#0A1E3C] via-[#0F2C59] to-[#200A18] text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C8102E] text-white text-xs font-bold">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0d6efd] text-white text-xs font-bold">
             <FaBullseye className="w-3.5 h-3.5" />
             <span>কাস্টম MCQ এক্সাম কন্ট্রোল</span>
           </div>
@@ -484,7 +526,8 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
             ব্যাচ ও শিক্ষার্থীদের জন্য কাস্টম পরীক্ষা
           </h2>
           <p className="text-xs sm:text-sm text-slate-300">
-            নির্দিষ্ট সিলেবাসে পরীক্ষা সেট করুন, JSON বা ম্যানুয়ালি প্রশ্ন এন্ট্রি দিন এবং লাইভ ফলাফল পর্যবেক্ষণ করুন।
+            নির্দিষ্ট সিলেবাসে পরীক্ষা সেট করুন, JSON বা ম্যানুয়ালি প্রশ্ন
+            এন্ট্রি দিন এবং লাইভ ফলাফল পর্যবেক্ষণ করুন।
           </p>
         </div>
 
@@ -501,7 +544,7 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
           <button
             type="button"
             onClick={handleOpenCreateModal}
-            className="px-5 py-3 rounded-2xl bg-[#C8102E] hover:bg-[#A50D26] text-white font-black text-xs shadow-lg transition active:scale-95 flex items-center gap-2 cursor-pointer"
+            className="px-5 py-3 rounded-2xl bg-[#0d6efd] hover:bg-[#A50D26] text-white font-black text-xs shadow-lg transition active:scale-95 flex items-center gap-2 cursor-pointer"
           >
             <FaPlus className="w-3.5 h-3.5" />
             <span>নতুন পরীক্ষা তৈরি করুন</span>
@@ -513,8 +556,12 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs flex items-center justify-between">
           <div>
-            <div className="text-xs text-slate-500 font-bold">মোট পরীক্ষা তৈরি</div>
-            <div className="text-2xl font-black text-slate-800">{exams.length}টি</div>
+            <div className="text-xs text-slate-500 font-bold">
+              মোট পরীক্ষা তৈরি
+            </div>
+            <div className="text-2xl font-black text-slate-800">
+              {exams.length}টি
+            </div>
           </div>
           <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
             <FaClipboardList className="w-6 h-6" />
@@ -523,8 +570,12 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
 
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs flex items-center justify-between">
           <div>
-            <div className="text-xs text-slate-500 font-bold">বর্তমানে সক্রিয় টেস্ট</div>
-            <div className="text-2xl font-black text-emerald-600">{activeCount}টি</div>
+            <div className="text-xs text-slate-500 font-bold">
+              বর্তমানে সক্রিয় টেস্ট
+            </div>
+            <div className="text-2xl font-black text-emerald-600">
+              {activeCount}টি
+            </div>
           </div>
           <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
             <FaCircleCheck className="w-6 h-6" />
@@ -533,8 +584,12 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
 
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs flex items-center justify-between">
           <div>
-            <div className="text-xs text-slate-500 font-bold">মোট শিক্ষার্থী সাবমিশন</div>
-            <div className="text-2xl font-black text-[#C8102E]">{totalSubmissions}টি</div>
+            <div className="text-xs text-slate-500 font-bold">
+              মোট শিক্ষার্থী সাবমিশন
+            </div>
+            <div className="text-2xl font-black text-[#C8102E]">
+              {totalSubmissions}টি
+            </div>
           </div>
           <div className="w-12 h-12 rounded-2xl bg-red-50 text-[#C8102E] flex items-center justify-center">
             <FaUsers className="w-6 h-6" />
@@ -562,9 +617,12 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
             <div className="text-4xl text-slate-300 flex justify-center">
               <FaClipboardList className="w-12 h-12" />
             </div>
-            <h4 className="text-base font-black text-slate-700">কোনো কাস্টম পরীক্ষা তৈরি করা হয়নি</h4>
+            <h4 className="text-base font-black text-slate-700">
+              কোনো কাস্টম পরীক্ষা তৈরি করা হয়নি
+            </h4>
             <p className="text-xs text-slate-500 max-w-md mx-auto">
-              আপনার শিক্ষার্থীদের জন্য নতুন পরীক্ষা তৈরি করতে উপরের "নতুন পরীক্ষা তৈরি করুন" বাটনে ক্লিক করুন।
+              আপনার শিক্ষার্থীদের জন্য নতুন পরীক্ষা তৈরি করতে উপরের "নতুন
+              পরীক্ষা তৈরি করুন" বাটনে ক্লিক করুন।
             </p>
             <button
               type="button"
@@ -578,14 +636,17 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {exams.map((exam) => {
               const subCount = submissionsCountMap[exam.id] || 0;
-              const hasCustomQs = Array.isArray(exam.questions) && exam.questions.length > 0;
+              const hasCustomQs =
+                Array.isArray(exam.questions) && exam.questions.length > 0;
               const customQsCount = exam.questions?.length || 0;
 
               return (
                 <div
                   key={exam.id}
                   className={`bg-white rounded-3xl border transition-all duration-200 p-5 space-y-4 shadow-sm hover:shadow-md ${
-                    exam.isActive ? "border-slate-200" : "border-slate-200 opacity-70 bg-slate-50/50"
+                    exam.isActive
+                      ? "border-slate-200"
+                      : "border-slate-200 opacity-70 bg-slate-50/50"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
@@ -637,7 +698,9 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
                         {exam.title}
                       </h4>
                       {exam.subtitle && (
-                        <p className="text-xs text-slate-500 font-medium">{exam.subtitle}</p>
+                        <p className="text-xs text-slate-500 font-medium">
+                          {exam.subtitle}
+                        </p>
                       )}
                     </div>
 
@@ -652,7 +715,9 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
                       }`}
                       title="স্ট্যাটাস পরিবর্তন করুন"
                     >
-                      <span className={`w-2 h-2 rounded-full ${exam.isActive ? "bg-emerald-500" : "bg-slate-400"}`} />
+                      <span
+                        className={`w-2 h-2 rounded-full ${exam.isActive ? "bg-emerald-500" : "bg-slate-400"}`}
+                      />
                       <span>{exam.isActive ? "সক্রিয়" : "বন্ধ"}</span>
                     </button>
                   </div>
@@ -660,7 +725,9 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
                   {/* Details Badge Row */}
                   <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100 text-xs">
                     <div className="p-2 rounded-xl bg-slate-50 text-center">
-                      <div className="text-[10px] text-slate-400 font-bold">সময়সীমা</div>
+                      <div className="text-[10px] text-slate-400 font-bold">
+                        সময়সীমা
+                      </div>
                       <div className="font-black text-slate-700 flex items-center justify-center gap-1 mt-0.5">
                         <FaClock className="w-3 h-3 text-slate-400" />
                         <span>{exam.durationMinutes} মি.</span>
@@ -668,15 +735,21 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
                     </div>
 
                     <div className="p-2 rounded-xl bg-slate-50 text-center">
-                      <div className="text-[10px] text-slate-400 font-bold">প্রশ্ন সংখ্যা</div>
+                      <div className="text-[10px] text-slate-400 font-bold">
+                        প্রশ্ন সংখ্যা
+                      </div>
                       <div className="font-black text-slate-700 flex items-center justify-center gap-1 mt-0.5">
                         <FaBookOpen className="w-3 h-3 text-slate-400" />
-                        <span>{hasCustomQs ? customQsCount : exam.questionCount}টি</span>
+                        <span>
+                          {hasCustomQs ? customQsCount : exam.questionCount}টি
+                        </span>
                       </div>
                     </div>
 
                     <div className="p-2 rounded-xl bg-red-50 text-center">
-                      <div className="text-[10px] text-[#C8102E] font-bold">অংশগ্রহণকারী</div>
+                      <div className="text-[10px] text-[#C8102E] font-bold">
+                        অংশগ্রহণকারী
+                      </div>
                       <div className="font-black text-[#C8102E] flex items-center justify-center gap-1 mt-0.5">
                         <FaUsers className="w-3 h-3 text-[#C8102E]" />
                         <span>{subCount} জন</span>
@@ -749,7 +822,9 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
             <div className="flex items-center justify-between pb-3 border-b border-slate-200">
               <div className="space-y-0.5">
                 <h3 className="text-base sm:text-lg font-black text-slate-800">
-                  {editingId ? "পরীক্ষা সম্পাদনা করুন" : "নতুন কাস্টম পরীক্ষা তৈরি করুন"}
+                  {editingId
+                    ? "পরীক্ষা সম্পাদনা করুন"
+                    : "নতুন কাস্টম পরীক্ষা তৈরি করুন"}
                 </h3>
                 <p className="text-xs text-slate-500 font-medium">
                   পরীক্ষার শিরোনাম, ক্লাস ও সময়সীমা নির্ধারণ করুন
@@ -856,7 +931,9 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
                     min={1}
                     max={100}
                     value={formQuestionCount}
-                    onChange={(e) => setFormQuestionCount(Number(e.target.value))}
+                    onChange={(e) =>
+                      setFormQuestionCount(Number(e.target.value))
+                    }
                     className="w-full bg-slate-50 border border-slate-300 focus:border-[#C8102E] rounded-xl px-3.5 py-2 text-xs font-bold text-slate-800 outline-none"
                   />
                 </div>
@@ -865,7 +942,9 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
               {/* Free or Paid Test Type */}
               <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-700">টেস্ট টাইপ (ফ্রি / পেইড)</span>
+                  <span className="text-xs font-bold text-slate-700">
+                    টেস্ট টাইপ (ফ্রি / পেইড)
+                  </span>
                   <div className="inline-flex rounded-xl p-1 bg-slate-200/70">
                     <button
                       type="button"
@@ -874,7 +953,9 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
                         if (formBadge === "পেইড") setFormBadge("ফ্রি");
                       }}
                       className={`px-3 py-1 text-xs font-black rounded-lg transition inline-flex items-center gap-1.5 ${
-                        !formIsPaid ? "bg-white text-emerald-700 shadow-xs" : "text-slate-600 hover:text-slate-900"
+                        !formIsPaid
+                          ? "bg-white text-emerald-700 shadow-xs"
+                          : "text-slate-600 hover:text-slate-900"
                       }`}
                     >
                       <FaStar className="w-3 h-3 text-amber-500" />
@@ -887,7 +968,9 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
                         if (formBadge === "ফ্রি") setFormBadge("পেইড");
                       }}
                       className={`px-3 py-1 text-xs font-black rounded-lg transition inline-flex items-center gap-1.5 ${
-                        formIsPaid ? "bg-[#C8102E] text-white shadow-xs" : "text-slate-600 hover:text-slate-900"
+                        formIsPaid
+                          ? "bg-[#0d6efd] text-white shadow-xs"
+                          : "text-slate-600 hover:text-slate-900"
                       }`}
                     >
                       <FaLock className="w-3 h-3" />
@@ -972,7 +1055,7 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="px-5 py-2.5 rounded-xl bg-[#C8102E] hover:bg-[#A50D26] text-white font-black text-xs shadow-md transition disabled:opacity-50 flex items-center gap-2 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-[#A50D26] text-white font-black text-xs shadow-md transition disabled:opacity-50 flex items-center gap-2 cursor-pointer"
                 >
                   <FaCheck className="w-3.5 h-3.5" />
                   <span>{isSaving ? "সংরক্ষণ হচ্ছে..." : "সংরক্ষণ করুন"}</span>
@@ -1029,7 +1112,8 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
                         ১. JSON ফাইল আপলোড করে এক সাথে সকল প্রশ্ন যুক্ত করুন
                       </h4>
                       <p className="text-xs text-slate-500 font-medium">
-                        কম্পিউটার থেকে তৈরি করা .json ফাইল ড্র্যাগ করে ছাড়ুন বা সিলেক্ট করুন
+                        কম্পিউটার থেকে তৈরি করা .json ফাইল ড্র্যাগ করে ছাড়ুন বা
+                        সিলেক্ট করুন
                       </p>
                     </div>
                   </div>
@@ -1044,7 +1128,7 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
                       <span>স্যাম্পল JSON ডাউনলোড</span>
                     </button>
 
-                    <label className="px-4 py-2 rounded-xl bg-[#C8102E] hover:bg-[#A50D26] text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-sm active:scale-95">
+                    <label className="px-4 py-2 rounded-xl bg-[#0d6efd] hover:bg-[#A50D26] text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-sm active:scale-95">
                       <FaCloudArrowUp className="w-3.5 h-3.5" />
                       <span>.JSON ফাইল সিলেক্ট করুন</span>
                       <input
@@ -1097,7 +1181,9 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
                         className="text-[#C8102E] w-4 h-4 cursor-pointer"
                         title="সঠিক উত্তর হিসেবে চিহ্নিত করুন"
                       />
-                      <span className="text-xs font-black text-slate-700 w-5">ক)</span>
+                      <span className="text-xs font-black text-slate-700 w-5">
+                        ক)
+                      </span>
                       <input
                         type="text"
                         value={manualOpt0}
@@ -1117,7 +1203,9 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
                         className="text-[#C8102E] w-4 h-4 cursor-pointer"
                         title="সঠিক উত্তর হিসেবে চিহ্নিত করুন"
                       />
-                      <span className="text-xs font-black text-slate-700 w-5">খ)</span>
+                      <span className="text-xs font-black text-slate-700 w-5">
+                        খ)
+                      </span>
                       <input
                         type="text"
                         value={manualOpt1}
@@ -1137,7 +1225,9 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
                         className="text-[#C8102E] w-4 h-4 cursor-pointer"
                         title="সঠিক উত্তর হিসেবে চিহ্নিত করুন"
                       />
-                      <span className="text-xs font-black text-slate-700 w-5">গ)</span>
+                      <span className="text-xs font-black text-slate-700 w-5">
+                        গ)
+                      </span>
                       <input
                         type="text"
                         value={manualOpt2}
@@ -1157,7 +1247,9 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
                         className="text-[#C8102E] w-4 h-4 cursor-pointer"
                         title="সঠিক উত্তর হিসেবে চিহ্নিত করুন"
                       />
-                      <span className="text-xs font-black text-slate-700 w-5">ঘ)</span>
+                      <span className="text-xs font-black text-slate-700 w-5">
+                        ঘ)
+                      </span>
                       <input
                         type="text"
                         value={manualOpt3}
@@ -1171,7 +1263,8 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
                   {/* Explanation */}
                   <div>
                     <label className="text-xs font-bold text-slate-600 block mb-1">
-                      ব্যাখ্যা (ঐচ্ছিক — ফলাফল প্রদর্শনের সময় শিক্ষার্থী দেখতে পাবে)
+                      ব্যাখ্যা (ঐচ্ছিক — ফলাফল প্রদর্শনের সময় শিক্ষার্থী দেখতে
+                      পাবে)
                     </label>
                     <input
                       type="text"
@@ -1198,7 +1291,9 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <h4 className="text-sm font-black text-slate-800 flex items-center gap-2">
-                    <span>সংযুক্ত প্রশ্ন তালিকা ({examQuestions.length}টি)</span>
+                    <span>
+                      সংযুক্ত প্রশ্ন তালিকা ({examQuestions.length}টি)
+                    </span>
                   </h4>
                   {examQuestions.length > 0 && (
                     <button
@@ -1206,7 +1301,8 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
                       onClick={() => {
                         showConfirmToast({
                           title: "সকল প্রশ্ন খালি করবেন?",
-                          message: "আপনি কি এই তালিকার সকল প্রশ্ন মুছে ফেলতে চান?",
+                          message:
+                            "আপনি কি এই তালিকার সকল প্রশ্ন মুছে ফেলতে চান?",
                           confirmText: "হ্যাঁ, খালি করুন",
                           cancelText: "বাতিল",
                           onConfirm: () => {
@@ -1227,9 +1323,12 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
                     <div className="flex justify-center text-slate-300">
                       <FaClipboardList className="w-8 h-8" />
                     </div>
-                    <p className="text-xs font-bold text-slate-600">বর্তমানে কোনো প্রশ্ন যোগ করা হয়নি</p>
+                    <p className="text-xs font-bold text-slate-600">
+                      বর্তমানে কোনো প্রশ্ন যোগ করা হয়নি
+                    </p>
                     <p className="text-[11px] text-slate-400">
-                      উপরে JSON ফাইল আপলোড করুন অথবা নিজে এক এক করে প্রশ্ন যোগ করুন।
+                      উপরে JSON ফাইল আপলোড করুন অথবা নিজে এক এক করে প্রশ্ন যোগ
+                      করুন।
                     </p>
                   </div>
                 ) : (
@@ -1276,7 +1375,13 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
                                   <FaCircleCheck className="w-3 h-3 text-emerald-600 shrink-0" />
                                 ) : (
                                   <span className="text-[10px] text-slate-400 font-bold">
-                                    {oIdx === 0 ? "ক" : oIdx === 1 ? "খ" : oIdx === 2 ? "গ" : "ঘ"}
+                                    {oIdx === 0
+                                      ? "ক"
+                                      : oIdx === 1
+                                        ? "খ"
+                                        : oIdx === 2
+                                          ? "গ"
+                                          : "ঘ"}
                                   </span>
                                 )}
                                 <span className="truncate">{opt}</span>
@@ -1287,7 +1392,9 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
 
                         {q.explanation && (
                           <div className="text-[11px] text-slate-500 bg-slate-50 p-2 rounded-xl">
-                            <span className="font-bold text-slate-700">ব্যাখ্যা: </span>
+                            <span className="font-bold text-slate-700">
+                              ব্যাখ্যা:{" "}
+                            </span>
                             <span>{q.explanation}</span>
                           </div>
                         )}
@@ -1301,7 +1408,10 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
             {/* Modal Bottom Save Action Bar */}
             <div className="flex items-center justify-between gap-3 pt-4 border-t border-slate-200 shrink-0">
               <div className="text-xs text-slate-600 font-bold">
-                মোট সংযুক্ত: <span className="text-[#C8102E] font-black">{examQuestions.length}টি প্রশ্ন</span>
+                মোট সংযুক্ত:{" "}
+                <span className="text-[#C8102E] font-black">
+                  {examQuestions.length}টি প্রশ্ন
+                </span>
               </div>
 
               <div className="flex items-center gap-2">
@@ -1317,11 +1427,13 @@ export default function AdminCustomExamsTab({ onNavigateToResults }: AdminCustom
                   type="button"
                   onClick={handleSaveQuestionsToExam}
                   disabled={isSavingQuestions}
-                  className="px-6 py-2.5 rounded-xl bg-[#C8102E] hover:bg-[#A50D26] text-white font-black text-xs shadow-md transition disabled:opacity-50 flex items-center gap-2 cursor-pointer active:scale-95"
+                  className="px-6 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-[#A50D26] text-white font-black text-xs shadow-md transition disabled:opacity-50 flex items-center gap-2 cursor-pointer active:scale-95"
                 >
                   <FaCheck className="w-3.5 h-3.5" />
                   <span>
-                    {isSavingQuestions ? "সংরক্ষণ হচ্ছে..." : "এই প্রশ্নগুলো পরীক্ষায় সেভ করুন"}
+                    {isSavingQuestions
+                      ? "সংরক্ষণ হচ্ছে..."
+                      : "এই প্রশ্নগুলো পরীক্ষায় সেভ করুন"}
                   </span>
                 </button>
               </div>

@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect, useRef } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useSession } from 'next-auth/react';
-import PdfCard from '@/components/pdfs/PdfCard';
-import PdfPurchaseModal from '@/components/pdfs/PdfPurchaseModal';
-import { PdfItem } from '@/types';
-import toast from 'react-hot-toast';
-import { toBengaliClass } from '@/lib/defaultQuizData';
+import React, { useState, useEffect, useRef } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
+import PdfCard from "@/components/pdfs/PdfCard";
+import PdfPurchaseModal from "@/components/pdfs/PdfPurchaseModal";
+import { PdfItem } from "@/types";
+import toast from "react-hot-toast";
+import { toBengaliClass } from "@/lib/defaultQuizData";
 import {
   FaFilePdf,
   FaMagnifyingGlass,
@@ -16,37 +16,52 @@ import {
   FaPlus,
   FaKey,
   FaXmark,
-} from 'react-icons/fa6';
+} from "react-icons/fa6";
 
 export default function PdfsPage() {
   const { data: session } = useSession();
   const router = useRouter();
-  const [selectedClass, setSelectedClass] = useState<string>('all');
-  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [selectedClass, setSelectedClass] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState<string>("");
   const [pdfs, setPdfs] = useState<PdfItem[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [modalOpen, setModalOpen] = useState<boolean>(false);
   const [activePdf, setActivePdf] = useState<PdfItem | null>(null);
-  const [quickTrxInput, setQuickTrxInput] = useState<string>('');
+  const [quickTrxInput, setQuickTrxInput] = useState<string>("");
   const [checkingTrx, setCheckingTrx] = useState<boolean>(false);
   const prevStatusMapRef = useRef<Record<string, string>>({});
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
+    if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
-      const cls = params.get('classGrade') || params.get('class');
-      if (cls && ['4', '5', '6', '7', '8', '9', '10', '11', '12', '9-10', '11-12'].includes(cls)) {
+      const cls = params.get("classGrade") || params.get("class");
+      if (
+        cls &&
+        [
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "9-10",
+          "11-12",
+        ].includes(cls)
+      ) {
         setSelectedClass(cls);
         setTimeout(() => {
-          const el = document.getElementById('pdfs-filter-section');
+          const el = document.getElementById("pdfs-filter-section");
           if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
           }
         }, 300);
       }
     }
     try {
-      const cached = sessionStorage.getItem('sn_pdfs_cache_v1');
+      const cached = sessionStorage.getItem("sn_pdfs_cache_v1");
       if (cached) {
         const parsed = JSON.parse(cached);
         if (Array.isArray(parsed) && parsed.length > 0) {
@@ -60,7 +75,7 @@ export default function PdfsPage() {
 
   // Live Auto-Polling when any PDF is PENDING so the student's download unlocks dynamically as soon as Admin approves
   useEffect(() => {
-    const hasPending = pdfs.some((p) => p.purchaseStatus === 'PENDING');
+    const hasPending = pdfs.some((p) => p.purchaseStatus === "PENDING");
     if (!hasPending) return;
 
     const timer = setInterval(() => {
@@ -72,25 +87,32 @@ export default function PdfsPage() {
 
   const fetchPdfs = async (isSilentPoll = false) => {
     try {
-      let savedTrxParam = '';
+      let savedTrxParam = "";
       try {
-        const savedTrx = JSON.parse(localStorage.getItem('sn_my_trx_ids') || '[]');
+        const savedTrx = JSON.parse(
+          localStorage.getItem("sn_my_trx_ids") || "[]",
+        );
         if (Array.isArray(savedTrx) && savedTrx.length > 0) {
-          savedTrxParam = `?trxIds=${encodeURIComponent(savedTrx.join(','))}`;
+          savedTrxParam = `?trxIds=${encodeURIComponent(savedTrx.join(","))}`;
         }
       } catch {}
 
-      const res = await fetch(`/api/pdfs${savedTrxParam}`, { cache: 'no-store' });
+      const res = await fetch(`/api/pdfs${savedTrxParam}`, {
+        cache: "no-store",
+      });
       const data = await res.json();
 
       if (data.pdfs && Array.isArray(data.pdfs)) {
         const formatted: PdfItem[] = data.pdfs.map((p: any) => {
-          let resolvedStatus: 'NONE' | 'PENDING' | 'APPROVED' | 'REJECTED' = 'NONE';
+          let resolvedStatus: "NONE" | "PENDING" | "APPROVED" | "REJECTED" =
+            "NONE";
           if (Array.isArray(p.purchases) && p.purchases.length > 0) {
-            if (p.purchases.some((pur: any) => pur.status === 'APPROVED')) {
-              resolvedStatus = 'APPROVED';
-            } else if (p.purchases.some((pur: any) => pur.status === 'PENDING')) {
-              resolvedStatus = 'PENDING';
+            if (p.purchases.some((pur: any) => pur.status === "APPROVED")) {
+              resolvedStatus = "APPROVED";
+            } else if (
+              p.purchases.some((pur: any) => pur.status === "PENDING")
+            ) {
+              resolvedStatus = "PENDING";
             } else {
               resolvedStatus = p.purchases[0].status;
             }
@@ -98,10 +120,14 @@ export default function PdfsPage() {
 
           // Detect live transition from PENDING -> APPROVED
           const prevStatus = prevStatusMapRef.current[p.id];
-          if (isSilentPoll && prevStatus === 'PENDING' && resolvedStatus === 'APPROVED') {
+          if (
+            isSilentPoll &&
+            prevStatus === "PENDING" &&
+            resolvedStatus === "APPROVED"
+          ) {
             toast.success(
               `অভিনন্দন! "${p.title}" শিটের পেমেন্ট অনুমোদিত হয়েছে। এখনই ডাউনলোড করুন!`,
-              { duration: 6000 }
+              { duration: 6000 },
             );
           }
           prevStatusMapRef.current[p.id] = resolvedStatus;
@@ -109,7 +135,7 @@ export default function PdfsPage() {
           return {
             id: p.id,
             title: p.title,
-            description: p.description || '',
+            description: p.description || "",
             classGrade: p.classGrade,
             subject: p.subject,
             price: p.price,
@@ -121,13 +147,13 @@ export default function PdfsPage() {
 
         setPdfs(formatted);
         try {
-          sessionStorage.setItem('sn_pdfs_cache_v1', JSON.stringify(formatted));
+          sessionStorage.setItem("sn_pdfs_cache_v1", JSON.stringify(formatted));
         } catch {}
       } else {
         setPdfs([]);
       }
     } catch (err) {
-      console.error('Error fetching PDFs:', err);
+      console.error("Error fetching PDFs:", err);
     } finally {
       setLoading(false);
     }
@@ -137,8 +163,8 @@ export default function PdfsPage() {
   const handleQuickTrxVerify = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!session?.user) {
-      toast.error('TrxID যাচাই করতে অনুগ্রহ করে আগে লগইন করুন');
-      router.push('/login?callbackUrl=/pdfs');
+      toast.error("TrxID যাচাই করতে অনুগ্রহ করে আগে লগইন করুন");
+      router.push("/login?callbackUrl=/pdfs");
       return;
     }
     const clean = quickTrxInput.trim().toUpperCase();
@@ -146,30 +172,37 @@ export default function PdfsPage() {
 
     setCheckingTrx(true);
     try {
-      const res = await fetch(`/api/pdfs/purchase?trxId=${encodeURIComponent(clean)}`, {
-        cache: 'no-store',
-      });
+      const res = await fetch(
+        `/api/pdfs/purchase?trxId=${encodeURIComponent(clean)}`,
+        {
+          cache: "no-store",
+        },
+      );
       const data = await res.json();
 
       if (!res.ok || !data.purchase) {
-        toast.error(data.error || 'এই TrxID দিয়ে কোনো পেমেন্ট পাওয়া যায়নি');
+        toast.error(data.error || "এই TrxID দিয়ে কোনো পেমেন্ট পাওয়া যায়নি");
         return;
       }
 
       await fetchPdfs();
 
-      if (data.purchase.status === 'APPROVED') {
+      if (data.purchase.status === "APPROVED") {
         toast.success(
-          `পেমেন্ট সফল! "${data.purchase.pdf?.title || 'পিডিএফ শিট'}" এখন ডাউনলোডের জন্য প্রস্তুত।`
+          `পেমেন্ট সফল! "${data.purchase.pdf?.title || "পিডিএফ শিট"}" এখন ডাউনলোডের জন্য প্রস্তুত।`,
         );
-        setQuickTrxInput('');
-      } else if (data.purchase.status === 'PENDING') {
-        toast('আপনার TrxID এখন অ্যাডমিন যাচাইয়ের অপেক্ষায় (Pending) রয়েছে। অনুমোদন হলেই ডাউনলোড চালু হবে।');
+        setQuickTrxInput("");
+      } else if (data.purchase.status === "PENDING") {
+        toast(
+          "আপনার TrxID এখন অ্যাডমিন যাচাইয়ের অপেক্ষায় (Pending) রয়েছে। অনুমোদন হলেই ডাউনলোড চালু হবে।",
+        );
       } else {
-        toast.error('এই TrxID পেমেন্ট রিকোয়েস্টটি বাতিল (Rejected) করা হয়েছে।');
+        toast.error(
+          "এই TrxID পেমেন্ট রিকোয়েস্টটি বাতিল (Rejected) করা হয়েছে।",
+        );
       }
     } catch {
-      toast.error('TrxID যাচাই করতে সমস্যা হয়েছে');
+      toast.error("TrxID যাচাই করতে সমস্যা হয়েছে");
     } finally {
       setCheckingTrx(false);
     }
@@ -177,8 +210,8 @@ export default function PdfsPage() {
 
   const openPurchaseModal = (pdf: PdfItem) => {
     if (!session?.user) {
-      toast.error('পিডিএফ শিট সংগ্রহ করতে অনুগ্রহ করে আগে লগইন করুন');
-      router.push('/login?callbackUrl=/pdfs');
+      toast.error("পিডিএফ শিট সংগ্রহ করতে অনুগ্রহ করে আগে লগইন করুন");
+      router.push("/login?callbackUrl=/pdfs");
       return;
     }
     setActivePdf(pdf);
@@ -186,23 +219,25 @@ export default function PdfsPage() {
   };
 
   const handlePurchaseSuccess = (pdfId: string) => {
-    prevStatusMapRef.current[pdfId] = 'PENDING';
+    prevStatusMapRef.current[pdfId] = "PENDING";
     setPdfs((prev) =>
-      prev.map((p) => (p.id === pdfId ? { ...p, purchaseStatus: 'PENDING' } : p))
+      prev.map((p) =>
+        p.id === pdfId ? { ...p, purchaseStatus: "PENDING" } : p,
+      ),
     );
     fetchPdfs();
   };
 
   const filteredPdfs = pdfs.filter((p) => {
     const matchesClass =
-      selectedClass === 'all' ||
-      (selectedClass === '9-10'
+      selectedClass === "all" ||
+      (selectedClass === "9-10"
         ? p.classGrade === 9 || p.classGrade === 10
-        : selectedClass === '11-12'
-        ? p.classGrade === 11 || p.classGrade === 12
-        : p.classGrade.toString() === selectedClass);
+        : selectedClass === "11-12"
+          ? p.classGrade === 11 || p.classGrade === 12
+          : p.classGrade.toString() === selectedClass);
     const matchesSearch =
-      searchQuery === '' ||
+      searchQuery === "" ||
       p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       p.subject.toLowerCase().includes(searchQuery.toLowerCase()) ||
       p.description.toLowerCase().includes(searchQuery.toLowerCase());
@@ -223,13 +258,14 @@ export default function PdfsPage() {
                 পিডিএফ হ্যান্ডনোট ডাউনলোড বা সংগ্রহ করতে লগইন আবশ্যক
               </h4>
               <p className="text-xs text-slate-600 font-medium">
-                ফ্রি ও পেইড সকল পিডিএফ শিট পেতে অনুগ্রহ করে আপনার অ্যাকাউন্টে লগইন করুন।
+                ফ্রি ও পেইড সকল পিডিএফ শিট পেতে অনুগ্রহ করে আপনার অ্যাকাউন্টে
+                লগইন করুন।
               </p>
             </div>
           </div>
           <Link
             href="/login?callbackUrl=/pdfs"
-            className="w-full sm:w-auto px-5 py-2.5 bg-[#C8102E] hover:bg-[#A50D26] text-white text-xs font-black rounded-xl shadow-md transition transform active:scale-95 text-center shrink-0"
+            className="w-full sm:w-auto px-5 py-2.5 bg-[#0d6efd] hover:bg-[#A50D26] text-white text-xs font-black rounded-xl shadow-md transition transform active:scale-95 text-center shrink-0"
           >
             লগইন করুন
           </Link>
@@ -238,7 +274,7 @@ export default function PdfsPage() {
 
       {/* Top Banner: pdf-page-banner.png */}
       <div className="space-y-3">
-        {session?.user?.role === 'ADMIN' && (
+        {session?.user?.role === "ADMIN" && (
           <div className="flex justify-end">
             <Link
               href="/admin?tab=addPdf"
@@ -273,74 +309,112 @@ export default function PdfsPage() {
                 <span>হ্যান্ডনোট ও সাজেশন পেমেন্ট মাধ্যম</span>
               </h4>
               <p className="text-[11px] text-slate-300 font-medium">
-                সেন্ড মানি করার পার্সোনাল নম্বর: <strong className="text-amber-300 font-mono font-black text-xs sm:text-sm">01712592519</strong>
+                সেন্ড মানি করার পার্সোনাল নম্বর:{" "}
+                <strong className="text-amber-300 font-mono font-black text-xs sm:text-sm">
+                  01712592519
+                </strong>
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2 sm:gap-2.5">
-            <div className="h-8 sm:h-9 px-2.5 bg-white rounded-xl flex items-center justify-center shadow-xs border border-white/80" title="bKash">
-              <img src="/assets/images/bkash.png" alt="bKash" className="h-5 sm:h-6 w-auto object-contain" />
+            <div
+              className="h-8 sm:h-9 px-2.5 bg-white rounded-xl flex items-center justify-center shadow-xs border border-white/80"
+              title="bKash"
+            >
+              <img
+                src="/assets/images/bkash.png"
+                alt="bKash"
+                className="h-5 sm:h-6 w-auto object-contain"
+              />
             </div>
-            <div className="h-8 sm:h-9 px-2.5 bg-white rounded-xl flex items-center justify-center shadow-xs border border-white/80" title="Nagad">
-              <img src="/assets/images/nagad.png" alt="Nagad" className="h-5 sm:h-6 w-auto object-contain" />
+            <div
+              className="h-8 sm:h-9 px-2.5 bg-white rounded-xl flex items-center justify-center shadow-xs border border-white/80"
+              title="Nagad"
+            >
+              <img
+                src="/assets/images/nagad.png"
+                alt="Nagad"
+                className="h-5 sm:h-6 w-auto object-contain"
+              />
             </div>
-            <div className="h-8 sm:h-9 px-2.5 bg-white rounded-xl flex items-center justify-center shadow-xs border border-white/80" title="Rocket">
-              <img src="/assets/images/rocket.png" alt="Rocket" className="h-5 sm:h-6 w-auto object-contain" />
+            <div
+              className="h-8 sm:h-9 px-2.5 bg-white rounded-xl flex items-center justify-center shadow-xs border border-white/80"
+              title="Rocket"
+            >
+              <img
+                src="/assets/images/rocket.png"
+                alt="Rocket"
+                className="h-5 sm:h-6 w-auto object-contain"
+              />
             </div>
-            <div className="h-8 sm:h-9 px-2.5 bg-white rounded-xl flex items-center justify-center shadow-xs border border-white/80" title="Upay">
-              <img src="/assets/images/upay.png" alt="Upay" className="h-5 sm:h-6 w-auto object-contain" />
+            <div
+              className="h-8 sm:h-9 px-2.5 bg-white rounded-xl flex items-center justify-center shadow-xs border border-white/80"
+              title="Upay"
+            >
+              <img
+                src="/assets/images/upay.png"
+                alt="Upay"
+                className="h-5 sm:h-6 w-auto object-contain"
+              />
             </div>
           </div>
         </div>
       </div>
 
       {/* Filter and Search Bar */}
-      <div id="pdfs-filter-section" className="bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-5 border border-slate-200 shadow-sm space-y-3 sm:space-y-4">
-        
+      <div
+        id="pdfs-filter-section"
+        className="bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-5 border border-slate-200 shadow-sm space-y-3 sm:space-y-4"
+      >
         <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3">
-          
           {/* Class Filter Tabs */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
-            <span className="text-xs font-bold text-slate-400 hidden lg:inline mr-1">শ্রেণি:</span>
+            <span className="text-xs font-bold text-slate-400 hidden lg:inline mr-1">
+              শ্রেণি:
+            </span>
             <button
-              onClick={() => setSelectedClass('all')}
+              onClick={() => setSelectedClass("all")}
               className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap ${
-                selectedClass === 'all'
-                  ? 'bg-gradient-to-r from-[#0A1E3C] to-[#C8102E] text-white shadow-md'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                selectedClass === "all"
+                  ? "bg-gradient-to-r from-[#0A1E3C] to-[#C8102E] text-white shadow-md"
+                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
               }`}
             >
               সকল শ্রেণি ({pdfs.length})
             </button>
             {[
-              { key: '4', label: '৪র্থ শ্রেণি', badge: null },
-              { key: '5', label: '৫ম শ্রেণি', badge: null },
-              { key: '6', label: '৬ষ্ঠ শ্রেণি', badge: null },
-              { key: '7', label: '৭ম শ্রেণি', badge: null },
-              { key: '8', label: '৮ম শ্রেণি', badge: null },
-              { key: '9-10', label: '৯ম-১০ম শ্রেণি', badge: 'SSC' },
-              { key: '11-12', label: 'একাদশ-দ্বাদশ', badge: 'HSC' },
+              { key: "4", label: "৪র্থ শ্রেণি", badge: null },
+              { key: "5", label: "৫ম শ্রেণি", badge: null },
+              { key: "6", label: "৬ষ্ঠ শ্রেণি", badge: null },
+              { key: "7", label: "৭ম শ্রেণি", badge: null },
+              { key: "8", label: "৮ম শ্রেণি", badge: null },
+              { key: "9-10", label: "৯ম-১০ম শ্রেণি", badge: "SSC" },
+              { key: "11-12", label: "একাদশ-দ্বাদশ", badge: "HSC" },
             ].map((tab) => {
               const isSelected =
                 selectedClass === tab.key ||
-                (tab.key === '9-10' && (selectedClass === '9' || selectedClass === '10')) ||
-                (tab.key === '11-12' && (selectedClass === '11' || selectedClass === '12'));
+                (tab.key === "9-10" &&
+                  (selectedClass === "9" || selectedClass === "10")) ||
+                (tab.key === "11-12" &&
+                  (selectedClass === "11" || selectedClass === "12"));
               return (
                 <button
                   key={tab.key}
                   onClick={() => setSelectedClass(tab.key)}
                   className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap flex items-center gap-1 ${
                     isSelected
-                      ? 'bg-gradient-to-r from-[#0A1E3C] to-[#C8102E] text-white shadow-md'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                      ? "bg-gradient-to-r from-[#0A1E3C] to-[#C8102E] text-white shadow-md"
+                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                   }`}
                 >
                   <span>{tab.label}</span>
                   {tab.badge && (
                     <span
                       className={`text-[9px] font-black px-1 py-0.2 rounded ${
-                        isSelected ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'
+                        isSelected
+                          ? "bg-white/20 text-white"
+                          : "bg-slate-200 text-slate-700"
                       }`}
                     >
                       {tab.badge}
@@ -363,14 +437,13 @@ export default function PdfsPage() {
             />
             {searchQuery && (
               <button
-                onClick={() => setSearchQuery('')}
+                onClick={() => setSearchQuery("")}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-600 cursor-pointer"
               >
                 <FaXmark className="w-3.5 h-3.5" />
               </button>
             )}
           </div>
-
         </div>
 
         {/* Dynamic TrxID Lookup & Instant Download Unlocker Bar */}
@@ -383,7 +456,9 @@ export default function PdfsPage() {
               <FaKey className="w-3.5 h-3.5" />
             </span>
             <span>
-              পেমেন্ট করেছেন? আপনার <strong className="text-slate-800">TrxID</strong> দিয়ে ডাউনলোড আনলক বা স্ট্যাটাস চেক করুন:
+              পেমেন্ট করেছেন? আপনার{" "}
+              <strong className="text-slate-800">TrxID</strong> দিয়ে ডাউনলোড
+              আনলক বা স্ট্যাটাস চেক করুন:
             </span>
           </div>
 
@@ -400,18 +475,19 @@ export default function PdfsPage() {
               disabled={checkingTrx || !quickTrxInput.trim()}
               className="bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-bold px-4 py-2 rounded-xl text-xs shadow-sm transition whitespace-nowrap"
             >
-              {checkingTrx ? 'চেক হচ্ছে...' : 'ডাউনলোড আনলক'}
+              {checkingTrx ? "চেক হচ্ছে..." : "ডাউনলোড আনলক"}
             </button>
           </div>
         </form>
-
       </div>
 
       {/* PDF Cards Grid */}
       {loading ? (
         <div className="bg-white rounded-3xl p-16 text-center border border-slate-200 space-y-3">
           <FaClock className="w-8 h-8 text-brand-600 animate-spin mx-auto" />
-          <p className="text-sm font-bold text-slate-600">হ্যান্ডনোট ও সাজেশন লোড হচ্ছে...</p>
+          <p className="text-sm font-bold text-slate-600">
+            হ্যান্ডনোট ও সাজেশন লোড হচ্ছে...
+          </p>
         </div>
       ) : filteredPdfs.length === 0 ? (
         <div className="bg-white rounded-3xl p-12 text-center border border-slate-200 space-y-4">
@@ -419,14 +495,16 @@ export default function PdfsPage() {
             <FaFilePdf className="w-7 h-7 text-rose-500" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-base font-bold text-slate-800">কোনো হ্যান্ডনোট পাওয়া যায়নি</h3>
+            <h3 className="text-base font-bold text-slate-800">
+              কোনো হ্যান্ডনোট পাওয়া যায়নি
+            </h3>
             <p className="text-xs text-slate-500">
               {pdfs.length === 0
-                ? 'অ্যাডমিন প্যানেল থেকে নতুন পিডিএফ শিট পাবলিশ করলে তা এখানে প্রদর্শিত হবে।'
-                : 'অন্য কোনো শ্রেণি সিলেক্ট করুন অথবা সার্চ কি-ওয়ার্ড পরিবর্তন করুন।'}
+                ? "অ্যাডমিন প্যানেল থেকে নতুন পিডিএফ শিট পাবলিশ করলে তা এখানে প্রদর্শিত হবে।"
+                : "অন্য কোনো শ্রেণি সিলেক্ট করুন অথবা সার্চ কি-ওয়ার্ড পরিবর্তন করুন।"}
             </p>
           </div>
-          {session?.user?.role === 'ADMIN' && (
+          {session?.user?.role === "ADMIN" && (
             <Link
               href="/admin?tab=addPdf"
               className="inline-flex items-center gap-2 bg-brand-700 hover:bg-brand-800 text-white font-bold px-5 py-2.5 rounded-xl text-xs shadow transition"
@@ -445,7 +523,7 @@ export default function PdfsPage() {
               onBuyClick={openPurchaseModal}
               onRefreshStatus={() => {
                 fetchPdfs();
-                toast.success('পেমেন্ট স্ট্যাটাস আপডেট করা হয়েছে!');
+                toast.success("পেমেন্ট স্ট্যাটাস আপডেট করা হয়েছে!");
               }}
             />
           ))}
@@ -459,9 +537,9 @@ export default function PdfsPage() {
           isOpen={modalOpen}
           onClose={() => setModalOpen(false)}
           onSuccess={handlePurchaseSuccess}
-          userPhone={session?.user?.phone || ''}
-          userName={session?.user?.name || ''}
-          userEmail={session?.user?.email || ''}
+          userPhone={session?.user?.phone || ""}
+          userName={session?.user?.name || ""}
+          userEmail={session?.user?.email || ""}
         />
       )}
     </div>

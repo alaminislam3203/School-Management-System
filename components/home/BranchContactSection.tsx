@@ -190,8 +190,9 @@ export default function BranchContactSection() {
           চলুন কথা বলি
         </h2>
         <p className="text-xs sm:text-sm md:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
-          শিক্ষানোভা একাডেমি, ৪র্থ-দ্বাদশ শ্রেণি ভর্তি, অধ্যায়ভিত্তিক রঙিন শিট কিংবা
-          পরীক্ষার রেজাল্ট নিয়ে যেকোনো প্রশ্ন থাকলে নির্দ্বিধায় বার্তা দিন।
+          শিক্ষানোভা একাডেমি, ৪র্থ-দ্বাদশ শ্রেণি ভর্তি, অধ্যায়ভিত্তিক রঙিন শিট
+          কিংবা পরীক্ষার রেজাল্ট নিয়ে যেকোনো প্রশ্ন থাকলে নির্দ্বিধায় বার্তা
+          দিন।
         </p>
       </div>
 
@@ -207,7 +208,7 @@ export default function BranchContactSection() {
               rel="noopener noreferrer"
               className="group relative bg-slate-50/70 hover:bg-white rounded-2xl p-3.5 sm:p-5 lg:p-6 border border-slate-200/80 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
             >
-              <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center mb-3 sm:mb-5 text-white bg-[#0F2C59] group-hover:scale-105 group-hover:bg-[#C8102E] transition-all duration-300 shadow-md">
+              <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center mb-3 sm:mb-5 text-white bg-[#0F2C59] group-hover:scale-105 group-hover:bg-[#0d6efd] transition-all duration-300 shadow-md">
                 <IconComponent className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div className="space-y-0.5 sm:space-y-1">

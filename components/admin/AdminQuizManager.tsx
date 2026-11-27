@@ -131,7 +131,10 @@ export default function AdminQuizManager() {
     const combineWithCompulsory = (deptSubjects: QuizSubjectItem[]) => {
       const seen = new Set<string>();
       const result: QuizSubjectItem[] = [];
-      for (const item of [...(COMPULSORY_SUBJECTS_9_10 || []), ...(deptSubjects || [])]) {
+      for (const item of [
+        ...(COMPULSORY_SUBJECTS_9_10 || []),
+        ...(deptSubjects || []),
+      ]) {
         if (!seen.has(item.name)) {
           seen.add(item.name);
           result.push(item);
@@ -140,9 +143,12 @@ export default function AdminQuizManager() {
       return result;
     };
 
-    if (selectedGroup === "science") return combineWithCompulsory(SCIENCE_SUBJECTS_9_10 || []);
-    if (selectedGroup === "humanities") return combineWithCompulsory(HUMANITIES_SUBJECTS_9_10 || []);
-    if (selectedGroup === "commerce") return combineWithCompulsory(COMMERCE_SUBJECTS_9_10 || []);
+    if (selectedGroup === "science")
+      return combineWithCompulsory(SCIENCE_SUBJECTS_9_10 || []);
+    if (selectedGroup === "humanities")
+      return combineWithCompulsory(HUMANITIES_SUBJECTS_9_10 || []);
+    if (selectedGroup === "commerce")
+      return combineWithCompulsory(COMMERCE_SUBJECTS_9_10 || []);
     return COMPULSORY_SUBJECTS_9_10 || [];
   }, [selectedClass, selectedGroup]);
 
@@ -554,7 +560,9 @@ export default function AdminQuizManager() {
         body: JSON.stringify({ covers: nextCovers }),
       });
       if (res.ok) {
-        toast.success("কভার ইমেজ ডেটাবেজ থেকে রিমুভ ও স্থায়ীভাবে আপডেট করা হয়েছে!");
+        toast.success(
+          "কভার ইমেজ ডেটাবেজ থেকে রিমুভ ও স্থায়ীভাবে আপডেট করা হয়েছে!",
+        );
       } else {
         toast.success("কভার ইমেজ ব্রাউজার থেকে রিমুভ হয়েছে।");
       }
@@ -574,7 +582,9 @@ export default function AdminQuizManager() {
 
     const payload: QuizCovers = isRealCovers ? customCovers : covers;
     setIsSavingCovers(true);
-    const saveToastId = toast.loading("কভার ইমেজ ডেটাবেজে সংরক্ষণ করা হচ্ছে...");
+    const saveToastId = toast.loading(
+      "কভার ইমেজ ডেটাবেজে সংরক্ষণ করা হচ্ছে...",
+    );
     try {
       saveStoredQuizCovers(payload);
       const res = await fetch("/api/quiz/covers", {
@@ -588,10 +598,13 @@ export default function AdminQuizManager() {
           setCovers(data.covers);
           saveStoredQuizCovers(data.covers);
         }
-        toast.success(data.message || "সকল কভার ইমেজ ডেটাবেজে সফলভাবে সংরক্ষিত হয়েছে!", {
-          id: saveToastId,
-          duration: 4000,
-        });
+        toast.success(
+          data.message || "সকল কভার ইমেজ ডেটাবেজে সফলভাবে সংরক্ষিত হয়েছে!",
+          {
+            id: saveToastId,
+            duration: 4000,
+          },
+        );
         setMsg({
           text: "কুইজ কার্ডের কভার ইমেজ ডেটাবেজে সফলভাবে সংরক্ষণ ও আপডেট করা হয়েছে!",
           type: "success",
@@ -1279,7 +1292,8 @@ export default function AdminQuizManager() {
           const data = await res.json();
           if (res.ok) {
             toast.success(
-              data.message || "সার্ভার ফাইল থেকে সকল প্রশ্ন সফলভাবে ইমপোর্ট হয়েছে!",
+              data.message ||
+                "সার্ভার ফাইল থেকে সকল প্রশ্ন সফলভাবে ইমপোর্ট হয়েছে!",
               { id: importToastId, duration: 5000 },
             );
             setMsg({
@@ -1374,7 +1388,7 @@ export default function AdminQuizManager() {
                 onClick={() => setCategory("paid")}
                 className={`py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
                   category === "paid"
-                    ? "bg-[#C8102E] text-white shadow-xs"
+                    ? "bg-[#0d6efd] text-white shadow-xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -1435,7 +1449,12 @@ export default function AdminQuizManager() {
               >
                 {availableSubjects.map((s) => (
                   <option key={s.name} value={s.name}>
-                    {s.icon ? s.icon : <FaBookOpen className="w-3.5 h-3.5 inline mr-1 text-slate-500" />} {s.name}
+                    {s.icon ? (
+                      s.icon
+                    ) : (
+                      <FaBookOpen className="w-3.5 h-3.5 inline mr-1 text-slate-500" />
+                    )}{" "}
+                    {s.name}
                   </option>
                 ))}
               </select>
@@ -1450,79 +1469,78 @@ export default function AdminQuizManager() {
           </div>
 
           {/* Academic Group Selector for Class 9-12 (Science / Humanities / Commerce / Compulsory) */}
-          {category === "subject" &&
-            selectedClass >= 9 && (
-              <div className="col-span-1 md:col-span-3 pt-3 border-t border-slate-200/80">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 mb-2">
-                  <span className="text-xs font-black text-slate-800 flex items-center gap-1.5">
-                    <span>
-                       {toBengaliClass(selectedClass)} শ্রেণির বিভাগ নির্বাচন:
-                    </span>
-                    <span className="text-[10px] bg-red-50 text-[#C8102E] font-bold px-2 py-0.5 rounded-full border border-red-200">
-                      বিভাগভিত্তিক MCQ ম্যানেজমেন্ট
-                    </span>
+          {category === "subject" && selectedClass >= 9 && (
+            <div className="col-span-1 md:col-span-3 pt-3 border-t border-slate-200/80">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 mb-2">
+                <span className="text-xs font-black text-slate-800 flex items-center gap-1.5">
+                  <span>
+                    {toBengaliClass(selectedClass)} শ্রেণির বিভাগ নির্বাচন:
                   </span>
-                  <span className="text-[10px] text-slate-500 font-semibold">
-                    নির্বাচিত বিভাগের বিষয়গুলো পাশের ড্রপডাউনে স্বয়ংক্রিয়ভাবে
-                    লোড হবে
+                  <span className="text-[10px] bg-red-50 text-[#C8102E] font-bold px-2 py-0.5 rounded-full border border-red-200">
+                    বিভাগভিত্তিক MCQ ম্যানেজমেন্ট
                   </span>
-                </div>
-
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedGroup("science")}
-                    className={`p-2.5 rounded-xl text-xs font-black transition border flex items-center justify-center gap-2 ${
-                      selectedGroup === "science"
-                        ? "bg-blue-600 text-white border-blue-600 shadow-sm"
-                        : "bg-white text-slate-700 hover:bg-blue-50 hover:border-blue-200 border-slate-200"
-                    }`}
-                  >
-                    <FaAtom className="w-4 h-4 text-purple-600 inline" />
-                    <span>বিজ্ঞান বিভাগ</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setSelectedGroup("humanities")}
-                    className={`p-2.5 rounded-xl text-xs font-black transition border flex items-center justify-center gap-2 ${
-                      selectedGroup === "humanities"
-                        ? "bg-amber-600 text-white border-amber-600 shadow-sm"
-                        : "bg-white text-slate-700 hover:bg-amber-50 hover:border-amber-200 border-slate-200"
-                    }`}
-                  >
-                    <FaLandmark className="w-4 h-4 text-amber-600 inline" />
-                    <span>মানবিক বিভাগ</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setSelectedGroup("commerce")}
-                    className={`p-2.5 rounded-xl text-xs font-black transition border flex items-center justify-center gap-2 ${
-                      selectedGroup === "commerce"
-                        ? "bg-emerald-600 text-white border-emerald-600 shadow-sm"
-                        : "bg-white text-slate-700 hover:bg-emerald-50 hover:border-emerald-200 border-slate-200"
-                    }`}
-                  >
-                    <FaBriefcase className="w-4 h-4 text-emerald-600 inline" />
-                    <span>ব্যবসায় শিক্ষা</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setSelectedGroup("compulsory")}
-                    className={`p-2.5 rounded-xl text-xs font-black transition border flex items-center justify-center gap-2 ${
-                      selectedGroup === "compulsory"
-                        ? "bg-[#0A1E3C] text-white border-[#0A1E3C] shadow-sm"
-                        : "bg-white text-slate-700 hover:bg-slate-100 hover:border-slate-300 border-slate-200"
-                    }`}
-                  >
-                    <FaGlobe className="w-4 h-4 text-blue-600 inline" />
-                    <span>আবশ্যিক বিষয়</span>
-                  </button>
-                </div>
+                </span>
+                <span className="text-[10px] text-slate-500 font-semibold">
+                  নির্বাচিত বিভাগের বিষয়গুলো পাশের ড্রপডাউনে স্বয়ংক্রিয়ভাবে লোড
+                  হবে
+                </span>
               </div>
-            )}
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSelectedGroup("science")}
+                  className={`p-2.5 rounded-xl text-xs font-black transition border flex items-center justify-center gap-2 ${
+                    selectedGroup === "science"
+                      ? "bg-blue-600 text-white border-blue-600 shadow-sm"
+                      : "bg-white text-slate-700 hover:bg-blue-50 hover:border-blue-200 border-slate-200"
+                  }`}
+                >
+                  <FaAtom className="w-4 h-4 text-purple-600 inline" />
+                  <span>বিজ্ঞান বিভাগ</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedGroup("humanities")}
+                  className={`p-2.5 rounded-xl text-xs font-black transition border flex items-center justify-center gap-2 ${
+                    selectedGroup === "humanities"
+                      ? "bg-amber-600 text-white border-amber-600 shadow-sm"
+                      : "bg-white text-slate-700 hover:bg-amber-50 hover:border-amber-200 border-slate-200"
+                  }`}
+                >
+                  <FaLandmark className="w-4 h-4 text-amber-600 inline" />
+                  <span>মানবিক বিভাগ</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedGroup("commerce")}
+                  className={`p-2.5 rounded-xl text-xs font-black transition border flex items-center justify-center gap-2 ${
+                    selectedGroup === "commerce"
+                      ? "bg-emerald-600 text-white border-emerald-600 shadow-sm"
+                      : "bg-white text-slate-700 hover:bg-emerald-50 hover:border-emerald-200 border-slate-200"
+                  }`}
+                >
+                  <FaBriefcase className="w-4 h-4 text-emerald-600 inline" />
+                  <span>ব্যবসায় শিক্ষা</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedGroup("compulsory")}
+                  className={`p-2.5 rounded-xl text-xs font-black transition border flex items-center justify-center gap-2 ${
+                    selectedGroup === "compulsory"
+                      ? "bg-[#0A1E3C] text-white border-[#0A1E3C] shadow-sm"
+                      : "bg-white text-slate-700 hover:bg-slate-100 hover:border-slate-300 border-slate-200"
+                  }`}
+                >
+                  <FaGlobe className="w-4 h-4 text-blue-600 inline" />
+                  <span>আবশ্যিক বিষয়</span>
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
@@ -1551,7 +1569,7 @@ export default function AdminQuizManager() {
           }}
           className={`px-4 py-2 rounded-2xl text-xs font-bold transition flex items-center gap-2 ${
             activeTab === "add"
-              ? "bg-[#C8102E] text-white shadow-sm"
+              ? "bg-[#0d6efd] text-white shadow-sm"
               : "bg-white hover:bg-slate-100 text-slate-700 border border-slate-200"
           }`}
         >
@@ -1708,7 +1726,7 @@ export default function AdminQuizManager() {
                 resetForm();
                 setActiveTab("add");
               }}
-              className="px-3.5 py-1.5 rounded-xl bg-[#C8102E] hover:bg-[#A50D26] text-white font-bold text-xs shadow-xs transition flex items-center gap-1.5"
+              className="px-3.5 py-1.5 rounded-xl bg-[#0d6efd] hover:bg-[#A50D26] text-white font-bold text-xs shadow-xs transition flex items-center gap-1.5"
             >
               <FaPlus className="w-3 h-3" />
               <span>নতুন প্রশ্ন যোগ</span>
@@ -1953,7 +1971,7 @@ export default function AdminQuizManager() {
           <div className="flex items-center gap-3 pt-2">
             <button
               type="submit"
-              className="px-6 py-3 rounded-2xl bg-[#C8102E] hover:bg-[#A50D26] text-white font-black text-xs sm:text-sm shadow-md transition active:scale-98"
+              className="px-6 py-3 rounded-2xl bg-[#0d6efd] hover:bg-[#A50D26] text-white font-black text-xs sm:text-sm shadow-md transition active:scale-98"
             >
               {editingIndex !== null
                 ? " পরিবর্তন সংরক্ষণ করুন"
@@ -2097,7 +2115,7 @@ export default function AdminQuizManager() {
           <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
             <div>
               <h4 className="text-sm font-black text-slate-800 flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#C8102E]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#0d6efd]" />
                 শ্রেণিভিত্তিক পেইড মডেল টেস্টের ফি (Class-wise Paid Tests)
               </h4>
               <p className="text-xs text-slate-500 font-medium mt-0.5">
@@ -2196,7 +2214,9 @@ export default function AdminQuizManager() {
                 অধ্যায়ভিত্তিক টেস্টের ফি (Chapter-wise Paid Chapters Fee)
               </h4>
               <p className="text-xs text-slate-500 font-medium mt-0.5">
-                প্রতিটি বিষয়ের ১ম ও ২য় অধ্যায় সম্পূর্ণ ফ্রি থাকবে। ৩য় অধ্যায় থেকে বাকি পেইড অধ্যায়গুলো দেখার জন্য ও পরীক্ষায় অংশ নিতে শিক্ষার্থীরা এই ফি প্রদান করবে।
+                প্রতিটি বিষয়ের ১ম ও ২য় অধ্যায় সম্পূর্ণ ফ্রি থাকবে। ৩য় অধ্যায়
+                থেকে বাকি পেইড অধ্যায়গুলো দেখার জন্য ও পরীক্ষায় অংশ নিতে
+                শিক্ষার্থীরা এই ফি প্রদান করবে।
               </p>
             </div>
 
@@ -2565,7 +2585,7 @@ export default function AdminQuizManager() {
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-black text-slate-800">
-                         {toBengaliClass(cls)} শ্রেণি
+                        {toBengaliClass(cls)} শ্রেণি
                       </span>
                       {coverUrl && (
                         <button
@@ -2671,13 +2691,20 @@ export default function AdminQuizManager() {
                   বিষয়ভিত্তিক পাঠ্যবইয়ের কভার ফটো ম্যানেজমেন্ট
                 </h4>
                 <p className="text-xs text-slate-600 font-medium mt-0.5">
-                  প্রতিটি বিষয়ের আলাদা আলাদা কভার ফটো এখন কেন্দ্রীয়ভাবে <strong>&quot;NCTB পাঠ্যবই ও বিষয়&quot;</strong> সেকশনে সরাসরি সেট ও এডিট করা যায়।
+                  প্রতিটি বিষয়ের আলাদা আলাদা কভার ফটো এখন কেন্দ্রীয়ভাবে{" "}
+                  <strong>&quot;NCTB পাঠ্যবই ও বিষয়&quot;</strong> সেকশনে সরাসরি
+                  সেট ও এডিট করা যায়।
                 </p>
               </div>
             </div>
 
             <p className="text-xs text-slate-500 leading-relaxed pl-13">
-              প্রতিটি ক্লাসের প্রতিটি বিষয়ের জন্য নিজস্ব কভার ফটো আপলোড, প্রিভিউ এবং লিংক সেট করার সম্পূর্ণ সুবিধা সাইডবারের <strong>&quot;NCTB পাঠ্যবই ও বিষয়&quot;</strong> ম্যানেজমেন্ট ট্যাবে নিয়ে যাওয়া হয়েছে। সেখানে যেকোনো বিষয়ের কভার ফটো পরিবর্তন করলে তা সরাসরি ডেটাবেজে এবং <code>/quiz</code> পেজের সাবজেক্ট কার্ডে স্বয়ংক্রিয়ভাবে প্রদর্শিত হবে।
+              প্রতিটি ক্লাসের প্রতিটি বিষয়ের জন্য নিজস্ব কভার ফটো আপলোড, প্রিভিউ
+              এবং লিংক সেট করার সম্পূর্ণ সুবিধা সাইডবারের{" "}
+              <strong>&quot;NCTB পাঠ্যবই ও বিষয়&quot;</strong> ম্যানেজমেন্ট
+              ট্যাবে নিয়ে যাওয়া হয়েছে। সেখানে যেকোনো বিষয়ের কভার ফটো পরিবর্তন
+              করলে তা সরাসরি ডেটাবেজে এবং <code>/quiz</code> পেজের সাবজেক্ট
+              কার্ডে স্বয়ংক্রিয়ভাবে প্রদর্শিত হবে।
             </p>
           </div>
 
@@ -2699,8 +2726,6 @@ export default function AdminQuizManager() {
           </div>
         </div>
       )}
-
-
 
       {/* ─────────────────────────────────────────────────────────────
           TAB 7:  JSON AUTO-IMPORT MANAGER (SUBJECT-WISE & ALL-SUBJECTS)
@@ -2742,7 +2767,7 @@ export default function AdminQuizManager() {
                 onClick={() => setImportScope("single")}
                 className={`px-3 py-2 rounded-xl text-xs font-black transition flex items-center gap-1.5 cursor-pointer ${
                   importScope === "single"
-                    ? "bg-[#C8102E] text-white shadow-xs"
+                    ? "bg-[#0d6efd] text-white shadow-xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -2766,7 +2791,7 @@ export default function AdminQuizManager() {
                     onClick={() => setImportTargetClass(c)}
                     className={`w-8 h-8 rounded-lg text-xs font-black transition cursor-pointer ${
                       importTargetClass === c
-                        ? "bg-[#C8102E] text-white shadow-xs"
+                        ? "bg-[#0d6efd] text-white shadow-xs"
                         : "bg-transparent text-slate-700 hover:bg-slate-100"
                     }`}
                   >
@@ -3083,7 +3108,11 @@ export default function AdminQuizManager() {
                       className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs hover:border-teal-400 transition space-y-2 flex flex-col justify-between"
                     >
                       <div className="flex items-center gap-3">
-                        {subj.icon ? <span className="text-2xl">{subj.icon}</span> : <FaBookOpen className="w-6 h-6 text-slate-700" />}
+                        {subj.icon ? (
+                          <span className="text-2xl">{subj.icon}</span>
+                        ) : (
+                          <FaBookOpen className="w-6 h-6 text-slate-700" />
+                        )}
                         <div className="space-y-0.5">
                           <h5 className="text-xs sm:text-sm font-black text-slate-800 line-clamp-1">
                             {subj.name}

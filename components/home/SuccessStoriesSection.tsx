@@ -1,35 +1,35 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect, useRef } from 'react';
-import Link from 'next/link';
+import React, { useState, useEffect, useRef } from "react";
+import Link from "next/link";
 import {
   FaChevronLeft,
   FaChevronRight,
   FaAward,
   FaGraduationCap,
   FaImage,
-} from 'react-icons/fa6';
-import { AchieverItem } from '@/lib/defaultAchievers';
-import { toBengaliClass } from '@/lib/defaultQuizData';
+} from "react-icons/fa6";
+import { AchieverItem } from "@/lib/defaultAchievers";
+import { toBengaliClass } from "@/lib/defaultQuizData";
 
 const CLASS_TABS = [
-  { label: 'সকল সাফল্য', value: 'all' },
-  { label: 'দ্বাদশ শ্রেণি', value: '12' },
-  { label: 'একাদশ শ্রেণি', value: '11' },
-  { label: '১০ম শ্রেণি', value: '10' },
-  { label: '৯ম শ্রেণি', value: '9' },
-  { label: '৮ম শ্রেণি', value: '8' },
-  { label: '৭ম শ্রেণি', value: '7' },
-  { label: '৬ষ্ঠ শ্রেণি', value: '6' },
-  { label: '৫ম শ্রেণি', value: '5' },
-  { label: '৪র্থ শ্রেণি', value: '4' },
+  { label: "সকল সাফল্য", value: "all" },
+  { label: "দ্বাদশ শ্রেণি", value: "12" },
+  { label: "একাদশ শ্রেণি", value: "11" },
+  { label: "১০ম শ্রেণি", value: "10" },
+  { label: "৯ম শ্রেণি", value: "9" },
+  { label: "৮ম শ্রেণি", value: "8" },
+  { label: "৭ম শ্রেণি", value: "7" },
+  { label: "৬ষ্ঠ শ্রেণি", value: "6" },
+  { label: "৫ম শ্রেণি", value: "5" },
+  { label: "৪র্থ শ্রেণি", value: "4" },
 ];
 
 export default function SuccessStoriesSection() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   const [achievers, setAchievers] = useState<AchieverItem[]>([]);
-  const [selectedClass, setSelectedClass] = useState<string>('all');
+  const [selectedClass, setSelectedClass] = useState<string>("all");
   const [loading, setLoading] = useState<boolean>(true);
   const [loadedImages, setLoadedImages] = useState<Record<string, boolean>>({});
   const [isPaused, setIsPaused] = useState<boolean>(false);
@@ -47,14 +47,14 @@ export default function SuccessStoriesSection() {
       const container = scrollContainerRef.current;
       const maxScroll = container.scrollWidth - container.clientWidth;
 
-      const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
+      const isMobile = typeof window !== "undefined" && window.innerWidth < 640;
       const scrollStep = isMobile ? container.clientWidth * 0.9 : 320;
 
       // Loop back to beginning when reaching the end
       if (container.scrollLeft >= maxScroll - 15) {
-        container.scrollTo({ left: 0, behavior: 'smooth' });
+        container.scrollTo({ left: 0, behavior: "smooth" });
       } else {
-        container.scrollBy({ left: scrollStep, behavior: 'smooth' });
+        container.scrollBy({ left: scrollStep, behavior: "smooth" });
       }
     }, 3000);
 
@@ -65,10 +65,10 @@ export default function SuccessStoriesSection() {
     try {
       setLoading(true);
       const url =
-        selectedClass === 'all'
-          ? '/api/achievers'
+        selectedClass === "all"
+          ? "/api/achievers"
           : `/api/achievers?classGrade=${selectedClass}`;
-      const res = await fetch(url, { cache: 'no-store' });
+      const res = await fetch(url, { cache: "no-store" });
       const data = await res.json();
       if (data.achievers && Array.isArray(data.achievers)) {
         setAchievers(data.achievers);
@@ -82,13 +82,15 @@ export default function SuccessStoriesSection() {
     }
   };
 
-  const handleScroll = (direction: 'left' | 'right') => {
+  const handleScroll = (direction: "left" | "right") => {
     if (!scrollContainerRef.current) return;
-    const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
-    const scrollAmount = isMobile ? scrollContainerRef.current.clientWidth * 0.9 : 320;
+    const isMobile = typeof window !== "undefined" && window.innerWidth < 640;
+    const scrollAmount = isMobile
+      ? scrollContainerRef.current.clientWidth * 0.9
+      : 320;
     scrollContainerRef.current.scrollBy({
-      left: direction === 'left' ? -scrollAmount : scrollAmount,
-      behavior: 'smooth',
+      left: direction === "left" ? -scrollAmount : scrollAmount,
+      behavior: "smooth",
     });
   };
 
@@ -97,7 +99,7 @@ export default function SuccessStoriesSection() {
     <div
       ref={scrollContainerRef}
       className="flex gap-2 sm:gap-6 overflow-x-auto py-3 px-1 sm:px-4 no-scrollbar"
-      style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+      style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
     >
       {[1, 2, 3, 4, 5, 6].map((i) => (
         <div
@@ -121,7 +123,7 @@ export default function SuccessStoriesSection() {
           <div className="p-1.5 sm:p-5 flex flex-col justify-between flex-1 space-y-1 sm:space-y-2 border-t border-slate-100">
             <div className="space-y-1 sm:space-y-2">
               {/* Name Skeleton (Crimson light bar) */}
-              <div className="h-3 sm:h-5 bg-[#C8102E]/20 rounded-xs w-4/5" />
+              <div className="h-3 sm:h-5 bg-[#0d6efd]/20 rounded-xs w-4/5" />
               {/* Class Skeleton */}
               <div className="h-2 sm:h-3.5 bg-slate-200 rounded-xs w-3/5" />
               {/* Achievement Skeleton */}
@@ -148,13 +150,14 @@ export default function SuccessStoriesSection() {
 
         {/* UCC Style Red Accent Line With Center Block */}
         <div className="flex items-center justify-center gap-1.5 pt-1">
-          <div className="w-9 h-[3px] bg-[#C8102E] rounded-full" />
-          <div className="w-3 h-[6px] bg-[#C8102E] rounded-xs" />
-          <div className="w-9 h-[3px] bg-[#C8102E] rounded-full" />
+          <div className="w-9 h-[3px] bg-[#0d6efd] rounded-full" />
+          <div className="w-3 h-[6px] bg-[#0d6efd] rounded-xs" />
+          <div className="w-9 h-[3px] bg-[#0d6efd] rounded-full" />
         </div>
 
         <p className="text-xs sm:text-sm text-slate-500 max-w-xl mx-auto pt-1 font-medium">
-          ৪র্থ থেকে দ্বাদশ শ্রেণির মেধাবী শিক্ষার্থীদের বোর্ড পরীক্ষা, মূল্যায়ন ও মডেল টেস্টে ধারাবাহিক সাফল্য
+          ৪র্থ থেকে দ্বাদশ শ্রেণির মেধাবী শিক্ষার্থীদের বোর্ড পরীক্ষা, মূল্যায়ন
+          ও মডেল টেস্টে ধারাবাহিক সাফল্য
         </p>
       </div>
 
@@ -167,8 +170,8 @@ export default function SuccessStoriesSection() {
             onClick={() => setSelectedClass(tab.value)}
             className={`px-3.5 py-1.5 rounded-sm text-xs font-bold transition-all whitespace-nowrap ${
               selectedClass === tab.value
-                ? 'bg-[#C8102E] text-white shadow-xs'
-                : 'bg-white text-slate-700 hover:text-[#C8102E] hover:bg-red-50 border border-slate-200/90'
+                ? "bg-[#0d6efd] text-white shadow-xs"
+                : "bg-white text-slate-700 hover:text-[#C8102E] hover:bg-red-50 border border-slate-200/90"
             }`}
           >
             {tab.label}
@@ -187,10 +190,10 @@ export default function SuccessStoriesSection() {
         {/* Left Arrow Button */}
         <button
           type="button"
-          onClick={() => handleScroll('left')}
+          onClick={() => handleScroll("left")}
           title="পূর্ববর্তী শিক্ষার্থী"
           aria-label="Previous Student"
-          className="absolute left-0 sm:-left-3 top-1/2 -translate-y-1/2 z-20 w-6 sm:w-8 h-9 sm:h-12 bg-[#C8102E]/90 hover:bg-[#A50D26] text-white flex items-center justify-center shadow-lg transition-all rounded-xs focus:outline-none"
+          className="absolute left-0 sm:-left-3 top-1/2 -translate-y-1/2 z-20 w-6 sm:w-8 h-9 sm:h-12 bg-[#0d6efd]/90 hover:bg-[#A50D26] text-white flex items-center justify-center shadow-lg transition-all rounded-xs focus:outline-none"
         >
           <FaChevronLeft className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />
         </button>
@@ -198,10 +201,10 @@ export default function SuccessStoriesSection() {
         {/* Right Arrow Button */}
         <button
           type="button"
-          onClick={() => handleScroll('right')}
+          onClick={() => handleScroll("right")}
           title="পরবর্তী শিক্ষার্থী"
           aria-label="Next Student"
-          className="absolute right-0 sm:-right-3 top-1/2 -translate-y-1/2 z-20 w-6 sm:w-8 h-9 sm:h-12 bg-[#C8102E]/90 hover:bg-[#A50D26] text-white flex items-center justify-center shadow-lg transition-all rounded-xs focus:outline-none"
+          className="absolute right-0 sm:-right-3 top-1/2 -translate-y-1/2 z-20 w-6 sm:w-8 h-9 sm:h-12 bg-[#0d6efd]/90 hover:bg-[#A50D26] text-white flex items-center justify-center shadow-lg transition-all rounded-xs focus:outline-none"
         >
           <FaChevronRight className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />
         </button>
@@ -215,7 +218,7 @@ export default function SuccessStoriesSection() {
           <div
             ref={scrollContainerRef}
             className="flex gap-2 sm:gap-6 overflow-x-auto scroll-smooth py-3 px-1 sm:px-4 no-scrollbar"
-            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
             {achievers.map((student) => {
               const isImgLoaded = loadedImages[student.id];
@@ -245,12 +248,12 @@ export default function SuccessStoriesSection() {
                         }))
                       }
                       className={`w-full h-full object-cover object-top transition-all duration-500 group-hover/card:scale-105 ${
-                        isImgLoaded ? 'opacity-100' : 'opacity-0'
+                        isImgLoaded ? "opacity-100" : "opacity-0"
                       }`}
                     />
 
                     {student.badge && (
-                      <span className="absolute top-1 right-1 sm:top-2.5 sm:right-2.5 bg-[#C8102E] text-white text-[7px] sm:text-[10px] font-bold px-1 sm:px-2 py-0.5 rounded-xs shadow-xs tracking-wider">
+                      <span className="absolute top-1 right-1 sm:top-2.5 sm:right-2.5 bg-[#0d6efd] text-white text-[7px] sm:text-[10px] font-bold px-1 sm:px-2 py-0.5 rounded-xs shadow-xs tracking-wider">
                         {student.badge}
                       </span>
                     )}
@@ -263,7 +266,10 @@ export default function SuccessStoriesSection() {
                   {/* Student Information Box */}
                   <div className="p-1.5 sm:p-5 flex flex-col justify-between flex-1 text-left space-y-0.5 sm:space-y-1.5 border-t border-slate-100">
                     <div>
-                      <h3 className="text-[10px] sm:text-lg font-bold text-[#C8102E] leading-tight truncate group-hover/card:underline" title={student.name}>
+                      <h3
+                        className="text-[10px] sm:text-lg font-bold text-[#C8102E] leading-tight truncate group-hover/card:underline"
+                        title={student.name}
+                      >
                         {student.name}
                       </h3>
                       <p className="text-[9px] sm:text-sm font-bold text-slate-800 leading-tight mt-0.5 truncate">
@@ -275,7 +281,10 @@ export default function SuccessStoriesSection() {
                     </div>
 
                     <div className="pt-1 sm:pt-2 border-t border-slate-100/80">
-                      <p className="text-[8px] sm:text-[11px] text-slate-500 font-medium truncate flex items-center gap-0.5 sm:gap-1" title={student.institution}>
+                      <p
+                        className="text-[8px] sm:text-[11px] text-slate-500 font-medium truncate flex items-center gap-0.5 sm:gap-1"
+                        title={student.institution}
+                      >
                         <FaGraduationCap className="text-slate-400 shrink-0 w-2 h-2 sm:w-3 sm:h-3" />
                         <span className="truncate">{student.institution}</span>
                       </p>
@@ -292,7 +301,7 @@ export default function SuccessStoriesSection() {
       <div className="text-center pt-2">
         <Link
           href="/results"
-          className="inline-flex items-center gap-2 bg-[#0A1E3C] hover:bg-[#C8102E] text-white font-bold text-xs px-5 py-2.5 rounded-sm transition shadow-xs"
+          className="inline-flex items-center gap-2 bg-[#0A1E3C] hover:bg-[#0d6efd] text-white font-bold text-xs px-5 py-2.5 rounded-sm transition shadow-xs"
         >
           <FaAward className="text-amber-400" />
           <span>সকল পরীক্ষার ফলাফল ও মেধা তালিকা দেখুন</span>

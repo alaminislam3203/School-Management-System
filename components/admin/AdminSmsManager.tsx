@@ -153,7 +153,7 @@ export default function AdminSmsManager() {
           nextState
             ? "বাল্ক এসএমএস সার্ভিস সফলভাবে চালু (ON) করা হয়েছে! এখন সকল বাল্ক এসএমএস যাবে।"
             : "বাল্ক এসএমএস সার্ভিস সফলভাবে বন্ধ (OFF) করা হয়েছে! এখন কোনো বাল্ক এসএমএস যাবে না।",
-          { icon: nextState ? "🟢" : "🔴", duration: 4000 }
+          { icon: nextState ? "🟢" : "🔴", duration: 4000 },
         );
       } else {
         toast.error(data.error || "সেটিংস পরিবর্তন ব্যর্থ হয়েছে");
@@ -235,7 +235,7 @@ export default function AdminSmsManager() {
     if (!isSmsEnabled) {
       toast.error(
         "বাল্ক এসএমএস সার্ভিস বর্তমানে বন্ধ (OFF) রয়েছে! এসএমএস পাঠাতে আগে উপরের সুইচটি অন (ON) করুন।",
-        { icon: "⚠️", duration: 4000 }
+        { icon: "⚠️", duration: 4000 },
       );
       return;
     }
@@ -290,7 +290,7 @@ export default function AdminSmsManager() {
     if (!isSmsEnabled) {
       toast.error(
         "বাল্ক এসএমএস সার্ভিস বর্তমানে বন্ধ (OFF) রয়েছে! এসএমএস পাঠাতে আগে উপরের সুইচটি অন (ON) করুন।",
-        { icon: "⚠️", duration: 4000 }
+        { icon: "⚠️", duration: 4000 },
       );
       return;
     }
@@ -333,7 +333,7 @@ export default function AdminSmsManager() {
     if (!isSmsEnabled) {
       toast.error(
         "বাল্ক এসএমএস সার্ভিস বর্তমানে বন্ধ (OFF) রয়েছে! এসএমএস পাঠাতে আগে উপরের সুইচটি অন (ON) করুন।",
-        { icon: "⚠️", duration: 4000 }
+        { icon: "⚠️", duration: 4000 },
       );
       return;
     }
@@ -385,7 +385,7 @@ export default function AdminSmsManager() {
     if (!isSmsEnabled) {
       toast.error(
         "বাল্ক এসএমএস সার্ভিস বর্তমানে বন্ধ (OFF) রয়েছে! এসএমএস পাঠাতে আগে উপরের সুইচটি অন (ON) করুন।",
-        { icon: "⚠️", duration: 4000 }
+        { icon: "⚠️", duration: 4000 },
       );
       return;
     }
@@ -444,7 +444,7 @@ export default function AdminSmsManager() {
     <div suppressHydrationWarning className="space-y-6">
       {/* 1. Header & Live Balance Hero Card */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#07172C] via-[#0F2C59] to-[#0A1E3C] p-6 sm:p-8 text-white shadow-xl border border-slate-700/60">
-        <div className="absolute top-0 right-1/4 w-80 h-80 bg-[#C8102E]/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-1/4 w-80 h-80 bg-[#0d6efd]/15 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-10 left-10 w-60 h-60 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
@@ -594,7 +594,9 @@ export default function AdminSmsManager() {
                 </span>
               </div>
               <p className="text-xs text-rose-700 leading-relaxed">
-                এই সুইচটি বন্ধ থাকায় নোটিশ, ফি রিমাইন্ডার বা অন্য কোনো বাল্ক এসএমএস শিক্ষার্থীর ফোনে যাবে না। এসএমএস চালু করতে সুইচটি অন (ON) করুন।
+                এই সুইচটি বন্ধ থাকায় নোটিশ, ফি রিমাইন্ডার বা অন্য কোনো বাল্ক
+                এসএমএস শিক্ষার্থীর ফোনে যাবে না। এসএমএস চালু করতে সুইচটি অন (ON)
+                করুন।
               </p>
             </div>
           </div>
@@ -1282,7 +1284,14 @@ export default function AdminSmsManager() {
 
                     <div className="flex items-center justify-between text-[10px] text-slate-400 font-medium">
                       <span>{log.recipientCount}টি প্রাপক নম্বর</span>
-                      <span>{new Date(log.timestamp).toLocaleDateString("bn-BD", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span>
+                      <span>
+                        {new Date(log.timestamp).toLocaleDateString("bn-BD", {
+                          day: "numeric",
+                          month: "short",
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        })}
+                      </span>
                     </div>
                   </div>
                 ))}
@@ -1508,7 +1517,7 @@ export default function AdminSmsManager() {
                 className={`w-full py-2.5 rounded-xl text-white text-xs font-bold flex items-center justify-center gap-2 shadow-xs transition disabled:opacity-50 cursor-pointer ${
                   !isSmsEnabled
                     ? "bg-rose-700 hover:bg-rose-800"
-                    : "bg-[#C8102E] hover:bg-[#A60D26]"
+                    : "bg-[#0d6efd] hover:bg-[#A60D26]"
                 }`}
               >
                 {sendingTest ? (

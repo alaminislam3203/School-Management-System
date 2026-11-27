@@ -463,13 +463,14 @@ function SubjectDetailsContent() {
           .then((r) => r.json())
           .catch(() => ({ success: false, chapters: [] }));
 
-        const [examsRes, qsRes, coversRes, subjectsRes, chaptersRes] = await Promise.all([
-          examsPromise,
-          questionsPromise,
-          coversPromise,
-          subjectsPromise,
-          chaptersPromise,
-        ]);
+        const [examsRes, qsRes, coversRes, subjectsRes, chaptersRes] =
+          await Promise.all([
+            examsPromise,
+            questionsPromise,
+            coversPromise,
+            subjectsPromise,
+            chaptersPromise,
+          ]);
 
         if (!isMounted) return;
 
@@ -504,19 +505,28 @@ function SubjectDetailsContent() {
           setBankQuestions(localQs);
         }
 
-        const baseCovers = coversRes?.covers || getStoredQuizCovers() || DEFAULT_QUIZ_COVERS;
+        const baseCovers =
+          coversRes?.covers || getStoredQuizCovers() || DEFAULT_QUIZ_COVERS;
         const mergedSubjects = { ...(baseCovers.subjects || {}) };
         if (subjectsRes?.subjects && Array.isArray(subjectsRes.subjects)) {
           subjectsRes.subjects.forEach((s: any) => {
             if (s.coverImage && s.classGrade) {
               const classPrefix = `${s.classGrade}_`;
-              const allAliases = generateSubjectAliases(s.classGrade, s.subjectName, s.bookTitle);
+              const allAliases = generateSubjectAliases(
+                s.classGrade,
+                s.subjectName,
+                s.bookTitle,
+              );
               allAliases.forEach((aliasKey) => {
-                const scopedKey = aliasKey.startsWith(classPrefix) ? aliasKey : `${classPrefix}${aliasKey}`;
+                const scopedKey = aliasKey.startsWith(classPrefix)
+                  ? aliasKey
+                  : `${classPrefix}${aliasKey}`;
                 mergedSubjects[scopedKey] = s.coverImage;
               });
               mergedSubjects[`${classPrefix}${s.subjectName}`] = s.coverImage;
-              mergedSubjects[`${classPrefix}${s.subjectName.split(' (')[0].trim()}`] = s.coverImage;
+              mergedSubjects[
+                `${classPrefix}${s.subjectName.split(" (")[0].trim()}`
+              ] = s.coverImage;
 
               if (s.subjectCode) {
                 const rawCode = String(s.subjectCode).trim();
@@ -558,15 +568,21 @@ function SubjectDetailsContent() {
       covers.classes?.[selectedClass] ||
       covers.classes?.[String(selectedClass)] ||
       "";
-    const matchedSubjectObj = getSubjectsForClassAndGroup(selectedClass, "all").find(
-      (s) => s.name === selectedSubject || s.name.startsWith(selectedSubject) || selectedSubject.startsWith(s.name)
+    const matchedSubjectObj = getSubjectsForClassAndGroup(
+      selectedClass,
+      "all",
+    ).find(
+      (s) =>
+        s.name === selectedSubject ||
+        s.name.startsWith(selectedSubject) ||
+        selectedSubject.startsWith(s.name),
     );
     const subjectCover = resolveSubjectCover(
       covers.subjects,
       selectedClass,
       selectedSubject,
       undefined,
-      (matchedSubjectObj as any)?.code
+      (matchedSubjectObj as any)?.code,
     );
 
     // 1. 🎁 Class-wise Free Model Test for this subject
@@ -704,11 +720,19 @@ function SubjectDetailsContent() {
             p.targetClass === selectedClass &&
             (!p.targetSubject || p.targetSubject === selectedSubject))),
     );
-  }, [userPurchases, selectedClass, selectedSubject, hasVipAll, unlockedClasses]);
+  }, [
+    userPurchases,
+    selectedClass,
+    selectedSubject,
+    hasVipAll,
+    unlockedClasses,
+  ]);
 
   // Require Login Helper
   const requireLogin = (customMsg?: string, targetUrl?: string) => {
-    toast.error(customMsg || "পরীক্ষা বা পেমেন্ট করতে অনুগ্রহ করে আগে লগইন করুন!");
+    toast.error(
+      customMsg || "পরীক্ষা বা পেমেন্ট করতে অনুগ্রহ করে আগে লগইন করুন!",
+    );
     const currentUrl =
       targetUrl ||
       (typeof window !== "undefined"
@@ -720,16 +744,19 @@ function SubjectDetailsContent() {
   // Handle Starting an Exam
   const handleStartExam = (exam: SubjectExamItem) => {
     const payUrl = `/payment?scope=single_subject&class=${exam.classGrade}&subject=${encodeURIComponent(
-      exam.subject
+      exam.subject,
     )}&packageName=${encodeURIComponent(
-      exam.title
+      exam.title,
     )}&amount=${exam.price || quizPrices.subjectPrice || 50}&returnUrl=${encodeURIComponent(
-      `/quiz/subject?class=${selectedClass}&subject=${encodeURIComponent(selectedSubject)}`
+      `/quiz/subject?class=${selectedClass}&subject=${encodeURIComponent(selectedSubject)}`,
     )}`;
 
     if (!session?.user) {
       if (exam.isPaid) {
-        requireLogin("পেমেন্ট সম্পন্ন করতে অনুগ্রহ করে আগে আপনার অ্যাকাউন্টে লগইন করুন!", payUrl);
+        requireLogin(
+          "পেমেন্ট সম্পন্ন করতে অনুগ্রহ করে আগে আপনার অ্যাকাউন্টে লগইন করুন!",
+          payUrl,
+        );
       } else {
         requireLogin();
       }
@@ -837,7 +864,9 @@ function SubjectDetailsContent() {
     const isSubjectUnlocked =
       hasVipAll ||
       unlockedSubjects.includes(`${selectedClass}_${selectedSubject}`) ||
-      unlockedSubjects.includes(`${selectedClass}_${selectedSubject}_chapters`) ||
+      unlockedSubjects.includes(
+        `${selectedClass}_${selectedSubject}_chapters`,
+      ) ||
       unlockedClasses.includes(selectedClass) ||
       session?.user?.role === "ADMIN";
 
@@ -854,15 +883,18 @@ function SubjectDetailsContent() {
 
     if (!isUnlocked) {
       const payUrl = `/payment?scope=single_subject&class=${selectedClass}&subject=${encodeURIComponent(
-        selectedSubject
+        selectedSubject,
       )}&packageName=${encodeURIComponent(
-        `${toBengaliClass(selectedClass)} শ্রেণি — ${selectedSubject} (পেইড অধ্যায়সমূহ)`
+        `${toBengaliClass(selectedClass)} শ্রেণি — ${selectedSubject} (পেইড অধ্যায়সমূহ)`,
       )}&amount=${quizPrices.chapterPrice || 30}&returnUrl=${encodeURIComponent(
-        `/quiz/subject?class=${selectedClass}&subject=${encodeURIComponent(selectedSubject)}`
+        `/quiz/subject?class=${selectedClass}&subject=${encodeURIComponent(selectedSubject)}`,
       )}`;
 
       if (!session?.user) {
-        requireLogin("পেইড অধ্যায় আনলক করতে অনুগ্রহ করে আগে আপনার অ্যাকাউন্টে লগইন করুন!", payUrl);
+        requireLogin(
+          "পেইড অধ্যায় আনলক করতে অনুগ্রহ করে আগে আপনার অ্যাকাউন্টে লগইন করুন!",
+          payUrl,
+        );
         return;
       }
 
@@ -975,7 +1007,9 @@ function SubjectDetailsContent() {
           targetSubject: selectedSubject,
           scope: "single_subject",
           amount: targetPaidExam?.price || quizPrices.chapterPrice || 30,
-          paymentMethod: selectedPaymentGateway ? selectedPaymentGateway.toUpperCase() : "BKASH",
+          paymentMethod: selectedPaymentGateway
+            ? selectedPaymentGateway.toUpperCase()
+            : "BKASH",
           trxId: code,
           senderPhone: phone,
         }),
@@ -1160,7 +1194,7 @@ function SubjectDetailsContent() {
                     message: "আপনি কি পরীক্ষা বাতিল করে ফিরে যেতে চান?",
                     confirmText: "হ্যাঁ, বাতিল করুন",
                     cancelText: "না, পরীক্ষা দিন",
-                    confirmButtonClass: "bg-[#C8102E] hover:bg-[#A50D26]",
+                    confirmButtonClass: "bg-[#0d6efd] hover:bg-[#A50D26]",
                     onConfirm: () => {
                       setIsTestActive(false);
                       setActiveExam(null);
@@ -1195,7 +1229,7 @@ function SubjectDetailsContent() {
                   message: "আপনি কি পরীক্ষা বাতিল করে ফিরে যেতে চান?",
                   confirmText: "হ্যাঁ, বাতিল করুন",
                   cancelText: "না, পরীক্ষা দিন",
-                  confirmButtonClass: "bg-[#C8102E] hover:bg-[#A50D26]",
+                  confirmButtonClass: "bg-[#0d6efd] hover:bg-[#A50D26]",
                   onConfirm: () => {
                     setIsTestActive(false);
                     setActiveExam(null);
@@ -1221,7 +1255,7 @@ function SubjectDetailsContent() {
           <div className="relative z-10 flex items-center justify-between gap-3 sm:gap-6">
             <div className="space-y-2 sm:space-y-3 max-w-2xl min-w-0">
               <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-                <span className="px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-[#C8102E] text-white text-[10px] sm:text-xs font-black shadow-xs">
+                <span className="px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-[#0d6efd] text-white text-[10px] sm:text-xs font-black shadow-xs">
                   {toBengaliClass(selectedClass)} শ্রেণি
                 </span>
                 <span className="px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/10 backdrop-blur-xs text-white text-[10px] sm:text-xs font-bold border border-white/20">
@@ -1341,7 +1375,7 @@ function SubjectDetailsContent() {
                         message: "আপনি কি পরীক্ষা বাতিল করে ফিরে যেতে চান?",
                         confirmText: "হ্যাঁ, বাতিল করুন",
                         cancelText: "না, চালিয়ে যান",
-                        confirmButtonClass: "bg-[#C8102E] hover:bg-[#A50D26]",
+                        confirmButtonClass: "bg-[#0d6efd] hover:bg-[#A50D26]",
                         onConfirm: () => {
                           setIsTestActive(false);
                           setActiveExam(null);
@@ -1420,7 +1454,7 @@ function SubjectDetailsContent() {
                   <button
                     type="button"
                     onClick={() => launchExam(activeExam)}
-                    className="px-1.5 py-2 sm:px-5 sm:py-2.5 rounded-lg sm:rounded-xl bg-[#C8102E] hover:bg-[#A50D26] text-white font-black text-[10px] sm:text-xs shadow-md transition active:scale-95 flex items-center justify-center gap-1 sm:gap-2 cursor-pointer"
+                    className="px-1.5 py-2 sm:px-5 sm:py-2.5 rounded-lg sm:rounded-xl bg-[#0d6efd] hover:bg-[#A50D26] text-white font-black text-[10px] sm:text-xs shadow-md transition active:scale-95 flex items-center justify-center gap-1 sm:gap-2 cursor-pointer"
                   >
                     <FaRotateRight className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 shrink-0" />
                     <span className="truncate">পুনরায় টেস্ট</span>
@@ -1664,7 +1698,7 @@ function SubjectDetailsContent() {
                 <button
                   type="button"
                   onClick={() => handleSubmitQuiz(false)}
-                  className="px-6 py-3 rounded-2xl bg-[#C8102E] hover:bg-[#A50D26] text-white font-black text-xs shadow-lg transition active:scale-95 flex items-center gap-2 cursor-pointer"
+                  className="px-6 py-3 rounded-2xl bg-[#0d6efd] hover:bg-[#A50D26] text-white font-black text-xs shadow-lg transition active:scale-95 flex items-center gap-2 cursor-pointer"
                 >
                   <FaCheck className="w-3.5 h-3.5" />
                   <span>উত্তরপত্র জমা দিন</span>
@@ -1771,7 +1805,7 @@ function SubjectDetailsContent() {
                 onClick={() => setFilterType("paid")}
                 className={`flex-1 sm:flex-initial px-2 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-black transition cursor-pointer flex items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap ${
                   filterType === "paid"
-                    ? "bg-[#C8102E] text-white shadow-xs"
+                    ? "bg-[#0d6efd] text-white shadow-xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -1919,8 +1953,12 @@ function SubjectDetailsContent() {
                     const isExpanded = expandedChapter === ch.name;
                     const isSubjectUnlocked =
                       hasVipAll ||
-                      unlockedSubjects.includes(`${selectedClass}_${selectedSubject}`) ||
-                      unlockedSubjects.includes(`${selectedClass}_${selectedSubject}_chapters`) ||
+                      unlockedSubjects.includes(
+                        `${selectedClass}_${selectedSubject}`,
+                      ) ||
+                      unlockedSubjects.includes(
+                        `${selectedClass}_${selectedSubject}_chapters`,
+                      ) ||
                       unlockedClasses.includes(selectedClass) ||
                       session?.user?.role === "ADMIN";
 
@@ -1931,7 +1969,8 @@ function SubjectDetailsContent() {
                           ? ch.chNum <= 2
                           : idx < 2,
                     );
-                    const isChapterUnlocked = hasVipAll || isChapterFree || isSubjectUnlocked;
+                    const isChapterUnlocked =
+                      hasVipAll || isChapterFree || isSubjectUnlocked;
 
                     return (
                       <div
@@ -2040,8 +2079,8 @@ function SubjectDetailsContent() {
                           </div>
 
                           <div className="flex items-center gap-1.5 shrink-0">
-                            {!isChapterUnlocked && (
-                              isSubjectPaymentPending ? (
+                            {!isChapterUnlocked &&
+                              (isSubjectPaymentPending ? (
                                 <span className="px-2.5 py-1.5 rounded-xl text-xs font-black bg-amber-100 text-amber-900 border border-amber-300 flex items-center gap-1 shadow-2xs">
                                   <FaClock className="w-2.5 h-2.5 text-amber-700 animate-spin" />
                                   <span>অপেক্ষমাণ</span>
@@ -2051,27 +2090,31 @@ function SubjectDetailsContent() {
                                   type="button"
                                   onClick={() => {
                                     const payUrl = `/payment?scope=single_subject&class=${selectedClass}&subject=${encodeURIComponent(
-                                      selectedSubject
+                                      selectedSubject,
                                     )}&packageName=${encodeURIComponent(
-                                      `${toBengaliClass(selectedClass)} শ্রেণি — ${selectedSubject} (পেইড অধ্যায়সমূহ)`
+                                      `${toBengaliClass(selectedClass)} শ্রেণি — ${selectedSubject} (পেইড অধ্যায়সমূহ)`,
                                     )}&amount=${quizPrices.chapterPrice || 30}&returnUrl=${encodeURIComponent(
-                                      `/quiz/subject?class=${selectedClass}&subject=${encodeURIComponent(selectedSubject)}`
+                                      `/quiz/subject?class=${selectedClass}&subject=${encodeURIComponent(selectedSubject)}`,
                                     )}`;
 
                                     if (!session?.user) {
-                                      requireLogin("পেইড অধ্যায় আনলক করতে অনুগ্রহ করে আগে আপনার অ্যাকাউন্টে লগইন করুন!", payUrl);
+                                      requireLogin(
+                                        "পেইড অধ্যায় আনলক করতে অনুগ্রহ করে আগে আপনার অ্যাকাউন্টে লগইন করুন!",
+                                        payUrl,
+                                      );
                                       return;
                                     }
 
                                     router.push(payUrl);
                                   }}
-                                  className="px-2.5 py-1.5 rounded-xl text-xs font-black bg-[#C8102E] hover:bg-[#A50D26] text-white transition cursor-pointer flex items-center gap-1 shadow-xs active:scale-95"
+                                  className="px-2.5 py-1.5 rounded-xl text-xs font-black bg-[#0d6efd] hover:bg-[#A50D26] text-white transition cursor-pointer flex items-center gap-1 shadow-xs active:scale-95"
                                 >
                                   <FaLock className="w-2.5 h-2.5 text-amber-300" />
-                                  <span>আনলক (৳{quizPrices.chapterPrice || 30})</span>
+                                  <span>
+                                    আনলক (৳{quizPrices.chapterPrice || 30})
+                                  </span>
                                 </button>
-                              )
-                            )}
+                              ))}
 
                             <button
                               type="button"
@@ -2246,7 +2289,8 @@ function SubjectDetailsContent() {
                             alt={exam.title}
                             loading="lazy"
                             onError={(e) => {
-                              (e.currentTarget as HTMLElement).style.display = 'none';
+                              (e.currentTarget as HTMLElement).style.display =
+                                "none";
                             }}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           />
@@ -2332,7 +2376,7 @@ function SubjectDetailsContent() {
                           className={`w-full py-2 sm:py-2.5 rounded-xl text-white font-black text-[11px] sm:text-xs transition active:scale-95 flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer shadow-xs ${
                             exam.isPaid
                               ? "bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800"
-                              : "bg-[#0A1E3C] group-hover:bg-[#C8102E]"
+                              : "bg-[#0A1E3C] group-hover:bg-[#0d6efd]"
                           }`}
                         >
                           <FaPlay className="w-2.5 sm:w-3 h-2.5 sm:h-3" />
@@ -2404,7 +2448,7 @@ function SubjectDetailsContent() {
                 <button
                   type="button"
                   onClick={handleVerifyAccessCode}
-                  className="w-1/2 py-2.5 rounded-xl bg-[#C8102E] hover:bg-[#A50D26] text-white font-black text-xs transition active:scale-95 cursor-pointer shadow-md"
+                  className="w-1/2 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-[#A50D26] text-white font-black text-xs transition active:scale-95 cursor-pointer shadow-md"
                 >
                   যাচাই ও শুরু
                 </button>
@@ -2588,7 +2632,8 @@ function SubjectDetailsContent() {
                   </div>
                   <div>
                     <h3 className="text-sm font-black text-slate-900">
-                      {targetPaidExam?.title || "পেইড মডেল টেস্ট ও অধ্যায় আনলক করুন"}
+                      {targetPaidExam?.title ||
+                        "পেইড মডেল টেস্ট ও অধ্যায় আনলক করুন"}
                     </h3>
                     <p className="text-[10px] text-slate-500 font-medium">
                       {toBengaliClass(selectedClass)} শ্রেণি — {selectedSubject}
@@ -2630,7 +2675,8 @@ function SubjectDetailsContent() {
                 <div className="bg-indigo-50 border border-indigo-200 rounded-2xl p-2.5 text-xs text-indigo-900 flex items-center gap-2">
                   <FaGift className="w-4 h-4 text-indigo-600 shrink-0" />
                   <span className="text-[11px] font-medium leading-relaxed">
-                    ১ম ও ২য় অধ্যায় সম্পূর্ণ ফ্রি! ৩য় অধ্যায় থেকে বাকি পেইড অধ্যায়গুলো সম্পন্ন করতে এই ফি প্রদান করুন।
+                    ১ম ও ২য় অধ্যায় সম্পূর্ণ ফ্রি! ৩য় অধ্যায় থেকে বাকি পেইড
+                    অধ্যায়গুলো সম্পন্ন করতে এই ফি প্রদান করুন।
                   </span>
                 </div>
 
@@ -2639,10 +2685,15 @@ function SubjectDetailsContent() {
                   <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 space-y-1">
                     <div className="flex items-center gap-1.5 font-black text-xs text-amber-800">
                       <FaClock className="w-3.5 h-3.5 text-amber-600 animate-spin" />
-                      <span>পেমেন্ট রিকোয়েস্ট অপেক্ষমাণ (Pending Approval)</span>
+                      <span>
+                        পেমেন্ট রিকোয়েস্ট অপেক্ষমাণ (Pending Approval)
+                      </span>
                     </div>
                     <p className="text-[11px] leading-relaxed font-medium">
-                      আপনার সাবমিট করা TrxID এবং পেমেন্ট রিকোয়েস্টটি অ্যাডমিন অনুমোদনের অপেক্ষায় রয়েছে। অ্যাডমিন যাচাই করে অনুমোদন দেওয়ার সাথে সাথে এই বিষয়ের সকল অধ্যায় ও টেস্ট স্বয়ংক্রিয়ভাবে আনলক হয়ে যাবে।
+                      আপনার সাবমিট করা TrxID এবং পেমেন্ট রিকোয়েস্টটি অ্যাডমিন
+                      অনুমোদনের অপেক্ষায় রয়েছে। অ্যাডমিন যাচাই করে অনুমোদন
+                      দেওয়ার সাথে সাথে এই বিষয়ের সকল অধ্যায় ও টেস্ট
+                      স্বয়ংক্রিয়ভাবে আনলক হয়ে যাবে।
                     </p>
                   </div>
                 )}
@@ -2669,7 +2720,9 @@ function SubjectDetailsContent() {
                         <div className="font-black text-pink-700 text-[11px] flex items-center gap-1">
                           <span>bKash (Personal)</span>
                           {selectedPaymentGateway.toLowerCase() === "bkash" && (
-                            <span className="text-[8px] bg-pink-600 text-white px-1 py-0.2 rounded-full font-bold">সিলেক্টেড</span>
+                            <span className="text-[8px] bg-pink-600 text-white px-1 py-0.2 rounded-full font-bold">
+                              সিলেক্টেড
+                            </span>
                           )}
                         </div>
                         <div className="font-mono text-slate-800 font-bold text-xs mt-0.5">
@@ -2695,7 +2748,9 @@ function SubjectDetailsContent() {
                         <div className="font-black text-amber-800 text-[11px] flex items-center gap-1">
                           <span>Nagad (Personal)</span>
                           {selectedPaymentGateway.toLowerCase() === "nagad" && (
-                            <span className="text-[8px] bg-amber-600 text-white px-1 py-0.2 rounded-full font-bold">সিলেক্টেড</span>
+                            <span className="text-[8px] bg-amber-600 text-white px-1 py-0.2 rounded-full font-bold">
+                              সিলেক্টেড
+                            </span>
                           )}
                         </div>
                         <div className="font-mono text-slate-800 font-bold text-xs mt-0.5">
@@ -2720,8 +2775,11 @@ function SubjectDetailsContent() {
                       <div>
                         <div className="font-black text-purple-700 text-[11px] flex items-center gap-1">
                           <span>Rocket (Personal)</span>
-                          {selectedPaymentGateway.toLowerCase() === "rocket" && (
-                            <span className="text-[8px] bg-purple-600 text-white px-1 py-0.2 rounded-full font-bold">সিলেক্টেড</span>
+                          {selectedPaymentGateway.toLowerCase() ===
+                            "rocket" && (
+                            <span className="text-[8px] bg-purple-600 text-white px-1 py-0.2 rounded-full font-bold">
+                              সিলেক্টেড
+                            </span>
                           )}
                         </div>
                         <div className="font-mono text-slate-800 font-bold text-xs mt-0.5">
@@ -2747,7 +2805,9 @@ function SubjectDetailsContent() {
                         <div className="font-black text-blue-700 text-[11px] flex items-center gap-1">
                           <span>Upay (Personal)</span>
                           {selectedPaymentGateway.toLowerCase() === "upay" && (
-                            <span className="text-[8px] bg-blue-600 text-white px-1 py-0.2 rounded-full font-bold">সিলেক্টেড</span>
+                            <span className="text-[8px] bg-blue-600 text-white px-1 py-0.2 rounded-full font-bold">
+                              সিলেক্টেড
+                            </span>
                           )}
                         </div>
                         <div className="font-mono text-slate-800 font-bold text-xs mt-0.5">
@@ -2796,7 +2856,8 @@ function SubjectDetailsContent() {
                       <FaKey className="absolute right-3.5 top-3 text-slate-400 w-3.5 h-3.5" />
                     </div>
                     <p className="text-[10px] text-slate-500 mt-1">
-                      টাকা পাঠানোর পর প্রাপ্ত Transaction ID (TrxID) টি হুবহু এখানে লিখুন।
+                      টাকা পাঠানোর পর প্রাপ্ত Transaction ID (TrxID) টি হুবহু
+                      এখানে লিখুন।
                     </p>
                   </div>
 
@@ -2809,7 +2870,7 @@ function SubjectDetailsContent() {
                   <button
                     type="submit"
                     disabled={submittingPayment}
-                    className="w-full py-3 rounded-2xl bg-[#C8102E] hover:bg-[#A50D26] text-white font-black text-xs shadow-lg transition active:scale-95 cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-60"
+                    className="w-full py-3 rounded-2xl bg-[#0d6efd] hover:bg-[#A50D26] text-white font-black text-xs shadow-lg transition active:scale-95 cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-60"
                   >
                     {submittingPayment ? (
                       <>

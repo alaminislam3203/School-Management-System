@@ -1,50 +1,57 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect, useRef } from 'react';
-import Link from 'next/link';
-import { DEFAULT_NOTICES, NoticeItem } from '@/lib/defaultNotices';
-import { DEFAULT_BANNERS, BannerItem } from '@/lib/defaultBanners';
+import React, { useState, useEffect, useRef } from "react";
+import Link from "next/link";
+import { DEFAULT_NOTICES, NoticeItem } from "@/lib/defaultNotices";
+import { DEFAULT_BANNERS, BannerItem } from "@/lib/defaultBanners";
 import {
   FaArrowRight,
   FaThumbtack,
   FaChevronUp,
   FaChevronDown,
-} from 'react-icons/fa6';
+} from "react-icons/fa6";
 
-export function getOptimizedBannerSrc(imageUrl: string, isMobile: boolean): string {
-  if (!imageUrl) return isMobile ? '/banners/banner1-mobile.webp' : '/banners/banner1.webp';
+export function getOptimizedBannerSrc(
+  imageUrl: string,
+  isMobile: boolean,
+): string {
+  if (!imageUrl)
+    return isMobile ? "/banners/banner1-mobile.webp" : "/banners/banner1.webp";
 
   // 1. First Banner (Local or Cloudinary uploaded copy)
   if (
-    imageUrl.includes('banner1') ||
-    imageUrl.includes('1794223199909') ||
-    imageUrl.includes('-----------_--------------------')
+    imageUrl.includes("banner1") ||
+    imageUrl.includes("1794223199909") ||
+    imageUrl.includes("-----------_--------------------")
   ) {
-    return isMobile ? '/banners/banner1-mobile.webp' : '/banners/banner1.webp';
+    return isMobile ? "/banners/banner1-mobile.webp" : "/banners/banner1.webp";
   }
 
   // 2. Second Banner (Local or Cloudinary uploaded copy)
   if (
-    imageUrl.includes('banner2') ||
-    imageUrl.includes('1794223305333') ||
-    imageUrl.includes('----------_---------------------')
+    imageUrl.includes("banner2") ||
+    imageUrl.includes("1794223305333") ||
+    imageUrl.includes("----------_---------------------")
   ) {
-    return isMobile ? '/banners/banner2-mobile.webp' : '/banners/banner2.webp';
+    return isMobile ? "/banners/banner2-mobile.webp" : "/banners/banner2.webp";
   }
 
   // 3. Dynamic Cloudinary Optimization (forces WebP/AVIF and proper responsive width)
-  if (imageUrl.includes('res.cloudinary.com') && imageUrl.includes('/upload/')) {
+  if (
+    imageUrl.includes("res.cloudinary.com") &&
+    imageUrl.includes("/upload/")
+  ) {
     const transform = isMobile
-      ? 'f_auto,q_auto,w_640,c_limit'
-      : 'f_auto,q_auto,w_1280,c_limit';
-    if (!imageUrl.includes('f_auto')) {
-      return imageUrl.replace('/upload/', `/upload/${transform}/`);
+      ? "f_auto,q_auto,w_640,c_limit"
+      : "f_auto,q_auto,w_1280,c_limit";
+    if (!imageUrl.includes("f_auto")) {
+      return imageUrl.replace("/upload/", `/upload/${transform}/`);
     }
     return imageUrl;
   }
 
   // 4. Default: convert local extensions to .webp
-  return imageUrl.replace(/\.(png|jpg|jpeg)$/i, '.webp');
+  return imageUrl.replace(/\.(png|jpg|jpeg)$/i, ".webp");
 }
 
 export default function HeroSection() {
@@ -57,7 +64,7 @@ export default function HeroSection() {
 
   // 2. Hero Banners State (Horizontal Full-Width Auto-Swipe, No Buttons)
   const [banners, setBanners] = useState<BannerItem[]>(
-    DEFAULT_BANNERS.filter((b) => b.isActive)
+    DEFAULT_BANNERS.filter((b) => b.isActive),
   );
   const [bannerIndex, setBannerIndex] = useState<number>(0);
   const [bannerTransitioning, setBannerTransitioning] = useState<boolean>(true);
@@ -65,7 +72,7 @@ export default function HeroSection() {
 
   useEffect(() => {
     const fetchLatestNotices = () => {
-      fetch(`/api/notices?_t=${Date.now()}`, { cache: 'no-store' })
+      fetch(`/api/notices?_t=${Date.now()}`, { cache: "no-store" })
         .then((res) => res.json())
         .then((data) => {
           if (data.notices && Array.isArray(data.notices)) {
@@ -84,44 +91,45 @@ export default function HeroSection() {
     const handleUpdate = () => {
       fetchLatestNotices();
     };
-    window.addEventListener('noticesUpdated', handleUpdate);
+    window.addEventListener("noticesUpdated", handleUpdate);
 
-    fetch('/api/banners', { cache: 'no-store' })
+    fetch("/api/banners", { cache: "no-store" })
       .then((res) => res.json())
       .then((data) => {
-          if (data.banners && Array.isArray(data.banners)) {
-            const activeList = data.banners
-              .filter((b: BannerItem) => b.isActive)
-              .map((b: BannerItem) => {
-                if (
-                  b.imageUrl.includes('banner1') ||
-                  b.imageUrl.includes('1794223199909') ||
-                  b.imageUrl.includes('-----------_--------------------')
-                ) {
-                  return { ...b, imageUrl: '/banners/banner1.webp' };
-                }
-                if (
-                  b.imageUrl.includes('banner2') ||
-                  b.imageUrl.includes('1794223305333') ||
-                  b.imageUrl.includes('----------_---------------------')
-                ) {
-                  return { ...b, imageUrl: '/banners/banner2.webp' };
-                }
-                return b;
-              });
+        if (data.banners && Array.isArray(data.banners)) {
+          const activeList = data.banners
+            .filter((b: BannerItem) => b.isActive)
+            .map((b: BannerItem) => {
+              if (
+                b.imageUrl.includes("banner1") ||
+                b.imageUrl.includes("1794223199909") ||
+                b.imageUrl.includes("-----------_--------------------")
+              ) {
+                return { ...b, imageUrl: "/banners/banner1.webp" };
+              }
+              if (
+                b.imageUrl.includes("banner2") ||
+                b.imageUrl.includes("1794223305333") ||
+                b.imageUrl.includes("----------_---------------------")
+              ) {
+                return { ...b, imageUrl: "/banners/banner2.webp" };
+              }
+              return b;
+            });
 
-            if (activeList.length > 0) {
-              setBanners((prev) => {
-                if (JSON.stringify(prev) === JSON.stringify(activeList)) return prev;
-                return activeList;
-              });
-            }
+          if (activeList.length > 0) {
+            setBanners((prev) => {
+              if (JSON.stringify(prev) === JSON.stringify(activeList))
+                return prev;
+              return activeList;
+            });
           }
-        })
-        .catch(() => {});
+        }
+      })
+      .catch(() => {});
 
     return () => {
-      window.removeEventListener('noticesUpdated', handleUpdate);
+      window.removeEventListener("noticesUpdated", handleUpdate);
     };
   }, []);
 
@@ -169,8 +177,7 @@ export default function HeroSection() {
 
   // --- Banner Horizontal Auto-Swipe Logic (No Buttons) ---
   const totalBanners = banners.length;
-  const extendedBanners =
-    totalBanners > 1 ? [...banners, banners[0]] : banners;
+  const extendedBanners = totalBanners > 1 ? [...banners, banners[0]] : banners;
 
   useEffect(() => {
     if (totalBanners <= 1) return;
@@ -220,7 +227,8 @@ export default function HeroSection() {
     <div className="flex flex-col gap-4 sm:gap-5" suppressHydrationWarning>
       {/* Primary H1 Heading for Googlebot & AI Search Crawlers */}
       <h1 className="sr-only">
-        শিক্ষানোভা (Shikkha Nova) — শ্রেণি ৪-১২ শিক্ষা ও অনলাইন কোচিং প্ল্যাটফর্ম | জুম্মাপাড়া, নীলফামারী সদর
+        শিক্ষানোভা (Shikkha Nova) — শ্রেণি ৪-১২ শিক্ষা ও অনলাইন কোচিং
+        প্ল্যাটফর্ম | জুম্মাপাড়া, নীলফামারী সদর
       </h1>
       {/* 2. Smooth Vertical Swipe-Up Pinned Notice Board (Shown right after Hero Banner) */}
       <div
@@ -230,7 +238,7 @@ export default function HeroSection() {
       >
         <Link
           href="/notices"
-          className="bg-[#C8102E] hover:bg-[#A60D26] text-white text-xs font-extrabold px-3 sm:px-3.5 py-2 rounded-xl shrink-0 flex items-center gap-1.5 shadow-xs uppercase tracking-wider transition"
+          className="bg-[#0d6efd] hover:bg-[#A60D26] text-white text-xs font-extrabold px-3 sm:px-3.5 py-2 rounded-xl shrink-0 flex items-center gap-1.5 shadow-xs uppercase tracking-wider transition"
         >
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-300 opacity-75"></span>
@@ -244,8 +252,8 @@ export default function HeroSection() {
             style={{
               transform: `translateY(-${noticeIndex * 100}%)`,
               transition: noticeTransitioning
-                ? 'transform 650ms cubic-bezier(0.22, 1, 0.36, 1)'
-                : 'none',
+                ? "transform 650ms cubic-bezier(0.22, 1, 0.36, 1)"
+                : "none",
             }}
             className="w-full h-full"
           >
@@ -277,7 +285,7 @@ export default function HeroSection() {
                     <span className="inline-flex items-center gap-1 bg-red-50 text-[#C8102E] border border-red-200/80 text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-md shrink-0">
                       <FaThumbtack className="w-2.5 h-2.5 -rotate-45 text-[#C8102E]" />
                       <span className="hidden xs:inline">
-                        {notice.categoryLabel || 'জরুরি নোটিশ'}
+                        {notice.categoryLabel || "জরুরি নোটিশ"}
                       </span>
                     </span>
 
@@ -311,8 +319,8 @@ export default function HeroSection() {
                   aria-label={`নোটিশ ${i + 1}`}
                   className={`rounded-full transition-all duration-300 ${
                     activeNoticeDot === i
-                      ? 'w-1.5 h-3.5 bg-[#C8102E]'
-                      : 'w-1.5 h-1.5 bg-slate-300 hover:bg-slate-400'
+                      ? "w-1.5 h-3.5 bg-[#0d6efd]"
+                      : "w-1.5 h-1.5 bg-slate-300 hover:bg-slate-400"
                   }`}
                 />
               ))}
@@ -345,7 +353,7 @@ export default function HeroSection() {
           <Link
             href="/notices"
             aria-label="সকল নোটিশ দেখুন"
-            className="inline-flex items-center gap-1 text-xs font-bold text-[#C8102E] hover:text-white bg-red-50 hover:bg-[#C8102E] px-2.5 sm:px-3 py-1.5 rounded-xl border border-red-200/70 transition shrink-0"
+            className="inline-flex items-center gap-1 text-xs font-bold text-[#C8102E] hover:text-white bg-red-50 hover:bg-[#0d6efd] px-2.5 sm:px-3 py-1.5 rounded-xl border border-red-200/70 transition shrink-0"
           >
             <span className="hidden sm:inline">সকল নোটিশ</span>
             <FaArrowRight className="w-3 h-3" />
@@ -365,8 +373,8 @@ export default function HeroSection() {
           style={{
             transform: `translateX(-${bannerIndex * 100}%)`,
             transition: bannerTransitioning
-              ? 'transform 750ms cubic-bezier(0.22, 1, 0.36, 1)'
-              : 'none',
+              ? "transform 750ms cubic-bezier(0.22, 1, 0.36, 1)"
+              : "none",
           }}
           className="flex w-full"
         >
@@ -378,17 +386,21 @@ export default function HeroSection() {
             const imgElement = (
               <div className="w-full aspect-[3/1] relative overflow-hidden bg-[#061226]">
                 <picture className="w-full h-full block">
-                  <source media="(max-width: 768px)" srcSet={mobileSrc} type="image/webp" />
+                  <source
+                    media="(max-width: 768px)"
+                    srcSet={mobileSrc}
+                    type="image/webp"
+                  />
                   <source srcSet={desktopSrc} type="image/webp" />
                   <img
                     src={desktopSrc}
-                    alt={banner.title || 'শিক্ষানোভা ব্যানার'}
+                    alt={banner.title || "শিক্ষানোভা ব্যানার"}
                     draggable={false}
-                    loading={isFirst ? 'eager' : 'lazy'}
+                    loading={isFirst ? "eager" : "lazy"}
                     // @ts-expect-error React 18 / HTML fetchPriority
-                    fetchpriority={isFirst ? 'high' : 'auto'}
-                    fetchPriority={isFirst ? 'high' : 'auto'}
-                    decoding={isFirst ? 'sync' : 'async'}
+                    fetchpriority={isFirst ? "high" : "auto"}
+                    fetchPriority={isFirst ? "high" : "auto"}
+                    decoding={isFirst ? "sync" : "async"}
                     className="w-full h-full object-cover block"
                   />
                 </picture>

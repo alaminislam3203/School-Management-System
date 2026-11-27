@@ -394,7 +394,7 @@ export default function MobileBottomNav() {
                       <h3 className="text-base font-black text-white truncate max-w-[180px]">
                         {session?.user?.name}
                       </h3>
-                      <span className="bg-[#C8102E] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shrink-0">
+                      <span className="bg-[#0d6efd] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shrink-0">
                         {session?.user?.role === "ADMIN"
                           ? "অ্যাডমিন"
                           : "শিক্ষার্থী"}

@@ -15,14 +15,15 @@ export default function NotFound() {
             পেজটি পাওয়া যায়নি
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
-            আপনি যে পেজটি খুঁজছেন তা হয়তো সরানো হয়েছে অথবা লিংকটিতে কোনো ভুল রয়েছে।
+            আপনি যে পেজটি খুঁজছেন তা হয়তো সরানো হয়েছে অথবা লিংকটিতে কোনো ভুল
+            রয়েছে।
           </p>
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
           <Link
             href="/"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#C8102E] hover:bg-[#A50D26] text-white font-bold text-xs sm:text-sm transition shadow-sm active:scale-95"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-[#A50D26] text-white font-bold text-xs sm:text-sm transition shadow-sm active:scale-95"
           >
             <FaHouse className="w-4 h-4" />
             <span>হোমে ফিরে যান</span>

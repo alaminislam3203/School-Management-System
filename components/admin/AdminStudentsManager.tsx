@@ -67,7 +67,8 @@ export default function AdminStudentsManager() {
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [editingId, setEditingId] = useState<string | null>(null);
   const [showAddForm, setShowAddForm] = useState<boolean>(false);
-  const [selectedDrawerStudent, setSelectedDrawerStudent] = useState<StudentItem | null>(null);
+  const [selectedDrawerStudent, setSelectedDrawerStudent] =
+    useState<StudentItem | null>(null);
   const [idCardStudent, setIdCardStudent] = useState<StudentItem | null>(null);
 
   const [formData, setFormData] = useState({
@@ -338,7 +339,7 @@ export default function AdminStudentsManager() {
     link.href = url;
     link.setAttribute(
       "download",
-      `students_list_class_${selectedClassFilter}_${new Date().toISOString().slice(0, 10)}.csv`
+      `students_list_class_${selectedClassFilter}_${new Date().toISOString().slice(0, 10)}.csv`,
     );
     document.body.appendChild(link);
     link.click();
@@ -371,7 +372,7 @@ export default function AdminStudentsManager() {
             onClick={() => setSubView("students")}
             className={`px-4 py-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-2 transition ${
               subView === "students"
-                ? "bg-[#C8102E] text-white shadow-sm"
+                ? "bg-[#0d6efd] text-white shadow-sm"
                 : "text-slate-600 hover:text-[#0A1E3C]"
             }`}
           >
@@ -383,7 +384,7 @@ export default function AdminStudentsManager() {
             onClick={() => setSubView("attendance")}
             className={`px-4 py-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-2 transition ${
               subView === "attendance"
-                ? "bg-[#C8102E] text-white shadow-sm"
+                ? "bg-[#0d6efd] text-white shadow-sm"
                 : "text-slate-600 hover:text-[#0A1E3C]"
             }`}
           >
@@ -645,7 +646,7 @@ export default function AdminStudentsManager() {
                   <button
                     type="submit"
                     disabled={saving}
-                    className="flex-1 bg-[#C8102E] hover:bg-[#A50D26] text-white font-black py-3 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+                    className="flex-1 bg-[#0d6efd] hover:bg-[#A50D26] text-white font-black py-3 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
                   >
                     {saving ? (
                       <>
@@ -663,15 +664,11 @@ export default function AdminStudentsManager() {
                         <span>শিক্ষার্থী যোগ করুন</span>
                       </>
                     )}
-
-      
                   </button>
                 </div>
               </form>
             </div>
           )}
-
-      
 
           {/* Student List & Class Filters */}
           <div
@@ -704,7 +701,7 @@ export default function AdminStudentsManager() {
                   className={`px-4 py-2 rounded-xl text-xs font-black transition flex items-center gap-2 cursor-pointer shadow-xs shrink-0 ${
                     showAddForm
                       ? "bg-slate-100 hover:bg-slate-200 text-slate-700"
-                      : "bg-[#C8102E] hover:bg-[#A50D26] text-white shadow-md active:scale-95"
+                      : "bg-[#0d6efd] hover:bg-[#A50D26] text-white shadow-md active:scale-95"
                   }`}
                 >
                   {showAddForm ? (
@@ -718,8 +715,6 @@ export default function AdminStudentsManager() {
                       <span>নতুন শিক্ষার্থী যোগ করুন</span>
                     </>
                   )}
-
-      
                 </button>
 
                 <div className="flex items-center gap-1.5 shrink-0">
@@ -820,7 +815,7 @@ export default function AdminStudentsManager() {
                 onClick={() => setSelectedClassFilter("all")}
                 className={`px-3.5 py-2 rounded-sm text-xs font-bold transition whitespace-nowrap ${
                   selectedClassFilter === "all"
-                    ? "bg-[#C8102E] text-white shadow-xs"
+                    ? "bg-[#0d6efd] text-white shadow-xs"
                     : "bg-slate-100 text-slate-700 hover:bg-red-50 hover:text-[#C8102E]"
                 }`}
               >
@@ -837,7 +832,7 @@ export default function AdminStudentsManager() {
                     onClick={() => setSelectedClassFilter(String(cls))}
                     className={`px-3.5 py-2 rounded-sm text-xs font-bold transition whitespace-nowrap ${
                       selectedClassFilter === String(cls)
-                        ? "bg-[#C8102E] text-white shadow-xs"
+                        ? "bg-[#0d6efd] text-white shadow-xs"
                         : "bg-slate-100 text-slate-700 hover:bg-red-50 hover:text-[#C8102E]"
                     }`}
                   >
@@ -872,7 +867,7 @@ export default function AdminStudentsManager() {
                     resetForm();
                     setShowAddForm(true);
                   }}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-[#C8102E] hover:bg-[#A50D26] text-white text-xs font-black rounded-xl shadow-xs transition cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-[#0d6efd] hover:bg-[#A50D26] text-white text-xs font-black rounded-xl shadow-xs transition cursor-pointer"
                 >
                   <FaUserPlus className="w-3.5 h-3.5" />
                   <span>নতুন শিক্ষার্থী যোগ করুন</span>
@@ -883,262 +878,270 @@ export default function AdminStudentsManager() {
                 {/* Desktop Table View (>= md) */}
                 <div className="hidden md:block overflow-x-auto rounded-2xl border border-slate-200">
                   <table className="w-full text-left border-collapse">
-                  <thead>
-                    <tr className="bg-[#0A1E3C] text-white text-xs uppercase">
-                      <th className="py-3.5 px-4 font-bold">রোল</th>
-                      <th className="py-3.5 px-4 font-bold">শিক্ষার্থীর নাম</th>
-                      <th className="py-3.5 px-4 font-bold">শ্রেণি</th>
-                      <th className="py-3.5 px-4 font-bold">মোবাইল ও ইমেইল</th>
-                      <th className="py-3.5 px-4 font-bold text-right">
-                        অ্যাকশন
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200 text-xs sm:text-sm">
-                    {filteredStudents.map((student) => (
-                      <tr
-                        key={student.id}
-                        className={`transition ${
-                          editingId === student.id
-                            ? "bg-red-50/60"
-                            : "hover:bg-slate-50/90"
-                        }`}
-                      >
-                        <td className="py-3 px-4">
-                          <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-slate-100 border border-slate-200 font-black text-[#0A1E3C]">
-                            {student.rollNumber}
-                          </span>
-                        </td>
-                        <td className="py-3 px-4">
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <button
-                              type="button"
-                              onClick={() => setSelectedDrawerStudent(student)}
-                              className="font-black text-slate-800 hover:text-[#C8102E] transition text-left cursor-pointer"
-                            >
-                              {student.name}
-                            </button>
-                            {student.studentType === "school" ? (
-                              <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
-                                <FaSchool className="w-2.5 h-2.5 text-blue-600" />
-                                <span>স্কুল</span>
-                              </span>
+                    <thead>
+                      <tr className="bg-[#0A1E3C] text-white text-xs uppercase">
+                        <th className="py-3.5 px-4 font-bold">রোল</th>
+                        <th className="py-3.5 px-4 font-bold">
+                          শিক্ষার্থীর নাম
+                        </th>
+                        <th className="py-3.5 px-4 font-bold">শ্রেণি</th>
+                        <th className="py-3.5 px-4 font-bold">
+                          মোবাইল ও ইমেইল
+                        </th>
+                        <th className="py-3.5 px-4 font-bold text-right">
+                          অ্যাকশন
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200 text-xs sm:text-sm">
+                      {filteredStudents.map((student) => (
+                        <tr
+                          key={student.id}
+                          className={`transition ${
+                            editingId === student.id
+                              ? "bg-red-50/60"
+                              : "hover:bg-slate-50/90"
+                          }`}
+                        >
+                          <td className="py-3 px-4">
+                            <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-slate-100 border border-slate-200 font-black text-[#0A1E3C]">
+                              {student.rollNumber}
+                            </span>
+                          </td>
+                          <td className="py-3 px-4">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setSelectedDrawerStudent(student)
+                                }
+                                className="font-black text-slate-800 hover:text-[#C8102E] transition text-left cursor-pointer"
+                              >
+                                {student.name}
+                              </button>
+                              {student.studentType === "school" ? (
+                                <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                                  <FaSchool className="w-2.5 h-2.5 text-blue-600" />
+                                  <span>স্কুল</span>
+                                </span>
+                              ) : (
+                                <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                  <FaGraduationCap className="w-2.5 h-2.5 text-emerald-600" />
+                                  <span>কোচিং</span>
+                                </span>
+                              )}
+                            </div>
+                            {(student.schoolName || student.fatherName) && (
+                              <p className="text-[11px] text-slate-500 font-semibold truncate max-w-xs mt-0.5">
+                                {student.schoolName || ""}
+                                {student.schoolName && student.fatherName
+                                  ? " • "
+                                  : ""}
+                                {student.fatherName
+                                  ? `পিতা: ${student.fatherName}`
+                                  : ""}
+                              </p>
+                            )}
+                          </td>
+                          <td className="py-3 px-4">
+                            <span className="inline-flex items-center gap-1 bg-blue-50 text-[#0A1E3C] border border-blue-200/80 text-xs font-bold px-2.5 py-0.5 rounded-full">
+                              <FaIdBadge className="w-3 h-3 text-[#C8102E]" />
+                              {CLASS_LABELS[student.classGrade] ||
+                                `Class ${student.classGrade}`}
+                            </span>
+                          </td>
+                          <td className="py-3 px-4 space-y-0.5">
+                            {student.phone ? (
+                              <p className="font-mono text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                                <FaPhone className="w-3 h-3 text-emerald-600" />
+                                {student.phone}
+                              </p>
                             ) : (
-                              <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                <FaGraduationCap className="w-2.5 h-2.5 text-emerald-600" />
-                                <span>কোচিং</span>
+                              <span className="text-[11px] text-slate-400">
+                                নম্বর নেই
                               </span>
                             )}
 
-      
-                          </div>
-                          {(student.schoolName || student.fatherName) && (
-                            <p className="text-[11px] text-slate-500 font-semibold truncate max-w-xs mt-0.5">
-                              {student.schoolName || ""}
-                              {student.schoolName && student.fatherName
-                                ? " • "
-                                : ""}
-                              {student.fatherName
-                                ? `পিতা: ${student.fatherName}`
-                                : ""}
+                            <p className="font-mono text-[11px] text-slate-400 flex items-center gap-1">
+                              <FaEnvelope className="w-2.5 h-2.5" />
+                              {student.email}
                             </p>
-                          )}
+                          </td>
+                          <td className="py-3 px-4 text-right">
+                            <div className="inline-flex items-center gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setSelectedDrawerStudent(null);
+                                  setIdCardStudent(student);
+                                }}
+                                title="সরাসরি ডিজিটাল আইডি কার্ড প্রিন্ট করুন"
+                                className="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-xs flex items-center gap-1 transition cursor-pointer"
+                              >
+                                <FaAddressCard className="w-3 h-3 text-amber-600" />
+                                <span className="hidden sm:inline">
+                                  আইডি কার্ড
+                                </span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setSelectedDrawerStudent(student)
+                                }
+                                title="সম্পূর্ণ প্রোফাইল ও আইডি কার্ড দেখুন"
+                                className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1 transition cursor-pointer"
+                              >
+                                <FaEye className="w-3 h-3 text-slate-600" />
+                                <span className="hidden sm:inline">
+                                  প্রোফাইল
+                                </span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleStartEdit(student)}
+                                className="px-2.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#0A1E3C] font-bold text-xs flex items-center gap-1 transition"
+                              >
+                                <FaPenToSquare className="w-3 h-3" />
+                                <span>এডিট</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDelete(student)}
+                                className="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs flex items-center gap-1 transition"
+                              >
+                                <FaTrashCan className="w-3 h-3" />
+                                <span>ডিলিট</span>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
 
-      
-                        </td>
-                        <td className="py-3 px-4">
-                          <span className="inline-flex items-center gap-1 bg-blue-50 text-[#0A1E3C] border border-blue-200/80 text-xs font-bold px-2.5 py-0.5 rounded-full">
-                            <FaIdBadge className="w-3 h-3 text-[#C8102E]" />
-                            {CLASS_LABELS[student.classGrade] ||
-                              `Class ${student.classGrade}`}
+                {/* Mobile Card View (< md) */}
+                <div className="block md:hidden space-y-3">
+                  {filteredStudents.map((student) => (
+                    <div
+                      key={student.id}
+                      className={`bg-white rounded-2xl p-4 border transition shadow-xs space-y-3 ${
+                        editingId === student.id
+                          ? "border-[#C8102E] ring-2 ring-[#C8102E]/20 bg-red-50/20"
+                          : "border-slate-200 hover:border-slate-300"
+                      }`}
+                    >
+                      {/* Top: Roll + Name + Badges */}
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-center gap-2.5">
+                          <span className="w-9 h-9 rounded-xl bg-[#0A1E3C] text-white font-black text-xs flex items-center justify-center shrink-0 shadow-xs">
+                            {student.rollNumber}
                           </span>
-                        </td>
-                        <td className="py-3 px-4 space-y-0.5">
-                          {student.phone ? (
-                            <p className="font-mono text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                              <FaPhone className="w-3 h-3 text-emerald-600" />
-                              {student.phone}
-                            </p>
-                          ) : (
-                            <span className="text-[11px] text-slate-400">
-                              নম্বর নেই
-                            </span>
-                          )}
-
-      
-                          <p className="font-mono text-[11px] text-slate-400 flex items-center gap-1">
-                            <FaEnvelope className="w-2.5 h-2.5" />
-                            {student.email}
-                          </p>
-                        </td>
-                        <td className="py-3 px-4 text-right">
-                          <div className="inline-flex items-center gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setSelectedDrawerStudent(null);
-                                setIdCardStudent(student);
-                              }}
-                              title="সরাসরি ডিজিটাল আইডি কার্ড প্রিন্ট করুন"
-                              className="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-xs flex items-center gap-1 transition cursor-pointer"
-                            >
-                              <FaAddressCard className="w-3 h-3 text-amber-600" />
-                              <span className="hidden sm:inline">আইডি কার্ড</span>
-                            </button>
+                          <div>
                             <button
                               type="button"
                               onClick={() => setSelectedDrawerStudent(student)}
-                              title="সম্পূর্ণ প্রোফাইল ও আইডি কার্ড দেখুন"
-                              className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1 transition cursor-pointer"
+                              className="font-black text-slate-900 hover:text-[#C8102E] text-sm text-left leading-tight"
                             >
-                              <FaEye className="w-3 h-3 text-slate-600" />
-                              <span className="hidden sm:inline">প্রোফাইল</span>
+                              {student.name}
                             </button>
-                            <button
-                              type="button"
-                              onClick={() => handleStartEdit(student)}
-                              className="px-2.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#0A1E3C] font-bold text-xs flex items-center gap-1 transition"
-                            >
-                              <FaPenToSquare className="w-3 h-3" />
-                              <span>এডিট</span>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => handleDelete(student)}
-                              className="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs flex items-center gap-1 transition"
-                            >
-                              <FaTrashCan className="w-3 h-3" />
-                              <span>ডিলিট</span>
-                            </button>
+                            {(student.schoolName || student.fatherName) && (
+                              <p className="text-[10px] text-slate-500 font-medium truncate max-w-[180px] mt-0.5">
+                                {student.schoolName || student.fatherName}
+                              </p>
+                            )}
                           </div>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                        </div>
 
-              {/* Mobile Card View (< md) */}
-              <div className="block md:hidden space-y-3">
-                {filteredStudents.map((student) => (
-                  <div
-                    key={student.id}
-                    className={`bg-white rounded-2xl p-4 border transition shadow-xs space-y-3 ${
-                      editingId === student.id
-                        ? "border-[#C8102E] ring-2 ring-[#C8102E]/20 bg-red-50/20"
-                        : "border-slate-200 hover:border-slate-300"
-                    }`}
-                  >
-                    {/* Top: Roll + Name + Badges */}
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="flex items-center gap-2.5">
-                        <span className="w-9 h-9 rounded-xl bg-[#0A1E3C] text-white font-black text-xs flex items-center justify-center shrink-0 shadow-xs">
-                          {student.rollNumber}
-                        </span>
-                        <div>
-                          <button
-                            type="button"
-                            onClick={() => setSelectedDrawerStudent(student)}
-                            className="font-black text-slate-900 hover:text-[#C8102E] text-sm text-left leading-tight"
-                          >
-                            {student.name}
-                          </button>
-                          {(student.schoolName || student.fatherName) && (
-                            <p className="text-[10px] text-slate-500 font-medium truncate max-w-[180px] mt-0.5">
-                              {student.schoolName || student.fatherName}
-                            </p>
+                        <div className="flex flex-col items-end gap-1">
+                          <span className="inline-block bg-blue-50 text-[#0A1E3C] border border-blue-200 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                            {CLASS_LABELS[student.classGrade] ||
+                              `Class ${student.classGrade}`}
+                          </span>
+                          {student.studentType === "school" ? (
+                            <span className="text-[9px] font-bold text-blue-600 bg-blue-50 px-1.5 py-0.2 rounded">
+                              স্কুল
+                            </span>
+                          ) : (
+                            <span className="text-[9px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.2 rounded">
+                              কোচিং
+                            </span>
                           )}
                         </div>
                       </div>
 
-                      <div className="flex flex-col items-end gap-1">
-                        <span className="inline-block bg-blue-50 text-[#0A1E3C] border border-blue-200 text-[10px] font-bold px-2 py-0.5 rounded-full">
-                          {CLASS_LABELS[student.classGrade] || `Class ${student.classGrade}`}
-                        </span>
-                        {student.studentType === "school" ? (
-                          <span className="text-[9px] font-bold text-blue-600 bg-blue-50 px-1.5 py-0.2 rounded">
-                            স্কুল
-                          </span>
+                      {/* Contact Info */}
+                      <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between text-xs">
+                        {student.phone ? (
+                          <a
+                            href={`tel:${student.phone}`}
+                            className="inline-flex items-center gap-1.5 font-mono font-bold text-blue-600 hover:underline"
+                            title="কল করুন"
+                          >
+                            <FaPhone className="w-3 h-3 text-emerald-600" />
+                            <span>{student.phone}</span>
+                          </a>
                         ) : (
-                          <span className="text-[9px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.2 rounded">
-                            কোচিং
+                          <span className="text-slate-400 text-[11px]">
+                            ফোন নম্বর নেই
                           </span>
                         )}
+
+                        <span className="font-mono text-[11px] text-slate-500 truncate max-w-[140px]">
+                          {student.email}
+                        </span>
+                      </div>
+
+                      {/* Touch-Friendly Action Buttons */}
+                      <div className="grid grid-cols-4 gap-1.5 pt-2 border-t border-slate-100">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedDrawerStudent(null);
+                            setIdCardStudent(student);
+                          }}
+                          className="py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-[11px] flex items-center justify-center gap-1 border border-amber-200 active:scale-95 transition cursor-pointer"
+                          title="আইডি কার্ড"
+                        >
+                          <FaAddressCard className="w-3 h-3 text-amber-600" />
+                          <span>কার্ড</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => setSelectedDrawerStudent(student)}
+                          className="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] flex items-center justify-center gap-1 active:scale-95 transition cursor-pointer"
+                          title="প্রোফাইল"
+                        >
+                          <FaEye className="w-3 h-3 text-slate-600" />
+                          <span>তথ্য</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => handleStartEdit(student)}
+                          className="py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold text-[11px] flex items-center justify-center gap-1 border border-blue-200 active:scale-95 transition cursor-pointer"
+                          title="এডিট"
+                        >
+                          <FaPenToSquare className="w-3 h-3" />
+                          <span>এডিট</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => handleDelete(student)}
+                          className="py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] flex items-center justify-center gap-1 border border-rose-200 active:scale-95 transition cursor-pointer"
+                          title="ডিলিট"
+                        >
+                          <FaTrashCan className="w-3 h-3" />
+                          <span>ডিলিট</span>
+                        </button>
                       </div>
                     </div>
-
-                    {/* Contact Info */}
-                    <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between text-xs">
-                      {student.phone ? (
-                        <a
-                          href={`tel:${student.phone}`}
-                          className="inline-flex items-center gap-1.5 font-mono font-bold text-blue-600 hover:underline"
-                          title="কল করুন"
-                        >
-                          <FaPhone className="w-3 h-3 text-emerald-600" />
-                          <span>{student.phone}</span>
-                        </a>
-                      ) : (
-                        <span className="text-slate-400 text-[11px]">ফোন নম্বর নেই</span>
-                      )}
-
-                      <span className="font-mono text-[11px] text-slate-500 truncate max-w-[140px]">
-                        {student.email}
-                      </span>
-                    </div>
-
-                    {/* Touch-Friendly Action Buttons */}
-                    <div className="grid grid-cols-4 gap-1.5 pt-2 border-t border-slate-100">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSelectedDrawerStudent(null);
-                          setIdCardStudent(student);
-                        }}
-                        className="py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-[11px] flex items-center justify-center gap-1 border border-amber-200 active:scale-95 transition cursor-pointer"
-                        title="আইডি কার্ড"
-                      >
-                        <FaAddressCard className="w-3 h-3 text-amber-600" />
-                        <span>কার্ড</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => setSelectedDrawerStudent(student)}
-                        className="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] flex items-center justify-center gap-1 active:scale-95 transition cursor-pointer"
-                        title="প্রোফাইল"
-                      >
-                        <FaEye className="w-3 h-3 text-slate-600" />
-                        <span>তথ্য</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => handleStartEdit(student)}
-                        className="py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold text-[11px] flex items-center justify-center gap-1 border border-blue-200 active:scale-95 transition cursor-pointer"
-                        title="এডিট"
-                      >
-                        <FaPenToSquare className="w-3 h-3" />
-                        <span>এডিট</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => handleDelete(student)}
-                        className="py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] flex items-center justify-center gap-1 border border-rose-200 active:scale-95 transition cursor-pointer"
-                        title="ডিলিট"
-                      >
-                        <FaTrashCan className="w-3 h-3" />
-                        <span>ডিলিট</span>
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </>
-          )}
-
-      
+                  ))}
+                </div>
+              </>
+            )}
           </div>
         </div>
       )}
@@ -1160,8 +1163,12 @@ export default function AdminStudentsManager() {
                     <FaIdBadge className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="text-base font-black text-[#0A1E3C]">শিক্ষার্থী প্রোফাইল ৩৬০°</h3>
-                    <p className="text-[11px] text-slate-400 font-mono">আইডি: {selectedDrawerStudent.id.slice(-6)}</p>
+                    <h3 className="text-base font-black text-[#0A1E3C]">
+                      শিক্ষার্থী প্রোফাইল ৩৬০°
+                    </h3>
+                    <p className="text-[11px] text-slate-400 font-mono">
+                      আইডি: {selectedDrawerStudent.id.slice(-6)}
+                    </p>
                   </div>
                 </div>
                 <button
@@ -1180,10 +1187,13 @@ export default function AdminStudentsManager() {
                     {selectedDrawerStudent.name.charAt(0) || "S"}
                   </div>
                   <div className="space-y-1">
-                    <h4 className="text-lg font-black">{selectedDrawerStudent.name}</h4>
+                    <h4 className="text-lg font-black">
+                      {selectedDrawerStudent.name}
+                    </h4>
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-xs bg-white/20 px-2.5 py-0.5 rounded-full font-bold">
-                        {CLASS_LABELS[selectedDrawerStudent.classGrade] || `Class ${selectedDrawerStudent.classGrade}`}
+                        {CLASS_LABELS[selectedDrawerStudent.classGrade] ||
+                          `Class ${selectedDrawerStudent.classGrade}`}
                       </span>
                       <span className="text-xs bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full font-black">
                         রোল: {selectedDrawerStudent.rollNumber}
@@ -1204,27 +1214,42 @@ export default function AdminStudentsManager() {
 
               {/* Personal & Academic Details */}
               <div className="space-y-3">
-                <h5 className="text-xs font-black uppercase tracking-wider text-slate-400">একাডেমিক ও ব্যক্তিগত বিবরণ</h5>
+                <h5 className="text-xs font-black uppercase tracking-wider text-slate-400">
+                  একাডেমিক ও ব্যক্তিগত বিবরণ
+                </h5>
                 <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-3 text-xs">
                   <div className="flex justify-between items-center py-1 border-b border-slate-200/50">
                     <span className="text-slate-500 font-semibold flex items-center gap-1.5">
-                      <FaBuildingColumns className="text-slate-400" /> বিদ্যালয়ের নাম
+                      <FaBuildingColumns className="text-slate-400" />{" "}
+                      বিদ্যালয়ের নাম
                     </span>
-                    <span className="font-bold text-slate-800 text-right">{selectedDrawerStudent.schoolName || "উল্লেখ নেই"}</span>
+                    <span className="font-bold text-slate-800 text-right">
+                      {selectedDrawerStudent.schoolName || "উল্লেখ নেই"}
+                    </span>
                   </div>
                   <div className="flex justify-between items-center py-1 border-b border-slate-200/50">
-                    <span className="text-slate-500 font-semibold">পিতার নাম</span>
-                    <span className="font-bold text-slate-800 text-right">{selectedDrawerStudent.fatherName || "উল্লেখ নেই"}</span>
+                    <span className="text-slate-500 font-semibold">
+                      পিতার নাম
+                    </span>
+                    <span className="font-bold text-slate-800 text-right">
+                      {selectedDrawerStudent.fatherName || "উল্লেখ নেই"}
+                    </span>
                   </div>
                   <div className="flex justify-between items-center py-1 border-b border-slate-200/50">
-                    <span className="text-slate-500 font-semibold">মাতার নাম</span>
-                    <span className="font-bold text-slate-800 text-right">{selectedDrawerStudent.motherName || "উল্লেখ নেই"}</span>
+                    <span className="text-slate-500 font-semibold">
+                      মাতার নাম
+                    </span>
+                    <span className="font-bold text-slate-800 text-right">
+                      {selectedDrawerStudent.motherName || "উল্লেখ নেই"}
+                    </span>
                   </div>
                   <div className="flex justify-between items-center py-1 border-b border-slate-200/50">
                     <span className="text-slate-500 font-semibold flex items-center gap-1.5">
                       <FaCalendarDays className="text-slate-400" /> জন্ম তারিখ
                     </span>
-                    <span className="font-mono font-bold text-slate-800">{selectedDrawerStudent.dateOfBirth || "উল্লেখ নেই"}</span>
+                    <span className="font-mono font-bold text-slate-800">
+                      {selectedDrawerStudent.dateOfBirth || "উল্লেখ নেই"}
+                    </span>
                   </div>
                   <div className="flex justify-between items-center py-1 border-b border-slate-200/50">
                     <span className="text-slate-500 font-semibold flex items-center gap-1.5">
@@ -1312,8 +1337,12 @@ export default function AdminStudentsManager() {
                   <FaAddressCard className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-black text-slate-900">শিক্ষার্থী ডিজিটাল আইডি কার্ড</h4>
-                  <p className="text-[10px] text-slate-400">প্রিন্ট ও ল্যামিনেশন উপযোগী</p>
+                  <h4 className="text-sm font-black text-slate-900">
+                    শিক্ষার্থী ডিজিটাল আইডি কার্ড
+                  </h4>
+                  <p className="text-[10px] text-slate-400">
+                    প্রিন্ট ও ল্যামিনেশন উপযোগী
+                  </p>
                 </div>
               </div>
               <button
@@ -1339,23 +1368,31 @@ export default function AdminStudentsManager() {
                   className="bg-[#0A1E3C] text-white p-3 space-y-0.5"
                   style={{ backgroundColor: "#0A1E3C", color: "#ffffff" }}
                 >
-                  <h2 className="text-sm font-black tracking-wide uppercase">শিক্ষানোভা একাডেমি</h2>
+                  <h2 className="text-sm font-black tracking-wide uppercase">
+                    শিক্ষানোভা একাডেমি
+                  </h2>
                   <p className="text-[9px] text-amber-300 font-bold uppercase tracking-wider">
                     STUDENT IDENTITY CARD
                   </p>
                 </div>
 
                 {/* Card Main Info */}
-                <div className="p-3.5 space-y-2.5 bg-white" style={{ backgroundColor: "#ffffff" }}>
+                <div
+                  className="p-3.5 space-y-2.5 bg-white"
+                  style={{ backgroundColor: "#ffffff" }}
+                >
                   {/* Photo / Avatar Box */}
                   <div className="w-16 h-16 mx-auto rounded-2xl border-2 border-slate-300 bg-slate-100 flex items-center justify-center text-2xl font-black text-[#0A1E3C] shadow-inner">
                     {(idCardStudent.name || "S").charAt(0) || "S"}
                   </div>
 
                   <div className="space-y-0.5">
-                    <h3 className="text-sm font-black text-slate-900">{idCardStudent.name}</h3>
+                    <h3 className="text-sm font-black text-slate-900">
+                      {idCardStudent.name}
+                    </h3>
                     <p className="text-[11px] font-bold text-[#C8102E]">
-                      {CLASS_LABELS[idCardStudent.classGrade] || `শ্রেণি: ${idCardStudent.classGrade}`}
+                      {CLASS_LABELS[idCardStudent.classGrade] ||
+                        `শ্রেণি: ${idCardStudent.classGrade}`}
                     </p>
                   </div>
 
@@ -1364,20 +1401,28 @@ export default function AdminStudentsManager() {
                     style={{ backgroundColor: "#f8fafc", color: "#0f172a" }}
                   >
                     <div className="flex justify-between">
-                      <span className="text-slate-500 font-semibold">রোল নম্বর:</span>
+                      <span className="text-slate-500 font-semibold">
+                        রোল নম্বর:
+                      </span>
                       <span className="font-mono font-black text-slate-900 bg-white px-2 py-0.5 rounded border border-slate-200">
                         {idCardStudent.rollNumber}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-slate-500 font-semibold">ক্যাটাগরি:</span>
+                      <span className="text-slate-500 font-semibold">
+                        ক্যাটাগরি:
+                      </span>
                       <span className="font-bold text-slate-800">
-                        {idCardStudent.studentType === "school" ? "স্কুল শিক্ষার্থী" : "কোচিং শিক্ষার্থী"}
+                        {idCardStudent.studentType === "school"
+                          ? "স্কুল শিক্ষার্থী"
+                          : "কোচিং শিক্ষার্থী"}
                       </span>
                     </div>
                     {idCardStudent.fatherName && (
                       <div className="flex justify-between">
-                        <span className="text-slate-500 font-semibold">পিতা:</span>
+                        <span className="text-slate-500 font-semibold">
+                          পিতা:
+                        </span>
                         <span className="font-bold text-slate-800 truncate max-w-[140px] text-right">
                           {idCardStudent.fatherName}
                         </span>
@@ -1385,8 +1430,12 @@ export default function AdminStudentsManager() {
                     )}
                     {idCardStudent.phone && (
                       <div className="flex justify-between">
-                        <span className="text-slate-500 font-semibold">জরুরি ফোন:</span>
-                        <span className="font-mono font-bold text-slate-900">{idCardStudent.phone}</span>
+                        <span className="text-slate-500 font-semibold">
+                          জরুরি ফোন:
+                        </span>
+                        <span className="font-mono font-bold text-slate-900">
+                          {idCardStudent.phone}
+                        </span>
                       </div>
                     )}
                   </div>
@@ -1395,7 +1444,9 @@ export default function AdminStudentsManager() {
                   <div className="pt-2 flex items-end justify-between border-t border-dashed border-slate-200 text-[10px] bg-white">
                     <div className="text-left font-mono">
                       <FaBarcode className="w-14 h-5 text-slate-700" />
-                      <span className="text-[8px] text-slate-400">SN-{idCardStudent.classGrade}-{idCardStudent.rollNumber}</span>
+                      <span className="text-[8px] text-slate-400">
+                        SN-{idCardStudent.classGrade}-{idCardStudent.rollNumber}
+                      </span>
                     </div>
                     <div className="text-right flex flex-col items-end">
                       <div className="h-7 flex items-end justify-center">
@@ -1406,14 +1457,16 @@ export default function AdminStudentsManager() {
                         />
                       </div>
                       <div className="w-20 border-b border-slate-800 mb-0.5 ml-auto"></div>
-                      <span className="text-[9px] font-bold text-slate-700">পরিচালকের স্বাক্ষর</span>
+                      <span className="text-[9px] font-bold text-slate-700">
+                        পরিচালকের স্বাক্ষর
+                      </span>
                     </div>
                   </div>
                 </div>
 
                 {/* Bottom Strip */}
                 <div
-                  className="bg-[#C8102E] py-1 text-[9px] font-bold text-white tracking-wider"
+                  className="bg-[#0d6efd] py-1 text-[9px] font-bold text-white tracking-wider"
                   style={{ backgroundColor: "#C8102E", color: "#ffffff" }}
                 >
                   SHIKKHA NOVA ACADEMY • নীলফামারী

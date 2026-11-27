@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import {
   FaImages,
   FaExpand,
   FaXmark,
   FaArrowRight,
   FaCalendarDays,
-} from 'react-icons/fa6';
+} from "react-icons/fa6";
 
 interface GalleryPhoto {
   id: string;
@@ -21,40 +21,40 @@ interface GalleryPhoto {
 
 const FEATURED_PHOTOS: GalleryPhoto[] = [
   {
-    id: 'g-1',
-    title: 'শ্রেণিকক্ষে মাল্টিমিডিয়া ও ইন্টারেক্টিভ পাঠদান',
-    subtitle: '৯ম ও ১০ম শ্রেণির বিজ্ঞান ও গণিত স্পেশাল ব্যাচ',
-    categoryLabel: 'ক্লাসরুম ও পাঠদান',
-    date: 'নভেম্বর ২০২৬',
+    id: "g-1",
+    title: "শ্রেণিকক্ষে মাল্টিমিডিয়া ও ইন্টারেক্টিভ পাঠদান",
+    subtitle: "৯ম ও ১০ম শ্রেণির বিজ্ঞান ও গণিত স্পেশাল ব্যাচ",
+    categoryLabel: "ক্লাসরুম ও পাঠদান",
+    date: "নভেম্বর ২০২৬",
     imageUrl:
-      'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1000&q=80',
+      "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1000&q=80",
   },
   {
-    id: 'g-2',
-    title: 'মাসিক মূল্যায়ন ও মডেল টেস্ট পরীক্ষা গ্রহণ',
-    subtitle: 'সুশৃঙ্খল পরিবেশে ৪র্থ থেকে দ্বাদশ শ্রেণির লিখিত ও MCQ পরীক্ষা',
-    categoryLabel: 'পরীক্ষা ও মূল্যায়ন',
-    date: 'অক্টোবর ২০২৬',
+    id: "g-2",
+    title: "মাসিক মূল্যায়ন ও মডেল টেস্ট পরীক্ষা গ্রহণ",
+    subtitle: "সুশৃঙ্খল পরিবেশে ৪র্থ থেকে দ্বাদশ শ্রেণির লিখিত ও MCQ পরীক্ষা",
+    categoryLabel: "পরীক্ষা ও মূল্যায়ন",
+    date: "অক্টোবর ২০২৬",
     imageUrl:
-      'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1000&q=80',
+      "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1000&q=80",
   },
   {
-    id: 'g-3',
-    title: 'কৃতি শিক্ষার্থীদের মাঝে পুরস্কার ও সনদপত্র বিতরণ',
-    subtitle: 'GPA 5.00 ও মেধাতালিকায় উত্তীর্ণদের বিশেষ সংবর্ধনা',
-    categoryLabel: 'পুরস্কার ও সংবর্ধনা',
-    date: 'অক্টোবর ২০২৬',
+    id: "g-3",
+    title: "কৃতি শিক্ষার্থীদের মাঝে পুরস্কার ও সনদপত্র বিতরণ",
+    subtitle: "GPA 5.00 ও মেধাতালিকায় উত্তীর্ণদের বিশেষ সংবর্ধনা",
+    categoryLabel: "পুরস্কার ও সংবর্ধনা",
+    date: "অক্টোবর ২০২৬",
     imageUrl:
-      'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80',
+      "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80",
   },
   {
-    id: 'g-4',
-    title: 'গ্রুপ স্টাডি ও বিশেষ প্রবলেম সলভিং সেশন',
-    subtitle: '৭ম ও ৮ম শ্রেণির গণিত ও ইংরেজি বিষয়ের নিবিড় কেয়ার ক্লাস',
-    categoryLabel: 'ক্লাসরুম ও পাঠদান',
-    date: 'সেপ্টেম্বর ২০২৬',
+    id: "g-4",
+    title: "গ্রুপ স্টাডি ও বিশেষ প্রবলেম সলভিং সেশন",
+    subtitle: "৭ম ও ৮ম শ্রেণির গণিত ও ইংরেজি বিষয়ের নিবিড় কেয়ার ক্লাস",
+    categoryLabel: "ক্লাসরুম ও পাঠদান",
+    date: "সেপ্টেম্বর ২০২৬",
     imageUrl:
-      'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=80',
+      "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=80",
   },
 ];
 
@@ -63,10 +63,14 @@ export default function HomeGallerySection() {
   const [activePhoto, setActivePhoto] = useState<GalleryPhoto | null>(null);
 
   useEffect(() => {
-    fetch('/api/gallery', { cache: 'no-store' })
+    fetch("/api/gallery", { cache: "no-store" })
       .then((res) => res.json())
       .then((data) => {
-        if (data.photos && Array.isArray(data.photos) && data.photos.length > 0) {
+        if (
+          data.photos &&
+          Array.isArray(data.photos) &&
+          data.photos.length > 0
+        ) {
           setPhotos(data.photos.slice(0, 4));
         }
       })
@@ -83,13 +87,14 @@ export default function HomeGallerySection() {
 
         {/* UCC Style Red Center Accent Line (━━━ ■ ━━━) */}
         <div className="flex items-center justify-center gap-1.5 pt-1">
-          <div className="w-9 h-[3px] bg-[#C8102E] rounded-full" />
-          <div className="w-3 h-[6px] bg-[#C8102E] rounded-xs" />
-          <div className="w-9 h-[3px] bg-[#C8102E] rounded-full" />
+          <div className="w-9 h-[3px] bg-[#0d6efd] rounded-full" />
+          <div className="w-3 h-[6px] bg-[#0d6efd] rounded-xs" />
+          <div className="w-9 h-[3px] bg-[#0d6efd] rounded-full" />
         </div>
 
         <p className="text-xs sm:text-sm text-slate-500 max-w-xl mx-auto pt-1 font-medium">
-          শিক্ষা নোভা একাডেমির ক্লাসরুম পাঠদান, মডেল টেস্ট পরীক্ষা ও কৃতি শিক্ষার্থী সংবর্ধনা অনুষ্ঠানের স্মরণীয় মুহূর্তসমূহ
+          শিক্ষা নোভা একাডেমির ক্লাসরুম পাঠদান, মডেল টেস্ট পরীক্ষা ও কৃতি
+          শিক্ষার্থী সংবর্ধনা অনুষ্ঠানের স্মরণীয় মুহূর্তসমূহ
         </p>
       </div>
 
@@ -110,7 +115,7 @@ export default function HomeGallerySection() {
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0A1E3C]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-2 sm:p-3.5">
-                <span className="text-[9px] sm:text-[11px] font-bold text-white bg-[#C8102E] px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-sm shadow-xs">
+                <span className="text-[9px] sm:text-[11px] font-bold text-white bg-[#0d6efd] px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-sm shadow-xs">
                   বড় করে দেখুন
                 </span>
                 <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white text-[#0A1E3C] flex items-center justify-center shadow">
@@ -146,7 +151,7 @@ export default function HomeGallerySection() {
       <div className="text-center pt-2">
         <Link
           href="/gallery"
-          className="inline-flex items-center gap-2 bg-[#0A1E3C] hover:bg-[#C8102E] text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-sm transition shadow-sm hover:shadow-md"
+          className="inline-flex items-center gap-2 bg-[#0A1E3C] hover:bg-[#0d6efd] text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-sm transition shadow-sm hover:shadow-md"
         >
           <FaImages className="text-amber-400" />
           <span>সকল ছবি দেখুন (ফটো গ্যালারি)</span>
@@ -173,20 +178,26 @@ export default function HomeGallerySection() {
               <button
                 type="button"
                 onClick={() => setActivePhoto(null)}
-                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 hover:bg-[#C8102E] text-white flex items-center justify-center transition"
+                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 hover:bg-[#0d6efd] text-white flex items-center justify-center transition"
               >
                 <FaXmark className="w-4 h-4" />
               </button>
             </div>
             <div className="p-6 space-y-2">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold bg-[#C8102E] text-white px-2.5 py-0.5 rounded-sm">
+                <span className="text-xs font-bold bg-[#0d6efd] text-white px-2.5 py-0.5 rounded-sm">
                   {activePhoto.categoryLabel}
                 </span>
-                <span className="text-xs text-slate-500 font-semibold">{activePhoto.date}</span>
+                <span className="text-xs text-slate-500 font-semibold">
+                  {activePhoto.date}
+                </span>
               </div>
-              <h3 className="text-lg sm:text-xl font-bold text-[#0A1E3C]">{activePhoto.title}</h3>
-              <p className="text-xs sm:text-sm text-slate-600">{activePhoto.subtitle}</p>
+              <h3 className="text-lg sm:text-xl font-bold text-[#0A1E3C]">
+                {activePhoto.title}
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600">
+                {activePhoto.subtitle}
+              </p>
             </div>
           </div>
         </div>
@@ -194,4 +205,3 @@ export default function HomeGallerySection() {
     </section>
   );
 }
-

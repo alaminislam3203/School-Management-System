@@ -50,7 +50,7 @@ export const confirmSignOut = () => {
                 toast.dismiss(t.id);
                 signOut({ callbackUrl: "/" });
               }}
-              className="px-4 py-2 text-xs sm:text-sm font-bold text-white bg-[#C8102E] hover:bg-[#A50D26] border border-transparent rounded-xl transition-all shadow-sm cursor-pointer active:scale-95"
+              className="px-4 py-2 text-xs sm:text-sm font-bold text-white bg-[#0d6efd] hover:bg-[#A50D26] border border-transparent rounded-xl transition-all shadow-sm cursor-pointer active:scale-95"
             >
               হ্যাঁ, লগ আউট করুন
             </button>
@@ -61,7 +61,7 @@ export const confirmSignOut = () => {
         id: toastId,
         duration: 60000,
         position: "top-center",
-      }
+      },
     );
   }, 10);
 };

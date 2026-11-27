@@ -118,16 +118,26 @@ function PaymentContent() {
   const returnUrl = searchParams.get("returnUrl") || "/quiz";
 
   // Form & Selection States
-  const [selectedGateway, setSelectedGateway] = useState<PaymentGatewayType>("BKASH");
-  const [targetClass, setTargetClass] = useState<number>(!isNaN(rawClass) ? rawClass : 7);
-  const [targetSubject, setTargetSubject] = useState<string>(rawSubject || "বাংলা");
+  const [selectedGateway, setSelectedGateway] =
+    useState<PaymentGatewayType>("BKASH");
+  const [targetClass, setTargetClass] = useState<number>(
+    !isNaN(rawClass) ? rawClass : 7,
+  );
+  const [targetSubject, setTargetSubject] = useState<string>(
+    rawSubject || "বাংলা",
+  );
   const [packageScope, setPackageScope] = useState<PackageUnlockScope>(
-    rawScope === "all_classes" || rawScope === "single_subject" ? rawScope : "single_class"
+    rawScope === "all_classes" || rawScope === "single_subject"
+      ? rawScope
+      : "single_class",
   );
   const [packageName, setPackageName] = useState<string>(
-    rawPackageName || `${toBengaliClass(targetClass)} শ্রেণির মডেল টেস্ট প্যাকেজ`
+    rawPackageName ||
+      `${toBengaliClass(targetClass)} শ্রেণির মডেল টেস্ট প্যাকেজ`,
   );
-  const [paymentAmount, setPaymentAmount] = useState<number>(!isNaN(rawAmount) && rawAmount > 0 ? rawAmount : 50);
+  const [paymentAmount, setPaymentAmount] = useState<number>(
+    !isNaN(rawAmount) && rawAmount > 0 ? rawAmount : 50,
+  );
 
   const [senderPhoneInput, setSenderPhoneInput] = useState<string>("");
   const [trxIdInput, setTrxIdInput] = useState<string>("");
@@ -139,7 +149,10 @@ function PaymentContent() {
   useEffect(() => {
     if (status === "unauthenticated") {
       toast.error("পেমেন্ট করতে অনুগ্রহ করে আগে আপনার অ্যাকাউন্টে লগইন করুন!");
-      const currentUrl = typeof window !== "undefined" ? window.location.pathname + window.location.search : "/payment";
+      const currentUrl =
+        typeof window !== "undefined"
+          ? window.location.pathname + window.location.search
+          : "/payment";
       router.push(`/login?callbackUrl=${encodeURIComponent(currentUrl)}`);
     }
   }, [status, router]);
@@ -175,13 +188,19 @@ function PaymentContent() {
   }, [targetClass]);
 
   useEffect(() => {
-    if (availableSubjects.length > 0 && !availableSubjects.some((s) => s.name === targetSubject)) {
+    if (
+      availableSubjects.length > 0 &&
+      !availableSubjects.some((s) => s.name === targetSubject)
+    ) {
       setTargetSubject(availableSubjects[0].name);
     }
   }, [availableSubjects, targetSubject]);
 
   const activeGateway = useMemo(() => {
-    return PAYMENT_GATEWAYS.find((g) => g.id === selectedGateway) || PAYMENT_GATEWAYS[0];
+    return (
+      PAYMENT_GATEWAYS.find((g) => g.id === selectedGateway) ||
+      PAYMENT_GATEWAYS[0]
+    );
   }, [selectedGateway]);
 
   const handleCopyNumber = (num: string, name: string) => {
@@ -200,7 +219,9 @@ function PaymentContent() {
 
     if (!session?.user) {
       toast.error("পেমেন্ট করতে অনুগ্রহ করে আগে লগইন করুন!");
-      router.push(`/login?callbackUrl=${encodeURIComponent(window.location.pathname + window.location.search)}`);
+      router.push(
+        `/login?callbackUrl=${encodeURIComponent(window.location.pathname + window.location.search)}`,
+      );
       return;
     }
 
@@ -218,7 +239,9 @@ function PaymentContent() {
     }
 
     if (code.length < 6) {
-      toast.error(`অনুগ্রহ করে ${activeGateway.name} থেকে পাওয়া সঠিক TrxID লিখুন (কমপক্ষে ৬ অক্ষর)।`);
+      toast.error(
+        `অনুগ্রহ করে ${activeGateway.name} থেকে পাওয়া সঠিক TrxID লিখুন (কমপক্ষে ৬ অক্ষর)।`,
+      );
       return;
     }
 
@@ -233,10 +256,12 @@ function PaymentContent() {
           senderPhone: phone,
           trxId: code,
           amount: paymentAmount,
-          packageName: packageName || `${toBengaliClass(targetClass)} শ্রেণির মডেল টেস্ট`,
+          packageName:
+            packageName || `${toBengaliClass(targetClass)} শ্রেণির মডেল টেস্ট`,
           scope: packageScope,
           targetClass: targetClass,
-          targetSubject: packageScope === "single_subject" ? targetSubject : null,
+          targetSubject:
+            packageScope === "single_subject" ? targetSubject : null,
         }),
       });
 
@@ -247,10 +272,13 @@ function PaymentContent() {
       }
 
       setSuccessMsg(
-        `পেমেন্ট রিকোয়েস্ট সফলভাবে অ্যাডমিন প্যানেলে পাঠানো হয়েছে! (TrxID: ${code}) — অ্যাডমিন স্টেটমেন্ট যাচাই করে অনুমোদন করার সাথে সাথেই টেস্টটি স্বয়ংক্রিয়ভাবে আনলক হয়ে যাবে।`
+        `পেমেন্ট রিকোয়েস্ট সফলভাবে অ্যাডমিন প্যানেলে পাঠানো হয়েছে! (TrxID: ${code}) — অ্যাডমিন স্টেটমেন্ট যাচাই করে অনুমোদন করার সাথে সাথেই টেস্টটি স্বয়ংক্রিয়ভাবে আনলক হয়ে যাবে।`,
       );
 
-      toast.success(`পেমেন্ট রিকোয়েস্ট জমা হয়েছে! অ্যাডমিন যাচাই করার পর টেস্ট আনলক হবে।`, { duration: 6000 });
+      toast.success(
+        `পেমেন্ট রিকোয়েস্ট জমা হয়েছে! অ্যাডমিন যাচাই করার পর টেস্ট আনলক হবে।`,
+        { duration: 6000 },
+      );
 
       setTrxIdInput("");
       setSenderPhoneInput("");
@@ -272,7 +300,9 @@ function PaymentContent() {
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
         <div className="text-center space-y-3">
           <FaClock className="w-8 h-8 text-[#C8102E] animate-spin mx-auto" />
-          <p className="text-sm font-bold text-slate-700">পেমেন্ট গেটওয়ে লোড হচ্ছে...</p>
+          <p className="text-sm font-bold text-slate-700">
+            পেমেন্ট গেটওয়ে লোড হচ্ছে...
+          </p>
         </div>
       </div>
     );
@@ -309,13 +339,16 @@ function PaymentContent() {
                 পেমেন্ট ও আনলক সেন্টার
               </h1>
               <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
-                বিকাশ, নগদ, রকেট বা উপায়ের মাধ্যমে সহজে পেমেন্ট করে তাৎক্ষণিকভাবে আপনার কাঙ্ক্ষিত মডেল টেস্ট ও অধ্যায়সমূহ আনলক করুন।
+                বিকাশ, নগদ, রকেট বা উপায়ের মাধ্যমে সহজে পেমেন্ট করে
+                তাৎক্ষণিকভাবে আপনার কাঙ্ক্ষিত মডেল টেস্ট ও অধ্যায়সমূহ আনলক করুন।
               </p>
             </div>
 
             {/* Total Fee Badge */}
             <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 text-center shrink-0 self-stretch sm:self-auto min-w-[160px]">
-              <span className="text-[11px] font-bold text-slate-300 block">মোট প্রদেয় ফি</span>
+              <span className="text-[11px] font-bold text-slate-300 block">
+                মোট প্রদেয় ফি
+              </span>
               <div className="text-3xl font-black text-amber-300 mt-1">
                 ৳{paymentAmount.toLocaleString("bn-BD")}
               </div>
@@ -337,7 +370,9 @@ function PaymentContent() {
                     <FaBookOpen />
                   </span>
                   <div>
-                    <h2 className="text-sm font-black text-slate-800">অর্ডার সারসংক্ষেপ</h2>
+                    <h2 className="text-sm font-black text-slate-800">
+                      অর্ডার সারসংক্ষেপ
+                    </h2>
                     <p className="text-[11px] text-slate-500">{packageName}</p>
                   </div>
                 </div>
@@ -346,8 +381,8 @@ function PaymentContent() {
                   {packageScope === "all_classes"
                     ? "সকল শ্রেণি (VIP)"
                     : packageScope === "single_subject"
-                    ? `${toBengaliClass(targetClass)} শ্রেণি • ${targetSubject}`
-                    : `${toBengaliClass(targetClass)} শ্রেণি`}
+                      ? `${toBengaliClass(targetClass)} শ্রেণি • ${targetSubject}`
+                      : `${toBengaliClass(targetClass)} শ্রেণি`}
                 </span>
               </div>
 
@@ -366,7 +401,7 @@ function PaymentContent() {
                           onClick={() => setTargetClass(cls)}
                           className={`py-1.5 rounded-xl text-xs font-black transition border cursor-pointer ${
                             targetClass === cls
-                              ? "bg-[#C8102E] text-white border-[#C8102E] shadow-xs"
+                              ? "bg-[#0d6efd] text-white border-[#C8102E] shadow-xs"
                               : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
                           }`}
                         >
@@ -376,33 +411,36 @@ function PaymentContent() {
                     </div>
                   </div>
 
-                  {packageScope === "single_subject" && availableSubjects.length > 0 && (
-                    <div>
-                      <label className="text-xs font-bold text-slate-700 block mb-1.5">
-                        বিষয় নির্বাচন করুন:
-                      </label>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-36 overflow-y-auto pr-1">
-                        {availableSubjects.map((sub) => {
-                          const isSel = targetSubject === sub.name;
-                          return (
-                            <button
-                              key={sub.name}
-                              type="button"
-                              onClick={() => setTargetSubject(sub.name)}
-                              className={`p-2 rounded-xl text-left text-xs font-bold transition border flex items-center gap-1.5 cursor-pointer ${
-                                isSel
-                                  ? "bg-[#0A1E3C] text-white border-[#0A1E3C] shadow-xs"
-                                  : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
-                              }`}
-                            >
-                              <span className="text-sm shrink-0">{sub.icon}</span>
-                              <span className="truncate">{sub.name}</span>
-                            </button>
-                          );
-                        })}
+                  {packageScope === "single_subject" &&
+                    availableSubjects.length > 0 && (
+                      <div>
+                        <label className="text-xs font-bold text-slate-700 block mb-1.5">
+                          বিষয় নির্বাচন করুন:
+                        </label>
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-36 overflow-y-auto pr-1">
+                          {availableSubjects.map((sub) => {
+                            const isSel = targetSubject === sub.name;
+                            return (
+                              <button
+                                key={sub.name}
+                                type="button"
+                                onClick={() => setTargetSubject(sub.name)}
+                                className={`p-2 rounded-xl text-left text-xs font-bold transition border flex items-center gap-1.5 cursor-pointer ${
+                                  isSel
+                                    ? "bg-[#0A1E3C] text-white border-[#0A1E3C] shadow-xs"
+                                    : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                                }`}
+                              >
+                                <span className="text-sm shrink-0">
+                                  {sub.icon}
+                                </span>
+                                <span className="truncate">{sub.name}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
                       </div>
-                    </div>
-                  )}
+                    )}
                 </div>
               )}
             </div>
@@ -413,7 +451,9 @@ function PaymentContent() {
                 <span className="w-6 h-6 rounded-full bg-[#0A1E3C] text-white text-xs font-black flex items-center justify-center">
                   ১
                 </span>
-                <h3 className="text-sm font-black text-slate-800">পেমেন্ট মেথড নির্বাচন করুন</h3>
+                <h3 className="text-sm font-black text-slate-800">
+                  পেমেন্ট মেথড নির্বাচন করুন
+                </h3>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -430,7 +470,10 @@ function PaymentContent() {
                           : "bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700"
                       }`}
                     >
-                      <span className="text-xs font-black block" style={{ color: gateway.color }}>
+                      <span
+                        className="text-xs font-black block"
+                        style={{ color: gateway.color }}
+                      >
                         {gateway.name.split(" ")[0]}
                       </span>
                       <span className="text-[10px] text-slate-500 font-bold block mt-1">
@@ -447,7 +490,9 @@ function PaymentContent() {
               </div>
 
               {/* Gateway Instruction & Number Box */}
-              <div className={`p-4 rounded-2xl border ${activeGateway.bgColor} ${activeGateway.borderColor} space-y-3`}>
+              <div
+                className={`p-4 rounded-2xl border ${activeGateway.bgColor} ${activeGateway.borderColor} space-y-3`}
+              >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <span className="text-[10px] font-black uppercase text-slate-500">
@@ -465,7 +510,9 @@ function PaymentContent() {
 
                   <button
                     type="button"
-                    onClick={() => handleCopyNumber(activeGateway.number, activeGateway.name)}
+                    onClick={() =>
+                      handleCopyNumber(activeGateway.number, activeGateway.name)
+                    }
                     className="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 px-3.5 py-2 rounded-xl text-xs font-bold shadow-2xs transition active:scale-95 cursor-pointer self-start sm:self-auto"
                   >
                     <FaCopy className="w-3.5 h-3.5 text-slate-600" />
@@ -474,7 +521,8 @@ function PaymentContent() {
                 </div>
 
                 <p className="text-xs text-slate-600 leading-relaxed border-t border-slate-200/60 pt-2.5">
-                  👉 <strong>কীভাবে টাকা পাঠাবেন:</strong> {activeGateway.instructions}
+                  👉 <strong>কীভাবে টাকা পাঠাবেন:</strong>{" "}
+                  {activeGateway.instructions}
                 </p>
               </div>
             </div>
@@ -482,16 +530,19 @@ function PaymentContent() {
             {/* Step 2: Verification Form */}
             <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm space-y-4">
               <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-[#C8102E] text-white text-xs font-black flex items-center justify-center">
+                <span className="w-6 h-6 rounded-full bg-[#0d6efd] text-white text-xs font-black flex items-center justify-center">
                   ২
                 </span>
-                <h3 className="text-sm font-black text-slate-800">পেমেন্ট তথ্য সাবমিট করুন</h3>
+                <h3 className="text-sm font-black text-slate-800">
+                  পেমেন্ট তথ্য সাবমিট করুন
+                </h3>
               </div>
 
               <form onSubmit={handleSubmitPayment} className="space-y-4">
                 <div>
                   <label className="text-xs font-bold text-slate-700 block mb-1">
-                    যে নম্বর থেকে টাকা পাঠিয়েছেন (Sender Mobile Number) <span className="text-rose-500">*</span>
+                    যে নম্বর থেকে টাকা পাঠিয়েছেন (Sender Mobile Number){" "}
+                    <span className="text-rose-500">*</span>
                   </label>
                   <div className="relative">
                     <input
@@ -505,13 +556,15 @@ function PaymentContent() {
                     <FaPhone className="absolute right-3.5 top-3 text-slate-400 w-3.5 h-3.5" />
                   </div>
                   <p className="text-[10px] text-slate-500 mt-1">
-                    যে বিকাশ/নগদ/রকেট/উপায় মোবাইল নম্বর থেকে টাকা সেন্ড করেছেন সেটি লিখুন।
+                    যে বিকাশ/নগদ/রকেট/উপায় মোবাইল নম্বর থেকে টাকা সেন্ড করেছেন
+                    সেটি লিখুন।
                   </p>
                 </div>
 
                 <div>
                   <label className="text-xs font-bold text-slate-700 block mb-1">
-                    TrxID (Transaction ID) লিখুন <span className="text-rose-500">*</span>
+                    TrxID (Transaction ID) লিখুন{" "}
+                    <span className="text-rose-500">*</span>
                   </label>
                   <div className="relative">
                     <input
@@ -566,8 +619,12 @@ function PaymentContent() {
                   {session?.user?.name?.charAt(0) || "U"}
                 </div>
                 <div>
-                  <h4 className="text-xs font-black text-slate-800">{session?.user?.name || "শিক্ষার্থী"}</h4>
-                  <p className="text-[11px] font-mono text-slate-500">{session?.user?.email}</p>
+                  <h4 className="text-xs font-black text-slate-800">
+                    {session?.user?.name || "শিক্ষার্থী"}
+                  </h4>
+                  <p className="text-[11px] font-mono text-slate-500">
+                    {session?.user?.email}
+                  </p>
                 </div>
               </div>
               <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">
@@ -579,10 +636,14 @@ function PaymentContent() {
             <div className="bg-gradient-to-br from-amber-50/80 to-amber-100/40 border border-amber-200/90 rounded-3xl p-5 space-y-2">
               <div className="flex items-center gap-2">
                 <FaClock className="text-amber-700 w-4 h-4 shrink-0" />
-                <h4 className="text-xs font-black text-amber-900">অ্যাডমিন অনুমোদন প্রক্রিয়া</h4>
+                <h4 className="text-xs font-black text-amber-900">
+                  অ্যাডমিন অনুমোদন প্রক্রিয়া
+                </h4>
               </div>
               <p className="text-xs text-amber-800 leading-relaxed">
-                টাকা পাঠিয়ে TrxID সাবমিট করার পর রিকোয়েস্টটি সরাসরি অ্যাডমিন প্যানেলে জমা হবে। অ্যাডমিন স্টেটমেন্ট যাচাই করে অনুমোদন করার সাথে সাথেই টেস্টটি স্বয়ংক্রিয়ভাবে আনলক হবে।
+                টাকা পাঠিয়ে TrxID সাবমিট করার পর রিকোয়েস্টটি সরাসরি অ্যাডমিন
+                প্যানেলে জমা হবে। অ্যাডমিন স্টেটমেন্ট যাচাই করে অনুমোদন করার
+                সাথে সাথেই টেস্টটি স্বয়ংক্রিয়ভাবে আনলক হবে।
               </p>
             </div>
 
@@ -591,7 +652,11 @@ function PaymentContent() {
               <div className="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-3">
                 <h4 className="text-xs font-black text-slate-800 flex items-center gap-1.5">
                   <FaClock className="text-amber-600" />
-                  <span>আপনার অপেক্ষমাণ রিকোয়েস্ট ({userPurchases.filter((p) => p.status === "PENDING").length}টি):</span>
+                  <span>
+                    আপনার অপেক্ষমাণ রিকোয়েস্ট (
+                    {userPurchases.filter((p) => p.status === "PENDING").length}
+                    টি):
+                  </span>
                 </h4>
                 <div className="space-y-2">
                   {userPurchases
@@ -603,14 +668,17 @@ function PaymentContent() {
                         className="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-1 text-xs"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="font-mono font-black text-slate-900">TrxID: {pur.trxId}</span>
+                          <span className="font-mono font-black text-slate-900">
+                            TrxID: {pur.trxId}
+                          </span>
                           <span className="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-md border border-amber-300 flex items-center gap-1">
                             <FaClock className="w-2.5 h-2.5 animate-spin" />
                             <span>যাচাই হচ্ছে</span>
                           </span>
                         </div>
                         <p className="text-[11px] text-slate-500">
-                          {pur.paymentMethod} • ৳{pur.amount} • {pur.packageName || "মডেল টেস্ট"}
+                          {pur.paymentMethod} • ৳{pur.amount} •{" "}
+                          {pur.packageName || "মডেল টেস্ট"}
                         </p>
                       </div>
                     ))}
@@ -622,19 +690,29 @@ function PaymentContent() {
             <div className="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-3">
               <div className="flex items-center gap-2">
                 <FaHeadset className="text-[#0A1E3C] w-4 h-4" />
-                <h4 className="text-xs font-black text-slate-800">জরুরি হেল্পলাইন ও সহায়তা</h4>
+                <h4 className="text-xs font-black text-slate-800">
+                  জরুরি হেল্পলাইন ও সহায়তা
+                </h4>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
                 পেমেন্ট সংক্রান্ত যেকোনো সমস্যায় সরাসরি যোগাযোগ করতে পারেন:
               </p>
               <div className="space-y-2 pt-1">
                 <div className="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl border border-slate-200 text-xs">
-                  <span className="text-slate-600 font-bold">হেল্পলাইন নম্বর:</span>
-                  <span className="font-mono font-black text-slate-900">01712592519</span>
+                  <span className="text-slate-600 font-bold">
+                    হেল্পলাইন নম্বর:
+                  </span>
+                  <span className="font-mono font-black text-slate-900">
+                    01712592519
+                  </span>
                 </div>
                 <div className="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl border border-slate-200 text-xs">
-                  <span className="text-slate-600 font-bold">ইমেইল সাপোর্ট:</span>
-                  <span className="font-mono font-bold text-slate-900 text-[11px]">robiulnil101@gmail.com</span>
+                  <span className="text-slate-600 font-bold">
+                    ইমেইল সাপোর্ট:
+                  </span>
+                  <span className="font-mono font-bold text-slate-900 text-[11px]">
+                    robiulnil101@gmail.com
+                  </span>
                 </div>
               </div>
             </div>
@@ -652,7 +730,9 @@ export default function PaymentPage() {
         <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
           <div className="text-center space-y-3">
             <FaClock className="w-8 h-8 text-[#C8102E] animate-spin mx-auto" />
-            <p className="text-sm font-bold text-slate-700">পেমেন্ট গেটওয়ে লোড হচ্ছে...</p>
+            <p className="text-sm font-bold text-slate-700">
+              পেমেন্ট গেটওয়ে লোড হচ্ছে...
+            </p>
           </div>
         </div>
       }

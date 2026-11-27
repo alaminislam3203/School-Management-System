@@ -112,7 +112,7 @@ export default function ClassSelector() {
       badge: "HSC",
       accent: {
         numText: "text-[#C8102E]",
-        topBar: "bg-[#C8102E]",
+        topBar: "bg-[#0d6efd]",
         borderHover: "hover:border-red-400",
         badgeBg: "bg-red-100",
         badgeText: "text-[#C8102E] border-red-300",
@@ -125,10 +125,12 @@ export default function ClassSelector() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2">
-            <FaBookOpen className="text-[#C8102E]" /> শ্রেণি নির্বাচন (৪র্থ - দ্বাদশ শ্রেণি)
+            <FaBookOpen className="text-[#C8102E]" /> শ্রেণি নির্বাচন (৪র্থ -
+            দ্বাদশ শ্রেণি)
           </h2>
           <p className="text-xs sm:text-sm text-slate-500">
-            আপনার শ্রেণি নির্বাচন করে সরাসরি শিট ও নোট অথবা MCQ কুইজ অনুশীলন করুন
+            আপনার শ্রেণি নির্বাচন করে সরাসরি শিট ও নোট অথবা MCQ কুইজ অনুশীলন
+            করুন
           </p>
         </div>
         <span className="text-xs font-bold text-brand-700 bg-brand-50 px-3 py-1 rounded-full border border-brand-200">
@@ -143,7 +145,9 @@ export default function ClassSelector() {
             className={`relative bg-white border border-slate-200/90 ${c.accent.borderHover} p-3 sm:p-3.5 rounded-2xl text-center shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between group hover:-translate-y-1 overflow-hidden`}
           >
             {/* Top Color Accent Line */}
-            <div className={`absolute top-0 left-0 right-0 h-1.5 ${c.accent.topBar}`} />
+            <div
+              className={`absolute top-0 left-0 right-0 h-1.5 ${c.accent.topBar}`}
+            />
 
             {/* Stage Badge (SSC / HSC) */}
             {c.badge && (
@@ -181,7 +185,7 @@ export default function ClassSelector() {
                 </Link>
                 <Link
                   href={`/quiz?class=${c.grade}`}
-                  className="py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-red-50 hover:bg-[#C8102E] text-[#C8102E] hover:text-white border border-red-200/90 hover:border-[#C8102E] flex items-center justify-center gap-1 transition-all shadow-2xs active:scale-95 group/mcq"
+                  className="py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-red-50 hover:bg-[#0d6efd] text-[#C8102E] hover:text-white border border-red-200/90 hover:border-[#C8102E] flex items-center justify-center gap-1 transition-all shadow-2xs active:scale-95 group/mcq"
                   title={`${c.title} MCQ`}
                 >
                   <FaListCheck className="w-2.5 h-2.5 text-[#C8102E] group-hover/mcq:text-white shrink-0" />

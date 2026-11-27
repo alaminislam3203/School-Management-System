@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect, useRef } from 'react';
-import { GalleryPhoto, CATEGORY_MAP } from '@/lib/defaultGallery';
+import React, { useState, useEffect, useRef } from "react";
+import { GalleryPhoto, CATEGORY_MAP } from "@/lib/defaultGallery";
 import {
   FaImages,
   FaPlus,
@@ -17,8 +17,8 @@ import {
   FaCalendarDays,
   FaTag,
   FaXmark,
-} from 'react-icons/fa6';
-import Link from 'next/link';
+} from "react-icons/fa6";
+import Link from "next/link";
 
 export default function AdminGalleryManager() {
   const [photos, setPhotos] = useState<GalleryPhoto[]>([]);
@@ -27,16 +27,19 @@ export default function AdminGalleryManager() {
   const [uploadingImage, setUploadingImage] = useState<boolean>(false);
   const [showForm, setShowForm] = useState<boolean>(false);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [msg, setMsg] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
+  const [msg, setMsg] = useState<{
+    text: string;
+    type: "success" | "error";
+  } | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [form, setForm] = useState({
-    title: '',
-    subtitle: '',
-    category: 'classroom' as GalleryPhoto['category'],
-    date: 'নভেম্বর ২০২৬',
-    imageUrl: '',
+    title: "",
+    subtitle: "",
+    category: "classroom" as GalleryPhoto["category"],
+    date: "নভেম্বর ২০২৬",
+    imageUrl: "",
   });
 
   useEffect(() => {
@@ -46,13 +49,13 @@ export default function AdminGalleryManager() {
   const fetchPhotos = async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/gallery', { cache: 'no-store' });
+      const res = await fetch("/api/gallery", { cache: "no-store" });
       const data = await res.json();
       if (data.photos) {
         setPhotos(data.photos);
       }
     } catch {
-      setMsg({ text: 'গ্যালারির ছবি লোড করা যায়নি', type: 'error' });
+      setMsg({ text: "গ্যালারির ছবি লোড করা যায়নি", type: "error" });
     } finally {
       setLoading(false);
     }
@@ -60,28 +63,33 @@ export default function AdminGalleryManager() {
 
   const resetForm = () => {
     setForm({
-      title: '',
-      subtitle: '',
-      category: 'classroom',
-      date: 'নভেম্বর ২০২৬',
-      imageUrl: '',
+      title: "",
+      subtitle: "",
+      category: "classroom",
+      date: "নভেম্বর ২০২৬",
+      imageUrl: "",
     });
     setEditingId(null);
     setShowForm(false);
   };
 
   // Upload photo from device via /api/user/upload-photo
-  const handleImageFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageFileSelect = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+  ) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (!file.type.startsWith('image/')) {
-      setMsg({ text: 'অনুগ্রহ করে শুধুমাত্র ইমেজ ফাইল নির্বাচন করুন', type: 'error' });
+    if (!file.type.startsWith("image/")) {
+      setMsg({
+        text: "অনুগ্রহ করে শুধুমাত্র ইমেজ ফাইল নির্বাচন করুন",
+        type: "error",
+      });
       return;
     }
 
     if (file.size > 8 * 1024 * 1024) {
-      setMsg({ text: 'ছবি সর্বোচ্চ ৮ মেগাবাইট হতে পারবে', type: 'error' });
+      setMsg({ text: "ছবি সর্বোচ্চ ৮ মেগাবাইট হতে পারবে", type: "error" });
       return;
     }
 
@@ -89,27 +97,30 @@ export default function AdminGalleryManager() {
     setMsg(null);
 
     const formData = new FormData();
-    formData.append('file', file);
+    formData.append("file", file);
 
     try {
-      const res = await fetch('/api/user/upload-photo', {
-        method: 'POST',
+      const res = await fetch("/api/user/upload-photo", {
+        method: "POST",
         body: formData,
       });
 
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || 'ছবি আপলোড ব্যর্থ হয়েছে');
+        throw new Error(data.error || "ছবি আপলোড ব্যর্থ হয়েছে");
       }
 
       setForm((prev) => ({ ...prev, imageUrl: data.url }));
-      setMsg({ text: 'ছবি সফলভাবে আপলোড হয়েছে!', type: 'success' });
+      setMsg({ text: "ছবি সফলভাবে আপলোড হয়েছে!", type: "success" });
     } catch (err: any) {
-      setMsg({ text: err.message || 'ছবি আপলোড করতে সমস্যা হয়েছে', type: 'error' });
+      setMsg({
+        text: err.message || "ছবি আপলোড করতে সমস্যা হয়েছে",
+        type: "error",
+      });
     } finally {
       setUploadingImage(false);
       if (fileInputRef.current) {
-        fileInputRef.current.value = '';
+        fileInputRef.current.value = "";
       }
     }
   };
@@ -124,13 +135,13 @@ export default function AdminGalleryManager() {
       imageUrl: photo.imageUrl,
     });
     setShowForm(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.title.trim() || !form.imageUrl.trim()) {
-      setMsg({ text: 'শিরোনাম ও ছবির লিঙ্ক বা আপলোড আবশ্যক', type: 'error' });
+      setMsg({ text: "শিরোনাম ও ছবির লিঙ্ক বা আপলোড আবশ্যক", type: "error" });
       return;
     }
 
@@ -140,56 +151,62 @@ export default function AdminGalleryManager() {
     try {
       if (editingId) {
         // Edit existing
-        const res = await fetch('/api/gallery', {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
+        const res = await fetch("/api/gallery", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ id: editingId, ...form }),
         });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'আপডেট ব্যর্থ হয়েছে');
-        setMsg({ text: 'ছবি সফলভাবে আপডেট করা হয়েছে!', type: 'success' });
+        if (!res.ok) throw new Error(data.error || "আপডেট ব্যর্থ হয়েছে");
+        setMsg({ text: "ছবি সফলভাবে আপডেট করা হয়েছে!", type: "success" });
       } else {
         // Create new
-        const res = await fetch('/api/gallery', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+        const res = await fetch("/api/gallery", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify(form),
         });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'ছবি সংরক্ষণ করা যায়নি');
-        setMsg({ text: 'নতুন ছবি সফলভাবে গ্যালারিতে যোগ হয়েছে!', type: 'success' });
+        if (!res.ok) throw new Error(data.error || "ছবি সংরক্ষণ করা যায়নি");
+        setMsg({
+          text: "নতুন ছবি সফলভাবে গ্যালারিতে যোগ হয়েছে!",
+          type: "success",
+        });
       }
 
       resetForm();
       await fetchPhotos();
     } catch (err: any) {
-      setMsg({ text: err.message || 'সমস্যা হয়েছে', type: 'error' });
+      setMsg({ text: err.message || "সমস্যা হয়েছে", type: "error" });
     } finally {
       setSaving(false);
     }
   };
 
   const handleDelete = async (id: string, title: string) => {
-    if (!confirm(`আপনি কি নিশ্চিত যে "${title}" ছবিটি গ্যালারি থেকে মুছে ফেলতে চান?`)) {
+    if (
+      !confirm(
+        `আপনি কি নিশ্চিত যে "${title}" ছবিটি গ্যালারি থেকে মুছে ফেলতে চান?`,
+      )
+    ) {
       return;
     }
 
     try {
       const res = await fetch(`/api/gallery?id=${encodeURIComponent(id)}`, {
-        method: 'DELETE',
+        method: "DELETE",
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'ছবি মোছা সম্ভব হয়নি');
-      setMsg({ text: 'ছবি সফলভাবে মুছে ফেলা হয়েছে!', type: 'success' });
+      if (!res.ok) throw new Error(data.error || "ছবি মোছা সম্ভব হয়নি");
+      setMsg({ text: "ছবি সফলভাবে মুছে ফেলা হয়েছে!", type: "success" });
       await fetchPhotos();
     } catch (err: any) {
-      setMsg({ text: err.message || 'ছবি মুছতে সমস্যা হয়েছে', type: 'error' });
+      setMsg({ text: err.message || "ছবি মুছতে সমস্যা হয়েছে", type: "error" });
     }
   };
 
   return (
     <div className="space-y-6">
-      
       {/* Top Header Card */}
       <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-slate-200/90 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
@@ -201,7 +218,8 @@ export default function AdminGalleryManager() {
             ফটো গ্যালারি ম্যানেজমেন্ট
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl">
-            একাডেমির ক্লাসরুম, পরীক্ষা, কৃতি শিক্ষার্থী সংবর্ধনা ও ক্যাম্পাসের ছবিসমূহ সরাসরি আপলোড ও নিয়ন্ত্রণ করুন।
+            একাডেমির ক্লাসরুম, পরীক্ষা, কৃতি শিক্ষার্থী সংবর্ধনা ও ক্যাম্পাসের
+            ছবিসমূহ সরাসরি আপলোড ও নিয়ন্ত্রণ করুন।
           </p>
         </div>
 
@@ -224,7 +242,7 @@ export default function AdminGalleryManager() {
                 setShowForm(!showForm);
               }
             }}
-            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#C8102E] hover:bg-[#A00D24] text-white text-xs font-bold shadow-xs transition active:scale-95"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-[#A00D24] text-white text-xs font-bold shadow-xs transition active:scale-95"
           >
             {showForm ? (
               <>
@@ -245,20 +263,23 @@ export default function AdminGalleryManager() {
       {msg && (
         <div
           className={`p-4 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-between shadow-xs transition animate-in fade-in duration-200 ${
-            msg.type === 'success'
-              ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-              : 'bg-rose-50 text-rose-800 border border-rose-200'
+            msg.type === "success"
+              ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+              : "bg-rose-50 text-rose-800 border border-rose-200"
           }`}
         >
           <div className="flex items-center gap-2">
-            {msg.type === 'success' ? (
+            {msg.type === "success" ? (
               <FaCircleCheck className="text-emerald-600 shrink-0 w-4 h-4" />
             ) : (
               <FaCircleExclamation className="text-rose-600 shrink-0 w-4 h-4" />
             )}
             <span>{msg.text}</span>
           </div>
-          <button onClick={() => setMsg(null)} className="text-xs opacity-70 hover:opacity-100 p-0.5">
+          <button
+            onClick={() => setMsg(null)}
+            className="text-xs opacity-70 hover:opacity-100 p-0.5"
+          >
             <FaXmark className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -270,7 +291,9 @@ export default function AdminGalleryManager() {
           <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
             <h3 className="text-base sm:text-lg font-black text-slate-800 flex items-center gap-2">
               <FaImages className="text-[#C8102E]" />
-              <span>{editingId ? 'ছবি তথ্য সম্পাদনা করুন' : 'নতুন ছবি যুক্ত করুন'}</span>
+              <span>
+                {editingId ? "ছবি তথ্য সম্পাদনা করুন" : "নতুন ছবি যুক্ত করুন"}
+              </span>
             </h3>
             <button
               type="button"
@@ -283,7 +306,6 @@ export default function AdminGalleryManager() {
 
           <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              
               {/* Title */}
               <div className="space-y-1.5 sm:col-span-2">
                 <label className="block text-xs font-bold text-slate-700">
@@ -307,7 +329,9 @@ export default function AdminGalleryManager() {
                 <input
                   type="text"
                   value={form.subtitle}
-                  onChange={(e) => setForm({ ...form, subtitle: e.target.value })}
+                  onChange={(e) =>
+                    setForm({ ...form, subtitle: e.target.value })
+                  }
                   placeholder="যেমন: ৯ম ও ১০ম শ্রেণির বিজ্ঞান ব্যাচ • জুম্মাপাড়া, নীলফামারী সদর"
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold focus:border-[#C8102E] focus:ring-2 focus:ring-[#C8102E]/20 focus:outline-none"
                 />
@@ -315,10 +339,17 @@ export default function AdminGalleryManager() {
 
               {/* Category */}
               <div className="space-y-1.5">
-                <label className="block text-xs font-bold text-slate-700">ক্যাটাগরি</label>
+                <label className="block text-xs font-bold text-slate-700">
+                  ক্যাটাগরি
+                </label>
                 <select
                   value={form.category}
-                  onChange={(e) => setForm({ ...form, category: e.target.value as GalleryPhoto['category'] })}
+                  onChange={(e) =>
+                    setForm({
+                      ...form,
+                      category: e.target.value as GalleryPhoto["category"],
+                    })
+                  }
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold bg-white focus:border-[#C8102E] focus:ring-2 focus:ring-[#C8102E]/20 focus:outline-none"
                 >
                   <option value="classroom">ক্লাসরুম ও পাঠদান</option>
@@ -330,7 +361,9 @@ export default function AdminGalleryManager() {
 
               {/* Date */}
               <div className="space-y-1.5">
-                <label className="block text-xs font-bold text-slate-700">তারিখ / মাস</label>
+                <label className="block text-xs font-bold text-slate-700">
+                  তারিখ / মাস
+                </label>
                 <input
                   type="text"
                   value={form.date}
@@ -343,14 +376,17 @@ export default function AdminGalleryManager() {
               {/* Image Input Options */}
               <div className="space-y-2 sm:col-span-2">
                 <label className="block text-xs font-bold text-slate-700">
-                  ছবির ফাইল আপলোড অথবা ইমেজ URL <span className="text-rose-500">*</span>
+                  ছবির ফাইল আপলোড অথবা ইমেজ URL{" "}
+                  <span className="text-rose-500">*</span>
                 </label>
-                
+
                 <div className="flex flex-col sm:flex-row gap-2.5">
                   <input
                     type="url"
                     value={form.imageUrl}
-                    onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
+                    onChange={(e) =>
+                      setForm({ ...form, imageUrl: e.target.value })
+                    }
                     placeholder="https://images.unsplash.com/... অথবা নিচে থেকে সরাসরি আপলোড করুন"
                     className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-mono focus:border-[#C8102E] focus:ring-2 focus:ring-[#C8102E]/20 focus:outline-none"
                   />
@@ -393,13 +429,17 @@ export default function AdminGalleryManager() {
                       alt="Preview"
                       className="w-full h-full object-cover"
                       onError={(e) => {
-                        (e.target as HTMLElement).style.display = 'none';
+                        (e.target as HTMLElement).style.display = "none";
                       }}
                     />
                   </div>
                   <div className="text-xs text-slate-600 space-y-1">
-                    <p className="font-bold text-slate-800">ছবির প্রিভিউ প্রি-ভিউ:</p>
-                    <p className="truncate max-w-md font-mono text-[11px] text-slate-500">{form.imageUrl}</p>
+                    <p className="font-bold text-slate-800">
+                      ছবির প্রিভিউ প্রি-ভিউ:
+                    </p>
+                    <p className="truncate max-w-md font-mono text-[11px] text-slate-500">
+                      {form.imageUrl}
+                    </p>
                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold text-[10px] border border-emerald-200">
                       <FaCheck className="w-2.5 h-2.5" />
                       <span>প্রস্তুত</span>
@@ -407,7 +447,6 @@ export default function AdminGalleryManager() {
                   </div>
                 </div>
               )}
-
             </div>
 
             {/* Actions */}
@@ -422,7 +461,7 @@ export default function AdminGalleryManager() {
               <button
                 type="submit"
                 disabled={saving || uploadingImage}
-                className="px-6 py-2.5 rounded-xl bg-[#C8102E] hover:bg-[#A00D24] text-white text-xs font-bold shadow-xs transition active:scale-95 disabled:opacity-60 flex items-center gap-2"
+                className="px-6 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-[#A00D24] text-white text-xs font-bold shadow-xs transition active:scale-95 disabled:opacity-60 flex items-center gap-2"
               >
                 {saving ? (
                   <>
@@ -432,7 +471,9 @@ export default function AdminGalleryManager() {
                 ) : (
                   <>
                     <FaCheck className="w-3.5 h-3.5" />
-                    <span>{editingId ? 'আপডেট সম্পন্ন করুন' : 'ছবি সংরক্ষণ করুন'}</span>
+                    <span>
+                      {editingId ? "আপডেট সম্পন্ন করুন" : "ছবি সংরক্ষণ করুন"}
+                    </span>
                   </>
                 )}
               </button>
@@ -448,7 +489,9 @@ export default function AdminGalleryManager() {
             <h3 className="text-base sm:text-lg font-black text-slate-800">
               বর্তমান গ্যালারি অ্যালবাম ({photos.length}টি ছবি)
             </h3>
-            <p className="text-xs text-slate-400">ওয়েবসাইটে এই ছবিগুলো যথাক্রমে প্রদর্শিত হবে</p>
+            <p className="text-xs text-slate-400">
+              ওয়েবসাইটে এই ছবিগুলো যথাক্রমে প্রদর্শিত হবে
+            </p>
           </div>
         </div>
 
@@ -479,7 +522,9 @@ export default function AdminGalleryManager() {
                   />
                   <div className="absolute top-2.5 left-2.5">
                     <span className="px-2.5 py-1 rounded-full text-[10px] font-black bg-white/95 text-[#C8102E] shadow-xs backdrop-blur-xs">
-                      {item.categoryLabel || CATEGORY_MAP[item.category] || 'ফটো'}
+                      {item.categoryLabel ||
+                        CATEGORY_MAP[item.category] ||
+                        "ফটো"}
                     </span>
                   </div>
                   <div className="absolute bottom-2.5 right-2.5">
@@ -528,8 +573,6 @@ export default function AdminGalleryManager() {
           </div>
         )}
       </div>
-
     </div>
   );
 }
-

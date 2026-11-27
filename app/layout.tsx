@@ -108,24 +108,29 @@ export const metadata: Metadata = {
     "এসএসসি অনলাইন পরীক্ষা",
     "এইচএসসি অনলাইন পরীক্ষা",
   ],
-  authors: [{ name: "মোঃ রবিউল ইসলাম (Md. Robiul Islam)", url: "https://shikkhanova.com" }],
+  authors: [
+    {
+      name: "মোঃ রবিউল ইসলাম (Md. Robiul Islam)",
+      url: "https://shikkhanova.com",
+    },
+  ],
   creator: "মোঃ রবিউল ইসলাম",
   publisher: "শিক্ষানোভা একাডেমি (Shikkha Nova Academy)",
   category: "Education",
-  classification: "Educational Institution, Online MCQ Examination & Coaching Management System",
+  classification:
+    "Educational Institution, Online MCQ Examination & Coaching Management System",
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
-      { url: '/icon.png', sizes: '512x512', type: 'image/png' },
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon.png", sizes: "512x512", type: "image/png" },
     ],
-    apple: [
-      { url: '/icon.png', sizes: '180x180', type: 'image/png' },
-    ],
-    shortcut: '/favicon.ico',
+    apple: [{ url: "/icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: "/favicon.ico",
   },
   openGraph: {
-    title: "শিক্ষানোভা (Shikkha Nova) - শিখবো, জিতবো | শ্রেণি ৪-১২ শিক্ষা প্ল্যাটফর্ম",
+    title:
+      "শিক্ষানোভা (Shikkha Nova) - শিখবো, জিতবো | শ্রেণি ৪-১২ শিক্ষা প্ল্যাটফর্ম",
     description:
       "৪র্থ থেকে দ্বাদশ শ্রেণির রোল ভিত্তিক ডিজিটাল হাজিরা, কোচিং ফলাফল, অনলাইন MCQ মডেল টেস্ট, প্রিমিয়াম হ্যান্ডনোট ও ইউটিউব ভিডিও ক্লাস। জুম্মাপাড়া, নীলফামারী সদর। হেল্পলাইন: ০১৭১২৫৯২৫১৯",
     url: "https://shikkhanova.com",
@@ -189,7 +194,7 @@ const organizationJsonLd = {
         "Shikkha Nova Academy",
         "Shikkha Nova Coaching",
         "শিক্ষানোভা একাডেমি",
-        "শিক্ষানোভা কোচিং"
+        "শিক্ষানোভা কোচিং",
       ],
       url: "https://shikkhanova.com",
       logo: {
@@ -230,7 +235,7 @@ const organizationJsonLd = {
         "Sikkha Nova",
         "Shikha Nova",
         "শিক্ষা নোভা",
-        "শিক্ষানোভা"
+        "শিক্ষানোভা",
       ],
       url: "https://shikkhanova.com",
       telephone: "01712592519",
@@ -285,7 +290,7 @@ const organizationJsonLd = {
         "shikhanova.com",
         "শিক্ষা নোভা",
         "শিক্ষানোভা",
-        "শিক্ষানোভা.কম"
+        "শিক্ষানোভা.কম",
       ],
       publisher: {
         "@id": "https://shikkhanova.com/#organization",
@@ -375,7 +380,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="min-h-screen bg-[#F4F6F9] text-[#1E293B] font-sans antialiased selection:bg-[#C8102E] selection:text-white"
+        className="min-h-screen bg-[#F4F6F9] text-[#1E293B] font-sans antialiased selection:bg-[#0d6efd] selection:text-white"
         suppressHydrationWarning
       >
         <AuthProvider>

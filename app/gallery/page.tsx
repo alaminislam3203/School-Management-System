@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import { useSession } from 'next-auth/react';
-import Link from 'next/link';
-import { DEFAULT_GALLERY_PHOTOS, GalleryPhoto } from '@/lib/defaultGallery';
+import React, { useState, useEffect } from "react";
+import { useSession } from "next-auth/react";
+import Link from "next/link";
+import { DEFAULT_GALLERY_PHOTOS, GalleryPhoto } from "@/lib/defaultGallery";
 import {
   FaImages,
   FaExpand,
@@ -13,13 +13,13 @@ import {
   FaAward,
   FaGear,
   FaClock,
-} from 'react-icons/fa6';
+} from "react-icons/fa6";
 
 export default function PhotoGalleryPage() {
   const { data: session } = useSession();
   const [photos, setPhotos] = useState<GalleryPhoto[]>(DEFAULT_GALLERY_PHOTOS);
   const [loading, setLoading] = useState<boolean>(true);
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [activePhoto, setActivePhoto] = useState<GalleryPhoto | null>(null);
 
   useEffect(() => {
@@ -28,7 +28,7 @@ export default function PhotoGalleryPage() {
 
   const fetchGalleryPhotos = async () => {
     try {
-      const res = await fetch('/api/gallery', { cache: 'no-store' });
+      const res = await fetch("/api/gallery", { cache: "no-store" });
       const data = await res.json();
       if (data.photos && Array.isArray(data.photos) && data.photos.length > 0) {
         setPhotos(data.photos);
@@ -41,15 +41,15 @@ export default function PhotoGalleryPage() {
   };
 
   const categories = [
-    { id: 'all', label: 'সকল ছবি' },
-    { id: 'classroom', label: 'ক্লাসরুম ও পাঠদান' },
-    { id: 'exam', label: 'পরীক্ষা ও মূল্যায়ন' },
-    { id: 'award', label: 'পুরস্কার ও সংবর্ধনা' },
-    { id: 'campus', label: 'একাডেমিক কার্যক্রম' },
+    { id: "all", label: "সকল ছবি" },
+    { id: "classroom", label: "ক্লাসরুম ও পাঠদান" },
+    { id: "exam", label: "পরীক্ষা ও মূল্যায়ন" },
+    { id: "award", label: "পুরস্কার ও সংবর্ধনা" },
+    { id: "campus", label: "একাডেমিক কার্যক্রম" },
   ];
 
   const filteredPhotos =
-    selectedCategory === 'all'
+    selectedCategory === "all"
       ? photos
       : photos.filter((item) => item.category === selectedCategory);
 
@@ -58,19 +58,20 @@ export default function PhotoGalleryPage() {
       {/* Header Banner */}
       <div
         style={{
-          background: 'linear-gradient(135deg, #071426 0%, #0A1E3C 55%, #2A0B1E 100%)',
+          background:
+            "linear-gradient(135deg, #071426 0%, #0A1E3C 55%, #2A0B1E 100%)",
         }}
         className="relative overflow-hidden text-white p-4 sm:p-8 lg:p-12 rounded-2xl sm:rounded-3xl shadow-xl sm:shadow-2xl border-b-4 border-[#C8102E]"
       >
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-6">
           <div className="space-y-2 sm:space-y-3 max-w-2xl">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 bg-[#C8102E] text-white text-[10px] sm:text-xs font-bold px-2.5 py-0.5 sm:px-3.5 sm:py-1 rounded-sm uppercase tracking-wider shadow-xs">
+              <span className="inline-flex items-center gap-1.5 bg-[#0d6efd] text-white text-[10px] sm:text-xs font-bold px-2.5 py-0.5 sm:px-3.5 sm:py-1 rounded-sm uppercase tracking-wider shadow-xs">
                 <FaImages className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-300" />
                 ফটো গ্যালারি
               </span>
 
-              {session?.user?.role === 'ADMIN' && (
+              {session?.user?.role === "ADMIN" && (
                 <Link
                   href="/admin?tab=gallery"
                   className="inline-flex items-center gap-1 text-[10px] sm:text-xs bg-white/20 hover:bg-white/30 text-white font-bold px-2.5 py-0.5 rounded-sm transition border border-white/20"
@@ -85,7 +86,8 @@ export default function PhotoGalleryPage() {
               শিক্ষা নোভা একাডেমির মুহূর্তসমূহ
             </h1>
             <p className="text-[11px] sm:text-sm text-slate-200 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">
-              আমাদের ক্লাসরুম পাঠদান, সাপ্তাহিক ও মাসিক পরীক্ষা, কৃতি শিক্ষার্থী সংবর্ধনা এবং একাডেমিক কার্যক্রমের ছবিসমূহ।
+              আমাদের ক্লাসরুম পাঠদান, সাপ্তাহিক ও মাসিক পরীক্ষা, কৃতি শিক্ষার্থী
+              সংবর্ধনা এবং একাডেমিক কার্যক্রমের ছবিসমূহ।
             </p>
           </div>
 
@@ -94,7 +96,8 @@ export default function PhotoGalleryPage() {
               <FaAward className="text-amber-300" /> স্লোগান: “শিখবো, জিতবো”
             </p>
             <p className="text-slate-200 flex items-center gap-1.5">
-              <FaLocationDot className="text-[#EF5350]" /> জুম্মাপাড়া, নীলফামারী সদর
+              <FaLocationDot className="text-[#EF5350]" /> জুম্মাপাড়া,
+              নীলফামারী সদর
             </p>
           </div>
         </div>
@@ -110,8 +113,8 @@ export default function PhotoGalleryPage() {
               onClick={() => setSelectedCategory(cat.id)}
               className={`shrink-0 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-sm text-xs sm:text-sm font-bold transition-all duration-150 ${
                 isActive
-                  ? 'bg-[#C8102E] text-white shadow-xs'
-                  : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
+                  ? "bg-[#0d6efd] text-white shadow-xs"
+                  : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"
               }`}
             >
               {cat.label}

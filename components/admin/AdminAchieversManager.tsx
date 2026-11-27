@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect, useRef } from 'react';
-import toast from 'react-hot-toast';
+import React, { useState, useEffect, useRef } from "react";
+import toast from "react-hot-toast";
 import {
   FaAward,
   FaCloudArrowUp,
@@ -13,19 +13,19 @@ import {
   FaClock,
   FaGraduationCap,
   FaEye,
-} from 'react-icons/fa6';
-import { AchieverItem } from '@/lib/defaultAchievers';
+} from "react-icons/fa6";
+import { AchieverItem } from "@/lib/defaultAchievers";
 
 export const CLASS_OPTIONS = [
-  { grade: 12, label: 'দ্বাদশ শ্রেণি (HSC)', short: '১২শ শ্রেণি' },
-  { grade: 11, label: 'একাদশ শ্রেণি (HSC ১ম বর্ষ)', short: '১১শ শ্রেণি' },
-  { grade: 10, label: '১০ম শ্রেণি (SSC)', short: '১০ম শ্রেণি' },
-  { grade: 9, label: '৯ম শ্রেণি', short: '৯ম শ্রেণি' },
-  { grade: 8, label: '৮ম শ্রেণি', short: '৮ম শ্রেণি' },
-  { grade: 7, label: '৭ম শ্রেণি', short: '৭ম শ্রেণি' },
-  { grade: 6, label: '৬ষ্ঠ শ্রেণি', short: '৬ষ্ঠ শ্রেণি' },
-  { grade: 5, label: '৫ম শ্রেণি (প্রাথমিক সমাপনী)', short: '৫ম শ্রেণি' },
-  { grade: 4, label: '৪র্থ শ্রেণি', short: '৪র্থ শ্রেণি' },
+  { grade: 12, label: "দ্বাদশ শ্রেণি (HSC)", short: "১২শ শ্রেণি" },
+  { grade: 11, label: "একাদশ শ্রেণি (HSC ১ম বর্ষ)", short: "১১শ শ্রেণি" },
+  { grade: 10, label: "১০ম শ্রেণি (SSC)", short: "১০ম শ্রেণি" },
+  { grade: 9, label: "৯ম শ্রেণি", short: "৯ম শ্রেণি" },
+  { grade: 8, label: "৮ম শ্রেণি", short: "৮ম শ্রেণি" },
+  { grade: 7, label: "৭ম শ্রেণি", short: "৭ম শ্রেণি" },
+  { grade: 6, label: "৬ষ্ঠ শ্রেণি", short: "৬ষ্ঠ শ্রেণি" },
+  { grade: 5, label: "৫ম শ্রেণি (প্রাথমিক সমাপনী)", short: "৫ম শ্রেণি" },
+  { grade: 4, label: "৪র্থ শ্রেণি", short: "৪র্থ শ্রেণি" },
 ];
 
 export const getClassGradeBn = (grade: number): string => {
@@ -38,20 +38,20 @@ export default function AdminAchieversManager() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [achievers, setAchievers] = useState<AchieverItem[]>([]);
-  const [classFilter, setClassFilter] = useState<string>('all');
+  const [classFilter, setClassFilter] = useState<string>("all");
   const [loading, setLoading] = useState<boolean>(true);
   const [uploadingImage, setUploadingImage] = useState<boolean>(false);
   const [saving, setSaving] = useState<boolean>(false);
   const [editingId, setEditingId] = useState<string | null>(null);
 
   const [formData, setFormData] = useState({
-    name: '',
+    name: "",
     classGrade: 10,
-    classLabel: '১০ম শ্রেণি (SSC ২০২৬)',
-    achievement: 'গোল্ডেন A+ (GPA 5.00)',
-    institution: 'নীলফামারী সরকারি উচ্চ বিদ্যালয়',
-    photoUrl: '',
-    badge: 'গোল্ডেন A+',
+    classLabel: "১০ম শ্রেণি (SSC ২০২৬)",
+    achievement: "গোল্ডেন A+ (GPA 5.00)",
+    institution: "নীলফামারী সরকারি উচ্চ বিদ্যালয়",
+    photoUrl: "",
+    badge: "গোল্ডেন A+",
   });
 
   useEffect(() => {
@@ -61,13 +61,13 @@ export default function AdminAchieversManager() {
   const fetchAchievers = async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/achievers', { cache: 'no-store' });
+      const res = await fetch("/api/achievers", { cache: "no-store" });
       const data = await res.json();
       if (data.achievers && Array.isArray(data.achievers)) {
         setAchievers(data.achievers);
       }
     } catch {
-      toast.error('সাফল্য তালিকা লোড করতে সমস্যা হয়েছে');
+      toast.error("সাফল্য তালিকা লোড করতে সমস্যা হয়েছে");
     } finally {
       setLoading(false);
     }
@@ -76,40 +76,40 @@ export default function AdminAchieversManager() {
   const resetForm = () => {
     setEditingId(null);
     setFormData({
-      name: '',
+      name: "",
       classGrade: 10,
-      classLabel: '১০ম শ্রেণি (SSC ২০২৬)',
-      achievement: 'গোল্ডেন A+ (GPA 5.00)',
-      institution: 'নীলফামারী সরকারি উচ্চ বিদ্যালয়',
-      photoUrl: '',
-      badge: 'গোল্ডেন A+',
+      classLabel: "১০ম শ্রেণি (SSC ২০২৬)",
+      achievement: "গোল্ডেন A+ (GPA 5.00)",
+      institution: "নীলফামারী সরকারি উচ্চ বিদ্যালয়",
+      photoUrl: "",
+      badge: "গোল্ডেন A+",
     });
   };
 
   const handleImageFileSelect = async (
-    e: React.ChangeEvent<HTMLInputElement>
+    e: React.ChangeEvent<HTMLInputElement>,
   ) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (!file.type.startsWith('image/')) {
-      toast.error('দয়া করে একটি সঠিক ছবি (JPG, PNG, WebP) নির্বাচন করুন');
+    if (!file.type.startsWith("image/")) {
+      toast.error("দয়া করে একটি সঠিক ছবি (JPG, PNG, WebP) নির্বাচন করুন");
       return;
     }
 
     if (file.size > 5 * 1024 * 1024) {
-      toast.error('ছবির সাইজ সর্বোচ্চ ৫ মেগাবাইট হতে পারবে');
+      toast.error("ছবির সাইজ সর্বোচ্চ ৫ মেগাবাইট হতে পারবে");
       return;
     }
 
     setUploadingImage(true);
     try {
       const uploadForm = new FormData();
-      uploadForm.append('file', file);
-      uploadForm.append('folder', 'shikkha_nova/achievers');
+      uploadForm.append("file", file);
+      uploadForm.append("folder", "shikkha_nova/achievers");
 
-      const res = await fetch('/api/upload', {
-        method: 'POST',
+      const res = await fetch("/api/upload", {
+        method: "POST",
         body: uploadForm,
       });
 
@@ -120,17 +120,17 @@ export default function AdminAchieversManager() {
           photoUrl: data.url,
         }));
         toast.success(
-          'ছবি সফলভাবে Cloudinary ক্লাউডে আপলোড হয়েছে! সেভ বাটনে চাপুন।'
+          "ছবি সফলভাবে Cloudinary ক্লাউডে আপলোড হয়েছে! সেভ বাটনে চাপুন।",
         );
       } else {
-        toast.error(data.error || 'ছবি আপলোড করতে সমস্যা হয়েছে');
+        toast.error(data.error || "ছবি আপলোড করতে সমস্যা হয়েছে");
       }
     } catch {
-      toast.error('ছবি আপলোড করতে সমস্যা হয়েছে');
+      toast.error("ছবি আপলোড করতে সমস্যা হয়েছে");
     } finally {
       setUploadingImage(false);
       if (fileInputRef.current) {
-        fileInputRef.current.value = '';
+        fileInputRef.current.value = "";
       }
     }
   };
@@ -138,19 +138,19 @@ export default function AdminAchieversManager() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name.trim()) {
-      toast.error('শিক্ষার্থীর নাম লিখুন');
+      toast.error("শিক্ষার্থীর নাম লিখুন");
       return;
     }
     if (!formData.photoUrl.trim()) {
-      toast.error('দয়া করে একটি ছবি আপলোড করুন অথবা Cloudinary লিংক দিন');
+      toast.error("দয়া করে একটি ছবি আপলোড করুন অথবা Cloudinary লিংক দিন");
       return;
     }
 
     setSaving(true);
     try {
-      const res = await fetch('/api/achievers', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      const res = await fetch("/api/achievers", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formData,
           classGrade: Number(formData.classGrade),
@@ -159,19 +159,19 @@ export default function AdminAchieversManager() {
 
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || 'সংরক্ষণ ব্যর্থ হয়েছে');
+        throw new Error(data.error || "সংরক্ষণ ব্যর্থ হয়েছে");
       }
 
       toast.success(
         editingId
-          ? 'সাফল্য গাঁথা তথ্য আপডেট করা হয়েছে!'
-          : 'নতুন কৃতী শিক্ষার্থী সফলভাবে যুক্ত হয়েছে!'
+          ? "সাফল্য গাঁথা তথ্য আপডেট করা হয়েছে!"
+          : "নতুন কৃতী শিক্ষার্থী সফলভাবে যুক্ত হয়েছে!",
       );
 
       await fetchAchievers();
       resetForm();
     } catch (err: any) {
-      toast.error(err.message || 'সমস্যা হয়েছে');
+      toast.error(err.message || "সমস্যা হয়েছে");
     } finally {
       setSaving(false);
     }
@@ -186,9 +186,9 @@ export default function AdminAchieversManager() {
       achievement: achiever.achievement,
       institution: achiever.institution,
       photoUrl: achiever.photoUrl,
-      badge: achiever.badge || '',
+      badge: achiever.badge || "",
     });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleDelete = (achiever: AchieverItem) => {
@@ -216,16 +216,16 @@ export default function AdminAchieversManager() {
                 try {
                   const res = await fetch(
                     `/api/achievers?id=${encodeURIComponent(achiever.id)}`,
-                    { method: 'DELETE' }
+                    { method: "DELETE" },
                   );
-                  if (!res.ok) throw new Error('ডিলিট ব্যর্থ হয়েছে');
+                  if (!res.ok) throw new Error("ডিলিট ব্যর্থ হয়েছে");
                   setAchievers((prev) =>
-                    prev.filter((a) => a.id !== achiever.id)
+                    prev.filter((a) => a.id !== achiever.id),
                   );
                   if (editingId === achiever.id) resetForm();
-                  toast.success('রেকর্ডটি সফলভাবে মুছে ফেলা হয়েছে');
+                  toast.success("রেকর্ডটি সফলভাবে মুছে ফেলা হয়েছে");
                 } catch {
-                  toast.error('ডিলিট করতে সমস্যা হয়েছে');
+                  toast.error("ডিলিট করতে সমস্যা হয়েছে");
                 }
               }}
               className="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold py-2 px-3 rounded-xl text-xs transition"
@@ -242,7 +242,7 @@ export default function AdminAchieversManager() {
           </div>
         </div>
       ),
-      { duration: 6000 }
+      { duration: 6000 },
     );
   };
 
@@ -251,7 +251,7 @@ export default function AdminAchieversManager() {
       {/* Top Header */}
       <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-[#C8102E] text-white flex items-center justify-center shrink-0 shadow-sm">
+          <div className="w-12 h-12 rounded-2xl bg-[#0d6efd] text-white flex items-center justify-center shrink-0 shadow-sm">
             <FaAward className="w-5 h-5" />
           </div>
           <div>
@@ -259,7 +259,8 @@ export default function AdminAchieversManager() {
               আমাদের সাফল্য গাঁথা (৪র্থ - ১২শ শ্রেণি)
             </h2>
             <p className="text-xs text-slate-500">
-              কৃতী শিক্ষার্থীদের ছবি Cloudinary-তে আপলোড করুন এবং হোমপেজের সাফল্য গাঁথা স্লাইডারে প্রদর্শন করুন
+              কৃতী শিক্ষার্থীদের ছবি Cloudinary-তে আপলোড করুন এবং হোমপেজের
+              সাফল্য গাঁথা স্লাইডারে প্রদর্শন করুন
             </p>
           </div>
         </div>
@@ -275,12 +276,13 @@ export default function AdminAchieversManager() {
           <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
             <div>
               <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-[#C8102E] bg-red-50 px-2.5 py-0.5 rounded-full mb-1">
-                <FaAward /> {editingId ? 'তথ্য এডিট মোড' : 'নতুন কৃতী শিক্ষার্থী যোগ'}
+                <FaAward />{" "}
+                {editingId ? "তথ্য এডিট মোড" : "নতুন কৃতী শিক্ষার্থী যোগ"}
               </span>
               <h3 className="text-base sm:text-lg font-black text-[#0A1E3C]">
                 {editingId
-                  ? 'কৃতী শিক্ষার্থীর তথ্য আপডেট'
-                  : 'নতুন সাফল্য রেকর্ড যুক্ত করুন'}
+                  ? "কৃতী শিক্ষার্থীর তথ্য আপডেট"
+                  : "নতুন সাফল্য রেকর্ড যুক্ত করুন"}
               </h3>
             </div>
 
@@ -295,7 +297,10 @@ export default function AdminAchieversManager() {
             )}
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4 text-xs sm:text-sm">
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-4 text-xs sm:text-sm"
+          >
             {/* Cloudinary Photo Upload Box */}
             <div className="p-4 rounded-2xl bg-gradient-to-r from-red-50/60 via-slate-50 to-blue-50/40 border-2 border-dashed border-[#C8102E]/40 space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -312,7 +317,7 @@ export default function AdminAchieversManager() {
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={uploadingImage}
-                  className="inline-flex items-center justify-center gap-2 bg-[#0A1E3C] hover:bg-[#C8102E] text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow-sm transition shrink-0 disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 bg-[#0A1E3C] hover:bg-[#0d6efd] text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow-sm transition shrink-0 disabled:opacity-60"
                 >
                   {uploadingImage ? (
                     <>
@@ -355,7 +360,8 @@ export default function AdminAchieversManager() {
 
             <div>
               <label className="block font-bold text-slate-700 mb-1">
-                ২. শিক্ষার্থীর পুরো নাম <span className="text-[#C8102E]">*</span>
+                ২. শিক্ষার্থীর পুরো নাম{" "}
+                <span className="text-[#C8102E]">*</span>
               </label>
               <input
                 type="text"
@@ -378,7 +384,9 @@ export default function AdminAchieversManager() {
                   value={formData.classGrade}
                   onChange={(e) => {
                     const grade = Number(e.target.value);
-                    const matched = CLASS_OPTIONS.find((c) => c.grade === grade);
+                    const matched = CLASS_OPTIONS.find(
+                      (c) => c.grade === grade,
+                    );
                     setFormData({
                       ...formData,
                       classGrade: grade,
@@ -459,7 +467,7 @@ export default function AdminAchieversManager() {
             <button
               type="submit"
               disabled={saving || uploadingImage}
-              className="w-full bg-[#C8102E] hover:bg-[#A50D26] text-white font-black py-3 px-5 rounded-xl shadow-sm transition flex items-center justify-center gap-2 disabled:opacity-60"
+              className="w-full bg-[#0d6efd] hover:bg-[#A50D26] text-white font-black py-3 px-5 rounded-xl shadow-sm transition flex items-center justify-center gap-2 disabled:opacity-60"
             >
               {saving ? (
                 <>
@@ -499,7 +507,7 @@ export default function AdminAchieversManager() {
                 {formData.photoUrl ? (
                   <img
                     src={formData.photoUrl}
-                    alt={formData.name || 'Student Preview'}
+                    alt={formData.name || "Student Preview"}
                     className="w-full h-full object-cover object-top"
                   />
                 ) : (
@@ -508,7 +516,7 @@ export default function AdminAchieversManager() {
                   </div>
                 )}
                 {formData.badge && (
-                  <span className="absolute top-2.5 right-2.5 bg-[#C8102E] text-white text-[10px] font-bold px-2 py-0.5 rounded-xs shadow-xs">
+                  <span className="absolute top-2.5 right-2.5 bg-[#0d6efd] text-white text-[10px] font-bold px-2 py-0.5 rounded-xs shadow-xs">
                     {formData.badge}
                   </span>
                 )}
@@ -519,7 +527,7 @@ export default function AdminAchieversManager() {
 
               <div className="p-4 space-y-1">
                 <h4 className="text-base font-bold text-[#C8102E] leading-snug">
-                  {formData.name || 'শিক্ষার্থীর নাম'}
+                  {formData.name || "শিক্ষার্থীর নাম"}
                 </h4>
                 <p className="text-xs font-bold text-slate-800">
                   {formData.classLabel}
@@ -546,11 +554,11 @@ export default function AdminAchieversManager() {
               <div className="flex items-center gap-1 overflow-x-auto pb-1 max-w-full">
                 <button
                   type="button"
-                  onClick={() => setClassFilter('all')}
+                  onClick={() => setClassFilter("all")}
                   className={`px-2.5 py-1 rounded-lg text-xs font-bold transition whitespace-nowrap ${
-                    classFilter === 'all'
-                      ? 'bg-[#C8102E] text-white shadow-xs'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    classFilter === "all"
+                      ? "bg-[#0d6efd] text-white shadow-xs"
+                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
                 >
                   সকল
@@ -562,8 +570,8 @@ export default function AdminAchieversManager() {
                     onClick={() => setClassFilter(String(opt.grade))}
                     className={`px-2.5 py-1 rounded-lg text-xs font-bold transition whitespace-nowrap ${
                       classFilter === String(opt.grade)
-                        ? 'bg-[#C8102E] text-white shadow-xs'
-                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                        ? "bg-[#0d6efd] text-white shadow-xs"
+                        : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                     }`}
                   >
                     {opt.short}
@@ -582,57 +590,61 @@ export default function AdminAchieversManager() {
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {achievers
-                  .filter((ach) => classFilter === 'all' || String(ach.classGrade) === classFilter)
+                  .filter(
+                    (ach) =>
+                      classFilter === "all" ||
+                      String(ach.classGrade) === classFilter,
+                  )
                   .map((ach) => (
-                  <div
-                    key={ach.id}
-                    className="rounded-2xl border border-slate-200 bg-slate-50/60 p-3.5 flex items-start gap-3 hover:bg-white transition"
-                  >
-                    <div className="w-16 h-20 rounded-xl overflow-hidden bg-slate-200 shrink-0 border border-slate-300">
-                      <img
-                        src={ach.photoUrl}
-                        alt={ach.name}
-                        className="w-full h-full object-cover object-top"
-                      />
-                    </div>
-
-                    <div className="flex-1 min-w-0 space-y-1">
-                      <div className="flex items-center justify-between gap-1">
-                        <span className="text-[10px] font-bold bg-[#0A1E3C] text-white px-1.5 py-0.5 rounded-xs">
-                          {getClassGradeBn(ach.classGrade)}
-                        </span>
-                        <div className="flex items-center gap-1">
-                          <button
-                            type="button"
-                            onClick={() => handleStartEdit(ach)}
-                            className="p-1 text-[#0A1E3C] hover:text-[#C8102E] transition"
-                            title="এডিট"
-                          >
-                            <FaPenToSquare className="w-3 h-3" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleDelete(ach)}
-                            className="p-1 text-rose-500 hover:text-rose-700 transition"
-                            title="ডিলিট"
-                          >
-                            <FaTrashCan className="w-3 h-3" />
-                          </button>
-                        </div>
+                    <div
+                      key={ach.id}
+                      className="rounded-2xl border border-slate-200 bg-slate-50/60 p-3.5 flex items-start gap-3 hover:bg-white transition"
+                    >
+                      <div className="w-16 h-20 rounded-xl overflow-hidden bg-slate-200 shrink-0 border border-slate-300">
+                        <img
+                          src={ach.photoUrl}
+                          alt={ach.name}
+                          className="w-full h-full object-cover object-top"
+                        />
                       </div>
 
-                      <h4 className="text-xs sm:text-sm font-bold text-[#C8102E] truncate">
-                        {ach.name}
-                      </h4>
-                      <p className="text-[11px] text-slate-700 truncate font-semibold">
-                        {ach.achievement}
-                      </p>
-                      <p className="text-[10px] text-slate-500 truncate">
-                        {ach.institution}
-                      </p>
+                      <div className="flex-1 min-w-0 space-y-1">
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="text-[10px] font-bold bg-[#0A1E3C] text-white px-1.5 py-0.5 rounded-xs">
+                            {getClassGradeBn(ach.classGrade)}
+                          </span>
+                          <div className="flex items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() => handleStartEdit(ach)}
+                              className="p-1 text-[#0A1E3C] hover:text-[#C8102E] transition"
+                              title="এডিট"
+                            >
+                              <FaPenToSquare className="w-3 h-3" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDelete(ach)}
+                              className="p-1 text-rose-500 hover:text-rose-700 transition"
+                              title="ডিলিট"
+                            >
+                              <FaTrashCan className="w-3 h-3" />
+                            </button>
+                          </div>
+                        </div>
+
+                        <h4 className="text-xs sm:text-sm font-bold text-[#C8102E] truncate">
+                          {ach.name}
+                        </h4>
+                        <p className="text-[11px] text-slate-700 truncate font-semibold">
+                          {ach.achievement}
+                        </p>
+                        <p className="text-[10px] text-slate-500 truncate">
+                          {ach.institution}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
               </div>
             )}
           </div>
@@ -641,4 +653,3 @@ export default function AdminAchieversManager() {
     </div>
   );
 }
-

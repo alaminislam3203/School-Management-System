@@ -337,9 +337,9 @@ export default function AdminSidebar({
                   <span
                     className={`inline-flex items-center justify-center text-[10px] font-bold rounded-full transition ${
                       item.isAlertBadge
-                        ? "bg-[#C8102E] text-white px-1.5 py-0.2 min-w-[18px] h-4.5 animate-pulse"
+                        ? "bg-[#0d6efd] text-white px-1.5 py-0.2 min-w-[18px] h-4.5 animate-pulse"
                         : isCollapsed
-                          ? "w-2 h-2 rounded-full bg-[#C8102E]"
+                          ? "w-2 h-2 rounded-full bg-[#0d6efd]"
                           : "bg-slate-100 text-slate-600 px-1.5 py-0.5 text-[9px]"
                     }`}
                   >
@@ -392,7 +392,7 @@ export default function AdminSidebar({
                   type="button"
                   onClick={onTriggerPhotoUpload}
                   title="ছবি পরিবর্তন"
-                  className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#C8102E] hover:bg-rose-700 text-white flex items-center justify-center shadow-2xs border border-white transition cursor-pointer"
+                  className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#0d6efd] hover:bg-rose-700 text-white flex items-center justify-center shadow-2xs border border-white transition cursor-pointer"
                 >
                   <FiCamera className="w-1.5 h-1.5" />
                 </button>

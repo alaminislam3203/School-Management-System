@@ -16,10 +16,10 @@ export default function Logo({
   className = '',
 }: LogoProps) {
   const sizeClasses = {
-    xs: 'h-7 sm:h-8 w-auto',
-    sm: 'h-8 sm:h-9 w-auto',
-    md: 'h-9 sm:h-10 lg:h-[39px] w-auto',
-    lg: 'h-14 sm:h-16 w-auto',
+    xs: 'h-8 sm:h-9 w-auto',
+    sm: 'h-10 sm:h-11 w-auto',
+    md: 'h-11 sm:h-12 lg:h-[46px] w-auto',
+    lg: 'h-16 sm:h-20 w-auto',
   };
 
   const content = (
@@ -27,8 +27,8 @@ export default function Logo({
       <img
         src="/logo.svg"
         alt="শিক্ষা নোভা - শিখবো, জিতবো"
-        width={125}
-        height={39}
+        width={140}
+        height={46}
         decoding="async"
         className={`${sizeClasses[size]} object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-xs`}
       />

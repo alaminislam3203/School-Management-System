@@ -672,7 +672,7 @@ export default function Navbar() {
                       className={`px-3 py-2 rounded-sm text-sm font-semibold transition-all flex items-center gap-1.5 relative whitespace-nowrap ${
                         active
                           ? "bg-[#C8102E] text-white shadow-sm font-bold"
-                          : "text-[#0d6efd] hover:text-[#C8102E] hover:bg-red-50/50"
+                          : "text-black hover:text-[#C8102E] hover:bg-red-50/50"
                       }`}
                     >
                       {Icon && (

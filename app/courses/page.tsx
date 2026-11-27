@@ -2,7 +2,11 @@
 
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
-import { CourseItem, COURSE_CATEGORIES, DEFAULT_COURSES } from "@/lib/defaultCourses";
+import {
+  CourseItem,
+  COURSE_CATEGORIES,
+  DEFAULT_COURSES,
+} from "@/lib/defaultCourses";
 import CourseCard from "@/components/courses/CourseCard";
 import CourseEnrollModal from "@/components/courses/CourseEnrollModal";
 import {
@@ -23,13 +27,19 @@ export default function CoursesPage() {
   const [loading, setLoading] = useState<boolean>(true);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [selectedCategory, setSelectedCategory] = useState<string>("সকল কোর্স");
-  const [enrollingCourse, setEnrollingCourse] = useState<CourseItem | null>(null);
+  const [enrollingCourse, setEnrollingCourse] = useState<CourseItem | null>(
+    null,
+  );
 
   useEffect(() => {
     fetch("/api/courses", { cache: "no-store" })
       .then((res) => res.json())
       .then((data) => {
-        if (data?.courses && Array.isArray(data.courses) && data.courses.length > 0) {
+        if (
+          data?.courses &&
+          Array.isArray(data.courses) &&
+          data.courses.length > 0
+        ) {
           setCourses(data.courses);
         }
       })
@@ -91,7 +101,9 @@ export default function CoursesPage() {
         </h1>
 
         <p className="text-xs sm:text-sm md:text-base text-slate-600 font-medium leading-relaxed max-w-2xl mx-auto">
-          শিক্ষা নোভার সব কোর্সে সর্বোচ্চ ডিসকাউন্ট পেতে নিচের ক্যাটাগরিগুলো থেকে আপনার পছন্দের কোর্সটি বেছে নিন। এটি মূলত ডিসকাউন্টের জন্য শিক্ষা নোভা অনুমোদিত অফিশিয়াল কোর্স প্ল্যাটফর্ম। ধন্যবাদ! ❤️
+          শিক্ষা নোভার সব কোর্সে সর্বোচ্চ ডিসকাউন্ট পেতে নিচের ক্যাটাগরিগুলো
+          থেকে আপনার পছন্দের কোর্সটি বেছে নিন। এটি মূলত ডিসকাউন্টের জন্য শিক্ষা
+          নোভা অনুমোদিত অফিশিয়াল কোর্স প্ল্যাটফর্ম। ধন্যবাদ! ❤️
         </p>
 
         {/* Search Bar (Matches Image 3) */}
@@ -115,7 +127,7 @@ export default function CoursesPage() {
             )}
             <button
               type="button"
-              className="bg-emerald-600 hover:bg-emerald-700 text-white w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition shadow-xs cursor-pointer shrink-0"
+              className="bg-[#0d6efd] hover:bg-[#0d6efd] text-white w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition shadow-xs cursor-pointer shrink-0"
               aria-label="Search"
             >
               <FaMagnifyingGlass className="w-3.5 sm:w-4 h-3.5 sm:h-4" />
@@ -177,7 +189,9 @@ export default function CoursesPage() {
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <h2 className="text-lg sm:text-xl font-black text-[#0A1E3C]">
-                {selectedCategory !== "সকল কোর্স" ? selectedCategory : "অনুসন্ধানের ফলাফল"}{" "}
+                {selectedCategory !== "সকল কোর্স"
+                  ? selectedCategory
+                  : "অনুসন্ধানের ফলাফল"}{" "}
                 <span className="text-xs font-semibold text-slate-500">
                   ({filteredCourses.length}টি কোর্স)
                 </span>
@@ -200,7 +214,8 @@ export default function CoursesPage() {
                   কোনো কোর্স খুঁজে পাওয়া যায়নি
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-500">
-                  অনুগ্রহ করে অন্য শব্দ দিয়ে সার্চ করুন অথবা অন্য ক্যাটাগরি বেছে নিন।
+                  অনুগ্রহ করে অন্য শব্দ দিয়ে সার্চ করুন অথবা অন্য ক্যাটাগরি বেছে
+                  নিন।
                 </p>
                 <button
                   type="button"
@@ -240,7 +255,8 @@ export default function CoursesPage() {
             যেকোনো কোর্সে ভর্তি হতে সরাসরি কথা বলুন
           </h3>
           <p className="text-xs sm:text-sm text-blue-100 max-w-xl">
-            অনলাইন ও অফলাইন ব্যাচের সময়সূচি, ফি ও স্পেশাল ডিসকাউন্ট জানতে আমাদের এক্সপার্ট কাউন্সেলরদের সাথে যোগাযোগ করুন।
+            অনলাইন ও অফলাইন ব্যাচের সময়সূচি, ফি ও স্পেশাল ডিসকাউন্ট জানতে আমাদের
+            এক্সপার্ট কাউন্সেলরদের সাথে যোগাযোগ করুন।
           </p>
         </div>
 

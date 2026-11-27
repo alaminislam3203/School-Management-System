@@ -476,6 +476,18 @@ export default function QuizPage() {
   // Refs for scrolling
   const testAreaRef = useRef<HTMLDivElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
+  const subjectModelTestRef = useRef<HTMLDivElement>(null);
+
+  // Smooth scroll to subject model test section on class selection
+  const handleSelectClass = (cls: number) => {
+    setSelectedClass(cls);
+    setTimeout(() => {
+      subjectModelTestRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }, 120);
+  };
 
   // Hydrate and fetch latest prices and packages safely after mount
   useEffect(() => {
@@ -484,15 +496,21 @@ export default function QuizPage() {
         const params = new URLSearchParams(window.location.search);
         const cls = params.get("class") || params.get("classGrade");
         if (cls) {
-          const parsed = parseInt(cls, 10);
-          if (parsed >= 4 && parsed <= 12) {
+          let parsed: number | null = null;
+          if (cls.includes("11") || cls.includes("12")) parsed = 12;
+          else if (cls.includes("9") || cls.includes("10")) parsed = 10;
+          else {
+            const num = parseInt(cls.replace(/\D/g, ""), 10);
+            if (num >= 4 && num <= 12) parsed = num;
+          }
+          if (parsed !== null) {
             setSelectedClass(parsed);
             setTimeout(() => {
-              const el = document.getElementById("class-selection-section");
+              const el = document.getElementById("subject-model-tests-section");
               if (el) {
                 el.scrollIntoView({ behavior: "smooth", block: "start" });
               }
-            }, 300);
+            }, 350);
           }
         }
       }
@@ -1493,7 +1511,7 @@ export default function QuizPage() {
               <button
                 key={tab.key}
                 type="button"
-                onClick={() => setSelectedClass(tab.key)}
+                onClick={() => handleSelectClass(tab.key)}
                 className={`p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border text-center transition-all duration-200 group relative overflow-hidden cursor-pointer ${
                   isSelected
                     ? "bg-gradient-to-tr from-[#9B0D23] via-[#C8102E] to-[#E5254A] text-white border-transparent shadow-lg shadow-red-600/25 scale-102"
@@ -1981,7 +1999,11 @@ export default function QuizPage() {
       {/* ─────────────────────────────────────────────────────────────
           4. SUBJECT-WISE MODEL TESTS
       ───────────────────────────────────────────────────────────── */}
-      <section className="space-y-5">
+      <section
+        id="subject-model-tests-section"
+        ref={subjectModelTestRef}
+        className="space-y-5 scroll-mt-24 sm:scroll-mt-28"
+      >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-3">
           <div>
             <h2 className="text-xl sm:text-2xl font-black text-[#0A1E3C]">

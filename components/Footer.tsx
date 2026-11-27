@@ -308,38 +308,41 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Social Links Section in place of Subscribe form */}
+            {/* Social Links Section (Icon Only) */}
             <div className="space-y-3 pt-1">
               <h5 className="text-sm sm:text-base font-bold text-slate-900">
                 আমাদের সাথে যুক্ত থাকুন:
               </h5>
-              <div className="grid grid-cols-2 gap-2 text-xs sm:text-sm font-bold">
+              <div className="flex items-center gap-2.5 flex-wrap">
                 <a
                   href="https://www.facebook.com/share/1EkYbRrB6A"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 p-2.5 rounded-xl bg-blue-50 text-[#1877F2] hover:bg-[#1877F2] hover:text-white transition border border-blue-100 shadow-2xs group"
+                  aria-label="Facebook"
+                  title="Facebook"
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-blue-50 text-[#1877F2] hover:bg-[#1877F2] hover:text-white flex items-center justify-center transition-all duration-200 border border-blue-100 shadow-2xs hover:scale-105 hover:shadow-md"
                 >
-                  <FaFacebook className="w-4 h-4 shrink-0" />
-                  <span className="truncate">ফেসবুক</span>
+                  <FaFacebook className="w-5 h-5" />
                 </a>
                 <a
                   href="https://youtube.com/@shikkhanova"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 p-2.5 rounded-xl bg-red-50 text-[#FF0000] hover:bg-[#FF0000] hover:text-white transition border border-red-100 shadow-2xs group"
+                  aria-label="YouTube"
+                  title="YouTube"
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-red-50 text-[#FF0000] hover:bg-[#FF0000] hover:text-white flex items-center justify-center transition-all duration-200 border border-red-100 shadow-2xs hover:scale-105 hover:shadow-md"
                 >
-                  <FaYoutube className="w-4 h-4 shrink-0" />
-                  <span className="truncate">ইউটিউব</span>
+                  <FaYoutube className="w-5 h-5" />
                 </a>
                 <a
                   href="https://wa.me/8801712592519"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 p-2.5 rounded-xl bg-emerald-50 text-emerald-600 hover:bg-[#25D366] hover:text-white transition border border-emerald-100 shadow-2xs group"
+                  aria-label="WhatsApp"
+                  title="WhatsApp"
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-emerald-50 text-emerald-600 hover:bg-[#25D366] hover:text-white flex items-center justify-center transition-all duration-200 border border-emerald-100 shadow-2xs hover:scale-105 hover:shadow-md"
                 >
-                  <FaWhatsapp className="w-4 h-4 shrink-0" />
-                  <span className="truncate">হোয়াটসঅ্যাপ</span>
+                  <FaWhatsapp className="w-5 h-5" />
                 </a>
                 <a
                   href="tel:01712592519"
@@ -347,28 +350,31 @@ export default function Footer() {
                     navigator.clipboard?.writeText("01712592519");
                     toast.success("হেল্পলাইন নম্বর (01712592519) কপি হয়েছে!");
                   }}
-                  className="flex items-center gap-2 p-2.5 rounded-xl bg-rose-50 text-[#C8102E] hover:bg-[#0d6efd] hover:text-white transition border border-rose-100 shadow-2xs cursor-pointer group"
+                  aria-label="Helpline Call"
+                  title="কল করুন (০১৭১২৫৯২৫১৯)"
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-rose-50 text-[#C8102E] hover:bg-[#0d6efd] hover:text-white flex items-center justify-center transition-all duration-200 border border-rose-100 shadow-2xs cursor-pointer hover:scale-105 hover:shadow-md"
                 >
-                  <FaPhone className="w-3.5 h-3.5 shrink-0" />
-                  <span className="truncate">হেল্পলাইন</span>
+                  <FaPhone className="w-4 h-4" />
                 </a>
                 <a
                   href="https://www.instagram.com/shikkhanova?exln=ZzV0dGhqcXB5Z2k0"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 p-2.5 rounded-xl bg-pink-50 text-[#E4405F] hover:bg-gradient-to-tr hover:from-amber-500 hover:via-rose-500 hover:to-purple-600 hover:text-white transition border border-pink-100 shadow-2xs group"
+                  aria-label="Instagram"
+                  title="Instagram"
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-pink-50 text-[#E4405F] hover:bg-gradient-to-tr hover:from-amber-500 hover:via-rose-500 hover:to-purple-600 hover:text-white flex items-center justify-center transition-all duration-200 border border-pink-100 shadow-2xs hover:scale-105 hover:shadow-md"
                 >
-                  <FaInstagram className="w-4 h-4 shrink-0" />
-                  <span className="truncate">ইনস্টাগ্রাম</span>
+                  <FaInstagram className="w-5 h-5" />
                 </a>
                 <a
                   href="https://vm.tiktok.com/ZS9f9Ak2Boe4a-bEHFm/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-100 text-slate-800 hover:bg-black hover:text-white transition border border-slate-200 shadow-2xs group"
+                  aria-label="TikTok"
+                  title="TikTok"
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-slate-100 text-slate-800 hover:bg-black hover:text-white flex items-center justify-center transition-all duration-200 border border-slate-200 shadow-2xs hover:scale-105 hover:shadow-md"
                 >
-                  <FaTiktok className="w-4 h-4 shrink-0" />
-                  <span className="truncate">টিকটক</span>
+                  <FaTiktok className="w-4 h-4" />
                 </a>
               </div>
             </div>

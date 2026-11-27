@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { Hind_Siliguri, Exo_2 } from "next/font/google";
 import "./globals.css";
 import AuthProvider from "@/components/AuthProvider";
@@ -394,15 +393,6 @@ export default function RootLayout({
           />
           <AppLayout>{children}</AppLayout>
         </AuthProvider>
-
-        {/* REVE Chat Live Chat Widget */}
-        <Script
-          id="reve-chat-widget"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `window.$_REVECHAT_API || (function(d, w) { var r = $_REVECHAT_API = function(c) {r._.push(c);};w.__revechat_account='7050424';w.__revechat_version=2;w.__revechat_widget_id = "70e568e8-9902-4e8e-9859-5abd3518f1eb";r._= []; var rc = d.createElement('script'); rc.type = 'text/javascript'; rc.async = true; rc.setAttribute('charset', 'utf-8');rc.src = ('https:' == document.location.protocol ? 'https://' : 'http://')+'static.revechat.com'+'/widget/scripts/new-livechat.js?'+new Date().getTime();var s = d.getElementsByTagName('script')[0]; s.parentNode.insertBefore(rc, s);})(document, window);`,
-          }}
-        />
       </body>
     </html>
   );

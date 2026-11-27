@@ -4,11 +4,9 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   FaImages,
-  FaExpand,
   FaXmark,
   FaArrowRight,
   FaCalendarDays,
-  FaAward,
 } from "react-icons/fa6";
 
 export interface GalleryPhoto {
@@ -166,11 +164,6 @@ export default function HomeGallerySection() {
     <section className="relative py-10 sm:py-14 space-y-8 overflow-hidden">
       {/* Section Header */}
       <div className="text-center space-y-2 max-w-3xl mx-auto px-4">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-[#C8102E] text-xs font-bold border border-red-200">
-          <FaAward className="w-3.5 h-3.5 text-[#C8102E]" />
-          <span>শিক্ষা নোভা পরিবার • সাফল্যের স্মারক</span>
-        </div>
-
         <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#0A1E3C] tracking-tight">
           আমাদের <span className="text-[#C8102E]">ফটো গ্যালারি</span>
         </h2>
@@ -205,7 +198,7 @@ export default function HomeGallerySection() {
               <div
                 key={`row1-${photo.id}-${idx}`}
                 onClick={() => setActivePhoto(photo)}
-                className="group relative w-[270px] sm:w-[350px] md:w-[420px] h-[170px] sm:h-[220px] md:h-[250px] shrink-0 rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-900 shadow-md hover:shadow-2xl border border-slate-200/90 hover:border-[#0d6efd] transition-all duration-300 cursor-pointer"
+                className="group relative w-[270px] sm:w-[350px] md:w-[420px] h-[170px] sm:h-[220px] md:h-[250px] shrink-0 rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-900 border border-slate-200/90 hover:border-[#0d6efd] transition-all duration-300 cursor-pointer"
               >
                 {/* Photo Image */}
                 <img
@@ -215,32 +208,15 @@ export default function HomeGallerySection() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
 
-                {/* Always-Visible Subtle Bottom Vignette */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent pointer-events-none" />
-
-                {/* Top Category Badge */}
-                <div className="absolute top-3 left-3 z-10">
-                  <span className="text-[10px] sm:text-xs font-bold bg-[#0A1E3C]/90 text-white backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/10 shadow-xs">
-                    {photo.categoryLabel}
-                  </span>
-                </div>
-
-                {/* Bottom Content & Hover Action */}
-                <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-5 z-10 flex flex-col justify-end">
-                  <div className="flex items-center gap-1.5 text-[10px] sm:text-xs text-red-300 font-semibold mb-1">
+                {/* Bottom Content without shadow or button */}
+                <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 z-10 flex flex-col justify-end bg-black/60">
+                  <div className="flex items-center gap-1.5 text-[10px] sm:text-xs text-amber-300 font-semibold mb-0.5">
                     <FaCalendarDays className="w-2.5 sm:w-3 h-2.5 sm:h-3" />
                     <span>{photo.date}</span>
                   </div>
-                  <h3 className="text-xs sm:text-sm md:text-base font-bold text-white group-hover:text-amber-300 transition-colors line-clamp-2 leading-snug drop-shadow-sm">
+                  <h3 className="text-xs sm:text-sm md:text-base font-bold text-white transition-colors line-clamp-1 leading-snug">
                     {photo.title}
                   </h3>
-                </div>
-
-                {/* Hover Quick Expand Pill */}
-                <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity z-10">
-                  <span className="w-8 h-8 rounded-full bg-white/90 text-[#0A1E3C] flex items-center justify-center shadow-lg hover:bg-white hover:scale-110 transition-transform">
-                    <FaExpand className="w-3.5 h-3.5" />
-                  </span>
                 </div>
               </div>
             ))}
@@ -252,7 +228,7 @@ export default function HomeGallerySection() {
               <div
                 key={`row2-${photo.id}-${idx}`}
                 onClick={() => setActivePhoto(photo)}
-                className="group relative w-[270px] sm:w-[350px] md:w-[420px] h-[170px] sm:h-[220px] md:h-[250px] shrink-0 rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-900 shadow-md hover:shadow-2xl border border-slate-200/90 hover:border-[#C8102E] transition-all duration-300 cursor-pointer"
+                className="group relative w-[270px] sm:w-[350px] md:w-[420px] h-[170px] sm:h-[220px] md:h-[250px] shrink-0 rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-900 border border-slate-200/90 hover:border-[#C8102E] transition-all duration-300 cursor-pointer"
               >
                 {/* Photo Image */}
                 <img
@@ -262,32 +238,15 @@ export default function HomeGallerySection() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
 
-                {/* Always-Visible Subtle Bottom Vignette */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent pointer-events-none" />
-
-                {/* Top Category Badge */}
-                <div className="absolute top-3 left-3 z-10">
-                  <span className="text-[10px] sm:text-xs font-bold bg-[#C8102E]/90 text-white backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/10 shadow-xs">
-                    {photo.categoryLabel}
-                  </span>
-                </div>
-
-                {/* Bottom Content & Hover Action */}
-                <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-5 z-10 flex flex-col justify-end">
-                  <div className="flex items-center gap-1.5 text-[10px] sm:text-xs text-amber-300 font-semibold mb-1">
+                {/* Bottom Content without shadow or button */}
+                <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 z-10 flex flex-col justify-end bg-black/60">
+                  <div className="flex items-center gap-1.5 text-[10px] sm:text-xs text-amber-300 font-semibold mb-0.5">
                     <FaCalendarDays className="w-2.5 sm:w-3 h-2.5 sm:h-3" />
                     <span>{photo.date}</span>
                   </div>
-                  <h3 className="text-xs sm:text-sm md:text-base font-bold text-white group-hover:text-amber-300 transition-colors line-clamp-2 leading-snug drop-shadow-sm">
+                  <h3 className="text-xs sm:text-sm md:text-base font-bold text-white transition-colors line-clamp-1 leading-snug">
                     {photo.title}
                   </h3>
-                </div>
-
-                {/* Hover Quick Expand Pill */}
-                <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity z-10">
-                  <span className="w-8 h-8 rounded-full bg-white/90 text-[#0A1E3C] flex items-center justify-center shadow-lg hover:bg-white hover:scale-110 transition-transform">
-                    <FaExpand className="w-3.5 h-3.5" />
-                  </span>
                 </div>
               </div>
             ))}
@@ -299,7 +258,7 @@ export default function HomeGallerySection() {
       <div className="text-center pt-2">
         <Link
           href="/gallery"
-          className="inline-flex items-center gap-2 bg-[#0A1E3C] hover:bg-[#0d6efd] text-white font-bold text-xs sm:text-sm px-7 py-3.5 rounded-xl transition shadow-md hover:shadow-xl hover:scale-105"
+          className="inline-flex items-center gap-2 bg-[#0A1E3C] hover:bg-[#0d6efd] text-white font-bold text-xs sm:text-sm px-7 py-3.5 rounded-xl transition hover:scale-105"
         >
           <FaImages className="text-amber-400 w-4 h-4" />
           <span>সকল ছবি দেখুন (ফটো গ্যালারি)</span>
@@ -317,7 +276,7 @@ export default function HomeGallerySection() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-slate-200 animate-in zoom-in-95 duration-200"
+            className="bg-white rounded-3xl max-w-4xl w-full overflow-hidden border border-slate-200 animate-in zoom-in-95 duration-200"
           >
             <div className="relative h-72 sm:h-96 md:h-[450px] bg-slate-950">
               <img
@@ -329,14 +288,14 @@ export default function HomeGallerySection() {
                 type="button"
                 onClick={() => setActivePhoto(null)}
                 aria-label="Close"
-                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/70 hover:bg-[#C8102E] text-white flex items-center justify-center transition shadow-lg cursor-pointer"
+                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/70 hover:bg-[#C8102E] text-white flex items-center justify-center transition cursor-pointer"
               >
                 <FaXmark className="w-5 h-5" />
               </button>
             </div>
             <div className="p-6 sm:p-8 space-y-3">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-bold bg-[#0d6efd] text-white px-3 py-1 rounded-md shadow-2xs">
+                <span className="text-xs font-bold bg-[#0d6efd] text-white px-3 py-1 rounded-md">
                   {activePhoto.categoryLabel}
                 </span>
                 <span className="text-xs text-slate-500 font-semibold flex items-center gap-1">

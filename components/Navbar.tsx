@@ -732,7 +732,7 @@ export default function Navbar() {
                   {/* Integrated Search Action Button (matching merxo-hub) */}
                   <button
                     type="submit"
-                    className="h-full px-3 bg-slate-100/80 group-focus-within:bg-[#0F2C59] hover:bg-[#0d6efd] text-slate-600 group-focus-within:text-white hover:text-white flex items-center justify-center transition-colors border-l border-slate-200/90 cursor-pointer shrink-0"
+                    className="h-full px-3 bg-slate-100/80 group-focus-within:bg-[#0d6efd] hover:bg-[#0d6efd] text-slate-600 group-focus-within:text-white hover:text-white flex items-center justify-center transition-colors border-l border-slate-200/90 cursor-pointer shrink-0"
                     aria-label="অনুসন্ধান"
                     title="অনুসন্ধান করুন"
                   >

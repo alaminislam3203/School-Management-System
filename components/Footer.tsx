@@ -61,14 +61,6 @@ export default function Footer() {
               অধ্যায়ভিত্তিক প্রিমিয়াম শিট ও গুণগত পাঠদান।
             </p>
 
-            {/* Slogan Pill */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-red-50 text-[#C8102E] border border-red-100 text-sm font-bold shadow-2xs">
-              <FaAward className="w-4 h-4 text-[#C8102E]" />
-              <span>
-                সফলতার স্লোগান: <strong>"শিখবো, জিতবো"</strong>
-              </span>
-            </div>
-
             {/* Location & Time info under Logo */}
             <div className="pt-2 space-y-3">
               <div className="flex items-start gap-3 text-sm sm:text-base text-slate-700 font-medium">
@@ -76,7 +68,9 @@ export default function Footer() {
                   <FaLocationDot className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="font-bold text-slate-900 text-sm sm:text-base">ঠিকানা / অবস্থান:</div>
+                  <div className="font-bold text-slate-900 text-sm sm:text-base">
+                    ঠিকানা / অবস্থান:
+                  </div>
                   <span className="text-slate-600 leading-snug">
                     জুম্মাপাড়া, নীলফামারী সদর, নীলফামারী।
                   </span>
@@ -88,7 +82,9 @@ export default function Footer() {
                   <FaClock className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="font-bold text-slate-900 text-sm sm:text-base">কার্যক্রম ও সময়সূচী:</div>
+                  <div className="font-bold text-slate-900 text-sm sm:text-base">
+                    কার্যক্রম ও সময়সূচী:
+                  </div>
                   <span className="text-slate-600 leading-snug">
                     শনিবার – বৃহস্পতিবার: সকাল ৮:০০ – রাত ৮:০০
                   </span>
@@ -108,7 +104,6 @@ export default function Footer() {
                   href="/"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
                 >
-                  <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
                   <span>হোম পেইজ</span>
                 </Link>
               </li>
@@ -117,7 +112,6 @@ export default function Footer() {
                   href="/about"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
                 >
-                  <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
                   <span>আমাদের সম্পর্কে</span>
                 </Link>
               </li>
@@ -126,7 +120,6 @@ export default function Footer() {
                   href="/chairman-message"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
                 >
-                  <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
                   <span>চেয়ারম্যানের বার্তা</span>
                 </Link>
               </li>
@@ -135,7 +128,6 @@ export default function Footer() {
                   href="/notices"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
                 >
-                  <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
                   <span>নোটিশ বোর্ড</span>
                 </Link>
               </li>
@@ -144,7 +136,6 @@ export default function Footer() {
                   href="/gallery"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
                 >
-                  <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
                   <span>ফটো গ্যালারি</span>
                 </Link>
               </li>
@@ -153,7 +144,6 @@ export default function Footer() {
                   href="/videos"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
                 >
-                  <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
                   <span>ভিডিও ক্লাস</span>
                 </Link>
               </li>
@@ -162,7 +152,6 @@ export default function Footer() {
                   href="/contact-us"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
                 >
-                  <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
                   <span>যোগাযোগ করুন</span>
                 </Link>
               </li>
@@ -171,7 +160,6 @@ export default function Footer() {
                   href="/privacy-policy"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
                 >
-                  <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
                   <span>প্রাইভেসি পলিসি</span>
                 </Link>
               </li>
@@ -180,7 +168,6 @@ export default function Footer() {
                   href="/terms-and-conditions"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
                 >
-                  <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
                   <span>শর্তাবলী ও নিয়মাবলী</span>
                 </Link>
               </li>
@@ -198,7 +185,6 @@ export default function Footer() {
                   href="/quiz"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                 >
-                  <span className="w-2 h-2 rounded-full bg-red-400 group-hover:bg-[#0d6efd]" />
                   <span>অনলাইন কুইজ ও মডেল টেস্ট</span>
                 </Link>
               </li>
@@ -207,7 +193,6 @@ export default function Footer() {
                   href="/results"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                 >
-                  <span className="w-2 h-2 rounded-full bg-red-400 group-hover:bg-[#0d6efd]" />
                   <span>কোচিং পরীক্ষার ফলাফল ও মার্কশিট</span>
                 </Link>
               </li>
@@ -216,7 +201,6 @@ export default function Footer() {
                   href="/pdfs"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                 >
-                  <span className="w-2 h-2 rounded-full bg-red-400 group-hover:bg-[#0d6efd]" />
                   <span>অধ্যায়ভিত্তিক শিট ও রঙিন হ্যান্ডনোট</span>
                 </Link>
               </li>
@@ -225,7 +209,6 @@ export default function Footer() {
                   href="/about"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                 >
-                  <span className="w-2 h-2 rounded-full bg-red-400 group-hover:bg-[#0d6efd]" />
                   <span>৪র্থ থেকে দ্বাদশ শ্রেণির ব্যাচসমূহ</span>
                 </Link>
               </li>
@@ -234,7 +217,6 @@ export default function Footer() {
                   href="/pdfs"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                 >
-                  <span className="w-2 h-2 rounded-full bg-red-400 group-hover:bg-[#0d6efd]" />
                   <span>মডেল টেস্ট ও স্পেশাল সাজেশন</span>
                 </Link>
               </li>
@@ -243,7 +225,6 @@ export default function Footer() {
                   href="/account"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                 >
-                  <span className="w-2 h-2 rounded-full bg-red-400 group-hover:bg-[#0d6efd]" />
                   <span>শিক্ষার্থী ও শিক্ষক ড্যাশবোর্ড</span>
                 </Link>
               </li>

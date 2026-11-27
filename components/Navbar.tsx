@@ -566,7 +566,7 @@ export default function Navbar() {
                           className={`px-3 py-2 rounded-sm text-sm font-semibold transition-all flex items-center gap-1.5 relative whitespace-nowrap ${
                             active
                               ? "bg-[#C8102E] text-white shadow-sm font-bold"
-                              : "text-[#0d6efd] hover:text-[#C8102E] hover:bg-red-50/50"
+                              : "text-black hover:text-[#C8102E] hover:bg-red-50/50"
                           }`}
                         >
                           <span>{link.label}</span>
@@ -841,7 +841,14 @@ export default function Navbar() {
                     {/* User Avatar */}
                     <div
                       className="w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border-2 border-brand-600 bg-brand-50 flex items-center justify-center shrink-0 shadow-sm transition-transform hover:scale-105 active:scale-95"
-                      style={{ width: "36px", height: "36px", minWidth: "36px", minHeight: "36px", maxWidth: "40px", maxHeight: "40px" }}
+                      style={{
+                        width: "36px",
+                        height: "36px",
+                        minWidth: "36px",
+                        minHeight: "36px",
+                        maxWidth: "40px",
+                        maxHeight: "40px",
+                      }}
                     >
                       {session.user.image ? (
                         <img
@@ -850,7 +857,11 @@ export default function Navbar() {
                           width={40}
                           height={40}
                           className="w-full h-full object-cover rounded-full"
-                          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                          style={{
+                            width: "100%",
+                            height: "100%",
+                            objectFit: "cover",
+                          }}
                         />
                       ) : (
                         <span className="text-xs sm:text-sm font-black text-brand-700">

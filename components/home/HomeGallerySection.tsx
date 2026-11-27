@@ -198,14 +198,14 @@ export default function HomeGallerySection() {
               <div
                 key={`row1-${photo.id}-${idx}`}
                 onClick={() => setActivePhoto(photo)}
-                className="group relative w-[270px] sm:w-[350px] md:w-[420px] h-[170px] sm:h-[220px] md:h-[250px] shrink-0 rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-900 border border-slate-200/90 hover:border-[#0d6efd] transition-all duration-300 cursor-pointer"
+                className="relative w-[270px] sm:w-[350px] md:w-[420px] h-[170px] sm:h-[220px] md:h-[250px] shrink-0 rounded-sm overflow-hidden bg-slate-900 border border-slate-200/90 cursor-pointer"
               >
                 {/* Photo Image */}
                 <img
                   src={photo.imageUrl}
                   alt={photo.title}
                   loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                  className="w-full h-full object-cover"
                 />
               </div>
             ))}
@@ -217,14 +217,14 @@ export default function HomeGallerySection() {
               <div
                 key={`row2-${photo.id}-${idx}`}
                 onClick={() => setActivePhoto(photo)}
-                className="group relative w-[270px] sm:w-[350px] md:w-[420px] h-[170px] sm:h-[220px] md:h-[250px] shrink-0 rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-900 border border-slate-200/90 hover:border-[#C8102E] transition-all duration-300 cursor-pointer"
+                className="relative w-[270px] sm:w-[350px] md:w-[420px] h-[170px] sm:h-[220px] md:h-[250px] shrink-0 rounded-sm overflow-hidden bg-slate-900 border border-slate-200/90 cursor-pointer"
               >
                 {/* Photo Image */}
                 <img
                   src={photo.imageUrl}
                   alt={photo.title}
                   loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                  className="w-full h-full object-cover"
                 />
               </div>
             ))}

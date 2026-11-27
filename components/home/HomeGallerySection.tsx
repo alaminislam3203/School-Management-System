@@ -23,7 +23,8 @@ const CURATED_GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: "hg-1",
     title: "কৃতি শিক্ষার্থীদের মাঝে বিশেষ সংবর্ধনা ও সনদপত্র প্রদান",
-    subtitle: "বার্ষিক পরীক্ষায় ১ম স্থান ও জিপিএ ৫.০০ প্রাপ্ত মেধাবীদের সম্মাননা",
+    subtitle:
+      "বার্ষিক পরীক্ষায় ১ম স্থান ও জিপিএ ৫.০০ প্রাপ্ত মেধাবীদের সম্মাননা",
     categoryLabel: "সংবর্ধনা ও অ্যাওয়ার্ড",
     date: "নভেম্বর ২০২৬",
     imageUrl:
@@ -41,7 +42,8 @@ const CURATED_GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: "hg-3",
     title: "মাসিক মেধা মূল্যায়ন ও নৈর্ব্যক্তিক মডেল টেস্ট পরীক্ষা",
-    subtitle: "সুশৃঙ্খল পরিবেশে ৪র্থ থেকে দ্বাদশ শ্রেণির পূর্ণাঙ্গ পরীক্ষা গ্রহণ",
+    subtitle:
+      "সুশৃঙ্খল পরিবেশে ৪র্থ থেকে দ্বাদশ শ্রেণির পূর্ণাঙ্গ পরীক্ষা গ্রহণ",
     categoryLabel: "মডেল টেস্ট ও মূল্যায়ন",
     date: "অক্টোবর ২০২৬",
     imageUrl:
@@ -59,7 +61,8 @@ const CURATED_GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: "hg-5",
     title: "এইচএসসি ও এসএসসি পরীক্ষার্থীদের দিকনির্দেশনামূলক সেশন",
-    subtitle: "পরীক্ষার প্রস্তুতি, টাইম ম্যানেজমেন্ট ও বোর্ড পরীক্ষার স্পেশাল গাইডলাইন",
+    subtitle:
+      "পরীক্ষার প্রস্তুতি, টাইম ম্যানেজমেন্ট ও বোর্ড পরীক্ষার স্পেশাল গাইডলাইন",
     categoryLabel: "স্পেশাল সেমিনার",
     date: "সেপ্টেম্বর ২০২৬",
     imageUrl:
@@ -88,7 +91,8 @@ const CURATED_GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: "hg-8",
     title: "অভিভাবক সমাবেশ ও মতবিনিময় সম্মেলন",
-    subtitle: "শিক্ষার্থীদের অগ্রগতি পর্যালোচনা ও ভবিষ্যৎ পরিকল্পনা বিষয়ক আলোচনা",
+    subtitle:
+      "শিক্ষার্থীদের অগ্রগতি পর্যালোচনা ও ভবিষ্যৎ পরিকল্পনা বিষয়ক আলোচনা",
     categoryLabel: "অভিভাবক সমাবেশ",
     date: "আগস্ট ২০২৬",
     imageUrl:
@@ -161,7 +165,7 @@ export default function HomeGallerySection() {
   const row2Loop = [...row2Photos, ...row2Photos, ...row2Photos];
 
   return (
-    <section className="relative py-10 sm:py-14 space-y-8 overflow-hidden">
+    <section className="relative w-screen left-1/2 -translate-x-1/2 overflow-hidden py-10 sm:py-14 space-y-8">
       {/* Section Header */}
       <div className="text-center space-y-2 max-w-3xl mx-auto px-4">
         <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#0A1E3C] tracking-tight">
@@ -186,11 +190,7 @@ export default function HomeGallerySection() {
           Row 1: Slides Left
           Row 2: Slides Right
       ───────────────────────────────────────────────────────────── */}
-      <div className="relative w-screen left-1/2 -translate-x-1/2 overflow-hidden py-4 select-none group/marquee">
-        {/* Left & Right Edge Gradient Fade Masks */}
-        <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-28 md:w-44 bg-gradient-to-r from-slate-50 via-slate-50/80 to-transparent z-20" />
-        <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 sm:w-28 md:w-44 bg-gradient-to-l from-slate-50 via-slate-50/80 to-transparent z-20" />
-
+      <div className="w-full overflow-hidden py-2 select-none">
         <div className="space-y-4 sm:space-y-6">
           {/* ROW 1: Slides LEFT (Continuous loop) */}
           <div className="animate-marquee-left flex gap-3.5 sm:gap-5">
@@ -207,17 +207,6 @@ export default function HomeGallerySection() {
                   loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
-
-                {/* Bottom Content without shadow or button */}
-                <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 z-10 flex flex-col justify-end bg-black/60">
-                  <div className="flex items-center gap-1.5 text-[10px] sm:text-xs text-amber-300 font-semibold mb-0.5">
-                    <FaCalendarDays className="w-2.5 sm:w-3 h-2.5 sm:h-3" />
-                    <span>{photo.date}</span>
-                  </div>
-                  <h3 className="text-xs sm:text-sm md:text-base font-bold text-white transition-colors line-clamp-1 leading-snug">
-                    {photo.title}
-                  </h3>
-                </div>
               </div>
             ))}
           </div>
@@ -237,17 +226,6 @@ export default function HomeGallerySection() {
                   loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
-
-                {/* Bottom Content without shadow or button */}
-                <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 z-10 flex flex-col justify-end bg-black/60">
-                  <div className="flex items-center gap-1.5 text-[10px] sm:text-xs text-amber-300 font-semibold mb-0.5">
-                    <FaCalendarDays className="w-2.5 sm:w-3 h-2.5 sm:h-3" />
-                    <span>{photo.date}</span>
-                  </div>
-                  <h3 className="text-xs sm:text-sm md:text-base font-bold text-white transition-colors line-clamp-1 leading-snug">
-                    {photo.title}
-                  </h3>
-                </div>
               </div>
             ))}
           </div>

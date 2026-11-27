@@ -481,7 +481,7 @@ export default function Navbar() {
     <>
       {/* Top Header Bar - Animated Entrance & Exit (No Red Border Line) */}
       <div
-        className={`hidden sm:block bg-[#0A1E3C] text-white text-xs px-4 overflow-hidden transition-all duration-300 ease-in-out shadow-xs ${
+        className={`hidden sm:block bg-[#0d6efd] text-white text-xs px-4 overflow-hidden transition-all duration-300 ease-in-out shadow-xs ${
           isScrolled
             ? "max-h-0 opacity-0 -translate-y-full py-0 pointer-events-none"
             : "max-h-16 opacity-100 translate-y-0 py-2 pointer-events-auto"
@@ -566,7 +566,7 @@ export default function Navbar() {
                           className={`px-3 py-2 rounded-sm text-sm font-semibold transition-all flex items-center gap-1.5 relative whitespace-nowrap ${
                             active
                               ? "bg-[#C8102E] text-white shadow-sm font-bold"
-                              : "text-[#0A1E3C] hover:text-[#C8102E] hover:bg-red-50/50"
+                              : "text-[#0d6efd] hover:text-[#C8102E] hover:bg-red-50/50"
                           }`}
                         >
                           <span>{link.label}</span>
@@ -609,12 +609,12 @@ export default function Navbar() {
                                     : "bg-slate-50 hover:bg-blue-50/60 border-slate-200/90 hover:border-blue-300 hover:shadow-sm"
                                 }`}
                               >
-                                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#0A1E3C] to-[#1E3A8A] text-white flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#0d6efd] to-[#1E3A8A] text-white flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
                                   <FaBuildingColumns className="w-5 h-5 text-cyan-300" />
                                 </div>
                                 <div className="flex-1 min-w-0">
                                   <div className="flex items-center justify-between">
-                                    <h4 className="text-sm font-black text-slate-900 group-hover:text-[#0A1E3C] transition-colors">
+                                    <h4 className="text-sm font-black text-slate-900 group-hover:text-[#0d6efd] transition-colors">
                                       শিক্ষা নোভা সম্পর্কে
                                     </h4>
                                     <span className="text-[11px] font-bold text-blue-600 group-hover:text-blue-700 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
@@ -672,7 +672,7 @@ export default function Navbar() {
                       className={`px-3 py-2 rounded-sm text-sm font-semibold transition-all flex items-center gap-1.5 relative whitespace-nowrap ${
                         active
                           ? "bg-[#C8102E] text-white shadow-sm font-bold"
-                          : "text-[#0A1E3C] hover:text-[#C8102E] hover:bg-red-50/50"
+                          : "text-[#0d6efd] hover:text-[#C8102E] hover:bg-red-50/50"
                       }`}
                     >
                       {Icon && (
@@ -813,7 +813,7 @@ export default function Navbar() {
                 aria-label="অফিশিয়াল নোটিশ বোর্ড"
                 title="নোটিশ বোর্ড"
               >
-                <FaBell className="w-5 h-5 text-[#0A1E3C]" />
+                <FaBell className="w-5 h-5 text-[#0d6efd]" />
                 <span className="absolute top-1.5 right-1.5 flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C8102E] opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[#C8102E]"></span>
@@ -942,7 +942,7 @@ export default function Navbar() {
                                     : "bg-slate-50 border-slate-200 text-slate-800 hover:border-slate-300"
                                 }`}
                               >
-                                <div className="w-7 h-7 rounded-lg bg-[#0A1E3C] text-cyan-300 flex items-center justify-center mb-1.5 shadow-2xs">
+                                <div className="w-7 h-7 rounded-lg bg-[#0d6efd] text-cyan-300 flex items-center justify-center mb-1.5 shadow-2xs">
                                   <FaBuildingColumns className="w-3.5 h-3.5" />
                                 </div>
                                 <div className="text-xs font-bold leading-tight">

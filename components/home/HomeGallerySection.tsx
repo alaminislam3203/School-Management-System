@@ -198,7 +198,7 @@ export default function HomeGallerySection() {
               <div
                 key={`row1-${photo.id}-${idx}`}
                 onClick={() => setActivePhoto(photo)}
-                className="relative w-[270px] sm:w-[350px] md:w-[420px] h-[170px] sm:h-[220px] md:h-[250px] shrink-0 rounded-sm overflow-hidden bg-slate-900 border border-slate-200/90 cursor-pointer"
+                className="relative w-[270px] sm:w-[350px] md:w-[420px] h-[170px] sm:h-[220px] md:h-[250px] shrink-0 rounded-xl overflow-hidden bg-slate-900 border border-slate-200/90 cursor-pointer"
               >
                 {/* Photo Image */}
                 <img
@@ -217,7 +217,7 @@ export default function HomeGallerySection() {
               <div
                 key={`row2-${photo.id}-${idx}`}
                 onClick={() => setActivePhoto(photo)}
-                className="relative w-[270px] sm:w-[350px] md:w-[420px] h-[170px] sm:h-[220px] md:h-[250px] shrink-0 rounded-sm overflow-hidden bg-slate-900 border border-slate-200/90 cursor-pointer"
+                className="relative w-[270px] sm:w-[350px] md:w-[420px] h-[170px] sm:h-[220px] md:h-[250px] shrink-0 rounded-xl overflow-hidden bg-slate-900 border border-slate-200/90 cursor-pointer"
               >
                 {/* Photo Image */}
                 <img

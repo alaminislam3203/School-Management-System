@@ -38,6 +38,7 @@ export interface RouteMeta {
 export const ADMIN_TAB_META: Record<AdminTab, RouteMeta> = {
   dashboard: { title: "Dashboard", category: "Core" },
   banners: { title: "Banners Slider", category: "Marketing" },
+  courses: { title: "Course Management", category: "Academics" },
   achievers: { title: "Achievers", category: "Social Proof" },
   purchases: { title: "Sheet Payments", category: "Accounting" },
   coachingFees: { title: "Coaching Fees", category: "Accounting" },

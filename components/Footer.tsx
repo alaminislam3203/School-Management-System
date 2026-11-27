@@ -182,6 +182,15 @@ export default function Footer() {
             <ul className="space-y-3 text-sm sm:text-base font-medium text-slate-700">
               <li>
                 <Link
+                  href="/courses"
+                  className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
+                >
+                  <span className="font-bold text-[#0d6efd] group-hover:text-[#C8102E]">অনলাইন ও অফলাইন কোর্সসমূহ</span>
+                  <span className="text-[10px] font-bold bg-red-100 text-[#C8102E] px-1.5 py-0.2 rounded">নতুন</span>
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/quiz"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                 >

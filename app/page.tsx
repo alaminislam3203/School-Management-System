@@ -27,6 +27,14 @@ const StatsCounterSection = dynamic(
 );
 
 // Deep below-the-fold sections client-hydrated to minimize initial mobile HTML size from 215KB to ~60KB
+const HomeCoursesSection = dynamic(
+  () => import('@/components/home/HomeCoursesSection'),
+  {
+    ssr: false,
+    loading: () => <div className="min-h-[250px]" />,
+  }
+);
+
 const HomeGallerySection = dynamic(
   () => import('@/components/home/HomeGallerySection'),
   {
@@ -68,6 +76,9 @@ export default function HomePage() {
 
       {/* 5. Model Test & Quiz Challenge Showcase */}
       <ModelTestShowcaseSection />
+
+      {/* 5.5. Popular Skills & Academic Courses Showcase */}
+      <HomeCoursesSection />
 
       {/* 6. Success Stories & Achievers Showcase */}
       <SuccessStoriesSection />

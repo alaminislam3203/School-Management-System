@@ -40,6 +40,15 @@ import { HiSparkles } from "react-icons/hi2";
 
 const INSTANT_SITE_INDEX = [
   {
+    id: "page-courses",
+    title: "শিক্ষা নোভা কোর্স ও অনলাইন ব্যাচ (Courses)",
+    subtitle: "স্কিলস ডেভেলপমেন্ট, এইচএসসি ও এসএসসি স্পেশাল ব্যাচ ও এডমিশন প্রস্তুতি",
+    categoryLabel: "কোর্স",
+    href: "/courses",
+    badge: "নতুন",
+    keywords: "courses কোর্স কোর্সসমূহ স্কিলস আইটি গ্রাফিক ডিজাইন এইচএসসি এসএসসি ব্যাচ",
+  },
+  {
     id: "page-home",
     title: "হোম পেইজ (শিক্ষানোভা একাডেমি)",
     subtitle: "৫ম থেকে ১০ম শ্রেণির ডিজিটাল শিক্ষা ব্যবস্থাপনা • নীলফামারী সদর",
@@ -271,6 +280,7 @@ interface NavLinkItem {
 }
 
 const navLinks: NavLinkItem[] = [
+  { href: "/courses", label: "কোর্সসমূহ", badge: "নতুন" },
   {
     href: "/about",
     label: "আমাদের সম্পর্কে",

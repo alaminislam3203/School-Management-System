@@ -19,6 +19,7 @@ import AdminNoticesManager from "@/components/admin/AdminNoticesManager";
 import AdminStudentsManager from "@/components/admin/AdminStudentsManager";
 import AdminSubjectsManager from "@/components/admin/AdminSubjectsManager";
 import AdminBannersManager from "@/components/admin/AdminBannersManager";
+import AdminCoursesManager from "@/components/admin/AdminCoursesManager";
 import AdminAchieversManager from "@/components/admin/AdminAchieversManager";
 import AdminQuizManager from "@/components/admin/AdminQuizManager";
 import AdminGalleryManager from "@/components/admin/AdminGalleryManager";
@@ -54,6 +55,7 @@ import {
 const VALID_ADMIN_TABS: AdminTab[] = [
   "dashboard",
   "banners",
+  "courses",
   "achievers",
   "purchases",
   "coachingFees",
@@ -685,6 +687,7 @@ export default function AdminPage() {
                 <span className="text-xs font-bold text-[#C8102E]">
                   {activeTab === "dashboard" && "ড্যাশবোর্ড"}
                   {activeTab === "banners" && "ব্যানার স্লাইডার"}
+                  {activeTab === "courses" && "কোর্স ও অনলাইন ব্যাচ"}
                   {activeTab === "achievers" && "সাফল্য গাঁথা"}
                   {activeTab === "purchases" && "শিট পেমেন্ট"}
                   {activeTab === "coachingFees" && "কোচিং মাসিক ফি"}
@@ -703,6 +706,7 @@ export default function AdminPage() {
               <h1 className="text-lg sm:text-2xl font-black text-slate-900 tracking-tight">
                 {activeTab === "dashboard" && "লাইভ ড্যাশবোর্ড ও একাডেমিক পরিসংখ্যান"}
                 {activeTab === "banners" && "হোমপেজ ব্যানার স্লাইডার ম্যানেজমেন্ট"}
+                {activeTab === "courses" && "কোর্সসমূহ ও অনলাইন ব্যাচ ম্যানেজমেন্ট"}
                 {activeTab === "achievers" && "আমাদের সাফল্য গাঁথা (৪র্থ - ১২শ শ্রেণি)"}
                 {activeTab === "purchases" && "বিকাশ ও নগদ শিট পেমেন্ট যাচাই"}
                 {activeTab === "coachingFees" && "কোচিং মাসিক ফি ও ডিজিটাল মানি রসিদ"}
@@ -720,6 +724,7 @@ export default function AdminPage() {
               <p className="text-xs sm:text-sm text-slate-500">
                 {activeTab === "dashboard" && "কোচিং কার্যক্রম, পেমেন্ট ও শিক্ষার্থীদের রিয়েল-টাইম তথ্য একনজরে।"}
                 {activeTab === "banners" && "ওয়েবসাইটের মূল স্লাইডারে প্রদর্শিত ব্যানার যোগ বা পরিবর্তন করুন।"}
+                {activeTab === "courses" && "সকল কোর্সের তথ্য, ফি, ডিসকাউন্ট, ভর্তি স্ট্যাটাস ও কন্টেন্ট নিয়ন্ত্রণ করুন।"}
                 {activeTab === "achievers" && "কৃতি শিক্ষার্থীদের ছবি, বোর্ড ও স্কুলের সাফল্য প্রদর্শন করুন।"}
                 {activeTab === "purchases" && "শিক্ষার্থীদের জমা দেওয়া ট্রানজেকশন আইডি চেক করে শিট অনুমোদন করুন।"}
                 {activeTab === "coachingFees" && "কোচিং মাসিক ফি ট্রানজেকশন যাচাই ও ডিজিটাল মানি রসিদ জেনারেট করুন।"}
@@ -808,6 +813,9 @@ export default function AdminPage() {
 
         {/* TAB 0.5: Hero Banner Slider Manager */}
         {activeTab === "banners" && <AdminBannersManager />}
+
+        {/* TAB 0.6: Courses Manager */}
+        {activeTab === "courses" && <AdminCoursesManager />}
 
         {/* TAB 0.8: Success Stories / Achievers Manager */}
         {activeTab === "achievers" && <AdminAchieversManager />}

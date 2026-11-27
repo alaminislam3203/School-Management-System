@@ -23,12 +23,14 @@ import {
   FaImages,
   FaCommentSms,
   FaGear,
+  FaGraduationCap,
 } from "react-icons/fa6";
 import { TbCashBanknote } from "react-icons/tb";
 
 export type AdminTab =
   | "dashboard"
   | "banners"
+  | "courses"
   | "achievers"
   | "purchases"
   | "coachingFees"
@@ -124,6 +126,13 @@ export default function AdminSidebar({
       label: "ড্যাশবোর্ড ওভারভিউ",
       shortLabel: "ড্যাশবোর্ড",
       icon: FaChartPie,
+    },
+    {
+      id: "courses",
+      label: "কোর্স ও অনলাইন ব্যাচ",
+      shortLabel: "কোর্সসমূহ",
+      icon: FaGraduationCap,
+      badge: "নতুন",
     },
     {
       id: "attendance",

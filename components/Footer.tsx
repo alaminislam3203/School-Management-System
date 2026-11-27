@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import Logo from "@/components/common/Logo";
@@ -8,14 +8,10 @@ import {
   FaFacebook,
   FaYoutube,
   FaPhone,
-  FaEnvelope,
   FaLocationDot,
   FaWhatsapp,
-  FaArrowRight,
-  FaCircleCheck,
   FaClock,
   FaAward,
-  FaFilePdf,
   FaChevronRight,
   FaCopy,
   FaTiktok,
@@ -23,17 +19,6 @@ import {
 } from "react-icons/fa6";
 
 export default function Footer() {
-  const [subscribed, setSubscribed] = useState(false);
-  const [contactInput, setContactInput] = useState("");
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (contactInput.trim()) {
-      setSubscribed(true);
-      setContactInput("");
-    }
-  };
-
   return (
     <footer className="bg-gradient-to-b from-slate-50 via-white to-slate-50 text-slate-700 pt-14 pb-28 lg:pb-12 border-t border-slate-200 relative overflow-hidden mt-auto">
       {/* Subtle Background Pattern */}
@@ -64,105 +49,66 @@ export default function Footer() {
 
         {/* 4 Main Footer Columns on White Card Surface */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pt-2">
-          {/* Col 1: Brand & Bio (4 cols) */}
+          {/* Col 1: Brand, Bio, Location & Time (4 cols) */}
           <div className="lg:col-span-4 space-y-4">
             <div className="inline-flex items-center">
               <Logo size="md" />
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
               ৪র্থ থেকে দ্বাদশ শ্রেণির শিক্ষার্থীদের জন্য নীলফামারীর নির্ভরযোগ্য
               ডিজিটাল শিক্ষা একাডেমি। আধুনিক ডিজিটাল রেজাল্ট অনুসন্ধান,
               অধ্যায়ভিত্তিক প্রিমিয়াম শিট ও গুণগত পাঠদান।
             </p>
 
             {/* Slogan Pill */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-red-50 text-[#C8102E] border border-red-100 text-xs font-bold shadow-2xs">
-              <FaAward className="w-3.5 h-3.5 text-[#C8102E]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-red-50 text-[#C8102E] border border-red-100 text-sm font-bold shadow-2xs">
+              <FaAward className="w-4 h-4 text-[#C8102E]" />
               <span>
                 সফলতার স্লোগান: <strong>"শিখবো, জিতবো"</strong>
               </span>
             </div>
 
-            {/* Social Links */}
-            <div className="flex items-center gap-2 pt-2 flex-wrap">
-              <a
-                href="https://www.facebook.com/share/1EkYbRrB6A"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="শিক্ষা নোভা একাডেমি ফেসবুক পেইজ"
-                className="w-9 h-9 rounded-xl bg-blue-50 hover:bg-[#1877F2] text-[#1877F2] hover:text-white flex items-center justify-center transition border border-blue-100 shadow-2xs"
-                title="Facebook"
-              >
-                <FaFacebook className="w-4 h-4" />
-              </a>
-              <a
-                href="https://youtube.com/@shikkhanova"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="শিক্ষা নোভা একাডেমি ইউটিউব চ্যানেল"
-                className="w-9 h-9 rounded-xl bg-red-50 hover:bg-[#FF0000] text-[#FF0000] hover:text-white flex items-center justify-center transition border border-red-100 shadow-2xs"
-                title="YouTube"
-              >
-                <FaYoutube className="w-4 h-4" />
-              </a>
-              <a
-                href="https://www.instagram.com/shikkhanova?exln=ZzV0dGhqcXB5Z2k0"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="শিক্ষা নোভা একাডেমি ইনস্টাগ্রাম প্রোফাইল"
-                className="w-9 h-9 rounded-xl bg-pink-50 hover:bg-gradient-to-tr hover:from-amber-500 hover:via-rose-500 hover:to-purple-600 text-[#E4405F] hover:text-white flex items-center justify-center transition border border-pink-100 shadow-2xs"
-                title="Instagram"
-              >
-                <FaInstagram className="w-4 h-4" />
-              </a>
-              <a
-                href="https://vm.tiktok.com/ZS9f9Ak2Boe4a-bEHFm/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="শিক্ষা নোভা একাডেমি টিকটক একাউন্ট"
-                className="w-9 h-9 rounded-xl bg-slate-100 hover:bg-black text-slate-800 hover:text-white flex items-center justify-center transition border border-slate-200 shadow-2xs"
-                title="TikTok"
-              >
-                <FaTiktok className="w-4 h-4" />
-              </a>
-              <a
-                href="https://wa.me/8801712592519"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="শিক্ষা নোভা একাডেমি হোয়াটসঅ্যাপ চ্যাট"
-                className="w-9 h-9 rounded-xl bg-emerald-50 hover:bg-[#25D366] text-emerald-600 hover:text-white flex items-center justify-center transition border border-emerald-100 shadow-2xs"
-                title="WhatsApp"
-              >
-                <FaWhatsapp className="w-4 h-4" />
-              </a>
-              <a
-                href="tel:01712592519"
-                aria-label="হেল্পলাইন নম্বরে সরাসরি কল করুন ০১৭১২৫৯২৫১৯"
-                onClick={() => {
-                  navigator.clipboard?.writeText("01712592519");
-                  toast.success("হেল্পলাইন নম্বর (01712592519) কপি হয়েছে!");
-                }}
-                className="w-9 h-9 rounded-xl bg-rose-50 hover:bg-[#0d6efd] text-[#C8102E] hover:text-white flex items-center justify-center transition border border-rose-100 shadow-2xs cursor-pointer"
-                title="কল ও কপি করুন (০১৭১২৫৯২৫১৯)"
-              >
-                <FaPhone className="w-3.5 h-3.5" />
-              </a>
+            {/* Location & Time info under Logo */}
+            <div className="pt-2 space-y-3">
+              <div className="flex items-start gap-3 text-sm sm:text-base text-slate-700 font-medium">
+                <div className="w-8 h-8 rounded-xl bg-red-50 text-[#C8102E] flex items-center justify-center shrink-0 border border-red-100 mt-0.5">
+                  <FaLocationDot className="w-4 h-4" />
+                </div>
+                <div>
+                  <div className="font-bold text-slate-900 text-sm sm:text-base">ঠিকানা / অবস্থান:</div>
+                  <span className="text-slate-600 leading-snug">
+                    জুম্মাপাড়া, নীলফামারী সদর, নীলফামারী।
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3 text-sm sm:text-base text-slate-700 font-medium">
+                <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 border border-amber-100 mt-0.5">
+                  <FaClock className="w-4 h-4" />
+                </div>
+                <div>
+                  <div className="font-bold text-slate-900 text-sm sm:text-base">কার্যক্রম ও সময়সূচী:</div>
+                  <span className="text-slate-600 leading-snug">
+                    শনিবার – বৃহস্পতিবার: সকাল ৮:০০ – রাত ৮:০০
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
 
           {/* Col 2: Navigation Links (2 cols) */}
           <div className="lg:col-span-2 space-y-4">
-            <h4 className="text-sm font-black text-[#0A1E3C] uppercase tracking-wider pb-2 border-b-2 border-red-500/20 inline-block">
+            <h4 className="text-base font-black text-[#0A1E3C] uppercase tracking-wider pb-2 border-b-2 border-red-500/20 inline-block">
               গুরুত্বপূর্ণ লিংক
             </h4>
-            <ul className="space-y-2.5 text-xs font-semibold text-slate-600">
+            <ul className="space-y-3 text-sm sm:text-base font-medium text-slate-700">
               <li>
                 <Link
                   href="/"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
                 >
-                  <FaChevronRight className="w-2.5 h-2.5 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
+                  <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
                   <span>হোম পেইজ</span>
                 </Link>
               </li>
@@ -171,7 +117,7 @@ export default function Footer() {
                   href="/about"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
                 >
-                  <FaChevronRight className="w-2.5 h-2.5 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
+                  <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
                   <span>আমাদের সম্পর্কে</span>
                 </Link>
               </li>
@@ -180,7 +126,7 @@ export default function Footer() {
                   href="/chairman-message"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
                 >
-                  <FaChevronRight className="w-2.5 h-2.5 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
+                  <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
                   <span>চেয়ারম্যানের বার্তা</span>
                 </Link>
               </li>
@@ -189,7 +135,7 @@ export default function Footer() {
                   href="/notices"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
                 >
-                  <FaChevronRight className="w-2.5 h-2.5 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
+                  <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
                   <span>নোটিশ বোর্ড</span>
                 </Link>
               </li>
@@ -198,7 +144,7 @@ export default function Footer() {
                   href="/gallery"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
                 >
-                  <FaChevronRight className="w-2.5 h-2.5 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
+                  <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
                   <span>ফটো গ্যালারি</span>
                 </Link>
               </li>
@@ -207,7 +153,7 @@ export default function Footer() {
                   href="/videos"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
                 >
-                  <FaChevronRight className="w-2.5 h-2.5 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
+                  <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
                   <span>ভিডিও ক্লাস</span>
                 </Link>
               </li>
@@ -216,7 +162,7 @@ export default function Footer() {
                   href="/contact-us"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
                 >
-                  <FaChevronRight className="w-2.5 h-2.5 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
+                  <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
                   <span>যোগাযোগ করুন</span>
                 </Link>
               </li>
@@ -225,7 +171,7 @@ export default function Footer() {
                   href="/privacy-policy"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
                 >
-                  <FaChevronRight className="w-2.5 h-2.5 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
+                  <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
                   <span>প্রাইভেসি পলিসি</span>
                 </Link>
               </li>
@@ -234,7 +180,7 @@ export default function Footer() {
                   href="/terms-and-conditions"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
                 >
-                  <FaChevronRight className="w-2.5 h-2.5 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
+                  <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:text-[#C8102E] group-hover:translate-x-0.5 transition-all" />
                   <span>শর্তাবলী ও নিয়মাবলী</span>
                 </Link>
               </li>
@@ -243,16 +189,16 @@ export default function Footer() {
 
           {/* Col 3: Academic Services (3 cols) */}
           <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-sm font-black text-[#0A1E3C] uppercase tracking-wider pb-2 border-b-2 border-red-500/20 inline-block">
+            <h4 className="text-base font-black text-[#0A1E3C] uppercase tracking-wider pb-2 border-b-2 border-red-500/20 inline-block">
               একাডেমিক সেবা
             </h4>
-            <ul className="space-y-2.5 text-xs font-semibold text-slate-600">
+            <ul className="space-y-3 text-sm sm:text-base font-medium text-slate-700">
               <li>
                 <Link
                   href="/quiz"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-400 group-hover:bg-[#0d6efd]" />
+                  <span className="w-2 h-2 rounded-full bg-red-400 group-hover:bg-[#0d6efd]" />
                   <span>অনলাইন কুইজ ও মডেল টেস্ট</span>
                 </Link>
               </li>
@@ -261,7 +207,7 @@ export default function Footer() {
                   href="/results"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-400 group-hover:bg-[#0d6efd]" />
+                  <span className="w-2 h-2 rounded-full bg-red-400 group-hover:bg-[#0d6efd]" />
                   <span>কোচিং পরীক্ষার ফলাফল ও মার্কশিট</span>
                 </Link>
               </li>
@@ -270,7 +216,7 @@ export default function Footer() {
                   href="/pdfs"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-400 group-hover:bg-[#0d6efd]" />
+                  <span className="w-2 h-2 rounded-full bg-red-400 group-hover:bg-[#0d6efd]" />
                   <span>অধ্যায়ভিত্তিক শিট ও রঙিন হ্যান্ডনোট</span>
                 </Link>
               </li>
@@ -279,7 +225,7 @@ export default function Footer() {
                   href="/about"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-400 group-hover:bg-[#0d6efd]" />
+                  <span className="w-2 h-2 rounded-full bg-red-400 group-hover:bg-[#0d6efd]" />
                   <span>৪র্থ থেকে দ্বাদশ শ্রেণির ব্যাচসমূহ</span>
                 </Link>
               </li>
@@ -288,7 +234,7 @@ export default function Footer() {
                   href="/pdfs"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-400 group-hover:bg-[#0d6efd]" />
+                  <span className="w-2 h-2 rounded-full bg-red-400 group-hover:bg-[#0d6efd]" />
                   <span>মডেল টেস্ট ও স্পেশাল সাজেশন</span>
                 </Link>
               </li>
@@ -297,43 +243,23 @@ export default function Footer() {
                   href="/account"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-400 group-hover:bg-[#0d6efd]" />
+                  <span className="w-2 h-2 rounded-full bg-red-400 group-hover:bg-[#0d6efd]" />
                   <span>শিক্ষার্থী ও শিক্ষক ড্যাশবোর্ড</span>
                 </Link>
               </li>
             </ul>
-
-            {/* Address & Hours Snippet */}
-            <div className="pt-2 space-y-2 text-xs text-slate-600">
-              <div className="flex items-start gap-2.5">
-                <div className="w-7 h-7 rounded-lg bg-red-50 text-[#C8102E] flex items-center justify-center shrink-0 border border-red-100 mt-0.5">
-                  <FaLocationDot className="w-3.5 h-3.5" />
-                </div>
-                <span className="leading-snug text-slate-600">
-                  জুম্মাপাড়া, নীলফামারী সদর, নীলফামারী।
-                </span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <div className="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 border border-amber-100">
-                  <FaClock className="w-3.5 h-3.5" />
-                </div>
-                <span className="text-slate-600">
-                  খোলা: সকাল ৮:০০ - রাত ১০:০০
-                </span>
-              </div>
-            </div>
           </div>
 
-          {/* Col 4: Payments & Updates (3 cols) */}
-          <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-sm font-black text-[#0A1E3C] uppercase tracking-wider pb-2 border-b-2 border-red-500/20 inline-block">
-              পেমেন্ট ও আপডেট
+          {/* Col 4: Payments & Social Media (3 cols) */}
+          <div className="lg:col-span-3 space-y-5">
+            <h4 className="text-base font-black text-[#0A1E3C] uppercase tracking-wider pb-2 border-b-2 border-red-500/20 inline-block">
+              পেমেন্ট ও যোগাযোগ
             </h4>
 
             {/* Payment Methods Card */}
-            <div className="bg-white border border-slate-200 p-3.5 rounded-2xl shadow-sm space-y-2">
+            <div className="bg-white border border-slate-200 p-4 rounded-2xl shadow-sm space-y-2.5">
               <div className="flex items-center justify-between gap-1">
-                <p className="text-[11px] font-bold text-slate-600">
+                <p className="text-xs sm:text-sm font-bold text-slate-700">
                   ফি পাঠানোর পার্সোনাল নম্বর:
                 </p>
                 <button
@@ -342,16 +268,16 @@ export default function Footer() {
                     navigator.clipboard?.writeText("01712592519");
                     toast.success("ফি পাঠানোর নম্বর (01712592519) কপি হয়েছে!");
                   }}
-                  className="font-bn-normal font-black text-[#C8102E] text-xs sm:text-sm tracking-wider hover:underline flex items-center gap-1 cursor-pointer"
+                  className="font-bn-normal font-black text-[#C8102E] text-sm tracking-wider hover:underline flex items-center gap-1 cursor-pointer"
                   title="ক্লিক করে নম্বর কপি করুন"
                 >
                   <span>০১৭১২৫৯২৫১৯</span>
-                  <FaCopy className="w-2.5 h-2.5 text-slate-400" />
+                  <FaCopy className="w-3 h-3 text-slate-400" />
                 </button>
               </div>
-              <div className="grid grid-cols-4 gap-1.5 bg-slate-50 p-2 rounded-xl border border-slate-200/90 shadow-2xs">
+              <div className="grid grid-cols-4 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200/90 shadow-2xs">
                 <div
-                  className="bg-white px-1.5 py-1 rounded-lg border border-slate-200 shadow-2xs flex items-center justify-center h-7"
+                  className="bg-white px-2 py-1 rounded-lg border border-slate-200 shadow-2xs flex items-center justify-center h-8"
                   title="bKash"
                 >
                   <img
@@ -359,11 +285,11 @@ export default function Footer() {
                     alt="bKash"
                     loading="lazy"
                     decoding="async"
-                    className="h-4 w-auto object-contain"
+                    className="h-4 sm:h-5 w-auto object-contain"
                   />
                 </div>
                 <div
-                  className="bg-white px-1.5 py-1 rounded-lg border border-slate-200 shadow-2xs flex items-center justify-center h-7"
+                  className="bg-white px-2 py-1 rounded-lg border border-slate-200 shadow-2xs flex items-center justify-center h-8"
                   title="Nagad"
                 >
                   <img
@@ -371,11 +297,11 @@ export default function Footer() {
                     alt="Nagad"
                     loading="lazy"
                     decoding="async"
-                    className="h-4 w-auto object-contain"
+                    className="h-4 sm:h-5 w-auto object-contain"
                   />
                 </div>
                 <div
-                  className="bg-white px-1.5 py-1 rounded-lg border border-slate-200 shadow-2xs flex items-center justify-center h-7"
+                  className="bg-white px-2 py-1 rounded-lg border border-slate-200 shadow-2xs flex items-center justify-center h-8"
                   title="Rocket"
                 >
                   <img
@@ -383,11 +309,11 @@ export default function Footer() {
                     alt="Rocket"
                     loading="lazy"
                     decoding="async"
-                    className="h-4 w-auto object-contain"
+                    className="h-4 sm:h-5 w-auto object-contain"
                   />
                 </div>
                 <div
-                  className="bg-white px-1.5 py-1 rounded-lg border border-slate-200 shadow-2xs flex items-center justify-center h-7"
+                  className="bg-white px-2 py-1 rounded-lg border border-slate-200 shadow-2xs flex items-center justify-center h-8"
                   title="Upay"
                 >
                   <img
@@ -395,48 +321,81 @@ export default function Footer() {
                     alt="Upay"
                     loading="lazy"
                     decoding="async"
-                    className="h-4 w-auto object-contain"
+                    className="h-4 sm:h-5 w-auto object-contain"
                   />
                 </div>
               </div>
             </div>
 
-            {/* Subscribe Form */}
-            <form onSubmit={handleSubscribe} className="space-y-2 pt-1">
-              <p className="text-xs text-slate-600 leading-snug">
-                নতুন শিট, ফলাফল ও নোটিশ সরাসরি পেতে যুক্ত হোন:
-              </p>
-              <div className="flex items-center gap-1.5">
-                <input
-                  type="text"
-                  required
-                  aria-label="মোবাইল বা ইমেইল ঠিকানা লিখুন"
-                  placeholder="মোবাইল বা ইমেইল লিখুন"
-                  value={contactInput}
-                  onChange={(e) => setContactInput(e.target.value)}
-                  className="flex-1 bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800 placeholder-slate-500 focus:outline-none focus:border-[#C8102E] focus:ring-2 focus:ring-[#C8102E]/10 transition shadow-2xs"
-                />
-                <button
-                  type="submit"
-                  className="bg-[#0d6efd] hover:bg-[#A50D26] active:scale-95 text-white font-bold py-2 px-3.5 rounded-xl text-xs transition shadow-md flex items-center justify-center shrink-0"
-                  aria-label="যুক্ত হোন"
+            {/* Social Links Section in place of Subscribe form */}
+            <div className="space-y-3 pt-1">
+              <h5 className="text-sm sm:text-base font-bold text-slate-900">
+                আমাদের সাথে যুক্ত থাকুন:
+              </h5>
+              <div className="grid grid-cols-2 gap-2 text-xs sm:text-sm font-bold">
+                <a
+                  href="https://www.facebook.com/share/1EkYbRrB6A"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 p-2.5 rounded-xl bg-blue-50 text-[#1877F2] hover:bg-[#1877F2] hover:text-white transition border border-blue-100 shadow-2xs group"
                 >
-                  <FaArrowRight className="w-3.5 h-3.5" />
-                </button>
+                  <FaFacebook className="w-4 h-4 shrink-0" />
+                  <span className="truncate">ফেসবুক</span>
+                </a>
+                <a
+                  href="https://youtube.com/@shikkhanova"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 p-2.5 rounded-xl bg-red-50 text-[#FF0000] hover:bg-[#FF0000] hover:text-white transition border border-red-100 shadow-2xs group"
+                >
+                  <FaYoutube className="w-4 h-4 shrink-0" />
+                  <span className="truncate">ইউটিউব</span>
+                </a>
+                <a
+                  href="https://wa.me/8801712592519"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 p-2.5 rounded-xl bg-emerald-50 text-emerald-600 hover:bg-[#25D366] hover:text-white transition border border-emerald-100 shadow-2xs group"
+                >
+                  <FaWhatsapp className="w-4 h-4 shrink-0" />
+                  <span className="truncate">হোয়াটসঅ্যাপ</span>
+                </a>
+                <a
+                  href="tel:01712592519"
+                  onClick={() => {
+                    navigator.clipboard?.writeText("01712592519");
+                    toast.success("হেল্পলাইন নম্বর (01712592519) কপি হয়েছে!");
+                  }}
+                  className="flex items-center gap-2 p-2.5 rounded-xl bg-rose-50 text-[#C8102E] hover:bg-[#0d6efd] hover:text-white transition border border-rose-100 shadow-2xs cursor-pointer group"
+                >
+                  <FaPhone className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">হেল্পলাইন</span>
+                </a>
+                <a
+                  href="https://www.instagram.com/shikkhanova?exln=ZzV0dGhqcXB5Z2k0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 p-2.5 rounded-xl bg-pink-50 text-[#E4405F] hover:bg-gradient-to-tr hover:from-amber-500 hover:via-rose-500 hover:to-purple-600 hover:text-white transition border border-pink-100 shadow-2xs group"
+                >
+                  <FaInstagram className="w-4 h-4 shrink-0" />
+                  <span className="truncate">ইনস্টাগ্রাম</span>
+                </a>
+                <a
+                  href="https://vm.tiktok.com/ZS9f9Ak2Boe4a-bEHFm/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-100 text-slate-800 hover:bg-black hover:text-white transition border border-slate-200 shadow-2xs group"
+                >
+                  <FaTiktok className="w-4 h-4 shrink-0" />
+                  <span className="truncate">টিকটক</span>
+                </a>
               </div>
-
-              {subscribed && (
-                <div className="flex items-center gap-1.5 text-xs text-emerald-700 font-bold animate-in fade-in">
-                  <FaCircleCheck className="w-3.5 h-3.5" />
-                  <span>ধন্যবাদ! আমরা আপনাকে দ্রুত আপডেট পাঠাব।</span>
-                </div>
-              )}
-            </form>
+            </div>
           </div>
         </div>
 
         {/* Bottom Copyright & Slogan Bar */}
-        <div className="pt-8 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-600">
+        <div className="pt-8 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm sm:text-base text-slate-600">
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
             <div>
               © {new Date().getFullYear()}{" "}
@@ -445,7 +404,7 @@ export default function Footer() {
               </strong>{" "}
               একাডেমি — সর্বস্বত্ব সংরক্ষিত।
             </div>
-            <div className="flex items-center gap-2.5 text-[11px] text-slate-600">
+            <div className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-600">
               <Link
                 href="/privacy-policy"
                 aria-label="প্রাইভেসি পলিসি পেইজ"
@@ -464,7 +423,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 text-xs text-slate-500">
+          <div className="flex items-center gap-1.5 text-xs sm:text-sm text-slate-500">
             <span>Develop By</span>
             <a
               href="https://merxodevsolutions.pro.bd/"

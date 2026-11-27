@@ -30,7 +30,10 @@ import {
   getStoredQuizCovers,
   saveStoredQuizCovers,
 } from "@/lib/defaultQuizData";
-import { generateSubjectAliases, resolveSubjectCover } from "@/lib/subjectCoverResolver";
+import {
+  generateSubjectAliases,
+  resolveSubjectCover,
+} from "@/lib/subjectCoverResolver";
 import {
   FaAward,
   FaCircleCheck,
@@ -174,7 +177,10 @@ function optimizeCoverUrl(url: string, width = 360): string {
   if (url.includes("cloudinary.com") && url.includes("/upload/")) {
     const parts = url.split("/upload/");
     const base = parts[0] + "/upload/";
-    const after = parts[1].replace(/^(?:f_auto,q_auto(?:[:a-z]+)?,w_\d+,c_[a-z]+\/)+/, "");
+    const after = parts[1].replace(
+      /^(?:f_auto,q_auto(?:[:a-z]+)?,w_\d+,c_[a-z]+\/)+/,
+      "",
+    );
     return `${base}f_auto,q_auto:eco,w_${width},c_limit/${after}`;
   }
   return url;
@@ -253,8 +259,7 @@ export default function QuizPage() {
 
   const requireLoginForQuiz = (customMsg?: string, targetUrl?: string) => {
     toast.error(
-      customMsg ||
-        "পেমেন্ট করতে অনুগ্রহ করে আগে আপনার অ্যাকাউন্টে লগইন করুন!",
+      customMsg || "পেমেন্ট করতে অনুগ্রহ করে আগে আপনার অ্যাকাউন্টে লগইন করুন!",
     );
     const dest = targetUrl || "/quiz";
     router.push(`/login?callbackUrl=${encodeURIComponent(dest)}`);
@@ -551,8 +556,11 @@ export default function QuizPage() {
         .catch(() => ({ subjects: [] })),
     ])
       .then(([coversData, subjectsData]) => {
-        const baseCovers = coversData?.covers || getStoredQuizCovers() || DEFAULT_QUIZ_COVERS;
-        const mergedSubjects: Record<string, string> = { ...(baseCovers.subjects || {}) };
+        const baseCovers =
+          coversData?.covers || getStoredQuizCovers() || DEFAULT_QUIZ_COVERS;
+        const mergedSubjects: Record<string, string> = {
+          ...(baseCovers.subjects || {}),
+        };
 
         if (subjectsData?.subjects && Array.isArray(subjectsData.subjects)) {
           subjectsData.subjects.forEach((s: any) => {
@@ -562,8 +570,13 @@ export default function QuizPage() {
               // 1. Strict Index by Subject Code (Bengali & English digits)
               if (s.subjectCode) {
                 const rawCode = String(s.subjectCode).trim();
-                const bnCode = rawCode.replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
-                const enCode = rawCode.replace(/[০-৯]/g, (d) => String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
+                const bnCode = rawCode.replace(
+                  /\d/g,
+                  (d) => "০১২৩৪৫৬৭৮৯"[Number(d)],
+                );
+                const enCode = rawCode.replace(/[০-৯]/g, (d) =>
+                  String("০১২৩৪৫৬৭৮৯".indexOf(d)),
+                );
                 mergedSubjects[`${classPrefix}code_${rawCode}`] = s.coverImage;
                 mergedSubjects[`${classPrefix}code_${bnCode}`] = s.coverImage;
                 mergedSubjects[`${classPrefix}code_${enCode}`] = s.coverImage;
@@ -573,14 +586,22 @@ export default function QuizPage() {
               }
 
               // 2. Strict Index by Subject Name & Canonical Aliases
-              const allAliases = generateSubjectAliases(s.classGrade, s.subjectName, s.bookTitle);
+              const allAliases = generateSubjectAliases(
+                s.classGrade,
+                s.subjectName,
+                s.bookTitle,
+              );
               allAliases.forEach((aliasKey) => {
-                const scopedKey = aliasKey.startsWith(classPrefix) ? aliasKey : `${classPrefix}${aliasKey}`;
+                const scopedKey = aliasKey.startsWith(classPrefix)
+                  ? aliasKey
+                  : `${classPrefix}${aliasKey}`;
                 mergedSubjects[scopedKey] = s.coverImage;
               });
 
               mergedSubjects[`${classPrefix}${s.subjectName}`] = s.coverImage;
-              mergedSubjects[`${classPrefix}${s.subjectName.split(' (')[0].trim()}`] = s.coverImage;
+              mergedSubjects[
+                `${classPrefix}${s.subjectName.split(" (")[0].trim()}`
+              ] = s.coverImage;
             }
           });
         }
@@ -843,13 +864,13 @@ export default function QuizPage() {
   // Start or open Paid Test — Strictly Requires Login & Purchase Verification
   const handleOpenPaidClassTest = (classGrade: number) => {
     const payUrl = `/payment?scope=single_class&class=${classGrade}&packageName=${encodeURIComponent(
-      `${toBengaliClass(classGrade)} শ্রেণির প্রিমিয়াম মডেল টেস্ট`
+      `${toBengaliClass(classGrade)} শ্রেণির প্রিমিয়াম মডেল টেস্ট`,
     )}&amount=${quizPrices.classPrices[classGrade] || 50}&returnUrl=/quiz`;
 
     if (!session?.user) {
       requireLoginForQuiz(
         "পেমেন্ট সম্পন্ন করতে অনুগ্রহ করে আগে আপনার অ্যাকাউন্টে লগইন করুন!",
-        payUrl
+        payUrl,
       );
       return;
     }
@@ -1485,8 +1506,8 @@ export default function QuizPage() {
                       isSelected
                         ? "bg-white/20 text-white"
                         : tab.badge === "SSC"
-                        ? "bg-amber-100 text-amber-800 border border-amber-200"
-                        : "bg-red-100 text-[#C8102E] border border-red-200"
+                          ? "bg-amber-100 text-amber-800 border border-amber-200"
+                          : "bg-red-100 text-[#C8102E] border border-red-200"
                     }`}
                   >
                     {tab.badge}
@@ -1968,8 +1989,8 @@ export default function QuizPage() {
                 ? selectedClass === 9 || selectedClass === 10
                   ? "৯ম-১০ম (SSC) শ্রেণির বিষয় নির্বাচন করুন"
                   : selectedClass === 11 || selectedClass === 12
-                  ? "একাদশ-দ্বাদশ (HSC) শ্রেণির বিষয় নির্বাচন করুন"
-                  : `${toBengaliClass(selectedClass)} শ্রেণির বিষয় নির্বাচন করুন`
+                    ? "একাদশ-দ্বাদশ (HSC) শ্রেণির বিষয় নির্বাচন করুন"
+                    : `${toBengaliClass(selectedClass)} শ্রেণির বিষয় নির্বাচন করুন`
                 : "বিষয়ভিত্তিক মডেল টেস্ট"}
             </h2>
             <p className="text-xs text-slate-500 font-medium">
@@ -1998,7 +2019,8 @@ export default function QuizPage() {
                 {tab.badge && (
                   <span
                     className={`text-[9px] font-extrabold px-1 rounded ${
-                      selectedClass !== null && tab.grades.includes(selectedClass)
+                      selectedClass !== null &&
+                      tab.grades.includes(selectedClass)
                         ? "bg-white/20 text-white"
                         : "bg-slate-200 text-slate-700"
                     }`}
@@ -2116,7 +2138,13 @@ export default function QuizPage() {
                     <div className="absolute inset-y-0 right-0 w-[1.5px] bg-white/40 z-10 pointer-events-none" />
 
                     <SubjectCoverCard
-                      cover={resolveSubjectCover(quizCovers.subjects, selectedClass, sub.name, undefined, (sub as any).code)}
+                      cover={resolveSubjectCover(
+                        quizCovers.subjects,
+                        selectedClass,
+                        sub.name,
+                        undefined,
+                        (sub as any).code,
+                      )}
                       subjectName={sub.name}
                       icon={sub.icon}
                     />
@@ -2145,7 +2173,7 @@ export default function QuizPage() {
                       >
                         {sub.name}
                       </h4>
-                      <div className="shrink-0 px-2 sm:px-2.5 py-1.5 rounded-lg bg-[#C8102E] group-hover:bg-[#9B0017] text-white font-bold text-[10px] sm:text-[11px] transition-colors flex items-center gap-1 shadow-xs">
+                      <div className="shrink-0 px-2 sm:px-2.5 py-1.5 rounded-lg bg-[#0d6efd] group-hover:bg-[#9B0017] text-white font-bold text-[10px] sm:text-[11px] transition-colors flex items-center gap-1 shadow-xs">
                         <span>টেস্টসমূহ দেখুন</span>
                         <FaArrowRight className="w-2.5 h-2.5 shrink-0" />
                       </div>
@@ -2251,15 +2279,17 @@ export default function QuizPage() {
                         pkg.unlockScope === "all_classes" ||
                         pkg.title.toLowerCase().includes("vip");
 
-                      const isAllUnlocked = hasVipAll || unlockedClasses.length >= 6;
+                      const isAllUnlocked =
+                        hasVipAll || unlockedClasses.length >= 6;
                       const isClassUnlocked =
                         hasVipAll ||
                         (pkg.unlockScope === "single_class" &&
                           selectedClass &&
                           unlockedClasses.includes(selectedClass));
 
-                      const isPackageUnlocked =
-                        isVipPkg ? hasVipAll : (isAllUnlocked || isClassUnlocked);
+                      const isPackageUnlocked = isVipPkg
+                        ? hasVipAll
+                        : isAllUnlocked || isClassUnlocked;
 
                       const isPending = userPurchases.some(
                         (p) =>
@@ -2286,7 +2316,7 @@ export default function QuizPage() {
                             onClick={() => {
                               const targetCls = selectedClass || 6;
                               const payUrl = `/payment?scope=${pkg.unlockScope}&packageName=${encodeURIComponent(
-                                pkg.title
+                                pkg.title,
                               )}&amount=${pkg.price}&class=${targetCls}&returnUrl=/quiz`;
                               router.push(payUrl);
                             }}
@@ -2304,13 +2334,13 @@ export default function QuizPage() {
                           onClick={() => {
                             const targetCls = selectedClass || 6;
                             const payUrl = `/payment?scope=${pkg.unlockScope}&packageName=${encodeURIComponent(
-                              pkg.title
+                              pkg.title,
                             )}&amount=${pkg.price}&class=${targetCls}&returnUrl=/quiz`;
 
                             if (!session?.user) {
                               requireLoginForQuiz(
                                 "প্যাকেজ কিনতে অনুগ্রহ করে আগে আপনার অ্যাকাউন্টে লগইন করুন!",
-                                payUrl
+                                payUrl,
                               );
                               return;
                             }

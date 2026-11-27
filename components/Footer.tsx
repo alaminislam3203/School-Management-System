@@ -86,7 +86,7 @@ export default function Footer() {
                     কার্যক্রম ও সময়সূচী:
                   </div>
                   <span className="text-slate-600 leading-snug">
-                    শনিবার – বৃহস্পতিবার: সকাল ৮:০০ – রাত ৮:০০
+                    শনিবার – বৃহস্পতিবার: সকাল ৮:০০ – রাত ১০:০০
                   </span>
                 </div>
               </div>

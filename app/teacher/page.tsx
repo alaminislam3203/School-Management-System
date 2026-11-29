@@ -22,7 +22,7 @@ import {
   FaAward,
 } from "react-icons/fa6";
 import InstitutionOnboardingModal from "@/components/teacher/InstitutionOnboardingModal";
-import { TeacherInstitution, getRemainingTrialDays } from "@/lib/teacherStorage";
+import { TeacherInstitution, getRemainingTrialDays } from "@/lib/teacherTypes";
 
 export default function TeacherDashboardPage() {
   const { data: session } = useSession();

@@ -3,17 +3,16 @@
 import React, { useState } from "react";
 import {
   FaSchool,
-  FaMapMarkerAlt,
-  FaPhoneAlt,
+  FaLocationDot,
+  FaPhone,
   FaXmark,
   FaArrowRight,
   FaArrowLeft,
   FaCheck,
-  FaSparkles,
   FaBuildingColumns,
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
-import { TeacherInstitution } from "@/lib/teacherStorage";
+import { TeacherInstitution } from "@/lib/teacherTypes";
 
 interface InstitutionOnboardingModalProps {
   isOpen: boolean;
@@ -195,7 +194,7 @@ export default function InstitutionOnboardingModal({
                 {step > 2 ? (
                   <FaCheck className="w-4 h-4" />
                 ) : (
-                  <FaMapMarkerAlt className="w-4 h-4" />
+                  <FaLocationDot className="w-4 h-4" />
                 )}
               </div>
               <span
@@ -223,7 +222,7 @@ export default function InstitutionOnboardingModal({
                     : "bg-slate-100 text-slate-400 border border-slate-200"
                 }`}
               >
-                <FaPhoneAlt className="w-3.5 h-3.5" />
+                <FaPhone className="w-3.5 h-3.5" />
               </div>
               <span
                 className={`text-[11px] font-bold mt-1.5 ${

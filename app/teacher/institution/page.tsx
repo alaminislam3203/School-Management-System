@@ -5,13 +5,13 @@ import Link from "next/link";
 import {
   FaBuildingColumns,
   FaCheck,
-  FaMapMarkerAlt,
+  FaLocationDot,
   FaPhone,
   FaSchool,
-  FaSave,
+  FaFloppyDisk,
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
-import { TeacherInstitution } from "@/lib/teacherStorage";
+import { TeacherInstitution } from "@/lib/teacherTypes";
 
 const DIVISIONS = [
   "ঢাকা",
@@ -251,7 +251,7 @@ export default function TeacherInstitutionPage() {
             disabled={saving}
             className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-xl font-black text-xs sm:text-sm flex items-center gap-2 transition-colors shadow-md cursor-pointer"
           >
-            <FaSave className="w-3.5 h-3.5" />
+            <FaFloppyDisk className="w-3.5 h-3.5" />
             <span>{saving ? "আপডেট হচ্ছে..." : "তথ্য সংরক্ষণ করুন"}</span>
           </button>
         </div>

@@ -20,7 +20,7 @@ import {
   OMR_THEME_COLORS,
   DEFAULT_OMR_SETTINGS,
   OmrSettings,
-} from "@/lib/teacherStorage";
+} from "@/lib/teacherTypes";
 
 const BANGLA_NUMS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
 function toBnNum(num: number): string {

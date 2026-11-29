@@ -15,7 +15,7 @@ import {
   FaLockOpen,
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
-import { TeacherInstitution, getRemainingTrialDays } from "@/lib/teacherStorage";
+import { TeacherInstitution, getRemainingTrialDays } from "@/lib/teacherTypes";
 
 export default function TeacherSubscriptionPage() {
   const [institution, setInstitution] = useState<TeacherInstitution | null>(null);

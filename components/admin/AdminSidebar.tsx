@@ -132,7 +132,6 @@ export default function AdminSidebar({
       label: "কোর্স ও অনলাইন ব্যাচ",
       shortLabel: "কোর্সসমূহ",
       icon: FaGraduationCap,
-      badge: "নতুন",
     },
     {
       id: "attendance",

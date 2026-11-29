@@ -61,15 +61,17 @@ export async function POST(req: Request) {
     const numClass = classGrade ? parseInt(classGrade.toString()) : 7;
     const numRoll = rollNumber ? parseInt(rollNumber.toString()) : 1;
 
+    const userRole = (body.role === 'TEACHER' || body.role === 'teacher') ? Role.TEACHER : Role.STUDENT;
+
     const newUser = await prisma.user.create({
       data: {
         name,
         email: cleanEmail,
         password: hashedPassword,
         phone: phone || null,
-        role: Role.STUDENT,
-        classGrade: numClass,
-        rollNumber: numRoll,
+        role: userRole,
+        classGrade: userRole === Role.TEACHER ? null : numClass,
+        rollNumber: userRole === Role.TEACHER ? null : numRoll,
       },
     });
 

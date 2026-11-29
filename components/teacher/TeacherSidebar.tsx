@@ -153,17 +153,28 @@ export default function TeacherSidebar({ institutionName }: TeacherSidebarProps)
 
   const sidebarContent = (
     <div className="flex flex-col h-full bg-[#051e36] text-white select-none font-sans">
-      {/* Brand Header */}
-      <div className="p-4 sm:p-5 border-b border-[#0b2b4c] flex items-center justify-between">
-        <Link href="/teacher" className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#C8102E] to-rose-500 flex items-center justify-center text-white font-black text-sm shadow-md">
-            SN
+      {/* Brand Header matching Admin Sidebar Logo Style */}
+      <div className="p-3.5 sm:p-4 border-b border-[#0b2b4c] flex items-center justify-between">
+        <Link
+          href="/teacher"
+          onClick={() => setMobileOpen(false)}
+          className="flex items-center gap-2.5 no-underline min-w-0 flex-1 overflow-hidden"
+          title="শিক্ষা নোভা শিক্ষক প্যানেল"
+        >
+          {/* icon.png Brand Icon in white rounded box */}
+          <div className="w-8 h-8 rounded-lg bg-white border border-slate-200/90 shadow-2xs flex items-center justify-center shrink-0 overflow-hidden p-1">
+            <img
+              src="/icon.png"
+              alt="শিক্ষা নোভা"
+              className="w-full h-full object-contain"
+            />
           </div>
-          <div>
-            <h1 className="font-black text-sm tracking-wide text-white leading-tight">
-              Shikkha Nova
-            </h1>
-            <span className="text-[10px] font-bold text-emerald-400">
+
+          <div className="flex flex-col min-w-0">
+            <span className="text-[13.5px] font-black text-white tracking-tight leading-tight truncate">
+              শিক্ষা নোভা
+            </span>
+            <span className="text-[9.5px] font-bold text-emerald-400 tracking-wider uppercase leading-none mt-0.5">
               শিক্ষক প্যানেল
             </span>
           </div>
@@ -172,6 +183,7 @@ export default function TeacherSidebar({ institutionName }: TeacherSidebarProps)
           <button
             onClick={() => setMobileOpen(false)}
             className="text-slate-400 hover:text-white p-1 rounded-lg"
+            title="মেন্যু বন্ধ করুন"
           >
             <FaXmark className="w-5 h-5" />
           </button>

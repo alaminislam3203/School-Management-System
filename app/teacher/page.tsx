@@ -114,7 +114,7 @@ export default function TeacherDashboardPage() {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8 justify-items-center">
           {/* Circle 1: প্রশ্ন তৈরি */}
           <Link
-            href="/teacher/questions"
+            href="/teacher/new-question"
             className="flex flex-col items-center group cursor-pointer text-center"
           >
             <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-slate-50 border-2 border-emerald-500/40 group-hover:border-emerald-600 shadow-2xs flex items-center justify-center transition-all group-hover:scale-105 group-hover:shadow-md mb-2 relative">

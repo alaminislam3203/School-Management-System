@@ -47,7 +47,7 @@ export default function TeacherSidebar({ institutionName }: TeacherSidebarProps)
         },
         {
           name: "১ ক্লিকে প্রশ্ন তৈরী",
-          href: "/teacher/questions",
+          href: "/teacher/new-question",
           icon: FaPlus,
         },
         {

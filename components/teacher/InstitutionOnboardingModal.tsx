@@ -10,6 +10,7 @@ import {
   FaArrowLeft,
   FaCheck,
   FaBuildingColumns,
+  FaBookmark,
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
 import { TeacherInstitution } from "@/lib/teacherTypes";
@@ -104,7 +105,7 @@ export default function InstitutionOnboardingModal({
         throw new Error(data.error || "প্রতিষ্ঠান সংরক্ষণ করা সম্ভব হয়নি");
       }
 
-      toast.success("প্রতিষ্ঠান তথ্য সফলভাবে যুক্ত হয়েছে! ৩ মাসের ফ্রি ট্রায়াল সক্রিয় হয়েছে।");
+      toast.success("প্রতিষ্ঠান রেজিস্ট্রেশন সফল হয়েছে! ৩ মাসের ফ্রি ট্রায়াল সক্রিয় হয়েছে।");
       onComplete(data.institution);
       onClose();
     } catch (err: any) {
@@ -117,56 +118,53 @@ export default function InstitutionOnboardingModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
-      <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200 animate-scaleUp">
-        {/* Top Header Banner matching the screenshot */}
-        <div className="bg-[#1e293b] text-white px-5 py-3.5 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <FaBuildingColumns className="text-emerald-400 w-4 h-4" />
-            <h3 className="font-bold text-sm sm:text-base tracking-wide">
-              এক ধাপ বাকি, প্রতিষ্ঠান রেজিস্ট্রেশন করুন
-            </h3>
-          </div>
+      <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200 animate-scaleUp">
+        {/* Top Header Banner matching Screenshot 4 */}
+        <div className="bg-[#243347] text-white px-5 py-3 flex items-center justify-between">
+          <h3 className="font-bold text-sm tracking-wide">
+            এক ধাপ বাকি, প্রতিষ্ঠান রেজিস্ট্রেশন করুন
+          </h3>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors"
+            className="w-7 h-7 rounded-md bg-white text-slate-800 hover:bg-slate-200 flex items-center justify-center transition-colors shadow-2xs"
           >
-            <FaXmark className="w-5 h-5" />
+            <FaXmark className="w-4 h-4" />
           </button>
         </div>
 
         {/* Modal Body */}
-        <div className="p-6 sm:p-7">
-          <div className="text-center mb-6">
-            <h2 className="text-xl sm:text-2xl font-black text-slate-800">
+        <div className="p-6">
+          <div className="text-center mb-5">
+            <h2 className="text-xl font-black text-slate-800">
               প্রতিষ্ঠান যুক্ত করুন
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1 font-medium">
+            <p className="text-xs text-slate-400 mt-0.5 font-medium">
               মাত্র ৩টি ছোট ধাপ
             </p>
           </div>
 
-          {/* Stepper Wizard matching the screenshot */}
-          <div className="flex items-center justify-center gap-3 sm:gap-4 mb-7 select-none">
+          {/* Stepper Wizard matching Screenshot 4 */}
+          <div className="flex items-center justify-center gap-3 mb-6 select-none">
             {/* Step 1 */}
             <div className="flex flex-col items-center">
               <div
-                className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
+                className={`w-9 h-9 rounded-full flex items-center justify-center transition-all ${
                   step === 1
-                    ? "bg-emerald-600 text-white ring-4 ring-emerald-100 shadow-md"
+                    ? "border-2 border-slate-700 bg-white text-slate-800 shadow-xs"
                     : step > 1
-                    ? "bg-emerald-500 text-white"
-                    : "bg-slate-100 text-slate-400 border border-slate-200"
+                    ? "bg-emerald-600 text-white"
+                    : "border border-slate-300 text-slate-400"
                 }`}
               >
                 {step > 1 ? (
-                  <FaCheck className="w-4 h-4" />
+                  <FaCheck className="w-3.5 h-3.5" />
                 ) : (
-                  <FaSchool className="w-4 h-4" />
+                  <FaBookmark className="w-3.5 h-3.5 text-slate-700" />
                 )}
               </div>
               <span
-                className={`text-[11px] font-bold mt-1.5 ${
-                  step === 1 ? "text-emerald-700" : "text-slate-500"
+                className={`text-[11px] font-bold mt-1 ${
+                  step === 1 ? "text-slate-800" : "text-slate-400"
                 }`}
               >
                 প্রতিষ্ঠান
@@ -175,31 +173,31 @@ export default function InstitutionOnboardingModal({
 
             {/* Connecting line */}
             <div
-              className={`w-10 sm:w-14 h-0.5 mb-5 transition-colors ${
-                step >= 2 ? "bg-emerald-500" : "bg-slate-200"
+              className={`w-12 h-0.5 mb-4 border-t-2 border-dotted transition-colors ${
+                step >= 2 ? "border-emerald-500" : "border-slate-300"
               }`}
             />
 
             {/* Step 2 */}
             <div className="flex flex-col items-center">
               <div
-                className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
+                className={`w-9 h-9 rounded-full flex items-center justify-center transition-all ${
                   step === 2
-                    ? "bg-emerald-600 text-white ring-4 ring-emerald-100 shadow-md"
+                    ? "border-2 border-slate-700 bg-white text-slate-800 shadow-xs"
                     : step > 2
-                    ? "bg-emerald-500 text-white"
-                    : "bg-slate-100 text-slate-400 border border-slate-200"
+                    ? "bg-emerald-600 text-white"
+                    : "border border-slate-300 text-slate-400"
                 }`}
               >
                 {step > 2 ? (
-                  <FaCheck className="w-4 h-4" />
+                  <FaCheck className="w-3.5 h-3.5" />
                 ) : (
-                  <FaLocationDot className="w-4 h-4" />
+                  <FaLocationDot className="w-3.5 h-3.5" />
                 )}
               </div>
               <span
-                className={`text-[11px] font-bold mt-1.5 ${
-                  step === 2 ? "text-emerald-700" : "text-slate-500"
+                className={`text-[11px] font-bold mt-1 ${
+                  step === 2 ? "text-slate-800" : "text-slate-400"
                 }`}
               >
                 ঠিকানা
@@ -208,25 +206,25 @@ export default function InstitutionOnboardingModal({
 
             {/* Connecting line */}
             <div
-              className={`w-10 sm:w-14 h-0.5 mb-5 transition-colors ${
-                step >= 3 ? "bg-emerald-500" : "bg-slate-200"
+              className={`w-12 h-0.5 mb-4 border-t-2 border-dotted transition-colors ${
+                step >= 3 ? "border-emerald-500" : "border-slate-300"
               }`}
             />
 
             {/* Step 3 */}
             <div className="flex flex-col items-center">
               <div
-                className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
+                className={`w-9 h-9 rounded-full flex items-center justify-center transition-all ${
                   step === 3
-                    ? "bg-emerald-600 text-white ring-4 ring-emerald-100 shadow-md"
-                    : "bg-slate-100 text-slate-400 border border-slate-200"
+                    ? "border-2 border-slate-700 bg-white text-slate-800 shadow-xs"
+                    : "border border-slate-300 text-slate-400"
                 }`}
               >
-                <FaPhone className="w-3.5 h-3.5" />
+                <FaPhone className="w-3 h-3" />
               </div>
               <span
-                className={`text-[11px] font-bold mt-1.5 ${
-                  step === 3 ? "text-emerald-700" : "text-slate-500"
+                className={`text-[11px] font-bold mt-1 ${
+                  step === 3 ? "text-slate-800" : "text-slate-400"
                 }`}
               >
                 যোগাযোগ
@@ -234,12 +232,12 @@ export default function InstitutionOnboardingModal({
             </div>
           </div>
 
-          {/* Step 1: Institution Details */}
+          {/* Step 1: Institution Details matching Screenshot 4 */}
           {step === 1 && (
             <form onSubmit={handleNextStep1} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                  প্রতিষ্ঠানের নাম <span className="text-red-500">*</span>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  প্রতিষ্ঠানের নাম
                 </label>
                 <input
                   type="text"
@@ -247,16 +245,16 @@ export default function InstitutionOnboardingModal({
                   value={institutionName}
                   onChange={(e) => setInstitutionName(e.target.value)}
                   placeholder="যেমন: আদর্শ উচ্চ বিদ্যালয়"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 text-sm font-medium transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-hidden focus:border-emerald-600"
                 />
               </div>
 
               <div>
-                <div className="flex items-center justify-between mb-1.5">
+                <div className="flex items-center justify-between mb-1">
                   <label className="block text-xs font-bold text-slate-700">
                     English Name
                   </label>
-                  <span className="text-[10px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded font-bold">
+                  <span className="text-[10px] text-slate-400 font-medium">
                     Optional
                   </span>
                 </div>
@@ -265,28 +263,29 @@ export default function InstitutionOnboardingModal({
                   value={institutionEnglishName}
                   onChange={(e) => setInstitutionEnglishName(e.target.value)}
                   placeholder="e.g. Adarsha High School"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 text-sm font-medium transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-hidden focus:border-emerald-600"
                 />
                 <p className="text-[11px] text-slate-400 mt-1">
                   English প্রশ্নপত্র তৈরি করলে English নাম দিন। অন্যথায় প্রয়োজন নেই।
                 </p>
               </div>
 
-              {/* Informative Note Box matching screenshot */}
-              <div className="bg-amber-50/80 border border-amber-200/70 rounded-xl p-3 flex items-start gap-2.5">
+              {/* Informative Note Box matching Screenshot 4 */}
+              <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex items-center gap-2">
                 <span className="text-amber-500 text-base leading-none">✨</span>
-                <p className="text-xs text-amber-800 font-semibold leading-relaxed">
-                  প্রতিষ্ঠানের নাম প্রশ্নপত্র ও ওএমআর (OMR) শিটে স্বয়ংক্রিয়ভাবে ব্যবহার করা যাবে।
+                <p className="text-xs text-slate-600 font-medium">
+                  প্রতিষ্ঠানের নাম প্রশ্নপত্রে স্বয়ংক্রিয়ভাবে ব্যবহার করা যাবে।
                 </p>
               </div>
 
+              {/* Action Button: Green "পরবর্তী >" matching Screenshot 4 */}
               <div className="pt-2 flex justify-end">
                 <button
                   type="submit"
-                  className="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-xs"
+                  className="px-6 py-2 bg-[#10b981] hover:bg-[#059669] text-white rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors shadow-xs"
                 >
                   <span>পরবর্তী</span>
-                  <FaArrowRight className="w-3.5 h-3.5" />
+                  <span>&gt;</span>
                 </button>
               </div>
             </form>
@@ -297,13 +296,13 @@ export default function InstitutionOnboardingModal({
             <form onSubmit={handleNextStep2} className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
                     বিভাগ
                   </label>
                   <select
                     value={division}
                     onChange={(e) => setDivision(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-medium bg-white focus:outline-hidden focus:border-emerald-600"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white focus:outline-hidden focus:border-emerald-600"
                   >
                     {DIVISIONS.map((d) => (
                       <option key={d} value={d}>
@@ -313,8 +312,8 @@ export default function InstitutionOnboardingModal({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    জেলা <span className="text-red-500">*</span>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    জেলা
                   </label>
                   <input
                     type="text"
@@ -322,13 +321,13 @@ export default function InstitutionOnboardingModal({
                     value={district}
                     onChange={(e) => setDistrict(e.target.value)}
                     placeholder="যেমন: ঢাকা"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-hidden focus:border-emerald-600"
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-hidden focus:border-emerald-600"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 mb-1">
                   উপজেলা / থানা
                 </label>
                 <input
@@ -336,20 +335,20 @@ export default function InstitutionOnboardingModal({
                   value={upazila}
                   onChange={(e) => setUpazila(e.target.value)}
                   placeholder="যেমন: ধানমন্ডি"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-hidden focus:border-emerald-600"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-hidden focus:border-emerald-600"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 mb-1">
                   বিস্তারিত ঠিকানা
                 </label>
                 <textarea
                   rows={2}
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
-                  placeholder="যেমন: বাড়ি নং ১২, রোড নং ৫, ধানমন্ডি, ঢাকা"
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-medium focus:outline-hidden focus:border-emerald-600"
+                  placeholder="যেমন: বাড়ি নং ১২, রোড নং ৫, ধানমন্ডি"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-medium focus:outline-hidden focus:border-emerald-600"
                 />
               </div>
 
@@ -357,17 +356,17 @@ export default function InstitutionOnboardingModal({
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold text-sm flex items-center gap-1.5 transition-colors"
+                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-bold text-xs flex items-center gap-1 transition-colors"
                 >
                   <FaArrowLeft className="w-3 h-3" />
                   <span>পূর্ববর্তী</span>
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-sm flex items-center gap-2 transition-colors shadow-xs"
+                  className="px-6 py-2 bg-[#10b981] hover:bg-[#059669] text-white rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors shadow-xs"
                 >
                   <span>পরবর্তী</span>
-                  <FaArrowRight className="w-3.5 h-3.5" />
+                  <span>&gt;</span>
                 </button>
               </div>
             </form>
@@ -377,7 +376,7 @@ export default function InstitutionOnboardingModal({
           {step === 3 && (
             <form onSubmit={handleFinalSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 mb-1">
                   অফিসিয়াল ফোন নম্বর
                 </label>
                 <input
@@ -385,43 +384,37 @@ export default function InstitutionOnboardingModal({
                   value={officialPhone}
                   onChange={(e) => setOfficialPhone(e.target.value)}
                   placeholder="017xxxxxxxx"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-hidden focus:border-emerald-600"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-medium focus:outline-hidden focus:border-emerald-600"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                  হেল্পলাইন / বিকল্প নম্বর (ঐচ্ছিক)
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  হেল্পলাইন / ইমেইল (ঐচ্ছিক)
                 </label>
                 <input
                   type="text"
                   value={helpline}
                   onChange={(e) => setHelpline(e.target.value)}
                   placeholder="হেল্পলাইন বা ইমেইল"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-hidden focus:border-emerald-600"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-medium focus:outline-hidden focus:border-emerald-600"
                 />
               </div>
 
-              {/* Free Trial Banner */}
-              <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 font-black text-sm">
+              <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 font-black text-xs">
                   ৩
                 </div>
-                <div>
-                  <h4 className="text-xs font-black text-emerald-900">
-                    ৩ মাস সম্পূর্ণ ফ্রি ট্রায়াল!
-                  </h4>
-                  <p className="text-[11px] text-emerald-700 font-medium">
-                    প্রতিষ্ঠান যুক্ত করার সাথে সাথে সব প্রিমিয়াম ফিচার ৩ মাসের জন্য সক্রিয় হবে।
-                  </p>
-                </div>
+                <p className="text-xs text-emerald-800 font-bold">
+                  ৩ মাস সম্পূর্ণ ফ্রি ট্রায়াল সক্রিয় হবে!
+                </p>
               </div>
 
               <div className="pt-2 flex items-center justify-between gap-3">
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold text-sm flex items-center gap-1.5 transition-colors"
+                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-bold text-xs flex items-center gap-1 transition-colors"
                 >
                   <FaArrowLeft className="w-3 h-3" />
                   <span>পূর্ববর্তী</span>
@@ -429,14 +422,14 @@ export default function InstitutionOnboardingModal({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="px-7 py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-xl font-black text-sm flex items-center gap-2 transition-colors shadow-md"
+                  className="px-6 py-2 bg-[#10b981] hover:bg-[#059669] disabled:opacity-50 text-white rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors shadow-xs"
                 >
                   {loading ? (
                     <span>সংরক্ষণ হচ্ছে...</span>
                   ) : (
                     <>
                       <span>সম্পন্ন করুন</span>
-                      <FaCheck className="w-3.5 h-3.5" />
+                      <FaCheck className="w-3 h-3" />
                     </>
                   )}
                 </button>

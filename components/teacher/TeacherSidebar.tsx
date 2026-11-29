@@ -5,18 +5,17 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   FaTableCellsLarge,
-  FaSquarePlus,
+  FaPlus,
   FaTv,
   FaVideo,
   FaLayerGroup,
   FaDatabase,
-  FaListCheck,
+  FaListUl,
   FaPenToSquare,
   FaUserGroup,
   FaBuildingColumns,
   FaCalendarDays,
   FaCirclePlay,
-  FaListUl,
   FaKey,
   FaSquareCheck,
   FaAddressBook,
@@ -49,7 +48,7 @@ export default function TeacherSidebar({ institutionName }: TeacherSidebarProps)
         {
           name: "১ ক্লিকে প্রশ্ন তৈরী",
           href: "/teacher/questions",
-          icon: FaSquarePlus,
+          icon: FaPlus,
         },
         {
           name: "স্মার্টবোর্ড",
@@ -75,12 +74,13 @@ export default function TeacherSidebar({ institutionName }: TeacherSidebarProps)
           name: "পার্সোনাল ডেটাবেজ",
           href: "/teacher/personal-database",
           icon: FaDatabase,
+          isSpecialGreen: true,
           badge: "NEW",
         },
         {
           name: "আমার তৈরী প্রশ্ন",
           href: "/teacher/my-questions",
-          icon: FaListCheck,
+          icon: FaListUl,
         },
         {
           name: "অনলাইন পরীক্ষা",
@@ -152,18 +152,18 @@ export default function TeacherSidebar({ institutionName }: TeacherSidebarProps)
   ];
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-[#0a192f] text-slate-200 select-none">
+    <div className="flex flex-col h-full bg-[#051e36] text-white select-none font-sans">
       {/* Brand Header */}
-      <div className="p-4 sm:p-5 border-b border-slate-800/80 flex items-center justify-between">
+      <div className="p-4 sm:p-5 border-b border-[#0b2b4c] flex items-center justify-between">
         <Link href="/teacher" className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#C8102E] to-rose-500 flex items-center justify-center text-white font-black shadow-md shadow-rose-900/40">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#C8102E] to-rose-500 flex items-center justify-center text-white font-black text-sm shadow-md">
             SN
           </div>
           <div>
             <h1 className="font-black text-sm tracking-wide text-white leading-tight">
               Shikkha Nova
             </h1>
-            <span className="text-[10px] font-bold text-emerald-400 bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-800/40">
+            <span className="text-[10px] font-bold text-emerald-400">
               শিক্ষক প্যানেল
             </span>
           </div>
@@ -178,49 +178,84 @@ export default function TeacherSidebar({ institutionName }: TeacherSidebarProps)
         )}
       </div>
 
-      {/* Navigation Sections matching screenshot */}
-      <div className="flex-1 overflow-y-auto px-3 py-4 space-y-5 scrollbar-thin scrollbar-thumb-slate-700">
+      {/* Navigation Sections matching screenshot 1 & 2 */}
+      <div className="flex-1 overflow-y-auto px-3.5 py-4 space-y-5 scrollbar-thin scrollbar-thumb-slate-700">
         {menuSections.map((sec, sIdx) => (
-          <div key={sIdx} className="space-y-1">
-            <h3 className="px-3 text-[11px] font-black uppercase tracking-wider text-slate-400">
+          <div key={sIdx} className="space-y-1.5">
+            {/* Category Title: Bold white Bengali text matching screenshot */}
+            <h3 className="px-2 text-[13px] font-bold text-white tracking-wide">
               {sec.groupTitle}
             </h3>
-            <div className="space-y-0.5 pt-1">
+
+            <div className="space-y-1">
               {sec.items.map((item, iIdx) => {
                 const Icon = item.icon;
                 const isActive = item.exact
                   ? pathname === item.href
-                  : pathname === item.href || (item.href !== "/teacher" && pathname.startsWith(item.href));
+                  : pathname === item.href ||
+                    (item.href !== "/teacher" && pathname.startsWith(item.href));
 
+                // Special Green style for 'পার্সোনাল ডেটাবেজ'
+                if (item.isSpecialGreen) {
+                  return (
+                    <Link
+                      key={iIdx}
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={`flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] font-bold border transition-all ${
+                        isActive
+                          ? "bg-[#cbd5e1] text-[#0f172a] border-white"
+                          : "border-[#154673] bg-[#072545]/70 text-white hover:bg-[#0a2e54]"
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-7 h-7 rounded-md bg-[#16a34a] text-white flex items-center justify-center shadow-xs shrink-0">
+                          <Icon className="w-3.5 h-3.5" />
+                        </div>
+                        <span className="line-clamp-1">{item.name}</span>
+                      </div>
+                      <span className="text-[10px] font-black bg-[#eab308] text-slate-950 px-2 py-0.5 rounded-md shadow-2xs">
+                        NEW
+                      </span>
+                    </Link>
+                  );
+                }
+
+                // Active Item style matching Screenshot:
+                // Soft light grayish/blue container with dark text
+                if (isActive) {
+                  return (
+                    <Link
+                      key={iIdx}
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] font-bold bg-[#cbd5e1] text-[#0f172a] shadow-xs transition-all"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-7 h-7 rounded-md border border-slate-700/60 bg-[#1e293b] text-white flex items-center justify-center shrink-0">
+                          <Icon className="w-3.5 h-3.5" />
+                        </div>
+                        <span className="line-clamp-1">{item.name}</span>
+                      </div>
+                    </Link>
+                  );
+                }
+
+                // Inactive Items matching Screenshot:
+                // White text with thin outline square boxes for icons
                 return (
                   <Link
                     key={iIdx}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition-all ${
-                      isActive
-                        ? "bg-[#1e293b] text-white shadow-xs font-black border border-slate-700"
-                        : "text-slate-300 hover:bg-slate-800/60 hover:text-white"
-                    }`}
+                    className="flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] font-medium text-white hover:bg-white/10 transition-colors"
                   >
                     <div className="flex items-center gap-2.5">
-                      <div
-                        className={`w-7 h-7 rounded-lg flex items-center justify-center border transition-colors ${
-                          isActive
-                            ? "bg-slate-700/80 border-slate-600 text-white"
-                            : "bg-slate-800/40 border-slate-700/60 text-slate-300"
-                        }`}
-                      >
-                        <Icon className="w-3.5 h-3.5 shrink-0" />
+                      <div className="w-7 h-7 rounded-md border border-[#3b6088] flex items-center justify-center text-white shrink-0">
+                        <Icon className="w-3.5 h-3.5" />
                       </div>
                       <span className="line-clamp-1">{item.name}</span>
                     </div>
-
-                    {item.badge && (
-                      <span className="text-[9px] font-black bg-amber-400 text-slate-950 px-1.5 py-0.5 rounded shadow-2xs">
-                        {item.badge}
-                      </span>
-                    )}
                   </Link>
                 );
               })}
@@ -230,17 +265,17 @@ export default function TeacherSidebar({ institutionName }: TeacherSidebarProps)
       </div>
 
       {/* Footer / Switch View */}
-      <div className="p-3 border-t border-slate-800/80 space-y-2 bg-[#071322]">
+      <div className="p-3 border-t border-[#0b2b4c] space-y-2 bg-[#04172a]">
         <Link
           href="/"
-          className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-xs text-slate-300 font-bold border border-slate-700/60 transition-colors"
+          className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-white/10 hover:bg-white/15 text-xs text-slate-200 font-bold transition-colors"
         >
           <FaGraduationCap className="w-3.5 h-3.5 text-sky-400" />
           <span>শিক্ষার্থী সাইটে ফিরে যান</span>
         </Link>
         <button
           onClick={() => signOut({ callbackUrl: "/login" })}
-          className="w-full flex items-center justify-center gap-2 py-1.5 px-3 rounded-lg hover:bg-red-500/10 text-[11px] text-slate-400 hover:text-red-400 font-semibold transition-colors"
+          className="w-full flex items-center justify-center gap-2 py-1.5 px-3 rounded-lg hover:bg-red-500/20 text-[11px] text-slate-400 hover:text-red-300 font-semibold transition-colors"
         >
           <FaArrowRightFromBracket className="w-3 h-3" />
           <span>লগআউট</span>
@@ -255,7 +290,7 @@ export default function TeacherSidebar({ institutionName }: TeacherSidebarProps)
       <div className="lg:hidden fixed top-3 left-3 z-40">
         <button
           onClick={() => setMobileOpen(true)}
-          className="p-2.5 rounded-xl bg-[#0a192f] text-white shadow-lg border border-slate-700"
+          className="p-2.5 rounded-xl bg-[#051e36] text-white shadow-lg border border-slate-700"
           title="মেনু খুলুন"
         >
           <FaBars className="w-4 h-4" />
@@ -276,7 +311,7 @@ export default function TeacherSidebar({ institutionName }: TeacherSidebarProps)
       )}
 
       {/* Desktop Persistent Sidebar */}
-      <aside className="hidden lg:block w-64 shrink-0 h-screen sticky top-0 border-r border-slate-800 shadow-xl z-20">
+      <aside className="hidden lg:block w-64 shrink-0 h-screen sticky top-0 border-r border-[#08223d] shadow-xl z-20">
         {sidebarContent}
       </aside>
     </>

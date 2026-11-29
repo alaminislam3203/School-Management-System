@@ -22,7 +22,9 @@ import { TeacherInstitution, getRemainingTrialDays } from "@/lib/teacherTypes";
 
 export default function TeacherDashboardPage() {
   const { data: session } = useSession();
-  const [institution, setInstitution] = useState<TeacherInstitution | null>(null);
+  const [institution, setInstitution] = useState<TeacherInstitution | null>(
+    null,
+  );
   const [isOnboardingOpen, setIsOnboardingOpen] = useState(false);
   const [loading, setLoading] = useState(true);
 
@@ -73,7 +75,8 @@ export default function TeacherDashboardPage() {
             </span>
           </div>
           <h1 className="text-lg sm:text-xl font-black text-slate-800">
-            {institution?.institutionName || "আপনার প্রতিষ্ঠান ও প্রশ্ন সেন্টার"}
+            {institution?.institutionName ||
+              "আপনার প্রতিষ্ঠান ও প্রশ্ন সেন্টার"}
           </h1>
         </div>
 
@@ -117,14 +120,80 @@ export default function TeacherDashboardPage() {
             <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-slate-50 border-2 border-emerald-500/40 group-hover:border-emerald-600 shadow-2xs flex items-center justify-center transition-all group-hover:scale-105 group-hover:shadow-md mb-2 relative">
               {/* Custom SVG icon matching Screenshot 4: 2 exam sheets with click pointer */}
               <svg viewBox="0 0 48 48" className="w-10 h-10" fill="none">
-                <rect x="8" y="10" width="20" height="26" rx="3" fill="#e6f4ea" stroke="#10b981" strokeWidth="1.8" />
-                <line x1="12" y1="16" x2="22" y2="16" stroke="#10b981" strokeWidth="1.5" strokeLinecap="round" />
-                <line x1="12" y1="21" x2="24" y2="21" stroke="#10b981" strokeWidth="1.5" strokeLinecap="round" />
-                <line x1="12" y1="26" x2="20" y2="26" stroke="#10b981" strokeWidth="1.5" strokeLinecap="round" />
-                <rect x="20" y="8" width="20" height="26" rx="3" fill="#ffffff" stroke="#059669" strokeWidth="1.8" />
-                <line x1="24" y1="14" x2="34" y2="14" stroke="#059669" strokeWidth="1.5" strokeLinecap="round" />
-                <line x1="24" y1="19" x2="36" y2="19" stroke="#059669" strokeWidth="1.5" strokeLinecap="round" />
-                <line x1="24" y1="24" x2="32" y2="24" stroke="#059669" strokeWidth="1.5" strokeLinecap="round" />
+                <rect
+                  x="8"
+                  y="10"
+                  width="20"
+                  height="26"
+                  rx="3"
+                  fill="#e6f4ea"
+                  stroke="#10b981"
+                  strokeWidth="1.8"
+                />
+                <line
+                  x1="12"
+                  y1="16"
+                  x2="22"
+                  y2="16"
+                  stroke="#10b981"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+                <line
+                  x1="12"
+                  y1="21"
+                  x2="24"
+                  y2="21"
+                  stroke="#10b981"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+                <line
+                  x1="12"
+                  y1="26"
+                  x2="20"
+                  y2="26"
+                  stroke="#10b981"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+                <rect
+                  x="20"
+                  y="8"
+                  width="20"
+                  height="26"
+                  rx="3"
+                  fill="#ffffff"
+                  stroke="#059669"
+                  strokeWidth="1.8"
+                />
+                <line
+                  x1="24"
+                  y1="14"
+                  x2="34"
+                  y2="14"
+                  stroke="#059669"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+                <line
+                  x1="24"
+                  y1="19"
+                  x2="36"
+                  y2="19"
+                  stroke="#059669"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+                <line
+                  x1="24"
+                  y1="24"
+                  x2="32"
+                  y2="24"
+                  stroke="#059669"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
                 {/* Pointer Arrow */}
                 <path d="M16 28l4 8 3-2-2-4 4-1-9-6z" fill="#047857" />
               </svg>
@@ -142,23 +211,94 @@ export default function TeacherDashboardPage() {
             <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-slate-50 border-2 border-rose-500/40 group-hover:border-rose-600 shadow-2xs flex items-center justify-center transition-all group-hover:scale-105 group-hover:shadow-md mb-2">
               {/* Custom SVG icon matching Screenshot 4: OMR sheet with red borders and bubbles */}
               <svg viewBox="0 0 48 48" className="w-10 h-10" fill="none">
-                <rect x="11" y="8" width="26" height="32" rx="2" fill="#fff" stroke="#e11d48" strokeWidth="1.8" />
-                <line x1="15" y1="13" x2="33" y2="13" stroke="#e11d48" strokeWidth="1.5" strokeLinecap="round" />
+                <rect
+                  x="11"
+                  y="8"
+                  width="26"
+                  height="32"
+                  rx="2"
+                  fill="#fff"
+                  stroke="#e11d48"
+                  strokeWidth="1.8"
+                />
+                <line
+                  x1="15"
+                  y1="13"
+                  x2="33"
+                  y2="13"
+                  stroke="#e11d48"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
                 {/* 3 rows of 4 bubbles */}
                 <circle cx="16" cy="19" r="1.5" fill="#f43f5e" />
-                <circle cx="21" cy="19" r="1.5" stroke="#e11d48" strokeWidth="1" />
-                <circle cx="26" cy="19" r="1.5" stroke="#e11d48" strokeWidth="1" />
-                <circle cx="31" cy="19" r="1.5" stroke="#e11d48" strokeWidth="1" />
+                <circle
+                  cx="21"
+                  cy="19"
+                  r="1.5"
+                  stroke="#e11d48"
+                  strokeWidth="1"
+                />
+                <circle
+                  cx="26"
+                  cy="19"
+                  r="1.5"
+                  stroke="#e11d48"
+                  strokeWidth="1"
+                />
+                <circle
+                  cx="31"
+                  cy="19"
+                  r="1.5"
+                  stroke="#e11d48"
+                  strokeWidth="1"
+                />
 
-                <circle cx="16" cy="25" r="1.5" stroke="#e11d48" strokeWidth="1" />
+                <circle
+                  cx="16"
+                  cy="25"
+                  r="1.5"
+                  stroke="#e11d48"
+                  strokeWidth="1"
+                />
                 <circle cx="21" cy="25" r="1.5" fill="#f43f5e" />
-                <circle cx="26" cy="25" r="1.5" stroke="#e11d48" strokeWidth="1" />
-                <circle cx="31" cy="25" r="1.5" stroke="#e11d48" strokeWidth="1" />
+                <circle
+                  cx="26"
+                  cy="25"
+                  r="1.5"
+                  stroke="#e11d48"
+                  strokeWidth="1"
+                />
+                <circle
+                  cx="31"
+                  cy="25"
+                  r="1.5"
+                  stroke="#e11d48"
+                  strokeWidth="1"
+                />
 
-                <circle cx="16" cy="31" r="1.5" stroke="#e11d48" strokeWidth="1" />
-                <circle cx="21" cy="31" r="1.5" stroke="#e11d48" strokeWidth="1" />
+                <circle
+                  cx="16"
+                  cy="31"
+                  r="1.5"
+                  stroke="#e11d48"
+                  strokeWidth="1"
+                />
+                <circle
+                  cx="21"
+                  cy="31"
+                  r="1.5"
+                  stroke="#e11d48"
+                  strokeWidth="1"
+                />
                 <circle cx="26" cy="31" r="1.5" fill="#f43f5e" />
-                <circle cx="31" cy="31" r="1.5" stroke="#e11d48" strokeWidth="1" />
+                <circle
+                  cx="31"
+                  cy="31"
+                  r="1.5"
+                  stroke="#e11d48"
+                  strokeWidth="1"
+                />
               </svg>
             </div>
             <span className="text-xs sm:text-[13px] font-bold text-slate-800 group-hover:text-rose-700 transition-colors">
@@ -174,12 +314,48 @@ export default function TeacherDashboardPage() {
             <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-slate-50 border-2 border-teal-500/40 group-hover:border-teal-600 shadow-2xs flex items-center justify-center transition-all group-hover:scale-105 group-hover:shadow-md mb-2">
               {/* Custom SVG icon matching Screenshot 4: Blackboard with stand and drawing */}
               <svg viewBox="0 0 48 48" className="w-10 h-10" fill="none">
-                <rect x="8" y="10" width="32" height="22" rx="3" fill="#f0fdfa" stroke="#0d9488" strokeWidth="1.8" />
-                <circle cx="16" cy="18" r="3" stroke="#0f766e" strokeWidth="1.2" />
-                <path d="M24 16l6 8M30 16l-6 8" stroke="#0f766e" strokeWidth="1.2" strokeLinecap="round" />
+                <rect
+                  x="8"
+                  y="10"
+                  width="32"
+                  height="22"
+                  rx="3"
+                  fill="#f0fdfa"
+                  stroke="#0d9488"
+                  strokeWidth="1.8"
+                />
+                <circle
+                  cx="16"
+                  cy="18"
+                  r="3"
+                  stroke="#0f766e"
+                  strokeWidth="1.2"
+                />
+                <path
+                  d="M24 16l6 8M30 16l-6 8"
+                  stroke="#0f766e"
+                  strokeWidth="1.2"
+                  strokeLinecap="round"
+                />
                 {/* Stand legs */}
-                <line x1="14" y1="32" x2="10" y2="40" stroke="#0d9488" strokeWidth="1.8" strokeLinecap="round" />
-                <line x1="34" y1="32" x2="38" y2="40" stroke="#0d9488" strokeWidth="1.8" strokeLinecap="round" />
+                <line
+                  x1="14"
+                  y1="32"
+                  x2="10"
+                  y2="40"
+                  stroke="#0d9488"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+                <line
+                  x1="34"
+                  y1="32"
+                  x2="38"
+                  y2="40"
+                  stroke="#0d9488"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
               </svg>
             </div>
             <span className="text-xs sm:text-[13px] font-bold text-slate-800 group-hover:text-teal-700 transition-colors">
@@ -195,11 +371,42 @@ export default function TeacherDashboardPage() {
             <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-slate-50 border-2 border-red-500/40 group-hover:border-red-600 shadow-2xs flex items-center justify-center transition-all group-hover:scale-105 group-hover:shadow-md mb-2">
               {/* Custom SVG icon matching Screenshot 4: PDF sheet with red border and golden padlock */}
               <svg viewBox="0 0 48 48" className="w-10 h-10" fill="none">
-                <rect x="10" y="8" width="22" height="28" rx="2" fill="#fff" stroke="#dc2626" strokeWidth="1.8" />
-                <text x="21" y="19" textAnchor="middle" fontSize="7" fontWeight="bold" fill="#dc2626">PDF</text>
+                <rect
+                  x="10"
+                  y="8"
+                  width="22"
+                  height="28"
+                  rx="2"
+                  fill="#fff"
+                  stroke="#dc2626"
+                  strokeWidth="1.8"
+                />
+                <text
+                  x="21"
+                  y="19"
+                  textAnchor="middle"
+                  fontSize="7"
+                  fontWeight="bold"
+                  fill="#dc2626"
+                >
+                  PDF
+                </text>
                 {/* Padlock */}
-                <rect x="22" y="24" width="16" height="14" rx="2" fill="#f59e0b" stroke="#b45309" strokeWidth="1.5" />
-                <path d="M26 24v-4a4 4 0 018 0v4" stroke="#b45309" strokeWidth="1.8" />
+                <rect
+                  x="22"
+                  y="24"
+                  width="16"
+                  height="14"
+                  rx="2"
+                  fill="#f59e0b"
+                  stroke="#b45309"
+                  strokeWidth="1.5"
+                />
+                <path
+                  d="M26 24v-4a4 4 0 018 0v4"
+                  stroke="#b45309"
+                  strokeWidth="1.8"
+                />
                 <circle cx="30" cy="30" r="1.5" fill="#78350f" />
               </svg>
             </div>
@@ -216,10 +423,25 @@ export default function TeacherDashboardPage() {
             <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-slate-50 border-2 border-sky-500/40 group-hover:border-sky-600 shadow-2xs flex items-center justify-center transition-all group-hover:scale-105 group-hover:shadow-md mb-2">
               {/* Custom SVG icon matching Screenshot 4: Open booklet with rotate arrow */}
               <svg viewBox="0 0 48 48" className="w-10 h-10" fill="none">
-                <path d="M12 14c4-2 9-2 12 1v18c-3-2-8-2-12-1V14z" fill="#f0f9ff" stroke="#0284c7" strokeWidth="1.8" />
-                <path d="M36 14c-4-2-9-2-12 1v18c3-2 8-2 12-1V14z" fill="#f0f9ff" stroke="#0284c7" strokeWidth="1.8" />
+                <path
+                  d="M12 14c4-2 9-2 12 1v18c-3-2-8-2-12-1V14z"
+                  fill="#f0f9ff"
+                  stroke="#0284c7"
+                  strokeWidth="1.8"
+                />
+                <path
+                  d="M36 14c-4-2-9-2-12 1v18c3-2 8-2 12-1V14z"
+                  fill="#f0f9ff"
+                  stroke="#0284c7"
+                  strokeWidth="1.8"
+                />
                 {/* Curved transition arrow */}
-                <path d="M19 8c4-2 10-2 14 2" stroke="#0369a1" strokeWidth="1.6" strokeLinecap="round" />
+                <path
+                  d="M19 8c4-2 10-2 14 2"
+                  stroke="#0369a1"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                />
                 <path d="M33 7l1 4-4-1" fill="#0369a1" />
               </svg>
             </div>
@@ -240,7 +462,7 @@ export default function TeacherDashboardPage() {
               <div className="flex items-center gap-2">
                 <span className="text-rose-500 text-lg leading-none">🚀</span>
                 <h2 className="text-sm sm:text-base font-black text-slate-800">
-                  ই-প্রশ্নব্যাংকের ইমপ্যাক্ট
+                  শিক্ষা নোভার ইমপ্যাক্ট
                 </h2>
               </div>
               <p className="text-xs text-slate-500 font-medium mt-0.5">

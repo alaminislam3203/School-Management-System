@@ -12,7 +12,6 @@ import {
   FaBuildingColumns,
   FaFileLines,
   FaSliders,
-  FaSparkles,
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
 import { TeacherInstitution } from "@/lib/teacherTypes";

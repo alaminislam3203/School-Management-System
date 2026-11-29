@@ -40,11 +40,26 @@ const SUBJECT_DATABASE: SubjectItem[] = [
     iconColor: "text-emerald-700",
     renderIcon: () => (
       // Plant Cell / Microscope icon matching screenshot
-      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <svg
+        viewBox="0 0 24 24"
+        className="w-5 h-5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      >
         <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" />
-        <circle cx="12" cy="12" r="5" stroke="currentColor" strokeDasharray="2 2" />
+        <circle
+          cx="12"
+          cy="12"
+          r="5"
+          stroke="currentColor"
+          strokeDasharray="2 2"
+        />
         <circle cx="12" cy="12" r="2" fill="currentColor" />
-        <path d="M6 6l2 2M18 6l-2 2M6 18l2-2M18 18l-2-2" stroke="currentColor" />
+        <path
+          d="M6 6l2 2M18 6l-2 2M6 18l2-2M18 18l-2-2"
+          stroke="currentColor"
+        />
       </svg>
     ),
     chapters: [
@@ -69,7 +84,13 @@ const SUBJECT_DATABASE: SubjectItem[] = [
     iconColor: "text-teal-700",
     renderIcon: () => (
       // DNA double helix icon matching screenshot
-      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <svg
+        viewBox="0 0 24 24"
+        className="w-5 h-5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      >
         <path d="M6 3c0 6 12 6 12 12M18 3c0 6-12 6-12 12M6 15c0 3 6 4 6 6M18 15c0 3-6 4-6 6" />
         <line x1="8" y1="6" x2="16" y2="6" />
         <line x1="9" y1="12" x2="15" y2="12" />
@@ -95,7 +116,9 @@ const SUBJECT_DATABASE: SubjectItem[] = [
     iconColor: "text-blue-600",
     renderIcon: () => (
       // Calculus Integral symbol ∫ matching screenshot
-      <span className="font-serif italic font-black text-lg leading-none">∫</span>
+      <span className="font-serif italic font-black text-lg leading-none">
+        ∫
+      </span>
     ),
     chapters: [
       "১ম অধ্যায়: ম্যাট্রিক্স ও নির্ণায়ক",
@@ -115,7 +138,9 @@ const SUBJECT_DATABASE: SubjectItem[] = [
     iconColor: "text-indigo-600",
     renderIcon: () => (
       // -i complex symbol matching screenshot
-      <span className="font-serif italic font-black text-sm tracking-tighter leading-none">-i</span>
+      <span className="font-serif italic font-black text-sm tracking-tighter leading-none">
+        -i
+      </span>
     ),
     chapters: [
       "১ম অধ্যায়: বাস্তব সংখ্যা ও অসমতা",
@@ -136,7 +161,13 @@ const SUBJECT_DATABASE: SubjectItem[] = [
     iconColor: "text-slate-700",
     renderIcon: () => (
       // Monitor icon matching screenshot
-      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <svg
+        viewBox="0 0 24 24"
+        className="w-5 h-5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      >
         <rect x="2" y="3" width="20" height="14" rx="2" />
         <line x1="8" y1="21" x2="16" y2="21" />
         <line x1="12" y1="17" x2="12" y2="21" />
@@ -188,7 +219,13 @@ const SUBJECT_DATABASE: SubjectItem[] = [
     iconColor: "text-amber-700",
     renderIcon: () => (
       // Pen and ink icon matching screenshot
-      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <svg
+        viewBox="0 0 24 24"
+        className="w-5 h-5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      >
         <path d="M12 19l7-7 3 3-7 7-3-3z" />
         <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18" />
         <path d="M2 2l7.586 7.586" />
@@ -211,7 +248,13 @@ const SUBJECT_DATABASE: SubjectItem[] = [
     iconColor: "text-rose-600",
     renderIcon: () => (
       // Flask / Chemical / Management icon matching screenshot
-      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <svg
+        viewBox="0 0 24 24"
+        className="w-5 h-5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      >
         <path d="M10 2v5L4 19a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3L14 7V2" />
         <line x1="8" y1="2" x2="16" y2="2" />
         <line x1="6.5" y1="16" x2="17.5" y2="16" />
@@ -237,7 +280,13 @@ const SUBJECT_DATABASE: SubjectItem[] = [
     iconColor: "text-sky-700",
     renderIcon: () => (
       // Magnet icon
-      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <svg
+        viewBox="0 0 24 24"
+        className="w-5 h-5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      >
         <path d="M4 4v7a8 8 0 0 0 16 0V4" />
         <rect x="3" y="3" width="5" height="5" rx="1" />
         <rect x="16" y="3" width="5" height="5" rx="1" />
@@ -261,7 +310,13 @@ const SUBJECT_DATABASE: SubjectItem[] = [
     iconBg: "bg-purple-50",
     iconColor: "text-purple-700",
     renderIcon: () => (
-      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <svg
+        viewBox="0 0 24 24"
+        className="w-5 h-5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      >
         <path d="M9 3h6v3H9zM10 6v6.5L4.5 20A1.5 1.5 0 0 0 6 22h12a1.5 1.5 0 0 0 1.5-2L14 12.5V6" />
       </svg>
     ),
@@ -278,7 +333,10 @@ const SUBJECT_DATABASE: SubjectItem[] = [
 const QUESTION_TYPES = [
   { id: "MCQ", label: "বহুনির্বাচনী" },
   { id: "CREATIVE", label: "সৃজনশীল" },
-  { id: "COMBINED", label: "সমন্বিত প্রশ্ন (সৃজঃ + বহুঃ + সংক্ষিপ্ত + অন্যান্য)" },
+  {
+    id: "COMBINED",
+    label: "সমন্বিত প্রশ্ন (সৃজঃ + বহুঃ + সংক্ষিপ্ত + অন্যান্য)",
+  },
 ];
 
 const BANGLA_NUMS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
@@ -291,12 +349,16 @@ function toBnNum(num: number): string {
 }
 
 export default function NewQuestionPage() {
-  const [institution, setInstitution] = useState<TeacherInstitution | null>(null);
+  const [institution, setInstitution] = useState<TeacherInstitution | null>(
+    null,
+  );
 
   // Form State matching Screenshot 1 & 3
   const [programName, setProgramName] = useState<string>("");
   const [selectedClass, setSelectedClass] = useState<string>("এইচএসসি");
-  const [selectedSubject, setSelectedSubject] = useState<SubjectItem | null>(null);
+  const [selectedSubject, setSelectedSubject] = useState<SubjectItem | null>(
+    null,
+  );
   const [selectedChapter, setSelectedChapter] = useState<string>("");
   const [selectedType, setSelectedType] = useState<string>("");
   const [totalMarks, setTotalMarks] = useState<number>(100);
@@ -402,7 +464,7 @@ export default function NewQuestionPage() {
 
   // Filtered subjects for modal search
   const filteredSubjects = SUBJECT_DATABASE.filter((s) =>
-    s.name.toLowerCase().includes(subjectSearch.toLowerCase())
+    s.name.toLowerCase().includes(subjectSearch.toLowerCase()),
   );
 
   return (
@@ -438,7 +500,10 @@ export default function NewQuestionPage() {
       {/* Breadcrumb / Top Bar */}
       <div className="flex items-center justify-between no-print">
         <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
-          <Link href="/teacher" className="hover:text-slate-800 transition-colors">
+          <Link
+            href="/teacher"
+            className="hover:text-slate-800 transition-colors"
+          >
             ড্যাশবোর্ড
           </Link>
           <span>/</span>
@@ -461,16 +526,6 @@ export default function NewQuestionPage() {
       ───────────────────────────────────────────────────────────── */}
       {!isGenerated ? (
         <div className="max-w-xl mx-auto space-y-4">
-          {/* 1. Top Update Pill Bar matching Screenshot 1 */}
-          <div className="bg-white rounded-xl border border-slate-200/90 shadow-2xs py-2.5 px-4 flex items-center justify-between">
-            <div className="flex items-center gap-2 text-xs">
-              <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse" />
-              <span className="font-bold text-slate-700">আপডেটেড</span>
-              <span className="text-slate-500 font-medium">7 hours ago</span>
-            </div>
-            <FaChevronDown className="w-3 h-3 text-slate-400" />
-          </div>
-
           {/* 2. Main Question Config Form matching Screenshot 1 & 3 */}
           <form
             onSubmit={handleSubmit}
@@ -518,7 +573,9 @@ export default function NewQuestionPage() {
             >
               <span
                 className={`font-semibold ${
-                  selectedSubject ? "text-slate-900 font-bold" : "text-slate-400"
+                  selectedSubject
+                    ? "text-slate-900 font-bold"
+                    : "text-slate-400"
                 }`}
               >
                 {selectedSubject ? selectedSubject.name : "বিষয়"}
@@ -546,7 +603,9 @@ export default function NewQuestionPage() {
             >
               <span
                 className={`font-semibold ${
-                  selectedChapter ? "text-slate-900 font-bold" : "text-slate-400"
+                  selectedChapter
+                    ? "text-slate-900 font-bold"
+                    : "text-slate-400"
                 }`}
               >
                 {selectedChapter ? selectedChapter : "অধ্যায়"}
@@ -687,7 +746,9 @@ export default function NewQuestionPage() {
                 </p>
               )}
               {institution?.address && (
-                <p className="text-xs text-slate-600 mt-0.5">{institution.address}</p>
+                <p className="text-xs text-slate-600 mt-0.5">
+                  {institution.address}
+                </p>
               )}
               <h2 className="text-base sm:text-lg font-black mt-2 text-slate-800">
                 {programName || "অর্ধ-বার্ষিক মূল্যায়ন পরীক্ষা"}
@@ -700,13 +761,15 @@ export default function NewQuestionPage() {
                 বিষয়: {selectedSubject?.name} • শ্রেণি: {selectedClass}
               </div>
               <div>
-                সময়: {toBnNum(timeMinutes)} মিনিট • পূর্ণমান: {toBnNum(totalMarks)}
+                সময়: {toBnNum(timeMinutes)} মিনিট • পূর্ণমান:{" "}
+                {toBnNum(totalMarks)}
               </div>
             </div>
 
             {/* Chapter & Note */}
             <div className="text-center text-xs text-slate-600 italic font-sans mb-6">
-              [অধ্যায়: {selectedChapter} | প্রতিটি প্রশ্নের মান ডানপাশে উল্লেখ করা হয়েছে]
+              [অধ্যায়: {selectedChapter} | প্রতিটি প্রশ্নের মান ডানপাশে উল্লেখ
+              করা হয়েছে]
             </div>
 
             {/* Questions Body */}
@@ -724,12 +787,22 @@ export default function NewQuestionPage() {
                   },
                   {
                     q: "অনুপমের সুন্দর চেহারার জন্য পণ্ডিতমশাই তাকে কী বলে উপহাস করতেন?",
-                    opts: ["শিমুল ফুল ও মাকাল ফল", "কচুরিপানা", "শালুক ফুল", "পদ্মফুল"],
+                    opts: [
+                      "শিমুল ফুল ও মাকাল ফল",
+                      "কচুরিপানা",
+                      "শালুক ফুল",
+                      "পদ্মফুল",
+                    ],
                     ans: 0,
                   },
                   {
                     q: "কল্যাণীর বাবার নাম কী ছিল?",
-                    opts: ["শম্ভুনাথ সেন", "হরিদাস সেন", "যোগেশচন্দ্র", "মহিমচন্দ্র"],
+                    opts: [
+                      "শম্ভুনাথ সেন",
+                      "হরিদাস সেন",
+                      "যোগেশচন্দ্র",
+                      "মহিমচন্দ্র",
+                    ],
                     ans: 0,
                   },
                   {
@@ -739,7 +812,12 @@ export default function NewQuestionPage() {
                   },
                   {
                     q: "কল্যাণী কোন ব্রত গ্রহণ করে দেশসেবায় আত্মনিয়োগ করেছিল?",
-                    opts: ["নারীশিক্ষা প্রচার", "কৃষিসেবা", "চিকিৎসাসেবা", "রাজনীতি"],
+                    opts: [
+                      "নারীশিক্ষা প্রচার",
+                      "কৃষিসেবা",
+                      "চিকিৎসাসেবা",
+                      "রাজনীতি",
+                    ],
                     ans: 0,
                   },
                   {
@@ -775,7 +853,12 @@ export default function NewQuestionPage() {
 
                 <div className="space-y-3">
                   <div className="p-4 bg-slate-50 border-l-4 border-slate-700 rounded-r-lg text-xs leading-relaxed font-sans">
-                    <strong>উদ্দীপক:</strong> রাশেদ উচ্চশিক্ষিত হলেও পারিবারিক সিদ্ধান্ত নেয়ার ক্ষেত্রে সর্বদা বড় মামার ওপর নির্ভরশীল ছিল। তার বিয়ের আসরে মামা কনের পরিবারের কাছে যৌতুকের জন্য কড়া দাবি উত্থাপন করেন। কনের বাবা স্পষ্ট ভাষায় যৌতুক দিতে অস্বীকার করেন এবং আত্মমর্যাদার সাথে বিয়ে ভেঙে দেন। রাশেদ এই অন্যায় দেখেও কোনো প্রতিবাদ করতে পারেনি।
+                    <strong>উদ্দীপক:</strong> রাশেদ উচ্চশিক্ষিত হলেও পারিবারিক
+                    সিদ্ধান্ত নেয়ার ক্ষেত্রে সর্বদা বড় মামার ওপর নির্ভরশীল ছিল।
+                    তার বিয়ের আসরে মামা কনের পরিবারের কাছে যৌতুকের জন্য কড়া দাবি
+                    উত্থাপন করেন। কনের বাবা স্পষ্ট ভাষায় যৌতুক দিতে অস্বীকার
+                    করেন এবং আত্মমর্যাদার সাথে বিয়ে ভেঙে দেন। রাশেদ এই অন্যায়
+                    দেখেও কোনো প্রতিবাদ করতে পারেনি।
                   </div>
 
                   <div className="space-y-2 pl-4 text-xs sm:text-sm font-sans">
@@ -784,15 +867,24 @@ export default function NewQuestionPage() {
                       <span className="font-sans">১</span>
                     </div>
                     <div className="flex justify-between font-bold">
-                      <span>(খ) "মেয়ের বয়স যে পনেরো, তাই শুনিয়া মন ভার হইল।"—ব্যাখ্যা করো।</span>
+                      <span>
+                        (খ) "মেয়ের বয়স যে পনেরো, তাই শুনিয়া মন ভার
+                        হইল।"—ব্যাখ্যা করো।
+                      </span>
                       <span className="font-sans">২</span>
                     </div>
                     <div className="flex justify-between font-bold">
-                      <span>(গ) উদ্দীপকের রাশেদের চরিত্রের সাথে ‘অপরিচিতা’ গল্পের অনুপমের সাদৃশ্য আলোচনা করো।</span>
+                      <span>
+                        (গ) উদ্দীপকের রাশেদের চরিত্রের সাথে ‘অপরিচিতা’ গল্পের
+                        অনুপমের সাদৃশ্য আলোচনা করো।
+                      </span>
                       <span className="font-sans">৩</span>
                     </div>
                     <div className="flex justify-between font-bold">
-                      <span>(ঘ) "উদ্দীপকের কনের বাবার সিদ্ধান্ত এবং শম্ভুনাথ সেনের আত্মমর্যাদাবোধ একই সূত্রে গাঁথা"—যৌক্তিকতা বিশ্লেষণ করো।</span>
+                      <span>
+                        (ঘ) "উদ্দীপকের কনের বাবার সিদ্ধান্ত এবং শম্ভুনাথ সেনের
+                        আত্মমর্যাদাবোধ একই সূত্রে গাঁথা"—যৌক্তিকতা বিশ্লেষণ করো।
+                      </span>
                       <span className="font-sans">৪</span>
                     </div>
                   </div>
@@ -825,7 +917,7 @@ export default function NewQuestionPage() {
               </div>
 
               {/* Italic Title matching Screenshot 2: 'বিষয় সিলেক্ট করুন' */}
-              <span className="italic font-bold text-xs sm:text-sm text-slate-700 tracking-wide">
+              <span className="font-bold text-xs sm:text-sm text-slate-700 tracking-wide">
                 বিষয় সিলেক্ট করুন
               </span>
             </div>
@@ -860,8 +952,8 @@ export default function NewQuestionPage() {
                       sub.isComingSoon
                         ? "opacity-60 bg-slate-50 cursor-not-allowed"
                         : isSelected
-                        ? "bg-emerald-50/60"
-                        : "hover:bg-slate-50"
+                          ? "bg-emerald-50/60"
+                          : "hover:bg-slate-50"
                     }`}
                   >
                     {/* Left: Icon + Subject Name */}

@@ -22,7 +22,7 @@ function toBnNum(num: number): string {
     .join("");
 }
 
-// 10 Exact Colors from Screenshot 3
+// 10 Exact Colors from Screenshots
 const EXACT_OMR_COLORS = [
   // Row 1:
   { name: "Coral Red", hex: "#e65364" },
@@ -42,8 +42,12 @@ export default function OmrGeneratorPage() {
   const [settings, setSettings] = useState<OmrSettings>({
     ...DEFAULT_OMR_SETTINGS,
     themeColor: "#e65364", // exact coral red from screenshot
-    questionCount: 100,
+    headerSize: "SMALL",   // default small as seen in screenshots 1, 3, 4
+    infoType: "MANUAL",
+    questionCount: 40,     // default 40 questions as seen in screenshots
+    templateType: "SIGNATURE",
   });
+
   const [nameSize, setNameSize] = useState<number>(14);
   const [addressSize, setAddressSize] = useState<number>(14);
   const printRef = useRef<HTMLDivElement>(null);
@@ -72,12 +76,17 @@ export default function OmrGeneratorPage() {
     window.print();
   };
 
+  // Always exactly 4 columns matching Screenshot 1, 2, 3, 4:
+  // 40 questions -> 10 per col (1-10, 11-20, 21-30, 31-40)
+  // 60 questions -> 15 per col (1-15, 16-30, 31-45, 46-60)
+  // 80 questions -> 20 per col (1-20, 21-40, 41-60, 61-80)
+  // 100 questions -> 25 per col (1-25, 26-50, 51-75, 76-100)
   const totalQuestions = settings.questionCount;
-  const questionsPerCol = totalQuestions <= 40 ? 20 : 25;
-  const colsCount = Math.ceil(totalQuestions / questionsPerCol);
+  const colsCount = 4;
+  const questionsPerCol = Math.ceil(totalQuestions / 4);
 
   return (
-    <div className="space-y-6 pb-16">
+    <div className="space-y-6 pb-16 animate-fadeIn">
       {/* Print Specific CSS */}
       <style jsx global>{`
         @media print {
@@ -94,7 +103,7 @@ export default function OmrGeneratorPage() {
             top: 0;
             width: 100%;
             margin: 0;
-            padding: 0;
+            padding: 5mm;
             background: white !important;
             box-shadow: none !important;
             border: none !important;
@@ -106,240 +115,555 @@ export default function OmrGeneratorPage() {
         }
       `}</style>
 
-      {/* Main Two-Column Layout matching Screenshot 3 */}
+      {/* Main Two-Column Layout matching Screenshots */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* LEFT COLUMN: A4 Printable OMR Sheet (8 Cols) */}
         <div className="lg:col-span-8 flex justify-center">
           <div
             id="printable-omr-sheet"
             ref={printRef}
-            className="w-full max-w-[720px] bg-white rounded-lg border border-slate-300 shadow-lg p-5 sm:p-7 relative select-none font-sans"
+            className="w-full max-w-[730px] bg-white rounded-lg border shadow-lg p-4 sm:p-6 relative select-none font-sans"
             style={{ borderColor: settings.themeColor }}
           >
-            {/* Top Warning Banner matching Screenshot 3 */}
+            {/* Top Warning Banner matching Screenshots 1-4 */}
             <div className="text-center text-[10px] font-bold text-red-600 mb-1">
               এই বাক্সে কোনো দাগ দেয়া যাবে না।
             </div>
 
             {/* Top Timing Track Bar (Optical calibration marks: squares and circles) */}
-            <div className="flex items-center justify-center gap-1.5 mb-3 px-8">
-              {Array.from({ length: 24 }).map((_, idx) => (
-                <div
-                  key={idx}
-                  className={`w-3 h-2.5 ${
-                    idx % 3 === 0
-                      ? "bg-black"
-                      : idx % 3 === 1
-                      ? "border border-black rounded-full"
-                      : "bg-black"
-                  }`}
-                />
-              ))}
-            </div>
+            {settings.templateType === "SIGNATURE" && (
+              <div className="flex items-center justify-center gap-1.5 mb-2.5 px-6">
+                {Array.from({ length: 24 }).map((_, idx) => (
+                  <div
+                    key={idx}
+                    className={`w-3 h-2.5 ${
+                      idx % 3 === 0
+                        ? "bg-black"
+                        : idx % 3 === 1
+                        ? "border border-black rounded-full"
+                        : "bg-black"
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
 
-            {/* Corner Registration Markers matching Screenshot 3 */}
-            <div className="absolute top-4 left-4 w-5 h-5 bg-black" />
-            <div className="absolute top-4 right-4 w-5 h-5 border-t-4 border-r-4 border-black" />
-            <div className="absolute bottom-4 left-4 w-5 h-5 border-b-4 border-l-4 border-black" />
-            <div className="absolute bottom-4 right-4 w-5 h-5 border-b-4 border-r-4 border-black flex items-center justify-center">
-              <div className="w-1.5 h-1.5 bg-black" />
-            </div>
-
-            {/* Left & Right Vertical Timing Tracks matching Screenshot 3 */}
-            <div className="absolute left-1.5 top-56 bottom-40 w-3 flex flex-col justify-between py-1 pointer-events-none">
-              {Array.from({ length: 12 }).map((_, idx) => (
-                <div key={idx} className="w-3 h-1.5 bg-black" />
-              ))}
-            </div>
-            <div className="absolute right-1.5 top-56 bottom-40 w-3 flex flex-col justify-between py-1 pointer-events-none">
-              {Array.from({ length: 12 }).map((_, idx) => (
-                <div key={idx} className="w-3 h-1.5 bg-black" />
-              ))}
-            </div>
-
-            {/* Institution Header matching Screenshot 3 */}
-            <div className="text-center mb-3">
-              <h2
-                className="font-black tracking-wide"
-                style={{
-                  fontSize: `${nameSize}px`,
-                  color: settings.themeColor,
-                }}
-              >
-                {settings.institutionName || "প্রতিষ্ঠানের নাম"}
-              </h2>
-              {settings.institutionAddress && (
-                <p
-                  className="text-slate-600 font-semibold"
-                  style={{ fontSize: `${addressSize}px` }}
-                >
-                  {settings.institutionAddress}
-                </p>
-              )}
-            </div>
-
-            {/* Top Grid: শ্রেণি, রোল নম্বর, বিষয় কোড, সেট কোড, নিয়মাবলী, স্বাক্ষর */}
-            <div className="grid grid-cols-12 gap-2 text-center text-xs mb-3">
-              {/* 1. শ্রেণি - 2 cols */}
-              <div
-                className="col-span-2 border rounded-xs p-1"
-                style={{ borderColor: settings.themeColor }}
-              >
-                <div
-                  className="font-black text-[10px] pb-1 border-b mb-1"
-                  style={{ color: settings.themeColor, borderColor: settings.themeColor }}
-                >
-                  শ্রেণি
+            {/* Corner Registration Markers matching Screenshots */}
+            {settings.templateType === "SIGNATURE" && (
+              <>
+                <div className="absolute top-3 left-3 w-5 h-5 bg-black flex items-center justify-center">
+                  <div className="w-2 h-2 bg-white" />
                 </div>
-                <div className="space-y-0.5">
-                  {[6, 7, 8, 9, 10, 11, 12].map((cls) => (
-                    <div
-                      key={cls}
-                      className="w-4 h-4 mx-auto rounded-full border text-[9px] font-bold flex items-center justify-center leading-none"
-                      style={{ borderColor: settings.themeColor, color: settings.themeColor }}
-                    >
-                      {toBnNum(cls)}
-                    </div>
+                <div className="absolute top-3 right-3 w-5 h-5 bg-black flex flex-col justify-between p-0.5">
+                  <div className="w-1.5 h-1.5 bg-white" />
+                  <div className="w-1.5 h-1.5 bg-white self-end" />
+                </div>
+                <div className="absolute bottom-3 left-3 w-5 h-5 bg-black flex items-center justify-center">
+                  <div className="w-2.5 h-2.5 border-2 border-white" />
+                </div>
+                <div className="absolute bottom-3 right-3 w-5 h-5 bg-black flex items-center justify-center">
+                  <div className="w-2.5 h-2.5 border-t-2 border-l-2 border-white" />
+                </div>
+
+                {/* Left & Right Vertical Timing Tracks */}
+                <div className="absolute left-1.5 top-56 bottom-40 w-2.5 flex flex-col justify-between py-1 pointer-events-none">
+                  {Array.from({ length: 6 }).map((_, idx) => (
+                    <div key={idx} className="w-2.5 h-3 bg-black" />
                   ))}
                 </div>
-              </div>
-
-              {/* 2. রোল নম্বর - 3 cols */}
-              <div
-                className="col-span-3 border rounded-xs p-1"
-                style={{ borderColor: settings.themeColor }}
-              >
-                <div
-                  className="font-black text-[10px] pb-1 border-b mb-1"
-                  style={{ color: settings.themeColor, borderColor: settings.themeColor }}
-                >
-                  রোল নম্বর
+                <div className="absolute right-1.5 top-56 bottom-40 w-2.5 flex flex-col justify-between py-1 pointer-events-none">
+                  {Array.from({ length: 6 }).map((_, idx) => (
+                    <div key={idx} className="w-2.5 h-3 bg-black" />
+                  ))}
                 </div>
-                <div className="grid grid-cols-6 gap-0.5 mb-1">
-                  {Array.from({ length: 6 }).map((_, i) => (
+              </>
+            )}
+
+            {/* Institution Branding */}
+            {(settings.institutionName || settings.institutionAddress) && (
+              <div className="text-center mb-2.5">
+                {settings.institutionName && (
+                  <h2
+                    className="font-black tracking-wide"
+                    style={{
+                      fontSize: `${nameSize}px`,
+                      color: settings.themeColor,
+                    }}
+                  >
+                    {settings.institutionName}
+                  </h2>
+                )}
+                {settings.institutionAddress && (
+                  <p
+                    className="text-slate-600 font-semibold"
+                    style={{ fontSize: `${addressSize}px` }}
+                  >
+                    {settings.institutionAddress}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {/* ─────────────────────────────────────────────────────────────
+                HEADER VARIATION A: SMALL HEADER (Screenshots 1, 3, 4)
+            ───────────────────────────────────────────────────────────── */}
+            {settings.headerSize === "SMALL" ? (
+              <div className="space-y-2 mb-3">
+                {/* Top Row: Checkboxes on Left, Instructions + QR + Set Code on Right */}
+                <div className="grid grid-cols-12 gap-2 items-stretch">
+                  {/* Left: 4 Exam Checkboxes */}
+                  <div
+                    className="col-span-5 border rounded-xs p-2 flex flex-col justify-center space-y-2 text-[10.5px] font-bold text-slate-800"
+                    style={{ borderColor: settings.themeColor }}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5">
+                        <span className="w-3.5 h-3.5 border-2 border-red-500 rounded-xs inline-block" />
+                        <span>অর্ধ-বার্ষিক পরীক্ষা</span>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <span className="w-3.5 h-3.5 border-2 border-red-500 rounded-xs inline-block" />
+                        <span>মডেল টেস্ট পরীক্ষা</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5">
+                        <span className="w-3.5 h-3.5 border-2 border-red-500 rounded-xs inline-block" />
+                        <span>বার্ষিক পরীক্ষা</span>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <span className="w-3.5 h-3.5 border-2 border-red-500 rounded-xs inline-block" />
+                        <span>.................. পরীক্ষা</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Right: Instructions + QR Code + Question Set Code */}
+                  <div
+                    className="col-span-7 border rounded-xs p-1.5 flex flex-col justify-between"
+                    style={{ borderColor: settings.themeColor }}
+                  >
+                    <div className="flex items-start gap-2">
+                      {/* Vertical Red Tag 'নিয়মাবলী' matching Screenshot 1 */}
+                      <div
+                        className="py-1 px-1 rounded-xs text-[9px] font-black text-white shrink-0 flex flex-col items-center justify-center leading-none uppercase"
+                        style={{
+                          backgroundColor: settings.themeColor,
+                          writingMode: "vertical-rl",
+                          transform: "rotate(180deg)",
+                        }}
+                      >
+                        নিয়মাবলী
+                      </div>
+
+                      {/* 4 Rules Text */}
+                      <div className="text-[8px] leading-tight text-slate-800 space-y-0.5 flex-1">
+                        <p>১। বৃত্তাকার ঘরগুলো এমন ভাবে ভরাট করতে হবে যাতে ভেতরের লেখাটি দেখা না যায়।</p>
+                        <p>২। উত্তরপত্রে কোন অবাঞ্ছিত দাগ দেয়া যাবেনা।</p>
+                        <p>৩। উত্তরপত্র কোন ভাবেই ভাঁজ করা যাবেনা।</p>
+                        <p>৪। সেট কোড না ভরাট করলে উত্তরপত্র বাতিল হবে।</p>
+                      </div>
+
+                      {/* Authentic QR Code Block matching Screenshot 1 & 4 */}
+                      <div className="w-12 h-12 shrink-0 border border-black p-0.5 bg-white">
+                        <svg viewBox="0 0 32 32" className="w-full h-full" fill="black">
+                          {/* Top-left position square */}
+                          <rect x="2" y="2" width="8" height="8" />
+                          <rect x="4" y="4" width="4" height="4" fill="white" />
+                          {/* Top-right position square */}
+                          <rect x="22" y="2" width="8" height="8" />
+                          <rect x="24" y="4" width="4" height="4" fill="white" />
+                          {/* Bottom-left position square */}
+                          <rect x="2" y="22" width="8" height="8" />
+                          <rect x="4" y="24" width="4" height="4" fill="white" />
+                          {/* Data elements */}
+                          <rect x="12" y="3" width="2" height="6" />
+                          <rect x="16" y="2" width="4" height="2" />
+                          <rect x="15" y="6" width="3" height="3" />
+                          <rect x="3" y="12" width="6" height="2" />
+                          <rect x="12" y="12" width="8" height="8" />
+                          <rect x="14" y="14" width="4" height="4" fill="white" />
+                          <rect x="22" y="13" width="3" height="4" />
+                          <rect x="26" y="12" width="4" height="2" />
+                          <rect x="13" y="22" width="3" height="5" />
+                          <rect x="18" y="24" width="4" height="3" />
+                          <rect x="24" y="22" width="6" height="3" />
+                          <rect x="23" y="27" width="3" height="3" />
+                        </svg>
+                      </div>
+                    </div>
+
+                    {/* Set Code Bubbles matching Screenshot 1 */}
                     <div
-                      key={i}
-                      className="h-4 border border-dashed"
+                      className="mt-1.5 pt-1 border-t flex items-center justify-between text-[9px] font-bold"
                       style={{ borderColor: settings.themeColor }}
-                    />
-                  ))}
-                </div>
-                <div className="grid grid-cols-6 gap-0.5">
-                  {Array.from({ length: 6 }).map((_, colIdx) => (
-                    <div key={colIdx} className="space-y-0.5">
-                      {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((digit) => (
-                        <div
-                          key={digit}
-                          className="w-3.5 h-3.5 mx-auto rounded-full border text-[8px] font-bold flex items-center justify-center leading-none"
-                          style={{ borderColor: settings.themeColor, color: settings.themeColor }}
-                        >
-                          {toBnNum(digit)}
-                        </div>
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* 3. বিষয় কোড - 2 cols */}
-              <div
-                className="col-span-2 border rounded-xs p-1"
-                style={{ borderColor: settings.themeColor }}
-              >
-                <div
-                  className="font-black text-[10px] pb-1 border-b mb-1"
-                  style={{ color: settings.themeColor, borderColor: settings.themeColor }}
-                >
-                  বিষয় কোড
-                </div>
-                <div className="grid grid-cols-3 gap-0.5 mb-1">
-                  {Array.from({ length: 3 }).map((_, i) => (
-                    <div
-                      key={i}
-                      className="h-4 border border-dashed"
-                      style={{ borderColor: settings.themeColor }}
-                    />
-                  ))}
-                </div>
-                <div className="grid grid-cols-3 gap-0.5">
-                  {Array.from({ length: 3 }).map((_, colIdx) => (
-                    <div key={colIdx} className="space-y-0.5">
-                      {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((digit) => (
-                        <div
-                          key={digit}
-                          className="w-3.5 h-3.5 mx-auto rounded-full border text-[8px] font-bold flex items-center justify-center leading-none"
-                          style={{ borderColor: settings.themeColor, color: settings.themeColor }}
-                        >
-                          {toBnNum(digit)}
-                        </div>
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* 4. সেট কোড - 1.5 cols */}
-              <div
-                className="col-span-2 border rounded-xs p-1"
-                style={{ borderColor: settings.themeColor }}
-              >
-                <div
-                  className="font-black text-[10px] pb-1 border-b mb-1"
-                  style={{ color: settings.themeColor, borderColor: settings.themeColor }}
-                >
-                  সেট কোড
-                </div>
-                <div className="h-4 border border-dashed mb-1" style={{ borderColor: settings.themeColor }} />
-                <div className="space-y-1 pt-0.5">
-                  {(settings.bubbleFormat === "BANGLA"
-                    ? ["ক", "খ", "গ", "ঘ"]
-                    : ["A", "B", "C", "D"]
-                  ).map((st) => (
-                    <div
-                      key={st}
-                      className="w-4 h-4 mx-auto rounded-full border text-[9px] font-bold flex items-center justify-center leading-none"
-                      style={{ borderColor: settings.themeColor, color: settings.themeColor }}
                     >
-                      {st}
+                      <span style={{ color: settings.themeColor }}>প্রশ্নের সেট কোড</span>
+                      <div className="flex items-center gap-3">
+                        {["ক", "খ", "গ", "ঘ"].map((st) => (
+                          <div
+                            key={st}
+                            className="w-4 h-4 rounded-full border text-[8.5px] font-bold flex items-center justify-center leading-none"
+                            style={{
+                              borderColor: settings.themeColor,
+                              color: settings.themeColor,
+                            }}
+                          >
+                            {st}
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  ))}
+                  </div>
+                </div>
+
+                {/* Bottom Row: Name, Roll, Class, Subject, Department (Dashed lines matching Screenshot 1) */}
+                <div
+                  className="border-t-2 border-b-2 py-1.5 space-y-1.5 text-[10.5px] font-bold text-slate-800"
+                  style={{ borderColor: settings.themeColor }}
+                >
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="flex items-center">
+                      <span className="shrink-0 mr-1">নাম:</span>
+                      <div
+                        className="flex-1 border-b border-dashed"
+                        style={{ borderColor: settings.themeColor }}
+                      />
+                    </div>
+                    <div className="flex items-center">
+                      <span className="shrink-0 mr-1">রোল:</span>
+                      <div
+                        className="flex-1 border-b border-dashed"
+                        style={{ borderColor: settings.themeColor }}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-3">
+                    <div className="flex items-center">
+                      <span className="shrink-0 mr-1">শ্রেণি:</span>
+                      <div
+                        className="flex-1 border-b border-dashed"
+                        style={{ borderColor: settings.themeColor }}
+                      />
+                    </div>
+                    <div className="flex items-center">
+                      <span className="shrink-0 mr-1">বিষয়:</span>
+                      <div
+                        className="flex-1 border-b border-dashed"
+                        style={{ borderColor: settings.themeColor }}
+                      />
+                    </div>
+                    <div className="flex items-center">
+                      <span className="shrink-0 mr-1">বিভাগ:</span>
+                      <div
+                        className="flex-1 border-b border-dashed"
+                        style={{ borderColor: settings.themeColor }}
+                      />
+                    </div>
+                  </div>
                 </div>
               </div>
-
-              {/* 5. নিয়মাবলী ও পরিদর্শকের স্বাক্ষর - 3 cols */}
-              <div className="col-span-3 flex flex-col justify-between">
-                {/* Instructions Box matching Screenshot 3 */}
+            ) : settings.infoType === "MANUAL" ? (
+              /* ─────────────────────────────────────────────────────────────
+                  HEADER VARIATION B: BIG HEADER + MANUAL INFO (Screenshot 2)
+              ───────────────────────────────────────────────────────────── */
+              <div className="grid grid-cols-12 gap-3 mb-3 items-stretch">
+                {/* Left (8 cols): পরীক্ষার্থীর তথ্য Box */}
                 <div
-                  className="border rounded-xs text-left text-[8px] leading-tight overflow-hidden"
+                  className="col-span-8 border rounded-xs p-3 space-y-2.5"
                   style={{ borderColor: settings.themeColor }}
                 >
                   <div
-                    className="font-black text-center text-[9px] py-0.5 text-white"
-                    style={{ backgroundColor: settings.themeColor }}
+                    className="font-black text-center text-xs tracking-wide pb-1 border-b"
+                    style={{
+                      borderColor: settings.themeColor,
+                      color: settings.themeColor,
+                    }}
                   >
-                    নিয়মাবলী
+                    পরীক্ষার্থীর তথ্য
                   </div>
-                  <div className="p-1 space-y-0.5 text-slate-800">
-                    <p>১। বৃত্তাকার ঘরগুলো এমনভাবে ভরাট করতে হবে যাতে ভেতরের লেখাটি দেখা না যায়।</p>
-                    <p>২। উত্তরপত্রে অপ্রাসঙ্গিক দাগ দেওয়া যাবে না।</p>
-                    <p>৩। উত্তরপত্র ভাঁজ করা যাবে না।</p>
-                    <p>৪। সেট কোডবিহীন উত্তরপত্র বাতিল হবে।</p>
+
+                  <div className="space-y-2 text-[10.5px] font-bold text-slate-800">
+                    <div className="flex items-center">
+                      <span className="shrink-0 mr-2">নাম:</span>
+                      <div
+                        className="flex-1 border-b border-dashed"
+                        style={{ borderColor: settings.themeColor }}
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2">
+                      <div className="flex items-center">
+                        <span className="shrink-0 mr-1">শ্রেণি:</span>
+                        <div
+                          className="flex-1 border-b border-dashed"
+                          style={{ borderColor: settings.themeColor }}
+                        />
+                      </div>
+                      <div className="flex items-center">
+                        <span className="shrink-0 mr-1">রোল:</span>
+                        <div
+                          className="flex-1 border-b border-dashed"
+                          style={{ borderColor: settings.themeColor }}
+                        />
+                      </div>
+                      <div className="flex items-center">
+                        <span className="shrink-0 mr-1">বিভাগ:</span>
+                        <div
+                          className="flex-1 border-b border-dashed"
+                          style={{ borderColor: settings.themeColor }}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2">
+                      <div className="flex items-center">
+                        <span className="shrink-0 mr-1">বিষয়:</span>
+                        <div
+                          className="flex-1 border-b border-dashed"
+                          style={{ borderColor: settings.themeColor }}
+                        />
+                      </div>
+                      <div className="flex items-center">
+                        <span className="shrink-0 mr-1">পত্র:</span>
+                        <div
+                          className="flex-1 border-b border-dashed"
+                          style={{ borderColor: settings.themeColor }}
+                        />
+                      </div>
+                      <div className="flex items-center">
+                        <span className="shrink-0 mr-1">বিষয় কোড:</span>
+                        <div
+                          className="flex-1 border-b border-dashed"
+                          style={{ borderColor: settings.themeColor }}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex items-center">
+                      <span className="shrink-0 mr-2">তারিখ:</span>
+                      <div
+                        className="flex-1 border-b border-dashed"
+                        style={{ borderColor: settings.themeColor }}
+                      />
+                    </div>
                   </div>
                 </div>
 
-                {/* Invigilator Signature Box */}
-                <div
-                  className="border rounded-xs p-1.5 text-center flex flex-col justify-end h-14"
-                  style={{ borderColor: settings.themeColor }}
-                >
-                  <div className="border-t border-dashed pt-0.5 text-[8px] text-slate-600 font-medium">
-                    কক্ষ পরিদর্শকের স্বাক্ষর তারিখসহ
+                {/* Right (4 cols): নিয়মাবলী + পরিদর্শকের স্বাক্ষর */}
+                <div className="col-span-4 flex flex-col justify-between space-y-2">
+                  {/* Instructions with QR */}
+                  <div
+                    className="border rounded-xs overflow-hidden flex-1"
+                    style={{ borderColor: settings.themeColor }}
+                  >
+                    <div
+                      className="font-black text-center text-[9px] py-0.5 text-white"
+                      style={{ backgroundColor: settings.themeColor }}
+                    >
+                      নিয়মাবলী
+                    </div>
+                    <div className="p-1.5 flex items-start gap-1">
+                      <div className="text-[7.5px] leading-tight text-slate-800 space-y-0.5 flex-1">
+                        <p>১। বৃত্তাকার ঘরগুলো এমন ভাবে ভরাট করতে হবে যাতে ভেতরের লেখাটি দেখা না যায়।</p>
+                        <p>২। উত্তরপত্রে অবাঞ্ছিত দাগ দেয়া যাবেনা।</p>
+                        <p>৩। উত্তরপত্র ভাঁজ করা যাবেনা।</p>
+                        <p>৪। সেট কোডবিহীন উত্তরপত্র বাতিল হবে।</p>
+                      </div>
+                      <div className="w-10 h-10 shrink-0 border border-black p-0.5 bg-white">
+                        <svg viewBox="0 0 32 32" className="w-full h-full" fill="black">
+                          <rect x="2" y="2" width="8" height="8" />
+                          <rect x="4" y="4" width="4" height="4" fill="white" />
+                          <rect x="22" y="2" width="8" height="8" />
+                          <rect x="24" y="4" width="4" height="4" fill="white" />
+                          <rect x="2" y="22" width="8" height="8" />
+                          <rect x="4" y="24" width="4" height="4" fill="white" />
+                          <rect x="12" y="12" width="8" height="8" />
+                          <rect x="14" y="14" width="4" height="4" fill="white" />
+                          <rect x="12" y="3" width="2" height="6" />
+                          <rect x="23" y="13" width="5" height="4" />
+                          <rect x="13" y="22" width="4" height="5" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Signature Box */}
+                  <div
+                    className="border rounded-xs p-1.5 text-center flex flex-col justify-end h-14"
+                    style={{ borderColor: settings.themeColor }}
+                  >
+                    <div className="border-t border-dashed pt-0.5 text-[8px] text-slate-600 font-medium">
+                      কক্ষ পরিদর্শকের স্বাক্ষর তারিখসহ
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
+            ) : (
+              /* ─────────────────────────────────────────────────────────────
+                  HEADER VARIATION C: BIG HEADER + DIGITAL BUBBLE GRIDS
+              ───────────────────────────────────────────────────────────── */
+              <div className="grid grid-cols-12 gap-2 text-center text-xs mb-3">
+                {/* 1. শ্রেণি - 2 cols */}
+                <div
+                  className="col-span-2 border rounded-xs p-1"
+                  style={{ borderColor: settings.themeColor }}
+                >
+                  <div
+                    className="font-black text-[10px] pb-1 border-b mb-1"
+                    style={{ color: settings.themeColor, borderColor: settings.themeColor }}
+                  >
+                    শ্রেণি
+                  </div>
+                  <div className="space-y-0.5">
+                    {[6, 7, 8, 9, 10, 11, 12].map((cls) => (
+                      <div
+                        key={cls}
+                        className="w-4 h-4 mx-auto rounded-full border text-[9px] font-bold flex items-center justify-center leading-none"
+                        style={{ borderColor: settings.themeColor, color: settings.themeColor }}
+                      >
+                        {toBnNum(cls)}
+                      </div>
+                    ))}
+                  </div>
+                </div>
 
-            {/* Section Title: বহুনির্বাচনি অভীক্ষার উত্তরপত্র matching Screenshot 3 */}
+                {/* 2. রোল নম্বর - 3 cols */}
+                <div
+                  className="col-span-3 border rounded-xs p-1"
+                  style={{ borderColor: settings.themeColor }}
+                >
+                  <div
+                    className="font-black text-[10px] pb-1 border-b mb-1"
+                    style={{ color: settings.themeColor, borderColor: settings.themeColor }}
+                  >
+                    রোল নম্বর
+                  </div>
+                  <div className="grid grid-cols-6 gap-0.5 mb-1">
+                    {Array.from({ length: 6 }).map((_, i) => (
+                      <div
+                        key={i}
+                        className="h-4 border border-dashed"
+                        style={{ borderColor: settings.themeColor }}
+                      />
+                    ))}
+                  </div>
+                  <div className="grid grid-cols-6 gap-0.5">
+                    {Array.from({ length: 6 }).map((_, colIdx) => (
+                      <div key={colIdx} className="space-y-0.5">
+                        {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((digit) => (
+                          <div
+                            key={digit}
+                            className="w-3.5 h-3.5 mx-auto rounded-full border text-[8px] font-bold flex items-center justify-center leading-none"
+                            style={{ borderColor: settings.themeColor, color: settings.themeColor }}
+                          >
+                            {toBnNum(digit)}
+                          </div>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* 3. বিষয় কোড - 2 cols */}
+                <div
+                  className="col-span-2 border rounded-xs p-1"
+                  style={{ borderColor: settings.themeColor }}
+                >
+                  <div
+                    className="font-black text-[10px] pb-1 border-b mb-1"
+                    style={{ color: settings.themeColor, borderColor: settings.themeColor }}
+                  >
+                    বিষয় কোড
+                  </div>
+                  <div className="grid grid-cols-3 gap-0.5 mb-1">
+                    {Array.from({ length: 3 }).map((_, i) => (
+                      <div
+                        key={i}
+                        className="h-4 border border-dashed"
+                        style={{ borderColor: settings.themeColor }}
+                      />
+                    ))}
+                  </div>
+                  <div className="grid grid-cols-3 gap-0.5">
+                    {Array.from({ length: 3 }).map((_, colIdx) => (
+                      <div key={colIdx} className="space-y-0.5">
+                        {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((digit) => (
+                          <div
+                            key={digit}
+                            className="w-3.5 h-3.5 mx-auto rounded-full border text-[8px] font-bold flex items-center justify-center leading-none"
+                            style={{ borderColor: settings.themeColor, color: settings.themeColor }}
+                          >
+                            {toBnNum(digit)}
+                          </div>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* 4. সেট কোড - 2 cols */}
+                <div
+                  className="col-span-2 border rounded-xs p-1"
+                  style={{ borderColor: settings.themeColor }}
+                >
+                  <div
+                    className="font-black text-[10px] pb-1 border-b mb-1"
+                    style={{ color: settings.themeColor, borderColor: settings.themeColor }}
+                  >
+                    সেট কোড
+                  </div>
+                  <div
+                    className="h-4 border border-dashed mb-1"
+                    style={{ borderColor: settings.themeColor }}
+                  />
+                  <div className="space-y-1 pt-0.5">
+                    {["ক", "খ", "গ", "ঘ"].map((st) => (
+                      <div
+                        key={st}
+                        className="w-4 h-4 mx-auto rounded-full border text-[9px] font-bold flex items-center justify-center leading-none"
+                        style={{ borderColor: settings.themeColor, color: settings.themeColor }}
+                      >
+                        {st}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* 5. নিয়মাবলী ও পরিদর্শকের স্বাক্ষর - 3 cols */}
+                <div className="col-span-3 flex flex-col justify-between">
+                  <div
+                    className="border rounded-xs text-left text-[8px] leading-tight overflow-hidden"
+                    style={{ borderColor: settings.themeColor }}
+                  >
+                    <div
+                      className="font-black text-center text-[9px] py-0.5 text-white"
+                      style={{ backgroundColor: settings.themeColor }}
+                    >
+                      নিয়মাবলী
+                    </div>
+                    <div className="p-1 space-y-0.5 text-slate-800">
+                      <p>১। বৃত্তাকার ঘরগুলো এমনভাবে ভরাট করতে হবে যাতে ভেতরের লেখাটি দেখা না যায়।</p>
+                      <p>২। উত্তরপত্রে অবাঞ্ছিত দাগ দেওয়া যাবে না।</p>
+                      <p>৩। উত্তরপত্র ভাঁজ করা যাবে না।</p>
+                      <p>৪। সেট কোডবিহীন উত্তরপত্র বাতিল হবে।</p>
+                    </div>
+                  </div>
+
+                  <div
+                    className="border rounded-xs p-1.5 text-center flex flex-col justify-end h-14"
+                    style={{ borderColor: settings.themeColor }}
+                  >
+                    <div className="border-t border-dashed pt-0.5 text-[8px] text-slate-600 font-medium">
+                      কক্ষ পরিদর্শকের স্বাক্ষর তারিখসহ
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Section Title: বহুনির্বাচনি অভীক্ষার উত্তরপত্র matching Screenshots 1-4 */}
             <div
               className="text-center font-black text-xs sm:text-sm tracking-wide mb-2"
               style={{ color: settings.themeColor }}
@@ -347,13 +671,10 @@ export default function OmrGeneratorPage() {
               বহুনির্বাচনি অভীক্ষার উত্তরপত্র
             </div>
 
-            {/* MCQ Answer Grid (Cols 1-25, 26-50, 51-75, 76-100) */}
+            {/* MCQ Answer Grid (Always 4 Columns matching Screenshots 1, 2, 3, 4) */}
             <div
-              className="grid gap-1.5 border-t pt-1.5"
-              style={{
-                gridTemplateColumns: `repeat(${colsCount}, minmax(0, 1fr))`,
-                borderColor: settings.themeColor,
-              }}
+              className="grid grid-cols-4 gap-1.5 border-t pt-1.5"
+              style={{ borderColor: settings.themeColor }}
             >
               {Array.from({ length: colsCount }).map((_, colIdx) => {
                 const startNum = colIdx * questionsPerCol + 1;
@@ -383,7 +704,10 @@ export default function OmrGeneratorPage() {
                     </div>
 
                     {/* Question Rows */}
-                    <div className="divide-y" style={{ borderColor: `${settings.themeColor}30` }}>
+                    <div
+                      className="divide-y"
+                      style={{ borderColor: `${settings.themeColor}30` }}
+                    >
                       {colQuestions.map((qNum) => (
                         <div
                           key={qNum}
@@ -397,10 +721,7 @@ export default function OmrGeneratorPage() {
                           </span>
 
                           <div className="col-span-5 flex items-center justify-around px-0.5">
-                            {(settings.bubbleFormat === "BANGLA"
-                              ? ["ক", "খ", "গ", "ঘ"]
-                              : ["A", "B", "C", "D"]
-                            ).map((opt) => (
+                            {["ক", "খ", "গ", "ঘ"].map((opt) => (
                               <div
                                 key={opt}
                                 className="w-3.5 h-3.5 rounded-full border text-[7.5px] font-bold flex items-center justify-center leading-none"
@@ -423,16 +744,18 @@ export default function OmrGeneratorPage() {
           </div>
         </div>
 
-        {/* RIGHT COLUMN: Settings Panel matching Screenshot 3 (4 Cols) */}
+        {/* ─────────────────────────────────────────────────────────────
+            RIGHT COLUMN: SETTINGS PANEL matching Screenshots 1, 2, 3, 4
+        ───────────────────────────────────────────────────────────── */}
         <div className="lg:col-span-4 no-print space-y-4">
           <div className="bg-white rounded-xl border border-slate-300 shadow-xs overflow-hidden">
-            {/* Header matching Screenshot 3: Gray bar with centered text 'সেটিংস' */}
+            {/* Header: Gray bar with centered text 'সেটিংস' */}
             <div className="bg-[#e9edf3] py-2 px-4 text-center border-b border-slate-300">
               <h3 className="font-bold text-xs text-slate-700">সেটিংস</h3>
             </div>
 
             <div className="p-4 space-y-4">
-              {/* Green Download Button matching Screenshot 3 */}
+              {/* Green Download Button */}
               <button
                 onClick={handlePrint}
                 className="w-full py-2.5 bg-[#10b981] hover:bg-[#059669] text-white font-bold text-xs rounded-md flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer"
@@ -441,7 +764,7 @@ export default function OmrGeneratorPage() {
                 <span>ডাউনলোড</span>
               </button>
 
-              {/* 1. ব্র্যান্ডিং Section matching Screenshot 3 */}
+              {/* 1. ব্র্যান্ডিং Section */}
               <div className="space-y-2">
                 <h4 className="text-[11px] font-medium text-slate-500">
                   ব্র্যান্ডিং
@@ -502,7 +825,7 @@ export default function OmrGeneratorPage() {
                 </div>
               </div>
 
-              {/* 2. টেমপ্লেট নির্বাচন করুন Section matching Screenshot 3 */}
+              {/* 2. টেমপ্লেট নির্বাচন করুন Section */}
               <div className="space-y-2 pt-2 border-t border-slate-100">
                 <h4 className="text-[11px] font-medium text-slate-500">
                   টেমপ্লেট নির্বাচন করুন
@@ -530,7 +853,7 @@ export default function OmrGeneratorPage() {
                       </div>
                     </div>
                     <span className="text-[10px] font-bold text-slate-700 block">
-                      ইন্সপেকশন সিগনেচার
+                      ই-প্রশ্নব্যাংক সিগনেচার
                     </span>
                   </button>
 
@@ -561,13 +884,13 @@ export default function OmrGeneratorPage() {
                 </div>
               </div>
 
-              {/* 3. সিগনেচার কাস্টমাইজ অপশনস matching Screenshot 3 */}
+              {/* 3. সিগনেচার কাস্টমাইজ অপশনস */}
               <div className="space-y-3 pt-2 border-t border-slate-100">
                 <h4 className="text-xs font-bold text-slate-800">
                   সিগনেচার কাস্টমাইজ অপশনস
                 </h4>
 
-                {/* Theme Colors: 10 Swatches in 2 rows of 5 matching Screenshot 3 */}
+                {/* Theme Colors: 10 Swatches in 2 rows of 5 */}
                 <div>
                   <label className="block text-[11px] text-slate-500 mb-1.5">
                     থিম নির্বাচন করুন
@@ -578,7 +901,7 @@ export default function OmrGeneratorPage() {
                         key={col.hex}
                         type="button"
                         onClick={() => setSettings({ ...settings, themeColor: col.hex })}
-                        className={`h-7 rounded-sm transition-all ${
+                        className={`h-7 rounded-sm transition-all cursor-pointer ${
                           settings.themeColor === col.hex
                             ? "ring-2 ring-slate-800 ring-offset-1 scale-105"
                             : "opacity-90 hover:opacity-100"
@@ -599,7 +922,7 @@ export default function OmrGeneratorPage() {
                     <button
                       type="button"
                       onClick={() => setSettings({ ...settings, headerSize: "SMALL" })}
-                      className={`py-1 rounded text-xs font-bold transition-all ${
+                      className={`py-1.5 rounded text-xs font-bold transition-all cursor-pointer ${
                         settings.headerSize === "SMALL"
                           ? "bg-[#e65364] text-white"
                           : "bg-slate-100 text-slate-600 hover:bg-slate-200"
@@ -610,7 +933,7 @@ export default function OmrGeneratorPage() {
                     <button
                       type="button"
                       onClick={() => setSettings({ ...settings, headerSize: "BIG" })}
-                      className={`py-1 rounded text-xs font-bold transition-all ${
+                      className={`py-1.5 rounded text-xs font-bold transition-all cursor-pointer ${
                         settings.headerSize === "BIG"
                           ? "bg-[#e65364] text-white"
                           : "bg-slate-100 text-slate-600 hover:bg-slate-200"
@@ -621,38 +944,40 @@ export default function OmrGeneratorPage() {
                   </div>
                 </div>
 
-                {/* Info Type: [DIGITAL] [MANUAL] */}
-                <div>
-                  <label className="block text-[11px] text-slate-500 mb-1">
-                    পরীক্ষা ও শিক্ষার্থীর তথ্যের টাইপ
-                  </label>
-                  <div className="grid grid-cols-2 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setSettings({ ...settings, infoType: "DIGITAL" })}
-                      className={`py-1 rounded text-xs font-bold transition-all ${
-                        settings.infoType === "DIGITAL"
-                          ? "bg-[#e65364] text-white"
-                          : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                      }`}
-                    >
-                      DIGITAL
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setSettings({ ...settings, infoType: "MANUAL" })}
-                      className={`py-1 rounded text-xs font-bold transition-all ${
-                        settings.infoType === "MANUAL"
-                          ? "bg-[#e65364] text-white"
-                          : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                      }`}
-                    >
-                      MANUAL
-                    </button>
+                {/* Info Type: [DIGITAL] [MANUAL] (Only shown when BIG header is chosen, as seen in Screenshot 2) */}
+                {settings.headerSize === "BIG" && (
+                  <div>
+                    <label className="block text-[11px] text-slate-500 mb-1">
+                      পরীক্ষা ও শিক্ষার্থীর তথ্যের টাইপ
+                    </label>
+                    <div className="grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setSettings({ ...settings, infoType: "DIGITAL" })}
+                        className={`py-1.5 rounded text-xs font-bold transition-all cursor-pointer ${
+                          settings.infoType === "DIGITAL"
+                            ? "bg-[#e65364] text-white"
+                            : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                        }`}
+                      >
+                        DIGITAL
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSettings({ ...settings, infoType: "MANUAL" })}
+                        className={`py-1.5 rounded text-xs font-bold transition-all cursor-pointer ${
+                          settings.infoType === "MANUAL"
+                            ? "bg-[#e65364] text-white"
+                            : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                        }`}
+                      >
+                        MANUAL
+                      </button>
+                    </div>
                   </div>
-                </div>
+                )}
 
-                {/* Question Count: [40] [60] [80] [100] matching Screenshot 3 */}
+                {/* Question Count: [40] [60] [80] [100] matching Screenshots 1, 2, 3, 4 */}
                 <div>
                   <label className="block text-[11px] text-slate-500 mb-1">
                     প্রশ্ন সংখ্যা
@@ -665,7 +990,7 @@ export default function OmrGeneratorPage() {
                         onClick={() =>
                           setSettings({ ...settings, questionCount: cnt as any })
                         }
-                        className={`py-1 rounded text-xs font-bold transition-all ${
+                        className={`py-1.5 rounded text-xs font-bold transition-all cursor-pointer ${
                           settings.questionCount === cnt
                             ? "bg-[#e65364] text-white"
                             : "bg-slate-100 text-slate-600 hover:bg-slate-200"
@@ -678,7 +1003,7 @@ export default function OmrGeneratorPage() {
                 </div>
               </div>
 
-              {/* Scannable Verification Badge matching Screenshot 3 */}
+              {/* Scannable Verification Badge */}
               <div className="border border-emerald-500 rounded p-2 text-center text-xs text-emerald-700 font-bold flex items-center justify-center gap-1.5 bg-emerald-50/30">
                 <FaCheck className="w-3.5 h-3.5 text-emerald-600" />
                 <span>This OMR is scannable.</span>

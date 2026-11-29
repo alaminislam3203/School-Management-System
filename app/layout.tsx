@@ -16,7 +16,7 @@ const hindSiliguri = Hind_Siliguri({
   subsets: ["bengali"],
   variable: "--font-hind-siliguri",
   display: "swap",
-  preload: true,
+  preload: false,
 });
 
 const exo2 = Exo_2({

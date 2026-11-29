@@ -15,7 +15,7 @@ import {
   FaSparkles,
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
-import { TeacherInstitution } from "@/lib/teacherStorage";
+import { TeacherInstitution } from "@/lib/teacherTypes";
 import { SUBJECT_LIST } from "@/lib/defaultQuizData";
 
 const SAMPLE_MCQ_QUESTIONS = [

@@ -69,12 +69,13 @@ import {
   FaLightbulb,
 } from "react-icons/fa6";
 import { HiSparkles } from "react-icons/hi2";
+import SubjectIconBadge from "@/components/quiz/SubjectIconBadge";
 import { CustomExam } from "@/lib/quizExamStorage";
 import { showConfirmToast } from "@/lib/confirmToast";
 
-export type QuizPaymentMethodType = "BKASH" | "NAGAD" | "ROCKET" | "UPAY";
+type QuizPaymentMethodType = "BKASH" | "NAGAD" | "ROCKET" | "UPAY";
 
-export interface QuizPaymentGatewayOption {
+interface QuizPaymentGatewayOption {
   id: QuizPaymentMethodType;
   name: string;
   englishName: string;
@@ -87,7 +88,7 @@ export interface QuizPaymentGatewayOption {
   badgeClass: string;
 }
 
-export const QUIZ_PAYMENT_GATEWAYS: QuizPaymentGatewayOption[] = [
+const QUIZ_PAYMENT_GATEWAYS: QuizPaymentGatewayOption[] = [
   {
     id: "BKASH",
     name: "বিকাশ",
@@ -2175,17 +2176,20 @@ export default function QuizPage() {
 
                   {/* Card Bottom Area */}
                   <div className="space-y-1.5 w-full pt-0.5">
-                    {/* Corner badge above subject name */}
-                    <div className="flex items-center justify-start">
-                      {count > 0 ? (
-                        <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200">
-                          {count.toLocaleString("bn-BD")}টি MCQ
-                        </span>
-                      ) : (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200">
-                          মডেল টেস্ট প্রস্তুত
-                        </span>
-                      )}
+                    {/* Top Row: Left side Subject Icon, Right side MCQ count badge */}
+                    <div className="flex items-center justify-between gap-1.5">
+                      <SubjectIconBadge subjectName={sub.name} />
+                      <div>
+                        {count > 0 ? (
+                          <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200 shadow-2xs">
+                            {count.toLocaleString("bn-BD")}টি MCQ
+                          </span>
+                        ) : (
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200 shadow-2xs">
+                            মডেল টেস্ট প্রস্তুত
+                          </span>
+                        )}
+                      </div>
                     </div>
 
                     {/* Bottom Row: Subject Name on left, "টেস্টসমূহ দেখুন" button on right */}

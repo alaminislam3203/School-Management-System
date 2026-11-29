@@ -197,28 +197,31 @@ function ClassCardItem({ c }: { c: ClassItem }) {
         </div>
       </div>
 
-      {/* Full-width Card Bottom Action Button on Hover (Matches User's Reference Screenshot) */}
-      {hoveredType && (
-        <Link
-          href={
-            hoveredType === "sheet"
-              ? `/pdfs?classGrade=${c.pdfGrade}`
-              : `/quiz?class=${c.grade}`
-          }
-          onMouseEnter={() => setHoveredType(hoveredType)}
-          onMouseLeave={() => setHoveredType(null)}
-          className={`absolute inset-x-0 bottom-0 py-2.5 px-1.5 text-white font-black text-[11px] sm:text-xs flex items-center justify-center gap-1 transition-all duration-200 z-20 shadow-md ${
-            hoveredType === "sheet"
-              ? "bg-[#0d6efd] hover:bg-[#0b5ed7]"
-              : "bg-[#C8102E] hover:bg-red-700"
-          }`}
-        >
-          <span className="truncate">
-            {classLabel} {hoveredType === "sheet" ? "শিট দেখুন" : "MCQ দেখুন"}
-          </span>
-          <FaArrowRight className="w-3 h-3 shrink-0" />
-        </Link>
-      )}
+      {/* Full-width Card Bottom Action Button with Smooth Slide-Up Animation (Matches User's Reference Screenshot) */}
+      <Link
+        href={
+          hoveredType === "sheet"
+            ? `/pdfs?classGrade=${c.pdfGrade}`
+            : `/quiz?class=${c.grade}`
+        }
+        onMouseEnter={() => setHoveredType(hoveredType || "sheet")}
+        onMouseLeave={() => setHoveredType(null)}
+        tabIndex={hoveredType ? 0 : -1}
+        className={`absolute inset-x-0 bottom-0 py-2.5 px-2 text-white font-black text-[11px] sm:text-xs flex items-center justify-center gap-1.5 z-20 shadow-lg transform transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          hoveredType
+            ? "translate-y-0 opacity-100 pointer-events-auto"
+            : "translate-y-full opacity-0 pointer-events-none"
+        } ${
+          hoveredType === "mcq"
+            ? "bg-gradient-to-r from-[#C8102E] via-[#C8102E] to-[#a00c24] hover:brightness-110 active:scale-98"
+            : "bg-gradient-to-r from-[#0d6efd] via-[#0d6efd] to-[#0b5ed7] hover:brightness-110 active:scale-98"
+        }`}
+      >
+        <span className="truncate tracking-tight font-extrabold">
+          {classLabel} {hoveredType === "sheet" ? "শিট দেখুন" : "MCQ দেখুন"}
+        </span>
+        <FaArrowRight className="w-3 h-3 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
+      </Link>
     </div>
   );
 }

@@ -10,9 +10,10 @@ import RouteProgressBar from '@/components/common/RouteProgressBar';
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith('/admin');
+  const isTeacher = pathname?.startsWith('/teacher') && pathname !== '/teacher/register';
 
-  // If in Admin Panel: No Public Navbar, No Public Footer, Full-width screen
-  if (isAdmin) {
+  // If in Admin Panel or Teacher Portal: No Public Navbar, No Public Footer, Full-width screen
+  if (isAdmin || isTeacher) {
     return (
       <div className="min-h-screen bg-slate-100/90 text-slate-800 antialiased">
         <RouteProgressBar />

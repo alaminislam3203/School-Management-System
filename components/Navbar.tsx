@@ -283,6 +283,7 @@ interface NavLinkItem {
 
 const navLinks: NavLinkItem[] = [
   { href: "/courses", label: "কোর্সসমূহ" },
+  { href: "/teacher", label: "শিক্ষক কর্নার", badge: "নতুন" },
   {
     href: "/about",
     label: "আমাদের সম্পর্কে",

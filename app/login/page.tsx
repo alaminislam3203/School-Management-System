@@ -174,11 +174,18 @@ function LoginFormInner() {
             </form>
 
             {/* Registration Link */}
-            <div className="flex items-center justify-center gap-2 mt-4 text-sm text-gray-600">
-              <p>অ্যাকাউন্ট নেই?</p>
-              <Link href="/register" className="text-[#C8102E] font-semibold hover:underline">
-                রেজিস্ট্রেশন করুন
-              </Link>
+            <div className="flex flex-col items-center justify-center gap-2 mt-4 text-sm text-gray-600">
+              <div className="flex items-center gap-1.5">
+                <p>অ্যাকাউন্ট নেই?</p>
+                <Link href="/register" className="text-[#C8102E] font-semibold hover:underline">
+                  শিক্ষার্থী রেজিস্ট্রেশন
+                </Link>
+              </div>
+              <div className="pt-2 border-t border-slate-100 w-full text-center">
+                <Link href="/teacher/register" className="inline-flex items-center gap-1.5 text-xs text-emerald-700 font-bold hover:underline bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200">
+                  <span>👨‍🏫 শিক্ষক রেজিস্ট্রেশন (৩ মাস ফ্রি ট্রায়াল)</span>
+                </Link>
+              </div>
             </div>
 
           </div>

@@ -180,7 +180,6 @@ export default function ClassSelector() {
                   className="py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-amber-50 hover:bg-amber-600 hover:text-white text-amber-900 border border-amber-200/90 flex items-center justify-center gap-1 transition-all shadow-2xs active:scale-95 group/sheet"
                   title={`${c.title} শিট ও নোট`}
                 >
-                  <FaFileLines className="w-2.5 h-2.5 text-amber-700 group-hover/sheet:text-white shrink-0" />
                   <span>শিট</span>
                 </Link>
                 <Link
@@ -188,7 +187,6 @@ export default function ClassSelector() {
                   className="py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-red-50 hover:bg-[#0d6efd] text-[#C8102E] hover:text-white border border-red-200/90 hover:border-[#C8102E] flex items-center justify-center gap-1 transition-all shadow-2xs active:scale-95 group/mcq"
                   title={`${c.title} MCQ`}
                 >
-                  <FaListCheck className="w-2.5 h-2.5 text-[#C8102E] group-hover/mcq:text-white shrink-0" />
                   <span>MCQ</span>
                 </Link>
               </div>

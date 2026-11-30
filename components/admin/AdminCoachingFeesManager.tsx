@@ -46,7 +46,9 @@ interface AdminCoachingFeesManagerProps {
   onUpdate?: () => void;
 }
 
-export default function AdminCoachingFeesManager({ onUpdate }: AdminCoachingFeesManagerProps = {}) {
+export default function AdminCoachingFeesManager({
+  onUpdate,
+}: AdminCoachingFeesManagerProps = {}) {
   const [fees, setFees] = useState<CoachingFeeRecord[]>([]);
   const [stats, setStats] = useState({
     totalRecords: 0,
@@ -65,7 +67,8 @@ export default function AdminCoachingFeesManager({ onUpdate }: AdminCoachingFees
   const [searchQuery, setSearchQuery] = useState<string>("");
 
   // Receipt Modal State
-  const [selectedReceipt, setSelectedReceipt] = useState<CoachingFeeRecord | null>(null);
+  const [selectedReceipt, setSelectedReceipt] =
+    useState<CoachingFeeRecord | null>(null);
 
   const loadData = async () => {
     setLoading(true);
@@ -115,7 +118,7 @@ export default function AdminCoachingFeesManager({ onUpdate }: AdminCoachingFees
       message: `আপনি কি "${record.studentName}" (রোল: ${record.rollNumber || "N/A"}, শ্রেণি: ${toBengaliClass(record.classGrade)}) এর ${record.month} মাসের ৳${record.amount} ফি অনুমোদন করতে চান? TrxID: ${record.trxId}`,
       confirmText: "হ্যাঁ, অনুমোদন করুন",
       cancelText: "বাতিল",
-      confirmButtonClass: "bg-emerald-600 hover:bg-emerald-700",
+      confirmButtonClass: "",
       onConfirm: async () => {
         try {
           const res = await fetch("/api/coaching-fees", {
@@ -179,9 +182,12 @@ export default function AdminCoachingFeesManager({ onUpdate }: AdminCoachingFees
       cancelText: "বাতিল",
       onConfirm: async () => {
         try {
-          const res = await fetch(`/api/coaching-fees?id=${encodeURIComponent(record.id)}`, {
-            method: "DELETE",
-          });
+          const res = await fetch(
+            `/api/coaching-fees?id=${encodeURIComponent(record.id)}`,
+            {
+              method: "DELETE",
+            },
+          );
           if (res.ok) {
             toast.success("রেকর্ড মুছে ফেলা হয়েছে।");
             loadData();
@@ -210,7 +216,8 @@ export default function AdminCoachingFeesManager({ onUpdate }: AdminCoachingFees
             শিক্ষার্থীদের মাসিক কোচিং ফি (৳১,২০০)
           </h2>
           <p className="text-xs sm:text-sm text-slate-300">
-            বিকাশ ও নগদ TrxID মিলিয়ে অনলাইন ফি ভেরিফাই করুন, অনুমোদন দিন এবং মানি রসিদ প্রিন্ট করুন।
+            বিকাশ ও নগদ TrxID মিলিয়ে অনলাইন ফি ভেরিফাই করুন, অনুমোদন দিন এবং
+            মানি রসিদ প্রিন্ট করুন।
           </p>
         </div>
 
@@ -246,7 +253,9 @@ export default function AdminCoachingFeesManager({ onUpdate }: AdminCoachingFees
           <div className="text-2xl font-black text-emerald-600">
             ৳{stats.approvedAmount.toLocaleString("bn-BD")}
           </div>
-          <div className="text-[10px] text-slate-400">অনুমোদিত পেমেন্ট থেকে</div>
+          <div className="text-[10px] text-slate-400">
+            অনুমোদিত পেমেন্ট থেকে
+          </div>
         </div>
 
         {/* Pending Verification */}
@@ -258,7 +267,9 @@ export default function AdminCoachingFeesManager({ onUpdate }: AdminCoachingFees
           <div className="text-2xl font-black text-amber-600">
             {stats.pendingCount}টি
           </div>
-          <div className="text-[10px] text-amber-600 font-semibold">TrxID যাচাই করুন</div>
+          <div className="text-[10px] text-amber-600 font-semibold">
+            TrxID যাচাই করুন
+          </div>
         </div>
 
         {/* Approved Count */}
@@ -292,9 +303,21 @@ export default function AdminCoachingFeesManager({ onUpdate }: AdminCoachingFees
         <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 pb-3">
           {[
             { id: "ALL", label: "সকল রিকোয়েস্ট" },
-            { id: "PENDING", label: `অপেক্ষমান (${stats.pendingCount})`, badgeClass: "bg-amber-100 text-amber-800" },
-            { id: "APPROVED", label: `অনুমোদিত (${stats.approvedCount})`, badgeClass: "bg-emerald-100 text-emerald-800" },
-            { id: "REJECTED", label: `বাতিল (${stats.rejectedCount})`, badgeClass: "bg-rose-100 text-rose-800" },
+            {
+              id: "PENDING",
+              label: `অপেক্ষমান (${stats.pendingCount})`,
+              badgeClass: "bg-amber-100 text-amber-800",
+            },
+            {
+              id: "APPROVED",
+              label: `অনুমোদিত (${stats.approvedCount})`,
+              badgeClass: "bg-emerald-100 text-emerald-800",
+            },
+            {
+              id: "REJECTED",
+              label: `বাতিল (${stats.rejectedCount})`,
+              badgeClass: "bg-rose-100 text-rose-800",
+            },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -373,7 +396,10 @@ export default function AdminCoachingFeesManager({ onUpdate }: AdminCoachingFees
               >
                 খুঁজুন
               </button>
-              {(statusFilter !== "ALL" || classFilter !== "ALL" || monthFilter !== "ALL" || searchQuery) && (
+              {(statusFilter !== "ALL" ||
+                classFilter !== "ALL" ||
+                monthFilter !== "ALL" ||
+                searchQuery) && (
                 <button
                   type="button"
                   onClick={() => {
@@ -396,10 +422,19 @@ export default function AdminCoachingFeesManager({ onUpdate }: AdminCoachingFees
       <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
         {/* Printable Header */}
         <div className="hidden print:block p-6 border-b border-slate-200 text-center space-y-1">
-          <h1 className="text-xl font-black text-slate-900">শিক্ষানোভা একাডেমি</h1>
-          <p className="text-xs text-slate-600">মাসিক কোচিং ফি কালেকশন রিপোর্ট</p>
+          <h1 className="text-xl font-black text-slate-900">
+            শিক্ষানোভা একাডেমি
+          </h1>
+          <p className="text-xs text-slate-600">
+            মাসিক কোচিং ফি কালেকশন রিপোর্ট
+          </p>
           <div className="text-[10px] text-slate-400 pt-1">
-            মুদ্রণ তারিখ: {new Date().toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric" })}
+            মুদ্রণ তারিখ:{" "}
+            {new Date().toLocaleDateString("bn-BD", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            })}
           </div>
         </div>
 
@@ -421,13 +456,19 @@ export default function AdminCoachingFeesManager({ onUpdate }: AdminCoachingFees
             <tbody className="divide-y divide-slate-100">
               {loading ? (
                 <tr>
-                  <td colSpan={8} className="py-12 text-center text-slate-400 font-bold">
+                  <td
+                    colSpan={8}
+                    className="py-12 text-center text-slate-400 font-bold"
+                  >
                     ফি তথ্য লোড হচ্ছে...
                   </td>
                 </tr>
               ) : fees.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="py-12 text-center text-slate-400 font-medium">
+                  <td
+                    colSpan={8}
+                    className="py-12 text-center text-slate-400 font-medium"
+                  >
                     কোনো ফি রেকর্ড পাওয়া যায়নি।
                   </td>
                 </tr>
@@ -437,7 +478,9 @@ export default function AdminCoachingFeesManager({ onUpdate }: AdminCoachingFees
                   const isPending = record.status === "PENDING";
                   const isRejected = record.status === "REJECTED";
 
-                  const formattedDate = new Date(record.createdAt).toLocaleDateString("bn-BD", {
+                  const formattedDate = new Date(
+                    record.createdAt,
+                  ).toLocaleDateString("bn-BD", {
                     day: "numeric",
                     month: "short",
                     year: "numeric",
@@ -473,10 +516,10 @@ export default function AdminCoachingFeesManager({ onUpdate }: AdminCoachingFees
                               record.paymentMethod === "BKASH"
                                 ? "/assets/images/bkash.png"
                                 : record.paymentMethod === "NAGAD"
-                                ? "/assets/images/nagad.png"
-                                : record.paymentMethod === "ROCKET"
-                                ? "/assets/images/rocket.png"
-                                : "/assets/images/upay.png"
+                                  ? "/assets/images/nagad.png"
+                                  : record.paymentMethod === "ROCKET"
+                                    ? "/assets/images/rocket.png"
+                                    : "/assets/images/upay.png"
                             }
                             alt={record.paymentMethod}
                             className="h-3.5 w-auto object-contain"
@@ -486,10 +529,10 @@ export default function AdminCoachingFeesManager({ onUpdate }: AdminCoachingFees
                               record.paymentMethod === "BKASH"
                                 ? "bg-rose-100 text-rose-800"
                                 : record.paymentMethod === "NAGAD"
-                                ? "bg-amber-100 text-amber-800"
-                                : record.paymentMethod === "ROCKET"
-                                ? "bg-purple-100 text-purple-800"
-                                : "bg-sky-100 text-sky-800"
+                                  ? "bg-amber-100 text-amber-800"
+                                  : record.paymentMethod === "ROCKET"
+                                    ? "bg-purple-100 text-purple-800"
+                                    : "bg-sky-100 text-sky-800"
                             }`}
                           >
                             {record.paymentMethod}
@@ -505,7 +548,10 @@ export default function AdminCoachingFeesManager({ onUpdate }: AdminCoachingFees
                         </div>
                         {record.rollNumber && (
                           <div className="text-[10px] text-slate-500 font-mono mt-0.5">
-                            রোল: <span className="font-bold text-slate-700">{record.rollNumber}</span>
+                            রোল:{" "}
+                            <span className="font-bold text-slate-700">
+                              {record.rollNumber}
+                            </span>
                           </div>
                         )}
                       </td>
@@ -525,7 +571,9 @@ export default function AdminCoachingFeesManager({ onUpdate }: AdminCoachingFees
                         <div className="font-black text-sm text-[#C8102E]">
                           ৳{record.amount}
                         </div>
-                        <div className="text-[10px] text-slate-400 font-semibold">কোচিং ফি</div>
+                        <div className="text-[10px] text-slate-400 font-semibold">
+                          কোচিং ফি
+                        </div>
                       </td>
 
                       {/* Sender Phone */}
@@ -533,11 +581,12 @@ export default function AdminCoachingFeesManager({ onUpdate }: AdminCoachingFees
                         <div className="font-mono text-xs font-bold text-slate-800">
                           {record.senderPhone}
                         </div>
-                        {record.studentPhone && record.studentPhone !== record.senderPhone && (
-                          <div className="text-[10px] text-slate-400">
-                            যোগাযোগ: {record.studentPhone}
-                          </div>
-                        )}
+                        {record.studentPhone &&
+                          record.studentPhone !== record.senderPhone && (
+                            <div className="text-[10px] text-slate-400">
+                              যোগাযোগ: {record.studentPhone}
+                            </div>
+                          )}
                       </td>
 
                       {/* Status */}
@@ -657,22 +706,26 @@ export default function AdminCoachingFeesManager({ onUpdate }: AdminCoachingFees
                         <span>{record.studentName}</span>
                       </h4>
                       <p className="text-[11px] text-slate-500 font-semibold mt-0.5">
-                        {toBengaliClass(record.classGrade)} শ্রেণি {record.rollNumber ? `• রোল ${record.rollNumber}` : ""}
+                        {toBengaliClass(record.classGrade)} শ্রেণি{" "}
+                        {record.rollNumber ? `• রোল ${record.rollNumber}` : ""}
                       </p>
                     </div>
 
                     <div>
                       {isApproved ? (
                         <span className="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 text-[10px] font-black px-2.5 py-1 rounded-full">
-                          <FaCircleCheck className="w-3 h-3 text-emerald-600" /> অনুমোদিত
+                          <FaCircleCheck className="w-3 h-3 text-emerald-600" />{" "}
+                          অনুমোদিত
                         </span>
                       ) : isPending ? (
                         <span className="inline-flex items-center gap-1 bg-amber-100 text-amber-800 text-[10px] font-black px-2.5 py-1 rounded-full animate-pulse">
-                          <FaClock className="w-3 h-3 text-amber-600" /> অপেক্ষমান
+                          <FaClock className="w-3 h-3 text-amber-600" />{" "}
+                          অপেক্ষমান
                         </span>
                       ) : (
                         <span className="inline-flex items-center gap-1 bg-rose-100 text-rose-800 text-[10px] font-black px-2.5 py-1 rounded-full">
-                          <FaCircleXmark className="w-3 h-3 text-rose-600" /> বাতিল
+                          <FaCircleXmark className="w-3 h-3 text-rose-600" />{" "}
+                          বাতিল
                         </span>
                       )}
                     </div>
@@ -681,19 +734,29 @@ export default function AdminCoachingFeesManager({ onUpdate }: AdminCoachingFees
                   {/* Month & Amount */}
                   <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between text-xs">
                     <div>
-                      <span className="text-[10px] text-slate-400 font-bold block">মাসের নাম</span>
-                      <span className="font-black text-slate-800 text-xs">{record.month}</span>
+                      <span className="text-[10px] text-slate-400 font-bold block">
+                        মাসের নাম
+                      </span>
+                      <span className="font-black text-slate-800 text-xs">
+                        {record.month}
+                      </span>
                     </div>
                     <div className="text-right">
-                      <span className="text-[10px] text-slate-400 font-bold block">কোচিং ফি</span>
-                      <span className="font-black text-sm text-[#C8102E]">৳{record.amount}</span>
+                      <span className="text-[10px] text-slate-400 font-bold block">
+                        কোচিং ফি
+                      </span>
+                      <span className="font-black text-sm text-[#C8102E]">
+                        ৳{record.amount}
+                      </span>
                     </div>
                   </div>
 
                   {/* TrxID & Phone */}
                   <div className="space-y-1.5 text-xs">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-bold text-slate-500">TrxID:</span>
+                      <span className="text-[11px] font-bold text-slate-500">
+                        TrxID:
+                      </span>
                       <div className="flex items-center gap-1.5">
                         <span className="font-mono font-black text-slate-900 bg-slate-100 px-2 py-0.5 rounded border border-slate-200 text-xs">
                           {record.trxId}
@@ -716,15 +779,17 @@ export default function AdminCoachingFeesManager({ onUpdate }: AdminCoachingFees
                             record.paymentMethod === "BKASH"
                               ? "/assets/images/bkash.png"
                               : record.paymentMethod === "NAGAD"
-                              ? "/assets/images/nagad.png"
-                              : record.paymentMethod === "ROCKET"
-                              ? "/assets/images/rocket.png"
-                              : "/assets/images/upay.png"
+                                ? "/assets/images/nagad.png"
+                                : record.paymentMethod === "ROCKET"
+                                  ? "/assets/images/rocket.png"
+                                  : "/assets/images/upay.png"
                           }
                           alt={record.paymentMethod}
                           className="h-3.5 w-auto object-contain"
                         />
-                        <span className="text-[11px] font-bold text-slate-500">প্রেরক:</span>
+                        <span className="text-[11px] font-bold text-slate-500">
+                          প্রেরক:
+                        </span>
                       </div>
                       <a
                         href={`tel:${record.senderPhone}`}
@@ -799,8 +864,12 @@ export default function AdminCoachingFeesManager({ onUpdate }: AdminCoachingFees
                   ৳
                 </div>
                 <div>
-                  <h4 className="text-sm font-black text-slate-900">মানি রসিদ (Money Receipt)</h4>
-                  <p className="text-[10px] text-slate-400 font-mono">#{selectedReceipt.id}</p>
+                  <h4 className="text-sm font-black text-slate-900">
+                    মানি রসিদ (Money Receipt)
+                  </h4>
+                  <p className="text-[10px] text-slate-400 font-mono">
+                    #{selectedReceipt.id}
+                  </p>
                 </div>
               </div>
 
@@ -816,41 +885,64 @@ export default function AdminCoachingFeesManager({ onUpdate }: AdminCoachingFees
             {/* Receipt Body */}
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 text-xs">
               <div className="text-center pb-2 border-b border-slate-200 space-y-0.5">
-                <h3 className="font-black text-base text-slate-800">শিক্ষানোভা একাডেমি</h3>
-                <p className="text-[10px] text-slate-500">মাসিক কোচিং ফি পরিশোধের রসিদ</p>
+                <h3 className="font-black text-base text-slate-800">
+                  শিক্ষানোভা একাডেমি
+                </h3>
+                <p className="text-[10px] text-slate-500">
+                  মাসিক কোচিং ফি পরিশোধের রসিদ
+                </p>
               </div>
 
               <div className="space-y-2">
                 <div className="flex justify-between">
-                  <span className="text-slate-500 font-semibold">শিক্ষার্থীর নাম:</span>
-                  <span className="font-black text-slate-900">{selectedReceipt.studentName}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-500 font-semibold">শ্রেণি ও রোল:</span>
-                  <span className="font-bold text-slate-800">
-                    {toBengaliClass(selectedReceipt.classGrade)} শ্রেণি {selectedReceipt.rollNumber ? `(রোল: ${selectedReceipt.rollNumber})` : ""}
+                  <span className="text-slate-500 font-semibold">
+                    শিক্ষার্থীর নাম:
+                  </span>
+                  <span className="font-black text-slate-900">
+                    {selectedReceipt.studentName}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500 font-semibold">ফি এর মাস:</span>
-                  <span className="font-black text-blue-700">{selectedReceipt.month}</span>
+                  <span className="text-slate-500 font-semibold">
+                    শ্রেণি ও রোল:
+                  </span>
+                  <span className="font-bold text-slate-800">
+                    {toBengaliClass(selectedReceipt.classGrade)} শ্রেণি{" "}
+                    {selectedReceipt.rollNumber
+                      ? `(রোল: ${selectedReceipt.rollNumber})`
+                      : ""}
+                  </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500 font-semibold">টাকার পরিমাণ:</span>
-                  <span className="font-black text-base text-[#C8102E]">৳{selectedReceipt.amount}</span>
+                  <span className="text-slate-500 font-semibold">
+                    ফি এর মাস:
+                  </span>
+                  <span className="font-black text-blue-700">
+                    {selectedReceipt.month}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-slate-500 font-semibold">
+                    টাকার পরিমাণ:
+                  </span>
+                  <span className="font-black text-base text-[#C8102E]">
+                    ৳{selectedReceipt.amount}
+                  </span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-slate-500 font-semibold">পেমেন্ট মাধ্যম:</span>
+                  <span className="text-slate-500 font-semibold">
+                    পেমেন্ট মাধ্যম:
+                  </span>
                   <div className="flex items-center gap-1.5 font-bold text-slate-800">
                     <img
                       src={
                         selectedReceipt.paymentMethod === "BKASH"
                           ? "/assets/images/bkash.png"
                           : selectedReceipt.paymentMethod === "NAGAD"
-                          ? "/assets/images/nagad.png"
-                          : selectedReceipt.paymentMethod === "ROCKET"
-                          ? "/assets/images/rocket.png"
-                          : "/assets/images/upay.png"
+                            ? "/assets/images/nagad.png"
+                            : selectedReceipt.paymentMethod === "ROCKET"
+                              ? "/assets/images/rocket.png"
+                              : "/assets/images/upay.png"
                       }
                       alt={selectedReceipt.paymentMethod}
                       className="h-4 w-auto object-contain"
@@ -859,27 +951,39 @@ export default function AdminCoachingFeesManager({ onUpdate }: AdminCoachingFees
                   </div>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500 font-semibold">প্রেরকের নম্বর:</span>
-                  <span className="font-mono font-bold text-slate-800">{selectedReceipt.senderPhone}</span>
+                  <span className="text-slate-500 font-semibold">
+                    প্রেরকের নম্বর:
+                  </span>
+                  <span className="font-mono font-bold text-slate-800">
+                    {selectedReceipt.senderPhone}
+                  </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500 font-semibold">Transaction ID:</span>
+                  <span className="text-slate-500 font-semibold">
+                    Transaction ID:
+                  </span>
                   <span className="font-mono font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                     {selectedReceipt.trxId}
                   </span>
                 </div>
                 <div className="flex justify-between items-center pt-2 border-t border-slate-200">
-                  <span className="text-slate-500 font-semibold">স্ট্যাটাস:</span>
+                  <span className="text-slate-500 font-semibold">
+                    স্ট্যাটাস:
+                  </span>
                   <span
                     className={`font-black text-xs px-2.5 py-0.5 rounded-full ${
                       selectedReceipt.status === "APPROVED"
                         ? "bg-emerald-100 text-emerald-800"
                         : selectedReceipt.status === "PENDING"
-                        ? "bg-amber-100 text-amber-800"
-                        : "bg-rose-100 text-rose-800"
+                          ? "bg-amber-100 text-amber-800"
+                          : "bg-rose-100 text-rose-800"
                     }`}
                   >
-                    {selectedReceipt.status === "APPROVED" ? "পরিশোধিত (APPROVED)" : selectedReceipt.status === "PENDING" ? "অপেক্ষমান (PENDING)" : "বাতিল (REJECTED)"}
+                    {selectedReceipt.status === "APPROVED"
+                      ? "পরিশোধিত (APPROVED)"
+                      : selectedReceipt.status === "PENDING"
+                        ? "অপেক্ষমান (PENDING)"
+                        : "বাতিল (REJECTED)"}
                   </span>
                 </div>
               </div>

@@ -152,7 +152,7 @@ export default function TeacherSidebar({ institutionName }: TeacherSidebarProps)
   ];
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-[#051e36] text-white select-none font-sans">
+    <div className="flex flex-col h-full bg-[#051e36] text-white select-none font-sans group/sidebar">
       {/* Brand Header matching Admin Sidebar Logo Style */}
       <div className="p-3.5 sm:p-4 border-b border-[#0b2b4c] flex items-center justify-between">
         <Link
@@ -191,7 +191,7 @@ export default function TeacherSidebar({ institutionName }: TeacherSidebarProps)
       </div>
 
       {/* Navigation Sections matching screenshot 1 & 2 */}
-      <div className="flex-1 overflow-y-auto px-3.5 py-4 space-y-5 scrollbar-thin scrollbar-thumb-slate-700">
+      <div className="flex-1 px-3.5 py-4 space-y-5 teacher-sidebar-scroll">
         {menuSections.map((sec, sIdx) => (
           <div key={sIdx} className="space-y-1.5">
             {/* Category Title: Bold white Bengali text matching screenshot */}

@@ -83,7 +83,9 @@ export default function TeacherRegisterPage() {
           } catch {}
         }
 
-        toast.success("শিক্ষক একাউন্ট সফলভাবে তৈরি হয়েছে! ৩ মাস ফ্রি ট্রায়াল সক্রিয় হয়েছে।");
+        toast.success(
+          "শিক্ষক একাউন্ট সফলভাবে তৈরি হয়েছে! ৩ মাস ফ্রি ট্রায়াল সক্রিয় হয়েছে।",
+        );
         router.push("/teacher");
       } else {
         toast.success("রেজিস্ট্রেশন সফল হয়েছে! অনুগ্রহ করে লগইন করুন।");
@@ -114,7 +116,8 @@ export default function TeacherRegisterPage() {
           শিক্ষক ও প্রতিষ্ঠান একাউন্ট তৈরি করুন
         </h2>
         <p className="mt-1 text-xs text-slate-500 font-medium">
-          প্রশ্নপত্র তৈরি, OMR শিট মেকার ও স্মার্টবোর্ড ব্যবহারের জন্য একাউন্ট খুলুন
+          প্রশ্নপত্র তৈরি, OMR শিট মেকার ও স্মার্টবোর্ড ব্যবহারের জন্য একাউন্ট
+          খুলুন
         </p>
       </div>
 
@@ -242,7 +245,7 @@ export default function TeacherRegisterPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-black text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 shadow-md transition-all active:scale-98 cursor-pointer mt-2"
+              className="w-full py-3 bg-[#C8102E] hover:bg-[#9B0017] disabled:opacity-50 text-white font-black text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 shadow-md transition-all active:scale-98 cursor-pointer mt-2"
             >
               {loading ? (
                 <span>অ্যাকাউন্ট তৈরি হচ্ছে...</span>
@@ -258,13 +261,19 @@ export default function TeacherRegisterPage() {
           <div className="mt-5 pt-4 border-t border-slate-100 text-center space-y-2">
             <p className="text-xs text-slate-500">
               ইতিমধ্যে অ্যাকাউন্ট রয়েছে?{" "}
-              <Link href="/login" className="text-emerald-700 font-bold hover:underline">
+              <Link
+                href="/login"
+                className="text-emerald-700 font-bold hover:underline"
+              >
                 লগইন করুন
               </Link>
             </p>
             <p className="text-xs text-slate-400">
               শিক্ষার্থী অ্যাকাউন্ট করতে চান?{" "}
-              <Link href="/register" className="text-[#C8102E] font-bold hover:underline">
+              <Link
+                href="/register"
+                className="text-[#C8102E] font-bold hover:underline"
+              >
                 শিক্ষার্থী রেজিস্ট্রেশন
               </Link>
             </p>

@@ -25,7 +25,9 @@ const DIVISIONS = [
 ];
 
 export default function TeacherInstitutionPage() {
-  const [institution, setInstitution] = useState<TeacherInstitution | null>(null);
+  const [institution, setInstitution] = useState<TeacherInstitution | null>(
+    null,
+  );
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
@@ -47,7 +49,9 @@ export default function TeacherInstitutionPage() {
         if (data.success && data.institution) {
           setInstitution(data.institution);
           setInstitutionName(data.institution.institutionName || "");
-          setInstitutionEnglishName(data.institution.institutionEnglishName || "");
+          setInstitutionEnglishName(
+            data.institution.institutionEnglishName || "",
+          );
           setDivision(data.institution.division || "ঢাকা");
           setDistrict(data.institution.district || "ঢাকা");
           setUpazila(data.institution.upazila || "");
@@ -102,7 +106,10 @@ export default function TeacherInstitutionPage() {
       {/* Top Header */}
       <div>
         <div className="flex items-center gap-2 text-xs font-bold text-slate-500 mb-1">
-          <Link href="/teacher" className="hover:text-slate-800 transition-colors">
+          <Link
+            href="/teacher"
+            className="hover:text-slate-800 transition-colors"
+          >
             ড্যাশবোর্ড
           </Link>
           <span>/</span>
@@ -112,12 +119,16 @@ export default function TeacherInstitutionPage() {
           প্রতিষ্ঠানের তথ্য ও সেটিংস
         </h1>
         <p className="text-xs text-slate-500 font-medium">
-          এখানে দেওয়া প্রতিষ্ঠানের নাম ও ঠিকানা আপনার তৈরি সকল প্রশ্নপত্র ও OMR শিটে স্বয়ংক্রিয়ভাবে প্রদর্শিত হবে।
+          এখানে দেওয়া প্রতিষ্ঠানের নাম ও ঠিকানা আপনার তৈরি সকল প্রশ্নপত্র ও OMR
+          শিটে স্বয়ংক্রিয়ভাবে প্রদর্শিত হবে।
         </p>
       </div>
 
       {/* Main Form */}
-      <form onSubmit={handleSave} className="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-xs space-y-5">
+      <form
+        onSubmit={handleSave}
+        className="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-xs space-y-5"
+      >
         <div className="flex items-center gap-2.5 pb-4 border-b border-slate-100">
           <FaBuildingColumns className="text-emerald-600 w-5 h-5" />
           <h3 className="font-black text-base text-slate-800">
@@ -249,7 +260,7 @@ export default function TeacherInstitutionPage() {
           <button
             type="submit"
             disabled={saving}
-            className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-xl font-black text-xs sm:text-sm flex items-center gap-2 transition-colors shadow-md cursor-pointer"
+            className="px-6 py-2.5 bg-[#C8102E] hover:bg-[#9B0017] disabled:opacity-50 text-white rounded-xl font-black text-xs sm:text-sm flex items-center gap-2 transition-colors shadow-md cursor-pointer"
           >
             <FaFloppyDisk className="w-3.5 h-3.5" />
             <span>{saving ? "আপডেট হচ্ছে..." : "তথ্য সংরক্ষণ করুন"}</span>

@@ -21,7 +21,8 @@ const SMARTBOARD_QUESTIONS = [
     q: "সালোকসংশ্লেষণ প্রক্রিয়ায় উদ্ভিদের সবুজ পাতায় কোন রঞ্জক পদার্থ কাজ করে?",
     options: ["ক্যারোটিন", "ক্লোরোফিল", "জ্যান্থোফিল", "অ্যান্থোসায়ানিন"],
     answerIdx: 1,
-    explanation: "উদ্ভিদের ক্লোরোপ্লাস্টে থাকা ক্লোরোফিল সূর্যালোক শোষণ করে শর্করা জাতীয় খাদ্য তৈরি করে।",
+    explanation:
+      "উদ্ভিদের ক্লোরোপ্লাস্টে থাকা ক্লোরোফিল সূর্যালোক শোষণ করে শর্করা জাতীয় খাদ্য তৈরি করে।",
   },
   {
     q: "কম্পিউটারের কোন মেমোরি বিদ্যুৎ চলে গেলে তথ্য মুছে যায় (ভলাটাইল)?",
@@ -33,7 +34,8 @@ const SMARTBOARD_QUESTIONS = [
     q: "নিচের কোনটি মৌলিক সংখ্যা (Prime Number)?",
     options: ["৯", "১৫", "২৭", "২৯"],
     answerIdx: 3,
-    explanation: "২৯ সংখ্যাটিকে ১ এবং ২৯ ছাড়া অন্য কোনো সংখ্যা দ্বারা নিঃশেষে ভাগ করা যায় না।",
+    explanation:
+      "২৯ সংখ্যাটিকে ১ এবং ২৯ ছাড়া অন্য কোনো সংখ্যা দ্বারা নিঃশেষে ভাগ করা যায় না।",
   },
   {
     q: "বায়ুমণ্ডলে সর্বাধিক পরিমাণে উপস্থিত গ্যাস কোনটি?",
@@ -108,7 +110,10 @@ export default function SmartboardPage() {
       <div className="flex items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2 text-xs font-bold text-slate-500 mb-1">
-            <Link href="/teacher" className="hover:text-slate-800 transition-colors">
+            <Link
+              href="/teacher"
+              className="hover:text-slate-800 transition-colors"
+            >
               ড্যাশবোর্ড
             </Link>
             <span>/</span>
@@ -118,7 +123,8 @@ export default function SmartboardPage() {
             ডিজিটাল ক্লাসরুম স্মার্টবোর্ড
           </h1>
           <p className="text-xs text-slate-500 font-medium">
-            প্রজেক্টর বা ডিজিটাল বোর্ডে কুইজ প্রদর্শন ও শিক্ষার্থীদের সরাসরি ক্লাসে অংশগ্রহণ করান।
+            প্রজেক্টর বা ডিজিটাল বোর্ডে কুইজ প্রদর্শন ও শিক্ষার্থীদের সরাসরি
+            ক্লাসে অংশগ্রহণ করান।
           </p>
         </div>
 
@@ -147,7 +153,8 @@ export default function SmartboardPage() {
           <div className="flex items-center gap-2">
             <span className="w-3 h-3 rounded-full bg-emerald-400 animate-ping" />
             <span className="text-xs font-black uppercase tracking-wider text-emerald-400">
-              প্রশ্ন {toBnNum(currentIdx + 1)} / {toBnNum(SMARTBOARD_QUESTIONS.length)}
+              প্রশ্ন {toBnNum(currentIdx + 1)} /{" "}
+              {toBnNum(SMARTBOARD_QUESTIONS.length)}
             </span>
           </div>
 
@@ -169,7 +176,11 @@ export default function SmartboardPage() {
               className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors"
               title={timerRunning ? "পজ করুন" : "স্টার্ট করুন"}
             >
-              {timerRunning ? <FaPause className="w-3.5 h-3.5" /> : <FaPlay className="w-3.5 h-3.5" />}
+              {timerRunning ? (
+                <FaPause className="w-3.5 h-3.5" />
+              ) : (
+                <FaPlay className="w-3.5 h-3.5" />
+              )}
             </button>
             <button
               onClick={() => {
@@ -227,7 +238,9 @@ export default function SmartboardPage() {
         {/* Explanation when revealed */}
         {showAnswer && (
           <div className="bg-emerald-950/40 border border-emerald-800/60 rounded-xl p-3.5 my-3 text-xs text-emerald-200 flex items-start gap-2.5">
-            <span className="font-black text-emerald-400 shrink-0">ব্যাখ্যা:</span>
+            <span className="font-black text-emerald-400 shrink-0">
+              ব্যাখ্যা:
+            </span>
             <span>{currentQ.explanation}</span>
           </div>
         )}
@@ -254,7 +267,7 @@ export default function SmartboardPage() {
           <button
             onClick={handleNext}
             disabled={currentIdx === SMARTBOARD_QUESTIONS.length - 1}
-            className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-30 text-white font-bold text-xs flex items-center gap-1.5 transition-colors"
+            className="px-4 py-2.5 rounded-xl bg-[#C8102E] hover:bg-[#9B0017] disabled:opacity-30 text-white font-bold text-xs flex items-center gap-1.5 transition-colors"
           >
             <span>পরবর্তী</span>
             <FaArrowRight className="w-3 h-3" />

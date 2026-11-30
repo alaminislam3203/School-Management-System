@@ -3,7 +3,10 @@ import TeacherSidebar from "@/components/teacher/TeacherSidebar";
 import Link from "next/link";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
-import { getTeacherInstitution, getRemainingTrialDays } from "@/lib/teacherStorage";
+import {
+  getTeacherInstitution,
+  getRemainingTrialDays,
+} from "@/lib/teacherStorage";
 import {
   FaSquarePlus,
   FaListUl,
@@ -14,7 +17,8 @@ import {
 
 export const metadata = {
   title: "শিক্ষক ড্যাশবোর্ড | Shikkha Nova",
-  description: "শিক্ষকদের প্রশ্নপত্র তৈরি, OMR শিট মেকার ও অনলাইন পরীক্ষা পরিচালনা প্ল্যাটফর্ম",
+  description:
+    "শিক্ষকদের প্রশ্নপত্র তৈরি, OMR শিট মেকার ও অনলাইন পরীক্ষা পরিচালনা প্ল্যাটফর্ম",
 };
 
 export default async function TeacherLayout({
@@ -83,7 +87,7 @@ export default async function TeacherLayout({
             {/* Quick Action: OMR Maker */}
             <Link
               href="/teacher/omr"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shadow-xs"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0d6efd] hover:bg-slate-800 text-white text-xs font-bold transition-colors shadow-xs"
             >
               <FaListUl className="w-3.5 h-3.5" />
               <span>OMR তৈরি</span>

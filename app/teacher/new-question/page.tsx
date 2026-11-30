@@ -721,7 +721,7 @@ export default function NewQuestionPage() {
               </button>
               <button
                 onClick={handlePrint}
-                className="px-5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-2 shadow-xs transition-colors cursor-pointer"
+                className="px-5 py-2 rounded-lg bg-[#C8102E] hover:bg-[#9B0017] text-white font-bold text-xs flex items-center gap-2 shadow-xs transition-colors cursor-pointer"
               >
                 <FaPrint className="w-3.5 h-3.5" />
                 <span>প্রিন্ট / PDF সেভ</span>

@@ -65,7 +65,12 @@ const SAMPLE_MCQ_QUESTIONS = [
   },
   {
     q: "বাংলাদেশের জাতীয় কবির নাম কী?",
-    options: ["রবীন্দ্রনাথ ঠাকুর", "কাজী নজরুল ইসলাম", "জসীমউদ্দীন", "জীবনানন্দ দাশ"],
+    options: [
+      "রবীন্দ্রনাথ ঠাকুর",
+      "কাজী নজরুল ইসলাম",
+      "জসীমউদ্দীন",
+      "জীবনানন্দ দাশ",
+    ],
     ans: "কাজী নজরুল ইসলাম",
   },
 ];
@@ -80,15 +85,22 @@ function toBnNum(num: number): string {
 }
 
 export default function QuestionMakerPage() {
-  const [institution, setInstitution] = useState<TeacherInstitution | null>(null);
+  const [institution, setInstitution] = useState<TeacherInstitution | null>(
+    null,
+  );
   const [selectedClass, setSelectedClass] = useState<number>(7);
   const [selectedSubject, setSelectedSubject] = useState<string>("বিজ্ঞান");
-  const [examTitle, setExamTitle] = useState<string>("অর্ধবার্ষিক মূল্যায়ন পরীক্ষা");
+  const [examTitle, setExamTitle] = useState<string>(
+    "অর্ধবার্ষিক মূল্যায়ন পরীক্ষা",
+  );
   const [timeMinutes, setTimeMinutes] = useState<number>(30);
   const [totalMarks, setTotalMarks] = useState<number>(20);
   const [questionCount, setQuestionCount] = useState<number>(10);
-  const [questionType, setQuestionType] = useState<"MCQ" | "CREATIVE" | "SHORT">("MCQ");
-  const [generatedQuestions, setGeneratedQuestions] = useState(SAMPLE_MCQ_QUESTIONS);
+  const [questionType, setQuestionType] = useState<
+    "MCQ" | "CREATIVE" | "SHORT"
+  >("MCQ");
+  const [generatedQuestions, setGeneratedQuestions] =
+    useState(SAMPLE_MCQ_QUESTIONS);
   const printRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -150,7 +162,10 @@ export default function QuestionMakerPage() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 no-print">
         <div>
           <div className="flex items-center gap-2 text-xs font-bold text-slate-500 mb-1">
-            <Link href="/teacher" className="hover:text-slate-800 transition-colors">
+            <Link
+              href="/teacher"
+              className="hover:text-slate-800 transition-colors"
+            >
               ড্যাশবোর্ড
             </Link>
             <span>/</span>
@@ -160,13 +175,14 @@ export default function QuestionMakerPage() {
             স্কুল ও বোর্ড মডেল প্রশ্নপত্র মেকার
           </h1>
           <p className="text-xs text-slate-500 font-medium">
-            শ্রেণি ও বিষয় নির্বাচন করে সরাসরি স্কুলের প্যাডে প্রিন্ট উপযোগী প্রশ্নপত্র তৈরি করুন।
+            শ্রেণি ও বিষয় নির্বাচন করে সরাসরি স্কুলের প্যাডে প্রিন্ট উপযোগী
+            প্রশ্নপত্র তৈরি করুন।
           </p>
         </div>
 
         <button
           onClick={handlePrint}
-          className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs sm:text-sm flex items-center gap-2 shadow-md transition-all active:scale-95 cursor-pointer"
+          className="px-5 py-2.5 rounded-xl bg-[#C8102E] hover:bg-[#9B0017] text-white font-black text-xs sm:text-sm flex items-center gap-2 shadow-md transition-all active:scale-95 cursor-pointer"
         >
           <FaPrint className="w-4 h-4" />
           <span>প্রিন্ট / PDF ডাউনলোড</span>
@@ -333,13 +349,15 @@ export default function QuestionMakerPage() {
                 বিষয়: {selectedSubject} • শ্রেণি: {toBnNum(selectedClass)}ম
               </div>
               <div>
-                সময়: {toBnNum(timeMinutes)} মিনিট • পূর্ণমান: {toBnNum(totalMarks)}
+                সময়: {toBnNum(timeMinutes)} মিনিট • পূর্ণমান:{" "}
+                {toBnNum(totalMarks)}
               </div>
             </div>
 
             {/* Instructions */}
             <div className="text-xs text-slate-600 italic mb-5 text-center font-sans">
-              [বিশেষ নির্দেশ: সকল প্রশ্নের উত্তর আবশ্যক। প্রতিটি প্রশ্নের মান ১।]
+              [বিশেষ নির্দেশ: সকল প্রশ্নের উত্তর আবশ্যক। প্রতিটি প্রশ্নের মান
+              ১।]
             </div>
 
             {/* Questions List */}
@@ -369,7 +387,8 @@ export default function QuestionMakerPage() {
 
             {/* Footer Pad Note */}
             <div className="mt-12 pt-4 border-t border-slate-200 text-center text-[10px] text-slate-500 font-sans">
-              Shikkha Nova স্মার্ট শিক্ষক প্যানেল দ্বারা স্বয়ংক্রিয়ভাবে প্রস্তুতকৃত।
+              Shikkha Nova স্মার্ট শিক্ষক প্যানেল দ্বারা স্বয়ংক্রিয়ভাবে
+              প্রস্তুতকৃত।
             </div>
           </div>
         </div>

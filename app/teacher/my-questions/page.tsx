@@ -152,28 +152,18 @@ export default function MyQuestionsPage() {
       {/* ─────────────────────────────────────────────────────────────
           HEADER SECTION (MATCHING SCREENSHOT 1)
       ───────────────────────────────────────────────────────────── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-xl bg-[#051e36] text-white flex items-center justify-center shadow-sm shrink-0">
-            <FaCloud className="w-6 h-6" />
-          </div>
-          <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-              আমার তৈরি প্রশ্ন
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-              আপনার তৈরি সকল প্রশ্ন ক্লাউডে নিরাপদে সংরক্ষিত রয়েছে।
-            </p>
-          </div>
+      <div className="flex items-center gap-3.5">
+        <div className="w-12 h-12 rounded-xl bg-[#051e36] text-white flex items-center justify-center shadow-sm shrink-0">
+          <FaCloud className="w-6 h-6" />
         </div>
-
-        <Link
-          href="/teacher/new-question"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#008f5d] hover:bg-[#007a4f] text-white font-bold text-xs shadow-xs transition-colors no-underline self-start sm:self-auto"
-        >
-          <FaPlus className="w-3.5 h-3.5" />
-          <span>নতুন প্রশ্ন তৈরি করুন</span>
-        </Link>
+        <div>
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            আমার তৈরি প্রশ্ন
+          </h1>
+          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+            আপনার তৈরি সকল প্রশ্ন ক্লাউডে নিরাপদে সংরক্ষিত রয়েছে।
+          </p>
+        </div>
       </div>
 
       {/* ─────────────────────────────────────────────────────────────

@@ -752,20 +752,59 @@ export default function SmartboardPage() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [currentSlideIdx, slides.length]);
 
-  // Load question paper from modal
-  const handleLoadPaper = (title: string) => {
+  // Load question paper from modal or API
+  const handleLoadPaper = (title: string, customQList?: any[], brandName?: string) => {
     setPaperTitle(title);
-    const newSlides: SlideItem[] = DEFAULT_QUESTIONS.map((q) => ({
-      id: "slide-" + q.id,
+    if (brandName) setAuthorBrand(brandName);
+
+    const source = customQList && customQList.length > 0 ? customQList : DEFAULT_QUESTIONS;
+    const newSlides: SlideItem[] = source.map((q: any, i: number) => ({
+      id: "slide-" + (q.id || i + 1),
       type: "question",
-      question: q,
+      question: {
+        id: String(q.id || `q-${i + 1}`),
+        questionNumber: i + 1,
+        questionText: q.questionText || q.q,
+        options: Array.isArray(q.options)
+          ? q.options.map((opt: any, oIdx: number) => ({
+              label: typeof opt === "string" ? ["ক", "খ", "গ", "ঘ"][oIdx] : (opt.label || ["ক", "খ", "গ", "ঘ"][oIdx]),
+              text: typeof opt === "string" ? opt : (opt.text || ""),
+            }))
+          : (q.opts || []).map((optText: string, oIdx: number) => ({
+              label: ["ক", "খ", "গ", "ঘ"][oIdx] || String(oIdx + 1),
+              text: optText,
+            })),
+        correctAnswer:
+          typeof q.correctAnswer === "number"
+            ? q.correctAnswer
+            : typeof q.ans === "number"
+            ? q.ans
+            : 0,
+        boardTag: q.boardTag || q.info || q.chapter || "",
+      },
       selectedOption: null,
       revealedAnswer: false,
     }));
+
     setSlides(newSlides);
     setCurrentSlideIdx(0);
     setShowLoadModal(false);
-    toast.success(`'${title}' প্রশ্নপত্র সফলভাবে লোড হয়েছে!`);
+    toast.success(`'${title}' থেকে ${newSlides.length}টি প্রশ্ন লোড হয়েছে!`);
+  };
+
+  // Helper to fetch ICT questions on demand
+  const handleLoadIctPaper = async () => {
+    try {
+      const res = await fetch("/api/teacher/questions?subject=ICT&limit=25");
+      const data = await res.json();
+      if (data.success && Array.isArray(data.questions) && data.questions.length > 0) {
+        handleLoadPaper("তথ্য ও যোগাযোগ প্রযুক্তি (ICT) মডেল টেস্ট", data.questions, "এইচএসসি ২০২৬");
+      } else {
+        handleLoadPaper("তথ্য ও যোগাযোগ প্রযুক্তি (ICT)", DEFAULT_QUESTIONS);
+      }
+    } catch {
+      handleLoadPaper("তথ্য ও যোগাযোগ প্রযুক্তি (ICT)", DEFAULT_QUESTIONS);
+    }
   };
 
   // Get CSS background style for boardBg

@@ -19,6 +19,7 @@ import {
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
 import { OmrToken } from "../tokens/page";
+import DynamicQRCode from "@/components/common/DynamicQRCode";
 
 const TOKENS_STORAGE_KEY = "teacher_omr_tokens_v1";
 

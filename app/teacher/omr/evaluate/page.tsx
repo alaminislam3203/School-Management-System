@@ -72,14 +72,20 @@ export default function OmrEvaluatePage() {
       try {
         const res = await fetch("/api/omr/tokens");
         const data = await res.json();
-        if (data.success && Array.isArray(data.tokens) && data.tokens.length > 0) {
+        if (
+          data.success &&
+          Array.isArray(data.tokens) &&
+          data.tokens.length > 0
+        ) {
           const serverTokens: OmrToken[] = data.tokens;
           const tokenMap = new Map<string, OmrToken>();
           serverTokens.forEach((t) => tokenMap.set(t.tokenCode, t));
           localTokens.forEach((t) => tokenMap.set(t.tokenCode, t));
           const merged = Array.from(tokenMap.values());
           // Sort newest first
-          merged.sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+          merged.sort((a, b) =>
+            (b.createdAt || "").localeCompare(a.createdAt || ""),
+          );
           setTokens(merged);
           localStorage.setItem(TOKENS_STORAGE_KEY, JSON.stringify(merged));
 
@@ -162,7 +168,7 @@ export default function OmrEvaluatePage() {
     const isMobile =
       typeof navigator !== "undefined" &&
       /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-        navigator.userAgent
+        navigator.userAgent,
       );
 
     if (isMobile) {
@@ -274,7 +280,9 @@ export default function OmrEvaluatePage() {
         const total = activeToken?.totalQuestions || 20;
         // Detect set from OMR sheet (or fallback to 'ক')
         const detectedSet = s.detectedSet || setList[idx % setList.length];
-        const correct = Math.floor(total * 0.75 + Math.random() * (total * 0.2));
+        const correct = Math.floor(
+          total * 0.75 + Math.random() * (total * 0.2),
+        );
         const wrong = Math.floor(Math.random() * (total - correct));
         const unattempted = total - correct - wrong;
         const negDeduction = wrong * (activeToken?.negativeMarks || 0);
@@ -306,11 +314,17 @@ export default function OmrEvaluatePage() {
     <div className="space-y-6 pb-20 max-w-2xl mx-auto font-sans">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
-        <Link href="/teacher" className="hover:text-slate-800 transition-colors">
+        <Link
+          href="/teacher"
+          className="hover:text-slate-800 transition-colors"
+        >
           ড্যাশবোর্ড
         </Link>
         <span>/</span>
-        <Link href="/teacher/omr" className="hover:text-slate-800 transition-colors">
+        <Link
+          href="/teacher/omr"
+          className="hover:text-slate-800 transition-colors"
+        >
           OMR সংক্রান্ত
         </Link>
         <span>/</span>
@@ -324,7 +338,7 @@ export default function OmrEvaluatePage() {
           <div className="flex items-center gap-2">
             <FaCircleCheck className="w-4 h-4 text-purple-600" />
             <h2 className="text-xs sm:text-sm font-bold text-purple-700 tracking-wide font-sans">
-              Advanced OMR Evaluator 3.0
+              Advanced OMR Evaluator 6.0.1
             </h2>
           </div>
 
@@ -467,7 +481,11 @@ export default function OmrEvaluatePage() {
               <div className="flex items-center gap-3">
                 {selectedTokenCode && (
                   <div className="p-1 rounded-md border border-slate-200 bg-white shadow-2xs shrink-0">
-                    <DynamicQRCode value={selectedTokenCode} size={32} title={`Token QR: ${selectedTokenCode}`} />
+                    <DynamicQRCode
+                      value={selectedTokenCode}
+                      size={32}
+                      title={`Token QR: ${selectedTokenCode}`}
+                    />
                   </div>
                 )}
                 <div>
@@ -482,7 +500,9 @@ export default function OmrEvaluatePage() {
                   >
                     {tokens.map((t) => (
                       <option key={t.id} value={t.tokenCode}>
-                        {t.tokenCode} — {t.title} ({t.templateType === "signature" ? "সিগনেচার" : "সাধারণ"})
+                        {t.tokenCode} — {t.title} (
+                        {t.templateType === "signature" ? "সিগনেচার" : "সাধারণ"}
+                        )
                       </option>
                     ))}
                   </select>
@@ -603,7 +623,9 @@ export default function OmrEvaluatePage() {
             </div>
 
             <button
-              onClick={() => toast.success("ফলাফল এক্সেল শিট ডাউনলোড শুরু হয়েছে")}
+              onClick={() =>
+                toast.success("ফলাফল এক্সেল শিট ডাউনলোড শুরু হয়েছে")
+              }
               className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold font-bangla flex items-center gap-1.5 shadow-2xs transition-colors"
             >
               <FaDownload className="w-3 h-3" />
@@ -618,7 +640,9 @@ export default function OmrEvaluatePage() {
                   <th className="py-2.5 px-3">রোল</th>
                   <th className="py-2.5 px-3 text-center">সেট কোড</th>
                   <th className="py-2.5 px-3 text-center">মোট প্রশ্ন</th>
-                  <th className="py-2.5 px-3 text-center text-emerald-600">সঠিক</th>
+                  <th className="py-2.5 px-3 text-center text-emerald-600">
+                    সঠিক
+                  </th>
                   <th className="py-2.5 px-3 text-center text-rose-600">ভুল</th>
                   <th className="py-2.5 px-3 text-center">অনুপস্থিত</th>
                   <th className="py-2.5 px-3 text-right">অর্জিত নম্বর</th>
@@ -653,7 +677,7 @@ export default function OmrEvaluatePage() {
                           {s.result.score} / {s.result.total}
                         </td>
                       </tr>
-                    )
+                    ),
                 )}
               </tbody>
             </table>

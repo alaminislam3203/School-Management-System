@@ -373,7 +373,18 @@ export default function QuestionStudio({
       const res = await fetch(`/api/teacher/questions?${params.toString()}`);
       if (res.ok) {
         const data = await res.json();
-        setBankQuestions(data.questions || []);
+        const mappedList: QuestionItem[] = (data.questions || []).map((q: any, idx: number) => ({
+          id: typeof q.id === "number" ? q.id : idx + 1000,
+          q: q.q,
+          opts: Array.isArray(q.opts) ? q.opts : Array.isArray(q.options) ? q.options : ["ক", "খ", "গ", "ঘ"],
+          ans: typeof q.ans === "number" ? q.ans : 0,
+          context: q.context,
+          romanPoints: q.romanPoints,
+          info: q.info || (q.classGrade ? `${q.classGrade}ম শ্রেণি` : "জ্ঞানমূলক"),
+          boardInfo: q.boardInfo || q.chapter || "NCTB প্রশ্ন ব্যাংক",
+          isImportant: q.isImportant,
+        }));
+        setBankQuestions(mappedList);
       } else {
         toast.error("প্রশ্ন ব্যাংক লোড করতে ব্যর্থ হয়েছে");
       }

@@ -185,22 +185,24 @@ export async function GET(req: Request) {
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { question } = body;
+    const qData = body.question || body;
+    const qText = qData.q;
+    const qOpts = qData.options || qData.opts;
 
-    if (!question || !question.q || !Array.isArray(question.options) || question.options.length < 2) {
+    if (!qText || !Array.isArray(qOpts) || qOpts.length < 2) {
       return NextResponse.json({ error: 'সঠিক প্রশ্ন ও অপশন প্রদান করুন' }, { status: 400 });
     }
 
     const newQuestion: StandardQuestion = {
       id: 'custom-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
-      q: question.q.trim(),
-      options: question.options.map((o: any) => String(o).trim()).slice(0, 4),
-      ans: typeof question.ans === 'number' ? question.ans : 0,
-      explanation: question.explanation?.trim(),
-      chapter: question.chapter?.trim() || 'নিজস্ব তৈরি প্রশ্ন',
-      subject: question.subject?.trim() || 'সাধারণ',
-      classGrade: question.classGrade || 10,
-      boardInfo: question.boardInfo?.trim() || 'শিক্ষক প্রণীত',
+      q: String(qText).trim(),
+      options: qOpts.map((o: any) => String(o).trim()).slice(0, 4),
+      ans: typeof qData.ans === 'number' ? qData.ans : 0,
+      explanation: qData.explanation?.trim(),
+      chapter: qData.chapter?.trim() || 'নিজস্ব তৈরি প্রশ্ন',
+      subject: qData.subject?.trim() || 'সাধারণ',
+      classGrade: qData.classGrade || 10,
+      boardInfo: qData.boardInfo?.trim() || qData.info?.trim() || 'শিক্ষক প্রণীত',
       isCustom: true,
     };
 

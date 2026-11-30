@@ -20,6 +20,7 @@ import {
   FaTrashCan,
   FaArrowLeft,
   FaXmark,
+  FaChevronDown,
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
 
@@ -189,6 +190,11 @@ export default function QuestionStudio({
   const [textAlignment, setTextAlignment] = useState<"left" | "center" | "right" | "justify">("justify");
   const [paperSize, setPaperSize] = useState<"A4" | "Letter" | "Legal" | "A5">("A4");
   const [showPageNumber, setShowPageNumber] = useState<boolean>(false);
+  const [isPageNumberModalOpen, setIsPageNumberModalOpen] = useState<boolean>(false);
+  const [pageNumberText, setPageNumberText] = useState<string>("পৃষ্ঠা");
+  const [pageNumberPosition, setPageNumberPosition] = useState<string>("উপরে ডানে");
+  const [pageNumberFontSize, setPageNumberFontSize] = useState<number>(16);
+  const [pageNumberFormat, setPageNumberFormat] = useState<string>("বাংলা (১, ২, ৩)");
   const [optionStyle, setOptionStyle] = useState<number>(1); // 0: ○, 1: ( ), 2: ., 3: )
   const [fontFamily, setFontFamily] = useState<string>("বাংলা");
   const [fontSize, setFontSize] = useState<number>(14); // 14px in screenshot
@@ -339,6 +345,51 @@ export default function QuestionStudio({
   const col1Questions = columns === 2 ? questions.slice(0, 6) : questions;
   const col2Questions = columns === 2 ? questions.slice(6) : [];
 
+  // Helper to format page numbers in selected style
+  const formatPageNumber = (num: number, format: string) => {
+    switch (format) {
+      case "English (1, 2, 3)":
+        return num.toString();
+      case "i, ii, iii": {
+        const romanLower = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"];
+        return romanLower[num - 1] || num.toString();
+      }
+      case "I, II, III": {
+        const romanUpper = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+        return romanUpper[num - 1] || num.toString();
+      }
+      case "বাংলা (১, ২, ৩)":
+      default: {
+        const bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+        return num
+          .toString()
+          .split("")
+          .map((d) => bnDigits[parseInt(d, 10)] || d)
+          .join("");
+      }
+    }
+  };
+
+  // Helper for page number position CSS classes
+  const getPageNumberPositionStyle = (pos: string) => {
+    switch (pos) {
+      case "উপরে বামে":
+        return "top-3 left-4 text-left";
+      case "উপরে মাঝখানে":
+        return "top-3 left-1/2 -translate-x-1/2 text-center";
+      case "উপরে ডানে":
+        return "top-3 right-4 text-right";
+      case "নিচে বামে":
+        return "bottom-3 left-4 text-left";
+      case "নিচে মাঝখানে":
+        return "bottom-3 left-1/2 -translate-x-1/2 text-center";
+      case "নিচে ডানে":
+        return "bottom-3 right-4 text-right";
+      default:
+        return "top-3 right-4 text-right";
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#f3f4f6] -m-4 sm:-m-6 pb-20 animate-fadeIn font-sans relative">
       {/* Print Specific CSS */}
@@ -440,6 +491,18 @@ export default function QuestionStudio({
                   <span className="text-7xl font-black text-slate-900 -rotate-45 tracking-widest uppercase">
                     {institutionName || "শিক্ষা নোভা"}
                   </span>
+                </div>
+              )}
+
+              {/* Dynamic Page Number (Top / Bottom, Left / Center / Right based on pageNumberPosition) */}
+              {showPageNumber && (
+                <div
+                  className={`absolute z-20 pointer-events-none text-slate-700 font-sans ${getPageNumberPositionStyle(
+                    pageNumberPosition
+                  )}`}
+                  style={{ fontSize: `${pageNumberFontSize}px` }}
+                >
+                  {pageNumberText} {formatPageNumber(1, pageNumberFormat)}
                 </div>
               )}
 
@@ -798,24 +861,15 @@ export default function QuestionStudio({
                 </div>
               )}
 
-              {/* ─── FOOTER SIGNATURES & PAGE NUMBER ─── */}
-              {(showFooterBranding || showPageNumber) && (
+              {/* ─── FOOTER SIGNATURES ─── */}
+              {showFooterBranding && (
                 <div className="mt-10 pt-6 flex items-center justify-between text-xs text-slate-700 font-sans break-inside-avoid">
-                  {showFooterBranding && (
-                    <div className="text-center border-t border-slate-800 pt-1 px-4">
-                      পরীক্ষকের স্বাক্ষর
-                    </div>
-                  )}
-                  {showPageNumber && (
-                    <div className="text-center text-[11px] text-slate-500 font-sans mx-auto">
-                      পৃষ্ঠা: ১/১
-                    </div>
-                  )}
-                  {showFooterBranding && (
-                    <div className="text-center border-t border-slate-800 pt-1 px-4">
-                      প্রধান শিক্ষকের স্বাক্ষর
-                    </div>
-                  )}
+                  <div className="text-center border-t border-slate-800 pt-1 px-4">
+                    পরীক্ষকের স্বাক্ষর
+                  </div>
+                  <div className="text-center border-t border-slate-800 pt-1 px-4">
+                    প্রধান শিক্ষকের স্বাক্ষর
+                  </div>
                 </div>
               )}
             </div>
@@ -1063,10 +1117,29 @@ export default function QuestionStudio({
 
             {/* পৃষ্ঠা নম্বর */}
             <div className="flex items-center justify-between text-xs">
-              <span className="text-slate-700 font-medium">পৃষ্ঠা নম্বর</span>
+              <span
+                onClick={() => setIsPageNumberModalOpen(true)}
+                className="text-slate-700 font-medium cursor-pointer hover:text-emerald-700 transition-colors"
+                title="পৃষ্ঠা নম্বর সেটিংস খুলুন"
+              >
+                পৃষ্ঠা নম্বর
+              </span>
               <div className="flex items-center gap-2">
-                <ToggleSwitch checked={showPageNumber} onChange={setShowPageNumber} />
-                <FaSliders className="w-3.5 h-3.5 text-slate-600 cursor-pointer" />
+                <ToggleSwitch
+                  checked={showPageNumber}
+                  onChange={(val) => {
+                    setShowPageNumber(val);
+                    if (val) setIsPageNumberModalOpen(true);
+                  }}
+                />
+                <button
+                  type="button"
+                  onClick={() => setIsPageNumberModalOpen(true)}
+                  className="text-slate-600 hover:text-emerald-700 cursor-pointer p-0.5 transition-colors"
+                  title="পৃষ্ঠা নম্বর সেটিংস"
+                >
+                  <FaSliders className="w-3.5 h-3.5" />
+                </button>
               </div>
             </div>
 
@@ -1572,6 +1645,166 @@ export default function QuestionStudio({
                   })}
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ─────────────────────────────────────────────────────────────
+          MODAL 3: PAGE NUMBER SETTINGS MODAL (পৃষ্ঠা নম্বর সংযুক্ত)
+          (EXACT MATCH TO 4 SCREENSHOTS: media_1796018942619_d4f0c0a7.png,
+           media_1796018974873_c79a068b.png, media_1796019011746_bfa8a9a5.png,
+           media_1796019014688_7e15f180.png)
+      ───────────────────────────────────────────────────────────── */}
+      {isPageNumberModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
+          <div className="bg-white rounded-xl max-w-sm sm:max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 animate-scaleUp">
+            {/* Header: Dark Slate Navy with Close X button */}
+            <div className="bg-[#2f3c4c] px-5 py-3.5 flex items-center justify-between select-none">
+              <h3 className="text-white font-bold text-sm sm:text-base">
+                পৃষ্ঠা নম্বর সংযুক্ত
+              </h3>
+              <button
+                type="button"
+                onClick={() => setIsPageNumberModalOpen(false)}
+                className="w-7 h-7 rounded-sm bg-white hover:bg-slate-100 text-slate-800 flex items-center justify-center font-bold text-xs transition-colors cursor-pointer"
+                title="বন্ধ করুন"
+              >
+                <FaXmark className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="p-5 font-sans">
+              {showPageNumber ? (
+                /* ─── WHEN PAGE NUMBER IS ACTIVE (SCREENSHOT 1, 2, 4) ─── */
+                <div className="space-y-4">
+                  {/* Alert Banner: পৃষ্ঠা নম্বর চালু আছে & বন্ধ করুন */}
+                  <div className="bg-[#ecfdf5] border border-[#a7f3d0] rounded-lg p-3 flex items-center justify-between">
+                    <div>
+                      <div className="text-[#047857] font-semibold text-xs sm:text-sm">
+                        পৃষ্ঠা নম্বর চালু আছে
+                      </div>
+                      <div className="text-[#059669] text-[11px] mt-0.5">
+                        PDF এ পৃষ্ঠা নম্বর প্রদর্শিত হবে
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setShowPageNumber(false)}
+                      className="text-[#ef4444] hover:text-red-700 text-xs font-medium cursor-pointer transition-colors"
+                    >
+                      বন্ধ করুন
+                    </button>
+                  </div>
+
+                  {/* টেক্সট Input */}
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold text-slate-800">
+                      টেক্সট
+                    </label>
+                    <input
+                      type="text"
+                      value={pageNumberText}
+                      onChange={(e) => setPageNumberText(e.target.value)}
+                      className="w-full px-3 py-2 rounded-md border border-slate-300 text-xs text-slate-800 bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 font-sans"
+                      placeholder="পৃষ্ঠা"
+                    />
+                  </div>
+
+                  {/* অবস্থান Dropdown (SCREENSHOT 4: media_1796019014688_7e15f180.png) */}
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold text-slate-800">
+                      অবস্থান
+                    </label>
+                    <div className="relative">
+                      <select
+                        value={pageNumberPosition}
+                        onChange={(e) => setPageNumberPosition(e.target.value)}
+                        className="w-full px-3 py-2 rounded-md border border-slate-300 text-xs text-slate-800 bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 font-sans cursor-pointer appearance-none pr-8"
+                      >
+                        <option value="উপরে বামে">উপরে বামে</option>
+                        <option value="উপরে মাঝখানে">উপরে মাঝখানে</option>
+                        <option value="উপরে ডানে">উপরে ডানে</option>
+                        <option value="নিচে বামে">নিচে বামে</option>
+                        <option value="নিচে মাঝখানে">নিচে মাঝখানে</option>
+                        <option value="নিচে ডানে">নিচে ডানে</option>
+                      </select>
+                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-slate-500">
+                        <FaChevronDown className="w-3 h-3" />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* ফন্ট সাইজ Slider: 16px */}
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold text-slate-800">
+                      ফন্ট সাইজ: {pageNumberFontSize}px
+                    </label>
+                    <input
+                      type="range"
+                      min={10}
+                      max={28}
+                      value={pageNumberFontSize}
+                      onChange={(e) => setPageNumberFontSize(Number(e.target.value))}
+                      className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#2563eb]"
+                    />
+                  </div>
+
+                  {/* নম্বরের ধরন Dropdown (SCREENSHOT 2: media_1796018974873_c79a068b.png) */}
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-semibold text-slate-800">
+                      নম্বরের ধরন
+                    </label>
+                    <div className="relative">
+                      <select
+                        value={pageNumberFormat}
+                        onChange={(e) => setPageNumberFormat(e.target.value)}
+                        className="w-full px-3 py-2 rounded-md border border-slate-300 text-xs text-slate-800 bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 font-sans cursor-pointer appearance-none pr-8"
+                      >
+                        <option value="বাংলা (১, ২, ৩)">বাংলা (১, ২, ৩)</option>
+                        <option value="English (1, 2, 3)">English (1, 2, 3)</option>
+                        <option value="i, ii, iii">i, ii, iii</option>
+                        <option value="I, II, III">I, II, III</option>
+                      </select>
+                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-slate-500">
+                        <FaChevronDown className="w-3 h-3" />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* প্রিভিউ Container (SCREENSHOT 1) */}
+                  <div className="space-y-1.5 pt-1">
+                    <label className="text-xs font-semibold text-slate-800">
+                      প্রিভিউ
+                    </label>
+                    <div className="border border-slate-200 rounded-lg bg-[#f8fafc] p-4 h-28 relative overflow-hidden shadow-inner">
+                      <div
+                        className={`absolute font-sans text-slate-800 font-normal transition-all ${getPageNumberPositionStyle(
+                          pageNumberPosition
+                        )}`}
+                        style={{ fontSize: `${pageNumberFontSize}px` }}
+                      >
+                        {pageNumberText} {formatPageNumber(1, pageNumberFormat)}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                /* ─── WHEN PAGE NUMBER IS DISABLED (SCREENSHOT 3: media_1796019011746_bfa8a9a5.png) ─── */
+                <div className="py-12 px-2 flex flex-col items-center justify-center text-center">
+                  <button
+                    type="button"
+                    onClick={() => setShowPageNumber(true)}
+                    className="w-full max-w-[280px] py-2.5 px-6 rounded-lg bg-[#008f5d] hover:bg-[#007a4f] text-white text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer"
+                  >
+                    পৃষ্ঠা নম্বর চালু করুন
+                  </button>
+                  <p className="text-xs text-slate-500 mt-4 font-sans">
+                    চালু করলে PDF এ স্বয়ংক্রিয়ভাবে পৃষ্ঠা নম্বর যুক্ত হবে।
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </div>

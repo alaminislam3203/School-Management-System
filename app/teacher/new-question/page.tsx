@@ -672,9 +672,19 @@ export default function NewQuestionPage() {
         </div>
       ) : (
         /* ─────────────────────────────────────────────────────────────
-            MODE 2: GENERATED QUESTION PAPER PRINT & PREVIEW VIEW
+            MODE 2: GENERATED QUESTION PAPER FULL STUDIO EDITOR (MATCHING SCREENSHOTS 2, 3, 4, 5, 6)
         ───────────────────────────────────────────────────────────── */
-        <div className="max-w-4xl mx-auto space-y-5">
+        <QuestionStudio
+          initialSubject={selectedSubject?.name || "বাংলা ১ম পত্র"}
+          initialClass={selectedClass || "নবম/দশম"}
+          initialExamName={programName || "মডেল টেস্ট পরীক্ষা"}
+          initialInstitution={institution?.institutionName || "প্রধান প্রতিষ্ঠান"}
+          onBack={() => setIsGenerated(false)}
+        />
+      )}
+
+      {false && (
+        <div>
           {/* Action Toolbar */}
           <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-xl border border-slate-200 shadow-2xs no-print">
             <div>
@@ -873,6 +883,8 @@ export default function NewQuestionPage() {
             </div>
           </div>
         </div>
+      )}
+      </div>
       )}
 
       {/* ─────────────────────────────────────────────────────────────

@@ -250,6 +250,16 @@ export default function OmrTokensPage() {
     );
     setEditNegative(token.negativeMarks || 0);
     setIsEditingToken(false);
+    if (typeof window !== "undefined") {
+      window.history.replaceState(null, "", `?manage=${encodeURIComponent(token.tokenCode)}`);
+    }
+  };
+
+  const handleCloseManageModal = () => {
+    setManagingToken(null);
+    if (typeof window !== "undefined") {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
   };
 
   // Switch Set (e.g. ক, খ, গ, ঘ)
@@ -324,7 +334,7 @@ export default function OmrTokensPage() {
   // Complete & Close
   const handleCompleteAnswers = () => {
     handleSaveAnswers();
-    setManagingToken(null);
+    handleCloseManageModal();
   };
 
   return (
@@ -819,7 +829,7 @@ export default function OmrTokensPage() {
                     <span>OMR টোকেন এর বিস্তারিত তথ্য</span>
                   </div>
                   <button
-                    onClick={() => setManagingToken(null)}
+                    onClick={handleCloseManageModal}
                     className="absolute right-0 top-0 p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition-colors"
                     title="বন্ধ করুন"
                   >
@@ -949,40 +959,87 @@ export default function OmrTokensPage() {
                     </div>
                   </div>
 
-                  {/* Right 1 Col: OMR Template Preview */}
-                  <div className="border border-slate-200 rounded-xl p-2 flex flex-col items-center justify-between text-center bg-white shadow-2xs">
+                  {/* Right 1 Col: OMR Template Preview (Exact Match to Screenshot) */}
+                  <div className="border border-slate-300 rounded-lg p-2 sm:p-2.5 flex flex-col items-center justify-between text-center bg-white shadow-2xs">
                     {/* Thumbnail Representation of Signature / Standard OMR */}
-                    <div className="w-full h-28 bg-slate-50 rounded-lg border border-slate-200 p-1 flex flex-col items-center justify-between overflow-hidden">
-                      <div className="w-full flex justify-between items-center px-1 py-0.5 border-b border-rose-200">
-                        <div className="w-1.5 h-1.5 bg-black" />
-                        <div className="flex gap-0.5">
-                          <div className="w-1 h-1 bg-black" />
-                          <div className="w-1 h-1 bg-black" />
-                          <div className="w-1 h-1 bg-black" />
+                    <div className="w-full h-32 sm:h-36 bg-white rounded-xs border border-slate-300 p-1 flex flex-col justify-between relative overflow-hidden select-none">
+                      {/* 4 Corner Markers */}
+                      <div className="absolute top-0.5 left-0.5 w-1.5 h-1.5 bg-black" />
+                      <div className="absolute top-0.5 right-0.5 w-1.5 h-1.5 bg-black" />
+                      <div className="absolute bottom-0.5 left-0.5 w-1.5 h-1.5 bg-black" />
+                      <div className="absolute bottom-0.5 right-0.5 w-1.5 h-1.5 bg-black" />
+
+                      {/* Top Timing Track */}
+                      <div className="w-full flex justify-between items-center px-2 py-0.5">
+                        <div className="flex gap-0.5 mx-auto">
+                          {Array.from({ length: 12 }).map((_, i) => (
+                            <div key={i} className="w-0.5 h-1 bg-black" />
+                          ))}
                         </div>
-                        <div className="w-1.5 h-1.5 bg-black" />
                       </div>
 
-                      <div className="w-full border border-rose-200 bg-rose-50/50 p-0.5 rounded-xs text-[6.5px] text-rose-800 font-bangla flex justify-around">
-                        <span>স্বাক্ষর ১</span>
-                        <span>স্বাক্ষর ২</span>
-                      </div>
+                      {/* Middle Body with Left/Right Vertical Timing Tracks */}
+                      <div className="flex-1 flex items-stretch justify-between px-0.5 gap-0.5 my-0.5">
+                        {/* Left Vertical Timing Track */}
+                        <div className="flex flex-col justify-between py-1">
+                          {Array.from({ length: 14 }).map((_, i) => (
+                            <div key={i} className="w-1 h-0.5 bg-black" />
+                          ))}
+                        </div>
 
-                      <div className="w-full grid grid-cols-4 gap-0.5 pt-0.5">
-                        {Array.from({ length: 4 }).map((_, c) => (
-                          <div key={c} className="space-y-0.5">
-                            {Array.from({ length: 6 }).map((_, r) => (
-                              <div
-                                key={r}
-                                className="h-0.5 bg-rose-300/80 rounded-full"
-                              />
+                        {/* Sheet Content Area */}
+                        <div className="flex-1 flex flex-col justify-between px-0.5 space-y-1">
+                          {/* Top Header & Signature Box */}
+                          <div className="border border-rose-300 bg-rose-50/70 p-0.5 rounded-xs flex flex-col items-center gap-0.5">
+                            <div className="h-1 bg-rose-600/60 w-3/4 rounded-full" />
+                            <div className="w-full flex justify-between gap-1 pt-0.5 px-0.5">
+                              <div className="flex-1 border border-rose-300 rounded-[1px] h-2 bg-white flex items-center justify-center text-[5px] text-rose-700 leading-none">
+                                স্বাক্ষর
+                              </div>
+                              <div className="flex-1 border border-rose-300 rounded-[1px] h-2 bg-white flex items-center justify-center text-[5px] text-rose-700 leading-none">
+                                তারিখ
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* 4 Pink Bubble Columns */}
+                          <div className="flex-1 grid grid-cols-4 gap-0.5 p-0.5 border border-rose-200/80 rounded-xs bg-rose-50/30">
+                            {Array.from({ length: 4 }).map((_, c) => (
+                              <div key={c} className="space-y-0.5 flex flex-col justify-center">
+                                {Array.from({ length: 7 }).map((_, r) => (
+                                  <div
+                                    key={r}
+                                    className="flex justify-center items-center gap-px"
+                                  >
+                                    <div className="w-1 h-1 rounded-full border border-rose-400 bg-white" />
+                                    <div className="w-1 h-1 rounded-full border border-rose-400 bg-white" />
+                                    <div className="w-1 h-1 rounded-full border border-rose-400 bg-white" />
+                                  </div>
+                                ))}
+                              </div>
                             ))}
                           </div>
-                        ))}
+                        </div>
+
+                        {/* Right Vertical Timing Track */}
+                        <div className="flex flex-col justify-between py-1">
+                          {Array.from({ length: 14 }).map((_, i) => (
+                            <div key={i} className="w-1 h-0.5 bg-black" />
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Bottom Timing Track */}
+                      <div className="w-full flex justify-between items-center px-2 py-0.5">
+                        <div className="flex gap-0.5 mx-auto">
+                          {Array.from({ length: 12 }).map((_, i) => (
+                            <div key={i} className="w-0.5 h-1 bg-black" />
+                          ))}
+                        </div>
                       </div>
                     </div>
 
-                    <span className="text-xs font-bold text-slate-800 font-sans mt-1.5">
+                    <span className="text-xs font-bold text-slate-800 font-sans mt-2">
                       {managingToken.templateType === "signature"
                         ? "Signature OMR"
                         : "Standard OMR"}

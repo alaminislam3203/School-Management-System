@@ -191,6 +191,8 @@ interface QuestionStudioProps {
   initialClass?: string;
   initialExamName?: string;
   initialInstitution?: string;
+  initialHideQuestions?: boolean;
+  initialShowOmr?: boolean;
   onBack?: () => void;
 }
 
@@ -199,6 +201,8 @@ export default function QuestionStudio({
   initialClass = "নবম/দশম",
   initialExamName = "মডেল টেস্ট পরীক্ষা",
   initialInstitution = "প্রধান প্রতিষ্ঠান",
+  initialHideQuestions = false,
+  initialShowOmr = false,
   onBack,
 }: QuestionStudioProps) {
   // Questions State
@@ -209,8 +213,8 @@ export default function QuestionStudio({
   // SECTION 1: প্রশ্নে সংযুক্তি (Attachments)
   const [showAnswerSheet, setShowAnswerSheet] = useState<boolean>(false);
   const [showChirbut, setShowChirbut] = useState<boolean>(true); // default ON in screenshot 2 & 6
-  const [hideQuestions, setHideQuestions] = useState<boolean>(false);
-  const [showOmr, setShowOmr] = useState<boolean>(false);
+  const [hideQuestions, setHideQuestions] = useState<boolean>(initialHideQuestions);
+  const [showOmr, setShowOmr] = useState<boolean>(initialShowOmr);
   const [omrQuestionCount, setOmrQuestionCount] = useState<number>(20);
   const [omrColumns, setOmrColumns] = useState<2 | 3 | 4>(4);
   const [showImportant, setShowImportant] = useState<boolean>(false);

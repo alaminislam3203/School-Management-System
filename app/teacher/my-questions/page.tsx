@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   FaCloud,
   FaClock,
@@ -18,6 +19,11 @@ import {
   FaCopy,
   FaPenToSquare,
   FaPlus,
+  FaTv,
+  FaArrowPointer,
+  FaKey,
+  FaXmark,
+  FaCheck,
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
 import QuestionStudio from "@/components/teacher/QuestionStudio";
@@ -78,6 +84,7 @@ const CLASS_LIST = [
 ];
 
 export default function MyQuestionsPage() {
+  const router = useRouter();
   const [questions, setQuestions] = useState<QuestionRecord[]>(INITIAL_RECORDS);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [itemLimit, setItemLimit] = useState<number>(10);
@@ -85,8 +92,18 @@ export default function MyQuestionsPage() {
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
 
-  // Studio View State
+  // Studio View State & View Mode
   const [viewingQuestion, setViewingQuestion] = useState<QuestionRecord | null>(null);
+  const [viewMode, setViewMode] = useState<"question" | "sheet">("question");
+
+  // OMR Token Modal State
+  const [omrTokenModal, setOmrTokenModal] = useState<{
+    token: string;
+    questionTitle: string;
+    className: string;
+    subject: string;
+  } | null>(null);
+  const [copiedToken, setCopiedToken] = useState<boolean>(false);
 
   // Close 3-dot menu on outside click
   useEffect(() => {
@@ -105,9 +122,11 @@ export default function MyQuestionsPage() {
 
   const handleDelete = (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    setQuestions(questions.filter((q) => q.id !== id));
-    toast.success("প্রশ্নপত্র মুছে ফেলা হয়েছে");
-    setActiveMenuId(null);
+    if (confirm("আপনি কি নিশ্চিত এই প্রশ্নপত্রটি মুছে ফেলতে চান?")) {
+      setQuestions(questions.filter((q) => q.id !== id));
+      toast.success("প্রশ্নপত্র মুছে ফেলা হয়েছে");
+      setActiveMenuId(null);
+    }
   };
 
   const handleDuplicate = (q: QuestionRecord, e: React.MouseEvent) => {
@@ -142,6 +161,8 @@ export default function MyQuestionsPage() {
         initialSubject={viewingQuestion.subject}
         initialClass={viewingQuestion.className}
         initialExamName={viewingQuestion.title}
+        initialHideQuestions={viewMode === "sheet"}
+        initialShowOmr={viewMode === "sheet"}
         onBack={() => setViewingQuestion(null)}
       />
     );
@@ -314,45 +335,105 @@ export default function MyQuestionsPage() {
                           <FaEllipsisVertical className="w-4 h-4" />
                         </button>
 
-                        {/* Dropdown Menu */}
+                        {/* Dropdown Menu (Exact Replica of Screenshot) */}
                         {activeMenuId === q.id && (
-                          <div className="absolute right-0 top-8 z-30 w-40 bg-white rounded-xl shadow-xl border border-slate-200 py-1.5 text-xs text-slate-700 animate-scaleUp">
-                            <button
-                              onClick={() => {
-                                setViewingQuestion(q);
-                                setActiveMenuId(null);
-                              }}
-                              className="w-full text-left px-3.5 py-2 hover:bg-slate-50 flex items-center gap-2 font-medium"
-                            >
-                              <FaPenToSquare className="w-3.5 h-3.5 text-blue-600" />
-                              <span>সম্পাদনা করুন</span>
-                            </button>
-                            <button
-                              onClick={(e) => handleDuplicate(q, e)}
-                              className="w-full text-left px-3.5 py-2 hover:bg-slate-50 flex items-center gap-2 font-medium"
-                            >
-                              <FaCopy className="w-3.5 h-3.5 text-emerald-600" />
-                              <span>ডুপ্লিকেট করুন</span>
-                            </button>
-                            <button
-                              onClick={() => {
-                                setViewingQuestion(q);
-                                setActiveMenuId(null);
-                                setTimeout(() => window.print(), 300);
-                              }}
-                              className="w-full text-left px-3.5 py-2 hover:bg-slate-50 flex items-center gap-2 font-medium"
-                            >
-                              <FaPrint className="w-3.5 h-3.5 text-slate-600" />
-                              <span>প্রিন্ট / PDF</span>
-                            </button>
-                            <div className="my-1 border-t border-slate-100" />
-                            <button
-                              onClick={(e) => handleDelete(q.id, e)}
-                              className="w-full text-left px-3.5 py-2 hover:bg-red-50 text-red-600 flex items-center gap-2 font-medium"
-                            >
-                              <FaTrashCan className="w-3.5 h-3.5" />
-                              <span>মুছে ফেলুন</span>
-                            </button>
+                          <div className="absolute right-0 top-9 z-40 w-56 bg-white rounded-2xl shadow-xl border border-slate-200/90 p-2 text-xs font-sans text-slate-700 animate-in fade-in zoom-in-95 duration-150">
+                            {/* Top triangle pointer */}
+                            <div className="absolute -top-1.5 right-3 w-3 h-3 bg-white border-t border-l border-slate-200 rotate-45 z-10" />
+
+                            <div className="relative z-20 space-y-0.5">
+                              {/* 1. View as Question */}
+                              <button
+                                onClick={() => {
+                                  setViewMode("question");
+                                  setViewingQuestion(q);
+                                  setActiveMenuId(null);
+                                }}
+                                className="w-full text-left px-3 py-2 hover:bg-slate-50 rounded-lg flex items-center gap-2.5 font-medium transition-colors text-slate-700"
+                              >
+                                <FaEye className="w-3.5 h-3.5 text-slate-500" />
+                                <span>View as Question</span>
+                              </button>
+
+                              {/* 2. View as Sheet */}
+                              <button
+                                onClick={() => {
+                                  setViewMode("sheet");
+                                  setViewingQuestion(q);
+                                  setActiveMenuId(null);
+                                }}
+                                className="w-full text-left px-3 py-2 hover:bg-slate-50 rounded-lg flex items-center gap-2.5 font-medium transition-colors text-slate-700"
+                              >
+                                <FaEye className="w-3.5 h-3.5 text-slate-500" />
+                                <span>View as Sheet</span>
+                              </button>
+
+                              {/* 3. Open in Smartboard (Solid Green Pill matching Screenshot) */}
+                              <button
+                                onClick={() => {
+                                  setActiveMenuId(null);
+                                  router.push(
+                                    `/teacher/smartboard?paper=${encodeURIComponent(
+                                      q.title
+                                    )}`
+                                  );
+                                }}
+                                className="w-full text-left px-3 py-2.5 bg-[#16a34a] hover:bg-[#15803d] text-white rounded-lg flex items-center gap-2.5 font-semibold transition-colors shadow-xs my-1"
+                              >
+                                <FaTv className="w-3.5 h-3.5 text-white" />
+                                <span>Open in Smartboard</span>
+                              </button>
+
+                              {/* 4. Create Online Exam */}
+                              <button
+                                onClick={() => {
+                                  setActiveMenuId(null);
+                                  router.push(
+                                    `/teacher/exams?create=true&title=${encodeURIComponent(
+                                      q.title
+                                    )}&class=${encodeURIComponent(
+                                      q.className
+                                    )}&subject=${encodeURIComponent(q.subject)}`
+                                  );
+                                }}
+                                className="w-full text-left px-3 py-2 hover:bg-slate-50 rounded-lg flex items-center gap-2.5 font-medium transition-colors text-slate-700"
+                              >
+                                <FaArrowPointer className="w-3.5 h-3.5 text-slate-600" />
+                                <span>Create Online Exam</span>
+                              </button>
+
+                              {/* 5. Create OMR Token */}
+                              <button
+                                onClick={() => {
+                                  const token =
+                                    "OMR-" +
+                                    Math.floor(10000 + Math.random() * 90000);
+                                  setOmrTokenModal({
+                                    token,
+                                    questionTitle: q.title,
+                                    className: q.className,
+                                    subject: q.subject,
+                                  });
+                                  setActiveMenuId(null);
+                                }}
+                                className="w-full text-left px-3 py-2 hover:bg-slate-50 rounded-lg flex items-center gap-2.5 font-medium transition-colors text-slate-700"
+                              >
+                                <FaKey className="w-3.5 h-3.5 text-slate-600" />
+                                <span>Create OMR Token</span>
+                              </button>
+
+                              {/* Divider */}
+                              <div className="my-1 border-t border-slate-100" />
+
+                              {/* 6. Delete */}
+                              <button
+                                onClick={(e) => handleDelete(q.id, e)}
+                                className="w-full text-left px-3 py-2 hover:bg-rose-50 text-rose-600 rounded-lg flex items-center gap-2.5 font-medium transition-colors"
+                              >
+                                <FaTrashCan className="w-3.5 h-3.5 text-rose-500" />
+                                <span>Delete</span>
+                              </button>
+                            </div>
                           </div>
                         )}
                       </div>
@@ -452,6 +533,95 @@ export default function MyQuestionsPage() {
           })}
         </div>
       </div>
+
+      {/* ─── OMR EVALUATION TOKEN MODAL ─── */}
+      {omrTokenModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+          <div className="bg-white rounded-2xl w-full max-w-md shadow-2xl overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
+            {/* Modal Header */}
+            <div className="bg-[#051e36] text-white px-5 py-4 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <FaKey className="w-4 h-4 text-amber-400" />
+                <h3 className="font-bold text-sm sm:text-base font-bangla">
+                  OMR মূল্যায়ন টোকেন
+                </h3>
+              </div>
+              <button
+                onClick={() => setOmrTokenModal(null)}
+                className="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+              >
+                <FaXmark className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="p-6 space-y-4 text-center">
+              <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mx-auto text-xl shadow-2xs">
+                <FaKey />
+              </div>
+
+              <div>
+                <h4 className="text-base font-bold text-slate-900 font-bangla">
+                  {omrTokenModal.questionTitle}
+                </h4>
+                <p className="text-xs text-slate-500 font-bangla mt-0.5">
+                  {omrTokenModal.className} • {omrTokenModal.subject}
+                </p>
+              </div>
+
+              {/* Token Code Display Box */}
+              <div className="bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl p-4 space-y-1">
+                <div className="text-[11px] font-medium text-slate-500 font-bangla">
+                  স্বয়ংক্রিয় OMR স্ক্যান কোড
+                </div>
+                <div className="text-2xl font-black text-slate-900 font-mono tracking-wider">
+                  {omrTokenModal.token}
+                </div>
+                <div className="inline-flex items-center gap-1 text-[11px] text-emerald-600 font-bold font-bangla pt-1">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  সক্রিয় ও স্ক্যানযোগ্য
+                </div>
+              </div>
+
+              <p className="text-xs text-slate-500 font-bangla leading-relaxed">
+                মোবাইল অ্যাপ বা স্ক্যানার দিয়ে উত্তরপত্র স্ক্যান করার সময় এই টোকেন কোডটি ব্যবহার করে স্বয়ংক্রিয়ভাবে খাতা মূল্যায়ন ও রেজাল্ট প্রসেস করুন।
+              </p>
+
+              {/* Action Buttons */}
+              <div className="pt-2 flex items-center gap-2.5">
+                <button
+                  onClick={() => {
+                    navigator.clipboard.writeText(omrTokenModal.token);
+                    setCopiedToken(true);
+                    toast.success("OMR টোকেন কপি করা হয়েছে!");
+                    setTimeout(() => setCopiedToken(false), 2000);
+                  }}
+                  className="flex-1 py-2.5 px-4 rounded-xl bg-[#051e36] hover:bg-slate-800 text-white text-xs font-bold font-bangla flex items-center justify-center gap-2 shadow-xs transition-colors"
+                >
+                  {copiedToken ? (
+                    <>
+                      <FaCheck className="w-3.5 h-3.5 text-emerald-400" />
+                      <span>কপি সম্পন্ন হয়েছে</span>
+                    </>
+                  ) : (
+                    <>
+                      <FaCopy className="w-3.5 h-3.5" />
+                      <span>টোকেন কোড কপি করুন</span>
+                    </>
+                  )}
+                </button>
+
+                <button
+                  onClick={() => setOmrTokenModal(null)}
+                  className="py-2.5 px-4 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-medium font-bangla transition-colors"
+                >
+                  বন্ধ করুন
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

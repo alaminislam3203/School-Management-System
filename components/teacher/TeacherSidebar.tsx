@@ -116,13 +116,14 @@ export default function TeacherSidebar({
       items: [
         {
           name: "OMR টিউটোরিয়াল",
-          href: "/teacher/omr/tutorials",
+          href: "/teacher/omr/tutorial",
           icon: FaCirclePlay,
         },
         {
           name: "OMR তৈরী",
           href: "/teacher/omr",
           icon: FaListUl,
+          exact: true,
         },
         {
           name: "OMR টোকেন",

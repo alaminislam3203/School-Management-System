@@ -16,9 +16,19 @@ import {
   FaArrowRight,
   FaQrcode,
   FaDownload,
+  FaSliders,
+  FaPenToSquare,
+  FaClock,
+  FaBullseye,
+  FaFloppyDisk,
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
 import DynamicQRCode from "@/components/common/DynamicQRCode";
+
+const BANGLA_NUMS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+function toBnNum(num: number | string): string {
+  return String(num).replace(/\d/g, (d) => BANGLA_NUMS[parseInt(d, 10)] || d);
+}
 
 export interface OmrToken {
   id: string;
@@ -29,6 +39,10 @@ export interface OmrToken {
   negativeMarks: number;
   totalQuestions: number;
   createdAt: string;
+  creatorName?: string;
+  answerKeys?: {
+    [setCode: string]: { [questionNum: number]: number };
+  };
 }
 
 const STORAGE_KEY = "teacher_omr_tokens_v1";
@@ -38,6 +52,15 @@ export default function OmrTokensPage() {
   const [showCreateModal, setShowCreateModal] = useState<boolean>(false);
   const [copiedTokenId, setCopiedTokenId] = useState<string | null>(null);
   const [previewQrToken, setPreviewQrToken] = useState<OmrToken | null>(null);
+
+  // Manage Answer Sheet & Token Details State (Matching uploaded screenshot)
+  const [managingToken, setManagingToken] = useState<OmrToken | null>(null);
+  const [activeSetCode, setActiveSetCode] = useState<string>("ক");
+  const [currentAnswers, setCurrentAnswers] = useState<{ [q: number]: number }>({});
+  const [isEditingToken, setIsEditingToken] = useState<boolean>(false);
+  const [editTitle, setEditTitle] = useState<string>("");
+  const [editQuestions, setEditQuestions] = useState<number>(30);
+  const [editNegative, setEditNegative] = useState<number>(0);
 
   // Form State matching Screenshot 1, 2, 4
   const [title, setTitle] = useState<string>("");

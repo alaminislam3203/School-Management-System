@@ -1,0 +1,1341 @@
+"use client";
+
+import React, { useState, useRef } from "react";
+import Link from "next/link";
+import {
+  FaSliders,
+  FaDownload,
+  FaGear,
+  FaShuffle,
+  FaPlus,
+  FaChalkboardUser,
+  FaCheck,
+  FaPrint,
+  FaPalette,
+  FaLightbulb,
+  FaAlignLeft,
+  FaAlignCenter,
+  FaAlignRight,
+  FaAlignJustify,
+  FaPenToSquare,
+  FaTrashCan,
+  FaRotateRight,
+  FaArrowLeft,
+} from "react-icons/fa6";
+import toast from "react-hot-toast";
+
+export interface QuestionItem {
+  id: number;
+  q: string;
+  context?: string; // উদ্দীপক (if any)
+  romanPoints?: string[]; // (i), (ii), (iii)
+  opts: string[];
+  ans: number;
+  isImportant?: boolean;
+  info?: string;
+}
+
+const DEFAULT_QUESTIONS: QuestionItem[] = [
+  {
+    id: 1,
+    q: "'আমি তো মরে যাব, চলে যাবো, রেখে যাব সবই' গানের কথার সাথে 'সেই দিন এই মাঠ' কবিতার কোন ভাবের সঙ্গতি আছে?",
+    opts: ["মৃত্যু চেতনা", "প্রকৃতির বহমানতা", "মানুষের স্বপ্নময়তা", "কৃত্রিমতার ধ্বংস"],
+    ans: 1,
+    info: "জ্ঞানমূলক • এসএসসি ২০২৪",
+    isImportant: true,
+  },
+  {
+    id: 2,
+    q: "কপোতাক্ষ নদের জলকে কবি কীসের সাথে তুলনা করেছেন?",
+    opts: ["নিশার স্বপন", "স্নেহের তৃষ্ণা", "মাতৃদুগ্ধ", "মায়ামন্ত্রধ্বনি"],
+    ans: 2,
+    info: "অনুধাবনমূলক • ঢাকা বোর্ড",
+  },
+  {
+    id: 3,
+    q: "'বোশেখ' কবিতায় ঝড়ো হাওয়া কার ঘর উড়িয়ে নিয়ে যায়?",
+    opts: ["চাষির", "দুঃখী মায়ের", "টুনটুনি পাখির", "বাবুই পাখির"],
+    ans: 0,
+    info: "জ্ঞানমূলক • চট্টগ্রাম বোর্ড",
+  },
+  {
+    id: 4,
+    q: "'তোমাকে পাওয়ার জন্যে, হে স্বাধীনতা' কবিতায় বর্ণিত মাঝির নাম কী?",
+    opts: ["সগীর আলী", "করিম শেখ", "মতলব মিয়া", "রুস্তম শেখ"],
+    ans: 0,
+    info: "তথ্যভিত্তিক",
+  },
+  {
+    id: 5,
+    q: "'আমি কোনো আগন্তুক নই' কবিতায় ডুমুরের ডালে কোন পাখি বসে আছে?",
+    opts: ["শালিক", "দোয়েল", "টুনটুনি", "মাছরাঙা"],
+    ans: 3,
+    info: "জ্ঞানমূলক",
+  },
+  {
+    id: 6,
+    q: "'বৃষ্টি' কবিতায় কবি কোথায় শিহরণ দেখতে পাচ্ছেন?",
+    opts: ["মাঠে", "পথে", "অরণ্যে", "প্রান্তরে"],
+    ans: 2,
+    info: "অনুধাবনমূলক",
+  },
+  {
+    id: 7,
+    q: "আসমানের তারাকে কবি সাক্ষী মেনেছেন কেন?",
+    opts: ["সৌন্দর্যের কারণে", "উজ্জ্বলতার কারণে", "শাশ্বত অবস্থানের কারণে", "কবির খুব পছন্দের কারণে"],
+    ans: 2,
+    info: "উচ্চতর দক্ষতা",
+  },
+  {
+    id: 8,
+    context: "সকলের তরে সকলে আমরা\nপ্রত্যেকে মোরা পরের তরে",
+    q: "উদ্দীপকের সাথে 'উমর ফারুক' কবিতার কোন চরণের সাদৃশ্য দেখা যায়?",
+    opts: [
+      "অর্ধপৃথিবী করেছ শাসন ধুলার তখতে বসি",
+      "উষ্ট্রের পিঠে আরাম করিয়া রহিবে বসি",
+      "তোমারে এমন চোখের পানিতে স্যঁরিগো সর্বদাই",
+      "আমি লয়ে যাব বহিয়া এ-সব দুখিনী মায়ের ঘরে",
+    ],
+    ans: 3,
+    info: "প্রয়োগমূলক",
+    isImportant: true,
+  },
+  {
+    id: 9,
+    context: "সকলের তরে সকলে আমরা\nপ্রত্যেকে মোরা পরের তরে\nউদ্দীপক ও 'উমর ফারুক' কবিতায় ফুটে উঠেছে",
+    romanPoints: ["পরোপকার", "আত্মত্যাগ", "মানব সেবা"],
+    q: "নিচের কোনটি সঠিক?",
+    opts: ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"],
+    ans: 3,
+    info: "বহুপদী সমাপ্তিসূচক",
+  },
+];
+
+const BANGLA_NUMS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+export function toBnNum(num: number | string): string {
+  return num
+    .toString()
+    .split("")
+    .map((c) => BANGLA_NUMS[parseInt(c)] || c)
+    .join("");
+}
+
+export function padZero(num: number): string {
+  const str = num.toString().padStart(2, "0");
+  return toBnNum(str);
+}
+
+const SET_CODES = ["ক", "খ", "গ", "ঘ"];
+const OPTION_LETTERS = ["ক", "খ", "গ", "ঘ"];
+
+interface QuestionStudioProps {
+  initialSubject?: string;
+  initialClass?: string;
+  initialExamName?: string;
+  initialInstitution?: string;
+  onBack?: () => void;
+}
+
+export default function QuestionStudio({
+  initialSubject = "বাংলা ১ম পত্র",
+  initialClass = "নবম/দশম",
+  initialExamName = "মডেল টেস্ট পরীক্ষা",
+  initialInstitution = "প্রধান প্রতিষ্ঠান",
+  onBack,
+}: QuestionStudioProps) {
+  // Questions State
+  const [questions, setQuestions] = useState<QuestionItem[]>(DEFAULT_QUESTIONS);
+  const [setCodeIndex, setSetCodeIndex] = useState<number>(0); // 0 = ক, 1 = খ...
+  const [timeMinutes, setTimeMinutes] = useState<number>(15);
+
+  // SECTION 1: প্রশ্নে সংযুক্তি (Attachments)
+  const [showAnswerSheet, setShowAnswerSheet] = useState<boolean>(false);
+  const [showChirbut, setShowChirbut] = useState<boolean>(true); // default ON in screenshot 2 & 6
+  const [showOmr, setShowOmr] = useState<boolean>(false);
+  const [showImportant, setShowImportant] = useState<boolean>(false);
+  const [showQuestionInfo, setShowQuestionInfo] = useState<boolean>(false);
+  const [showStudentInfo, setShowStudentInfo] = useState<boolean>(false);
+  const [showSubjectCode, setShowSubjectCode] = useState<boolean>(false);
+  const [showMarksBox, setShowMarksBox] = useState<boolean>(false); // default OFF, turned ON in screenshot 6
+
+  // SECTION 2: প্রশ্নের মেটাডাটা (হেডার)
+  const [institutionName, setInstitutionName] = useState<string>(initialInstitution);
+  const [headerFontSize, setHeaderFontSize] = useState<number>(19); // 19px in screenshot
+  const [showClassName, setShowClassName] = useState<boolean>(true);
+  const [showSubjectName, setShowSubjectName] = useState<boolean>(true);
+  const [showChapterName, setShowChapterName] = useState<boolean>(false);
+  const [showSetCode, setShowSetCode] = useState<boolean>(true);
+  const [showExamName, setShowExamName] = useState<boolean>(false);
+  const [showInstructions, setShowInstructions] = useState<boolean>(true);
+
+  // SECTION 3: ডকুমেন্ট কাস্টমাইজেশন
+  const [isEditMode, setIsEditMode] = useState<boolean>(false);
+  const [textAlignment, setTextAlignment] = useState<"left" | "center" | "right" | "justify">("justify");
+  const [paperSize, setPaperSize] = useState<"A4" | "Letter" | "Legal" | "A5">("A4");
+  const [showPageNumber, setShowPageNumber] = useState<boolean>(false);
+  const [optionStyle, setOptionStyle] = useState<number>(1); // 0: (  ), 1: ( ) green active in screenshot, 2: ., 3: )
+  const [fontFamily, setFontFamily] = useState<string>("বাংলা");
+  const [fontSize, setFontSize] = useState<number>(14); // 14px in screenshot
+  const [columns, setColumns] = useState<1 | 2 | 3>(2); // 2 columns in screenshot
+  const [showColumnDivider, setShowColumnDivider] = useState<boolean>(true);
+  const [questionGap, setQuestionGap] = useState<number>(0); // 0px in screenshot
+  const [columnGap, setColumnGap] = useState<number>(15); // 15px in screenshot
+
+  // SECTION 4: সহায়ক টুলস
+  const [detectDuplicates, setDetectDuplicates] = useState<boolean>(false);
+  const [showSheetOption, setShowSheetOption] = useState<boolean>(false);
+
+  // SECTION 5: ব্র্যান্ডিং
+  const [showLogo, setShowLogo] = useState<boolean>(false);
+  const [showHeaderBranding, setShowHeaderBranding] = useState<boolean>(false);
+  const [showFooterBranding, setShowFooterBranding] = useState<boolean>(false);
+  const [showWatermark, setShowWatermark] = useState<boolean>(false);
+  const [showAddress, setShowAddress] = useState<boolean>(false);
+
+  // Add Question Modal State
+  const [isAddModalOpen, setIsAddModalOpen] = useState<boolean>(false);
+  const [newQuestionText, setNewQuestionText] = useState<string>("");
+  const [newOptions, setNewOptions] = useState<string[]>(["", "", "", ""]);
+  const [newAns, setNewAns] = useState<number>(0);
+
+  const printRef = useRef<HTMLDivElement>(null);
+
+  // Download / Print handler
+  const handlePrint = () => {
+    window.print();
+  };
+
+  // Shuffle Questions and Rotate Set Code
+  const handleShuffle = () => {
+    const nextCode = (setCodeIndex + 1) % SET_CODES.length;
+    setSetCodeIndex(nextCode);
+
+    // Shuffle questions array
+    const shuffled = [...questions].sort(() => Math.random() - 0.5);
+    setQuestions(shuffled);
+    toast.success(`প্রশ্ন শাফল করা হয়েছে এবং সেট কোড '${SET_CODES[nextCode]}' নির্বাচিত হয়েছে!`);
+  };
+
+  // Add Custom Question
+  const handleAddQuestion = () => {
+    if (!newQuestionText.trim()) {
+      toast.error("প্রশ্নের বিবরণ দিন");
+      return;
+    }
+    if (newOptions.some((opt) => !opt.trim())) {
+      toast.error("সবগুলো অপশন পূরণ করুন");
+      return;
+    }
+
+    const newQ: QuestionItem = {
+      id: Date.now(),
+      q: newQuestionText.trim(),
+      opts: newOptions.map((o) => o.trim()),
+      ans: newAns,
+    };
+
+    setQuestions([...questions, newQ]);
+    setIsAddModalOpen(false);
+    setNewQuestionText("");
+    setNewOptions(["", "", "", ""]);
+    setNewAns(0);
+    toast.success("নতুন প্রশ্ন সফলভাবে যুক্ত হয়েছে!");
+  };
+
+  // Delete Question
+  const handleDeleteQuestion = (id: number) => {
+    if (questions.length <= 1) {
+      toast.error("কমপক্ষে একটি প্রশ্ন থাকতে হবে");
+      return;
+    }
+    setQuestions(questions.filter((q) => q.id !== id));
+    toast.success("প্রশ্নটি মুছে ফেলা হয়েছে");
+  };
+
+  // Font family CSS mapping
+  const getFontFamilyStyle = () => {
+    switch (fontFamily) {
+      case "English":
+        return "font-sans";
+      case "কালপুরুষ":
+      case "সোলায়মান লিপি":
+      case "বাংলা":
+      default:
+        return "font-bn";
+    }
+  };
+
+  // Render Option bullet
+  const renderOptionBullet = (optIdx: number) => {
+    const letter = OPTION_LETTERS[optIdx];
+    switch (optionStyle) {
+      case 0:
+        return <span className="font-semibold text-slate-700">({letter})</span>;
+      case 1:
+        // Circle bubble with letter inside
+        return (
+          <span className="inline-flex items-center justify-center font-bold text-slate-800">
+            ({letter})
+          </span>
+        );
+      case 2:
+        return <span className="font-semibold text-slate-700">. {letter}</span>;
+      case 3:
+        return <span className="font-semibold text-slate-700">{letter})</span>;
+      default:
+        return <span className="font-semibold text-slate-700">({letter})</span>;
+    }
+  };
+
+  // Paper width style based on paperSize
+  const getPaperDimensions = () => {
+    switch (paperSize) {
+      case "A5":
+        return "max-w-[148mm] min-h-[210mm]";
+      case "Legal":
+        return "max-w-[216mm] min-h-[356mm]";
+      case "Letter":
+        return "max-w-[216mm] min-h-[279mm]";
+      case "A4":
+      default:
+        return "max-w-[210mm] min-h-[297mm]";
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-100/80 -m-4 sm:-m-6 pb-20 animate-fadeIn">
+      {/* Print Specific CSS */}
+      <style jsx global>{`
+        @media print {
+          /* Hide everything outside #exam-paper-container */
+          body > *,
+          header,
+          aside,
+          nav,
+          .no-print {
+            display: none !important;
+            visibility: hidden !important;
+          }
+          #exam-paper-container,
+          #exam-paper-container * {
+            visibility: visible !important;
+          }
+          #exam-paper-container {
+            position: absolute !important;
+            left: 0 !important;
+            top: 0 !important;
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 8mm !important;
+            background: white !important;
+            box-shadow: none !important;
+            border: none !important;
+          }
+          @page {
+            size: ${paperSize} portrait;
+            margin: 8mm;
+          }
+        }
+      `}</style>
+
+      {/* ─────────────────────────────────────────────────────────────
+          TOP GREEN QUICK SETTINGS BAR (MATCHING SCREENSHOT 2)
+      ───────────────────────────────────────────────────────────── */}
+      <div className="bg-[#eaf5ed] border-b border-[#c8e6c9] px-4 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-2xs no-print">
+        <div className="flex items-center gap-3">
+          {onBack && (
+            <button
+              onClick={onBack}
+              className="p-1.5 rounded-lg hover:bg-emerald-100 text-emerald-800 transition-colors"
+              title="ফিরে যান"
+            >
+              <FaArrowLeft className="w-4 h-4" />
+            </button>
+          )}
+          <span className="text-sm font-bold text-slate-800 tracking-wide">
+            কুইক সেটিংস
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2.5">
+          <button
+            onClick={() => setIsAddModalOpen(true)}
+            className="px-4 py-1.5 rounded-md bg-[#008f5d] hover:bg-[#007a4f] text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+          >
+            <FaPlus className="w-3 h-3" />
+            <span>আরও প্রশ্ন যুক্ত করুন</span>
+          </button>
+
+          <Link
+            href="/teacher/smartboard"
+            className="px-4 py-1.5 rounded-md bg-[#008f5d] hover:bg-[#007a4f] text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer no-underline"
+          >
+            <FaChalkboardUser className="w-3.5 h-3.5" />
+            <span>স্মার্টবোর্ডে নিন</span>
+          </Link>
+        </div>
+      </div>
+
+      {/* ─────────────────────────────────────────────────────────────
+          MAIN DUAL COLUMN LAYOUT:
+          LEFT: LIVE EXAM PAPER VIEW
+          RIGHT: CONTROL SIDEBAR (MATCHING SCREENSHOTS 2, 3, 4, 5, 6)
+      ───────────────────────────────────────────────────────────── */}
+      <div className="max-w-[1580px] mx-auto p-4 sm:p-6 flex flex-col xl:flex-row gap-6 items-start">
+        {/* ═══════════════════════════════════════════════════════════
+            LEFT: LIVE PRINTABLE QUESTION PAPER
+        ═══════════════════════════════════════════════════════════ */}
+        <div className="flex-1 w-full flex justify-center overflow-x-auto pb-8">
+          <div
+            id="exam-paper-container"
+            ref={printRef}
+            className={`w-full ${getPaperDimensions()} bg-white shadow-md border border-slate-300 p-8 sm:p-10 relative select-none text-slate-900 transition-all ${getFontFamilyStyle()}`}
+            style={{
+              textAlign: textAlignment,
+            }}
+          >
+            {/* Watermark (if enabled) */}
+            {showWatermark && (
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-5 z-0 select-none">
+                <span className="text-7xl font-black text-slate-900 -rotate-45 tracking-widest uppercase">
+                  {institutionName || "শিক্ষা নোভা"}
+                </span>
+              </div>
+            )}
+
+            {/* School Logo & Top Branding Header (if enabled) */}
+            {(showLogo || showHeaderBranding) && (
+              <div className="flex items-center justify-between pb-3 border-b border-slate-300 mb-3">
+                {showLogo && (
+                  <img
+                    src="/icon.png"
+                    alt="Logo"
+                    className="w-12 h-12 object-contain"
+                  />
+                )}
+                <div className="text-right text-[11px] text-slate-500 font-sans">
+                  পরীক্ষা ব্যবস্থাপনা সিস্টেম • শিক্ষা নোভা
+                </div>
+              </div>
+            )}
+
+            {/* ─── INSTITUTION & EXAM HEADER ─── */}
+            <div className="text-center relative">
+              {/* Optional Main School Pad Name */}
+              {institutionName && institutionName !== "প্রধান প্রতিষ্ঠান" && (
+                <h1
+                  className="font-black text-slate-900 leading-tight mb-1"
+                  style={{ fontSize: `${headerFontSize}px` }}
+                  contentEditable={isEditMode}
+                  suppressContentEditableWarning
+                >
+                  {institutionName}
+                </h1>
+              )}
+
+              {/* Address (if enabled) */}
+              {showAddress && (
+                <p
+                  className="text-xs text-slate-600 mb-2 font-sans"
+                  contentEditable={isEditMode}
+                  suppressContentEditableWarning
+                >
+                  ঢাকা, বাংলাদেশ
+                </p>
+              )}
+
+              {/* Exam Name (if enabled) */}
+              {showExamName && (
+                <h2
+                  className="text-base font-bold text-slate-800 mb-1"
+                  contentEditable={isEditMode}
+                  suppressContentEditableWarning
+                >
+                  {initialExamName}
+                </h2>
+              )}
+
+              {/* Class & Subject (Screenshot 2 style) */}
+              <div className="flex flex-col items-center justify-center gap-0.5 mt-1">
+                {showClassName && (
+                  <span
+                    className="text-sm font-bold text-slate-900"
+                    contentEditable={isEditMode}
+                    suppressContentEditableWarning
+                  >
+                    {initialClass}
+                  </span>
+                )}
+                {showSubjectName && (
+                  <span
+                    className="text-sm font-bold text-slate-900"
+                    contentEditable={isEditMode}
+                    suppressContentEditableWarning
+                  >
+                    {initialSubject}
+                  </span>
+                )}
+                {showChapterName && (
+                  <span
+                    className="text-xs text-slate-600 italic font-sans"
+                    contentEditable={isEditMode}
+                    suppressContentEditableWarning
+                  >
+                    অধ্যায়: সকল অধ্যায়
+                  </span>
+                )}
+              </div>
+
+              {/* ─── SET CODE & PRAPTO NOMBOR BOX (SCREENSHOT 2 & 6) ─── */}
+              <div className="absolute top-0 right-0 flex flex-col items-end gap-1.5 font-sans">
+                {showSetCode && (
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
+                    <span>সেট কোড:</span>
+                    <span
+                      className="inline-block border border-slate-900 px-2 py-0.5 text-xs font-black min-w-[24px] text-center"
+                      contentEditable={isEditMode}
+                      suppressContentEditableWarning
+                    >
+                      {SET_CODES[setCodeIndex]}
+                    </span>
+                  </div>
+                )}
+
+                {/* Screenshot 6: প্রাপ্ত নম্বর ঘর */}
+                {showMarksBox && (
+                  <div className="border border-slate-900 text-center text-xs font-bold overflow-hidden shadow-2xs mt-1 w-24">
+                    <div className="bg-slate-900 text-white px-2 py-0.5 text-[11px] font-semibold tracking-tight">
+                      প্রাপ্ত নম্বর
+                    </div>
+                    <div className="h-7 bg-white"></div>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Time & Total Marks Row */}
+            <div className="flex items-center justify-between text-xs sm:text-[13px] font-bold text-slate-800 mt-3 pt-1 border-b border-transparent font-sans">
+              <div className="flex items-center gap-1">
+                <span>সময়—</span>
+                <span
+                  contentEditable={isEditMode}
+                  suppressContentEditableWarning
+                >
+                  {toBnNum(timeMinutes)} মিনিট
+                </span>
+              </div>
+              <div className="flex items-center gap-1">
+                <span>পূর্ণমান—</span>
+                <span
+                  contentEditable={isEditMode}
+                  suppressContentEditableWarning
+                >
+                  {toBnNum(questions.length)}
+                </span>
+              </div>
+            </div>
+
+            {/* Subject Code (if enabled) */}
+            {showSubjectCode && (
+              <div className="text-right text-xs font-bold text-slate-700 mt-1 font-sans">
+                বিষয় কোড: <span className="border border-slate-800 px-1.5 py-0.5">১০১</span>
+              </div>
+            )}
+
+            {/* Student Info Box (if enabled) */}
+            {showStudentInfo && (
+              <div className="my-3 p-2 border border-dashed border-slate-400 text-xs font-sans flex flex-wrap items-center justify-between gap-3 text-slate-700">
+                <div>নাম: ............................................................</div>
+                <div>রোল: ......................</div>
+                <div>শ্রেণি: ......................</div>
+                <div>শাখা: ............</div>
+              </div>
+            )}
+
+            {/* Instructions Notice (Screenshot 2) */}
+            {showInstructions && (
+              <div className="text-[11px] sm:text-xs text-slate-800 leading-relaxed font-serif my-2.5 space-y-0.5 border-b border-slate-400 pb-2">
+                <p>
+                  <span className="font-bold">দ্রষ্টব্য:</span> সরবরাহকৃত বহুনির্বাচনি অভীক্ষার উত্তরপত্রে প্রশ্নের ক্রমিক নম্বরের বিপরীতে প্রদত্ত বর্ণসম্বলিত বৃত্তসমূহ হতে সঠিক উত্তরের বৃত্তটি (●) বল পয়েন্ট কলম দ্বারা সম্পূর্ণ ভরাট করো। প্রতিটি প্রশ্নের মান ১।
+                </p>
+                <p className="text-center font-bold text-slate-900">
+                  প্রশ্নপত্রে কোনো প্রকার দাগ/চিহ্ন দেয়া যাবে না।
+                </p>
+              </div>
+            )}
+
+            {/* ─── QUESTIONS BODY (COLUMNS & DIVIDER) ─── */}
+            <div
+              className={`mt-4 grid gap-x-4`}
+              style={{
+                gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+                columnGap: `${columnGap}px`,
+              }}
+            >
+              {questions.map((qItem, idx) => {
+                const qNum = padZero(idx + 1);
+                return (
+                  <div
+                    key={qItem.id}
+                    className={`relative ${
+                      showColumnDivider && columns > 1 && idx % columns !== 0
+                        ? "border-l border-slate-300 pl-3.5"
+                        : ""
+                    }`}
+                    style={{
+                      marginBottom: `${questionGap}px`,
+                      fontSize: `${fontSize}px`,
+                    }}
+                  >
+                    {/* Delete button in Edit mode */}
+                    {isEditMode && (
+                      <button
+                        onClick={() => handleDeleteQuestion(qItem.id)}
+                        className="absolute -top-1 -right-1 text-red-500 hover:text-red-700 text-xs p-1"
+                        title="প্রশ্ন মুছে ফেলুন"
+                      >
+                        <FaTrashCan className="w-3 h-3" />
+                      </button>
+                    )}
+
+                    {/* Important Question Star/Badge */}
+                    {showImportant && qItem.isImportant && (
+                      <span className="inline-block bg-amber-100 text-amber-800 text-[10px] font-bold px-1.5 py-0.2 rounded-sm mr-1.5 font-sans">
+                        ★ গুরুত্বপূর্ণ
+                      </span>
+                    )}
+
+                    {/* Question Context / উদ্দীপক (if any) */}
+                    {qItem.context && (
+                      <div
+                        className="text-xs text-slate-700 font-serif italic mb-1 leading-snug whitespace-pre-line"
+                        contentEditable={isEditMode}
+                        suppressContentEditableWarning
+                      >
+                        {qItem.context}
+                      </div>
+                    )}
+
+                    {/* Roman Points (i), (ii), (iii) if any */}
+                    {qItem.romanPoints && (
+                      <div className="pl-4 text-xs space-y-0.5 text-slate-800 font-serif mb-1">
+                        {qItem.romanPoints.map((pt, pIdx) => (
+                          <div key={pIdx}>
+                            ({["i", "ii", "iii", "iv"][pIdx]}) {pt}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Question Title */}
+                    <div className="font-bold text-slate-900 leading-snug flex items-start gap-1">
+                      <span className="shrink-0">{qNum}।</span>
+                      <span
+                        contentEditable={isEditMode}
+                        suppressContentEditableWarning
+                      >
+                        {qItem.q}
+                      </span>
+                    </div>
+
+                    {/* Options (2x2 Grid) */}
+                    <div className="grid grid-cols-2 gap-x-2 gap-y-1 mt-1 pl-4 text-xs font-serif text-slate-800">
+                      {qItem.opts.map((opt, optIdx) => (
+                        <div
+                          key={optIdx}
+                          className="flex items-start gap-1 leading-tight"
+                        >
+                          <span className="shrink-0">
+                            {renderOptionBullet(optIdx)}
+                          </span>
+                          <span
+                            contentEditable={isEditMode}
+                            suppressContentEditableWarning
+                          >
+                            {opt}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Question Info / Tag (if enabled) */}
+                    {showQuestionInfo && qItem.info && (
+                      <div className="text-[10px] text-slate-500 font-sans italic pl-4 mt-0.5">
+                        [{qItem.info}]
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* ─── ATTACHMENT: CHIRBUT ANSWER SHEET (SCREENSHOT 2 & 6) ─── */}
+            {showChirbut && (
+              <div className="mt-8 pt-4 border-t-2 border-dashed border-slate-400 break-inside-avoid">
+                <div className="text-center font-bold text-xs text-slate-900 mb-2 font-sans flex items-center justify-center gap-2">
+                  <span>✂️ চিরকুট উত্তরপত্র</span>
+                  <span className="text-[11px] font-normal text-slate-600">
+                    (সেট কোড: {SET_CODES[setCodeIndex]})
+                  </span>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="mx-auto border-collapse border border-slate-900 text-center text-xs font-sans">
+                    <tbody>
+                      <tr className="bg-slate-100 font-bold">
+                        <td className="border border-slate-900 px-2 py-0.5 text-[11px]">প্রশ্ন নং</td>
+                        {questions.map((_, i) => (
+                          <td key={i} className="border border-slate-900 px-1.5 py-0.5 min-w-[22px]">
+                            {toBnNum(i + 1)}
+                          </td>
+                        ))}
+                      </tr>
+                      <tr>
+                        <td className="border border-slate-900 px-2 py-0.5 font-bold text-[11px]">উত্তর</td>
+                        {questions.map((q, i) => (
+                          <td key={i} className="border border-slate-900 px-1.5 py-0.5 font-bold text-slate-800">
+                            {OPTION_LETTERS[q.ans]}
+                          </td>
+                        ))}
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {/* ─── ATTACHMENT: FULL ANSWER KEY ─── */}
+            {showAnswerSheet && (
+              <div className="mt-6 pt-4 border-t border-slate-400 break-inside-avoid">
+                <h4 className="font-bold text-xs text-slate-900 mb-2 font-sans">
+                  উত্তরমালা (Answer Key):
+                </h4>
+                <div className="grid grid-cols-5 gap-2 text-xs font-sans text-slate-800">
+                  {questions.map((q, i) => (
+                    <div key={i} className="border border-slate-200 p-1 rounded-sm text-center">
+                      <span className="font-bold">{toBnNum(i + 1)}:</span> ({OPTION_LETTERS[q.ans]})
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* ─── ATTACHMENT: MINI OMR SHEET ─── */}
+            {showOmr && (
+              <div className="mt-6 pt-4 border-t-2 border-slate-800 break-inside-avoid">
+                <div className="text-center font-bold text-xs text-slate-900 mb-2 font-sans">
+                  সংযুক্ত OMR উত্তরপত্র
+                </div>
+                <div className="grid grid-cols-4 gap-3 text-xs font-sans">
+                  {questions.map((_, i) => (
+                    <div key={i} className="flex items-center gap-1.5">
+                      <span className="w-5 text-right font-bold text-[11px]">
+                        {toBnNum(i + 1)}
+                      </span>
+                      {OPTION_LETTERS.map((letter, lIdx) => (
+                        <span
+                          key={lIdx}
+                          className="w-4 h-4 rounded-full border border-slate-800 text-[9px] flex items-center justify-center font-bold"
+                        >
+                          {letter}
+                        </span>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* ─── FOOTER SIGNATURES & PAGE NUMBER ─── */}
+            {(showFooterBranding || showPageNumber) && (
+              <div className="mt-10 pt-6 flex items-center justify-between text-xs text-slate-700 font-sans break-inside-avoid">
+                {showFooterBranding && (
+                  <div className="text-center border-t border-slate-800 pt-1 px-4">
+                    পরীক্ষকের স্বাক্ষর
+                  </div>
+                )}
+                {showPageNumber && (
+                  <div className="text-center text-[11px] text-slate-500 font-sans mx-auto">
+                    পৃষ্ঠা: ১/১
+                  </div>
+                )}
+                {showFooterBranding && (
+                  <div className="text-center border-t border-slate-800 pt-1 px-4">
+                    প্রধান শিক্ষকের স্বাক্ষর
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* ═══════════════════════════════════════════════════════════
+            RIGHT: FULL SETTINGS SIDEBAR (MATCHING SCREENSHOTS 2, 3, 4, 5, 6)
+        ═══════════════════════════════════════════════════════════ */}
+        <div className="w-full xl:w-[360px] shrink-0 bg-white rounded-xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-5 text-slate-800 font-sans no-print text-[13px]">
+          {/* Header Buttons: সেটিংস & ডাউনলোড */}
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-center gap-2 py-1.5 text-slate-700 font-bold border-b border-slate-100">
+              <FaGear className="w-4 h-4 text-slate-500" />
+              <span>সেটিংস</span>
+            </div>
+
+            <button
+              onClick={handlePrint}
+              className="w-full py-2.5 px-4 rounded-md bg-[#051e36] hover:bg-[#072d52] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer"
+            >
+              <FaDownload className="w-3.5 h-3.5" />
+              <span>ডাউনলোড</span>
+            </button>
+          </div>
+
+          {/* ─────────────────────────────────────────────────────────────
+              SECTION 1: প্রশ্নে সংযুক্তি (ATTACHMENTS)
+          ───────────────────────────────────────────────────────────── */}
+          <div className="border-t border-slate-200 pt-4 space-y-3">
+            <h3 className="font-bold text-slate-900 text-sm">প্রশ্নে সংযুক্তি</h3>
+
+            {/* উত্তরপত্র */}
+            <div className="flex items-center justify-between">
+              <span className="text-slate-700 font-medium">উত্তরপত্র</span>
+              <ToggleSwitch checked={showAnswerSheet} onChange={setShowAnswerSheet} />
+            </div>
+
+            {/* চিরকুট উত্তরপত্র */}
+            <div className="flex items-center justify-between">
+              <span className="text-slate-700 font-medium">চিরকুট উত্তরপত্র</span>
+              <ToggleSwitch checked={showChirbut} onChange={setShowChirbut} />
+            </div>
+
+            {/* OMR সংযুক্ত */}
+            <div className="flex items-center justify-between">
+              <span className="text-slate-700 font-medium">OMR সংযুক্ত</span>
+              <ToggleSwitch checked={showOmr} onChange={setShowOmr} />
+            </div>
+
+            {/* গুরুত্বপূর্ণ প্রশ্ন */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-1.5 text-slate-700 font-medium">
+                <FaPalette className="w-3.5 h-3.5 text-slate-500" />
+                <span>গুরুত্বপূর্ণ প্রশ্ন</span>
+              </div>
+              <ToggleSwitch checked={showImportant} onChange={setShowImportant} />
+            </div>
+
+            {/* প্রশ্নের তথ্য */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-1.5 text-slate-700 font-medium">
+                <FaLightbulb className="w-3.5 h-3.5 text-amber-500" />
+                <span>প্রশ্নের তথ্য</span>
+              </div>
+              <ToggleSwitch checked={showQuestionInfo} onChange={setShowQuestionInfo} />
+            </div>
+
+            {/* শিক্ষার্থীর তথ্য */}
+            <div className="flex items-center justify-between">
+              <span className="text-slate-700 font-medium">শিক্ষার্থীর তথ্য</span>
+              <ToggleSwitch checked={showStudentInfo} onChange={setShowStudentInfo} />
+            </div>
+
+            {/* বিষয় কোড */}
+            <div className="flex items-center justify-between">
+              <span className="text-slate-700 font-medium">বিষয় কোড</span>
+              <ToggleSwitch checked={showSubjectCode} onChange={setShowSubjectCode} />
+            </div>
+
+            {/* প্রাপ্ত নম্বর ঘর (SCREENSHOT 6) */}
+            <div className="flex items-center justify-between">
+              <span className="text-slate-700 font-medium">প্রাপ্ত নম্বর ঘর</span>
+              <ToggleSwitch checked={showMarksBox} onChange={setShowMarksBox} />
+            </div>
+          </div>
+
+          {/* ─────────────────────────────────────────────────────────────
+              SECTION 2: প্রশ্নের মেটাডাটা (হেডার)
+          ───────────────────────────────────────────────────────────── */}
+          <div className="border-t border-slate-200 pt-4 space-y-3">
+            <h3 className="font-bold text-slate-900 text-sm">প্রশ্নের মেটাডাটা (হেডার)</h3>
+
+            {/* প্রতিষ্ঠানের নাম */}
+            <div className="space-y-1.5">
+              <label className="text-xs text-slate-500 font-medium">প্রতিষ্ঠানের নাম</label>
+              <div className="flex items-center gap-2">
+                <select
+                  value={institutionName}
+                  onChange={(e) => setInstitutionName(e.target.value)}
+                  className="flex-1 px-3 py-1.5 rounded-md border border-slate-300 text-xs text-slate-800 bg-white focus:outline-none focus:border-emerald-500"
+                >
+                  <option value="প্রধান প্রতিষ্ঠান">প্রধান প্রতিষ্ঠান</option>
+                  <option value="আদর্শ উচ্চ বিদ্যালয় ও কলেজ">আদর্শ উচ্চ বিদ্যালয় ও কলেজ</option>
+                  <option value="ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ">ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ</option>
+                  <option value="সরকারি বিজ্ঞান কলেজ">সরকারি বিজ্ঞান কলেজ</option>
+                </select>
+                <button
+                  onClick={() => {
+                    const custom = prompt("প্রতিষ্ঠানের নাম লিখুন:", institutionName);
+                    if (custom !== null) setInstitutionName(custom);
+                  }}
+                  className="w-8 h-8 rounded-md border border-slate-300 hover:bg-slate-50 font-bold text-xs flex items-center justify-center text-slate-700"
+                  title="কাস্টম নাম লিখুন"
+                >
+                  A
+                </button>
+              </div>
+            </div>
+
+            {/* লেখার আকার Slider (19px) */}
+            <div className="space-y-1">
+              <div className="flex items-center justify-between text-xs text-slate-600">
+                <span>লেখার আকার</span>
+                <span className="font-bold">{headerFontSize}px</span>
+              </div>
+              <input
+                type="range"
+                min="12"
+                max="32"
+                value={headerFontSize}
+                onChange={(e) => setHeaderFontSize(parseInt(e.target.value))}
+                className="w-full accent-emerald-600 h-1.5 bg-slate-200 rounded-lg cursor-pointer"
+              />
+            </div>
+
+            {/* শ্রেণির নাম */}
+            <div className="flex items-center justify-between">
+              <span className="text-slate-700 font-medium">শ্রেণির নাম</span>
+              <ToggleSwitch checked={showClassName} onChange={setShowClassName} />
+            </div>
+
+            {/* বিষয়ের নাম */}
+            <div className="flex items-center justify-between">
+              <span className="text-slate-700 font-medium">বিষয়ের নাম</span>
+              <ToggleSwitch checked={showSubjectName} onChange={setShowSubjectName} />
+            </div>
+
+            {/* অধ্যায়ের নাম */}
+            <div className="flex items-center justify-between">
+              <span className="text-slate-700 font-medium">অধ্যায়ের নাম</span>
+              <ToggleSwitch checked={showChapterName} onChange={setShowChapterName} />
+            </div>
+
+            {/* সেট কোড */}
+            <div className="flex items-center justify-between">
+              <span className="text-slate-700 font-medium">সেট কোড</span>
+              <ToggleSwitch checked={showSetCode} onChange={setShowSetCode} />
+            </div>
+
+            {/* প্রোগ্রাম/পরীক্ষার নাম */}
+            <div className="flex items-center justify-between">
+              <span className="text-slate-700 font-medium">প্রোগ্রাম/পরীক্ষার নাম</span>
+              <ToggleSwitch checked={showExamName} onChange={setShowExamName} />
+            </div>
+
+            {/* নির্দেশনা */}
+            <div className="flex items-center justify-between">
+              <span className="text-slate-700 font-medium">নির্দেশনা</span>
+              <ToggleSwitch checked={showInstructions} onChange={setShowInstructions} />
+            </div>
+          </div>
+
+          {/* ─────────────────────────────────────────────────────────────
+              SECTION 3: ডকুমেন্ট কাস্টমাইজেশন (SCREENSHOT 3 & 4)
+          ───────────────────────────────────────────────────────────── */}
+          <div className="border-t border-slate-200 pt-4 space-y-3.5">
+            <h3 className="font-bold text-slate-900 text-sm">ডকুমেন্ট কাস্টমাইজেশন</h3>
+
+            {/* এডিটিং মোড */}
+            <div className="flex items-center justify-between">
+              <span className="text-slate-700 font-medium">এডিটিং মোড</span>
+              <ToggleSwitch checked={isEditMode} onChange={setIsEditMode} />
+            </div>
+
+            {/* টেক্সট এলাইনমেন্ট */}
+            <div className="space-y-1.5">
+              <label className="text-xs text-slate-500 font-medium">টেক্সট এলাইনমেন্ট</label>
+              <div className="flex items-center gap-1.5">
+                {[
+                  { id: "left", icon: FaAlignLeft },
+                  { id: "center", icon: FaAlignCenter },
+                  { id: "right", icon: FaAlignRight },
+                  { id: "justify", icon: FaAlignJustify },
+                ].map((item) => {
+                  const Icon = item.icon;
+                  const isActive = textAlignment === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      onClick={() => setTextAlignment(item.id as any)}
+                      className={`flex-1 py-1.5 rounded-md border text-xs flex items-center justify-center transition-all ${
+                        isActive
+                          ? "bg-[#008f5d] text-white border-[#008f5d]"
+                          : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* পেপার সাইজ */}
+            <div className="space-y-1.5">
+              <label className="text-xs text-slate-500 font-medium">পেপার সাইজ</label>
+              <div className="grid grid-cols-4 gap-2">
+                {(["A4", "Letter", "Legal", "A5"] as const).map((size) => {
+                  const isSelected = paperSize === size;
+                  return (
+                    <button
+                      key={size}
+                      onClick={() => setPaperSize(size)}
+                      className={`flex flex-col items-center justify-center p-2 rounded-lg border text-xs transition-all ${
+                        isSelected
+                          ? "border-[#008f5d] bg-emerald-50/50 text-[#008f5d] font-bold ring-1 ring-[#008f5d]"
+                          : "border-slate-200 hover:border-slate-300 text-slate-600"
+                      }`}
+                    >
+                      <div className="w-5 h-7 border border-current rounded-xs mb-1 opacity-70"></div>
+                      <span>{size}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Page Setup */}
+            <div className="flex items-center justify-between text-slate-700">
+              <span className="font-medium">Page Setup</span>
+              <button
+                onClick={() => toast.success("Page Setup অপশন উন্মুক্ত")}
+                className="text-slate-500 hover:text-slate-800"
+              >
+                <FaSliders className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* পৃষ্ঠা নম্বর */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="text-slate-700 font-medium">পৃষ্ঠা নম্বর</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <ToggleSwitch checked={showPageNumber} onChange={setShowPageNumber} />
+                <FaSliders className="w-3.5 h-3.5 text-slate-400" />
+              </div>
+            </div>
+
+            {/* অপশন স্টাইল */}
+            <div className="space-y-1.5">
+              <label className="text-xs text-slate-500 font-medium">অপশন স্টাইল</label>
+              <div className="grid grid-cols-4 gap-1.5">
+                {[
+                  { id: 0, label: "(   )" },
+                  { id: 1, label: "( )" },
+                  { id: 2, label: "." },
+                  { id: 3, label: ")" },
+                ].map((item) => {
+                  const isActive = optionStyle === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      onClick={() => setOptionStyle(item.id)}
+                      className={`py-1.5 rounded-md border text-xs font-bold transition-all text-center ${
+                        isActive
+                          ? "bg-[#008f5d] text-white border-[#008f5d]"
+                          : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* ফন্ট পরিবর্তন */}
+            <div className="space-y-1.5">
+              <label className="text-xs text-slate-500 font-medium">ফন্ট পরিবর্তন</label>
+              <select
+                value={fontFamily}
+                onChange={(e) => setFontFamily(e.target.value)}
+                className="w-full px-3 py-1.5 rounded-md border border-slate-300 text-xs text-slate-800 bg-white focus:outline-none focus:border-emerald-500"
+              >
+                <option value="বাংলা">বাংলা (Hind Siliguri)</option>
+                <option value="কালপুরুষ">কালপুরুষ</option>
+                <option value="সোলায়মান লিপি">সোলায়মান লিপি</option>
+                <option value="English">English (Sans-serif)</option>
+              </select>
+            </div>
+
+            {/* ফন্ট সাইজ */}
+            <div className="flex items-center justify-between">
+              <span className="text-slate-700 font-medium">ফন্ট সাইজ</span>
+              <div className="flex items-center border border-slate-300 rounded-md overflow-hidden bg-white text-xs">
+                <button
+                  onClick={() => setFontSize(Math.max(10, fontSize - 1))}
+                  className="px-2.5 py-1 hover:bg-slate-100 font-bold border-r border-slate-200"
+                >
+                  -
+                </button>
+                <span className="px-3 py-1 font-bold">{fontSize}</span>
+                <button
+                  onClick={() => setFontSize(Math.min(22, fontSize + 1))}
+                  className="px-2.5 py-1 hover:bg-slate-100 font-bold border-l border-slate-200"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            {/* কলাম Layout */}
+            <div className="space-y-1.5">
+              <label className="text-xs text-slate-500 font-medium">কলাম</label>
+              <div className="flex items-center gap-2">
+                {[1, 2, 3].map((col) => {
+                  const isActive = columns === col;
+                  return (
+                    <button
+                      key={col}
+                      onClick={() => setColumns(col as any)}
+                      className={`flex-1 py-1.5 rounded-md border text-xs font-bold transition-all flex items-center justify-center gap-1 ${
+                        isActive
+                          ? "bg-[#008f5d] text-white border-[#008f5d]"
+                          : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
+                      }`}
+                    >
+                      {Array.from({ length: col }).map((_, i) => (
+                        <span key={i} className="inline-block w-1.5 h-3.5 bg-current rounded-2xs"></span>
+                      ))}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* কলাম ডিভাইডার */}
+            <div className="flex items-center justify-between">
+              <span className="text-slate-700 font-medium">কলাম ডিভাইডার</span>
+              <ToggleSwitch checked={showColumnDivider} onChange={setShowColumnDivider} />
+            </div>
+
+            {/* প্রশ্নের নিচের গ্যাপ */}
+            <div className="space-y-1">
+              <div className="flex items-center justify-between text-xs text-slate-600">
+                <span>প্রশ্নের নিচের গ্যাপ</span>
+                <span className="font-bold">{questionGap}px</span>
+              </div>
+              <input
+                type="range"
+                min="0"
+                max="30"
+                value={questionGap}
+                onChange={(e) => setQuestionGap(parseInt(e.target.value))}
+                className="w-full accent-emerald-600 h-1.5 bg-slate-200 rounded-lg cursor-pointer"
+              />
+            </div>
+
+            {/* কলামের গ্যাপ */}
+            <div className="space-y-1">
+              <div className="flex items-center justify-between text-xs text-slate-600">
+                <span>কলামের গ্যাপ</span>
+                <span className="font-bold">{columnGap}px</span>
+              </div>
+              <input
+                type="range"
+                min="10"
+                max="50"
+                value={columnGap}
+                onChange={(e) => setColumnGap(parseInt(e.target.value))}
+                className="w-full accent-emerald-600 h-1.5 bg-slate-200 rounded-lg cursor-pointer"
+              />
+            </div>
+          </div>
+
+          {/* ─────────────────────────────────────────────────────────────
+              SECTION 4: সহায়ক টুলস (SCREENSHOT 5)
+          ───────────────────────────────────────────────────────────── */}
+          <div className="border-t border-slate-200 pt-4 space-y-3">
+            <h3 className="font-bold text-slate-900 text-sm">সহায়ক টুলস</h3>
+
+            {/* পুনরাবৃত্ত প্রশ্ন শনাক্ত */}
+            <div className="space-y-1">
+              <div className="flex items-center justify-between">
+                <span className="text-slate-700 font-medium">পুনরাবৃত্ত প্রশ্ন শনাক্ত</span>
+                <ToggleSwitch checked={detectDuplicates} onChange={setDetectDuplicates} />
+              </div>
+              <p className="text-[11px] text-slate-500 leading-tight">
+                একই প্রশ্ন একাধিকবার নির্বাচিত হলে সহজে শনাক্ত ও পরিবর্তন করা যাবে।
+              </p>
+            </div>
+
+            {/* শীট */}
+            <div className="flex items-center justify-between">
+              <span className="text-slate-700 font-medium">শীট</span>
+              <div className="flex items-center gap-2">
+                <ToggleSwitch checked={showSheetOption} onChange={setShowSheetOption} />
+                <FaSliders className="w-3.5 h-3.5 text-slate-400" />
+              </div>
+            </div>
+
+            {/* শাফল (সেট কোড তৈরী) */}
+            <div className="flex items-center justify-between">
+              <span className="text-slate-700 font-medium">শাফল (সেট কোড তৈরী)</span>
+              <button
+                onClick={handleShuffle}
+                className="p-1.5 rounded-md hover:bg-slate-100 text-slate-700 transition-colors cursor-pointer"
+                title="প্রশ্ন শাফল করুন এবং পরবর্তী সেট কোড তৈরি করুন"
+              >
+                <FaShuffle className="w-4 h-4 text-slate-600" />
+              </button>
+            </div>
+          </div>
+
+          {/* ─────────────────────────────────────────────────────────────
+              SECTION 5: ব্র্যান্ডিং (SCREENSHOT 5)
+          ───────────────────────────────────────────────────────────── */}
+          <div className="border-t border-slate-200 pt-4 space-y-3">
+            <h3 className="font-bold text-slate-900 text-sm">ব্র্যান্ডিং</h3>
+
+            {/* লোগো */}
+            <div className="flex items-center justify-between">
+              <span className="text-slate-700 font-medium">লোগো</span>
+              <div className="flex items-center gap-2">
+                <ToggleSwitch checked={showLogo} onChange={setShowLogo} />
+                <FaSliders className="w-3.5 h-3.5 text-slate-400" />
+              </div>
+            </div>
+
+            {/* হেডার */}
+            <div className="flex items-center justify-between">
+              <span className="text-slate-700 font-medium">হেডার</span>
+              <div className="flex items-center gap-2">
+                <ToggleSwitch checked={showHeaderBranding} onChange={setShowHeaderBranding} />
+                <FaSliders className="w-3.5 h-3.5 text-slate-400" />
+              </div>
+            </div>
+
+            {/* ফুটার */}
+            <div className="flex items-center justify-between">
+              <span className="text-slate-700 font-medium">ফুটার</span>
+              <div className="flex items-center gap-2">
+                <ToggleSwitch checked={showFooterBranding} onChange={setShowFooterBranding} />
+                <FaSliders className="w-3.5 h-3.5 text-slate-400" />
+              </div>
+            </div>
+
+            {/* জলছাপ */}
+            <div className="flex items-center justify-between">
+              <span className="text-slate-700 font-medium">জলছাপ</span>
+              <div className="flex items-center gap-2">
+                <ToggleSwitch checked={showWatermark} onChange={setShowWatermark} />
+                <FaSliders className="w-3.5 h-3.5 text-slate-400" />
+              </div>
+            </div>
+
+            {/* ঠিকানা */}
+            <div className="flex items-center justify-between">
+              <span className="text-slate-700 font-medium">ঠিকানা</span>
+              <ToggleSwitch checked={showAddress} onChange={setShowAddress} />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ─────────────────────────────────────────────────────────────
+          MODAL: ADD NEW CUSTOM QUESTION
+      ───────────────────────────────────────────────────────────── */}
+      {isAddModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 animate-scaleUp">
+            <h3 className="font-bold text-slate-900 text-base">
+              প্রশ্নপত্রে নতুন প্রশ্ন যুক্ত করুন
+            </h3>
+
+            <div className="space-y-1.5">
+              <label className="text-xs font-bold text-slate-700">
+                প্রশ্নের বিবরণ *
+              </label>
+              <textarea
+                value={newQuestionText}
+                onChange={(e) => setNewQuestionText(e.target.value)}
+                placeholder="এখানে প্রশ্নটি লিখুন..."
+                rows={2}
+                className="w-full p-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-emerald-500 font-sans"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-xs font-bold text-slate-700">
+                ৪টি অপশন ও সঠিক উত্তর সিলেক্ট করুন *
+              </label>
+              {newOptions.map((opt, i) => (
+                <div key={i} className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setNewAns(i)}
+                    className={`w-7 h-7 rounded-full text-xs font-bold shrink-0 border transition-all ${
+                      newAns === i
+                        ? "bg-emerald-600 text-white border-emerald-600"
+                        : "bg-slate-100 text-slate-600 border-slate-300"
+                    }`}
+                  >
+                    {OPTION_LETTERS[i]}
+                  </button>
+                  <input
+                    type="text"
+                    value={opt}
+                    onChange={(e) => {
+                      const updated = [...newOptions];
+                      updated[i] = e.target.value;
+                      setNewOptions(updated);
+                    }}
+                    placeholder={`অপশন ${OPTION_LETTERS[i]} লিখুন`}
+                    className="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-sans focus:outline-none focus:border-emerald-500"
+                  />
+                </div>
+              ))}
+            </div>
+
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+              <button
+                onClick={() => setIsAddModalOpen(false)}
+                className="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition-colors"
+              >
+                বাতিল
+              </button>
+              <button
+                onClick={handleAddQuestion}
+                className="px-5 py-2 rounded-lg bg-[#008f5d] hover:bg-[#007a4f] text-white text-xs font-bold transition-colors"
+              >
+                যুক্ত করুন
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ─── REUSABLE TOGGLE SWITCH COMPONENT ───
+function ToggleSwitch({
+  checked,
+  onChange,
+}: {
+  checked: boolean;
+  onChange: (val: boolean) => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={() => onChange(!checked)}
+      className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden ${
+        checked ? "bg-[#008f5d]" : "bg-slate-200"
+      }`}
+    >
+      <span
+        className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out ${
+          checked ? "translate-x-4" : "translate-x-0"
+        }`}
+      />
+    </button>
+  );
+}

@@ -19,6 +19,7 @@ import {
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
 import { TeacherInstitution } from "@/lib/teacherTypes";
+import QuestionStudio from "@/components/teacher/QuestionStudio";
 
 // HSC & School Subjects with Chapters & Icon styles matching user's screenshots
 interface SubjectItem {

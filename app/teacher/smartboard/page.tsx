@@ -240,6 +240,9 @@ export default function SmartboardPage() {
 
   // Search in Load Modal
   const [searchPaperQuery, setSearchPaperQuery] = useState<string>("");
+  const [searchedQuestions, setSearchedQuestions] = useState<any[]>([]);
+  const [isLoadingSearch, setIsLoadingSearch] = useState<boolean>(false);
+  const [currentStudioPaper, setCurrentStudioPaper] = useState<any | null>(null);
 
   const currentSlide = slides[currentSlideIdx];
 
@@ -252,9 +255,12 @@ export default function SmartboardPage() {
 
     // Reset dimensions to match client
     const rect = canvas.getBoundingClientRect();
-    if (canvas.width !== rect.width || canvas.height !== rect.height) {
-      canvas.width = rect.width;
-      canvas.height = rect.height;
+    const targetW = Math.round(rect.width);
+    const targetH = Math.round(rect.height);
+
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
     }
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -262,7 +268,7 @@ export default function SmartboardPage() {
     if (currentSlide?.canvasDataUrl) {
       const img = new Image();
       img.onload = () => {
-        ctx.drawImage(img, 0, 0);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       };
       img.src = currentSlide.canvasDataUrl;
     }
@@ -288,16 +294,105 @@ export default function SmartboardPage() {
     return () => document.removeEventListener("fullscreenchange", handleFsChange);
   }, []);
 
-  // Parse paper title from URL query params
+  // Fetch institution name for branding
+  useEffect(() => {
+    async function loadInst() {
+      try {
+        const res = await fetch("/api/teacher/institution");
+        const data = await res.json();
+        if (data.success && data.institution?.institutionName) {
+          setAuthorBrand(data.institution.institutionName);
+        }
+      } catch {}
+    }
+    loadInst();
+  }, []);
+
+  // Load question paper from QuestionStudio / URL query params
   useEffect(() => {
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
       const paper = params.get("paper");
+      const loadParam = params.get("load");
+
+      try {
+        const saved = localStorage.getItem("teacher_smartboard_current_paper");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          setCurrentStudioPaper(parsed);
+
+          if (parsed && Array.isArray(parsed.questions) && parsed.questions.length > 0) {
+            if (loadParam === "current" || !paper || paper === parsed.title) {
+              setPaperTitle(parsed.title || "মডেল টেস্ট");
+              if (parsed.author) setAuthorBrand(parsed.author);
+
+              const loadedSlides: SlideItem[] = parsed.questions.map((q: any, i: number) => ({
+                id: "slide-" + (q.id || i + 1),
+                type: "question",
+                question: {
+                  id: q.id || `q-${i + 1}`,
+                  questionNumber: i + 1,
+                  questionText: q.questionText || q.q,
+                  options: Array.isArray(q.options)
+                    ? q.options.map((opt: any, oIdx: number) => ({
+                        label: typeof opt === "string" ? ["ক", "খ", "গ", "ঘ"][oIdx] : (opt.label || ["ক", "খ", "গ", "ঘ"][oIdx]),
+                        text: typeof opt === "string" ? opt : (opt.text || ""),
+                      }))
+                    : (q.opts || []).map((optText: string, oIdx: number) => ({
+                        label: ["ক", "খ", "গ", "ঘ"][oIdx] || String(oIdx + 1),
+                        text: optText,
+                      })),
+                  correctAnswer: typeof q.correctAnswer === "number" ? q.correctAnswer : (typeof q.ans === "number" ? q.ans : 0),
+                  boardTag: q.boardTag || q.info || parsed.subject || "",
+                },
+                selectedOption: null,
+                revealedAnswer: false,
+              }));
+
+              setSlides(loadedSlides);
+              setCurrentSlideIdx(0);
+              toast.success(`${loadedSlides.length}টি প্রশ্ন নিয়ে স্মার্টবোর্ড প্রস্তুত!`);
+              return;
+            }
+          }
+        }
+      } catch (err) {
+        console.warn("Error reading teacher_smartboard_current_paper:", err);
+      }
+
       if (paper) {
         setPaperTitle(decodeURIComponent(paper));
       }
     }
   }, []);
+
+  // Live question search in Load Modal
+  useEffect(() => {
+    if (!searchPaperQuery.trim()) {
+      setSearchedQuestions([]);
+      return;
+    }
+    const timer = setTimeout(async () => {
+      setIsLoadingSearch(true);
+      try {
+        const res = await fetch(
+          `/api/teacher/questions?search=${encodeURIComponent(
+            searchPaperQuery.trim()
+          )}&limit=15`
+        );
+        const data = await res.json();
+        if (data.success && Array.isArray(data.questions)) {
+          setSearchedQuestions(data.questions);
+        }
+      } catch (err) {
+        console.warn("Failed to fetch questions:", err);
+      } finally {
+        setIsLoadingSearch(false);
+      }
+    }, 350);
+
+    return () => clearTimeout(timer);
+  }, [searchPaperQuery]);
 
   // Save drawing state helper
   const saveCanvasSnapshot = () => {
@@ -375,16 +470,19 @@ export default function SmartboardPage() {
     const canvas = canvasRef.current;
     if (!canvas) return { x: 0, y: 0 };
     const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / (rect.width || 1);
+    const scaleY = canvas.height / (rect.height || 1);
+
     if ("touches" in e) {
       const touch = e.touches[0] || e.changedTouches[0];
       return {
-        x: touch.clientX - rect.left,
-        y: touch.clientY - rect.top,
+        x: (touch.clientX - rect.left) * scaleX,
+        y: (touch.clientY - rect.top) * scaleY,
       };
     }
     return {
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
+      x: (e.clientX - rect.left) * scaleX,
+      y: (e.clientY - rect.top) * scaleY,
     };
   };
 
@@ -455,7 +553,7 @@ export default function SmartboardPage() {
     }
   };
 
-  const endDrawing = () => {
+  const endDrawing = (e?: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
     if (!isDrawingRef.current) return;
     isDrawingRef.current = false;
     const canvas = canvasRef.current;
@@ -465,7 +563,74 @@ export default function SmartboardPage() {
       ctx.closePath();
       ctx.globalCompositeOperation = "source-over";
     }
+
+    // Detect if this was a quick single tap to select an option underneath
+    if (e && currentSlide?.type === "question") {
+      let clientX = 0;
+      let clientY = 0;
+      if ("touches" in e) {
+        const t = e.changedTouches[0];
+        if (t) {
+          clientX = t.clientX;
+          clientY = t.clientY;
+        }
+      } else {
+        clientX = e.clientX;
+        clientY = e.clientY;
+      }
+
+      if (clientX && clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const curX = (clientX - rect.left) * (canvas.width / (rect.width || 1));
+        const curY = (clientY - rect.top) * (canvas.height / (rect.height || 1));
+        const dist = Math.hypot(curX - startPosRef.current.x, curY - startPosRef.current.y);
+
+        if (dist < 10) {
+          const elements = document.elementsFromPoint(clientX, clientY);
+          for (const el of elements) {
+            const optAttr = el.getAttribute("data-option-index");
+            if (optAttr !== null) {
+              handleSelectOption(Number(optAttr));
+              return;
+            }
+          }
+        }
+      }
+    }
+
     saveCanvasSnapshot();
+  };
+
+  // Clear drawings on current slide
+  const handleClearCanvas = () => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    setSlides((prev) =>
+      prev.map((s, idx) =>
+        idx === currentSlideIdx ? { ...s, canvasDataUrl: undefined } : s
+      )
+    );
+    setUndoStack([]);
+    setRedoStack([]);
+    toast.success("বোর্ড পরিষ্কার করা হয়েছে");
+  };
+
+  // Export current slide as image
+  const handleExportSlideAsImage = () => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    try {
+      const link = document.createElement("a");
+      link.download = `${paperTitle}-slide-${currentSlideIdx + 1}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      toast.success("স্লাইড ড্রয়িং ছবি হিসেবে ডাউনলোড হয়েছে!");
+    } catch {
+      toast.error("ছবি ডাউনলোড ব্যর্থ হয়েছে");
+    }
   };
 
   // Draw arrow helper
@@ -869,15 +1034,33 @@ export default function SmartboardPage() {
           {/* ─── SLIDE CONTENT (QUESTION OR BLANK) ─── */}
           <div className="flex-1 flex flex-col justify-center px-6 sm:px-16 lg:px-20 z-0 overflow-y-auto">
             {currentSlide?.type === "question" && currentSlide.question ? (
-              <div className="w-full max-w-5xl mx-auto space-y-6">
+              <div
+                className="w-full max-w-5xl mx-auto space-y-6 transition-transform duration-200 origin-center"
+                style={{ transform: `scale(${zoomLevel / 100})` }}
+              >
                 {/* Question Label with Pill */}
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="w-7 h-7 rounded-lg bg-[#0F2442] text-white flex items-center justify-center font-bold text-sm font-bangla">
-                    {toBnNum(currentSlide.question.questionNumber)}
-                  </span>
-                  <span className={`text-xs font-bold font-bangla ${isDarkBoard ? "text-slate-300" : "text-slate-500"}`}>
-                    প্রশ্ন
-                  </span>
+                <div className="flex items-center justify-between mb-2">
+                  <div className="flex items-center gap-2">
+                    <span className="w-7 h-7 rounded-lg bg-[#0F2442] text-white flex items-center justify-center font-bold text-sm font-bangla">
+                      {toBnNum(currentSlide.question.questionNumber)}
+                    </span>
+                    <span
+                      className={`text-xs font-bold font-bangla ${
+                        isDarkBoard ? "text-slate-300" : "text-slate-500"
+                      }`}
+                    >
+                      প্রশ্ন {currentSlide.question.boardTag ? `• ${currentSlide.question.boardTag}` : ""}
+                    </span>
+                  </div>
+
+                  {/* Mode Helper Badge */}
+                  <div className="text-[11px] font-semibold font-bangla text-slate-400">
+                    {activeTool === "pointer" ? (
+                      <span className="text-blue-500 font-bold">👆 পয়েন্টার মোড (অপশন নির্বাচন সক্রিয়)</span>
+                    ) : (
+                      <span>✏️ ড্রয়িং মোড (সরাসরি লিখুন বা অপশনে ট্যাপ করুন)</span>
+                    )}
+                  </div>
                 </div>
 
                 {/* 2-Column Question & Options Layout */}
@@ -899,25 +1082,32 @@ export default function SmartboardPage() {
                       const isCorrect = currentSlide.question?.correctAnswer === optIdx;
                       const isRevealed = currentSlide.revealedAnswer && isCorrect;
                       const isSelected = currentSlide.selectedOption === optIdx;
+                      const isWrongSelected = currentSlide.revealedAnswer && isSelected && !isCorrect;
 
                       return (
                         <div
                           key={optIdx}
+                          data-option-index={optIdx}
                           onClick={() => handleSelectOption(optIdx)}
                           className={`w-full p-3.5 sm:p-4 rounded-xl border text-left transition-all cursor-pointer flex items-center gap-3 shadow-2xs ${
                             isRevealed
                               ? "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold ring-2 ring-emerald-400"
+                              : isWrongSelected
+                              ? "bg-rose-50 border-rose-400 text-rose-900 font-bold ring-2 ring-rose-300"
                               : isSelected
-                              ? "bg-blue-50 border-blue-500 text-blue-900 font-semibold"
+                              ? "bg-blue-50 border-blue-500 text-blue-900 font-semibold ring-1 ring-blue-300"
                               : isDarkBoard
                               ? "bg-slate-800/80 border-slate-700 text-slate-100 hover:bg-slate-700"
                               : "bg-white border-slate-200 text-slate-800 hover:border-slate-300 hover:bg-slate-50"
                           }`}
                         >
                           <span
+                            data-option-index={optIdx}
                             className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 font-bangla ${
                               isRevealed
                                 ? "bg-emerald-600 text-white"
+                                : isWrongSelected
+                                ? "bg-rose-600 text-white"
                                 : isSelected
                                 ? "bg-blue-600 text-white"
                                 : "bg-slate-100 text-slate-700"
@@ -926,13 +1116,19 @@ export default function SmartboardPage() {
                             {opt.label}
                           </span>
 
-                          <span className="text-sm sm:text-base font-bangla flex-1">
+                          <span data-option-index={optIdx} className="text-sm sm:text-base font-bangla flex-1">
                             {opt.text}
                           </span>
 
                           {isRevealed && (
                             <span className="text-emerald-600 font-bold text-xs bg-emerald-100 px-2 py-0.5 rounded-full font-bangla shrink-0">
                               সঠিক উত্তর ✓
+                            </span>
+                          )}
+
+                          {isWrongSelected && (
+                            <span className="text-rose-600 font-bold text-xs bg-rose-100 px-2 py-0.5 rounded-full font-bangla shrink-0">
+                              ভুল উত্তর ✗
                             </span>
                           )}
                         </div>

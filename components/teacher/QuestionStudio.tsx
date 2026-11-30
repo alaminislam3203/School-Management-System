@@ -3361,6 +3361,18 @@ export default function QuestionStudio({
               ))}
             </div>
 
+            <div className="pt-2">
+              <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-700 font-sans">
+                <input
+                  type="checkbox"
+                  checked={saveCustomToDb}
+                  onChange={(e) => setSaveCustomToDb(e.target.checked)}
+                  className="rounded text-emerald-600 accent-emerald-600 w-3.5 h-3.5 cursor-pointer"
+                />
+                <span>ভবিষ্যতে ব্যবহারের জন্য প্রশ্ন ব্যাংকে সংরক্ষণ করুন</span>
+              </label>
+            </div>
+
             <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
               <button
                 onClick={() => setIsAddModalOpen(false)}
@@ -3373,6 +3385,227 @@ export default function QuestionStudio({
                 className="px-4 py-1.5 rounded-sm bg-[#008f5d] hover:bg-[#007a4f] text-white text-xs font-bold transition-colors cursor-pointer"
               >
                 যুক্ত করুন
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ─────────────────────────────────────────────────────────────
+          MODAL: SEARCH & SELECT FROM QUESTION BANK
+      ───────────────────────────────────────────────────────────── */}
+      {isBankModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/60 backdrop-blur-xs">
+          <div className="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-scaleUp">
+            {/* Header */}
+            <div className="px-5 py-4 bg-gradient-to-r from-emerald-800 to-teal-800 text-white flex items-center justify-between">
+              <div>
+                <h3 className="font-bold text-base flex items-center gap-2">
+                  <FaMagnifyingGlass className="w-4 h-4 text-emerald-300" />
+                  <span>প্রশ্ন ব্যাংক থেকে প্রশ্ন নির্বাচন করুন</span>
+                </h3>
+                <p className="text-xs text-emerald-100 font-sans mt-0.5">
+                  {initialClass} • {initialSubject} {initialChapter ? `(${initialChapter})` : ""}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsBankModalOpen(false)}
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors cursor-pointer"
+              >
+                <FaXmark className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Filter / Search Bar */}
+            <div className="p-4 bg-slate-50 border-b border-slate-200 space-y-3">
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  loadBankQuestions();
+                }}
+                className="flex gap-2"
+              >
+                <div className="relative flex-1">
+                  <FaMagnifyingGlass className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-3.5 h-3.5" />
+                  <input
+                    type="text"
+                    value={bankSearchQuery}
+                    onChange={(e) => setBankSearchQuery(e.target.value)}
+                    placeholder="প্রশ্নের যেকোনো শব্দ বা বিষয় লিখে সার্চ করুন..."
+                    className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-300 text-xs font-sans focus:outline-none focus:border-emerald-600 bg-white"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isBankLoading}
+                  className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                >
+                  {isBankLoading ? (
+                    <FaSpinner className="w-3.5 h-3.5 animate-spin" />
+                  ) : (
+                    <FaMagnifyingGlass className="w-3.5 h-3.5" />
+                  )}
+                  <span>খুঁজুন</span>
+                </button>
+              </form>
+
+              {/* Selection Bar */}
+              <div className="flex items-center justify-between text-xs text-slate-600 font-sans">
+                <div>
+                  পাওয়া গেছে: <span className="font-bold text-slate-900">{bankQuestions.length}</span> টি প্রশ্ন |
+                  নির্বাচিত: <span className="font-bold text-emerald-700">{selectedBankIds.size}</span> টি
+                </div>
+                {bankQuestions.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleSelectAllBank}
+                    className="text-xs font-bold text-emerald-700 hover:underline cursor-pointer"
+                  >
+                    {selectedBankIds.size === bankQuestions.length
+                      ? "সব আনসিলেক্ট করুন"
+                      : "সব সিলেক্ট করুন"}
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Questions List */}
+            <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-100/60">
+              {isBankLoading ? (
+                <div className="py-12 flex flex-col items-center justify-center text-slate-500 gap-2">
+                  <FaSpinner className="w-6 h-6 animate-spin text-emerald-600" />
+                  <span className="text-xs font-sans">প্রশ্ন ব্যাংক লোড হচ্ছে...</span>
+                </div>
+              ) : bankQuestions.length === 0 ? (
+                <div className="py-12 text-center text-slate-500 font-sans space-y-2">
+                  <div className="text-sm font-bold text-slate-700">কোনো প্রশ্ন পাওয়া যায়নি</div>
+                  <p className="text-xs">
+                    অন্য কিওয়ার্ড দিয়ে খুঁজুন অথবা নিচের বোতাম দিয়ে নতুন প্রশ্ন তৈরি করুন।
+                  </p>
+                  <button
+                    onClick={() => {
+                      setIsBankModalOpen(false);
+                      setIsAddModalOpen(true);
+                    }}
+                    className="px-3.5 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1 mt-2 cursor-pointer"
+                  >
+                    <FaPlus className="w-3 h-3" />
+                    <span>ম্যানুয়ালি প্রশ্ন তৈরি করুন</span>
+                  </button>
+                </div>
+              ) : (
+                bankQuestions.map((bq, idx) => {
+                  const isSelected = selectedBankIds.has(bq.id);
+                  return (
+                    <div
+                      key={bq.id}
+                      onClick={() => toggleSelectBankQuestion(bq.id)}
+                      className={`p-3.5 rounded-xl border transition-all cursor-pointer bg-white ${
+                        isSelected
+                          ? "border-emerald-600 shadow-sm ring-2 ring-emerald-500/20"
+                          : "border-slate-200 hover:border-slate-300"
+                      }`}
+                    >
+                      <div className="flex items-start gap-3">
+                        <input
+                          type="checkbox"
+                          checked={isSelected}
+                          onChange={() => {}} // handled by parent div
+                          className="mt-1 w-4 h-4 rounded text-emerald-600 accent-emerald-600 cursor-pointer"
+                        />
+                        <div className="flex-1 text-left">
+                          {/* Board / Tag Info */}
+                          <div className="flex items-center gap-2 mb-1">
+                            <span className="text-[11px] font-bold text-slate-500 font-sans">
+                              #{idx + 1}
+                            </span>
+                            {bq.boardInfo && (
+                              <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 font-bold border border-emerald-200 font-sans">
+                                {bq.boardInfo}
+                              </span>
+                            )}
+                            {bq.info && (
+                              <span className="text-[10px] px-2 py-0.5 rounded bg-amber-50 text-amber-800 font-bold border border-amber-200 font-sans">
+                                {bq.info}
+                              </span>
+                            )}
+                          </div>
+
+                          {/* Context / উদ্দীপক */}
+                          {bq.context && (
+                            <p className="text-xs italic text-slate-600 mb-1 font-serif bg-slate-50 p-2 rounded">
+                              {bq.context}
+                            </p>
+                          )}
+
+                          {/* Question Text */}
+                          <h4 className="font-bold text-slate-900 text-sm leading-snug">
+                            {bq.q}
+                          </h4>
+
+                          {/* Roman Points */}
+                          {bq.romanPoints && (
+                            <div className="my-1 pl-2 text-xs space-y-0.5 text-slate-700 font-serif">
+                              {bq.romanPoints.map((pt, pIdx) => (
+                                <div key={pIdx}>
+                                  ({["i", "ii", "iii", "iv"][pIdx]}) {pt}
+                                </div>
+                              ))}
+                            </div>
+                          )}
+
+                          {/* Options Grid */}
+                          <div className="grid grid-cols-2 gap-1.5 mt-2 text-xs font-serif">
+                            {bq.opts.map((opt, optIdx) => {
+                              const isCorrect = bq.ans === optIdx;
+                              return (
+                                <div
+                                  key={optIdx}
+                                  className={`px-2 py-1 rounded border flex items-center gap-1.5 ${
+                                    isCorrect
+                                      ? "bg-emerald-50/80 border-emerald-300 text-emerald-900 font-bold"
+                                      : "bg-slate-50 border-slate-200 text-slate-700"
+                                  }`}
+                                >
+                                  <span className="text-[11px] font-bold text-slate-600">
+                                    ({OPTION_LETTERS[optIdx]})
+                                  </span>
+                                  <span className="truncate">{opt}</span>
+                                  {isCorrect && (
+                                    <FaCheck className="w-2.5 h-2.5 text-emerald-600 ml-auto shrink-0" />
+                                  )}
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+
+            {/* Modal Footer */}
+            <div className="px-5 py-3.5 bg-white border-t border-slate-200 flex items-center justify-between">
+              <button
+                type="button"
+                onClick={() => setIsBankModalOpen(false)}
+                className="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition-colors cursor-pointer"
+              >
+                বন্ধ করুন
+              </button>
+
+              <button
+                type="button"
+                onClick={handleInsertBankQuestions}
+                disabled={selectedBankIds.size === 0}
+                className="px-5 py-2 rounded-lg bg-[#008f5d] hover:bg-[#007a4f] text-white text-xs font-bold transition-all shadow-sm flex items-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                <FaCheck className="w-3.5 h-3.5" />
+                <span>নির্বাচিত {selectedBankIds.size}টি প্রশ্ন যুক্ত করুন</span>
               </button>
             </div>
           </div>

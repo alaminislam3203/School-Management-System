@@ -19,6 +19,7 @@ import {
   FaAlignJustify,
   FaTrashCan,
   FaArrowLeft,
+  FaXmark,
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
 
@@ -98,7 +99,7 @@ const DEFAULT_QUESTIONS: QuestionItem[] = [
     ans: 3,
     info: "প্রয়োগমূলক",
     isImportant: true,
-    isStackedOptions: true, // Long options stacked vertically
+    isStackedOptions: true,
   },
   {
     id: 9,
@@ -127,6 +128,21 @@ export function padZero(num: number): string {
 
 const SET_CODES = ["ক", "খ", "গ", "ঘ"];
 const OPTION_LETTERS = ["ক", "খ", "গ", "ঘ"];
+
+const SHEET_THEME_COLORS = [
+  "#064e3b", // Deep Forest Green
+  "#1e3a8a", // Navy Blue
+  "#881337", // Crimson Red
+  "#581c87", // Deep Purple
+  "#78350f", // Dark Brown
+  "#0f172a", // Black / Dark Slate
+  "#059669", // Emerald Green
+  "#2563eb", // Royal Blue
+  "#dc2626", // Red
+  "#7c3aed", // Violet
+  "#d97706", // Amber / Gold
+  "#334155", // Slate Grey
+];
 
 interface QuestionStudioProps {
   initialSubject?: string;
@@ -181,9 +197,27 @@ export default function QuestionStudio({
   const [questionGap, setQuestionGap] = useState<number>(0); // 0px in screenshot
   const [columnGap, setColumnGap] = useState<number>(15); // 15px in screenshot
 
-  // SECTION 4: সহায়ক টুলস
+  // Page Setup Modal & Margins State (Screenshot 1: media_1796015861593_bebbf15a.png)
+  const [isPageSetupOpen, setIsPageSetupOpen] = useState<boolean>(false);
+  const [paddingTop, setPaddingTop] = useState<number>(0);
+  const [paddingBottom, setPaddingBottom] = useState<number>(0);
+  const [paddingLeft, setPaddingLeft] = useState<number>(0);
+  const [paddingRight, setPaddingRight] = useState<number>(0);
+
+  // SECTION 4: সহায়ক টুলস & Sheet Settings State (Screenshot 2: media_1796015861604_a9a48e84.png)
   const [detectDuplicates, setDetectDuplicates] = useState<boolean>(false);
   const [showSheetOption, setShowSheetOption] = useState<boolean>(false);
+  const [isSheetSettingsOpen, setIsSheetSettingsOpen] = useState<boolean>(false);
+  const [sheetInstructorName, setSheetInstructorName] = useState<string>("Merxo Dev");
+  const [showInstructorName, setShowInstructorName] = useState<boolean>(true);
+  const [sheetLectureNo, setSheetLectureNo] = useState<string>("০১");
+  const [showLectureNo, setShowLectureNo] = useState<boolean>(true);
+  const [sheetLectureTopic, setSheetLectureTopic] = useState<string>("মডেল টেস্ট");
+  const [showLectureTopic, setShowLectureTopic] = useState<boolean>(true);
+  const [sheetDate, setSheetDate] = useState<string>("৩০/১১/২০২৬");
+  const [showDate, setShowDate] = useState<boolean>(true);
+  const [isColoredBackground, setIsColoredBackground] = useState<boolean>(false);
+  const [sheetThemeColor, setSheetThemeColor] = useState<string>("#064e3b");
 
   // SECTION 5: ব্র্যান্ডিং
   const [showLogo, setShowLogo] = useState<boolean>(false);
@@ -306,7 +340,7 @@ export default function QuestionStudio({
   const col2Questions = columns === 2 ? questions.slice(6) : [];
 
   return (
-    <div className="min-h-screen bg-[#f3f4f6] -m-4 sm:-m-6 pb-20 animate-fadeIn font-sans">
+    <div className="min-h-screen bg-[#f3f4f6] -m-4 sm:-m-6 pb-20 animate-fadeIn font-sans relative">
       {/* Print Specific CSS */}
       <style jsx global>{`
         @media print {
@@ -358,7 +392,7 @@ export default function QuestionStudio({
               <div className="text-left mb-1">
                 <button
                   onClick={onBack}
-                  className="inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-emerald-700 font-bold transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-emerald-700 font-bold transition-colors cursor-pointer"
                 >
                   <FaArrowLeft className="w-3.5 h-3.5" />
                   <span>প্রশ্নপত্র তালিকায় ফিরে যান</span>
@@ -391,9 +425,13 @@ export default function QuestionStudio({
             <div
               id="exam-paper-container"
               ref={printRef}
-              className={`w-full ${getPaperDimensions()} bg-white shadow-md border border-slate-300 p-8 sm:p-10 relative select-none text-slate-900 transition-all ${getFontFamilyStyle()}`}
+              className={`w-full ${getPaperDimensions()} bg-white shadow-md border border-slate-300 relative select-none text-slate-900 transition-all ${getFontFamilyStyle()}`}
               style={{
                 textAlign: textAlignment,
+                paddingTop: `${32 + paddingTop}px`,
+                paddingBottom: `${32 + paddingBottom}px`,
+                paddingLeft: `${40 + paddingLeft}px`,
+                paddingRight: `${40 + paddingRight}px`,
               }}
             >
               {/* Watermark (if enabled) */}
@@ -421,102 +459,159 @@ export default function QuestionStudio({
                 </div>
               )}
 
-              {/* ─── INSTITUTION & EXAM HEADER ─── */}
-              <div className="text-center relative">
-                {/* Optional Main School Pad Name */}
-                {institutionName && institutionName !== "প্রধান প্রতিষ্ঠান" && (
-                  <h1
-                    className="font-black text-slate-900 leading-tight mb-1"
-                    style={{ fontSize: `${headerFontSize}px` }}
-                    contentEditable={isEditMode}
-                    suppressContentEditableWarning
-                  >
-                    {institutionName}
-                  </h1>
-                )}
-
-                {/* Address (if enabled) */}
-                {showAddress && (
-                  <p
-                    className="text-xs text-slate-600 mb-2 font-sans"
-                    contentEditable={isEditMode}
-                    suppressContentEditableWarning
-                  >
-                    ঢাকা, বাংলাদেশ
-                  </p>
-                )}
-
-                {/* Exam Name (if enabled) */}
-                {showExamName && (
-                  <h2
-                    className="text-base font-bold text-slate-800 mb-1"
-                    contentEditable={isEditMode}
-                    suppressContentEditableWarning
-                  >
-                    {initialExamName}
-                  </h2>
-                )}
-
-                {/* Class & Subject (Exact Screenshot 2 style) */}
-                <div className="flex flex-col items-center justify-center gap-0.5 mt-1">
-                  {showClassName && (
-                    <span
-                      className="text-sm font-bold text-slate-900"
-                      contentEditable={isEditMode}
-                      suppressContentEditableWarning
-                    >
-                      {initialClass}
-                    </span>
+              {/* ─────────────────────────────────────────────────────────────
+                  HEADER: SWITCHES BETWEEN SHEET HEADER & STANDARD EXAM HEADER
+              ───────────────────────────────────────────────────────────── */}
+              {showSheetOption ? (
+                /* ─── LECTURE SHEET HEADER (SCREENSHOT 2: media_1796015861604_a9a48e84.png) ─── */
+                <div
+                  className={`relative mb-4 pb-2 border-b border-slate-300 transition-colors ${
+                    isColoredBackground ? "p-3 rounded-md text-white" : ""
+                  }`}
+                  style={
+                    isColoredBackground
+                      ? { backgroundColor: sheetThemeColor }
+                      : undefined
+                  }
+                >
+                  {/* Top Left: লেকচার নং */}
+                  {showLectureNo && (
+                    <div className="absolute top-0 left-0 text-xs font-bold font-sans">
+                      লেকচার নং: {sheetLectureNo}
+                    </div>
                   )}
-                  {showSubjectName && (
-                    <span
-                      className="text-sm font-bold text-slate-900"
-                      contentEditable={isEditMode}
-                      suppressContentEditableWarning
-                    >
-                      {initialSubject}
-                    </span>
-                  )}
-                  {showChapterName && (
-                    <span
-                      className="text-xs text-slate-600 italic font-sans"
-                      contentEditable={isEditMode}
-                      suppressContentEditableWarning
-                    >
-                      অধ্যায়: সকল অধ্যায়
-                    </span>
-                  )}
+
+                  {/* Top Right: সেট কোড & তারিখ */}
+                  <div className="absolute top-0 right-0 flex flex-col items-end gap-0.5 font-sans">
+                    {showSetCode && (
+                      <div className="flex items-center gap-1.5 text-xs font-bold">
+                        <span>সেট কোড:</span>
+                        <span className="inline-block border border-current px-2 py-0.5 text-xs font-black min-w-[24px] text-center">
+                          {SET_CODES[setCodeIndex]}
+                        </span>
+                      </div>
+                    )}
+                    {showDate && (
+                      <div className="text-xs font-bold mt-0.5">
+                        তারিখ: {sheetDate}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Center: Class, Subject, Instructor, Lecture Topic */}
+                  <div className="text-center pt-1 space-y-0.5">
+                    <div className="text-xs font-bold">{initialClass}</div>
+                    <div className="text-xs font-bold">{initialSubject}</div>
+                    {showInstructorName && (
+                      <div className="text-sm font-black tracking-tight mt-0.5">
+                        ইন্সট্রাক্টর: {sheetInstructorName}
+                      </div>
+                    )}
+                    {showLectureTopic && (
+                      <div className="text-xs font-bold text-slate-700">
+                        লেকচার টপিক: {sheetLectureTopic}
+                      </div>
+                    )}
+                  </div>
                 </div>
+              ) : (
+                /* ─── STANDARD EXAM HEADER ─── */
+                <div className="text-center relative">
+                  {/* Optional Main School Pad Name */}
+                  {institutionName && institutionName !== "প্রধান প্রতিষ্ঠান" && (
+                    <h1
+                      className="font-black text-slate-900 leading-tight mb-1"
+                      style={{ fontSize: `${headerFontSize}px` }}
+                      contentEditable={isEditMode}
+                      suppressContentEditableWarning
+                    >
+                      {institutionName}
+                    </h1>
+                  )}
 
-                {/* ─── SET CODE & PRAPTO NOMBOR BOX (SCREENSHOT 2 & 6) ─── */}
-                <div className="absolute top-0 right-0 flex flex-col items-end gap-1.5 font-sans">
-                  {showSetCode && (
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
-                      <span>সেট কোড:</span>
+                  {/* Address (if enabled) */}
+                  {showAddress && (
+                    <p
+                      className="text-xs text-slate-600 mb-2 font-sans"
+                      contentEditable={isEditMode}
+                      suppressContentEditableWarning
+                    >
+                      ঢাকা, বাংলাদেশ
+                    </p>
+                  )}
+
+                  {/* Exam Name (if enabled) */}
+                  {showExamName && (
+                    <h2
+                      className="text-base font-bold text-slate-800 mb-1"
+                      contentEditable={isEditMode}
+                      suppressContentEditableWarning
+                    >
+                      {initialExamName}
+                    </h2>
+                  )}
+
+                  {/* Class & Subject */}
+                  <div className="flex flex-col items-center justify-center gap-0.5 mt-1">
+                    {showClassName && (
                       <span
-                        className="inline-block border border-slate-900 px-2 py-0.5 text-xs font-black min-w-[24px] text-center"
+                        className="text-sm font-bold text-slate-900"
                         contentEditable={isEditMode}
                         suppressContentEditableWarning
                       >
-                        {SET_CODES[setCodeIndex]}
+                        {initialClass}
                       </span>
-                    </div>
-                  )}
+                    )}
+                    {showSubjectName && (
+                      <span
+                        className="text-sm font-bold text-slate-900"
+                        contentEditable={isEditMode}
+                        suppressContentEditableWarning
+                      >
+                        {initialSubject}
+                      </span>
+                    )}
+                    {showChapterName && (
+                      <span
+                        className="text-xs text-slate-600 italic font-sans"
+                        contentEditable={isEditMode}
+                        suppressContentEditableWarning
+                      >
+                        অধ্যায়: সকল অধ্যায়
+                      </span>
+                    )}
+                  </div>
 
-                  {/* Screenshot 6: প্রাপ্ত নম্বর ঘর */}
-                  {showMarksBox && (
-                    <div className="border border-black text-center text-xs font-bold overflow-hidden shadow-2xs mt-1 w-24">
-                      <div className="bg-black text-white px-2 py-0.5 text-[11px] font-bold tracking-tight">
-                        প্রাপ্ত নম্বর
+                  {/* ─── SET CODE & PRAPTO NOMBOR BOX (SCREENSHOT 2 & 6) ─── */}
+                  <div className="absolute top-0 right-0 flex flex-col items-end gap-1.5 font-sans">
+                    {showSetCode && (
+                      <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
+                        <span>সেট কোড:</span>
+                        <span
+                          className="inline-block border border-slate-900 px-2 py-0.5 text-xs font-black min-w-[24px] text-center"
+                          contentEditable={isEditMode}
+                          suppressContentEditableWarning
+                        >
+                          {SET_CODES[setCodeIndex]}
+                        </span>
                       </div>
-                      <div className="h-6 bg-white"></div>
-                    </div>
-                  )}
+                    )}
+
+                    {/* Screenshot 6: প্রাপ্ত নম্বর ঘর */}
+                    {showMarksBox && (
+                      <div className="border border-black text-center text-xs font-bold overflow-hidden shadow-2xs mt-1 w-24">
+                        <div className="bg-black text-white px-2 py-0.5 text-[11px] font-bold tracking-tight">
+                          প্রাপ্ত নম্বর
+                        </div>
+                        <div className="h-6 bg-white"></div>
+                      </div>
+                    )}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Time & Total Marks Row */}
-              <div className="flex items-center justify-between text-xs sm:text-[13px] font-bold text-slate-800 mt-3 pt-1 border-b border-transparent font-sans">
+              <div className="flex items-center justify-between text-xs sm:text-[13px] font-bold text-slate-800 mt-2.5 pt-1 border-b border-transparent font-sans">
                 <div className="flex items-center gap-1">
                   <span>সময়— ১৫ মিনিট</span>
                 </div>
@@ -956,10 +1051,14 @@ export default function QuestionStudio({
               </div>
             </div>
 
-            {/* Page Setup */}
-            <div className="flex items-center justify-between text-xs text-slate-700">
+            {/* Page Setup Button (Screenshot 1: media_1796015861593_bebbf15a.png) */}
+            <div
+              onClick={() => setIsPageSetupOpen(true)}
+              className="flex items-center justify-between text-xs text-slate-700 cursor-pointer hover:text-emerald-700 transition-colors p-1 -m-1 rounded-sm"
+              title="Page Setup উইন্ডো খুলুন"
+            >
               <span className="font-medium">Page Setup</span>
-              <FaSliders className="w-3.5 h-3.5 text-slate-600 cursor-pointer" />
+              <FaSliders className="w-3.5 h-3.5 text-slate-600" />
             </div>
 
             {/* পৃষ্ঠা নম্বর */}
@@ -1020,14 +1119,14 @@ export default function QuestionStudio({
               <div className="flex items-center border border-slate-300 rounded-sm overflow-hidden bg-white">
                 <button
                   onClick={() => setFontSize(Math.max(10, fontSize - 1))}
-                  className="px-2.5 py-0.5 hover:bg-slate-100 font-bold border-r border-slate-200"
+                  className="px-2.5 py-0.5 hover:bg-slate-100 font-bold border-r border-slate-200 cursor-pointer"
                 >
                   -
                 </button>
                 <span className="px-3 py-0.5 font-bold">{fontSize}</span>
                 <button
                   onClick={() => setFontSize(Math.min(22, fontSize + 1))}
-                  className="px-2.5 py-0.5 hover:bg-slate-100 font-bold border-l border-slate-200"
+                  className="px-2.5 py-0.5 hover:bg-slate-100 font-bold border-l border-slate-200 cursor-pointer"
                 >
                   +
                 </button>
@@ -1115,12 +1214,33 @@ export default function QuestionStudio({
               </p>
             </div>
 
-            {/* শীট */}
+            {/* শীট (Screenshot 2: media_1796015861604_a9a48e84.png) */}
             <div className="flex items-center justify-between text-xs">
-              <span className="text-slate-700 font-medium">শীট</span>
+              <span
+                onClick={() => setIsSheetSettingsOpen(true)}
+                className="text-slate-700 font-medium cursor-pointer hover:text-emerald-700 transition-colors"
+                title="শীট সেটিংস খুলুন"
+              >
+                শীট
+              </span>
               <div className="flex items-center gap-2">
-                <ToggleSwitch checked={showSheetOption} onChange={setShowSheetOption} />
-                <FaSliders className="w-3.5 h-3.5 text-slate-600 cursor-pointer" />
+                <ToggleSwitch
+                  checked={showSheetOption}
+                  onChange={(val) => {
+                    setShowSheetOption(val);
+                    if (val) {
+                      toast.success("লেকচার শীট মোড চালু হয়েছে");
+                    }
+                  }}
+                />
+                <button
+                  type="button"
+                  onClick={() => setIsSheetSettingsOpen(true)}
+                  className="p-1 hover:bg-slate-100 rounded text-slate-600 cursor-pointer"
+                  title="শীট সেটিংস খুলুন"
+                >
+                  <FaSliders className="w-3.5 h-3.5 text-slate-600" />
+                </button>
               </div>
             </div>
 
@@ -1189,6 +1309,275 @@ export default function QuestionStudio({
       </div>
 
       {/* ─────────────────────────────────────────────────────────────
+          MODAL 1: PAGE SETUP MODAL (SCREENSHOT 1: media_1796015861593_bebbf15a.png)
+      ───────────────────────────────────────────────────────────── */}
+      {isPageSetupOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
+          <div className="bg-white rounded-xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 animate-scaleUp">
+            {/* Header: Dark Navy with Close X button */}
+            <div className="bg-[#233044] px-5 py-3.5 flex items-center justify-between select-none">
+              <h3 className="text-white font-bold text-sm sm:text-base">Page Setup</h3>
+              <button
+                type="button"
+                onClick={() => setIsPageSetupOpen(false)}
+                className="w-7 h-7 rounded-sm bg-white hover:bg-slate-100 text-slate-800 flex items-center justify-center font-bold text-xs transition-colors cursor-pointer"
+                title="বন্ধ করুন"
+              >
+                <FaXmark className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Body */}
+            <div className="p-5 space-y-4 text-xs font-sans text-slate-800">
+              <p className="text-[11px] text-slate-500 leading-snug">
+                প্রশ্নপত্রের ডানে, বামে, উপরে, নিচে স্পেস কমানো বাড়ানো করা যাবে।
+              </p>
+
+              {/* 4 Sliders in 2x2 Grid */}
+              <div className="grid grid-cols-2 gap-x-6 gap-y-3">
+                {/* উপরে (Green Slider) */}
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between text-slate-700">
+                    <span className="font-medium">উপরে</span>
+                    <span className="font-bold">{paddingTop}px</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="60"
+                    value={paddingTop}
+                    onChange={(e) => setPaddingTop(parseInt(e.target.value))}
+                    className="w-full accent-[#008f5d] h-1.5 bg-slate-200 rounded-lg cursor-pointer"
+                  />
+                </div>
+
+                {/* নিচে (Green Slider) */}
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between text-slate-700">
+                    <span className="font-medium">নিচে</span>
+                    <span className="font-bold">{paddingBottom}px</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="60"
+                    value={paddingBottom}
+                    onChange={(e) => setPaddingBottom(parseInt(e.target.value))}
+                    className="w-full accent-[#008f5d] h-1.5 bg-slate-200 rounded-lg cursor-pointer"
+                  />
+                </div>
+
+                {/* বামে (Blue Slider) */}
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between text-slate-700">
+                    <span className="font-medium">বামে</span>
+                    <span className="font-bold">{paddingLeft}px</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="60"
+                    value={paddingLeft}
+                    onChange={(e) => setPaddingLeft(parseInt(e.target.value))}
+                    className="w-full accent-[#2563eb] h-1.5 bg-slate-200 rounded-lg cursor-pointer"
+                  />
+                </div>
+
+                {/* ডানে (Blue Slider) */}
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between text-slate-700">
+                    <span className="font-medium">ডানে</span>
+                    <span className="font-bold">{paddingRight}px</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="60"
+                    value={paddingRight}
+                    onChange={(e) => setPaddingRight(parseInt(e.target.value))}
+                    className="w-full accent-[#2563eb] h-1.5 bg-slate-200 rounded-lg cursor-pointer"
+                  />
+                </div>
+              </div>
+
+              {/* পেপার সাইজ */}
+              <div className="space-y-1.5 pt-1">
+                <label className="text-xs text-slate-700 font-medium">পেপার সাইজ</label>
+                <div className="grid grid-cols-4 gap-2 text-xs">
+                  {(["A4", "Letter", "Legal", "A5"] as const).map((size) => {
+                    const isSelected = paperSize === size;
+                    return (
+                      <button
+                        key={size}
+                        type="button"
+                        onClick={() => setPaperSize(size)}
+                        className={`flex flex-col items-center justify-center p-2 rounded-sm border transition-all cursor-pointer ${
+                          isSelected
+                            ? "border-[#008f5d] bg-emerald-50/70 text-[#008f5d] font-bold ring-1 ring-[#008f5d]"
+                            : "border-slate-300 bg-white hover:border-slate-400 text-slate-700"
+                        }`}
+                      >
+                        <div className="w-5 h-7 border border-current rounded-2xs mb-1 opacity-70"></div>
+                        <span>{size}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ─────────────────────────────────────────────────────────────
+          MODAL 2: SHEET SETTINGS MODAL (SCREENSHOT 2: media_1796015861604_a9a48e84.png)
+      ───────────────────────────────────────────────────────────── */}
+      {isSheetSettingsOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
+          <div className="bg-white rounded-xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 animate-scaleUp">
+            {/* Header: Dark Navy with Close X button */}
+            <div className="bg-[#233044] px-5 py-3.5 flex items-center justify-between select-none">
+              <h3 className="text-white font-bold text-sm sm:text-base">Sheet Settings</h3>
+              <button
+                type="button"
+                onClick={() => setIsSheetSettingsOpen(false)}
+                className="w-7 h-7 rounded-sm bg-white hover:bg-slate-100 text-slate-800 flex items-center justify-center font-bold text-xs transition-colors cursor-pointer"
+                title="বন্ধ করুন"
+              >
+                <FaXmark className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Body */}
+            <div className="p-5 space-y-3.5 text-xs font-sans text-slate-800">
+              <p className="text-[11px] text-slate-500 leading-snug">
+                শীটের সকল সেটিংস স্বয়ংক্রিয়ভাবে সংরক্ষিত হবে।
+              </p>
+
+              {/* 5 Blue Switches */}
+              <div className="space-y-2.5">
+                {/* ইন্সট্রাক্টর নেম */}
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="font-medium text-slate-700">ইন্সট্রাক্টর নেম</span>
+                    <button
+                      onClick={() => {
+                        const custom = prompt("ইন্সট্রাক্টরের নাম লিখুন:", sheetInstructorName);
+                        if (custom !== null) setSheetInstructorName(custom);
+                      }}
+                      className="text-[10px] text-blue-600 hover:underline cursor-pointer"
+                    >
+                      ({sheetInstructorName})
+                    </button>
+                  </div>
+                  <BlueToggleSwitch
+                    checked={showInstructorName}
+                    onChange={setShowInstructorName}
+                  />
+                </div>
+
+                {/* লেকচার নম্বর */}
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="font-medium text-slate-700">লেকচার নম্বর</span>
+                    <button
+                      onClick={() => {
+                        const custom = prompt("লেকচার নম্বর লিখুন:", sheetLectureNo);
+                        if (custom !== null) setSheetLectureNo(custom);
+                      }}
+                      className="text-[10px] text-blue-600 hover:underline cursor-pointer"
+                    >
+                      ({sheetLectureNo})
+                    </button>
+                  </div>
+                  <BlueToggleSwitch
+                    checked={showLectureNo}
+                    onChange={setShowLectureNo}
+                  />
+                </div>
+
+                {/* লেকচার টপিক */}
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="font-medium text-slate-700">লেকচার টপিক</span>
+                    <button
+                      onClick={() => {
+                        const custom = prompt("লেকচার টপিক লিখুন:", sheetLectureTopic);
+                        if (custom !== null) setSheetLectureTopic(custom);
+                      }}
+                      className="text-[10px] text-blue-600 hover:underline cursor-pointer"
+                    >
+                      ({sheetLectureTopic})
+                    </button>
+                  </div>
+                  <BlueToggleSwitch
+                    checked={showLectureTopic}
+                    onChange={setShowLectureTopic}
+                  />
+                </div>
+
+                {/* তারিখ */}
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="font-medium text-slate-700">তারিখ</span>
+                    <button
+                      onClick={() => {
+                        const custom = prompt("তারিখ লিখুন:", sheetDate);
+                        if (custom !== null) setSheetDate(custom);
+                      }}
+                      className="text-[10px] text-blue-600 hover:underline cursor-pointer"
+                    >
+                      ({sheetDate})
+                    </button>
+                  </div>
+                  <BlueToggleSwitch
+                    checked={showDate}
+                    onChange={setShowDate}
+                  />
+                </div>
+
+                {/* রঙ্গিন ব্যাকগ্রাউন্ড */}
+                <div className="flex items-center justify-between">
+                  <span className="font-medium text-slate-700">রঙ্গিন ব্যাকগ্রাউন্ড</span>
+                  <BlueToggleSwitch
+                    checked={isColoredBackground}
+                    onChange={setIsColoredBackground}
+                  />
+                </div>
+              </div>
+
+              {/* রঙের থিম (12 Swatches in 2 Rows of 6) */}
+              <div className="space-y-1.5 pt-1">
+                <label className="text-xs text-slate-700 font-medium">রঙের থিম</label>
+                <div className="grid grid-cols-6 gap-2">
+                  {SHEET_THEME_COLORS.map((color) => {
+                    const isSelected = sheetThemeColor === color;
+                    return (
+                      <button
+                        key={color}
+                        type="button"
+                        onClick={() => {
+                          setSheetThemeColor(color);
+                          setIsColoredBackground(true);
+                        }}
+                        className={`h-7 rounded-xs border transition-all cursor-pointer ${
+                          isSelected
+                            ? "ring-2 ring-blue-600 scale-105 border-white shadow-xs"
+                            : "border-slate-300 hover:scale-102"
+                        }`}
+                        style={{ backgroundColor: color }}
+                        title={color}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ─────────────────────────────────────────────────────────────
           MODAL: ADD NEW CUSTOM QUESTION
       ───────────────────────────────────────────────────────────── */}
       {isAddModalOpen && (
@@ -1246,13 +1635,13 @@ export default function QuestionStudio({
             <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
               <button
                 onClick={() => setIsAddModalOpen(false)}
-                className="px-3.5 py-1.5 rounded-sm bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition-colors"
+                className="px-3.5 py-1.5 rounded-sm bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition-colors cursor-pointer"
               >
                 বাতিল
               </button>
               <button
                 onClick={handleAddQuestion}
-                className="px-4 py-1.5 rounded-sm bg-[#008f5d] hover:bg-[#007a4f] text-white text-xs font-bold transition-colors"
+                className="px-4 py-1.5 rounded-sm bg-[#008f5d] hover:bg-[#007a4f] text-white text-xs font-bold transition-colors cursor-pointer"
               >
                 যুক্ত করুন
               </button>
@@ -1300,7 +1689,7 @@ function QuestionCard({
       {isEditMode && (
         <button
           onClick={() => handleDeleteQuestion(qItem.id)}
-          className="absolute -top-1 -right-1 text-red-500 hover:text-red-700 text-xs p-1"
+          className="absolute -top-1 -right-1 text-red-500 hover:text-red-700 text-xs p-1 cursor-pointer"
           title="প্রশ্ন মুছে ফেলুন"
         >
           <FaTrashCan className="w-3 h-3" />
@@ -1393,7 +1782,7 @@ function QuestionCard({
   );
 }
 
-// ─── REUSABLE TOGGLE SWITCH COMPONENT (EXACT MATCH TO SCREENSHOTS) ───
+// ─── REUSABLE GREEN TOGGLE SWITCH COMPONENT ───
 function ToggleSwitch({
   checked,
   onChange,
@@ -1407,6 +1796,31 @@ function ToggleSwitch({
       onClick={() => onChange(!checked)}
       className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden ${
         checked ? "bg-[#008f5d]" : "bg-slate-200"
+      }`}
+    >
+      <span
+        className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out ${
+          checked ? "translate-x-4" : "translate-x-0"
+        }`}
+      />
+    </button>
+  );
+}
+
+// ─── REUSABLE BLUE TOGGLE SWITCH COMPONENT (FOR SHEET SETTINGS MODAL) ───
+function BlueToggleSwitch({
+  checked,
+  onChange,
+}: {
+  checked: boolean;
+  onChange: (val: boolean) => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={() => onChange(!checked)}
+      className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden ${
+        checked ? "bg-[#2563eb]" : "bg-slate-200"
       }`}
     >
       <span

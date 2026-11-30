@@ -2,12 +2,17 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   FaDownload,
   FaCheck,
   FaSliders,
   FaArrowLeft,
+  FaKey,
+  FaQrcode,
+  FaRotateRight,
 } from "react-icons/fa6";
+import DynamicQRCode from "@/components/common/DynamicQRCode";
 import {
   DEFAULT_OMR_SETTINGS,
   OmrSettings,
@@ -39,6 +44,8 @@ const EXACT_OMR_COLORS = [
 ];
 
 export default function OmrGeneratorPage() {
+  const router = useRouter();
+  const [omrSheetCode, setOmrSheetCode] = useState<string>("OMR-14120");
   const [settings, setSettings] = useState<OmrSettings>({
     ...DEFAULT_OMR_SETTINGS,
     themeColor: "#e65364", // exact coral red from screenshot
@@ -264,32 +271,13 @@ export default function OmrGeneratorPage() {
                         <p>৪। সেট কোড না ভরাট করলে উত্তরপত্র বাতিল হবে।</p>
                       </div>
 
-                      {/* Authentic QR Code Block matching Screenshot 1 & 4 */}
-                      <div className="w-12 h-12 shrink-0 border border-black p-0.5 bg-white">
-                        <svg viewBox="0 0 32 32" className="w-full h-full" fill="black">
-                          {/* Top-left position square */}
-                          <rect x="2" y="2" width="8" height="8" />
-                          <rect x="4" y="4" width="4" height="4" fill="white" />
-                          {/* Top-right position square */}
-                          <rect x="22" y="2" width="8" height="8" />
-                          <rect x="24" y="4" width="4" height="4" fill="white" />
-                          {/* Bottom-left position square */}
-                          <rect x="2" y="22" width="8" height="8" />
-                          <rect x="4" y="24" width="4" height="4" fill="white" />
-                          {/* Data elements */}
-                          <rect x="12" y="3" width="2" height="6" />
-                          <rect x="16" y="2" width="4" height="2" />
-                          <rect x="15" y="6" width="3" height="3" />
-                          <rect x="3" y="12" width="6" height="2" />
-                          <rect x="12" y="12" width="8" height="8" />
-                          <rect x="14" y="14" width="4" height="4" fill="white" />
-                          <rect x="22" y="13" width="3" height="4" />
-                          <rect x="26" y="12" width="4" height="2" />
-                          <rect x="13" y="22" width="3" height="5" />
-                          <rect x="18" y="24" width="4" height="3" />
-                          <rect x="24" y="22" width="6" height="3" />
-                          <rect x="23" y="27" width="3" height="3" />
-                        </svg>
+                      {/* Authentic Dynamic QR Code Block with OMR Code */}
+                      <div className="w-12 h-12 shrink-0 border border-black p-0.5 bg-white flex items-center justify-center">
+                        <DynamicQRCode
+                          value={`OMR:${omrSheetCode}:${settings.questionCount}:${settings.templateType}`}
+                          size={44}
+                          title={`OMR Code: ${omrSheetCode}`}
+                        />
                       </div>
                     </div>
 
@@ -471,20 +459,12 @@ export default function OmrGeneratorPage() {
                         <p>৩। উত্তরপত্র ভাঁজ করা যাবেনা।</p>
                         <p>৪। সেট কোডবিহীন উত্তরপত্র বাতিল হবে।</p>
                       </div>
-                      <div className="w-10 h-10 shrink-0 border border-black p-0.5 bg-white">
-                        <svg viewBox="0 0 32 32" className="w-full h-full" fill="black">
-                          <rect x="2" y="2" width="8" height="8" />
-                          <rect x="4" y="4" width="4" height="4" fill="white" />
-                          <rect x="22" y="2" width="8" height="8" />
-                          <rect x="24" y="4" width="4" height="4" fill="white" />
-                          <rect x="2" y="22" width="8" height="8" />
-                          <rect x="4" y="24" width="4" height="4" fill="white" />
-                          <rect x="12" y="12" width="8" height="8" />
-                          <rect x="14" y="14" width="4" height="4" fill="white" />
-                          <rect x="12" y="3" width="2" height="6" />
-                          <rect x="23" y="13" width="5" height="4" />
-                          <rect x="13" y="22" width="4" height="5" />
-                        </svg>
+                      <div className="w-10 h-10 shrink-0 border border-black p-0.5 bg-white flex items-center justify-center">
+                        <DynamicQRCode
+                          value={`OMR:${omrSheetCode}:${settings.questionCount}:${settings.templateType}`}
+                          size={36}
+                          title={`OMR Code: ${omrSheetCode}`}
+                        />
                       </div>
                     </div>
                   </div>
@@ -1002,6 +982,46 @@ export default function OmrGeneratorPage() {
                   </div>
                 </div>
               </div>
+
+              {/* Dynamic OMR Sheet Code & QR Code Generation */}
+              <div className="space-y-1.5 pt-2 border-t border-slate-100">
+                <label className="block text-[11px] font-bold text-slate-700 font-bangla">
+                  ডায়নামিক OMR কোড ও QR Code
+                </label>
+                <div className="flex items-center gap-1.5">
+                  <input
+                    type="text"
+                    value={omrSheetCode}
+                    onChange={(e) => setOmrSheetCode(e.target.value)}
+                    className="flex-1 px-2.5 py-1.5 text-xs font-mono font-bold border border-slate-300 rounded focus:outline-none focus:border-slate-800"
+                    placeholder="OMR কোড"
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOmrSheetCode("OMR-" + Math.floor(10000 + Math.random() * 90000))
+                    }
+                    title="নতুন কোড তৈরি করুন"
+                    className="p-2 rounded bg-slate-100 hover:bg-slate-200 text-slate-700"
+                  >
+                    <FaRotateRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Action: Create Token with this OMR (Connecting Step 1 -> Step 2) */}
+              <button
+                type="button"
+                onClick={() => {
+                  router.push(
+                    `/teacher/omr/tokens?code=${omrSheetCode}&template=${settings.templateType.toLowerCase()}&questions=${settings.questionCount}`
+                  );
+                }}
+                className="w-full py-2.5 px-3 rounded-lg bg-[#051e36] hover:bg-slate-800 text-white text-xs font-bold font-bangla flex items-center justify-center gap-2 shadow-2xs transition-colors"
+              >
+                <FaKey className="w-3.5 h-3.5 text-amber-400" />
+                <span>এই OMR দিয়ে টোকেন তৈরি করুন (Step 2)</span>
+              </button>
 
               {/* Scannable Verification Badge */}
               <div className="border border-emerald-500 rounded p-2 text-center text-xs text-emerald-700 font-bold flex items-center justify-center gap-1.5 bg-emerald-50/30">

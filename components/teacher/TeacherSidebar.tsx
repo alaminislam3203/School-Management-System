@@ -31,7 +31,9 @@ interface TeacherSidebarProps {
   institutionName?: string;
 }
 
-export default function TeacherSidebar({ institutionName }: TeacherSidebarProps) {
+export default function TeacherSidebar({
+  institutionName,
+}: TeacherSidebarProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -205,7 +207,8 @@ export default function TeacherSidebar({ institutionName }: TeacherSidebarProps)
                 const isActive = item.exact
                   ? pathname === item.href
                   : pathname === item.href ||
-                    (item.href !== "/teacher" && pathname.startsWith(item.href));
+                    (item.href !== "/teacher" &&
+                      pathname.startsWith(item.href));
 
                 // Special Green style for 'পার্সোনাল ডেটাবেজ'
                 if (item.isSpecialGreen) {

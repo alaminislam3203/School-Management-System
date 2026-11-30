@@ -14,8 +14,11 @@ import {
   FaInfo,
   FaSquareCheck,
   FaArrowRight,
+  FaQrcode,
+  FaDownload,
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
+import DynamicQRCode from "@/components/common/DynamicQRCode";
 
 export interface OmrToken {
   id: string;
@@ -34,6 +37,7 @@ export default function OmrTokensPage() {
   const [tokens, setTokens] = useState<OmrToken[]>([]);
   const [showCreateModal, setShowCreateModal] = useState<boolean>(false);
   const [copiedTokenId, setCopiedTokenId] = useState<string | null>(null);
+  const [previewQrToken, setPreviewQrToken] = useState<OmrToken | null>(null);
 
   // Form State matching Screenshot 1, 2, 4
   const [title, setTitle] = useState<string>("");
@@ -41,12 +45,29 @@ export default function OmrTokensPage() {
   const [sheetCode, setSheetCode] = useState<string>("0");
   const [negativeMarks, setNegativeMarks] = useState<number>(0);
 
-  // Load saved tokens
+  // Load saved tokens & parse URL params from Step 1 (OMR Generator)
   useEffect(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         setTokens(JSON.parse(saved));
+      }
+
+      if (typeof window !== "undefined") {
+        const params = new URLSearchParams(window.location.search);
+        const codeParam = params.get("code");
+        const tmplParam = params.get("template");
+        const titleParam = params.get("title");
+        if (codeParam) {
+          setSheetCode(codeParam);
+          setShowCreateModal(true);
+        }
+        if (tmplParam === "standard" || tmplParam === "signature") {
+          setTemplateType(tmplParam);
+        }
+        if (titleParam) {
+          setTitle(titleParam);
+        }
       }
     } catch {
       // ignore
@@ -152,6 +173,7 @@ export default function OmrTokensPage() {
               <thead>
                 <tr className="bg-slate-50 text-slate-600 border-b border-slate-200 text-xs font-bold font-bangla">
                   <th className="py-3 px-4">টোকেন কোড</th>
+                  <th className="py-3 px-3 text-center">QR কোড</th>
                   <th className="py-3 px-4">পরীক্ষার টাইটেল</th>
                   <th className="py-3 px-4">টেমপ্লেট</th>
                   <th className="py-3 px-4 text-center">নেগেটিভ মার্ক</th>
@@ -180,6 +202,17 @@ export default function OmrTokensPage() {
                           )}
                         </button>
                       </div>
+                    </td>
+
+                    {/* QR Code */}
+                    <td className="py-3 px-3 text-center">
+                      <button
+                        onClick={() => setPreviewQrToken(token)}
+                        title="QR কোড বড় করে দেখুন ও ডাউনলোড করুন"
+                        className="p-1 rounded-md border border-slate-200 hover:border-slate-400 bg-white shadow-2xs hover:scale-110 transition-all inline-block"
+                      >
+                        <DynamicQRCode value={token.tokenCode} size={28} />
+                      </button>
                     </td>
 
                     {/* Title */}
@@ -462,6 +495,72 @@ export default function OmrTokensPage() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* ─── MODAL: DYNAMIC QR CODE PREVIEW & DOWNLOAD ─── */}
+      {previewQrToken && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+          <div className="bg-white rounded-2xl w-full max-w-sm shadow-2xl overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-150 text-center">
+            {/* Header */}
+            <div className="bg-[#051e36] text-white px-5 py-3.5 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <FaQrcode className="w-4 h-4 text-emerald-400" />
+                <h4 className="font-bold text-sm font-bangla">
+                  টোকেন QR কোড
+                </h4>
+              </div>
+              <button
+                onClick={() => setPreviewQrToken(null)}
+                className="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+              >
+                <FaXmark className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Body */}
+            <div className="p-6 space-y-4">
+              <div>
+                <h5 className="font-bold text-base text-slate-900 font-bangla">
+                  {previewQrToken.title}
+                </h5>
+                <p className="text-xs text-slate-500 font-mono mt-0.5 font-bold">
+                  {previewQrToken.tokenCode}
+                </p>
+              </div>
+
+              {/* Dynamic QR Code Box */}
+              <div className="p-4 bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl inline-block shadow-inner">
+                <DynamicQRCode
+                  value={previewQrToken.tokenCode}
+                  size={160}
+                  title={`QR for ${previewQrToken.tokenCode}`}
+                />
+              </div>
+
+              <p className="text-xs text-slate-500 font-bangla">
+                QR কোডে ক্লিক করে সরাসরি PNG হিসেবে ডাউনলোড করুন অথবা মূল্যায়ন পেজে ব্যবহার করুন।
+              </p>
+
+              {/* Action Buttons */}
+              <div className="flex items-center gap-2 pt-1">
+                <Link
+                  href={`/teacher/omr/evaluate?token=${previewQrToken.tokenCode}`}
+                  className="flex-1 py-2 px-3 rounded-xl bg-[#051e36] hover:bg-slate-800 text-white text-xs font-bold font-bangla flex items-center justify-center gap-1.5 shadow-xs transition-colors"
+                >
+                  <FaSquareCheck className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>মূল্যায়নে যান</span>
+                </Link>
+
+                <button
+                  onClick={() => setPreviewQrToken(null)}
+                  className="py-2 px-4 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-medium font-bangla transition-colors"
+                >
+                  বন্ধ করুন
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       )}

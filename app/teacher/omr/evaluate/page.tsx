@@ -49,6 +49,7 @@ export default function OmrEvaluatePage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const mediaStreamRef = useRef<MediaStream | null>(null);
+  const cameraInputRef = useRef<HTMLInputElement>(null);
 
   // Load tokens from localStorage
   useEffect(() => {
@@ -120,17 +121,51 @@ export default function OmrEvaluatePage() {
 
   // Start Live Camera
   const startCamera = async () => {
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: "environment" },
-      });
-      mediaStreamRef.current = stream;
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
+    // Check if running in a secure context or if mediaDevices is supported
+    if (typeof window === "undefined" || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      if (typeof window !== "undefined" && window.isSecureContext === false) {
+        toast.error("ক্যামেরা ব্যবহারের জন্য HTTPS অথবা localhost প্রয়োজন। ফাইল ব্রাউজ বা মোবাইল ক্যামেরা ব্যবহার করুন।");
+      } else {
+        toast.error("আপনার ব্রাউজারে ওয়েবক্যাম সাপোর্ট পাওয়া যায়নি।");
       }
-      setIsCameraActive(true);
-    } catch {
-      toast.error("ক্যামেরা চালু করা সম্ভব হয়নি। অনুগ্রহ করে ফাইল আপলোড ব্যবহার করুন।");
+      cameraInputRef.current?.click();
+      return;
+    }
+
+    try {
+      let stream: MediaStream | null = null;
+      // 1st attempt: try environment (rear camera for mobile/tablets) with ideal constraint
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" } },
+        });
+      } catch {
+        // 2nd attempt fallback: general video stream (laptop webcam / USB camera)
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: true,
+        });
+      }
+
+      if (stream) {
+        mediaStreamRef.current = stream;
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+        }
+        setIsCameraActive(true);
+        toast.success("ক্যামেরা চালু হয়েছে");
+      }
+    } catch (err: unknown) {
+      console.error("Camera access error:", err);
+      const error = err as { name?: string; message?: string };
+      if (error?.name === "NotAllowedError" || error?.name === "PermissionDeniedError") {
+        toast.error("ক্যামেরার পারমিশন ব্লক করা আছে! অনুগ্রহ করে ব্রাউজারের অ্যাড্রেস বার থেকে Camera Allow করুন।");
+      } else if (error?.name === "NotFoundError" || error?.name === "DevicesNotFoundError") {
+        toast.error("আপনার ডিভাইসে কোনো ক্যামেরা বা ওয়েবক্যাম খুঁজে পাওয়া যায়নি।");
+      } else if (error?.name === "NotReadableError" || error?.name === "TrackStartError") {
+        toast.error("ক্যামেরাটি অন্য কোনো অ্যাপে ব্যবহৃত হচ্ছে। অন্য অ্যাপ বন্ধ করে চেষ্টা করুন।");
+      } else {
+        toast.error("ক্যামেরা চালু করা সম্ভব হয়নি। অনুগ্রহ করে ফাইল আপলোড বা সরাসরি ছবি তুলুন।");
+      }
     }
   };
 
@@ -262,6 +297,16 @@ export default function OmrEvaluatePage() {
             onChange={handleFileChange}
             multiple
             accept="image/*,.pdf"
+            className="hidden"
+          />
+
+          {/* Hidden Direct Mobile Camera Capture Input */}
+          <input
+            type="file"
+            ref={cameraInputRef}
+            onChange={handleFileChange}
+            accept="image/*"
+            capture="environment"
             className="hidden"
           />
 

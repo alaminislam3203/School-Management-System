@@ -70,16 +70,18 @@ export interface QuestionItem {
   ans: number;
   isImportant?: boolean;
   info?: string;
+  boardInfo?: string; // বোর্ড ও সাল তথ্য যেমন: "ঢা. বো. '২০২৩"
   isStackedOptions?: boolean; // For long options like Q8
 }
 
 const DEFAULT_QUESTIONS: QuestionItem[] = [
   {
     id: 1,
-    q: "'আমি তো মরে যাব, চলে যাবো, রেখে যাব সবই' গানের কথার সাথে 'সেই দিন এই মাঠ' কবিতার কোন ভাবের সঙ্গতি আছে?",
-    opts: ["মৃত্যু চেতনা", "প্রকৃতির বহমানতা", "মানুষের স্বপ্নময়তা", "কৃত্রিমতার ধ্বংস"],
-    ans: 1,
-    info: "জ্ঞানমূলক • এসএসসি ২০২৪",
+    q: "'বৃষ্টি' কবিতায় তৃষিত বনের সাথে কী জেগে ওঠে?",
+    opts: ["বিদগ্ধ আকাশ", "অরণ্যের কেয়া", "রৌদ্রদগ্ধ ধানক্ষেত", "তৃষাতপ্ত মন"],
+    ans: 3,
+    info: "জ্ঞানমূলক",
+    boardInfo: "'২০২৩",
     isImportant: true,
   },
   {
@@ -87,21 +89,24 @@ const DEFAULT_QUESTIONS: QuestionItem[] = [
     q: "কপোতাক্ষ নদের জলকে কবি কীসের সাথে তুলনা করেছেন?",
     opts: ["নিশার স্বপন", "স্নেহের তৃষ্ণা", "মাতৃদুগ্ধ", "মায়ামন্ত্রধ্বনি"],
     ans: 2,
-    info: "অনুধাবনমূলক • ঢাকা বোর্ড",
+    info: "অনুধাবনমূলক",
+    boardInfo: "ঢা. বো. '২০২৩",
   },
   {
     id: 3,
     q: "'বোশেখ' কবিতায় ঝড়ো হাওয়া কার ঘর উড়িয়ে নিয়ে যায়?",
     opts: ["চাষির", "দুঃখী মায়ের", "টুনটুনি পাখির", "বাবুই পাখির"],
-    ans: 0,
-    info: "জ্ঞানমূলক • চট্টগ্রাম বোর্ড",
+    ans: 2,
+    info: "জ্ঞানমূলক",
+    boardInfo: "ঢা. বো. '২০২৩",
   },
   {
     id: 4,
     q: "'তোমাকে পাওয়ার জন্যে, হে স্বাধীনতা' কবিতায় বর্ণিত মাঝির নাম কী?",
     opts: ["সগীর আলী", "করিম শেখ", "মতলব মিয়া", "রুস্তম শেখ"],
-    ans: 0,
+    ans: 2,
     info: "তথ্যভিত্তিক",
+    boardInfo: "ঢা. বো. '২০২৩",
   },
   {
     id: 5,
@@ -109,6 +114,7 @@ const DEFAULT_QUESTIONS: QuestionItem[] = [
     opts: ["শালিক", "দোয়েল", "টুনটুনি", "মাছরাঙা"],
     ans: 3,
     info: "জ্ঞানমূলক",
+    boardInfo: "ঢা. বো. '২০২৩",
   },
   {
     id: 6,
@@ -116,6 +122,7 @@ const DEFAULT_QUESTIONS: QuestionItem[] = [
     opts: ["মাঠে", "পথে", "অরণ্যে", "প্রান্তরে"],
     ans: 2,
     info: "অনুধাবনমূলক",
+    boardInfo: "ঢা. বো. '২০২৩",
   },
   {
     id: 7,
@@ -123,21 +130,17 @@ const DEFAULT_QUESTIONS: QuestionItem[] = [
     opts: ["সৌন্দর্যের কারণে", "উজ্জ্বলতার কারণে", "শাশ্বত অবস্থানের কারণে", "কবির খুব পছন্দের কারণে"],
     ans: 2,
     info: "উচ্চতর দক্ষতা",
+    boardInfo: "ঢা. বো. '২০২৩",
   },
   {
     id: 8,
-    context: "সকলের তরে সকলে আমরা\nপ্রত্যেকে মোরা পরের তরে",
-    q: "উদ্দীপকের সাথে 'উমর ফারুক' কবিতার কোন চরণের সাদৃশ্য দেখা যায়?",
-    opts: [
-      "অর্ধপৃথিবী করেছ শাসন ধুলার তখতে বসি",
-      "উষ্ট্রের পিঠে আরাম করিয়া রহিবে বসি",
-      "তোমারে এমন চোখের পানিতে স্যঁরিগো সর্বদাই",
-      "আমি লয়ে যাব বহিয়া এ-সব দুখিনী মায়ের ঘরে",
-    ],
+    q: "'তোমাকে পাওয়ার জন্যে, হে স্বাধীনতা' কবিতায় তেজি তরুণের পদভারে ব্যক্ত হয়েছে—",
+    romanPoints: ["সাহসিকতা", "প্রেম", "দৃঢ় প্রতিজ্ঞা"],
+    opts: ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"],
     ans: 3,
     info: "প্রয়োগমূলক",
+    boardInfo: "'২০২৩",
     isImportant: true,
-    isStackedOptions: true,
   },
   {
     id: 9,
@@ -147,6 +150,7 @@ const DEFAULT_QUESTIONS: QuestionItem[] = [
     opts: ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"],
     ans: 3,
     info: "বহুপদী সমাপ্তিসূচক",
+    boardInfo: "ঢা. বো. '২০২৩",
   },
 ];
 
@@ -205,7 +209,10 @@ export default function QuestionStudio({
   // SECTION 1: প্রশ্নে সংযুক্তি (Attachments)
   const [showAnswerSheet, setShowAnswerSheet] = useState<boolean>(false);
   const [showChirbut, setShowChirbut] = useState<boolean>(true); // default ON in screenshot 2 & 6
+  const [hideQuestions, setHideQuestions] = useState<boolean>(false);
   const [showOmr, setShowOmr] = useState<boolean>(false);
+  const [omrQuestionCount, setOmrQuestionCount] = useState<number>(20);
+  const [omrColumns, setOmrColumns] = useState<2 | 3 | 4>(4);
   const [showImportant, setShowImportant] = useState<boolean>(false);
   const [showQuestionInfo, setShowQuestionInfo] = useState<boolean>(false);
   const [showStudentInfo, setShowStudentInfo] = useState<boolean>(false);
@@ -379,12 +386,14 @@ export default function QuestionStudio({
   const getFontFamilyStyle = () => {
     switch (fontFamily) {
       case "English":
-        return "font-sans";
+        return "font-default-en";
       case "কালপুরুষ":
+        return "font-kalpurush";
       case "সোলায়মান লিপি":
+        return "font-solaiman";
       case "বাংলা":
       default:
-        return "font-bn";
+        return "font-default-bn";
     }
   };
 
@@ -477,6 +486,21 @@ export default function QuestionStudio({
     <div className="min-h-screen bg-[#f3f4f6] -m-4 sm:-m-6 pb-20 animate-fadeIn font-sans relative">
       {/* Print Specific CSS */}
       <style jsx global>{`
+        @import url('https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600;700&family=Hind+Siliguri:wght@400;600;700&family=Tiro+Bangla:ital@0;1&family=Noto+Serif+Bengali:wght@400;600;700&family=Inter:wght@400;600;700&display=swap');
+
+        .font-kalpurush {
+          font-family: 'Tiro Bangla', 'Noto Serif Bengali', 'Kalpurush', serif !important;
+        }
+        .font-solaiman {
+          font-family: 'Anek Bangla', 'SolaimanLipi', sans-serif !important;
+        }
+        .font-default-bn {
+          font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif !important;
+        }
+        .font-default-en {
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+        }
+
         .no-scrollbar::-webkit-scrollbar {
           display: none !important;
         }
@@ -857,15 +881,65 @@ export default function QuestionStudio({
               )}
 
               {/* ─── QUESTIONS BODY (COLUMNS & DIVIDER MATCHING SCREENSHOT 2) ─── */}
-              {columns === 2 ? (
-                /* EXACT 2-COLUMN SPLIT (Col 1: Q1-Q6, Col 2: Q7-Q9) */
-                <div
-                  className="mt-4 grid grid-cols-2"
-                  style={{ columnGap: `${columnGap}px` }}
-                >
-                  {/* Column 1 (Questions 1-6) */}
-                  <div className="space-y-3">
-                    {col1Questions.map((qItem, idx) => (
+              {!hideQuestions ? (
+                columns === 2 ? (
+                  /* EXACT 2-COLUMN SPLIT (Col 1: Q1-Q6, Col 2: Q7-Q9) */
+                  <div
+                    className="mt-4 grid grid-cols-2"
+                    style={{ columnGap: `${columnGap}px` }}
+                  >
+                    {/* Column 1 (Questions 1-6) */}
+                    <div className="space-y-3">
+                      {col1Questions.map((qItem, idx) => (
+                        <QuestionCard
+                          key={qItem.id}
+                          qItem={qItem}
+                          qIdx={idx}
+                          fontSize={fontSize}
+                          questionGap={questionGap}
+                          isEditMode={isEditMode}
+                          showImportant={showImportant}
+                          showQuestionInfo={showQuestionInfo}
+                          showAnswerSheet={showAnswerSheet}
+                          renderOptionBullet={renderOptionBullet}
+                          handleDeleteQuestion={handleDeleteQuestion}
+                        />
+                      ))}
+                    </div>
+
+                    {/* Column 2 (Questions 7-9) */}
+                    <div
+                      className={`space-y-3 ${
+                        showColumnDivider ? "border-l border-slate-300 pl-3.5" : ""
+                      }`}
+                    >
+                      {col2Questions.map((qItem, idx) => (
+                        <QuestionCard
+                          key={qItem.id}
+                          qItem={qItem}
+                          qIdx={col1Questions.length + idx}
+                          fontSize={fontSize}
+                          questionGap={questionGap}
+                          isEditMode={isEditMode}
+                          showImportant={showImportant}
+                          showQuestionInfo={showQuestionInfo}
+                          showAnswerSheet={showAnswerSheet}
+                          renderOptionBullet={renderOptionBullet}
+                          handleDeleteQuestion={handleDeleteQuestion}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  /* 1 or 3 COLUMNS LAYOUT */
+                  <div
+                    className="mt-4 grid"
+                    style={{
+                      gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+                      columnGap: `${columnGap}px`,
+                    }}
+                  >
+                    {questions.map((qItem, idx) => (
                       <QuestionCard
                         key={qItem.id}
                         qItem={qItem}
@@ -875,59 +949,14 @@ export default function QuestionStudio({
                         isEditMode={isEditMode}
                         showImportant={showImportant}
                         showQuestionInfo={showQuestionInfo}
+                        showAnswerSheet={showAnswerSheet}
                         renderOptionBullet={renderOptionBullet}
                         handleDeleteQuestion={handleDeleteQuestion}
                       />
                     ))}
                   </div>
-
-                  {/* Column 2 (Questions 7-9) */}
-                  <div
-                    className={`space-y-3 ${
-                      showColumnDivider ? "border-l border-slate-300 pl-3.5" : ""
-                    }`}
-                  >
-                    {col2Questions.map((qItem, idx) => (
-                      <QuestionCard
-                        key={qItem.id}
-                        qItem={qItem}
-                        qIdx={col1Questions.length + idx}
-                        fontSize={fontSize}
-                        questionGap={questionGap}
-                        isEditMode={isEditMode}
-                        showImportant={showImportant}
-                        showQuestionInfo={showQuestionInfo}
-                        renderOptionBullet={renderOptionBullet}
-                        handleDeleteQuestion={handleDeleteQuestion}
-                      />
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                /* 1 or 3 COLUMNS LAYOUT */
-                <div
-                  className="mt-4 grid"
-                  style={{
-                    gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
-                    columnGap: `${columnGap}px`,
-                  }}
-                >
-                  {questions.map((qItem, idx) => (
-                    <QuestionCard
-                      key={qItem.id}
-                      qItem={qItem}
-                      qIdx={idx}
-                      fontSize={fontSize}
-                      questionGap={questionGap}
-                      isEditMode={isEditMode}
-                      showImportant={showImportant}
-                      showQuestionInfo={showQuestionInfo}
-                      renderOptionBullet={renderOptionBullet}
-                      handleDeleteQuestion={handleDeleteQuestion}
-                    />
-                  ))}
-                </div>
-              )}
+                )
+              ) : null}
 
               {/* ─── ATTACHMENT: CHIRBUT ANSWER SHEET (SCREENSHOT 2 & 6) ─── */}
               {showChirbut && (
@@ -963,42 +992,79 @@ export default function QuestionStudio({
                 </div>
               )}
 
-              {/* ─── ATTACHMENT: FULL ANSWER KEY ─── */}
+              {/* ─── ATTACHMENT: BOTTOM ANSWER TABLE (SCREENSHOT 1 & 3: উত্তরপত্র) ─── */}
               {showAnswerSheet && (
-                <div className="mt-6 pt-4 border-t border-slate-400 break-inside-avoid">
-                  <h4 className="font-bold text-xs text-slate-900 mb-2 font-sans">
-                    উত্তরমালা (Answer Key):
-                  </h4>
-                  <div className="grid grid-cols-5 gap-2 text-xs font-sans text-slate-800">
-                    {questions.map((q, i) => (
-                      <div key={i} className="border border-slate-200 p-1 rounded-sm text-center">
-                        <span className="font-bold">{toBnNum(i + 1)}:</span> ({OPTION_LETTERS[q.ans]})
-                      </div>
-                    ))}
+                <div className="mt-8 pt-2 break-inside-avoid">
+                  <div className="text-center font-bold text-xs text-slate-900 mb-1.5 font-sans">
+                    উত্তরপত্র
+                  </div>
+                  <div className="overflow-x-auto flex justify-center">
+                    <table className="border-collapse border border-slate-900 text-center text-xs font-sans">
+                      <tbody>
+                        <tr>
+                          {questions.slice(0, 5).map((q, idx) => (
+                            <React.Fragment key={q.id}>
+                              <td className="border border-slate-900 px-3 py-0.5 font-normal w-12 bg-white">
+                                {toBnNum(idx + 1)}
+                              </td>
+                              <td className="border border-slate-900 px-3 py-0.5 font-bold w-12 bg-white">
+                                {OPTION_LETTERS[q.ans]}
+                              </td>
+                            </React.Fragment>
+                          ))}
+                        </tr>
+                        <tr>
+                          {questions.slice(5, 10).map((q, idx) => (
+                            <React.Fragment key={q.id}>
+                              <td className="border border-slate-900 px-3 py-0.5 font-normal w-12 bg-white">
+                                {toBnNum(idx + 6)}
+                              </td>
+                              <td className="border border-slate-900 px-3 py-0.5 font-bold w-12 bg-white">
+                                {OPTION_LETTERS[q.ans]}
+                              </td>
+                            </React.Fragment>
+                          ))}
+                          {questions.length < 10 &&
+                            Array.from({ length: 10 - questions.length }).map((_, i) => (
+                              <React.Fragment key={`empty-${i}`}>
+                                <td className="border border-slate-900 px-3 py-0.5 font-normal w-12 bg-white"></td>
+                                <td className="border border-slate-900 px-3 py-0.5 font-bold w-12 bg-white"></td>
+                              </React.Fragment>
+                            ))}
+                        </tr>
+                      </tbody>
+                    </table>
                   </div>
                 </div>
               )}
 
-              {/* ─── ATTACHMENT: MINI OMR SHEET ─── */}
+              {/* ─── ATTACHMENT: OMR SHEET (SCREENSHOT 2) ─── */}
               {showOmr && (
-                <div className="mt-6 pt-4 border-t-2 border-slate-800 break-inside-avoid">
-                  <div className="text-center font-bold text-xs text-slate-900 mb-2 font-sans">
-                    সংযুক্ত OMR উত্তরপত্র
+                <div className="mt-8 pt-4 border-t-2 border-slate-800 break-inside-avoid">
+                  <div className="text-center font-bold text-xs text-slate-900 mb-3 font-sans">
+                    সংযুক্ত OMR উত্তরপত্র ({toBnNum(omrQuestionCount)}টি প্রশ্ন)
                   </div>
-                  <div className="grid grid-cols-4 gap-3 text-xs font-sans">
-                    {questions.map((_, i) => (
-                      <div key={i} className="flex items-center gap-1.5">
-                        <span className="w-5 text-right font-bold text-[11px]">
+                  <div
+                    className="grid gap-x-4 gap-y-2 text-xs font-sans"
+                    style={{
+                      gridTemplateColumns: `repeat(${omrColumns}, minmax(0, 1fr))`,
+                    }}
+                  >
+                    {Array.from({ length: omrQuestionCount }).map((_, i) => (
+                      <div key={i} className="flex items-center gap-1.5 justify-center">
+                        <span className="w-5 text-right font-bold text-[11px] shrink-0">
                           {toBnNum(i + 1)}
                         </span>
-                        {OPTION_LETTERS.map((letter, lIdx) => (
-                          <span
-                            key={lIdx}
-                            className="w-4 h-4 rounded-full border border-slate-800 text-[9px] flex items-center justify-center font-bold"
-                          >
-                            {letter}
-                          </span>
-                        ))}
+                        <div className="flex items-center gap-1">
+                          {OPTION_LETTERS.map((letter, lIdx) => (
+                            <span
+                              key={lIdx}
+                              className="w-4 h-4 rounded-full border border-slate-800 text-[9px] flex items-center justify-center font-bold"
+                            >
+                              {letter}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -1071,10 +1137,82 @@ export default function QuestionStudio({
               <ToggleSwitch checked={showChirbut} onChange={setShowChirbut} />
             </div>
 
-            {/* OMR সংযুক্ত */}
+            {/* প্রশ্ন লুকান (Screenshot 1: media_1796021956742_6b583ae9.png) */}
             <div className="flex items-center justify-between">
-              <span className="text-slate-700 font-medium">OMR সংযুক্ত</span>
-              <ToggleSwitch checked={showOmr} onChange={setShowOmr} />
+              <span className="text-slate-700 font-medium">প্রশ্ন লুকান</span>
+              <ToggleSwitch checked={hideQuestions} onChange={setHideQuestions} />
+            </div>
+
+            {/* OMR সংযুক্ত (Screenshot 1 & 2) */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-slate-700 font-medium">OMR সংযুক্ত</span>
+                <ToggleSwitch checked={showOmr} onChange={setShowOmr} />
+              </div>
+
+              {/* Expandable OMR Settings Card (Screenshot 2: media_1796021958725_ec0f3765.png) */}
+              <div
+                className={`grid transition-all duration-300 ease-in-out ${
+                  showOmr
+                    ? "grid-rows-[1fr] opacity-100"
+                    : "grid-rows-[0fr] opacity-0 pointer-events-none"
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <div className="p-3 rounded-lg border border-dashed border-slate-300 bg-white space-y-2.5 shadow-2xs font-sans">
+                    <div>
+                      <label className="text-xs font-semibold text-slate-800">
+                        Number of Question
+                      </label>
+                      <input
+                        type="number"
+                        min={10}
+                        max={100}
+                        value={omrQuestionCount}
+                        onChange={(e) =>
+                          setOmrQuestionCount(
+                            Math.max(10, Math.min(100, Number(e.target.value) || 10))
+                          )
+                        }
+                        className="w-full px-3 py-1.5 mt-1 rounded-md border border-slate-300 text-xs text-slate-800 bg-white focus:outline-none focus:ring-1 focus:ring-emerald-600 font-sans"
+                      />
+                      <span className="text-[11px] text-slate-400 italic block mt-0.5">
+                        (Valid input 10 - 100)
+                      </span>
+                    </div>
+
+                    <div>
+                      <label className="text-xs font-semibold text-slate-800 block mb-1">
+                        Column
+                      </label>
+                      <div className="grid grid-cols-3 gap-2">
+                        {([2, 3, 4] as const).map((col) => {
+                          const isSelected = omrColumns === col;
+                          return (
+                            <button
+                              key={col}
+                              type="button"
+                              onClick={() => setOmrColumns(col)}
+                              className={`p-2 rounded-sm border flex items-center justify-center gap-0.5 transition-all cursor-pointer ${
+                                isSelected
+                                  ? "border-black ring-1 ring-black bg-white shadow-xs"
+                                  : "border-slate-300 bg-white hover:bg-slate-50"
+                              }`}
+                            >
+                              {Array.from({ length: col }).map((_, i) => (
+                                <span
+                                  key={i}
+                                  className="w-2 h-5 bg-slate-300 rounded-2xs inline-block"
+                                />
+                              ))}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
             {/* গুরুত্বপূর্ণ প্রশ্ন */}
@@ -3021,6 +3159,7 @@ function QuestionCard({
   isEditMode,
   showImportant,
   showQuestionInfo,
+  showAnswerSheet,
   renderOptionBullet,
   handleDeleteQuestion,
 }: {
@@ -3031,6 +3170,7 @@ function QuestionCard({
   isEditMode: boolean;
   showImportant: boolean;
   showQuestionInfo: boolean;
+  showAnswerSheet: boolean;
   renderOptionBullet: (optIdx: number) => React.ReactNode;
   handleDeleteQuestion: (id: number) => void;
 }) {
@@ -3084,57 +3224,71 @@ function QuestionCard({
         </div>
       )}
 
-      {/* Question Title */}
-      <div className="font-bold text-slate-900 leading-snug flex items-start gap-1">
-        <span className="shrink-0">{qNum}।</span>
-        <span
-          contentEditable={isEditMode}
-          suppressContentEditableWarning
-        >
-          {qItem.q}
-        </span>
+      {/* Question Title & Question Info Tag (Screenshot 3) */}
+      <div className="font-bold text-slate-900 leading-snug flex items-start justify-between gap-1">
+        <div className="flex items-start gap-1">
+          <span className="shrink-0">{qNum}।</span>
+          <span
+            contentEditable={isEditMode}
+            suppressContentEditableWarning
+          >
+            {qItem.q}
+          </span>
+        </div>
+        {showQuestionInfo && (qItem.boardInfo || qItem.info) && (
+          <span className="shrink-0 text-amber-600 font-bold text-xs font-sans whitespace-nowrap pt-0.5">
+            [{qItem.boardInfo || qItem.info}]
+          </span>
+        )}
       </div>
 
-      {/* Options Layout */}
+      {/* Options Layout with Right Side Answer Circle (Screenshot 1 & 3) */}
       {qItem.isStackedOptions ? (
         /* Q8 Style: Stacked Vertically for long sentences */
-        <div className="space-y-0.5 mt-1 pl-4 text-xs font-serif text-slate-800">
-          {qItem.opts.map((opt, optIdx) => (
-            <div key={optIdx} className="flex items-start gap-1 leading-tight">
-              <span className="shrink-0">{renderOptionBullet(optIdx)}</span>
-              <span
-                contentEditable={isEditMode}
-                suppressContentEditableWarning
-              >
-                {opt}
-              </span>
+        <div className="flex items-end justify-between mt-1 pl-4">
+          <div className="space-y-0.5 flex-1 text-xs font-serif text-slate-800">
+            {qItem.opts.map((opt, optIdx) => (
+              <div key={optIdx} className="flex items-start gap-1 leading-tight">
+                <span className="shrink-0">{renderOptionBullet(optIdx)}</span>
+                <span
+                  contentEditable={isEditMode}
+                  suppressContentEditableWarning
+                >
+                  {opt}
+                </span>
+              </div>
+            ))}
+          </div>
+          {showAnswerSheet && (
+            <div className="w-5 h-5 rounded-full bg-black text-white text-[11px] font-bold flex items-center justify-center shrink-0 ml-2 mb-0.5">
+              {OPTION_LETTERS[qItem.ans]}
             </div>
-          ))}
+          )}
         </div>
       ) : (
         /* Standard 2x2 Grid Options */
-        <div className="grid grid-cols-2 gap-x-2 gap-y-1 mt-1 pl-4 text-xs font-serif text-slate-800">
-          {qItem.opts.map((opt, optIdx) => (
-            <div
-              key={optIdx}
-              className="flex items-start gap-1 leading-tight"
-            >
-              <span className="shrink-0">{renderOptionBullet(optIdx)}</span>
-              <span
-                contentEditable={isEditMode}
-                suppressContentEditableWarning
+        <div className="flex items-center justify-between mt-1 pl-4">
+          <div className="grid grid-cols-2 gap-x-2 gap-y-1 flex-1 text-xs font-serif text-slate-800">
+            {qItem.opts.map((opt, optIdx) => (
+              <div
+                key={optIdx}
+                className="flex items-start gap-1 leading-tight"
               >
-                {opt}
-              </span>
+                <span className="shrink-0">{renderOptionBullet(optIdx)}</span>
+                <span
+                  contentEditable={isEditMode}
+                  suppressContentEditableWarning
+                >
+                  {opt}
+                </span>
+              </div>
+            ))}
+          </div>
+          {showAnswerSheet && (
+            <div className="w-5 h-5 rounded-full bg-black text-white text-[11px] font-bold flex items-center justify-center shrink-0 ml-2">
+              {OPTION_LETTERS[qItem.ans]}
             </div>
-          ))}
-        </div>
-      )}
-
-      {/* Question Info / Tag (if enabled) */}
-      {showQuestionInfo && qItem.info && (
-        <div className="text-[10px] text-slate-500 font-sans italic pl-4 mt-0.5">
-          [{qItem.info}]
+          )}
         </div>
       )}
     </div>

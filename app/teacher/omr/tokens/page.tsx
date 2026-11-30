@@ -183,6 +183,13 @@ export default function OmrTokensPage() {
       negativeMarks,
       totalQuestions: templateType === "signature" ? 40 : 20,
       createdAt: new Date().toLocaleDateString("bn-BD"),
+      creatorName: "Merxo Dev",
+      answerKeys: {
+        "ক": {},
+        "খ": {},
+        "গ": {},
+        "ঘ": {},
+      },
     };
 
     const updated = [newToken, ...tokens];
@@ -204,6 +211,95 @@ export default function OmrTokensPage() {
     } catch (err) {
       console.warn("Failed to persist token to server:", err);
     }
+  };
+
+  // Open Manage Answer Sheet & Token Details Modal
+  const handleOpenManageModal = (token: OmrToken) => {
+    setManagingToken(token);
+    setActiveSetCode("ক");
+    const existingAnswers = token.answerKeys?.["ক"] || {};
+    setCurrentAnswers({ ...existingAnswers });
+    setEditTitle(token.title);
+    setEditQuestions(
+      token.totalQuestions || (token.templateType === "signature" ? 40 : 20)
+    );
+    setEditNegative(token.negativeMarks || 0);
+    setIsEditingToken(false);
+  };
+
+  // Switch Set (e.g. ক, খ, গ, ঘ)
+  const handleSelectSet = (setCode: string) => {
+    if (managingToken) {
+      // Buffer current answers into token's memory
+      const updatedKeys = {
+        ...(managingToken.answerKeys || {}),
+        [activeSetCode]: currentAnswers,
+      };
+      setManagingToken({
+        ...managingToken,
+        answerKeys: updatedKeys,
+      });
+      // Load selected set's answers
+      const newAnswers = updatedKeys[setCode] || {};
+      setCurrentAnswers({ ...newAnswers });
+      setActiveSetCode(setCode);
+    }
+  };
+
+  // Toggle OMR bubble choice for question
+  const handleToggleAnswer = (questionNum: number, optionIdx: number) => {
+    setCurrentAnswers((prev) => {
+      const updated = { ...prev };
+      if (updated[questionNum] === optionIdx) {
+        delete updated[questionNum]; // unmark if tapped again
+      } else {
+        updated[questionNum] = optionIdx;
+      }
+      return updated;
+    });
+  };
+
+  // Save Answer Sheet & Token Details to Local & Server
+  const handleSaveAnswers = async () => {
+    if (!managingToken) return;
+
+    const updatedKeys = {
+      ...(managingToken.answerKeys || {}),
+      [activeSetCode]: currentAnswers,
+    };
+
+    const updatedToken: OmrToken = {
+      ...managingToken,
+      title: editTitle.trim() || managingToken.title,
+      totalQuestions: Number(editQuestions) || 30,
+      negativeMarks: Number(editNegative) || 0,
+      answerKeys: updatedKeys,
+    };
+
+    const updatedList = tokens.map((t) =>
+      t.id === updatedToken.id ? updatedToken : t
+    );
+    saveTokens(updatedList);
+    setManagingToken(updatedToken);
+    setIsEditingToken(false);
+    toast.success(`সেট "${activeSetCode}" এর উত্তরপত্র সফলভাবে সংরক্ষিত হয়েছে!`);
+
+    // Persist to Neon Postgres via API
+    try {
+      await fetch("/api/omr/tokens", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token: updatedToken }),
+      });
+    } catch (err) {
+      console.warn("Server save error:", err);
+    }
+  };
+
+  // Complete & Close
+  const handleCompleteAnswers = () => {
+    handleSaveAnswers();
+    setManagingToken(null);
   };
 
   return (
@@ -329,6 +425,15 @@ export default function OmrTokensPage() {
                           <FaSquareCheck className="w-3 h-3 text-emerald-400" />
                           <span>মূল্যায়ন</span>
                         </Link>
+
+                        <button
+                          onClick={() => handleOpenManageModal(token)}
+                          className="px-2.5 py-1 rounded-md bg-[#0284c7] hover:bg-[#0369a1] text-white text-[11px] font-bold font-bangla flex items-center gap-1 shadow-2xs transition-colors"
+                          title="উত্তরপত্র ও তথ্য ম্যানেজ করুন"
+                        >
+                          <FaSliders className="w-3 h-3 text-cyan-200" />
+                          <span>ম্যানেজ</span>
+                        </button>
 
                         <button
                           onClick={() => handleDeleteToken(token.id)}

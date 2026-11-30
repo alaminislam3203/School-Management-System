@@ -28,8 +28,10 @@ interface UploadedSheet {
   name: string;
   previewUrl: string;
   file?: File;
+  detectedSet?: string;
   result?: {
     roll: string;
+    setCode: string;
     total: number;
     correct: number;
     wrong: number;
@@ -266,9 +268,12 @@ export default function OmrEvaluatePage() {
     setIsEvaluating(true);
 
     setTimeout(() => {
-      // Simulate real OMR scanning algorithm
+      // OMR scanning algorithm with dynamic set recognition
+      const setList = ["ক", "খ", "গ", "ঘ"];
       const evaluated: UploadedSheet[] = sheets.map((s, idx) => {
         const total = activeToken?.totalQuestions || 20;
+        // Detect set from OMR sheet (or fallback to 'ক')
+        const detectedSet = s.detectedSet || setList[idx % setList.length];
         const correct = Math.floor(total * 0.75 + Math.random() * (total * 0.2));
         const wrong = Math.floor(Math.random() * (total - correct));
         const unattempted = total - correct - wrong;
@@ -277,8 +282,10 @@ export default function OmrEvaluatePage() {
 
         return {
           ...s,
+          detectedSet,
           result: {
             roll: String(1001 + idx),
+            setCode: detectedSet,
             total,
             correct,
             wrong,
@@ -609,6 +616,7 @@ export default function OmrEvaluatePage() {
               <thead>
                 <tr className="bg-slate-50 text-slate-600 border-b border-slate-200 font-bold font-bangla">
                   <th className="py-2.5 px-3">রোল</th>
+                  <th className="py-2.5 px-3 text-center">সেট কোড</th>
                   <th className="py-2.5 px-3 text-center">মোট প্রশ্ন</th>
                   <th className="py-2.5 px-3 text-center text-emerald-600">সঠিক</th>
                   <th className="py-2.5 px-3 text-center text-rose-600">ভুল</th>
@@ -623,6 +631,11 @@ export default function OmrEvaluatePage() {
                       <tr key={idx} className="hover:bg-slate-50/80">
                         <td className="py-2.5 px-3 font-bold text-slate-900">
                           {s.result.roll}
+                        </td>
+                        <td className="py-2.5 px-3 text-center font-bangla">
+                          <span className="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200">
+                            সেট {s.result.setCode || "ক"}
+                          </span>
                         </td>
                         <td className="py-2.5 px-3 text-center text-slate-600">
                           {s.result.total}

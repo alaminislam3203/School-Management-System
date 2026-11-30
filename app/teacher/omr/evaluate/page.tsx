@@ -377,11 +377,20 @@ export default function OmrEvaluatePage() {
             </button>
 
             <button
-              onClick={startCamera}
+              onClick={handleCameraClick}
               className="px-5 py-2.5 rounded-lg bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-xs transition-colors"
             >
               <FaCamera className="w-4 h-4" />
               <span>Start Camera</span>
+            </button>
+
+            <button
+              onClick={() => cameraInputRef.current?.click()}
+              className="px-4 py-2.5 rounded-lg bg-[#0891b2] hover:bg-[#0e7490] text-white text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-xs transition-colors"
+              title="মোবাইল ফোন থেকে সরাসরি ছবি তুলুন"
+            >
+              <FaCamera className="w-4 h-4" />
+              <span>ছবি তুলুন</span>
             </button>
           </div>
         </div>
@@ -406,6 +415,7 @@ export default function OmrEvaluatePage() {
               ref={videoRef}
               autoPlay
               playsInline
+              muted
               className="w-full max-h-64 object-cover rounded-lg border border-slate-700 bg-black"
             />
 

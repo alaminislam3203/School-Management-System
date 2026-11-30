@@ -477,6 +477,13 @@ export default function QuestionStudio({
     <div className="min-h-screen bg-[#f3f4f6] -m-4 sm:-m-6 pb-20 animate-fadeIn font-sans relative">
       {/* Print Specific CSS */}
       <style jsx global>{`
+        .no-scrollbar::-webkit-scrollbar {
+          display: none !important;
+        }
+        .no-scrollbar {
+          -ms-overflow-style: none !important;
+          scrollbar-width: none !important;
+        }
         @media print {
           body > *,
           header,
@@ -1029,7 +1036,7 @@ export default function QuestionStudio({
         {/* ═══════════════════════════════════════════════════════════
             RIGHT: FULL CONTROL SIDEBAR (EXACT MATCH TO SCREENSHOTS 2-6)
         ═══════════════════════════════════════════════════════════ */}
-        <div className="w-full xl:w-[320px] shrink-0 bg-white rounded-md border border-slate-200/90 shadow-sm p-4 space-y-4 text-slate-800 font-sans no-print text-[13px]">
+        <div className="w-full xl:w-[320px] shrink-0 bg-white rounded-md border border-slate-200/90 shadow-sm p-4 space-y-4 text-slate-800 font-sans no-print text-[13px] xl:sticky xl:top-4 xl:max-h-[calc(100vh-2rem)] overflow-y-auto no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           {/* Header Buttons: সেটিংস & ডাউনলোড */}
           <div className="space-y-2">
             <div className="flex items-center justify-center gap-2 py-1 text-slate-700 font-bold">

@@ -1038,38 +1038,116 @@ export default function QuestionStudio({
                 </div>
               )}
 
-              {/* ─── ATTACHMENT: OMR SHEET (SCREENSHOT 2) ─── */}
-              {showOmr && (
-                <div className="mt-8 pt-4 border-t-2 border-slate-800 break-inside-avoid">
-                  <div className="text-center font-bold text-xs text-slate-900 mb-3 font-sans">
-                    সংযুক্ত OMR উত্তরপত্র ({toBnNum(omrQuestionCount)}টি প্রশ্ন)
-                  </div>
-                  <div
-                    className="grid gap-x-4 gap-y-2 text-xs font-sans"
-                    style={{
-                      gridTemplateColumns: `repeat(${omrColumns}, minmax(0, 1fr))`,
-                    }}
-                  >
-                    {Array.from({ length: omrQuestionCount }).map((_, i) => (
-                      <div key={i} className="flex items-center gap-1.5 justify-center">
-                        <span className="w-5 text-right font-bold text-[11px] shrink-0">
-                          {toBnNum(i + 1)}
-                        </span>
-                        <div className="flex items-center gap-1">
-                          {OPTION_LETTERS.map((letter, lIdx) => (
-                            <span
-                              key={lIdx}
-                              className="w-4 h-4 rounded-full border border-slate-800 text-[9px] flex items-center justify-center font-bold"
-                            >
-                              {letter}
-                            </span>
-                          ))}
+              {/* ─── ATTACHMENT: OMR SHEET (EXACT SCANNER-READY REPLICA) ─── */}
+              {showOmr && (() => {
+                const perCol = Math.ceil(omrQuestionCount / omrColumns);
+                const columns = Array.from({ length: omrColumns }).map((_, c) => {
+                  const start = c * perCol + 1;
+                  const end = Math.min(omrQuestionCount, (c + 1) * perCol);
+                  const qList: number[] = [];
+                  for (let q = start; q <= end; q++) {
+                    qList.push(q);
+                  }
+                  return qList;
+                });
+
+                return (
+                  <div className="mt-8 break-inside-avoid">
+                    {/* Top Divider with Italic Title */}
+                    <div className="relative flex items-center justify-center my-5">
+                      <div className="border-t border-slate-300 w-full absolute"></div>
+                      <span className="bg-white px-5 text-sm font-serif italic text-slate-500 relative z-10 tracking-wide">
+                        OMR Area
+                      </span>
+                    </div>
+
+                    {/* Student Info Inputs: নাম & রোল */}
+                    <div className="flex items-center justify-between text-xs text-slate-800 font-sans mb-3 px-1">
+                      <div className="flex items-center gap-2 flex-1 max-w-[65%]">
+                        <span className="font-bold shrink-0">নাম:</span>
+                        <span className="border-b border-dashed border-slate-400 flex-1 h-3.5"></span>
+                      </div>
+                      <div className="flex items-center gap-2 w-[30%]">
+                        <span className="font-bold shrink-0">রোল :</span>
+                        <span className="border-b border-dashed border-slate-400 flex-1 h-3.5"></span>
+                      </div>
+                    </div>
+
+                    {/* Outer Scannable OMR Box */}
+                    <div className="border-2 border-slate-900 rounded-none p-3 bg-white">
+                      {/* Top Timing / Calibration Row */}
+                      <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-dashed border-slate-400">
+                        {/* Left calibration mark */}
+                        <div className="w-3.5 h-3.5 bg-black shrink-0"></div>
+
+                        {/* Mid-left calibration squares (5 blocks) */}
+                        <div className="flex items-center gap-2">
+                          <div className="w-3.5 h-3.5 bg-black"></div>
+                          <div className="w-3.5 h-3.5 bg-black"></div>
+                          <div className="w-3.5 h-3.5 bg-black"></div>
+                          <div className="w-3.5 h-3.5 bg-black"></div>
+                          <div className="w-3.5 h-3.5 bg-black"></div>
+                        </div>
+
+                        {/* Spacer */}
+                        <div className="flex-1"></div>
+
+                        {/* Right calibration squares (2 blocks) */}
+                        <div className="flex items-center gap-2 shrink-0">
+                          <div className="w-3.5 h-3.5 bg-black"></div>
+                          <div className="w-3.5 h-3.5 bg-black"></div>
                         </div>
                       </div>
-                    ))}
+
+                      {/* Question Columns with Vertical Flow */}
+                      <div
+                        className="grid gap-x-6 gap-y-2 text-xs font-sans"
+                        style={{
+                          gridTemplateColumns: `repeat(${omrColumns}, minmax(0, 1fr))`,
+                        }}
+                      >
+                        {columns.map((colQuestions, cIdx) => (
+                          <div key={cIdx} className="space-y-1.5">
+                            {colQuestions.map((qNum) => (
+                              <div
+                                key={qNum}
+                                className="flex items-center justify-between gap-1"
+                              >
+                                <span className="w-5 text-right font-bold text-xs shrink-0 font-bangla text-slate-900">
+                                  {toBnNum(qNum)}
+                                </span>
+                                <div className="flex items-center gap-1.5">
+                                  {OPTION_LETTERS.map((letter, lIdx) => (
+                                    <span
+                                      key={lIdx}
+                                      className="w-5 h-5 rounded-full border border-slate-800 text-[10px] flex items-center justify-center font-serif text-slate-900 font-medium"
+                                    >
+                                      {letter}
+                                    </span>
+                                  ))}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Bottom Verification / Code */}
+                    <div className="mt-3 text-center space-y-0.5">
+                      <div className="flex items-center justify-center gap-1.5 text-xs text-slate-600 italic">
+                        <span className="w-3.5 h-3.5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[9px] not-italic font-bold">
+                          ✓
+                        </span>
+                        <span>This OMR is scanable</span>
+                      </div>
+                      <div className="text-xs text-slate-600 italic font-sans">
+                        OMR Code : <span className="font-bold text-slate-900 not-italic">14120</span>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              )}
+                );
+              })()}
 
               {/* ─── FOOTER BRANDING BANNER ─── */}
               {showFooterBranding && (

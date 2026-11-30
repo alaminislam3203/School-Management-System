@@ -323,10 +323,14 @@ export default function SmartboardPage() {
           const parsed = JSON.parse(saved);
           setCurrentStudioPaper(parsed);
 
-          if (parsed && Array.isArray(parsed.questions) && parsed.questions.length > 0) {
-            if (loadParam === "current" || !paper || paper === parsed.title) {
-              setPaperTitle(parsed.title || "মডেল টেস্ট");
-              if (parsed.author) setAuthorBrand(parsed.author);
+          if (
+            (loadParam === "current" || (paper && paper === parsed.title)) &&
+            parsed &&
+            Array.isArray(parsed.questions) &&
+            parsed.questions.length > 0
+          ) {
+            setPaperTitle(parsed.title || "মডেল টেস্ট");
+            if (parsed.author) setAuthorBrand(parsed.author);
 
               const loadedSlides: SlideItem[] = parsed.questions.map((q: any, i: number) => ({
                 id: "slide-" + (q.id || i + 1),
@@ -905,18 +909,42 @@ export default function SmartboardPage() {
       <header className="h-11 bg-[#0B1E38] text-white px-4 flex items-center justify-between border-b border-slate-700 shrink-0 z-30">
         <div className="flex items-center gap-3">
           <span className="text-xs sm:text-sm font-semibold tracking-wide text-slate-100">
-            Interective Smart Board (Beta v1.0.5)
+            Interactive Smart Board
           </span>
         </div>
 
-        {/* Load Question Paper Button */}
-        <button
-          onClick={() => setShowLoadModal(true)}
-          className="px-3 py-1 rounded bg-white/10 hover:bg-white/20 text-white text-xs font-bangla border border-white/20 transition-all flex items-center gap-1.5 shadow-2xs"
-        >
-          <FaFileLines className="w-3 h-3 text-blue-300" />
-          <span>প্রশ্নপত্র লোড</span>
-        </button>
+        <div className="flex items-center gap-2">
+          {/* New Clean Board Button */}
+          <button
+            onClick={() => {
+              setSlides([{ id: "blank-" + Date.now(), type: "blank" }]);
+              setCurrentSlideIdx(0);
+              setPaperTitle("স্মার্টবোর্ড");
+              setUndoStack([]);
+              setRedoStack([]);
+              const canvas = canvasRef.current;
+              if (canvas) {
+                const ctx = canvas.getContext("2d");
+                if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+              }
+              toast.success("নতুন খালি বোর্ড প্রস্তুত করা হয়েছে");
+            }}
+            className="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white text-xs font-bangla border border-white/20 transition-all flex items-center gap-1.5 shadow-2xs"
+            title="সব ক্লিয়ার করে নতুন বোর্ড খুলুন"
+          >
+            <FaPlus className="w-3 h-3 text-emerald-400" />
+            <span>নতুন বোর্ড</span>
+          </button>
+
+          {/* Load Question Paper Button */}
+          <button
+            onClick={() => setShowLoadModal(true)}
+            className="px-3 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bangla font-semibold transition-all flex items-center gap-1.5 shadow-2xs"
+          >
+            <FaFileLines className="w-3 h-3 text-white" />
+            <span>প্রশ্নপত্র লোড</span>
+          </button>
+        </div>
       </header>
 
       {/* ─── 2. MAIN WORKSPACE (SIDEBAR + BOARD STAGE) ─── */}
@@ -1178,14 +1206,7 @@ export default function SmartboardPage() {
                   </div>
                 </div>
               </div>
-            ) : (
-              /* Blank Canvas Slide */
-              <div className="text-center opacity-20 pointer-events-none">
-                <span className="text-3xl font-black font-bangla">
-                  বোর্ডে কিছু লিখুন বা আঁকুন
-                </span>
-              </div>
-            )}
+            ) : null}
           </div>
 
           {/* ─── TRANSPARENT HTML5 DRAWING CANVAS OVERLAY ─── */}
@@ -1198,13 +1219,12 @@ export default function SmartboardPage() {
             onTouchStart={startDrawing}
             onTouchMove={drawMove}
             onTouchEnd={endDrawing}
-            className={`absolute inset-0 z-10 touch-none ${
+            className={`absolute inset-0 w-full h-full z-10 touch-none ${
               activeTool === "pointer"
                 ? "cursor-default pointer-events-none"
-                : activeTool === "eraser"
-                ? "cursor-crosshair pointer-events-auto"
                 : "cursor-crosshair pointer-events-auto"
             }`}
+            style={{ width: "100%", height: "100%", display: "block" }}
           />
 
           {/* ─── RIGHT FLOATING TOOLBARS (SCREENSHOT 1 & 4) ─── */}
@@ -1331,8 +1351,8 @@ export default function SmartboardPage() {
           </button>
 
           {/* Slide Count */}
-          <div className="px-2 text-xs font-bold text-slate-800 font-sans tracking-wide">
-            {currentSlideIdx + 1} / {slides.length}
+          <div className="px-2 text-xs font-bold text-slate-800 font-bangla tracking-wide">
+            {toBnNum(currentSlideIdx + 1)} / {toBnNum(slides.length)}
           </div>
 
           {/* Next Slide */}

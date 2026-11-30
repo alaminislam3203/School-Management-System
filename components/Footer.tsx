@@ -185,8 +185,9 @@ export default function Footer() {
                   href="/courses"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                 >
-                  <span className="font-bold text-[#0d6efd] group-hover:text-[#C8102E]">অনলাইন ও অফলাইন কোর্সসমূহ</span>
-                  <span className="text-[10px] font-bold bg-red-100 text-[#C8102E] px-1.5 py-0.2 rounded">নতুন</span>
+                  <span className="font-bold text-[#0d6efd] group-hover:text-[#C8102E]">
+                    অনলাইন ও অফলাইন কোর্সসমূহ
+                  </span>
                 </Link>
               </li>
               <li>

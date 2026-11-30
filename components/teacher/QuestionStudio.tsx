@@ -21,8 +21,45 @@ import {
   FaArrowLeft,
   FaXmark,
   FaChevronDown,
+  FaDroplet,
+  FaRotate,
+  FaImage,
+  FaFont,
+  FaBold,
+  FaItalic,
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
+
+// Branding Color Palette (Matching Header/Footer Settings Screenshots)
+const BRANDING_PALETTE_ROWS = [
+  // Dark Row
+  ["#1e3a8a", "#065f46", "#7f1d1d", "#581c87", "#164e63", "#78350f", "#0f172a"],
+  // Light / Pastel Row
+  ["#e0f2fe", "#ecfccb", "#ffe4e6", "#f3e8ff", "#cffafe", "#fef9c3", "#f3f4f6"],
+];
+const BRANDING_THEME_BARS = ["#065f46", "#000000"];
+
+const WATERMARK_QUICK_CHIPS = [
+  "ব্যবহারকারীর নাম",
+  "প্রশ্নের শিরোনাম",
+  "আজকের তারিখ",
+  "PRACTICE SET",
+  "SUPER SUGGESTION",
+  "SECRET",
+  "CONFIDENTIAL",
+  "DO NOT COPY",
+];
+
+const isLightColor = (hex: string) => {
+  if (!hex || !hex.startsWith("#")) return false;
+  const c = hex.substring(1);
+  const rgb = parseInt(c.length === 3 ? c.split("").map(x => x+x).join("") : c, 16);
+  const r = (rgb >> 16) & 0xff;
+  const g = (rgb >> 8) & 0xff;
+  const b = (rgb >> 0) & 0xff;
+  const luma = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return luma > 180;
+};
 
 export interface QuestionItem {
   id: number;
@@ -227,10 +264,56 @@ export default function QuestionStudio({
 
   // SECTION 5: ব্র্যান্ডিং
   const [showLogo, setShowLogo] = useState<boolean>(false);
+  const [isLogoModalOpen, setIsLogoModalOpen] = useState<boolean>(false);
+  const [logoPositionType, setLogoPositionType] = useState<"simple" | "drag">("drag");
+  const [logoSize, setLogoSize] = useState<number>(48);
+  const [logoOpacity, setLogoOpacity] = useState<number>(100);
+  const [logoX, setLogoX] = useState<number>(10);
+  const [logoY, setLogoY] = useState<number>(50);
+
   const [showHeaderBranding, setShowHeaderBranding] = useState<boolean>(false);
+  const [isHeaderModalOpen, setIsHeaderModalOpen] = useState<boolean>(false);
+  const [headerText, setHeaderText] = useState<string>("বুস্টার সাজেশন প্যাক");
+  const [headerColor, setHeaderColor] = useState<string>("#065f46");
+  const [headerBannerFontSize, setHeaderBannerFontSize] = useState<number>(20);
+  const [headerHeight, setHeaderHeight] = useState<number>(40);
+  const [headerAlign, setHeaderAlign] = useState<"left" | "center" | "right">("center");
+  const [headerFont, setHeaderFont] = useState<string>("একুশ");
+  const [headerBold, setHeaderBold] = useState<boolean>(true);
+  const [headerItalic, setHeaderItalic] = useState<boolean>(false);
+  const [headerUrl, setHeaderUrl] = useState<string>("");
+
   const [showFooterBranding, setShowFooterBranding] = useState<boolean>(false);
+  const [isFooterModalOpen, setIsFooterModalOpen] = useState<boolean>(false);
+  const [footerText, setFooterText] = useState<string>("সফলতার ৩টি ধাপ। অনুশীলন! অনুশীলন! অনুশীলন!");
+  const [footerColor, setFooterColor] = useState<string>("#065f46");
+  const [footerFontSize, setFooterFontSize] = useState<number>(16);
+  const [footerHeight, setFooterHeight] = useState<number>(30);
+  const [footerAlign, setFooterAlign] = useState<"left" | "center" | "right">("center");
+  const [footerFont, setFooterFont] = useState<string>("একুশ");
+  const [footerBold, setFooterBold] = useState<boolean>(true);
+  const [footerItalic, setFooterItalic] = useState<boolean>(false);
+  const [footerUrl, setFooterUrl] = useState<string>("");
+
   const [showWatermark, setShowWatermark] = useState<boolean>(false);
+  const [isWatermarkModalOpen, setIsWatermarkModalOpen] = useState<boolean>(false);
+  const [watermarkTextEnabled, setWatermarkTextEnabled] = useState<boolean>(true);
+  const [watermarkText, setWatermarkText] = useState<string>("CONFIDENTIAL");
+  const [watermarkFont, setWatermarkFont] = useState<string>("একুশ");
+  const [watermarkFontSize, setWatermarkFontSize] = useState<number>(40);
+  const [watermarkOpacity, setWatermarkOpacity] = useState<number>(20);
+  const [watermarkImageEnabled, setWatermarkImageEnabled] = useState<boolean>(false);
+  const [watermarkRotation, setWatermarkRotation] = useState<number>(-45);
+
   const [showAddress, setShowAddress] = useState<boolean>(false);
+  const [showAddressSpecific, setShowAddressSpecific] = useState<boolean>(true);
+  const [showAddressUpazila, setShowAddressUpazila] = useState<boolean>(true);
+  const [showAddressZilla, setShowAddressZilla] = useState<boolean>(true);
+  const [showAddressBivag, setShowAddressBivag] = useState<boolean>(false);
+  const [addressSpecificText, setAddressSpecificText] = useState<string>("মিরপুর-১০");
+  const [addressUpazilaText, setAddressUpazilaText] = useState<string>("মিরপুর");
+  const [addressZillaText, setAddressZillaText] = useState<string>("ঢাকা");
+  const [addressBivagText, setAddressBivagText] = useState<string>("ঢাকা বিভাগ");
 
   // Add Question Modal State
   const [isAddModalOpen, setIsAddModalOpen] = useState<boolean>(false);
@@ -487,10 +570,29 @@ export default function QuestionStudio({
             >
               {/* Watermark (if enabled) */}
               {showWatermark && (
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-5 z-0 select-none">
-                  <span className="text-7xl font-black text-slate-900 -rotate-45 tracking-widest uppercase">
-                    {institutionName || "শিক্ষা নোভা"}
-                  </span>
+                <div
+                  className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden"
+                  style={{ opacity: watermarkOpacity / 100 }}
+                >
+                  {watermarkTextEnabled && watermarkText && (
+                    <span
+                      className="font-black text-slate-900 tracking-widest uppercase transition-all whitespace-nowrap"
+                      style={{
+                        fontSize: `${watermarkFontSize}px`,
+                        transform: `rotate(${watermarkRotation}deg)`,
+                      }}
+                    >
+                      {watermarkText}
+                    </span>
+                  )}
+                  {watermarkImageEnabled && (
+                    <img
+                      src="/icon.png"
+                      alt="Watermark Logo"
+                      className="w-48 h-48 object-contain transition-all"
+                      style={{ transform: `rotate(${watermarkRotation}deg)` }}
+                    />
+                  )}
                 </div>
               )}
 
@@ -506,19 +608,47 @@ export default function QuestionStudio({
                 </div>
               )}
 
-              {/* School Logo & Top Branding Header (if enabled) */}
-              {(showLogo || showHeaderBranding) && (
-                <div className="flex items-center justify-between pb-3 border-b border-slate-300 mb-3">
-                  {showLogo && (
-                    <img
-                      src="/icon.png"
-                      alt="Logo"
-                      className="w-12 h-12 object-contain"
-                    />
-                  )}
-                  <div className="text-right text-[11px] text-slate-500 font-sans">
-                    পরীক্ষা ব্যবস্থাপনা সিস্টেম • শিক্ষা নোভা
-                  </div>
+              {/* Top Header Banner (if enabled) */}
+              {showHeaderBranding && (
+                <div
+                  className="w-full mb-3 rounded-xs flex items-center transition-all overflow-hidden"
+                  style={{
+                    backgroundColor: headerColor,
+                    color: isLightColor(headerColor) ? "#1e293b" : "#ffffff",
+                    height: `${headerHeight}px`,
+                    justifyContent:
+                      headerAlign === "left"
+                        ? "flex-start"
+                        : headerAlign === "right"
+                        ? "flex-end"
+                        : "center",
+                    paddingLeft: "16px",
+                    paddingRight: "16px",
+                    fontSize: `${headerBannerFontSize}px`,
+                    fontWeight: headerBold ? "bold" : "normal",
+                    fontStyle: headerItalic ? "italic" : "normal",
+                  }}
+                >
+                  <span>{headerText}</span>
+                </div>
+              )}
+
+              {/* Logo (if enabled) */}
+              {showLogo && (
+                <div
+                  className="absolute z-20 pointer-events-none transition-all"
+                  style={{
+                    left: logoPositionType === "drag" ? `${logoX}%` : "24px",
+                    top: logoPositionType === "drag" ? `${logoY}%` : "24px",
+                    width: `${logoSize}px`,
+                    opacity: logoOpacity / 100,
+                  }}
+                >
+                  <img
+                    src="/icon.png"
+                    alt="Logo"
+                    className="w-full h-auto object-contain"
+                  />
                 </div>
               )}
 
@@ -599,7 +729,14 @@ export default function QuestionStudio({
                       contentEditable={isEditMode}
                       suppressContentEditableWarning
                     >
-                      ঢাকা, বাংলাদেশ
+                      {[
+                        showAddressSpecific && (addressSpecificText || "মিরপুর-১০"),
+                        showAddressUpazila && (addressUpazilaText || "মিরপুর"),
+                        showAddressZilla && (addressZillaText || "ঢাকা"),
+                        showAddressBivag && (addressBivagText || "ঢাকা বিভাগ"),
+                      ]
+                        .filter(Boolean)
+                        .join(", ") || "ঢাকা, বাংলাদেশ"}
                     </p>
                   )}
 
@@ -861,15 +998,28 @@ export default function QuestionStudio({
                 </div>
               )}
 
-              {/* ─── FOOTER SIGNATURES ─── */}
+              {/* ─── FOOTER BRANDING BANNER ─── */}
               {showFooterBranding && (
-                <div className="mt-10 pt-6 flex items-center justify-between text-xs text-slate-700 font-sans break-inside-avoid">
-                  <div className="text-center border-t border-slate-800 pt-1 px-4">
-                    পরীক্ষকের স্বাক্ষর
-                  </div>
-                  <div className="text-center border-t border-slate-800 pt-1 px-4">
-                    প্রধান শিক্ষকের স্বাক্ষর
-                  </div>
+                <div
+                  className="w-full mt-6 rounded-xs flex items-center transition-all overflow-hidden break-inside-avoid"
+                  style={{
+                    backgroundColor: footerColor,
+                    color: isLightColor(footerColor) ? "#1e293b" : "#ffffff",
+                    height: `${footerHeight}px`,
+                    justifyContent:
+                      footerAlign === "left"
+                        ? "flex-start"
+                        : footerAlign === "right"
+                        ? "flex-end"
+                        : "center",
+                    paddingLeft: "16px",
+                    paddingRight: "16px",
+                    fontSize: `${footerFontSize}px`,
+                    fontWeight: footerBold ? "bold" : "normal",
+                    fontStyle: footerItalic ? "italic" : "normal",
+                  }}
+                >
+                  <span>{footerText}</span>
                 </div>
               )}
             </div>
@@ -1046,10 +1196,33 @@ export default function QuestionStudio({
           <div className="border-t-2 border-[#008f5d] pt-3 space-y-3">
             <h3 className="font-bold text-slate-900 text-sm">ডকুমেন্ট কাস্টমাইজেশন</h3>
 
-            {/* এডিটিং মোড */}
-            <div className="flex items-center justify-between">
-              <span className="text-slate-700 font-medium">এডিটিং মোড</span>
-              <ToggleSwitch checked={isEditMode} onChange={setIsEditMode} />
+            {/* এডিটিং মোড (Screenshots: media_1796019730214_211223e8.png, media_1796019750457_a9ef5714.png) */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-slate-700 font-medium">এডিটিং মোড</span>
+                <ToggleSwitch checked={isEditMode} onChange={setIsEditMode} />
+              </div>
+
+              {isEditMode && (
+                <div className="bg-[#fefce8] border border-[#fde047] rounded-md p-3 text-xs font-sans space-y-2 text-[#854d0e] animate-fadeIn">
+                  <div className="flex items-center gap-1.5 font-bold text-[#a16207]">
+                    <span className="w-4 h-4 rounded-full bg-[#ca8a04] text-white flex items-center justify-center text-[10px] shrink-0 font-black">
+                      ✓
+                    </span>
+                    <span className="text-[13px]">এডিটিং মোড চালু রয়েছে</span>
+                  </div>
+                  <p className="text-[11px] text-[#713f12] leading-tight pl-5">
+                    যেকোনো লেখায় ক্লিক করে সহজেই সম্পাদনা করতে পারবেন।
+                  </p>
+                  <div className="flex items-center gap-1.5 font-bold text-[#b45309] pt-1">
+                    <span className="text-sm shrink-0">⚠️</span>
+                    <span className="text-[13px]">সতর্কতা!</span>
+                  </div>
+                  <p className="text-[11px] text-[#713f12] leading-tight pl-5">
+                    এডিট স্থায়ী নয়, সম্পাদনার পর অবশ্যই ডাউনলোড করে সংরক্ষণ করুন।
+                  </p>
+                </div>
+              )}
             </div>
 
             {/* টেক্সট এলাইনমেন্ট */}
@@ -1336,46 +1509,164 @@ export default function QuestionStudio({
           <div className="border-t-2 border-[#008f5d] pt-3 space-y-2.5">
             <h3 className="font-bold text-slate-900 text-sm">ব্র্যান্ডিং</h3>
 
-            {/* লোগো */}
+            {/* লোগো (Screenshot: media_1796019436892_8733c556.png) */}
             <div className="flex items-center justify-between text-xs">
-              <span className="text-slate-700 font-medium">লোগো</span>
+              <span
+                onClick={() => setIsLogoModalOpen(true)}
+                className="text-slate-700 font-medium cursor-pointer hover:text-emerald-700 transition-colors"
+                title="লোগো সেটিংস খুলুন"
+              >
+                লোগো
+              </span>
               <div className="flex items-center gap-2">
-                <ToggleSwitch checked={showLogo} onChange={setShowLogo} />
-                <FaSliders className="w-3.5 h-3.5 text-slate-600 cursor-pointer" />
+                <ToggleSwitch
+                  checked={showLogo}
+                  onChange={(val) => {
+                    setShowLogo(val);
+                    if (val) setIsLogoModalOpen(true);
+                  }}
+                />
+                <button
+                  type="button"
+                  onClick={() => setIsLogoModalOpen(true)}
+                  className="p-1 hover:bg-slate-100 rounded text-slate-600 cursor-pointer"
+                  title="লোগো সেটিংস"
+                >
+                  <FaSliders className="w-3.5 h-3.5 text-slate-600" />
+                </button>
               </div>
             </div>
 
-            {/* হেডার */}
+            {/* হেডার (Screenshot: media_1796019391599_b304c2a7.png) */}
             <div className="flex items-center justify-between text-xs">
-              <span className="text-slate-700 font-medium">হেডার</span>
+              <span
+                onClick={() => setIsHeaderModalOpen(true)}
+                className="text-slate-700 font-medium cursor-pointer hover:text-emerald-700 transition-colors"
+                title="হেডার সেটিংস খুলুন"
+              >
+                হেডার
+              </span>
               <div className="flex items-center gap-2">
-                <ToggleSwitch checked={showHeaderBranding} onChange={setShowHeaderBranding} />
-                <FaSliders className="w-3.5 h-3.5 text-slate-600 cursor-pointer" />
+                <ToggleSwitch
+                  checked={showHeaderBranding}
+                  onChange={(val) => {
+                    setShowHeaderBranding(val);
+                    if (val) setIsHeaderModalOpen(true);
+                  }}
+                />
+                <button
+                  type="button"
+                  onClick={() => setIsHeaderModalOpen(true)}
+                  className="p-1 hover:bg-slate-100 rounded text-slate-600 cursor-pointer"
+                  title="হেডার সেটিংস"
+                >
+                  <FaSliders className="w-3.5 h-3.5 text-slate-600" />
+                </button>
               </div>
             </div>
 
-            {/* ফুটার */}
+            {/* ফুটার (Screenshot: media_1796019341914_46c64aee.png) */}
             <div className="flex items-center justify-between text-xs">
-              <span className="text-slate-700 font-medium">ফুটার</span>
+              <span
+                onClick={() => setIsFooterModalOpen(true)}
+                className="text-slate-700 font-medium cursor-pointer hover:text-emerald-700 transition-colors"
+                title="ফুটার সেটিংস খুলুন"
+              >
+                ফুটার
+              </span>
               <div className="flex items-center gap-2">
-                <ToggleSwitch checked={showFooterBranding} onChange={setShowFooterBranding} />
-                <FaSliders className="w-3.5 h-3.5 text-slate-600 cursor-pointer" />
+                <ToggleSwitch
+                  checked={showFooterBranding}
+                  onChange={(val) => {
+                    setShowFooterBranding(val);
+                    if (val) setIsFooterModalOpen(true);
+                  }}
+                />
+                <button
+                  type="button"
+                  onClick={() => setIsFooterModalOpen(true)}
+                  className="p-1 hover:bg-slate-100 rounded text-slate-600 cursor-pointer"
+                  title="ফুটার সেটিংস"
+                >
+                  <FaSliders className="w-3.5 h-3.5 text-slate-600" />
+                </button>
               </div>
             </div>
 
-            {/* জলছাপ */}
+            {/* জলছাপ (Screenshots: media_1796019224186_8f7a178d.png, media_1796019247181_947da04e.png, media_1796019263310_164db51a.png) */}
             <div className="flex items-center justify-between text-xs">
-              <span className="text-slate-700 font-medium">জলছাপ</span>
+              <span
+                onClick={() => setIsWatermarkModalOpen(true)}
+                className="text-slate-700 font-medium cursor-pointer hover:text-emerald-700 transition-colors"
+                title="জলছাপ সেটিংস খুলুন"
+              >
+                জলছাপ
+              </span>
               <div className="flex items-center gap-2">
-                <ToggleSwitch checked={showWatermark} onChange={setShowWatermark} />
-                <FaSliders className="w-3.5 h-3.5 text-slate-600 cursor-pointer" />
+                <ToggleSwitch
+                  checked={showWatermark}
+                  onChange={(val) => {
+                    setShowWatermark(val);
+                    if (val) setIsWatermarkModalOpen(true);
+                  }}
+                />
+                <button
+                  type="button"
+                  onClick={() => setIsWatermarkModalOpen(true)}
+                  className="p-1 hover:bg-slate-100 rounded text-slate-600 cursor-pointer"
+                  title="জলছাপ সেটিংস"
+                >
+                  <FaSliders className="w-3.5 h-3.5 text-slate-600" />
+                </button>
               </div>
             </div>
 
-            {/* ঠিকানা */}
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-slate-700 font-medium">ঠিকানা</span>
-              <ToggleSwitch checked={showAddress} onChange={setShowAddress} />
+            {/* ঠিকানা (Screenshots: media_1796019147969_296f89e1.png, media_1796019150885_c04e9149.png) */}
+            <div className="space-y-2 pt-1">
+              <div className="flex items-center justify-between p-2.5 bg-slate-50 border border-slate-200/80 rounded-md">
+                <span className="text-slate-800 font-medium text-xs">ঠিকানা</span>
+                <ToggleSwitch checked={showAddress} onChange={setShowAddress} />
+              </div>
+
+              {showAddress && (
+                <div className="p-2.5 rounded-lg border border-dashed border-slate-300 bg-white space-y-2.5 animate-fadeIn">
+                  {/* স্পেসিফিক ঠিকানা */}
+                  <div className="flex items-center justify-between p-2 bg-slate-50/80 rounded-md">
+                    <span className="text-xs font-medium text-slate-800">স্পেসিফিক ঠিকানা</span>
+                    <BlueToggleSwitch
+                      checked={showAddressSpecific}
+                      onChange={setShowAddressSpecific}
+                    />
+                  </div>
+
+                  {/* উপজেলা */}
+                  <div className="flex items-center justify-between p-2 bg-slate-50/80 rounded-md">
+                    <span className="text-xs font-medium text-slate-800">উপজেলা</span>
+                    <BlueToggleSwitch
+                      checked={showAddressUpazila}
+                      onChange={setShowAddressUpazila}
+                    />
+                  </div>
+
+                  {/* জেলা */}
+                  <div className="flex items-center justify-between p-2 bg-slate-50/80 rounded-md">
+                    <span className="text-xs font-medium text-slate-800">জেলা</span>
+                    <BlueToggleSwitch
+                      checked={showAddressZilla}
+                      onChange={setShowAddressZilla}
+                    />
+                  </div>
+
+                  {/* বিভাগ */}
+                  <div className="flex items-center justify-between p-2 bg-slate-50/80 rounded-md">
+                    <span className="text-xs font-medium text-slate-800">বিভাগ</span>
+                    <BlueToggleSwitch
+                      checked={showAddressBivag}
+                      onChange={setShowAddressBivag}
+                    />
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -1805,6 +2096,816 @@ export default function QuestionStudio({
                   </p>
                 </div>
               )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ─────────────────────────────────────────────────────────────
+          MODAL 4: LOGO SETTINGS MODAL (SCREENSHOT: media_1796019436892_8733c556.png)
+      ───────────────────────────────────────────────────────────── */}
+      {isLogoModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
+          <div className="bg-white rounded-xl max-w-sm sm:max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 animate-scaleUp">
+            {/* Header: Dark Slate Navy with Close X button */}
+            <div className="bg-[#2f3c4c] px-5 py-3.5 flex items-center justify-between select-none">
+              <h3 className="text-white font-bold text-sm sm:text-base">
+                Logo Settings
+              </h3>
+              <button
+                type="button"
+                onClick={() => setIsLogoModalOpen(false)}
+                className="w-7 h-7 rounded-sm bg-white hover:bg-slate-100 text-slate-800 flex items-center justify-center font-bold text-xs transition-colors cursor-pointer"
+                title="বন্ধ করুন"
+              >
+                <FaXmark className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="p-5 font-sans space-y-4 text-xs">
+              {/* পজিশন টাইপ */}
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold text-slate-800">
+                  পজিশন টাইপ
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setLogoPositionType("simple")}
+                    className={`py-2 rounded-md font-bold transition-all cursor-pointer text-xs ${
+                      logoPositionType === "simple"
+                        ? "bg-[#008f5d] text-white shadow-xs"
+                        : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                    }`}
+                  >
+                    সহজ
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLogoPositionType("drag")}
+                    className={`py-2 rounded-md font-bold transition-all cursor-pointer text-xs ${
+                      logoPositionType === "drag"
+                        ? "bg-[#008f5d] text-white shadow-xs"
+                        : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                    }`}
+                  >
+                    Drag Mode
+                  </button>
+                </div>
+              </div>
+
+              {/* সাইজ Slider */}
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <label className="text-xs font-semibold text-slate-800">
+                    সাইজ
+                  </label>
+                  <span className="text-slate-600 font-bold">{logoSize}px</span>
+                </div>
+                <input
+                  type="range"
+                  min={20}
+                  max={120}
+                  value={logoSize}
+                  onChange={(e) => setLogoSize(Number(e.target.value))}
+                  className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#2563eb]"
+                />
+              </div>
+
+              {/* স্বচ্ছতা Slider */}
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <label className="text-xs font-semibold text-slate-800">
+                    স্বচ্ছতা
+                  </label>
+                  <span className="text-slate-600 font-bold">{logoOpacity}%</span>
+                </div>
+                <input
+                  type="range"
+                  min={10}
+                  max={100}
+                  value={logoOpacity}
+                  onChange={(e) => setLogoOpacity(Number(e.target.value))}
+                  className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#2563eb]"
+                />
+              </div>
+
+              {/* নিচের LOGO বাটনটি ড্র্যাগ করুন */}
+              <div className="space-y-1.5 pt-1">
+                <label className="text-xs font-semibold text-slate-800">
+                  নিচের LOGO বাটনটি ড্র্যাগ করুন
+                </label>
+                <div
+                  onMouseDown={(e) => {
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    const updatePos = (clientX: number, clientY: number) => {
+                      const x = Math.max(0, Math.min(85, Math.round(((clientX - rect.left) / rect.width) * 100)));
+                      const y = Math.max(0, Math.min(80, Math.round(((clientY - rect.top) / rect.height) * 100)));
+                      setLogoX(x);
+                      setLogoY(y);
+                    };
+                    updatePos(e.clientX, e.clientY);
+                    const handleMove = (ev: MouseEvent) => updatePos(ev.clientX, ev.clientY);
+                    const handleUp = () => {
+                      window.removeEventListener("mousemove", handleMove);
+                      window.removeEventListener("mouseup", handleUp);
+                    };
+                    window.addEventListener("mousemove", handleMove);
+                    window.addEventListener("mouseup", handleUp);
+                  }}
+                  className="h-36 rounded-md border border-slate-200 bg-[#f8fafc] relative overflow-hidden select-none cursor-crosshair shadow-inner"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(to right, #e2e8f0 1px, transparent 1px), linear-gradient(to bottom, #e2e8f0 1px, transparent 1px)",
+                    backgroundSize: "16px 16px",
+                  }}
+                >
+                  <div
+                    className="absolute px-3 py-1 bg-[#008f5d] hover:bg-[#007a4f] text-white text-[11px] font-bold rounded-sm shadow-sm cursor-grab active:cursor-grabbing select-none transition-all flex items-center justify-center"
+                    style={{
+                      left: `${logoX}%`,
+                      top: `${logoY}%`,
+                    }}
+                  >
+                    LOGO
+                  </div>
+                </div>
+                <div className="text-[11px] text-slate-500 font-sans">
+                  X: {logoX}% | Y: {logoY}%
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ─────────────────────────────────────────────────────────────
+          MODAL 5: HEADER SETTINGS MODAL (SCREENSHOT: media_1796019391599_b304c2a7.png)
+      ───────────────────────────────────────────────────────────── */}
+      {isHeaderModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
+          <div className="bg-white rounded-xl max-w-sm sm:max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 animate-scaleUp">
+            {/* Header: Dark Slate Navy with Close X button */}
+            <div className="bg-[#2f3c4c] px-5 py-3.5 flex items-center justify-between select-none">
+              <h3 className="text-white font-bold text-sm sm:text-base">
+                Header Settings
+              </h3>
+              <button
+                type="button"
+                onClick={() => setIsHeaderModalOpen(false)}
+                className="w-7 h-7 rounded-sm bg-white hover:bg-slate-100 text-slate-800 flex items-center justify-center font-bold text-xs transition-colors cursor-pointer"
+                title="বন্ধ করুন"
+              >
+                <FaXmark className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="p-5 font-sans space-y-3.5 text-xs max-h-[85vh] overflow-y-auto">
+              {/* Textarea */}
+              <div className="space-y-1">
+                <textarea
+                  value={headerText}
+                  onChange={(e) => setHeaderText(e.target.value)}
+                  rows={2}
+                  className="w-full p-2.5 rounded-md border border-slate-300 text-xs font-sans focus:outline-none focus:border-blue-500"
+                  placeholder="বুস্টার সাজেশন প্যাক"
+                />
+              </div>
+
+              {/* Color Swatches (14 Squares + 2 Wide Bars) */}
+              <div className="space-y-2">
+                <div className="grid grid-cols-7 gap-2">
+                  {BRANDING_PALETTE_ROWS.flat().map((color, idx) => {
+                    const isSelected = headerColor.toLowerCase() === color.toLowerCase();
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setHeaderColor(color)}
+                        className={`h-7 rounded-xs border transition-all cursor-pointer ${
+                          isSelected
+                            ? "ring-2 ring-blue-600 scale-105 border-white shadow-xs"
+                            : "border-slate-300 hover:scale-102"
+                        }`}
+                        style={{ backgroundColor: color }}
+                        title={color}
+                      />
+                    );
+                  })}
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  {BRANDING_THEME_BARS.map((color, idx) => {
+                    const isSelected = headerColor.toLowerCase() === color.toLowerCase();
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setHeaderColor(color)}
+                        className={`h-6 rounded-xs border transition-all cursor-pointer ${
+                          isSelected
+                            ? "ring-2 ring-blue-600 scale-102 border-white shadow-xs"
+                            : "border-slate-300 hover:scale-101"
+                        }`}
+                        style={{ backgroundColor: color }}
+                        title={color}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Font Size Slider */}
+              <div className="space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-800 font-semibold">Font Size</span>
+                  <span className="text-slate-600 font-bold">{headerBannerFontSize}px</span>
+                </div>
+                <input
+                  type="range"
+                  min={12}
+                  max={36}
+                  value={headerBannerFontSize}
+                  onChange={(e) => setHeaderBannerFontSize(Number(e.target.value))}
+                  className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#2563eb]"
+                />
+              </div>
+
+              {/* Height Slider */}
+              <div className="space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-800 font-semibold">Height</span>
+                  <span className="text-slate-600 font-bold">{headerHeight}px</span>
+                </div>
+                <input
+                  type="range"
+                  min={24}
+                  max={80}
+                  value={headerHeight}
+                  onChange={(e) => setHeaderHeight(Number(e.target.value))}
+                  className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#2563eb]"
+                />
+              </div>
+
+              {/* Alignment Buttons: left, center, right */}
+              <div className="grid grid-cols-3 gap-2">
+                {(["left", "center", "right"] as const).map((align) => (
+                  <button
+                    key={align}
+                    type="button"
+                    onClick={() => setHeaderAlign(align)}
+                    className={`py-1.5 rounded-md font-bold transition-all cursor-pointer text-xs capitalize ${
+                      headerAlign === align
+                        ? "bg-[#008f5d] text-white shadow-xs"
+                        : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                    }`}
+                  >
+                    {align}
+                  </button>
+                ))}
+              </div>
+
+              {/* Font Selector */}
+              <div className="relative">
+                <select
+                  value={headerFont}
+                  onChange={(e) => setHeaderFont(e.target.value)}
+                  className="w-full px-3 py-2 rounded-md border border-slate-300 text-xs text-slate-800 bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 font-sans cursor-pointer appearance-none pr-8"
+                >
+                  <option value="একুশ">একুশ</option>
+                  <option value="কালপুরুষ">কালপুরুষ</option>
+                  <option value="সোলায়মান লিপি">সোলায়মান লিপি</option>
+                  <option value="বাংলা">বাংলা</option>
+                  <option value="English">English</option>
+                </select>
+                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-slate-500">
+                  <FaChevronDown className="w-3 h-3" />
+                </div>
+              </div>
+
+              {/* Formatting: [ B ] and [ I ] */}
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setHeaderBold(!headerBold)}
+                  className={`py-1.5 rounded-md font-bold transition-all cursor-pointer text-xs ${
+                    headerBold
+                      ? "bg-[#008f5d] text-white shadow-xs"
+                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  }`}
+                >
+                  B
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setHeaderItalic(!headerItalic)}
+                  className={`py-1.5 rounded-md font-bold transition-all cursor-pointer text-xs italic ${
+                    headerItalic
+                      ? "bg-[#008f5d] text-white shadow-xs"
+                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  }`}
+                >
+                  I
+                </button>
+              </div>
+
+              {/* Attached URL */}
+              <div className="space-y-1">
+                <input
+                  type="text"
+                  value={headerUrl}
+                  onChange={(e) => setHeaderUrl(e.target.value)}
+                  placeholder="Attached URL"
+                  className="w-full px-3 py-2 rounded-md border border-slate-300 text-xs text-slate-800 bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 font-sans"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ─────────────────────────────────────────────────────────────
+          MODAL 6: FOOTER SETTINGS MODAL (SCREENSHOT: media_1796019341914_46c64aee.png)
+      ───────────────────────────────────────────────────────────── */}
+      {isFooterModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
+          <div className="bg-white rounded-xl max-w-sm sm:max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 animate-scaleUp">
+            {/* Header: Dark Slate Navy with Close X button */}
+            <div className="bg-[#2f3c4c] px-5 py-3.5 flex items-center justify-between select-none">
+              <h3 className="text-white font-bold text-sm sm:text-base">
+                Footer Settings
+              </h3>
+              <button
+                type="button"
+                onClick={() => setIsFooterModalOpen(false)}
+                className="w-7 h-7 rounded-sm bg-white hover:bg-slate-100 text-slate-800 flex items-center justify-center font-bold text-xs transition-colors cursor-pointer"
+                title="বন্ধ করুন"
+              >
+                <FaXmark className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="p-5 font-sans space-y-3.5 text-xs max-h-[85vh] overflow-y-auto">
+              {/* Textarea */}
+              <div className="space-y-1">
+                <textarea
+                  value={footerText}
+                  onChange={(e) => setFooterText(e.target.value)}
+                  rows={2}
+                  className="w-full p-2.5 rounded-md border border-slate-300 text-xs font-sans focus:outline-none focus:border-blue-500"
+                  placeholder="সফলতার ৩টি ধাপ। অনুশীলন! অনুশীলন! অনুশীলন!"
+                />
+              </div>
+
+              {/* Quick Pills */}
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => setFooterText("প্রস্তুতকারক: Merxo Dev")}
+                  className="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-medium border border-slate-200 cursor-pointer"
+                >
+                  প্রস্তুতকারক: Merxo Dev
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFooterText("মডেল টেস্ট")}
+                  className="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-medium border border-slate-200 cursor-pointer"
+                >
+                  মডেল টেস্ট
+                </button>
+              </div>
+
+              {/* Color Swatches (14 Squares + 2 Wide Bars) */}
+              <div className="space-y-2">
+                <div className="grid grid-cols-7 gap-2">
+                  {BRANDING_PALETTE_ROWS.flat().map((color, idx) => {
+                    const isSelected = footerColor.toLowerCase() === color.toLowerCase();
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setFooterColor(color)}
+                        className={`h-7 rounded-xs border transition-all cursor-pointer ${
+                          isSelected
+                            ? "ring-2 ring-blue-600 scale-105 border-white shadow-xs"
+                            : "border-slate-300 hover:scale-102"
+                        }`}
+                        style={{ backgroundColor: color }}
+                        title={color}
+                      />
+                    );
+                  })}
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  {BRANDING_THEME_BARS.map((color, idx) => {
+                    const isSelected = footerColor.toLowerCase() === color.toLowerCase();
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setFooterColor(color)}
+                        className={`h-6 rounded-xs border transition-all cursor-pointer ${
+                          isSelected
+                            ? "ring-2 ring-blue-600 scale-102 border-white shadow-xs"
+                            : "border-slate-300 hover:scale-101"
+                        }`}
+                        style={{ backgroundColor: color }}
+                        title={color}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Font Size Slider */}
+              <div className="space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-800 font-semibold">Font Size</span>
+                  <span className="text-slate-600 font-bold">{footerFontSize}px</span>
+                </div>
+                <input
+                  type="range"
+                  min={10}
+                  max={28}
+                  value={footerFontSize}
+                  onChange={(e) => setFooterFontSize(Number(e.target.value))}
+                  className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#2563eb]"
+                />
+              </div>
+
+              {/* Height Slider */}
+              <div className="space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-800 font-semibold">Height</span>
+                  <span className="text-slate-600 font-bold">{footerHeight}px</span>
+                </div>
+                <input
+                  type="range"
+                  min={20}
+                  max={60}
+                  value={footerHeight}
+                  onChange={(e) => setFooterHeight(Number(e.target.value))}
+                  className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#2563eb]"
+                />
+              </div>
+
+              {/* Alignment Buttons: left, center, right */}
+              <div className="grid grid-cols-3 gap-2">
+                {(["left", "center", "right"] as const).map((align) => (
+                  <button
+                    key={align}
+                    type="button"
+                    onClick={() => setFooterAlign(align)}
+                    className={`py-1.5 rounded-md font-bold transition-all cursor-pointer text-xs capitalize ${
+                      footerAlign === align
+                        ? "bg-[#008f5d] text-white shadow-xs"
+                        : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                    }`}
+                  >
+                    {align}
+                  </button>
+                ))}
+              </div>
+
+              {/* Font Selector */}
+              <div className="relative">
+                <select
+                  value={footerFont}
+                  onChange={(e) => setFooterFont(e.target.value)}
+                  className="w-full px-3 py-2 rounded-md border border-slate-300 text-xs text-slate-800 bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 font-sans cursor-pointer appearance-none pr-8"
+                >
+                  <option value="একুশ">একুশ</option>
+                  <option value="কালপুরুষ">কালপুরুষ</option>
+                  <option value="সোলায়মান লিপি">সোলায়মান লিপি</option>
+                  <option value="বাংলা">বাংলা</option>
+                  <option value="English">English</option>
+                </select>
+                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-slate-500">
+                  <FaChevronDown className="w-3 h-3" />
+                </div>
+              </div>
+
+              {/* Formatting: [ B ] and [ I ] */}
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setFooterBold(!footerBold)}
+                  className={`py-1.5 rounded-md font-bold transition-all cursor-pointer text-xs ${
+                    footerBold
+                      ? "bg-[#008f5d] text-white shadow-xs"
+                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  }`}
+                >
+                  B
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFooterItalic(!footerItalic)}
+                  className={`py-1.5 rounded-md font-bold transition-all cursor-pointer text-xs italic ${
+                    footerItalic
+                      ? "bg-[#008f5d] text-white shadow-xs"
+                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  }`}
+                >
+                  I
+                </button>
+              </div>
+
+              {/* Attached URL */}
+              <div className="space-y-1">
+                <input
+                  type="text"
+                  value={footerUrl}
+                  onChange={(e) => setFooterUrl(e.target.value)}
+                  placeholder="Attached URL"
+                  className="w-full px-3 py-2 rounded-md border border-slate-300 text-xs text-slate-800 bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 font-sans"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ─────────────────────────────────────────────────────────────
+          MODAL 7: WATERMARK SETTINGS MODAL (SCREENSHOTS: media_1796019224186_8f7a178d.png,
+          media_1796019247181_947da04e.png, media_1796019263310_164db51a.png)
+      ───────────────────────────────────────────────────────────── */}
+      {isWatermarkModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
+          <div className="bg-white rounded-xl max-w-sm sm:max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 animate-scaleUp">
+            {/* Header: Dark Slate Navy with Close X button */}
+            <div className="bg-[#2f3c4c] px-5 py-3.5 flex items-center justify-between select-none">
+              <h3 className="text-white font-bold text-sm sm:text-base">
+                জলছাপ সেটিংস
+              </h3>
+              <button
+                type="button"
+                onClick={() => setIsWatermarkModalOpen(false)}
+                className="w-7 h-7 rounded-sm bg-white hover:bg-slate-100 text-slate-800 flex items-center justify-center font-bold text-xs transition-colors cursor-pointer"
+                title="বন্ধ করুন"
+              >
+                <FaXmark className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="p-5 font-sans space-y-3.5 text-xs max-h-[85vh] overflow-y-auto">
+              {/* Card 1: Master Watermark Switch */}
+              <div className="rounded-xl border border-slate-200 p-3 bg-white flex items-center justify-between shadow-2xs">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 shrink-0">
+                    <FaDroplet className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="font-bold text-slate-900 text-sm">জলছাপ</span>
+                      <span
+                        className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
+                          showWatermark
+                            ? "bg-emerald-100 text-emerald-800"
+                            : "bg-slate-100 text-slate-600"
+                        }`}
+                      >
+                        {showWatermark ? "চালু" : "বন্ধ"}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-slate-500 mt-0.5">
+                      প্রশ্নপত্রে লেখা বা লোগো জলছাপ হিসেবে ব্যবহার করুন।
+                    </p>
+                  </div>
+                </div>
+                <ToggleSwitch checked={showWatermark} onChange={setShowWatermark} />
+              </div>
+
+              {/* Yellow Alert Box when Watermark is OFF */}
+              {!showWatermark && (
+                <div className="bg-[#fefce8] border border-[#fef08a] rounded-lg p-3 text-[11px] text-[#a16207] leading-relaxed animate-fadeIn">
+                  জলছাপ বর্তমানে বন্ধ আছে। নিচের সেটিংস পরিবর্তন করতে পারবেন, তবে প্রশ্নপত্রে দেখাতে উপরের সুইচটি চালু করুন।
+                </div>
+              )}
+
+              {/* Card 2: লেখা জলছাপ */}
+              <div className="rounded-xl border border-slate-200 bg-white p-3.5 space-y-3 shadow-2xs">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-slate-800 font-black text-sm shrink-0">
+                      A
+                    </div>
+                    <div>
+                      <div className="font-bold text-slate-900 text-sm">লেখা জলছাপ</div>
+                      <p className="text-[11px] text-slate-500">
+                        প্রতিষ্ঠানের নাম, ফোন, তারিখ বা নিজের লেখা ব্যবহার করুন।
+                      </p>
+                    </div>
+                  </div>
+                  {/* Dark Switch matching screenshot */}
+                  <button
+                    type="button"
+                    onClick={() => setWatermarkTextEnabled(!watermarkTextEnabled)}
+                    className={`w-11 h-6 flex items-center rounded-full p-1 cursor-pointer transition-colors ${
+                      watermarkTextEnabled ? "bg-[#0f172a]" : "bg-slate-200"
+                    }`}
+                  >
+                    <div
+                      className={`bg-white w-4 h-4 rounded-full shadow-md transform transition-transform ${
+                        watermarkTextEnabled ? "translate-x-5" : "translate-x-0"
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                {watermarkTextEnabled && (
+                  <div className="space-y-3 pt-1 border-t border-slate-100">
+                    {/* Input Field */}
+                    <div className="space-y-1">
+                      <label className="text-xs font-semibold text-slate-800">
+                        জলছাপে কী লেখা থাকবে?
+                      </label>
+                      <input
+                        type="text"
+                        value={watermarkText}
+                        onChange={(e) => setWatermarkText(e.target.value)}
+                        className="w-full px-3 py-2 rounded-md border border-slate-300 text-xs text-slate-800 bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 font-sans"
+                        placeholder="CONFIDENTIAL"
+                      />
+                    </div>
+
+                    {/* Quick Selection Chips */}
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[11px] font-semibold text-slate-700">
+                          দ্রুত নির্বাচন
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setWatermarkText("")}
+                          className="text-[11px] font-semibold text-red-500 hover:text-red-700 cursor-pointer"
+                        >
+                          মুছে দিন
+                        </button>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {WATERMARK_QUICK_CHIPS.map((chip) => {
+                          const isSelected = watermarkText === chip;
+                          return (
+                            <button
+                              key={chip}
+                              type="button"
+                              onClick={() => setWatermarkText(chip)}
+                              className={`px-3 py-1 rounded-full text-[11px] font-medium transition-all cursor-pointer ${
+                                isSelected
+                                  ? "bg-[#0f172a] text-white shadow-xs font-bold flex items-center gap-1"
+                                  : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                              }`}
+                            >
+                              {isSelected && <span>✓</span>}
+                              <span>{chip}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* ফন্ট Dropdown */}
+                    <div className="space-y-1">
+                      <label className="text-xs font-semibold text-slate-800">
+                        ফন্ট
+                      </label>
+                      <div className="relative">
+                        <select
+                          value={watermarkFont}
+                          onChange={(e) => setWatermarkFont(e.target.value)}
+                          className="w-full px-3 py-2 rounded-md border border-slate-300 text-xs text-slate-800 bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 font-sans cursor-pointer appearance-none pr-8"
+                        >
+                          <option value="একুশ">একুশ</option>
+                          <option value="কালপুরুষ">কালপুরুষ</option>
+                          <option value="সোলায়মান লিপি">সোলায়মান লিপি</option>
+                          <option value="বাংলা">বাংলা</option>
+                        </select>
+                        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-slate-500">
+                          <FaChevronDown className="w-3 h-3" />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* লেখার সাইজ Slider */}
+                    <div className="space-y-1">
+                      <div className="flex items-center justify-between">
+                        <span className="text-slate-800 font-semibold">লেখার সাইজ</span>
+                        <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-bold text-[11px]">
+                          {watermarkFontSize}px
+                        </span>
+                      </div>
+                      <input
+                        type="range"
+                        min={16}
+                        max={80}
+                        value={watermarkFontSize}
+                        onChange={(e) => setWatermarkFontSize(Number(e.target.value))}
+                        className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#0f172a]"
+                      />
+                    </div>
+
+                    {/* লেখার স্বচ্ছতা Slider */}
+                    <div className="space-y-1">
+                      <div className="flex items-center justify-between">
+                        <span className="text-slate-800 font-semibold">লেখার স্বচ্ছতা</span>
+                        <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-bold text-[11px]">
+                          {watermarkOpacity}%
+                        </span>
+                      </div>
+                      <input
+                        type="range"
+                        min={5}
+                        max={100}
+                        value={watermarkOpacity}
+                        onChange={(e) => setWatermarkOpacity(Number(e.target.value))}
+                        className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#0f172a]"
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Card 3: ছবি বা লোগো জলছাপ */}
+              <div className="rounded-xl border border-slate-200 bg-white p-3.5 flex items-center justify-between shadow-2xs">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 shrink-0">
+                    <FaImage className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <div className="font-bold text-slate-900 text-sm">ছবি বা লোগো জলছাপ</div>
+                    <p className="text-[11px] text-slate-500 mt-0.5">
+                      আপনার প্রতিষ্ঠান বা ব্র্যান্ডের লোগো ব্যবহার করুন।
+                    </p>
+                  </div>
+                </div>
+                <ToggleSwitch
+                  checked={watermarkImageEnabled}
+                  onChange={setWatermarkImageEnabled}
+                />
+              </div>
+
+              {/* Card 4: জলছাপ ঘোরানো */}
+              <div className="rounded-xl border border-slate-200 bg-white p-3.5 space-y-3 shadow-2xs">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 shrink-0">
+                    <FaRotate className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <div className="font-bold text-slate-900 text-sm">জলছাপ ঘোরানো</div>
+                    <p className="text-[11px] text-slate-500 mt-0.5">
+                      লেখা এবং ছবি কত ডিগ্রি ঘোরানো থাকবে সেটি নির্ধারণ করুন।
+                    </p>
+                  </div>
+                </div>
+
+                {/* Slider */}
+                <div className="space-y-1 pt-1">
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-800 font-semibold">ঘোরানোর পরিমাণ</span>
+                    <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-bold text-[11px]">
+                      {watermarkRotation}°
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={-90}
+                    max={90}
+                    value={watermarkRotation}
+                    onChange={(e) => setWatermarkRotation(Number(e.target.value))}
+                    className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#0f172a]"
+                  />
+                </div>
+
+                {/* 5 Preset Angle Buttons */}
+                <div className="grid grid-cols-5 gap-1.5 pt-1">
+                  {[-90, -45, 0, 45, 90].map((angle) => {
+                    const isSelected = watermarkRotation === angle;
+                    return (
+                      <button
+                        key={angle}
+                        type="button"
+                        onClick={() => setWatermarkRotation(angle)}
+                        className={`py-1.5 rounded-md text-xs font-bold transition-all cursor-pointer ${
+                          isSelected
+                            ? "bg-[#0f172a] text-white shadow-xs"
+                            : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                        }`}
+                      >
+                        {angle}°
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Bottom Note */}
+              <div className="bg-[#f1f5f9] rounded-lg p-2.5 text-center text-xs text-slate-600 font-sans">
+                পরিবর্তনগুলো সঙ্গে সঙ্গে আপনার প্রশ্নপত্রে প্রয়োগ হবে।
+              </div>
             </div>
           </div>
         </div>

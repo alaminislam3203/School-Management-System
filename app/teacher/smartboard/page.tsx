@@ -361,7 +361,6 @@ export default function SmartboardPage() {
               return;
             }
           }
-        }
       } catch (err) {
         console.warn("Error reading teacher_smartboard_current_paper:", err);
       }
@@ -2137,3 +2136,5 @@ export default function SmartboardPage() {
         </div>
       )}
     </div>
+  );
+}

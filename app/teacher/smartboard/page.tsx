@@ -267,7 +267,7 @@ export default function SmartboardPage() {
           <button
             onClick={handleNext}
             disabled={currentIdx === SMARTBOARD_QUESTIONS.length - 1}
-            className="px-4 py-2.5 rounded-xl bg-[#C8102E] hover:bg-[#9B0017] disabled:opacity-30 text-white font-bold text-xs flex items-center gap-1.5 transition-colors"
+            className="px-4 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-slate-800 disabled:opacity-30 text-white font-bold text-xs flex items-center gap-1.5 transition-colors"
           >
             <span>পরবর্তী</span>
             <FaArrowRight className="w-3 h-3" />

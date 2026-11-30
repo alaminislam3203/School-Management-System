@@ -18,7 +18,9 @@ import toast from "react-hot-toast";
 import { TeacherInstitution, getRemainingTrialDays } from "@/lib/teacherTypes";
 
 export default function TeacherSubscriptionPage() {
-  const [institution, setInstitution] = useState<TeacherInstitution | null>(null);
+  const [institution, setInstitution] = useState<TeacherInstitution | null>(
+    null,
+  );
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -42,7 +44,10 @@ export default function TeacherSubscriptionPage() {
       {/* Top Header */}
       <div>
         <div className="flex items-center gap-2 text-xs font-bold text-slate-500 mb-1">
-          <Link href="/teacher" className="hover:text-slate-800 transition-colors">
+          <Link
+            href="/teacher"
+            className="hover:text-slate-800 transition-colors"
+          >
             ড্যাশবোর্ড
           </Link>
           <span>/</span>
@@ -52,7 +57,8 @@ export default function TeacherSubscriptionPage() {
           শিক্ষক সাবস্ক্রিপশন প্যাকেজসমূহ
         </h1>
         <p className="text-xs sm:text-sm text-slate-500 font-medium">
-          আপনার শিক্ষাদান ও প্রশ্ন তৈরির কাজকে গতিশীল করতে সহজ ও সাশ্রয়ী প্ল্যান বেছে নিন।
+          আপনার শিক্ষাদান ও প্রশ্ন তৈরির কাজকে গতিশীল করতে সহজ ও সাশ্রয়ী
+          প্ল্যান বেছে নিন।
         </p>
       </div>
 
@@ -69,7 +75,8 @@ export default function TeacherSubscriptionPage() {
             আপনার ফ্রি ট্রায়াল সক্রিয় রয়েছে
           </h2>
           <p className="text-xs text-slate-300 mt-1">
-            প্রতিষ্ঠান অনবোর্ডিংয়ের মাধ্যমে আপনার একাউন্টে বিনামূল্যে প্রিমিয়াম ফিচার আনলক করা হয়েছে।
+            প্রতিষ্ঠান অনবোর্ডিংয়ের মাধ্যমে আপনার একাউন্টে বিনামূল্যে প্রিমিয়াম
+            ফিচার আনলক করা হয়েছে।
           </p>
         </div>
 
@@ -178,7 +185,7 @@ export default function TeacherSubscriptionPage() {
             <button
               onClick={() =>
                 toast.success(
-                  "বিকাশ/নগদের মাধ্যমে পেমেন্ট করে প্যাকেজ চালু করতে পারবেন। আপনার বর্তমানে ফ্রি ট্রায়াল সক্রিয় রয়েছে।"
+                  "বিকাশ/নগদের মাধ্যমে পেমেন্ট করে প্যাকেজ চালু করতে পারবেন। আপনার বর্তমানে ফ্রি ট্রায়াল সক্রিয় রয়েছে।",
                 )
               }
               className="w-full py-2.5 rounded-xl bg-[#0a192f] hover:bg-slate-800 text-white font-bold text-xs transition-colors shadow-xs"
@@ -195,9 +202,7 @@ export default function TeacherSubscriptionPage() {
           </div>
 
           <div>
-            <h3 className="text-base font-black text-slate-800">
-              YEARLY PLAN
-            </h3>
+            <h3 className="text-base font-black text-slate-800">YEARLY PLAN</h3>
             <p className="text-xs text-slate-500 mt-1 font-medium">
               ১ বছরের জন্য ফুল অ্যাক্সেস
             </p>
@@ -235,10 +240,10 @@ export default function TeacherSubscriptionPage() {
             <button
               onClick={() =>
                 toast.success(
-                  "বিকাশ/নগদের মাধ্যমে পেমেন্ট করে প্যাকেজ চালু করতে পারবেন। আপনার বর্তমানে ফ্রি ট্রায়াল সক্রিয় রয়েছে।"
+                  "বিকাশ/নগদের মাধ্যমে পেমেন্ট করে প্যাকেজ চালু করতে পারবেন। আপনার বর্তমানে ফ্রি ট্রায়াল সক্রিয় রয়েছে।",
                 )
               }
-              className="w-full py-2.5 rounded-xl bg-[#C8102E] hover:bg-[#9B0017] text-white font-black text-xs transition-colors shadow-md"
+              className="w-full py-2.5 rounded-xl bg-[#0d6efd] hover:bg-slate-800 text-white font-black text-xs transition-colors shadow-md"
             >
               বার্ষিক প্ল্যান নিন (৳১,৪৯৯)
             </button>
@@ -254,16 +259,19 @@ export default function TeacherSubscriptionPage() {
         </h3>
         <ul className="space-y-2 text-xs text-slate-600 font-medium leading-relaxed list-disc list-inside">
           <li>
-            প্রত্যেক অনুমোদিত শিক্ষক প্রথম <strong>৩ মাস সম্পূর্ণ ফ্রি</strong> ব্যবহার করতে পারবেন।
+            প্রত্যেক অনুমোদিত শিক্ষক প্রথম <strong>৩ মাস সম্পূর্ণ ফ্রি</strong>{" "}
+            ব্যবহার করতে পারবেন।
+          </li>
+          <li>ট্রায়াল শুরু হবে Institution Onboarding সম্পন্ন হওয়ার পর।</li>
+          <li>
+            ৩ মাস পর পেইড সাবস্ক্রিপশন নিতে হবে। ট্রায়াল শেষ হলে Premium Tools
+            লক হবে, তবে শিক্ষক লগইন করতে পারবেন এবং পূর্বের তৈরি প্রশ্ন বা ওএমআর
+            দেখতে পারবেন।
           </li>
           <li>
-            ট্রায়াল শুরু হবে Institution Onboarding সম্পন্ন হওয়ার পর।
-          </li>
-          <li>
-            ৩ মাস পর পেইড সাবস্ক্রিপশন নিতে হবে। ট্রায়াল শেষ হলে Premium Tools লক হবে, তবে শিক্ষক লগইন করতে পারবেন এবং পূর্বের তৈরি প্রশ্ন বা ওএমআর দেখতে পারবেন।
-          </li>
-          <li>
-            <strong>কোনো পুরোনো প্রশ্নপত্র, ফলাফল বা OMR ডেটা কখনোই মুছে ফেলা হবে না।</strong>
+            <strong>
+              কোনো পুরোনো প্রশ্নপত্র, ফলাফল বা OMR ডেটা কখনোই মুছে ফেলা হবে না।
+            </strong>
           </li>
           <li>
             ব্যবহারকারীর সম্মতি ছাড়া স্বয়ংক্রিয়ভাবে কোনো টাকা কাটা যাবে না।

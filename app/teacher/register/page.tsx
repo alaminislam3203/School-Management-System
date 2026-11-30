@@ -245,7 +245,7 @@ export default function TeacherRegisterPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-[#C8102E] hover:bg-[#9B0017] disabled:opacity-50 text-white font-black text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 shadow-md transition-all active:scale-98 cursor-pointer mt-2"
+              className="w-full py-3 bg-[#0d6efd] hover:bg-slate-800 disabled:opacity-50 text-white font-black text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 shadow-md transition-all active:scale-98 cursor-pointer mt-2"
             >
               {loading ? (
                 <span>অ্যাকাউন্ট তৈরি হচ্ছে...</span>

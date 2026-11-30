@@ -182,7 +182,7 @@ export default function QuestionMakerPage() {
 
         <button
           onClick={handlePrint}
-          className="px-5 py-2.5 rounded-xl bg-[#C8102E] hover:bg-[#9B0017] text-white font-black text-xs sm:text-sm flex items-center gap-2 shadow-md transition-all active:scale-95 cursor-pointer"
+          className="px-5 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-slate-800 text-white font-black text-xs sm:text-sm flex items-center gap-2 shadow-md transition-all active:scale-95 cursor-pointer"
         >
           <FaPrint className="w-4 h-4" />
           <span>প্রিন্ট / PDF ডাউনলোড</span>

@@ -690,7 +690,7 @@ export default function NewQuestionPage() {
             {/* Big Green Submit Button matching Screenshot 1 & 3 */}
             <button
               type="submit"
-              className="w-full py-3.5 bg-[#00875a] hover:bg-[#00704a] active:scale-98 text-white font-bold text-base rounded-xl transition-all shadow-md cursor-pointer flex items-center justify-center gap-2"
+              className="w-full py-3.5 bg-[#0d6efd] hover:bg-slate-800 active:scale-98 text-white font-bold text-base rounded-xl transition-all shadow-md cursor-pointer flex items-center justify-center gap-2"
             >
               <span>প্রশ্ন তৈরী করুন</span>
             </button>
@@ -721,7 +721,7 @@ export default function NewQuestionPage() {
               </button>
               <button
                 onClick={handlePrint}
-                className="px-5 py-2 rounded-lg bg-[#C8102E] hover:bg-[#9B0017] text-white font-bold text-xs flex items-center gap-2 shadow-xs transition-colors cursor-pointer"
+                className="px-5 py-2 rounded-lg bg-[#0d6efd] hover:bg-slate-800 text-white font-bold text-xs flex items-center gap-2 shadow-xs transition-colors cursor-pointer"
               >
                 <FaPrint className="w-3.5 h-3.5" />
                 <span>প্রিন্ট / PDF সেভ</span>

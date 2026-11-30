@@ -78,7 +78,7 @@ export default async function TeacherLayout({
             {/* Quick Action: Create Question */}
             <Link
               href="/teacher/questions"
-              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#C8102E] hover:bg-[#9B0017] text-white text-xs font-bold transition-colors shadow-xs"
+              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-[#0d6efd] text-white text-xs font-bold transition-colors shadow-xs"
             >
               <FaSquarePlus className="w-3.5 h-3.5" />
               <span>প্রশ্ন তৈরি</span>

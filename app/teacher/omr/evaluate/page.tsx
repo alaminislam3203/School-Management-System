@@ -345,28 +345,35 @@ export default function OmrEvaluatePage() {
             </div>
           ) : (
             /* Token Selector when tokens exist */
-            <div className="border border-slate-200 bg-slate-50/60 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <FaKey className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                <span className="text-xs font-bold text-slate-700 font-bangla">
-                  মূল্যায়ন টোকেন:
-                </span>
-                <select
-                  value={selectedTokenCode}
-                  onChange={(e) => setSelectedTokenCode(e.target.value)}
-                  className="text-xs px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-mono font-bold text-slate-800 focus:outline-none"
-                >
-                  {tokens.map((t) => (
-                    <option key={t.id} value={t.tokenCode}>
-                      {t.tokenCode} — {t.title} ({t.templateType === "signature" ? "সিগনেচার" : "সাধারণ"})
-                    </option>
-                  ))}
-                </select>
+            <div className="border border-slate-200 bg-slate-50/60 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                {selectedTokenCode && (
+                  <div className="p-1 rounded-md border border-slate-200 bg-white shadow-2xs shrink-0">
+                    <DynamicQRCode value={selectedTokenCode} size={32} title={`Token QR: ${selectedTokenCode}`} />
+                  </div>
+                )}
+                <div>
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700 font-bangla">
+                    <FaKey className="w-3 h-3 text-amber-500 shrink-0" />
+                    <span>মূল্যায়ন টোকেন:</span>
+                  </div>
+                  <select
+                    value={selectedTokenCode}
+                    onChange={(e) => setSelectedTokenCode(e.target.value)}
+                    className="text-xs px-2.5 py-1 mt-1 rounded-lg border border-slate-300 bg-white font-mono font-bold text-slate-800 focus:outline-none"
+                  >
+                    {tokens.map((t) => (
+                      <option key={t.id} value={t.tokenCode}>
+                        {t.tokenCode} — {t.title} ({t.templateType === "signature" ? "সিগনেচার" : "সাধারণ"})
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
 
               <Link
                 href="/teacher/omr/tokens"
-                className="text-xs text-blue-600 hover:underline font-medium text-right font-bangla"
+                className="text-xs text-blue-600 hover:underline font-medium text-right font-bangla shrink-0"
               >
                 + নতুন টোকেন
               </Link>

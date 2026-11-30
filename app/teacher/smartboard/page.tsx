@@ -200,20 +200,17 @@ export default function SmartboardPage() {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  // Slides State
-  const [slides, setSlides] = useState<SlideItem[]>(() =>
-    DEFAULT_QUESTIONS.map((q) => ({
-      id: "slide-" + q.id,
-      type: "question",
-      question: q,
-      selectedOption: null,
-      revealedAnswer: false,
-    }))
-  );
+  // Slides State: Initial clean whiteboard slide (no questions pre-loaded)
+  const [slides, setSlides] = useState<SlideItem[]>([
+    {
+      id: "slide-1",
+      type: "blank",
+    },
+  ]);
   const [currentSlideIdx, setCurrentSlideIdx] = useState<number>(0);
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false);
-  const [paperTitle, setPaperTitle] = useState<string>("মডেল টেস্ট");
-  const [authorBrand, setAuthorBrand] = useState<string>("By Merxo Dev");
+  const [paperTitle, setPaperTitle] = useState<string>("স্মার্টবোর্ড");
+  const [authorBrand, setAuthorBrand] = useState<string>("শিক্ষা নোভা");
 
   // Modals & Popovers
   const [showLoadModal, setShowLoadModal] = useState<boolean>(false);
@@ -248,17 +245,20 @@ export default function SmartboardPage() {
 
   const currentSlide = slides[currentSlideIdx];
 
-  // ─── CANVAS RESIZE & SYNC ───
+  // ─── CANVAS RESIZE & SYNC (COVERS FULL BOARD STAGE) ───
   const syncCanvasWithCurrentSlide = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    const parent = canvas.parentElement;
+    if (!parent) return;
+
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    // Reset dimensions to match client
-    const rect = canvas.getBoundingClientRect();
-    const targetW = Math.round(rect.width);
-    const targetH = Math.round(rect.height);
+    // Use parent container's actual dimensions so canvas covers full width and full height
+    const rect = parent.getBoundingClientRect();
+    const targetW = Math.max(1, Math.round(rect.width));
+    const targetH = Math.max(1, Math.round(rect.height));
 
     if (canvas.width !== targetW || canvas.height !== targetH) {
       canvas.width = targetW;

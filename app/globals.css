@@ -2,13 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
+/* শুধুমাত্র বাংলা '১' সংখ্যার জন্য ক্রিস্প ও স্পষ্ট ফন্ট রুল */
+@font-face {
+  font-family: 'ClearBanglaOne';
+  src: local('Noto Sans Bengali'), local('Kalpurush'), local('SolaimanLipi'), local('Segoe UI'), sans-serif;
+  unicode-range: U+09E7; /* U+09E7 হলো বাংলা '১' এর ইউনিকোড */
+  font-weight: 100 900;
+}
+
 :root {
-  --font-bn: var(--font-hind-siliguri), sans-serif;
+  --font-bn: 'ClearBanglaOne', var(--font-hind-siliguri), sans-serif;
   --font-en: var(--font-exo2), sans-serif;
 }
 
 body {
-  font-family: var(--font-hind-siliguri), var(--font-exo2), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'ClearBanglaOne', var(--font-hind-siliguri), var(--font-exo2), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: #F4F6F9;
   color: #1A202C;
   line-height: 1.65;
@@ -25,17 +33,17 @@ img, svg, video {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-hind-siliguri), var(--font-exo2), sans-serif;
+  font-family: 'ClearBanglaOne', var(--font-hind-siliguri), var(--font-exo2), sans-serif;
   letter-spacing: -0.01em;
 }
 
 input, select, textarea, button, optgroup, option {
-  font-family: var(--font-hind-siliguri), var(--font-exo2), sans-serif;
+  font-family: 'ClearBanglaOne', var(--font-hind-siliguri), var(--font-exo2), sans-serif;
 }
 
 /* Font utility classes */
 .font-bn {
-  font-family: var(--font-hind-siliguri), sans-serif !important;
+  font-family: 'ClearBanglaOne', var(--font-hind-siliguri), sans-serif !important;
 }
 
 .font-en {
@@ -43,7 +51,7 @@ input, select, textarea, button, optgroup, option {
 }
 
 .font-bn-normal {
-  font-family: var(--font-hind-siliguri), 'Noto Sans Bengali', 'SolaimanLipi', 'Kalpurush', sans-serif !important;
+  font-family: 'ClearBanglaOne', var(--font-hind-siliguri), 'Noto Sans Bengali', 'SolaimanLipi', 'Kalpurush', sans-serif !important;
   letter-spacing: 0.02em;
 }
 

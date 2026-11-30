@@ -300,7 +300,7 @@ export default function NewQuestionPage() {
               >
                 {NCTB_CLASSES.map((c) => (
                   <option key={c.id} value={c.grade}>
-                    {c.label} {c.badge ? `[${c.badge}]` : ""}
+                    {c.label}
                   </option>
                 ))}
               </select>

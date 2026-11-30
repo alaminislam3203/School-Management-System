@@ -90,7 +90,7 @@ export default function OmrTutorialPage() {
                   একটি OMR Token তৈরি করতে হবে সেখানে আপনার প্রশ্নের উত্তরপত্র, সিলেক্টেড OMR, কতগুলো প্রশ্ন Evaluate করবেন তা সেটআপ করে সংরক্ষণ করবেন।
                 </p>
                 <Link
-                  href="/teacher/omr"
+                  href="/teacher/omr/tokens"
                   className="inline-flex items-center gap-1 text-sky-600 hover:text-sky-700 font-bold hover:underline pt-0.5"
                 >
                   <span>Token Create Link</span>

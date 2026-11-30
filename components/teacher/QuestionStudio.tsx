@@ -29,6 +29,7 @@ import {
   FaItalic,
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
+import DynamicQRCode from "@/components/common/DynamicQRCode";
 
 // Branding Color Palette (Matching Header/Footer Settings Screenshots)
 const BRANDING_PALETTE_ROWS = [
@@ -1145,8 +1146,13 @@ export default function QuestionStudio({
                         </span>
                         <span>This OMR is scanable</span>
                       </div>
-                      <div className="text-xs text-slate-600 italic font-sans">
-                        OMR Code : <span className="font-bold text-slate-900 not-italic">14120</span>
+                      <div className="flex items-center justify-center gap-2">
+                        <div className="text-xs text-slate-600 italic font-sans">
+                          OMR Code : <span className="font-bold text-slate-900 not-italic">14120</span>
+                        </div>
+                        <div className="p-0.5 bg-white border border-slate-300 rounded-xs shadow-2xs">
+                          <DynamicQRCode value="OMR:14120" size={24} title="OMR Code: 14120" />
+                        </div>
                       </div>
                     </div>
                   </div>

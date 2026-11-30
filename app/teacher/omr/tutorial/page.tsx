@@ -15,6 +15,11 @@ import {
   FaCamera,
 } from "react-icons/fa6";
 
+const BANGLA_NUMS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+function toBnNum(num: number | string): string {
+  return String(num).replace(/\d/g, (d) => BANGLA_NUMS[parseInt(d, 10)] || d);
+}
+
 export default function OmrTutorialPage() {
   return (
     <div className="space-y-6 pb-20 max-w-3xl mx-auto animate-fadeIn select-none font-sans">

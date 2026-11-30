@@ -52,75 +52,69 @@ export default function OmrTutorialPage() {
             1. OMR EVALUATOR STEPS (Screenshot 1)
         ───────────────────────────────────────────────────────────── */}
         <div className="border-b border-slate-200">
-          <div className="py-2.5 px-4 text-center border-b border-slate-200 bg-white">
-            <h2 className="font-bold text-sm sm:text-base text-slate-800 tracking-wide">
-              OMR Evaluator Steps
-            </h2>
-          </div>
-
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-slate-200">
             {/* Step 1: Generate OMR */}
-            <div className="p-4 sm:p-5 flex items-start gap-4">
-              <div className="w-16 h-16 shrink-0 border border-slate-300 rounded-xs flex flex-col items-center justify-center text-slate-800 bg-slate-50/50">
-                <FaListUl className="w-6 h-6 text-[#051e36] mb-1" />
-                <span className="text-[10px] font-bold text-slate-600">Step 1</span>
+            <div className="p-4 sm:p-6 flex items-start gap-4 sm:gap-5">
+              <div className="w-18 h-18 sm:w-20 sm:h-20 shrink-0 border border-slate-300 rounded-sm flex flex-col items-center justify-center text-slate-900 bg-white shadow-2xs">
+                <FaListUl className="w-6 h-6 text-slate-800 mb-1" />
+                <span className="text-[11px] font-bold text-slate-700">Step 1</span>
               </div>
-              <div className="space-y-1.5 text-xs">
-                <h3 className="font-bold text-slate-900 text-sm">Generate OMR</h3>
-                <p className="text-slate-600 leading-relaxed font-medium">
+              <div className="space-y-1.5 text-xs sm:text-sm">
+                <h3 className="font-bold text-slate-900 text-sm sm:text-base">Generate OMR</h3>
+                <p className="text-slate-600 leading-relaxed font-normal">
                   OMR Evaluate করার জন্য প্রথমেই আপনাকে একটি OMR তৈরি করতে হবে। আমাদের Website থেকে তৈরি ব্যতীত OMR Evaluate করতে পারবেন না।
                 </p>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-xs text-slate-500">
                   <span className="font-bold text-slate-700">Note:</span> একটি ইউনিক সেট কোড পাবেন যা পরবর্তী সময়ে Token তৈরিতে লাগবে।
                 </p>
                 <Link
                   href="/teacher/omr"
-                  className="inline-flex items-center gap-1 text-sky-600 hover:text-sky-700 font-bold hover:underline pt-0.5"
+                  className="inline-flex items-center gap-1 text-sky-600 hover:text-sky-700 font-bold hover:underline pt-1 text-xs sm:text-sm"
                 >
                   <span>OMR Generator Link</span>
-                  <FaArrowRight className="w-2.5 h-2.5" />
+                  <FaArrowRight className="w-3 h-3" />
                 </Link>
               </div>
             </div>
 
             {/* Step 2: Get OMR Token */}
-            <div className="p-4 sm:p-5 flex items-start gap-4">
-              <div className="w-16 h-16 shrink-0 border border-slate-300 rounded-xs flex flex-col items-center justify-center text-slate-800 bg-slate-50/50">
-                <FaKey className="w-5 h-5 text-[#051e36] mb-1" />
-                <span className="text-[10px] font-bold text-slate-600">Step 2</span>
+            <div className="p-4 sm:p-6 flex items-start gap-4 sm:gap-5">
+              <div className="w-18 h-18 sm:w-20 sm:h-20 shrink-0 border border-slate-300 rounded-sm flex flex-col items-center justify-center text-slate-900 bg-white shadow-2xs">
+                <FaKey className="w-6 h-6 text-slate-800 mb-1" />
+                <span className="text-[11px] font-bold text-slate-700">Step 2</span>
               </div>
-              <div className="space-y-1.5 text-xs">
-                <h3 className="font-bold text-slate-900 text-sm">Get OMR Token</h3>
-                <p className="text-slate-600 leading-relaxed font-medium">
+              <div className="space-y-1.5 text-xs sm:text-sm">
+                <h3 className="font-bold text-slate-900 text-sm sm:text-base">Get OMR Token</h3>
+                <p className="text-slate-600 leading-relaxed font-normal">
                   একটি OMR Token তৈরি করতে হবে সেখানে আপনার প্রশ্নের উত্তরপত্র, সিলেক্টেড OMR, কতগুলো প্রশ্ন Evaluate করবেন তা সেটআপ করে সংরক্ষণ করবেন।
                 </p>
                 <Link
                   href="/teacher/omr/tokens"
-                  className="inline-flex items-center gap-1 text-sky-600 hover:text-sky-700 font-bold hover:underline pt-0.5"
+                  className="inline-flex items-center gap-1 text-sky-600 hover:text-sky-700 font-bold hover:underline pt-1 text-xs sm:text-sm"
                 >
                   <span>Token Create Link</span>
-                  <FaArrowRight className="w-2.5 h-2.5" />
+                  <FaArrowRight className="w-3 h-3" />
                 </Link>
               </div>
             </div>
 
             {/* Step 3: Evaluate OMR */}
-            <div className="p-4 sm:p-5 flex items-start gap-4">
-              <div className="w-16 h-16 shrink-0 border border-slate-300 rounded-xs flex flex-col items-center justify-center text-slate-800 bg-slate-50/50">
-                <FaSquareCheck className="w-6 h-6 text-[#051e36] mb-1" />
-                <span className="text-[10px] font-bold text-slate-600">Step 3</span>
+            <div className="p-4 sm:p-6 flex items-start gap-4 sm:gap-5">
+              <div className="w-18 h-18 sm:w-20 sm:h-20 shrink-0 border border-slate-300 rounded-sm flex flex-col items-center justify-center text-slate-900 bg-white shadow-2xs">
+                <FaSquareCheck className="w-6 h-6 text-slate-800 mb-1" />
+                <span className="text-[11px] font-bold text-slate-700">Step 3</span>
               </div>
-              <div className="space-y-1.5 text-xs">
-                <h3 className="font-bold text-slate-900 text-sm">Evaluate OMR</h3>
-                <p className="text-slate-600 leading-relaxed font-medium">
+              <div className="space-y-1.5 text-xs sm:text-sm">
+                <h3 className="font-bold text-slate-900 text-sm sm:text-base">Evaluate OMR</h3>
+                <p className="text-slate-600 leading-relaxed font-normal">
                   Token তৈরি সফল হলে একটি Token ID পাবেন। OMR Evaluate করার সময় Token input দিয়ে Evaluate করুন।
                 </p>
                 <Link
                   href="/teacher/omr/evaluate"
-                  className="inline-flex items-center gap-1 text-sky-600 hover:text-sky-700 font-bold hover:underline pt-0.5"
+                  className="inline-flex items-center gap-1 text-sky-600 hover:text-sky-700 font-bold hover:underline pt-1 text-xs sm:text-sm"
                 >
                   <span>Evaluator Link</span>
-                  <FaArrowRight className="w-2.5 h-2.5" />
+                  <FaArrowRight className="w-3 h-3" />
                 </Link>
               </div>
             </div>

@@ -95,6 +95,20 @@ export default function OmrTokensPage() {
           setTokens(merged);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
 
+          // Check if URL has ?manage=tokenCode
+          if (typeof window !== "undefined") {
+            const params = new URLSearchParams(window.location.search);
+            const manageParam = params.get("manage");
+            if (manageParam) {
+              const matched = merged.find(
+                (t) => t.tokenCode === manageParam || t.id === manageParam
+              );
+              if (matched) {
+                handleOpenManageModal(matched);
+              }
+            }
+          }
+
           // If local had unsynced tokens, sync them up to server
           if (localTokens.length > 0) {
             fetch("/api/omr/tokens", {
@@ -116,6 +130,17 @@ export default function OmrTokensPage() {
       const codeParam = params.get("code");
       const tmplParam = params.get("template");
       const titleParam = params.get("title");
+      const manageParam = params.get("manage");
+
+      if (manageParam && localTokens.length > 0) {
+        const matched = localTokens.find(
+          (t) => t.tokenCode === manageParam || t.id === manageParam
+        );
+        if (matched) {
+          handleOpenManageModal(matched);
+        }
+      }
+
       if (codeParam) {
         setSheetCode(codeParam);
         setShowCreateModal(true);

@@ -21,6 +21,7 @@ import {
 import toast from "react-hot-toast";
 import { TeacherInstitution } from "@/lib/teacherTypes";
 import QuestionStudio, { QuestionItem } from "@/components/teacher/QuestionStudio";
+import SubjectIconBadge from "@/components/quiz/SubjectIconBadge";
 import {
   NCTB_CLASSES,
   NCTB_SUBJECT_DATABASE,
@@ -314,10 +315,8 @@ export default function NewQuestionPage() {
               className="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm bg-white cursor-pointer hover:border-slate-400 flex items-center justify-between transition-colors group font-bangla"
             >
               <div className="flex items-center gap-2 truncate">
-                {selectedSubject?.iconSymbol && (
-                  <span className="w-6 h-6 rounded-md bg-slate-100 text-slate-800 flex items-center justify-center font-bold text-xs shrink-0">
-                    {selectedSubject.iconSymbol}
-                  </span>
+                {selectedSubject && (
+                  <SubjectIconBadge subjectName={selectedSubject.name} size="sm" />
                 )}
                 <span
                   className={`font-semibold truncate ${
@@ -496,11 +495,7 @@ export default function NewQuestionPage() {
                       }`}
                     >
                       <div className="flex items-center gap-3">
-                        <div
-                          className={`w-9 h-9 rounded-lg ${sub.iconBg} ${sub.iconColor} flex items-center justify-center font-bold text-sm shrink-0 shadow-2xs`}
-                        >
-                          {sub.iconSymbol || "📖"}
-                        </div>
+                        <SubjectIconBadge subjectName={sub.name} size="md" />
                         <div>
                           <h4 className="text-xs sm:text-sm font-bold text-slate-900 font-bangla">
                             {sub.name}

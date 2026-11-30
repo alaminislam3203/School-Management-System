@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import {
   FaSliders,
@@ -27,6 +27,8 @@ import {
   FaFont,
   FaBold,
   FaItalic,
+  FaMagnifyingGlass,
+  FaSpinner,
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
 import DynamicQRCode from "@/components/common/DynamicQRCode";
@@ -190,24 +192,39 @@ const SHEET_THEME_COLORS = [
 interface QuestionStudioProps {
   initialSubject?: string;
   initialClass?: string;
+  initialClassGrade?: number;
+  initialChapter?: string;
   initialExamName?: string;
   initialInstitution?: string;
   initialHideQuestions?: boolean;
   initialShowOmr?: boolean;
+  initialQuestions?: QuestionItem[];
   onBack?: () => void;
 }
 
 export default function QuestionStudio({
   initialSubject = "বাংলা ১ম পত্র",
   initialClass = "নবম/দশম",
+  initialClassGrade = 9,
+  initialChapter = "",
   initialExamName = "মডেল টেস্ট পরীক্ষা",
   initialInstitution = "প্রধান প্রতিষ্ঠান",
   initialHideQuestions = false,
   initialShowOmr = false,
+  initialQuestions,
   onBack,
 }: QuestionStudioProps) {
   // Questions State
-  const [questions, setQuestions] = useState<QuestionItem[]>(DEFAULT_QUESTIONS);
+  const [questions, setQuestions] = useState<QuestionItem[]>(
+    initialQuestions && initialQuestions.length > 0 ? initialQuestions : DEFAULT_QUESTIONS
+  );
+
+  // Sync when initialQuestions change
+  useEffect(() => {
+    if (initialQuestions && initialQuestions.length > 0) {
+      setQuestions(initialQuestions);
+    }
+  }, [initialQuestions]);
   const [setCodeIndex, setSetCodeIndex] = useState<number>(0); // 0 = ক, 1 = খ...
   const [timeMinutes, setTimeMinutes] = useState<number>(15);
 
@@ -332,6 +349,82 @@ export default function QuestionStudio({
   const [newQuestionText, setNewQuestionText] = useState<string>("");
   const [newOptions, setNewOptions] = useState<string[]>(["", "", "", ""]);
   const [newAns, setNewAns] = useState<number>(0);
+  const [saveCustomToDb, setSaveCustomToDb] = useState<boolean>(true);
+
+  // Question Bank Search Modal State
+  const [isBankModalOpen, setIsBankModalOpen] = useState<boolean>(false);
+  const [bankSearchQuery, setBankSearchQuery] = useState<string>("");
+  const [bankQuestions, setBankQuestions] = useState<QuestionItem[]>([]);
+  const [selectedBankIds, setSelectedBankIds] = useState<Set<number>>(new Set());
+  const [isBankLoading, setIsBankLoading] = useState<boolean>(false);
+  const [bankChapterFilter, setBankChapterFilter] = useState<string>(initialChapter || "");
+
+  // Load questions from Question Bank API
+  const loadBankQuestions = async (search = bankSearchQuery, chapter = bankChapterFilter) => {
+    setIsBankLoading(true);
+    try {
+      const params = new URLSearchParams();
+      if (initialClassGrade) params.set("classGrade", String(initialClassGrade));
+      if (initialSubject) params.set("subject", initialSubject);
+      if (chapter) params.set("chapter", chapter);
+      if (search && search.trim()) params.set("search", search.trim());
+      params.set("limit", "60");
+
+      const res = await fetch(`/api/teacher/questions?${params.toString()}`);
+      if (res.ok) {
+        const data = await res.json();
+        setBankQuestions(data.questions || []);
+      } else {
+        toast.error("প্রশ্ন ব্যাংক লোড করতে ব্যর্থ হয়েছে");
+      }
+    } catch (err) {
+      console.error("Bank questions fetch error:", err);
+      toast.error("সার্ভার সমস্যা হয়েছে");
+    } finally {
+      setIsBankLoading(false);
+    }
+  };
+
+  // Toggle selection in question bank
+  const toggleSelectBankQuestion = (id: number) => {
+    setSelectedBankIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      return next;
+    });
+  };
+
+  // Select / Unselect all in question bank
+  const handleSelectAllBank = () => {
+    if (selectedBankIds.size === bankQuestions.length && bankQuestions.length > 0) {
+      setSelectedBankIds(new Set());
+    } else {
+      setSelectedBankIds(new Set(bankQuestions.map((q) => q.id)));
+    }
+  };
+
+  // Insert selected bank questions into exam paper
+  const handleInsertBankQuestions = () => {
+    if (selectedBankIds.size === 0) {
+      toast.error("অন্তত একটি প্রশ্ন নির্বাচন করুন");
+      return;
+    }
+    const toAdd = bankQuestions
+      .filter((q) => selectedBankIds.has(q.id))
+      .map((q, idx) => ({
+        ...q,
+        id: Date.now() + idx,
+      }));
+
+    setQuestions((prev) => [...prev, ...toAdd]);
+    toast.success(`${toAdd.length}টি প্রশ্ন সফলভাবে প্রশ্নপত্রে যুক্ত হয়েছে!`);
+    setIsBankModalOpen(false);
+    setSelectedBankIds(new Set());
+  };
 
   const printRef = useRef<HTMLDivElement>(null);
 
@@ -367,9 +460,27 @@ export default function QuestionStudio({
       q: newQuestionText.trim(),
       opts: newOptions.map((o) => o.trim()),
       ans: newAns,
+      info: "শিক্ষক নির্মিত",
     };
 
     setQuestions([...questions, newQ]);
+
+    if (saveCustomToDb) {
+      fetch("/api/teacher/questions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          q: newQuestionText.trim(),
+          opts: newOptions.map((o) => o.trim()),
+          ans: newAns,
+          classGrade: initialClassGrade,
+          subject: initialSubject,
+          chapter: initialChapter || bankChapterFilter || "",
+          info: "শিক্ষক নির্মিত",
+        }),
+      }).catch((err) => console.error("Error saving custom question:", err));
+    }
+
     setIsAddModalOpen(false);
     setNewQuestionText("");
     setNewOptions(["", "", "", ""]);
@@ -569,20 +680,53 @@ export default function QuestionStudio({
                 </button>
               </div>
             )}
-            <h2 className="text-sm font-bold text-slate-800 mb-2">কুইক সেটিংস</h2>
-            <div className="flex items-center justify-center gap-2.5">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-2 mb-2 pb-2 border-b border-slate-100">
+              <div className="text-left">
+                <h2 className="text-sm font-bold text-slate-800">কুইক সেটিংস ও প্রশ্ন ব্যাংক</h2>
+                <div className="text-[11px] text-slate-500 font-sans">
+                  {initialClass} • {initialSubject} {initialChapter ? `(${initialChapter})` : ""} | মোট প্রশ্ন: <span className="font-bold text-emerald-700">{questions.length}টি</span>
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleShuffle}
+                  className="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer"
+                  title="প্রশ্ন শাফল করুন"
+                >
+                  <FaShuffle className="w-3 h-3 text-slate-500" />
+                  <span>শাফল</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <button
+                onClick={() => {
+                  setIsBankModalOpen(true);
+                  if (bankQuestions.length === 0) {
+                    loadBankQuestions();
+                  }
+                }}
+                className="px-3.5 py-1.5 rounded-sm bg-[#008f5d] hover:bg-[#007a4f] text-white text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-colors cursor-pointer"
+              >
+                <FaMagnifyingGlass className="w-3 h-3" />
+                <span>প্রশ্ন ব্যাংক থেকে খুঁজুন</span>
+              </button>
+
               <button
                 onClick={() => setIsAddModalOpen(true)}
-                className="px-4 py-1.5 rounded-sm bg-[#008f5d] hover:bg-[#007a4f] text-white text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-colors cursor-pointer"
+                className="px-3.5 py-1.5 rounded-sm bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-colors cursor-pointer"
               >
                 <FaPlus className="w-3 h-3" />
-                <span>আরও প্রশ্ন যুক্ত করুন</span>
+                <span>+ ম্যানুয়াল প্রশ্ন যোগ করুন</span>
               </button>
 
               <Link
                 href="/teacher/smartboard"
-                className="px-4 py-1.5 rounded-sm bg-[#008f5d] hover:bg-[#007a4f] text-white text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-colors cursor-pointer no-underline"
+                className="px-3.5 py-1.5 rounded-sm bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-colors cursor-pointer no-underline"
               >
+                <FaChalkboardUser className="w-3 h-3" />
                 <span>স্মার্টবোর্ডে নিন</span>
               </Link>
             </div>

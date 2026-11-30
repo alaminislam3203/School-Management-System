@@ -32,6 +32,8 @@ import {
   FaAngleRight,
   FaFolderOpen,
   FaClock,
+  FaDownload,
+  FaSpinner,
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
 
@@ -1469,6 +1471,24 @@ export default function SmartboardPage() {
             <FaEraser className="w-3.5 h-3.5" />
           </button>
 
+          {/* Clear Canvas */}
+          <button
+            onClick={handleClearCanvas}
+            title="বোর্ডের ড্রয়িং মুছুন"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-rose-500 hover:bg-rose-50 hover:text-rose-600 transition-colors"
+          >
+            <FaTrashCan className="w-3.5 h-3.5" />
+          </button>
+
+          {/* Download Slide Image */}
+          <button
+            onClick={handleExportSlideAsImage}
+            title="স্লাইড ইমেজ ডাউনলোড করুন"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-600 hover:bg-slate-100 transition-colors"
+          >
+            <FaDownload className="w-3.5 h-3.5" />
+          </button>
+
           {/* Print All Slides Button (Screenshot 1) */}
           <button
             onClick={handlePrintAll}
@@ -1824,101 +1844,273 @@ export default function SmartboardPage() {
                 </div>
               </div>
 
-              {/* Papers List (Screenshot 2) */}
+              {/* Papers List */}
               <div className="space-y-3 pt-1">
-                {/* Item 1: মডেল টেস্ট */}
-                <div className="bg-white rounded-xl border border-slate-200 p-4 flex items-center justify-between gap-4 hover:border-slate-300 hover:shadow-xs transition-all">
-                  <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 mt-0.5">
-                      <FaFileLines className="w-5 h-5" />
+                {/* When User is Searching */}
+                {searchPaperQuery.trim() !== "" ? (
+                  isLoadingSearch ? (
+                    <div className="py-10 flex flex-col items-center justify-center text-slate-500 gap-2">
+                      <FaSpinner className="w-6 h-6 animate-spin text-blue-600" />
+                      <p className="text-xs font-bangla">প্রশ্ন খোঁজা হচ্ছে...</p>
+                    </div>
+                  ) : searchedQuestions.length > 0 ? (
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between pb-1">
+                        <span className="text-xs font-bold text-slate-700 font-bangla">
+                          {toBnNum(searchedQuestions.length)}টি প্রশ্ন পাওয়া গেছে
+                        </span>
+                        <button
+                          onClick={() =>
+                            handleLoadPaper(
+                              `অনুসন্ধান: ${searchPaperQuery}`,
+                              searchedQuestions
+                            )
+                          }
+                          className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold font-bangla shadow-2xs transition-colors flex items-center gap-1.5"
+                        >
+                          <FaCheck className="w-3 h-3" />
+                          <span>সবগুলো লোড করুন</span>
+                        </button>
+                      </div>
+
+                      {searchedQuestions.map((q, qIdx) => (
+                        <div
+                          key={q.id || qIdx}
+                          className="bg-white rounded-xl border border-slate-200 p-3.5 hover:border-blue-400 hover:shadow-xs transition-all flex items-start justify-between gap-3"
+                        >
+                          <div className="space-y-1">
+                            <p className="text-xs font-bold text-slate-800 font-bangla line-clamp-2">
+                              {toBnNum(qIdx + 1)}. {q.questionText || q.q}
+                            </p>
+                            <div className="text-[11px] text-slate-500 font-bangla flex items-center gap-2">
+                              <span>{q.subject || "সাধারণ"}</span>
+                              {q.chapter && (
+                                <>
+                                  <span>•</span>
+                                  <span>{q.chapter}</span>
+                                </>
+                              )}
+                            </div>
+                          </div>
+                          <button
+                            onClick={() =>
+                              handleLoadPaper(
+                                q.questionText?.slice(0, 20) || "নির্বাচিত প্রশ্ন",
+                                [q]
+                              )
+                            }
+                            className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold font-bangla shrink-0 transition-colors"
+                          >
+                            সিলেক্ট
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="py-10 text-center text-slate-500">
+                      <p className="text-sm font-bangla font-semibold">
+                        কোনো প্রশ্ন পাওয়া যায়নি
+                      </p>
+                      <p className="text-xs text-slate-400 font-bangla mt-1">
+                        অন্য কোনো বিষয় বা কীওয়ার্ড দিয়ে অনুসন্ধান করুন
+                      </p>
+                    </div>
+                  )
+                ) : (
+                  <>
+                    {/* Item 0: Question Studio Paper if Available */}
+                    {currentStudioPaper &&
+                      Array.isArray(currentStudioPaper.questions) &&
+                      currentStudioPaper.questions.length > 0 && (
+                        <div className="bg-gradient-to-r from-emerald-50/50 to-white rounded-xl border-2 border-emerald-300 p-4 flex items-center justify-between gap-4 hover:shadow-xs transition-all">
+                          <div className="flex items-start gap-3">
+                            <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+                              <FaFileLines className="w-5 h-5" />
+                            </div>
+
+                            <div className="space-y-1">
+                              <div className="flex items-center gap-2">
+                                <h5 className="text-sm font-bold text-slate-900 font-bangla">
+                                  {currentStudioPaper.title || "কাস্টম তৈরি প্রশ্নপত্র"}
+                                </h5>
+                                <span className="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold font-bangla">
+                                  প্রশ্ন মেকার থেকে
+                                </span>
+                              </div>
+                              <div className="text-xs text-slate-500 font-bangla flex items-center gap-2">
+                                <span>{currentStudioPaper.className || "কাস্টম শ্রেণি"}</span>
+                                <span>•</span>
+                                <span>{currentStudioPaper.subject || "কাস্টম বিষয়"}</span>
+                              </div>
+                              <div className="text-[11px] text-emerald-700 font-bangla font-semibold">
+                                মোট প্রশ্ন: {toBnNum(currentStudioPaper.questions.length)}টি
+                              </div>
+                            </div>
+                          </div>
+
+                          <button
+                            onClick={() =>
+                              handleLoadPaper(
+                                currentStudioPaper.title || "কাস্টম প্রশ্নপত্র",
+                                currentStudioPaper.questions,
+                                currentStudioPaper.author
+                              )
+                            }
+                            className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold font-bangla flex items-center gap-1.5 shadow-2xs transition-colors shrink-0"
+                          >
+                            <FaCheck className="w-3 h-3" />
+                            <span>Select</span>
+                          </button>
+                        </div>
+                      )}
+
+                    {/* Item 1: আইসিটি প্রশ্ন ব্যাংক */}
+                    <div className="bg-white rounded-xl border border-slate-200 p-4 flex items-center justify-between gap-4 hover:border-slate-300 hover:shadow-xs transition-all">
+                      <div className="flex items-start gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
+                          <FaFileLines className="w-5 h-5" />
+                        </div>
+
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-2">
+                            <h5 className="text-sm font-bold text-slate-900 font-bangla">
+                              এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি (ICT) মডেল টেস্ট
+                            </h5>
+                            <span className="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-bold font-bangla">
+                              প্রশ্ন ব্যাংক
+                            </span>
+                          </div>
+                          <div className="text-xs text-slate-500 font-bangla flex items-center gap-2">
+                            <span>এইচএসসি</span>
+                            <span>•</span>
+                            <span>আইসিটি (ICT)</span>
+                          </div>
+                          <div className="text-[11px] text-slate-500 font-bangla">
+                            অধ্যায়: কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং
+                          </div>
+
+                          <div className="flex items-center gap-2 pt-1">
+                            <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold font-bangla">
+                              ২৫টি বহুনির্বাচনী
+                            </span>
+                            <span className="text-[10px] text-slate-400 flex items-center gap-1 font-sans">
+                              <FaClock className="w-2.5 h-2.5" />
+                              Active Bank
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <button
+                        onClick={handleLoadIctPaper}
+                        className="px-4 py-2 rounded-lg bg-[#0F2442] hover:bg-slate-800 text-white text-xs font-bold font-bangla flex items-center gap-1.5 shadow-2xs transition-colors shrink-0"
+                      >
+                        <FaCheck className="w-3 h-3" />
+                        <span>Select</span>
+                      </button>
                     </div>
 
-                    <div className="space-y-1">
-                      <h5 className="text-sm font-bold text-slate-900 font-bangla">
-                        মডেল টেস্ট
-                      </h5>
-                      <div className="text-xs text-slate-500 font-bangla flex items-center gap-2">
-                        <span>নবম/দশম</span>
-                        <span>•</span>
-                        <span>বাংলা ১ম পত্র</span>
-                      </div>
-                      <div className="text-[11px] text-slate-500 font-bangla">
-                        অধ্যায়: এসএসসি ২০২৬ প্রশ্ন
+                    {/* Item 2: মডেল টেস্ট (নবম/দশম বাংলা ১ম পত্র) */}
+                    <div className="bg-white rounded-xl border border-slate-200 p-4 flex items-center justify-between gap-4 hover:border-slate-300 hover:shadow-xs transition-all">
+                      <div className="flex items-start gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 mt-0.5">
+                          <FaFileLines className="w-5 h-5" />
+                        </div>
+
+                        <div className="space-y-1">
+                          <h5 className="text-sm font-bold text-slate-900 font-bangla">
+                            মডেল টেস্ট (এসএসসি ২০২৬)
+                          </h5>
+                          <div className="text-xs text-slate-500 font-bangla flex items-center gap-2">
+                            <span>নবম/দশম</span>
+                            <span>•</span>
+                            <span>বাংলা ১ম পত্র</span>
+                          </div>
+                          <div className="text-[11px] text-slate-500 font-bangla">
+                            অধ্যায়: এসএসসি ২০২৬ প্রশ্ন
+                          </div>
+
+                          <div className="flex items-center gap-2 pt-1">
+                            <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold font-bangla">
+                              বহুনির্বাচনী
+                            </span>
+                            <span className="text-[10px] text-slate-400 flex items-center gap-1 font-sans">
+                              <FaClock className="w-2.5 h-2.5" />
+                              19 hours ago
+                            </span>
+                          </div>
+                        </div>
                       </div>
 
-                      <div className="flex items-center gap-2 pt-1">
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold font-bangla">
-                          বহুনির্বাচনী
-                        </span>
-                        <span className="text-[10px] text-slate-400 flex items-center gap-1 font-sans">
-                          <FaClock className="w-2.5 h-2.5" />
-                          19 hours ago
-                        </span>
-                      </div>
+                      <button
+                        onClick={() => handleLoadPaper("মডেল টেস্ট", DEFAULT_QUESTIONS)}
+                        className="px-4 py-2 rounded-lg bg-[#0F2442] hover:bg-slate-800 text-white text-xs font-bold font-bangla flex items-center gap-1.5 shadow-2xs transition-colors shrink-0"
+                      >
+                        <FaCheck className="w-3 h-3" />
+                        <span>Select</span>
+                      </button>
                     </div>
-                  </div>
 
-                  {/* Select Button */}
-                  <button
-                    onClick={() => handleLoadPaper("মডেল টেস্ট")}
-                    className="px-4 py-2 rounded-lg bg-[#0F2442] hover:bg-slate-800 text-white text-xs font-bold font-bangla flex items-center gap-1.5 shadow-2xs transition-colors shrink-0"
-                  >
-                    <FaCheck className="w-3 h-3" />
-                    <span>Select</span>
-                  </button>
-                </div>
+                    {/* Item 3: পদার্থবিজ্ঞান অর্ধ-বার্ষিক */}
+                    <div className="bg-white rounded-xl border border-slate-200 p-4 flex items-center justify-between gap-4 hover:border-slate-300 hover:shadow-xs transition-all">
+                      <div className="flex items-start gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0 mt-0.5">
+                          <FaFileLines className="w-5 h-5" />
+                        </div>
 
-                {/* Item 2: পদার্থবিজ্ঞান অর্ধ-বার্ষিক */}
-                <div className="bg-white rounded-xl border border-slate-200 p-4 flex items-center justify-between gap-4 hover:border-slate-300 hover:shadow-xs transition-all">
-                  <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0 mt-0.5">
-                      <FaFileLines className="w-5 h-5" />
+                        <div className="space-y-1">
+                          <h5 className="text-sm font-bold text-slate-900 font-bangla">
+                            পদার্থবিজ্ঞান চূড়ান্ত মডেল টেস্ট
+                          </h5>
+                          <div className="text-xs text-slate-500 font-bangla flex items-center gap-2">
+                            <span>এইচএসসি</span>
+                            <span>•</span>
+                            <span>পদার্থবিজ্ঞান ১ম পত্র</span>
+                          </div>
+                          <div className="text-[11px] text-slate-500 font-bangla">
+                            অধ্যায়: ভেক্টর ও গতিবিদ্যা
+                          </div>
+
+                          <div className="flex items-center gap-2 pt-1">
+                            <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold font-bangla">
+                              বহুনির্বাচনী
+                            </span>
+                            <span className="text-[10px] text-slate-400 flex items-center gap-1 font-sans">
+                              <FaClock className="w-2.5 h-2.5" />
+                              2 days ago
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <button
+                        onClick={() => handleLoadPaper("পদার্থবিজ্ঞান চূড়ান্ত মডেল টেস্ট")}
+                        className="px-4 py-2 rounded-lg bg-[#0F2442] hover:bg-slate-800 text-white text-xs font-bold font-bangla flex items-center gap-1.5 shadow-2xs transition-colors shrink-0"
+                      >
+                        <FaCheck className="w-3 h-3" />
+                        <span>Select</span>
+                      </button>
                     </div>
-
-                    <div className="space-y-1">
-                      <h5 className="text-sm font-bold text-slate-900 font-bangla">
-                        পদার্থবিজ্ঞান চূড়ান্ত মডেল টেস্ট
-                      </h5>
-                      <div className="text-xs text-slate-500 font-bangla flex items-center gap-2">
-                        <span>এইচএসসি</span>
-                        <span>•</span>
-                        <span>পদার্থবিজ্ঞান ১ম পত্র</span>
-                      </div>
-                      <div className="text-[11px] text-slate-500 font-bangla">
-                        অধ্যায়: ভেক্টর ও গতিবিদ্যা
-                      </div>
-
-                      <div className="flex items-center gap-2 pt-1">
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold font-bangla">
-                          বহুনির্বাচনী
-                        </span>
-                        <span className="text-[10px] text-slate-400 flex items-center gap-1 font-sans">
-                          <FaClock className="w-2.5 h-2.5" />
-                          2 days ago
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <button
-                    onClick={() => handleLoadPaper("পদার্থবিজ্ঞান চূড়ান্ত মডেল টেস্ট")}
-                    className="px-4 py-2 rounded-lg bg-[#0F2442] hover:bg-slate-800 text-white text-xs font-bold font-bangla flex items-center gap-1.5 shadow-2xs transition-colors shrink-0"
-                  >
-                    <FaCheck className="w-3 h-3" />
-                    <span>Select</span>
-                  </button>
-                </div>
+                  </>
+                )}
               </div>
             </div>
 
             {/* Modal Footer */}
             <div className="p-4 border-t border-slate-100 bg-slate-50 flex items-center justify-between text-xs text-slate-500 font-bangla">
-              <span>{toBnNum(2)}টি প্রশ্নপত্র দেখানো হচ্ছে</span>
+              <span>
+                {toBnNum(
+                  searchPaperQuery.trim()
+                    ? searchedQuestions.length
+                    : 3 + (currentStudioPaper ? 1 : 0)
+                )}
+                টি অপশন উপলব্ধ
+              </span>
               <button
                 onClick={() => toast.success("প্রশ্নপত্রের তালিকা আপডেট করা হয়েছে")}
                 className="text-blue-600 hover:underline font-medium"
               >
-                রিফ্রেশ করে নতুন প্রশ্ন দেখুন
+                রিফ্রেশ
               </button>
             </div>
           </div>

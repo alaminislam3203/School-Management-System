@@ -51,26 +51,62 @@ export default function OmrEvaluatePage() {
   const mediaStreamRef = useRef<MediaStream | null>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
 
-  // Load tokens from localStorage
+  // Load tokens from Database API and localStorage (production ready across all devices)
   useEffect(() => {
+    let localTokens: OmrToken[] = [];
     try {
       const saved = localStorage.getItem(TOKENS_STORAGE_KEY);
       if (saved) {
-        const parsed: OmrToken[] = JSON.parse(saved);
-        setTokens(parsed);
-
-        // Check query param for pre-selected token
-        if (typeof window !== "undefined") {
-          const params = new URLSearchParams(window.location.search);
-          const tkn = params.get("token");
-          if (tkn && parsed.some((t) => t.tokenCode === tkn)) {
-            setSelectedTokenCode(tkn);
-          } else if (parsed.length > 0) {
-            setSelectedTokenCode(parsed[0].tokenCode);
-          }
+        localTokens = JSON.parse(saved);
+        setTokens(localTokens);
+        if (localTokens.length > 0) {
+          setSelectedTokenCode(localTokens[0].tokenCode);
         }
       }
     } catch {}
+
+    // Cross-device sync: fetch tokens from production database API
+    const fetchTokensFromApi = async () => {
+      try {
+        const res = await fetch("/api/omr/tokens");
+        const data = await res.json();
+        if (data.success && Array.isArray(data.tokens) && data.tokens.length > 0) {
+          const serverTokens: OmrToken[] = data.tokens;
+          const tokenMap = new Map<string, OmrToken>();
+          serverTokens.forEach((t) => tokenMap.set(t.tokenCode, t));
+          localTokens.forEach((t) => tokenMap.set(t.tokenCode, t));
+          const merged = Array.from(tokenMap.values());
+          // Sort newest first
+          merged.sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+          setTokens(merged);
+          localStorage.setItem(TOKENS_STORAGE_KEY, JSON.stringify(merged));
+
+          // Auto select if query param matches or first token
+          if (typeof window !== "undefined") {
+            const params = new URLSearchParams(window.location.search);
+            const tkn = params.get("token");
+            if (tkn && merged.some((t) => t.tokenCode === tkn)) {
+              setSelectedTokenCode(tkn);
+            } else if (!selectedTokenCode && merged.length > 0) {
+              setSelectedTokenCode(merged[0].tokenCode);
+            }
+          }
+        }
+      } catch (err) {
+        console.warn("Failed to fetch tokens from API:", err);
+      }
+    };
+
+    fetchTokensFromApi();
+
+    // Check query param for pre-selected token
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const tkn = params.get("token");
+      if (tkn) {
+        setSelectedTokenCode(tkn);
+      }
+    }
   }, []);
 
   // Selected Token object

@@ -47,30 +47,62 @@ export default function OmrTokensPage() {
 
   // Load saved tokens & parse URL params from Step 1 (OMR Generator)
   useEffect(() => {
+    let localTokens: OmrToken[] = [];
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        setTokens(JSON.parse(saved));
+        localTokens = JSON.parse(saved);
+        setTokens(localTokens);
       }
+    } catch {}
 
-      if (typeof window !== "undefined") {
-        const params = new URLSearchParams(window.location.search);
-        const codeParam = params.get("code");
-        const tmplParam = params.get("template");
-        const titleParam = params.get("title");
-        if (codeParam) {
-          setSheetCode(codeParam);
-          setShowCreateModal(true);
+    // Fetch from Database API for cross-device sync (production ready)
+    const fetchServerTokens = async () => {
+      try {
+        const res = await fetch("/api/omr/tokens");
+        const data = await res.json();
+        if (data.success && Array.isArray(data.tokens)) {
+          const serverTokens: OmrToken[] = data.tokens;
+          const tokenMap = new Map<string, OmrToken>();
+          serverTokens.forEach((t) => tokenMap.set(t.tokenCode, t));
+          localTokens.forEach((t) => tokenMap.set(t.tokenCode, t));
+          const merged = Array.from(tokenMap.values());
+          // Sort newest first
+          merged.sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+          setTokens(merged);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+
+          // If local had unsynced tokens, sync them up to server
+          if (localTokens.length > 0) {
+            fetch("/api/omr/tokens", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ bulkTokens: merged }),
+            }).catch(() => {});
+          }
         }
-        if (tmplParam === "standard" || tmplParam === "signature") {
-          setTemplateType(tmplParam);
-        }
-        if (titleParam) {
-          setTitle(titleParam);
-        }
+      } catch (err) {
+        console.warn("Server sync error, continuing with local storage:", err);
       }
-    } catch {
-      // ignore
+    };
+
+    fetchServerTokens();
+
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const codeParam = params.get("code");
+      const tmplParam = params.get("template");
+      const titleParam = params.get("title");
+      if (codeParam) {
+        setSheetCode(codeParam);
+        setShowCreateModal(true);
+      }
+      if (tmplParam === "standard" || tmplParam === "signature") {
+        setTemplateType(tmplParam);
+      }
+      if (titleParam) {
+        setTitle(titleParam);
+      }
     }
   }, []);
 
@@ -79,9 +111,7 @@ export default function OmrTokensPage() {
     setTokens(updated);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-    } catch {
-      // ignore
-    }
+    } catch {}
   };
 
   // Copy token code
@@ -93,16 +123,27 @@ export default function OmrTokensPage() {
   };
 
   // Delete token
-  const handleDeleteToken = (id: string) => {
+  const handleDeleteToken = async (id: string) => {
     if (confirm("আপনি কি নিশ্চিত এই টোকেনটি মুছে ফেলতে চান?")) {
+      const tokenToDelete = tokens.find((t) => t.id === id);
       const updated = tokens.filter((t) => t.id !== id);
       saveTokens(updated);
       toast.success("টোকেন মুছে ফেলা হয়েছে");
+
+      // Delete from Database API
+      try {
+        await fetch(
+          `/api/omr/tokens?id=${encodeURIComponent(id)}&tokenCode=${encodeURIComponent(
+            tokenToDelete?.tokenCode || ""
+          )}`,
+          { method: "DELETE" }
+        );
+      } catch {}
     }
   };
 
   // Handle Token Generation (Modal Submit)
-  const handleGenerateToken = (e: React.FormEvent) => {
+  const handleGenerateToken = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim()) {
       toast.error("অনুগ্রহ করে পরীক্ষার টাইটেল দিন");
@@ -121,13 +162,25 @@ export default function OmrTokensPage() {
       createdAt: new Date().toLocaleDateString("bn-BD"),
     };
 
-    saveTokens([newToken, ...tokens]);
+    const updated = [newToken, ...tokens];
+    saveTokens(updated);
     setShowCreateModal(false);
     setTitle("");
     setSheetCode("0");
     setNegativeMarks(0);
     setTemplateType("signature");
     toast.success("নতুন OMR টোকেন সফলভাবে তৈরি হয়েছে!");
+
+    // Save to Database API for cross-device & production sync
+    try {
+      await fetch("/api/omr/tokens", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token: newToken }),
+      });
+    } catch (err) {
+      console.warn("Failed to persist token to server:", err);
+    }
   };
 
   return (

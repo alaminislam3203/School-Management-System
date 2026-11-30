@@ -745,6 +745,319 @@ export default function OmrTokensPage() {
           </div>
         </div>
       )}
+
+      {/* ─── MODAL: OMR টোকেন এর বিস্তারিত তথ্য ও উত্তরপত্র ম্যানেজ (MATCHING UPLOADED SCREENSHOT) ─── */}
+      {managingToken && (() => {
+        const totalQ = Number(managingToken.totalQuestions) || 30;
+        const halfQ = Math.ceil(totalQ / 2);
+        const answeredQ = Object.keys(currentAnswers).length;
+        const remainingQ = Math.max(0, totalQ - answeredQ);
+
+        const renderQuestionItem = (qNum: number) => {
+          return (
+            <div key={qNum} className="flex items-center justify-between gap-1 py-0.5">
+              <span className="w-4 sm:w-5 text-right text-xs font-bold text-slate-800 font-bangla shrink-0">
+                {toBnNum(qNum)}
+              </span>
+              <div className="flex items-center gap-1 sm:gap-1.5">
+                {["ক", "খ", "গ", "ঘ"].map((opt, optIdx) => {
+                  const isSelected = currentAnswers[qNum] === optIdx;
+                  return (
+                    <button
+                      key={opt}
+                      type="button"
+                      onClick={() => handleToggleAnswer(qNum, optIdx)}
+                      className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full border text-[10.5px] sm:text-xs font-bold flex items-center justify-center transition-all ${
+                        isSelected
+                          ? "bg-slate-900 border-slate-900 text-white shadow-xs scale-105"
+                          : "bg-white border-slate-400 text-slate-700 hover:border-slate-800 hover:bg-slate-50"
+                      }`}
+                    >
+                      {opt}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        };
+
+        return (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
+            <div className="bg-white rounded-2xl w-full max-w-xl shadow-2xl border border-slate-200 overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-150 flex flex-col max-h-[92vh]">
+              {/* Scrollable Container */}
+              <div className="p-4 sm:p-6 overflow-y-auto space-y-4">
+                {/* 1. Top Centered Badge matching Screenshot */}
+                <div className="relative flex items-center justify-center">
+                  <div className="border border-slate-200/90 rounded-md px-4 py-1.5 flex items-center gap-1.5 bg-slate-50/70 text-xs sm:text-sm font-bold text-slate-800 shadow-2xs font-bangla">
+                    <span className="text-red-500">🎯</span>
+                    <span>OMR টোকেন এর বিস্তারিত তথ্য</span>
+                  </div>
+                  <button
+                    onClick={() => setManagingToken(null)}
+                    className="absolute right-0 top-0 p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition-colors"
+                    title="বন্ধ করুন"
+                  >
+                    <FaXmark className="w-5 h-5" />
+                  </button>
+                </div>
+
+                {/* 2. Title & Edit Button matching Screenshot */}
+                <div className="pb-2 border-b border-slate-100">
+                  {!isEditingToken ? (
+                    <div className="flex items-center justify-between">
+                      <h2 className="text-base sm:text-lg font-bold text-slate-900 font-sans truncate">
+                        {managingToken.title}
+                      </h2>
+                      <button
+                        onClick={() => setIsEditingToken(true)}
+                        className="border border-amber-500 text-amber-600 hover:bg-amber-50 px-3 py-1 rounded-md text-xs font-bold flex items-center gap-1.5 transition-colors font-bangla"
+                      >
+                        <FaPenToSquare className="w-3 h-3" />
+                        <span>Edit</span>
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="bg-amber-50/60 border border-amber-200 rounded-xl p-3 space-y-2.5">
+                      <div className="text-xs font-bold text-amber-900 font-bangla">
+                        টোকেনের তথ্য সম্পাদন করুন:
+                      </div>
+                      <input
+                        type="text"
+                        value={editTitle}
+                        onChange={(e) => setEditTitle(e.target.value)}
+                        placeholder="পরীক্ষার নাম বা টাইটেল"
+                        className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold font-bangla focus:outline-none focus:border-amber-500"
+                      />
+                      <div className="grid grid-cols-2 gap-2">
+                        <div>
+                          <label className="text-[11px] text-slate-600 font-bold block mb-1 font-bangla">
+                            মোট প্রশ্ন সংখ্যা
+                          </label>
+                          <input
+                            type="number"
+                            min={5}
+                            max={100}
+                            value={editQuestions}
+                            onChange={(e) => setEditQuestions(Number(e.target.value))}
+                            className="w-full px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-bold"
+                          />
+                        </div>
+                        <div>
+                          <label className="text-[11px] text-slate-600 font-bold block mb-1 font-bangla">
+                            নেগেটিভ মার্ক
+                          </label>
+                          <select
+                            value={editNegative}
+                            onChange={(e) => setEditNegative(Number(e.target.value))}
+                            className="w-full px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-bold font-bangla"
+                          >
+                            <option value={0}>নেই (0)</option>
+                            <option value={0.25}>০.২৫ (0.25)</option>
+                            <option value={0.5}>০.৫০ (0.50)</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div className="flex justify-end gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => setIsEditingToken(false)}
+                          className="px-3 py-1 rounded-md border border-slate-300 text-slate-600 text-xs font-bold hover:bg-slate-100 font-bangla"
+                        >
+                          বাতিল
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handleSaveAnswers}
+                          className="px-3 py-1 rounded-md bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold font-bangla"
+                        >
+                          সংরক্ষণ
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* 3. Stats & OMR Preview Row matching Screenshot */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-stretch">
+                  {/* Left 2 Cols: Box 1 & Box 2 */}
+                  <div className="sm:col-span-2 space-y-2.5">
+                    {/* Box 1: Stats */}
+                    <div className="bg-slate-50/80 border border-slate-200/80 rounded-xl p-3 space-y-1 text-xs text-slate-700 font-bangla">
+                      <div>
+                        মোট প্রশ্ন: <span className="font-bold">{toBnNum(totalQ)}</span>
+                      </div>
+                      <div>
+                        নেগেটিভ মার্কিং:{" "}
+                        <span className="font-bold">
+                          {managingToken.negativeMarks > 0
+                            ? toBnNum(managingToken.negativeMarks)
+                            : "নেই"}
+                        </span>
+                      </div>
+                      <div>
+                        উত্তরপত্র:{" "}
+                        {remainingQ > 0 ? (
+                          <span className="text-red-500 font-bold">
+                            {toBnNum(remainingQ)} প্রশ্ন বাকি আছে
+                          </span>
+                        ) : (
+                          <span className="text-emerald-600 font-bold">
+                            সম্পূর্ণ হয়েছে
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Box 2: Creator & Timestamp */}
+                    <div className="bg-slate-50/80 border border-slate-200/80 rounded-xl p-3 space-y-1 text-xs text-slate-700 font-bangla">
+                      <div>
+                        তৈরী করেছেন:{" "}
+                        <span className="font-bold text-slate-900">
+                          {managingToken.creatorName || "Merxo Dev"}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1.5 text-slate-500">
+                        <FaClock className="w-3 h-3 text-slate-400" />
+                        <span>{managingToken.createdAt} 04:00 PM</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Right 1 Col: OMR Template Preview */}
+                  <div className="border border-slate-200 rounded-xl p-2 flex flex-col items-center justify-between text-center bg-white shadow-2xs">
+                    {/* Thumbnail Representation of Signature / Standard OMR */}
+                    <div className="w-full h-28 bg-slate-50 rounded-lg border border-slate-200 p-1 flex flex-col items-center justify-between overflow-hidden">
+                      <div className="w-full flex justify-between items-center px-1 py-0.5 border-b border-rose-200">
+                        <div className="w-1.5 h-1.5 bg-black" />
+                        <div className="flex gap-0.5">
+                          <div className="w-1 h-1 bg-black" />
+                          <div className="w-1 h-1 bg-black" />
+                          <div className="w-1 h-1 bg-black" />
+                        </div>
+                        <div className="w-1.5 h-1.5 bg-black" />
+                      </div>
+
+                      <div className="w-full border border-rose-200 bg-rose-50/50 p-0.5 rounded-xs text-[6.5px] text-rose-800 font-bangla flex justify-around">
+                        <span>স্বাক্ষর ১</span>
+                        <span>স্বাক্ষর ২</span>
+                      </div>
+
+                      <div className="w-full grid grid-cols-4 gap-0.5 pt-0.5">
+                        {Array.from({ length: 4 }).map((_, c) => (
+                          <div key={c} className="space-y-0.5">
+                            {Array.from({ length: 6 }).map((_, r) => (
+                              <div
+                                key={r}
+                                className="h-0.5 bg-rose-300/80 rounded-full"
+                              />
+                            ))}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <span className="text-xs font-bold text-slate-800 font-sans mt-1.5">
+                      {managingToken.templateType === "signature"
+                        ? "Signature OMR"
+                        : "Standard OMR"}
+                    </span>
+                  </div>
+                </div>
+
+                {/* 4. Notice Text matching Screenshot */}
+                <div className="text-center text-xs font-bold text-red-500 font-bangla pt-1">
+                  ** উত্তরপত্র আপডেট করুন।
+                </div>
+
+                <hr className="border-slate-200" />
+
+                {/* 5. Set Code Selector (User Requested Dynamic Feature) */}
+                <div className="flex items-center justify-center gap-1.5 sm:gap-2">
+                  <span className="text-xs font-bold text-slate-700 font-bangla">
+                    প্রশ্নের সেট কোড:
+                  </span>
+                  {["ক", "খ", "গ", "ঘ"].map((set) => {
+                    const isSetFilled =
+                      managingToken.answerKeys?.[set] &&
+                      Object.keys(managingToken.answerKeys[set]).length > 0;
+                    return (
+                      <button
+                        key={set}
+                        type="button"
+                        onClick={() => handleSelectSet(set)}
+                        className={`px-3 py-1 rounded-md text-xs font-bold font-bangla transition-all flex items-center gap-1 ${
+                          activeSetCode === set
+                            ? "bg-[#051e36] text-white shadow-xs"
+                            : "bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200"
+                        }`}
+                      >
+                        <span>সেট {set}</span>
+                        {isSetFilled && (
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* 6. Instruction Box matching Screenshot */}
+                <div className="border border-slate-200 rounded-lg p-2.5 text-center text-xs text-slate-600 bg-white font-bangla">
+                  আপনার প্রশ্নের উত্তরগুলো মার্ক করে নিচে ‘Save’ বাটনে ক্লিক করুন
+                </div>
+
+                {/* 7. Answer Sheet Container matching Screenshot */}
+                <div>
+                  {/* Header Bar */}
+                  <div className="bg-[#566b82] text-white text-xs sm:text-sm font-bold text-center py-2 rounded-t-lg font-bangla shadow-xs">
+                    উত্তরপত্র {activeSetCode ? `(সেট: ${activeSetCode})` : ""}
+                  </div>
+
+                  {/* 2-Column Question Grid */}
+                  <div className="bg-[#edf2f7] border-x border-b border-slate-200 rounded-b-lg p-3 sm:p-4">
+                    <div className="grid grid-cols-2 gap-x-3 sm:gap-x-6 gap-y-1.5 sm:gap-y-2">
+                      {/* Column 1: Questions 1 to half */}
+                      <div className="space-y-1.5 sm:space-y-2">
+                        {Array.from({ length: halfQ }).map((_, i) => {
+                          const qNum = i + 1;
+                          return renderQuestionItem(qNum);
+                        })}
+                      </div>
+
+                      {/* Column 2: Questions half+1 to total */}
+                      <div className="space-y-1.5 sm:space-y-2">
+                        {Array.from({ length: totalQ - halfQ }).map((_, i) => {
+                          const qNum = halfQ + i + 1;
+                          return renderQuestionItem(qNum);
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 8. Action Buttons matching Screenshot */}
+                <div className="flex flex-col items-center gap-2.5 pt-2">
+                  <button
+                    type="button"
+                    onClick={handleSaveAnswers}
+                    className="w-full sm:w-48 bg-[#f59e0b] hover:bg-[#d97706] text-white font-bold text-xs sm:text-sm py-2 px-6 rounded-md shadow-xs transition-colors font-bangla"
+                  >
+                    Save করুন
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleCompleteAnswers}
+                    className="w-full sm:w-64 bg-[#94a3b8] hover:bg-[#64748b] text-white font-bold text-xs sm:text-sm py-2 px-6 rounded-md shadow-xs transition-colors font-bangla"
+                  >
+                    উত্তরপত্র সম্পূর্ণ করুন
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }

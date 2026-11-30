@@ -155,53 +155,73 @@ export default function OmrEvaluatePage() {
     }
   };
 
-  // Start Live Camera
+  // Smart Camera Handler: Mobile Native Capture & Desktop WebRTC Stream
+  const handleCameraClick = () => {
+    const isMobile =
+      typeof navigator !== "undefined" &&
+      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+        navigator.userAgent
+      );
+
+    if (isMobile) {
+      // On mobile devices, native camera capture has 100% hardware support, autofocus & high resolution
+      cameraInputRef.current?.click();
+    } else {
+      // On desktop / laptop, launch the live webcam stream
+      startCamera();
+    }
+  };
+
+  // Start Live Camera (WebRTC)
   const startCamera = async () => {
     // Check if running in a secure context or if mediaDevices is supported
-    if (typeof window === "undefined" || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      if (typeof window !== "undefined" && window.isSecureContext === false) {
-        toast.error("ক্যামেরা ব্যবহারের জন্য HTTPS অথবা localhost প্রয়োজন। ফাইল ব্রাউজ বা মোবাইল ক্যামেরা ব্যবহার করুন।");
-      } else {
-        toast.error("আপনার ব্রাউজারে ওয়েবক্যাম সাপোর্ট পাওয়া যায়নি।");
-      }
+    if (
+      typeof window === "undefined" ||
+      !navigator.mediaDevices ||
+      !navigator.mediaDevices.getUserMedia
+    ) {
+      toast("ডিভাইসের ক্যামেরা ওপেন করা হচ্ছে...", { icon: "📷" });
       cameraInputRef.current?.click();
       return;
     }
 
     try {
       let stream: MediaStream | null = null;
-      // 1st attempt: try environment (rear camera for mobile/tablets) with ideal constraint
+      // 1st attempt: try rear camera (ideal for mobile/tablets)
       try {
         stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: "environment" } },
+          video: {
+            facingMode: { ideal: "environment" },
+            width: { ideal: 1280 },
+            height: { ideal: 720 },
+          },
+          audio: false,
         });
       } catch {
-        // 2nd attempt fallback: general video stream (laptop webcam / USB camera)
+        // 2nd attempt: general video stream (laptop webcam / USB camera)
         stream = await navigator.mediaDevices.getUserMedia({
           video: true,
+          audio: false,
         });
       }
 
       if (stream) {
         mediaStreamRef.current = stream;
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
-        }
         setIsCameraActive(true);
+        setTimeout(() => {
+          if (videoRef.current) {
+            videoRef.current.srcObject = stream;
+            videoRef.current.muted = true;
+            videoRef.current.play().catch(() => {});
+          }
+        }, 150);
         toast.success("ক্যামেরা চালু হয়েছে");
       }
     } catch (err: unknown) {
-      console.error("Camera access error:", err);
-      const error = err as { name?: string; message?: string };
-      if (error?.name === "NotAllowedError" || error?.name === "PermissionDeniedError") {
-        toast.error("ক্যামেরার পারমিশন ব্লক করা আছে! অনুগ্রহ করে ব্রাউজারের অ্যাড্রেস বার থেকে Camera Allow করুন।");
-      } else if (error?.name === "NotFoundError" || error?.name === "DevicesNotFoundError") {
-        toast.error("আপনার ডিভাইসে কোনো ক্যামেরা বা ওয়েবক্যাম খুঁজে পাওয়া যায়নি।");
-      } else if (error?.name === "NotReadableError" || error?.name === "TrackStartError") {
-        toast.error("ক্যামেরাটি অন্য কোনো অ্যাপে ব্যবহৃত হচ্ছে। অন্য অ্যাপ বন্ধ করে চেষ্টা করুন।");
-      } else {
-        toast.error("ক্যামেরা চালু করা সম্ভব হয়নি। অনুগ্রহ করে ফাইল আপলোড বা সরাসরি ছবি তুলুন।");
-      }
+      console.warn("Live stream error, falling back to native camera:", err);
+      // Fallback to native camera input on error so user is never blocked
+      cameraInputRef.current?.click();
+      toast.error("লাইভ স্ট্রিম চালু না হওয়ায় সরাসরি ক্যামেরা চালু করা হয়েছে");
     }
   };
 

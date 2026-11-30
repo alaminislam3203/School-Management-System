@@ -580,20 +580,6 @@ export default function NewQuestionPage() {
               >
                 {selectedSubject ? selectedSubject.name : "বিষয়"}
               </span>
-              {/* 4-corner expand icon matching Screenshot 1 */}
-              <div className="text-slate-400 group-hover:text-slate-700 transition-colors">
-                <svg
-                  className="w-4 h-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" />
-                </svg>
-              </div>
             </div>
 
             {/* Selector 4: অধ্যায় with [⛶] Expand Modal Trigger */}
@@ -610,19 +596,6 @@ export default function NewQuestionPage() {
               >
                 {selectedChapter ? selectedChapter : "অধ্যায়"}
               </span>
-              <div className="text-slate-400 group-hover:text-slate-700 transition-colors">
-                <svg
-                  className="w-4 h-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" />
-                </svg>
-              </div>
             </div>
 
             {/* Row: টাইপ Dropdown + Number Input (100) matching Screenshot 1 & 3 */}

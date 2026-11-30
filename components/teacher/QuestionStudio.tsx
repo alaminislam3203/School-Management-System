@@ -1210,26 +1210,35 @@ export default function QuestionStudio({
                 <ToggleSwitch checked={isEditMode} onChange={setIsEditMode} />
               </div>
 
-              {isEditMode && (
-                <div className="bg-[#fefce8] border border-[#fde047] rounded-md p-3 text-xs font-sans space-y-2 text-[#854d0e] animate-fadeIn">
-                  <div className="flex items-center gap-1.5 font-bold text-[#a16207]">
-                    <span className="w-4 h-4 rounded-full bg-[#ca8a04] text-white flex items-center justify-center text-[10px] shrink-0 font-black">
-                      ✓
-                    </span>
-                    <span className="text-[13px]">এডিটিং মোড চালু রয়েছে</span>
+              {/* Smooth Animated Alert for Expand / Collapse */}
+              <div
+                className={`grid transition-all duration-300 ease-in-out ${
+                  isEditMode
+                    ? "grid-rows-[1fr] opacity-100"
+                    : "grid-rows-[0fr] opacity-0 pointer-events-none"
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <div className="bg-[#fefce8] border border-[#fde047] rounded-md p-3 text-xs font-sans space-y-2 text-[#854d0e] shadow-2xs">
+                    <div className="flex items-center gap-1.5 font-bold text-[#a16207]">
+                      <span className="w-4 h-4 rounded-full bg-[#ca8a04] text-white flex items-center justify-center text-[10px] shrink-0 font-black">
+                        ✓
+                      </span>
+                      <span className="text-[13px]">এডিটিং মোড চালু রয়েছে</span>
+                    </div>
+                    <p className="text-[11px] text-[#713f12] leading-tight pl-5">
+                      যেকোনো লেখায় ক্লিক করে সহজেই সম্পাদনা করতে পারবেন।
+                    </p>
+                    <div className="flex items-center gap-1.5 font-bold text-[#b45309] pt-1">
+                      <span className="text-sm shrink-0">⚠️</span>
+                      <span className="text-[13px]">সতর্কতা!</span>
+                    </div>
+                    <p className="text-[11px] text-[#713f12] leading-tight pl-5">
+                      এডিট স্থায়ী নয়, সম্পাদনার পর অবশ্যই ডাউনলোড করে সংরক্ষণ করুন।
+                    </p>
                   </div>
-                  <p className="text-[11px] text-[#713f12] leading-tight pl-5">
-                    যেকোনো লেখায় ক্লিক করে সহজেই সম্পাদনা করতে পারবেন।
-                  </p>
-                  <div className="flex items-center gap-1.5 font-bold text-[#b45309] pt-1">
-                    <span className="text-sm shrink-0">⚠️</span>
-                    <span className="text-[13px]">সতর্কতা!</span>
-                  </div>
-                  <p className="text-[11px] text-[#713f12] leading-tight pl-5">
-                    এডিট স্থায়ী নয়, সম্পাদনার পর অবশ্যই ডাউনলোড করে সংরক্ষণ করুন।
-                  </p>
                 </div>
-              )}
+              </div>
             </div>
 
             {/* টেক্সট এলাইনমেন্ট */}
@@ -1629,51 +1638,60 @@ export default function QuestionStudio({
             </div>
 
             {/* ঠিকানা (Screenshots: media_1796019147969_296f89e1.png, media_1796019150885_c04e9149.png) */}
-            <div className="space-y-2 pt-1">
+            <div className="pt-1">
               <div className="flex items-center justify-between p-2.5 bg-slate-50 border border-slate-200/80 rounded-md">
                 <span className="text-slate-800 font-medium text-xs">ঠিকানা</span>
                 <ToggleSwitch checked={showAddress} onChange={setShowAddress} />
               </div>
 
-              {showAddress && (
-                <div className="p-2.5 rounded-lg border border-dashed border-slate-300 bg-white space-y-2.5 animate-fadeIn">
-                  {/* স্পেসিফিক ঠিকানা */}
-                  <div className="flex items-center justify-between p-2 bg-slate-50/80 rounded-md">
-                    <span className="text-xs font-medium text-slate-800">স্পেসিফিক ঠিকানা</span>
-                    <BlueToggleSwitch
-                      checked={showAddressSpecific}
-                      onChange={setShowAddressSpecific}
-                    />
-                  </div>
+              {/* Smooth Animated Accordion for Expand / Collapse */}
+              <div
+                className={`grid transition-all duration-300 ease-in-out ${
+                  showAddress
+                    ? "grid-rows-[1fr] opacity-100 mt-2"
+                    : "grid-rows-[0fr] opacity-0 mt-0 pointer-events-none"
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <div className="p-2.5 rounded-lg border border-dashed border-slate-300 bg-white space-y-2.5 shadow-2xs">
+                    {/* স্পেসিফিক ঠিকানা */}
+                    <div className="flex items-center justify-between p-2 bg-slate-50/80 rounded-md">
+                      <span className="text-xs font-medium text-slate-800">স্পেসিফিক ঠিকানা</span>
+                      <BlueToggleSwitch
+                        checked={showAddressSpecific}
+                        onChange={setShowAddressSpecific}
+                      />
+                    </div>
 
-                  {/* উপজেলা */}
-                  <div className="flex items-center justify-between p-2 bg-slate-50/80 rounded-md">
-                    <span className="text-xs font-medium text-slate-800">উপজেলা</span>
-                    <BlueToggleSwitch
-                      checked={showAddressUpazila}
-                      onChange={setShowAddressUpazila}
-                    />
-                  </div>
+                    {/* উপজেলা */}
+                    <div className="flex items-center justify-between p-2 bg-slate-50/80 rounded-md">
+                      <span className="text-xs font-medium text-slate-800">উপজেলা</span>
+                      <BlueToggleSwitch
+                        checked={showAddressUpazila}
+                        onChange={setShowAddressUpazila}
+                      />
+                    </div>
 
-                  {/* জেলা */}
-                  <div className="flex items-center justify-between p-2 bg-slate-50/80 rounded-md">
-                    <span className="text-xs font-medium text-slate-800">জেলা</span>
-                    <BlueToggleSwitch
-                      checked={showAddressZilla}
-                      onChange={setShowAddressZilla}
-                    />
-                  </div>
+                    {/* জেলা */}
+                    <div className="flex items-center justify-between p-2 bg-slate-50/80 rounded-md">
+                      <span className="text-xs font-medium text-slate-800">জেলা</span>
+                      <BlueToggleSwitch
+                        checked={showAddressZilla}
+                        onChange={setShowAddressZilla}
+                      />
+                    </div>
 
-                  {/* বিভাগ */}
-                  <div className="flex items-center justify-between p-2 bg-slate-50/80 rounded-md">
-                    <span className="text-xs font-medium text-slate-800">বিভাগ</span>
-                    <BlueToggleSwitch
-                      checked={showAddressBivag}
-                      onChange={setShowAddressBivag}
-                    />
+                    {/* বিভাগ */}
+                    <div className="flex items-center justify-between p-2 bg-slate-50/80 rounded-md">
+                      <span className="text-xs font-medium text-slate-800">বিভাগ</span>
+                      <BlueToggleSwitch
+                        checked={showAddressBivag}
+                        onChange={setShowAddressBivag}
+                      />
+                    </div>
                   </div>
                 </div>
-              )}
+              </div>
             </div>
           </div>
         </div>

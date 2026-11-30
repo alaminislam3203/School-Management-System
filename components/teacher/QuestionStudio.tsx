@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   FaSliders,
   FaDownload,
@@ -438,6 +439,38 @@ export default function QuestionStudio({
   };
 
   const printRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
+
+  // Send current questions to Smartboard
+  const handleTakeToSmartboard = () => {
+    if (questions.length === 0) {
+      toast.error("স্মার্টবোর্ডে নেওয়ার মতো কোনো প্রশ্ন নেই");
+      return;
+    }
+    const smartboardPayload = {
+      title: initialSubject || "মডেল টেস্ট",
+      author: institution?.institutionName || "শিক্ষা নোভা",
+      subject: initialSubject,
+      classGrade: initialClassGrade,
+      chapter: initialChapter,
+      questions: questions.map((q, idx) => ({
+        id: `q-${q.id || idx + 1}`,
+        questionNumber: idx + 1,
+        questionText: q.q,
+        options: (q.opts || []).map((opt, oIdx) => ({
+          label: ["ক", "খ", "গ", "ঘ"][oIdx] || String(oIdx + 1),
+          text: opt,
+        })),
+        correctAnswer: typeof q.ans === "number" ? q.ans : 0,
+        boardTag: q.info || initialSubject || "",
+      })),
+    };
+    try {
+      localStorage.setItem("teacher_smartboard_current_paper", JSON.stringify(smartboardPayload));
+    } catch {}
+    toast.success(`${questions.length}টি প্রশ্ন স্মার্টবোর্ডে পাঠানো হয়েছে!`);
+    router.push("/teacher/smartboard?load=current");
+  };
 
   // Download / Print handler
   const handlePrint = () => {
@@ -733,13 +766,15 @@ export default function QuestionStudio({
                 <span>+ ম্যানুয়াল প্রশ্ন যোগ করুন</span>
               </button>
 
-              <Link
-                href="/teacher/smartboard"
-                className="px-3.5 py-1.5 rounded-sm bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-colors cursor-pointer no-underline"
+              <button
+                type="button"
+                onClick={handleTakeToSmartboard}
+                className="px-3.5 py-1.5 rounded-sm bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-colors cursor-pointer"
+                title="এই প্রশ্নপত্রটি নিয়ে স্মার্টবোর্ড চালু করুন"
               >
                 <FaChalkboardUser className="w-3 h-3" />
                 <span>স্মার্টবোর্ডে নিন</span>
-              </Link>
+              </button>
             </div>
           </div>
 

@@ -368,8 +368,9 @@ export default function NewQuestionPage() {
         }
       }
 
+      let finalMapped: QuestionItem[] = [];
       if (fetchedList.length > 0) {
-        const mapped: QuestionItem[] = fetchedList.map((q: any, i: number) => ({
+        finalMapped = fetchedList.map((q: any, i: number) => ({
           id: i + 1,
           q: q.q,
           opts:
@@ -385,9 +386,9 @@ export default function NewQuestionPage() {
           boardInfo: q.boardInfo || q.chapter || "বোর্ড স্ট্যান্ডার্ড",
           isImportant: i === 0 || i === 7,
         }));
-        setLoadedQuestions(mapped);
+        setLoadedQuestions(finalMapped);
         toast.success(
-          `${toBnNum(mapped.length)}টি MCQ প্রশ্ন সফলভাবে লোড হয়েছে!`,
+          `${toBnNum(finalMapped.length)}টি MCQ প্রশ্ন সফলভাবে লোড হয়েছে!`,
           {
             id: "load-mcq",
           },
@@ -401,6 +402,32 @@ export default function NewQuestionPage() {
           },
         );
       }
+
+      // Auto-save this newly created question paper into Cloud Saved Papers (/api/teacher/my-questions)
+      const newPaperId = `paper-${Date.now()}`;
+      setGeneratedPaperId(newPaperId);
+      const typeLabel =
+        QUESTION_TYPES.find((t) => t.id === selectedType)?.label || "বহুনির্বাচনী";
+      const clsObj = NCTB_CLASSES.find((c) => c.grade === selectedClassGrade);
+
+      fetch("/api/teacher/my-questions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: newPaperId,
+          title: programName.trim() || `${selectedSubject.name} মডেল টেস্ট`,
+          subject: selectedSubject.name,
+          className: clsObj?.label || `${selectedClassGrade}ম শ্রেণি`,
+          classGrade: selectedClassGrade,
+          chapter: selectedChapter || "",
+          type: selectedType === "COMBINED" ? "সমন্বিত" : typeLabel,
+          tag: selectedChapter || `${clsObj?.shortName || ""} প্রশ্নপত্র`,
+          institutionName: institution?.institutionName || "",
+          isPrivate: true,
+          questions: finalMapped,
+          questionCount: finalMapped.length,
+        }),
+      }).catch(() => {});
     } catch (err) {
       console.warn("Questions fetch error, falling back:", err);
       toast.success("প্রশ্নপত্র সফলভাবে তৈরি হয়েছে!", { id: "load-mcq" });
@@ -617,6 +644,7 @@ export default function NewQuestionPage() {
             MODE 2: GENERATED QUESTION PAPER FULL STUDIO EDITOR
         ───────────────────────────────────────────────────────────── */
         <QuestionStudio
+          paperId={generatedPaperId}
           initialSubject={selectedSubject?.name || "বাংলা ১ম পত্র"}
           initialClass={currentClassObj?.label || ""}
           initialClassGrade={selectedClassGrade || 10}

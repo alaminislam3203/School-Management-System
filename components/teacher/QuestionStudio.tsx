@@ -191,6 +191,7 @@ const SHEET_THEME_COLORS = [
 ];
 
 interface QuestionStudioProps {
+  paperId?: string;
   initialSubject?: string;
   initialClass?: string;
   initialClassGrade?: number;
@@ -200,11 +201,14 @@ interface QuestionStudioProps {
   initialQuestionCount?: number;
   initialHideQuestions?: boolean;
   initialShowOmr?: boolean;
+  initialShowSheet?: boolean;
   initialQuestions?: QuestionItem[];
+  onPaperSaved?: (paper: any) => void;
   onBack?: () => void;
 }
 
 export default function QuestionStudio({
+  paperId,
   initialSubject = "বাংলা ১ম পত্র",
   initialClass = "নবম/দশম",
   initialClassGrade = 9,
@@ -214,11 +218,15 @@ export default function QuestionStudio({
   initialQuestionCount,
   initialHideQuestions = false,
   initialShowOmr = false,
+  initialShowSheet = false,
   initialQuestions,
+  onPaperSaved,
   onBack,
 }: QuestionStudioProps) {
   // Teacher Institution Profile (Fetched dynamically from /api/teacher/institution)
   const [institution, setInstitution] = useState<any>(null);
+  const [currentPaperId, setCurrentPaperId] = useState<string>(paperId || "");
+  const [isSavingPaper, setIsSavingPaper] = useState<boolean>(false);
 
   // Questions State
   const [questions, setQuestions] = useState<QuestionItem[]>(
@@ -293,7 +301,7 @@ export default function QuestionStudio({
 
   // SECTION 4: সহায়ক টুলস & Sheet Settings State (Screenshot 2: media_1796015861604_a9a48e84.png)
   const [detectDuplicates, setDetectDuplicates] = useState<boolean>(false);
-  const [showSheetOption, setShowSheetOption] = useState<boolean>(false);
+  const [showSheetOption, setShowSheetOption] = useState<boolean>(initialShowSheet);
   const [isSheetSettingsOpen, setIsSheetSettingsOpen] = useState<boolean>(false);
   const [sheetInstructorName, setSheetInstructorName] = useState<string>("Merxo Dev");
   const [showInstructorName, setShowInstructorName] = useState<boolean>(true);
@@ -515,6 +523,48 @@ export default function QuestionStudio({
 
   const printRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
+
+  // Save current paper to teacher's Cloud Saved Papers (/api/teacher/my-questions)
+  const handleSavePaperToCloud = async () => {
+    if (questions.length === 0) {
+      toast.error("সেভ করার মতো কোনো প্রশ্ন নেই");
+      return;
+    }
+    setIsSavingPaper(true);
+    try {
+      const targetId = currentPaperId || `paper-${Date.now()}`;
+      const res = await fetch("/api/teacher/my-questions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: targetId,
+          title: initialExamName || `${initialSubject} মডেল টেস্ট`,
+          subject: initialSubject,
+          className: initialClass,
+          classGrade: initialClassGrade,
+          chapter: initialChapter,
+          type: "বহুনির্বাচনী",
+          tag: initialChapter || "মডেল টেস্ট",
+          institutionName: institutionName || institution?.institutionName || "",
+          isPrivate: true,
+          questions,
+          questionCount: questions.length,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setCurrentPaperId(data.paper.id);
+        onPaperSaved?.(data.paper);
+        toast.success("প্রশ্নপত্র ক্লাউডে সফলভাবে সংরক্ষিত হয়েছে!");
+      } else {
+        toast.error(data.error || "সংরক্ষণ করতে সমস্যা হয়েছে");
+      }
+    } catch {
+      toast.error("সার্ভার সংযোগে সমস্যা হয়েছে");
+    } finally {
+      setIsSavingPaper(false);
+    }
+  };
 
   // Send current questions to Smartboard
   const handleTakeToSmartboard = () => {
@@ -945,6 +995,20 @@ export default function QuestionStudio({
                 </div>
               </div>
               <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleSavePaperToCloud}
+                  disabled={isSavingPaper}
+                  className="px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer disabled:opacity-60 shadow-2xs"
+                  title="প্রশ্নপত্রটি 'আমার তৈরী প্রশ্ন' তালিকায় সেভ করুন"
+                >
+                  {isSavingPaper ? (
+                    <FaSpinner className="w-3 h-3 animate-spin" />
+                  ) : (
+                    <FaCheck className="w-3 h-3" />
+                  )}
+                  <span>{isSavingPaper ? "সেভ হচ্ছে..." : "ক্লাউডে সেভ"}</span>
+                </button>
                 <button
                   type="button"
                   onClick={handleShuffle}

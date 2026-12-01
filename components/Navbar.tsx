@@ -34,6 +34,14 @@ import {
   FaUser,
   FaGlobe,
   FaShieldHalved,
+  FaChalkboardUser,
+  FaTableCellsLarge,
+  FaPlus,
+  FaListUl,
+  FaUserGroup,
+  FaTv,
+  FaUserCheck,
+  FaCalendarDays,
 } from "react-icons/fa6";
 import { TbCashBanknote } from "react-icons/tb";
 import { HiSparkles } from "react-icons/hi2";
@@ -317,6 +325,8 @@ export default function Navbar() {
   const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [liveAvatar, setLiveAvatar] = useState<string>("");
+  const [liveRole, setLiveRole] = useState<string>("");
+  const [liveName, setLiveName] = useState<string>("");
   const aboutDropdownRef = useRef<HTMLDivElement>(null);
 
   // Instant 0ms Global Website Search State
@@ -333,21 +343,26 @@ export default function Navbar() {
     setMounted(true);
   }, []);
 
-  // Sync user avatar from session, DB profile, and instant upload events
+  // Sync user avatar, name & role live from DB profile (/api/user/profile) and upload events
   useEffect(() => {
     if (session?.user?.image) {
       setLiveAvatar(session.user.image);
-    } else if (session?.user) {
-      fetch("/api/user/profile")
+    }
+    if (session?.user) {
+      fetch("/api/user/profile", { cache: "no-store" })
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
-          if (data?.user?.image) {
-            setLiveAvatar(data.user.image);
+          if (data?.user) {
+            if (data.user.image) setLiveAvatar(data.user.image);
+            if (data.user.role) setLiveRole(String(data.user.role).toUpperCase().trim());
+            if (data.user.name) setLiveName(data.user.name);
           }
         })
         .catch(() => {});
     } else {
       setLiveAvatar("");
+      setLiveRole("");
+      setLiveName("");
     }
   }, [session?.user?.email, session?.user?.image]);
 
@@ -365,6 +380,10 @@ export default function Navbar() {
   }, []);
 
   const userAvatar = liveAvatar || session?.user?.image || "";
+  const effectiveRole = String(liveRole || session?.user?.role || "STUDENT")
+    .toUpperCase()
+    .trim();
+  const displayUserName = liveName || session?.user?.name || "ব্যবহারকারী";
 
   // Track window scroll to smoothly animate top announcement bar in and out
   useEffect(() => {
@@ -1104,7 +1123,7 @@ export default function Navbar() {
                       </span>
                     </button>
 
-                    {session.user.role === "ADMIN" && (
+                    {effectiveRole === "ADMIN" && (
                       <Link
                         href="/admin"
                         onClick={() => setMobileOpen(false)}
@@ -1114,47 +1133,68 @@ export default function Navbar() {
                       </Link>
                     )}
 
+                    {effectiveRole === "TEACHER" && (
+                      <>
+                        <Link
+                          href="/teacher"
+                          onClick={() => setMobileOpen(false)}
+                          className="block px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-[#051e36] hover:bg-[#0a3054]"
+                        >
+                          শিক্ষক ড্যাশবোর্ড
+                        </Link>
+                        <Link
+                          href="/teacher/new-question"
+                          onClick={() => setMobileOpen(false)}
+                          className="block px-4 py-2.5 rounded-xl text-sm font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100"
+                        >
+                          ১ ক্লিকে প্রশ্ন তৈরী
+                        </Link>
+                      </>
+                    )}
+
                     <Link
                       href="/account"
                       onClick={() => setMobileOpen(false)}
                       className="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100"
                     >
-                      একাউন্ট
+                      অ্যাকাউন্ট সেটিংস
                     </Link>
 
-                    <Link
-                      href="/leaderboard"
-                      onClick={() => setMobileOpen(false)}
-                      className="flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50 hover:text-amber-800"
-                    >
-                      <span>লিডারবোর্ড (মেধাতালিকা)</span>
-                      <span className="text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">
-                        Rank
-                      </span>
-                    </Link>
+                    {effectiveRole === "STUDENT" && (
+                      <>
+                        <Link
+                          href="/leaderboard"
+                          onClick={() => setMobileOpen(false)}
+                          className="flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50 hover:text-amber-800"
+                        >
+                          <span>লিডারবোর্ড (মেধাতালিকা)</span>
+                          <span className="text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">
+                            Rank
+                          </span>
+                        </Link>
 
-                    <Link
-                      href="/pay-fee"
-                      onClick={() => setMobileOpen(false)}
-                      className="flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-bold text-emerald-700 hover:bg-emerald-50"
-                    >
-                      <span className="flex items-center gap-2">
-                        <TbCashBanknote className="w-4 h-4 text-emerald-600" />
-                        <span>কোচিং ফি প্রদান ও রসিদ</span>
-                      </span>
-                      <span className="text-[10px] font-black px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
-                        ৳১২০০
-                      </span>
-                    </Link>
+                        <Link
+                          href="/pay-fee"
+                          onClick={() => setMobileOpen(false)}
+                          className="flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-bold text-emerald-700 hover:bg-emerald-50"
+                        >
+                          <span className="flex items-center gap-2">
+                            <TbCashBanknote className="w-4 h-4 text-emerald-600" />
+                            <span>কোচিং ফি প্রদান ও রসিদ</span>
+                          </span>
+                          <span className="text-[10px] font-black px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
+                            ৳১২০০
+                          </span>
+                        </Link>
 
-                    {session.user.role === "STUDENT" && (
-                      <Link
-                        href="/account"
-                        onClick={() => setMobileOpen(false)}
-                        className="block px-4 py-2.5 rounded-xl text-sm font-bold text-nova-600 hover:bg-nova-50"
-                      >
-                        আমার ড্যাশবোর্ড ও শিটসমূহ
-                      </Link>
+                        <Link
+                          href="/account"
+                          onClick={() => setMobileOpen(false)}
+                          className="block px-4 py-2.5 rounded-xl text-sm font-bold text-nova-600 hover:bg-nova-50"
+                        >
+                          আমার ড্যাশবোর্ড ও শিটসমূহ
+                        </Link>
+                      </>
                     )}
 
                     <button
@@ -1332,132 +1372,256 @@ export default function Navbar() {
             {/* User Profile Section */}
             {session?.user && (
               <div className="flex items-center gap-3.5 pb-5 border-b border-slate-100">
-                <div className="w-14 h-14 rounded-full overflow-hidden border border-slate-200 bg-slate-100 flex items-center justify-center shrink-0 shadow-xs">
+                <div className="w-14 h-14 rounded-full overflow-hidden border border-slate-200 bg-white flex items-center justify-center shrink-0 shadow-xs">
                   {userAvatar ? (
                     <img
                       src={userAvatar}
-                      alt={session.user.name || "User"}
+                      alt={displayUserName}
                       className="w-full h-full object-cover"
                     />
                   ) : (
                     <span className="text-xl font-bold text-slate-700">
-                      {session.user.name?.charAt(0) || "U"}
+                      {displayUserName.charAt(0) || "U"}
                     </span>
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-sm sm:text-base font-bold text-slate-900 truncate uppercase tracking-tight">
-                    {session.user.name}
+                  <h3 className="text-sm sm:text-base font-bold text-slate-900 truncate tracking-tight">
+                    {displayUserName}
                   </h3>
                   <p className="text-xs text-slate-500 truncate mt-0.5 font-normal">
                     {session.user.email}
                   </p>
-                  {session.user.role && (
-                    <span
-                      className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-full mt-1.5 ${
-                        session.user.role === "ADMIN"
-                          ? "bg-rose-50 text-rose-700 border border-rose-200"
-                          : session.user.role === "TEACHER"
-                            ? "bg-blue-50 text-blue-700 border border-blue-200"
-                            : "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                      }`}
-                    >
-                      {session.user.role === "ADMIN"
-                        ? "অ্যাডমিন"
-                        : session.user.role === "TEACHER"
-                          ? "শিক্ষক"
-                          : "শিক্ষার্থী"}
-                    </span>
-                  )}
+                  <span
+                    className={`inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-full mt-1.5 ${
+                      effectiveRole === "ADMIN"
+                        ? "bg-amber-50 text-amber-700 border border-amber-200"
+                        : effectiveRole === "TEACHER"
+                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                          : "bg-blue-50 text-blue-700 border border-blue-200"
+                    }`}
+                  >
+                    {effectiveRole === "ADMIN"
+                      ? "অ্যাডমিন"
+                      : effectiveRole === "TEACHER"
+                        ? "শিক্ষক"
+                        : "শিক্ষার্থী"}
+                  </span>
                 </div>
               </div>
             )}
 
-            {/* Navigation Menu List (Shikkha Nova Educational Features Only) */}
+            {/* Role-Dynamic Navigation Menu List */}
             <nav className="space-y-1.5">
-              {/* Admin Panel (if admin) */}
-              {session?.user?.role === "ADMIN" && (
-                <Link
-                  href="/admin"
-                  onClick={() => setDrawerOpen(false)}
-                  className="group flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-sm font-semibold text-brand-700 bg-brand-50/70 hover:bg-brand-100/70 transition"
-                >
-                  <FaShieldHalved className="w-5 h-5 text-brand-700 shrink-0" />
-                  <span>অ্যাডমিন প্যানেল</span>
-                </Link>
+              {/* ─── ADMIN ROLE MENU ─── */}
+              {effectiveRole === "ADMIN" && (
+                <>
+                  <Link
+                    href="/admin"
+                    onClick={() => setDrawerOpen(false)}
+                    className="group flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-sm font-bold text-[#051e36] bg-slate-100 hover:bg-slate-200/80 transition"
+                  >
+                    <FaShieldHalved className="w-4 h-4 text-[#051e36] shrink-0" />
+                    <span>অ্যাডমিন ড্যাশবোর্ড</span>
+                  </Link>
+
+                  <Link
+                    href="/attendance"
+                    onClick={() => setDrawerOpen(false)}
+                    className="group flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition"
+                  >
+                    <FaUserCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>দৈনিক রোল হাজিরা</span>
+                  </Link>
+
+                  <Link
+                    href="/admin?tab=coachingFees"
+                    onClick={() => setDrawerOpen(false)}
+                    className="group flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition"
+                  >
+                    <TbCashBanknote className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>কোচিং ফি ব্যবস্থাপনা</span>
+                  </Link>
+
+                  <Link
+                    href="/results"
+                    onClick={() => setDrawerOpen(false)}
+                    className="group flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition"
+                  >
+                    <FaAward className="w-4 h-4 text-amber-500 shrink-0" />
+                    <span>রেজাল্ট ও মার্কশিট</span>
+                  </Link>
+
+                  <Link
+                    href="/account"
+                    onClick={() => setDrawerOpen(false)}
+                    className="group flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition"
+                  >
+                    <FaGear className="w-4 h-4 text-slate-400 group-hover:text-slate-600 transition-colors shrink-0" />
+                    <span>অ্যাকাউন্ট সেটিংস</span>
+                  </Link>
+                </>
               )}
 
-              {/* Student Dashboard & Sheets */}
-              {session?.user?.role === "STUDENT" && (
-                <Link
-                  href="/account"
-                  onClick={() => setDrawerOpen(false)}
-                  className="group flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition"
-                >
-                  <FaUser className="w-4 h-4 text-slate-400 group-hover:text-slate-600 transition-colors shrink-0" />
-                  <span>আমার ড্যাশবোর্ড ও শিটসমূহ</span>
-                </Link>
+              {/* ─── TEACHER ROLE MENU ─── */}
+              {effectiveRole === "TEACHER" && (
+                <>
+                  <Link
+                    href="/teacher"
+                    onClick={() => setDrawerOpen(false)}
+                    className="group flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-sm font-bold text-white bg-[#051e36] hover:bg-[#0a3054] transition shadow-xs"
+                  >
+                    <FaTableCellsLarge className="w-4 h-4 text-sky-300 shrink-0" />
+                    <span>শিক্ষক ড্যাশবোর্ড</span>
+                  </Link>
+
+                  <Link
+                    href="/teacher/new-question"
+                    onClick={() => setDrawerOpen(false)}
+                    className="group flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100/80 transition"
+                  >
+                    <div className="flex items-center gap-3.5">
+                      <FaPlus className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span>১ ক্লিকে প্রশ্ন তৈরী</span>
+                    </div>
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white">
+                      Studio
+                    </span>
+                  </Link>
+
+                  <Link
+                    href="/teacher/my-questions"
+                    onClick={() => setDrawerOpen(false)}
+                    className="group flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition"
+                  >
+                    <FaListUl className="w-4 h-4 text-slate-400 group-hover:text-[#051e36] transition-colors shrink-0" />
+                    <span>আমার তৈরী প্রশ্ন</span>
+                  </Link>
+
+                  <Link
+                    href="/teacher/students"
+                    onClick={() => setDrawerOpen(false)}
+                    className="group flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition"
+                  >
+                    <FaUserGroup className="w-4 h-4 text-slate-400 group-hover:text-[#051e36] transition-colors shrink-0" />
+                    <span>শিক্ষার্থী ব্যবস্থাপনা</span>
+                  </Link>
+
+                  <Link
+                    href="/teacher/smartboard"
+                    onClick={() => setDrawerOpen(false)}
+                    className="group flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition"
+                  >
+                    <FaTv className="w-4 h-4 text-slate-400 group-hover:text-[#051e36] transition-colors shrink-0" />
+                    <span>স্মার্টবোর্ড</span>
+                  </Link>
+
+                  <Link
+                    href="/teacher/omr"
+                    onClick={() => setDrawerOpen(false)}
+                    className="group flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition"
+                  >
+                    <FaFilePdf className="w-4 h-4 text-slate-400 group-hover:text-[#051e36] transition-colors shrink-0" />
+                    <span>OMR শিট তৈরি</span>
+                  </Link>
+
+                  <Link
+                    href="/teacher/institution"
+                    onClick={() => setDrawerOpen(false)}
+                    className="group flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition"
+                  >
+                    <FaBuildingColumns className="w-4 h-4 text-slate-400 group-hover:text-[#051e36] transition-colors shrink-0" />
+                    <span>আমার প্রতিষ্ঠান</span>
+                  </Link>
+
+                  <Link
+                    href="/teacher/subscription"
+                    onClick={() => setDrawerOpen(false)}
+                    className="group flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition"
+                  >
+                    <FaCalendarDays className="w-4 h-4 text-slate-400 group-hover:text-[#051e36] transition-colors shrink-0" />
+                    <span>আমার সাবস্ক্রিপশন</span>
+                  </Link>
+
+                  <Link
+                    href="/account"
+                    onClick={() => setDrawerOpen(false)}
+                    className="group flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition"
+                  >
+                    <FaGear className="w-4 h-4 text-slate-400 group-hover:text-slate-600 transition-colors shrink-0" />
+                    <span>অ্যাকাউন্ট সেটিংস</span>
+                  </Link>
+                </>
               )}
 
-              {/* Account Settings */}
-              <Link
-                href="/account"
-                onClick={() => setDrawerOpen(false)}
-                className="group flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition"
-              >
-                <FaGear className="w-4 h-4 text-slate-400 group-hover:text-slate-600 transition-colors shrink-0" />
-                <span>অ্যাকাউন্ট সেটিংস</span>
-              </Link>
+              {/* ─── STUDENT ROLE MENU ─── */}
+              {effectiveRole !== "ADMIN" && effectiveRole !== "TEACHER" && (
+                <>
+                  <Link
+                    href="/account"
+                    onClick={() => setDrawerOpen(false)}
+                    className="group flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition"
+                  >
+                    <FaUser className="w-4 h-4 text-slate-400 group-hover:text-slate-600 transition-colors shrink-0" />
+                    <span>আমার ড্যাশবোর্ড ও শিটসমূহ</span>
+                  </Link>
 
-              {/* Exam Results & Marksheet */}
-              <Link
-                href="/results"
-                onClick={() => setDrawerOpen(false)}
-                className="group flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition"
-              >
-                <FaAward className="w-4 h-4 text-slate-400 group-hover:text-slate-600 transition-colors shrink-0" />
-                <span>আমার রেজাল্ট ও মার্কশিট</span>
-              </Link>
+                  <Link
+                    href="/account"
+                    onClick={() => setDrawerOpen(false)}
+                    className="group flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition"
+                  >
+                    <FaGear className="w-4 h-4 text-slate-400 group-hover:text-slate-600 transition-colors shrink-0" />
+                    <span>অ্যাকাউন্ট সেটিংস</span>
+                  </Link>
 
-              {/* PDF Handnotes & Sheets */}
-              <Link
-                href="/pdfs"
-                onClick={() => setDrawerOpen(false)}
-                className="group flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition"
-              >
-                <FaFilePdf className="w-4 h-4 text-slate-400 group-hover:text-slate-600 transition-colors shrink-0" />
-                <span>পিডিএফ নোট ও হ্যান্ডনোট</span>
-              </Link>
+                  <Link
+                    href="/results"
+                    onClick={() => setDrawerOpen(false)}
+                    className="group flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition"
+                  >
+                    <FaAward className="w-4 h-4 text-slate-400 group-hover:text-slate-600 transition-colors shrink-0" />
+                    <span>আমার রেজাল্ট ও মার্কশিট</span>
+                  </Link>
 
-              {/* Monthly Coaching Fee */}
-              <Link
-                href="/pay-fee"
-                onClick={() => setDrawerOpen(false)}
-                className="group flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition"
-              >
-                <div className="flex items-center gap-3.5">
-                  <TbCashBanknote className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>কোচিং ফি প্রদান ও রসিদ</span>
-                </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  ৳১২০০
-                </span>
-              </Link>
+                  <Link
+                    href="/pdfs"
+                    onClick={() => setDrawerOpen(false)}
+                    className="group flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition"
+                  >
+                    <FaFilePdf className="w-4 h-4 text-slate-400 group-hover:text-slate-600 transition-colors shrink-0" />
+                    <span>পিডিএফ নোট ও হ্যান্ডনোট</span>
+                  </Link>
 
-              {/* Quiz Leaderboard */}
-              <Link
-                href="/leaderboard"
-                onClick={() => setDrawerOpen(false)}
-                className="group flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition"
-              >
-                <div className="flex items-center gap-3.5">
-                  <FaTrophy className="w-4 h-4 text-amber-500 shrink-0" />
-                  <span>কুইজ লিডারবোর্ড</span>
-                </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
-                  Top
-                </span>
-              </Link>
+                  <Link
+                    href="/pay-fee"
+                    onClick={() => setDrawerOpen(false)}
+                    className="group flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition"
+                  >
+                    <div className="flex items-center gap-3.5">
+                      <TbCashBanknote className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span>কোচিং ফি প্রদান ও রসিদ</span>
+                    </div>
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      ৳১২০০
+                    </span>
+                  </Link>
+
+                  <Link
+                    href="/leaderboard"
+                    onClick={() => setDrawerOpen(false)}
+                    className="group flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition"
+                  >
+                    <div className="flex items-center gap-3.5">
+                      <FaTrophy className="w-4 h-4 text-amber-500 shrink-0" />
+                      <span>কুইজ লিডারবোর্ড</span>
+                    </div>
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+                      Top
+                    </span>
+                  </Link>
+                </>
+              )}
             </nav>
 
             {/* 3. Logout Action (in Red with Hot Toast Confirmation) */}

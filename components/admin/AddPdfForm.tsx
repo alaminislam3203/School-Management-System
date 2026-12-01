@@ -55,6 +55,7 @@ export default function AddPdfForm({
   onNotify,
 }: AddPdfFormProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const formTopRef = useRef<HTMLDivElement>(null);
 
   const [pdfs, setPdfs] = useState<PdfItem[]>([]);
   const [classSubjects, setClassSubjects] = useState<string[]>(SUBJECT_PRESETS);
@@ -261,7 +262,14 @@ export default function AddPdfForm({
       fileUrl: pdf.fileUrl,
       isFree: Boolean(pdf.isFree) || pdf.price <= 0,
     });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    requestAnimationFrame(() => {
+      const adminMain = document.querySelector('.admin-main');
+      if (adminMain && typeof adminMain.scrollTo === 'function') {
+        adminMain.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      formTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
   };
 
   // Cancel Editing
@@ -350,7 +358,10 @@ export default function AddPdfForm({
       )}
 
       {/* Top Section: Form (Left 7 Cols) + Live Card Preview (Right 5 Cols) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div
+        ref={formTopRef}
+        className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start scroll-mt-4"
+      >
         
         {/* Left: Add / Edit Form */}
         <div className="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">

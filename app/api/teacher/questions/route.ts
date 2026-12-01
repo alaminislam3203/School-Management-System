@@ -70,6 +70,19 @@ export async function GET(req: Request) {
     const scope = searchParams.get('scope') || 'subject'; // 'chapter' | 'subject' | 'all'
     const limit = Math.max(1, Math.min(200, parseInt(searchParams.get('limit') || '50', 10) || 50));
 
+    const subjectTargets = subject
+      ? subject
+          .split(/\s*(?:\|\||,)\s*/)
+          .map((s) => s.trim())
+          .filter(Boolean)
+      : [];
+    const chapterTargets = chapter
+      ? chapter
+          .split('||')
+          .map((c) => c.trim())
+          .filter((c) => c && !c.includes('সকল অধ্যায়'))
+      : [];
+
     const collected: StandardQuestion[] = [];
     const seenTexts = new Set<string>();
 
@@ -92,14 +105,16 @@ export async function GET(req: Request) {
       if (customStore && customStore.value) {
         const customList: StandardQuestion[] = JSON.parse(customStore.value);
         if (Array.isArray(customList)) {
-          const cleanSub = subject.toLowerCase();
           customList.forEach((cq) => {
             const subOk =
               scope === 'all' ||
-              !subject ||
+              subjectTargets.length === 0 ||
               !cq.subject ||
-              cq.subject.toLowerCase().includes(cleanSub) ||
-              cleanSub.includes(cq.subject.toLowerCase());
+              subjectTargets.some((t) => {
+                const ct = t.toLowerCase();
+                const cs = cq.subject!.toLowerCase();
+                return cs.includes(ct) || ct.includes(cs);
+              });
             if (subOk) pushUnique(cq);
           });
         }
@@ -139,31 +154,33 @@ export async function GET(req: Request) {
       }
     };
 
-    if (subject && scope !== 'all') {
-      loadFromChapterTests(subject, classGrade);
+    if (subjectTargets.length > 0 && scope !== 'all') {
+      for (const targetSub of subjectTargets) {
+        loadFromChapterTests(targetSub, classGrade);
 
-      // Also check Quiz Storage (DB + data/questions/class_X_sub_Y.json)
-      if (classGrade) {
-        try {
-          const dbQs = await getQuestionsFromDb(classGrade, 'subject', subject);
-          if (Array.isArray(dbQs)) {
-            dbQs.forEach((q: RawQuestion, idx: number) => {
-              pushUnique({
-                id: `quizdb-${classGrade}-${idx}`,
-                q: q.q,
-                options: Array.isArray(q.options) ? [...q.options] : [],
-                ans: typeof q.ans === 'number' ? q.ans : 0,
-                explanation: q.explanation,
-                context: q.stem,
-                romanPoints: Array.isArray(q.items) ? q.items : undefined,
-                chapter: q.chapter || subject,
-                subject,
-                classGrade,
-                boardInfo: q.category || 'প্রশ্ন ব্যাংক',
+        // Also check Quiz Storage (DB + data/questions/class_X_sub_Y.json)
+        if (classGrade) {
+          try {
+            const dbQs = await getQuestionsFromDb(classGrade, 'subject', targetSub);
+            if (Array.isArray(dbQs)) {
+              dbQs.forEach((q: RawQuestion, idx: number) => {
+                pushUnique({
+                  id: `quizdb-${classGrade}-${targetSub}-${idx}`,
+                  q: q.q,
+                  options: Array.isArray(q.options) ? [...q.options] : [],
+                  ans: typeof q.ans === 'number' ? q.ans : 0,
+                  explanation: q.explanation,
+                  context: q.stem,
+                  romanPoints: Array.isArray(q.items) ? q.items : undefined,
+                  chapter: q.chapter || targetSub,
+                  subject: targetSub,
+                  classGrade,
+                  boardInfo: q.category || 'প্রশ্ন ব্যাংক',
+                });
               });
-            });
-          }
-        } catch {}
+            }
+          } catch {}
+        }
       }
     } else {
       // Load broad bank when no subject specified or scope === 'all'
@@ -184,17 +201,26 @@ export async function GET(req: Request) {
     }
 
     // 3. Supplement from SUBJECT_QUESTIONS in lib/defaultQuizData.ts
-    const cleanSub = subject.toLowerCase();
-    const baseSub = subject.split('(')[0].replace(/[১২]ম পত্র|[১২]য় পত্র/g, '').trim().toLowerCase();
     Object.entries(SUBJECT_QUESTIONS).forEach(([subName, qList]) => {
       const lowerKey = subName.toLowerCase();
       const matchesSubject =
         scope === 'all' ||
-        !subject ||
-        lowerKey === cleanSub ||
-        lowerKey.includes(cleanSub) ||
-        cleanSub.includes(lowerKey) ||
-        (baseSub.length >= 2 && (lowerKey.includes(baseSub) || baseSub.includes(lowerKey)));
+        subjectTargets.length === 0 ||
+        subjectTargets.some((t) => {
+          const cleanSub = t.toLowerCase();
+          const baseSub = t
+            .split('(')[0]
+            .replace(/[১২]ম পত্র|[১২]য় পত্র/g, '')
+            .trim()
+            .toLowerCase();
+          return (
+            lowerKey === cleanSub ||
+            lowerKey.includes(cleanSub) ||
+            cleanSub.includes(lowerKey) ||
+            (baseSub.length >= 2 &&
+              (lowerKey.includes(baseSub) || baseSub.includes(lowerKey)))
+          );
+        });
 
       if (!matchesSubject) return;
 
@@ -208,7 +234,7 @@ export async function GET(req: Request) {
           context: q.stem,
           romanPoints: Array.isArray(q.items) ? q.items : undefined,
           chapter: q.chapter || subName,
-          subject: subject || subName,
+          subject: subName,
           classGrade: classGrade || 10,
           boardInfo: 'NCTB প্রশ্ন ব্যাংক',
         });
@@ -253,18 +279,37 @@ export async function GET(req: Request) {
     }
 
     // Prioritize chapter matches first!
-    // If scope === 'chapter', strictly return chapter matches (fallback to all if 0).
-    // Otherwise put exact chapter matches at the top and top-up from the same subject up to `limit`!
+    // When multiple subjects are requested, interleave questions across subjects for balanced coverage!
     let ordered = filtered;
-    if (chapter && !chapter.includes('সকল অধ্যায়')) {
-      const chapterMatches = filtered.filter((q) => doesChapterMatch(q.chapter, chapter));
-      const otherMatches = filtered.filter((q) => !doesChapterMatch(q.chapter, chapter));
+    if (chapterTargets.length > 0) {
+      const chapterMatches = filtered.filter((q) =>
+        chapterTargets.some((ch) => doesChapterMatch(q.chapter, ch))
+      );
+      const otherMatches = filtered.filter(
+        (q) => !chapterTargets.some((ch) => doesChapterMatch(q.chapter, ch))
+      );
 
       if (scope === 'chapter' && chapterMatches.length > 0) {
         ordered = chapterMatches;
       } else {
         ordered = [...chapterMatches, ...otherMatches];
       }
+    } else if (subjectTargets.length > 1) {
+      const buckets = new Map<string, StandardQuestion[]>();
+      ordered.forEach((q) => {
+        const key = (q.subject || 'other').toLowerCase();
+        if (!buckets.has(key)) buckets.set(key, []);
+        buckets.get(key)!.push(q);
+      });
+      const mixed: StandardQuestion[] = [];
+      const lists = Array.from(buckets.values());
+      const maxLen = lists.reduce((m, l) => Math.max(m, l.length), 0);
+      for (let i = 0; i < maxLen; i++) {
+        for (const list of lists) {
+          if (i < list.length) mixed.push(list[i]);
+        }
+      }
+      ordered = mixed;
     }
 
     const results = ordered.slice(0, limit);

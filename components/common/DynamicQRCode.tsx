@@ -370,6 +370,17 @@ export default function DynamicQRCode({
   const margin = includeMargin ? 4 : 0;
   const totalModules = numModules + margin * 2;
 
+  // Single vector path (no seams between modules -> razor sharp in print & PDF)
+  const modulesPath = useMemo(() => {
+    let d = "";
+    for (let r = 0; r < matrix.length; r++) {
+      for (let c = 0; c < matrix[r].length; c++) {
+        if (matrix[r][c]) d += `M${c + margin} ${r + margin}h1v1h-1z`;
+      }
+    }
+    return d;
+  }, [matrix, margin]);
+
   const handleDownload = () => {
     if (!clickableDownload) return;
     const safeName =
@@ -411,21 +422,7 @@ export default function DynamicQRCode({
           fill={bgColor}
         />
 
-        {matrix.map((row, r) =>
-          row.map((cell, c) => {
-            if (!cell) return null;
-            return (
-              <rect
-                key={`${r}-${c}`}
-                x={c + margin}
-                y={r + margin}
-                width={1}
-                height={1}
-                fill={fgColor}
-              />
-            );
-          })
-        )}
+        <path d={modulesPath} fill={fgColor} />
       </svg>
     </div>
   );

@@ -5,20 +5,22 @@ import React, { useMemo, useRef } from "react";
 interface DynamicQRCodeProps {
   value: string;
   size?: number; // Size in pixels
-  fgColor?: string; // Color of black modules
-  bgColor?: string; // Color of white background
+  fgColor?: string; // Color of dark modules
+  bgColor?: string; // Color of background
   level?: "L" | "M" | "Q" | "H";
   includeMargin?: boolean;
   className?: string;
   title?: string;
+  svgId?: string;
+  downloadFileName?: string;
+  clickableDownload?: boolean;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// COMPACT PURE TYPESCRIPT QR CODE GENERATOR (ZERO EXTERNAL DEPENDENCY)
-// Supports alphanumeric, URLs, JSON, and Byte encoding up to ~120 characters
+// ISO/IEC 18004 COMPLIANT PURE TYPESCRIPT QR CODE GENERATOR (Versions 1–6, L)
+// Zero external dependencies. Supports UTF-8 URLs & text up to 134 bytes.
 // ─────────────────────────────────────────────────────────────────────────────
 
-// Galois Field 256 math for Reed-Solomon Error Correction
 const EXP_TABLE = new Uint8Array(512);
 const LOG_TABLE = new Uint8Array(256);
 (function initGaloisField() {
@@ -66,7 +68,6 @@ function rsCalculateRemainder(data: Uint8Array, ecLength: number): Uint8Array {
   return remainder;
 }
 
-// Simple bit stream writer
 class BitBuffer {
   private buffer: number[] = [];
   private length = 0;
@@ -83,7 +84,7 @@ class BitBuffer {
       this.buffer.push(0);
     }
     if (bit) {
-      this.buffer[bufIndex] |= 0x80 >>> this.length % 8;
+      this.buffer[bufIndex] |= 0x80 >>> (this.length % 8);
     }
     this.length++;
   }
@@ -97,71 +98,104 @@ class BitBuffer {
   }
 }
 
-// Generate QR Code matrix
-function generateQRMatrix(text: string): boolean[][] {
-  const bytes = new TextEncoder().encode(text);
+interface QRVersionSpec {
+  version: number;
+  dataCodewords: number;
+  ecPerBlock: number;
+  blocks: number;
+  maxByteLen: number;
+}
+
+// Exact ISO/IEC 18004 Level-L capacity table for Versions 1–6
+const VERSION_SPECS_L: QRVersionSpec[] = [
+  { version: 1, dataCodewords: 19, ecPerBlock: 7, blocks: 1, maxByteLen: 17 },
+  { version: 2, dataCodewords: 34, ecPerBlock: 10, blocks: 1, maxByteLen: 32 },
+  { version: 3, dataCodewords: 55, ecPerBlock: 15, blocks: 1, maxByteLen: 53 },
+  { version: 4, dataCodewords: 80, ecPerBlock: 20, blocks: 1, maxByteLen: 78 },
+  { version: 5, dataCodewords: 108, ecPerBlock: 26, blocks: 1, maxByteLen: 106 },
+  { version: 6, dataCodewords: 136, ecPerBlock: 18, blocks: 2, maxByteLen: 134 },
+];
+
+export function generateQRMatrix(text: string): boolean[][] {
+  const encoded = new TextEncoder().encode(text);
+
+  // Pick smallest version that fits the payload (clamped to V6 max 134 bytes)
+  const spec =
+    VERSION_SPECS_L.find((s) => encoded.length <= s.maxByteLen) ||
+    VERSION_SPECS_L[VERSION_SPECS_L.length - 1];
+
+  const bytes =
+    encoded.length > spec.maxByteLen
+      ? encoded.slice(0, spec.maxByteLen)
+      : encoded;
   const dataLen = bytes.length;
-
-  // Determine QR Version (1: 21x21, 2: 25x25, 3: 29x29, 4: 33x33)
-  let version = 1;
-  let totalDataBytes = 19;
-  let ecBytes = 7;
-
-  if (dataLen > 17 && dataLen <= 32) {
-    version = 2;
-    totalDataBytes = 34;
-    ecBytes = 10;
-  } else if (dataLen > 32 && dataLen <= 53) {
-    version = 3;
-    totalDataBytes = 55;
-    ecBytes = 15;
-  } else if (dataLen > 53) {
-    version = 4;
-    totalDataBytes = 78;
-    ecBytes = 20;
-  }
-
+  const { version, dataCodewords, ecPerBlock, blocks } = spec;
   const moduleCount = 17 + version * 4;
+  const totalCodewords = dataCodewords + ecPerBlock * blocks;
 
-  // Mode: 8-bit byte (0100)
+  // 1. Encode Byte Mode (0100) + 8-bit length + UTF-8 bytes
   const bb = new BitBuffer();
   bb.put(0b0100, 4);
-  bb.put(dataLen, 8); // character count indicator
+  bb.put(dataLen, 8);
   for (let i = 0; i < dataLen; i++) {
     bb.put(bytes[i], 8);
   }
 
-  // Terminator
-  const requiredDataCapacity = totalDataBytes - ecBytes;
-  const bitCapacity = requiredDataCapacity * 8;
-  while (bb.getLength() < bitCapacity && bb.getLength() % 8 !== 0) {
+  const bitCapacity = dataCodewords * 8;
+
+  // 2. Terminator (up to 4 zero bits)
+  const terminatorBits = Math.min(4, bitCapacity - bb.getLength());
+  if (terminatorBits > 0) {
+    bb.put(0, terminatorBits);
+  }
+
+  // 3. Pad to byte boundary
+  while (bb.getLength() % 8 !== 0) {
     bb.putBit(false);
   }
 
-  // Pad bytes 0xEC, 0x11
+  // 4. Pad codewords alternating 0xEC, 0x11
   let padToggle = false;
   while (bb.getLength() < bitCapacity) {
     bb.put(padToggle ? 0x11 : 0xec, 8);
     padToggle = !padToggle;
   }
 
-  const dataBlock = bb.getBuffer().slice(0, requiredDataCapacity);
-  const ecBlock = rsCalculateRemainder(dataBlock, ecBytes);
+  const fullData = bb.getBuffer().slice(0, dataCodewords);
 
-  // Interleave data and EC
-  const finalCodewords = new Uint8Array(totalDataBytes);
-  finalCodewords.set(dataBlock, 0);
-  finalCodewords.set(ecBlock, requiredDataCapacity);
+  // 5. Split into RS blocks & compute EC codewords + interleave
+  const blockDataLen = dataCodewords / blocks;
+  const dataBlocks: Uint8Array[] = [];
+  const ecBlocks: Uint8Array[] = [];
 
-  // Initialize Matrix
+  for (let b = 0; b < blocks; b++) {
+    const slice = fullData.slice(b * blockDataLen, (b + 1) * blockDataLen);
+    dataBlocks.push(slice);
+    ecBlocks.push(rsCalculateRemainder(slice, ecPerBlock));
+  }
+
+  const finalCodewords = new Uint8Array(totalCodewords);
+  let outIdx = 0;
+  for (let i = 0; i < blockDataLen; i++) {
+    for (let b = 0; b < blocks; b++) {
+      finalCodewords[outIdx++] = dataBlocks[b][i];
+    }
+  }
+  for (let i = 0; i < ecPerBlock; i++) {
+    for (let b = 0; b < blocks; b++) {
+      finalCodewords[outIdx++] = ecBlocks[b][i];
+    }
+  }
+
+  // 6. Initialize Matrix
   const matrix: (boolean | null)[][] = Array.from({ length: moduleCount }, () =>
     Array(moduleCount).fill(null)
   );
-  const isFunctionModule: boolean[][] = Array.from({ length: moduleCount }, () =>
-    Array(moduleCount).fill(false)
+  const isFunctionModule: boolean[][] = Array.from(
+    { length: moduleCount },
+    () => Array(moduleCount).fill(false)
   );
 
-  // Helper: place finder pattern
   function placeFinder(row: number, col: number) {
     for (let r = -1; r <= 7; r++) {
       for (let c = -1; c <= 7; c++) {
@@ -179,12 +213,12 @@ function generateQRMatrix(text: string): boolean[][] {
     }
   }
 
-  // 1. Top-Left, Top-Right, Bottom-Left Finder Patterns
+  // Finder patterns (Top-Left, Top-Right, Bottom-Left)
   placeFinder(0, 0);
   placeFinder(0, moduleCount - 7);
   placeFinder(moduleCount - 7, 0);
 
-  // 2. Alignment pattern for Version 2+
+  // Alignment pattern for Versions 2–6 (center at [moduleCount - 7, moduleCount - 7])
   if (version >= 2) {
     const alignPos = moduleCount - 7;
     for (let r = -2; r <= 2; r++) {
@@ -201,7 +235,7 @@ function generateQRMatrix(text: string): boolean[][] {
     }
   }
 
-  // 3. Timing patterns
+  // Timing patterns
   for (let i = 8; i < moduleCount - 8; i++) {
     if (matrix[6][i] === null) {
       matrix[6][i] = i % 2 === 0;
@@ -213,11 +247,11 @@ function generateQRMatrix(text: string): boolean[][] {
     }
   }
 
-  // 4. Dark Module
+  // Dark Module
   matrix[4 * version + 9][8] = true;
   isFunctionModule[4 * version + 9][8] = true;
 
-  // 5. Format info reservation (around finders)
+  // Format info reservation
   for (let i = 0; i < 9; i++) {
     if (i !== 6) {
       isFunctionModule[8][i] = true;
@@ -229,15 +263,15 @@ function generateQRMatrix(text: string): boolean[][] {
     isFunctionModule[moduleCount - 8 + i][8] = true;
   }
 
-  // 6. Write Data in Zigzag pattern with Mask 0 ((r + c) % 2 == 0)
+  // Write Data in standard Zigzag pattern with Mask 0: (row + col) % 2 === 0
   let bitIndex = 0;
-  const totalBits = totalDataBytes * 8;
-  let dir = -1; // moving upwards
+  const totalBits = totalCodewords * 8;
+  let dir = -1;
   let x = moduleCount - 1;
   let y = moduleCount - 1;
 
   while (x > 0) {
-    if (x === 6) x--; // Skip vertical timing pattern
+    if (x === 6) x--; // Skip vertical timing pattern column
 
     while (y >= 0 && y < moduleCount) {
       for (let c = 0; c < 2; c++) {
@@ -250,7 +284,6 @@ function generateQRMatrix(text: string): boolean[][] {
             bit = ((finalCodewords[byteIdx] >>> bitOffset) & 1) === 1;
             bitIndex++;
           }
-          // Apply standard Mask 0: (y + col) % 2 === 0
           const mask = (y + col) % 2 === 0;
           matrix[y][col] = bit !== mask;
         }
@@ -262,23 +295,52 @@ function generateQRMatrix(text: string): boolean[][] {
     x -= 2;
   }
 
-  // 7. Write Format Info (Mask 0, Error Correction L = 01)
-  // Format info bits for Level L, Mask 0 with BCH (15, 5): 0x77C4
+  // Write Format Information (Level L = 01, Mask 0 = 000 => BCH + XOR mask = 0x77C4)
   const formatBits = 0b111011111000100;
   for (let i = 0; i < 15; i++) {
     const bit = ((formatBits >>> i) & 1) === 1;
-    // Around top-left
+
+    // Copy 1 (around top-left finder)
     if (i < 6) matrix[i][8] = bit;
     else if (i < 8) matrix[i + 1][8] = bit;
     else if (i === 8) matrix[8][7] = bit;
     else matrix[8][14 - i] = bit;
 
-    // Around top-right and bottom-left
+    // Copy 2 (top-right and bottom-left)
     if (i < 8) matrix[8][moduleCount - 1 - i] = bit;
     else matrix[moduleCount - 15 + i][8] = bit;
   }
 
   return matrix.map((row) => row.map((cell) => cell ?? false));
+}
+
+export function downloadQRCodeSvgAsPng(
+  svgEl: SVGSVGElement | null,
+  fileName = "shikkhanova-qr.png",
+  exportSize = 600
+) {
+  if (!svgEl) return;
+  const svgData = new XMLSerializer().serializeToString(svgEl);
+  const canvas = document.createElement("canvas");
+  canvas.width = exportSize;
+  canvas.height = exportSize;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const img = new Image();
+  img.onload = () => {
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    const a = document.createElement("a");
+    a.download = fileName.endsWith(".png") ? fileName : `${fileName}.png`;
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+  };
+  img.src = `data:image/svg+xml;base64,${btoa(
+    unescape(encodeURIComponent(svgData))
+  )}`;
 }
 
 export default function DynamicQRCode({
@@ -289,42 +351,31 @@ export default function DynamicQRCode({
   includeMargin = true,
   className = "",
   title,
+  svgId,
+  downloadFileName,
+  clickableDownload = true,
 }: DynamicQRCodeProps) {
   const svgRef = useRef<SVGSVGElement>(null);
 
-  // Generate Matrix
   const matrix = useMemo(() => {
     try {
-      return generateQRMatrix(value || "SHIKKHA-NOVA-OMR");
+      return generateQRMatrix(value || "https://shikkhanova.com");
     } catch {
-      // Fallback matrix if encoding error
-      return generateQRMatrix("OMR-CODE");
+      return generateQRMatrix("https://shikkhanova.com");
     }
   }, [value]);
 
   const numModules = matrix.length;
-  const margin = includeMargin ? 2 : 0;
+  // Standard 4-module quiet zone for instant mobile camera recognition
+  const margin = includeMargin ? 4 : 0;
   const totalModules = numModules + margin * 2;
 
-  // Download QR as PNG helper
   const handleDownload = () => {
-    if (!svgRef.current) return;
-    const svgData = new XMLSerializer().serializeToString(svgRef.current);
-    const canvas = document.createElement("canvas");
-    canvas.width = size * 2;
-    canvas.height = size * 2;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const img = new Image();
-    img.onload = () => {
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      const a = document.createElement("a");
-      a.download = `QR-${value.replace(/[^a-zA-Z0-9]/g, "-")}.png`;
-      a.href = canvas.toDataURL("image/png");
-      a.click();
-    };
-    img.src = `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(svgData)))}`;
+    if (!clickableDownload) return;
+    const safeName =
+      downloadFileName ||
+      `QR-${(value || "code").replace(/[^a-zA-Z0-9]/g, "-").slice(0, 40)}.png`;
+    downloadQRCodeSvgAsPng(svgRef.current, safeName, Math.max(600, size * 4));
   };
 
   return (
@@ -333,15 +384,18 @@ export default function DynamicQRCode({
       title={title || `QR Code: ${value}`}
     >
       <svg
+        id={svgId}
         ref={svgRef}
+        xmlns="http://www.w3.org/2000/svg"
         viewBox={`0 0 ${totalModules} ${totalModules}`}
         width={size}
         height={size}
-        className="w-full h-full block select-none cursor-pointer"
+        className={`w-full h-full block select-none ${
+          clickableDownload ? "cursor-pointer" : ""
+        }`}
         onClick={handleDownload}
         style={{ shapeRendering: "crispEdges" }}
       >
-        {/* White Background */}
         <rect
           x={0}
           y={0}
@@ -350,7 +404,6 @@ export default function DynamicQRCode({
           fill={bgColor}
         />
 
-        {/* Black QR Modules */}
         {matrix.map((row, r) =>
           row.map((cell, c) => {
             if (!cell) return null;

@@ -490,371 +490,366 @@ export default function AccountPage() {
       ];
 
   return (
-    <div className="max-w-7xl mx-auto space-y-4 sm:space-y-6">
-      {/* Main Layout: Desktop 2-Column Side Menu System (lg:grid-cols-12) */}
-      <div className="lg:grid lg:grid-cols-12 lg:gap-8 items-start space-y-6 lg:space-y-0">
-        {/* ========================================================= */}
-        {/* DESKTOP SIDE MENU (Hidden on Mobile, Visible on Desktop) */}
-        {/* ========================================================= */}
-        <aside className="hidden lg:block lg:col-span-4 xl:col-span-4 space-y-4 lg:sticky lg:top-24">
-          {/* User Profile Summary Card */}
-          <div
-            style={{
-              background:
-                "linear-gradient(135deg, #071426 0%, #0A1E3C 60%, #2A0B1E 100%)",
-            }}
-            className="rounded-2xl sm:rounded-3xl p-5 sm:p-6 text-white shadow-premium border-b-4 border-[#C8102E] relative overflow-hidden"
-          >
-            <div className="absolute right-0 top-0 w-48 h-48 bg-nova-500/10 rounded-full blur-2xl pointer-events-none"></div>
+    <div className="-mx-4 sm:-mx-6 lg:-mx-8 -mt-6 sm:-mt-8 -mb-24 lg:-mb-8 px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-24 lg:pb-12 min-h-[calc(100vh-4rem)] bg-gradient-to-b from-[#eef3f9] via-[#f5f8fc] to-[#f8fafc] relative overflow-hidden">
+      {/* Subtle Ambient Background Accents */}
+      <div className="pointer-events-none absolute -top-28 left-1/4 w-[420px] h-[420px] bg-sky-400/[0.06] rounded-full blur-3xl" />
+      <div className="pointer-events-none absolute top-44 -right-24 w-[360px] h-[360px] bg-emerald-400/[0.05] rounded-full blur-3xl" />
 
-            <div className="relative z-10 flex flex-col items-center text-center space-y-3">
-              {/* Avatar with Camera Icon */}
-              <div className="relative group">
-                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-gradient-to-tr from-brand-700 to-nova-500 p-1 shadow-xl border-2 border-white/30">
-                  <div className="w-full h-full rounded-[14px] overflow-hidden bg-slate-900 flex items-center justify-center relative">
-                    {profile.image ? (
-                      <img
-                        src={profile.image}
-                        alt={profile.name}
-                        className="w-full h-full object-cover"
-                      />
+      <div className="max-w-7xl mx-auto space-y-4 sm:space-y-6 relative z-10">
+        {/* Main Layout: Desktop 2-Column Side Menu System (lg:grid-cols-12) */}
+        <div className="lg:grid lg:grid-cols-12 lg:gap-8 items-start space-y-6 lg:space-y-0">
+          {/* ========================================================= */}
+          {/* DESKTOP SIDE MENU (Hidden on Mobile, Visible on Desktop) */}
+          {/* ========================================================= */}
+          <aside className="hidden lg:block lg:col-span-4 xl:col-span-4 space-y-4 lg:sticky lg:top-24">
+            {/* User Profile Summary Card */}
+            <div className="rounded-2xl sm:rounded-3xl p-5 sm:p-6 text-white bg-gradient-to-br from-[#051e36] via-[#092d50] to-[#0f3f6c] shadow-[0_14px_34px_rgba(5,30,54,0.22)] border border-white/15 relative overflow-hidden">
+              <div className="absolute -right-10 -top-10 w-44 h-44 bg-sky-400/15 rounded-full blur-2xl pointer-events-none" />
+              <div className="absolute -left-10 -bottom-10 w-36 h-36 bg-emerald-400/10 rounded-full blur-2xl pointer-events-none" />
+
+              <div className="relative z-10 flex flex-col items-center text-center space-y-3">
+                {/* Avatar with Camera Icon */}
+                <div className="relative group">
+                  <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-white p-1 shadow-[0_8px_22px_rgba(0,0,0,0.24)] ring-2 ring-white/25">
+                    <div className="w-full h-full rounded-[12px] overflow-hidden bg-slate-50 flex items-center justify-center relative">
+                      {profile.image ? (
+                        <img
+                          src={profile.image}
+                          alt={profile.name}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <span className="text-3xl font-black text-[#051e36]">
+                          {profile.name ? profile.name.charAt(0) : "S"}
+                        </span>
+                      )}
+
+                      {uploading && (
+                        <div className="absolute inset-0 bg-[#051e36]/70 flex items-center justify-center text-white">
+                          <FaClock className="w-5 h-5 animate-spin text-sky-300" />
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={uploading}
+                    className="absolute -bottom-1.5 -right-1.5 w-8 h-8 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center shadow-lg border-2 border-white transition transform hover:scale-110 active:scale-95 cursor-pointer"
+                    title="নতুন ছবি আপলোড করুন"
+                  >
+                    <FaCamera className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+
+                {/* User Info */}
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-center gap-2 flex-wrap">
+                    <h2 className="text-lg font-black text-white truncate max-w-[220px]">
+                      {profile.name}
+                    </h2>
+                    <span
+                      className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider shrink-0 border ${
+                        profile.role === "ADMIN"
+                          ? "bg-amber-400/20 text-amber-200 border-amber-300/30"
+                          : profile.role === "TEACHER"
+                          ? "bg-emerald-400/20 text-emerald-200 border-emerald-300/30"
+                          : "bg-sky-400/20 text-sky-200 border-sky-300/30"
+                      }`}
+                    >
+                      {profile.role === "ADMIN"
+                        ? "অ্যাডমিন"
+                        : profile.role === "TEACHER"
+                        ? "শিক্ষক"
+                        : "শিক্ষার্থী"}
+                    </span>
+                  </div>
+
+                  <p className="text-xs text-sky-100/80 font-mono truncate max-w-[240px] mx-auto">
+                    {profile.email}
+                  </p>
+
+                  <div className="flex flex-wrap items-center justify-center gap-1.5 pt-1 text-[11px] text-slate-200">
+                    {profile.role === "ADMIN" ? (
+                      <>
+                        <span className="bg-amber-400/15 text-amber-100 px-2.5 py-0.5 rounded-lg font-bold border border-amber-300/25">
+                          সুপার অ্যাডমিন
+                        </span>
+                        <span className="bg-white/10 px-2.5 py-0.5 rounded-lg font-bold border border-white/10">
+                          সকল অ্যাক্সেস
+                        </span>
+                      </>
+                    ) : profile.role === "TEACHER" ? (
+                      <>
+                        <span className="bg-emerald-400/15 text-emerald-100 px-2.5 py-0.5 rounded-lg font-bold border border-emerald-300/25 max-w-[210px] truncate">
+                          {teacherInstitution?.institutionName ||
+                            profile.schoolName ||
+                            "শিক্ষক প্যানেল"}
+                        </span>
+                        {(teacherInstitution?.district || profile.phone) && (
+                          <span className="bg-white/10 px-2.5 py-0.5 rounded-lg font-bold border border-white/10">
+                            {teacherInstitution?.district || profile.phone}
+                          </span>
+                        )}
+                      </>
                     ) : (
-                      <span className="text-3xl font-black text-white">
-                        {profile.name ? profile.name.charAt(0) : "S"}
-                      </span>
-                    )}
-
-                    {uploading && (
-                      <div className="absolute inset-0 bg-black/70 flex items-center justify-center text-white">
-                        <FaClock className="w-5 h-5 animate-spin text-nova-400" />
-                      </div>
+                      <>
+                        {profile.classGrade && (
+                          <span className="bg-white/10 px-2.5 py-0.5 rounded-lg font-bold border border-white/10">
+                            শ্রেণি {profile.classGrade}
+                          </span>
+                        )}
+                        {profile.rollNumber && (
+                          <span className="bg-white/10 px-2.5 py-0.5 rounded-lg font-bold border border-white/10">
+                            রোল {profile.rollNumber}
+                          </span>
+                        )}
+                      </>
                     )}
                   </div>
                 </div>
-
-                <button
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  disabled={uploading}
-                  className="absolute -bottom-1.5 -right-1.5 w-8 h-8 rounded-xl bg-nova-500 hover:bg-nova-600 text-white flex items-center justify-center shadow-lg border-2 border-white transition transform hover:scale-110 active:scale-95"
-                  title="নতুন ছবি আপলোড করুন"
-                >
-                  <FaCamera className="w-3.5 h-3.5" />
-                </button>
               </div>
+            </div>
 
-              {/* User Info */}
-              <div className="space-y-1">
-                <div className="flex items-center justify-center gap-2">
-                  <h2 className="text-lg font-black text-white truncate max-w-[220px]">
-                    {profile.name}
-                  </h2>
-                  <span
-                    className={`text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shrink-0 ${
-                      profile.role === "ADMIN"
-                        ? "bg-[#C8102E]"
-                        : profile.role === "TEACHER"
-                        ? "bg-emerald-600"
-                        : "bg-[#0d6efd]"
+            {/* Side Menu Navigation Links */}
+            <div className="bg-white/95 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-3 sm:p-3.5 border border-slate-200/80 shadow-[0_4px_20px_rgba(15,23,42,0.04)] space-y-1">
+              <span className="text-[10px] uppercase font-black text-slate-400 tracking-wider px-3 py-1.5 block">
+                অ্যাকাউন্ট মেনু
+              </span>
+
+              {sideMenuItems.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    className={`flex items-center justify-between p-3 rounded-xl transition-all duration-150 group ${
+                      item.active
+                        ? "bg-gradient-to-r from-[#051e36] to-[#0c355d] text-white font-bold shadow-sm"
+                        : "text-slate-700 hover:bg-slate-50/90 hover:text-[#051e36]"
                     }`}
                   >
-                    {profile.role === "ADMIN"
-                      ? "অ্যাডমিন"
-                      : profile.role === "TEACHER"
-                      ? "শিক্ষক"
-                      : "শিক্ষার্থী"}
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div
+                        className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition ${
+                          item.active
+                            ? "bg-white/15 text-white"
+                            : "bg-slate-100 text-slate-500 group-hover:bg-sky-50 group-hover:text-[#092d50]"
+                        }`}
+                      >
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <p
+                          className={`text-xs font-bold truncate ${item.active ? "text-white" : "text-slate-800"}`}
+                        >
+                          {item.label}
+                        </p>
+                        <p
+                          className={`text-[10px] truncate ${item.active ? "text-sky-200" : "text-slate-400"}`}
+                        >
+                          {item.sublabel}
+                        </p>
+                      </div>
+                    </div>
+
+                    <FaChevronRight
+                      className={`w-3 h-3 shrink-0 transition-transform ${
+                        item.active
+                          ? "text-white/75"
+                          : "text-slate-300 group-hover:text-[#092d50] group-hover:translate-x-0.5"
+                      }`}
+                    />
+                  </Link>
+                );
+              })}
+
+              {/* Admin Link if role === 'ADMIN' */}
+              {isAdmin && (
+                <Link
+                  href="/admin"
+                  className="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50/70 border border-amber-200/80 hover:border-amber-300 text-amber-900 transition group mt-2"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-xl bg-[#051e36] text-amber-300 flex items-center justify-center shrink-0 shadow-xs">
+                      <FaUserShield className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-slate-900">
+                        অ্যাডমিন প্যানেল
+                      </p>
+                      <p className="text-[10px] text-amber-800">
+                        সকল মডিউল ও ডাটা ম্যানেজ
+                      </p>
+                    </div>
+                  </div>
+                  <FaArrowRight className="w-3.5 h-3.5 text-amber-700 group-hover:translate-x-0.5 transition-transform" />
+                </Link>
+              )}
+
+              {/* Teacher Dashboard Link if role === 'TEACHER' */}
+              {isTeacher && (
+                <Link
+                  href="/teacher"
+                  className="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50/80 border border-emerald-200/80 hover:border-emerald-300 text-emerald-800 transition group mt-2"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                      <FaChalkboardUser className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-emerald-950">
+                        শিক্ষক ড্যাশবোর্ড
+                      </p>
+                      <p className="text-[10px] text-emerald-700">
+                        প্রশ্ন, OMR ও স্মার্টবোর্ড
+                      </p>
+                    </div>
+                  </div>
+                  <FaArrowRight className="w-3.5 h-3.5 text-emerald-600 group-hover:translate-x-0.5 transition-transform" />
+                </Link>
+              )}
+
+              {/* Logout Button */}
+              <div className="pt-2 mt-2 border-t border-slate-100">
+                <button
+                  type="button"
+                  onClick={() => confirmSignOut()}
+                  className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl bg-rose-50/80 hover:bg-rose-100/90 text-rose-600 border border-rose-200/60 text-xs font-bold transition active:scale-98 cursor-pointer"
+                >
+                  <FaArrowRightFromBracket className="w-3.5 h-3.5" />
+                  <span>লগআউট করুন</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Helpline Card in Side Menu */}
+            <div className="bg-gradient-to-br from-[#051e36] via-[#092d50] to-[#0f3f6c] rounded-2xl p-4 text-white shadow-[0_10px_24px_rgba(5,30,54,0.16)] border border-white/15 hidden lg:block">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-emerald-300 shrink-0 border border-white/15">
+                  <FaPhone className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[11px] text-sky-100/80">
+                    সাহায্য বা অনুসন্ধানের জন্য:
+                  </p>
+                  <a
+                    href="tel:01712592519"
+                    onClick={() => {
+                      navigator.clipboard?.writeText("01712592519");
+                      toast.success("হেল্পলাইন নম্বর (01712592519) কপি হয়েছে!");
+                    }}
+                    className="text-xs font-bold text-white hover:text-emerald-300 font-mono transition cursor-pointer flex items-center gap-1.5"
+                    title="কল করতে ও নম্বর কপি করতে ক্লিক করুন"
+                  >
+                    <span>০১৭১২৫৯২৫১৯</span>
+                    <FaCopy className="w-2.5 h-2.5 opacity-60 hover:opacity-100" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          {/* ========================================================= */}
+          {/* MAIN CONTENT AREA (Col 5-12)                               */}
+          {/* ========================================================= */}
+          <main className="lg:col-span-8 xl:col-span-8 space-y-5 sm:space-y-6">
+            {/* Header Banner */}
+            <div className="rounded-2xl sm:rounded-3xl p-5 sm:p-7 text-white bg-gradient-to-br from-[#051e36] via-[#092d50] to-[#0f3f6c] shadow-[0_14px_34px_rgba(5,30,54,0.18)] border border-white/15 relative overflow-hidden">
+              <div className="absolute -right-12 -top-12 w-72 h-72 bg-sky-400/15 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute -left-10 -bottom-12 w-56 h-56 bg-emerald-400/10 rounded-full blur-3xl pointer-events-none" />
+
+              <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                  <span
+                    className={`inline-flex items-center gap-1.5 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2 border ${
+                      isAdmin
+                        ? "bg-amber-400/20 text-amber-200 border-amber-300/30"
+                        : isTeacher
+                        ? "bg-emerald-400/20 text-emerald-200 border-emerald-300/30"
+                        : "bg-sky-400/20 text-sky-200 border-sky-300/30"
+                    }`}
+                  >
+                    <FaGear className="w-3 h-3" />
+                    {isAdmin
+                      ? "অ্যাডমিন অ্যাকাউন্ট সেটিংস"
+                      : isTeacher
+                      ? "শিক্ষক অ্যাকাউন্ট সেটিংস"
+                      : "একাউন্ট সেটিংস"}
                   </span>
+                  <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+                    {isAdmin
+                      ? "অ্যাডমিন প্রোফাইল ও অ্যাকাউন্ট তথ্য"
+                      : isTeacher
+                      ? "শিক্ষকের ব্যক্তিগত প্রোফাইল ও তথ্য"
+                      : "ব্যক্তিগত ও একাডেমিক তথ্য পরিবর্তন"}
+                  </h1>
+                  <p className="text-xs text-sky-100/80 mt-1.5 max-w-xl leading-relaxed">
+                    {isAdmin
+                      ? "আপনার অ্যাডমিন নাম, প্রোফাইল ছবি এবং যোগাযোগের নম্বর এখান থেকে আপডেট করুন।"
+                      : isTeacher
+                      ? "আপনার নাম, প্রোফাইল ছবি, মোবাইল নম্বর এবং প্রতিষ্ঠানের তথ্য সবসময় হালনাগাদ রাখুন।"
+                      : "আপনার ছবি, মোবাইল নম্বর এবং শ্রেণি-রোল আপডেট করে সবসময় হালনাগাদ রাখুন।"}
+                  </p>
                 </div>
 
-                <p className="text-xs text-blue-200 font-mono truncate">
-                  {profile.email}
-                </p>
-
-                <div className="flex flex-wrap items-center justify-center gap-1.5 pt-1 text-[11px] text-slate-300">
-                  {profile.role === "ADMIN" ? (
+                <div className="shrink-0 flex items-center gap-2 flex-wrap">
+                  {isTeacher ? (
                     <>
-                      <span className="bg-rose-500/20 text-rose-200 px-2.5 py-0.5 rounded-md font-bold border border-rose-400/30">
-                        সুপার অ্যাডমিন
-                      </span>
-                      <span className="bg-white/10 px-2.5 py-0.5 rounded-md font-bold border border-white/10">
-                        সকল অ্যাক্সেস
-                      </span>
+                      <Link
+                        href="/teacher"
+                        className="inline-flex items-center gap-1.5 bg-emerald-500 hover:bg-emerald-600 active:scale-98 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition shadow-sm"
+                      >
+                        <FaTableCellsLarge className="w-3.5 h-3.5 text-emerald-50" />
+                        <span>শিক্ষক ড্যাশবোর্ড</span>
+                      </Link>
+                      <Link
+                        href="/teacher/institution"
+                        className="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 active:scale-98 text-white text-xs font-bold px-3.5 py-2 rounded-xl border border-white/15 transition"
+                      >
+                        <FaBuildingColumns className="w-3 h-3 text-emerald-300" />
+                        <span>আমার প্রতিষ্ঠান</span>
+                      </Link>
                     </>
-                  ) : profile.role === "TEACHER" ? (
+                  ) : isAdmin ? (
                     <>
-                      <span className="bg-emerald-500/20 text-emerald-200 px-2.5 py-0.5 rounded-md font-bold border border-emerald-400/30 max-w-[200px] truncate">
-                        {teacherInstitution?.institutionName ||
-                          profile.schoolName ||
-                          "শিক্ষক প্যানেল"}
-                      </span>
-                      {(teacherInstitution?.district || profile.phone) && (
-                        <span className="bg-white/10 px-2.5 py-0.5 rounded-md font-bold border border-white/10">
-                          {teacherInstitution?.district || profile.phone}
-                        </span>
-                      )}
+                      <Link
+                        href="/admin"
+                        className="inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-600 active:scale-98 text-slate-950 text-xs font-bold px-3.5 py-2 rounded-xl transition shadow-sm"
+                      >
+                        <FaUserShield className="w-3.5 h-3.5" />
+                        <span>অ্যাডমিন প্যানেল</span>
+                      </Link>
+                      <Link
+                        href="/password"
+                        className="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 active:scale-98 text-white text-xs font-bold px-3.5 py-2 rounded-xl border border-white/15 transition"
+                      >
+                        <FaLock className="w-3 h-3 text-sky-300" />
+                        <span>পাসওয়ার্ড পরিবর্তন</span>
+                      </Link>
                     </>
                   ) : (
                     <>
-                      {profile.classGrade && (
-                        <span className="bg-white/10 px-2.5 py-0.5 rounded-md font-bold border border-white/10">
-                          শ্রেণি {profile.classGrade}
-                        </span>
-                      )}
-                      {profile.rollNumber && (
-                        <span className="bg-white/10 px-2.5 py-0.5 rounded-md font-bold border border-white/10">
-                          রোল {profile.rollNumber}
-                        </span>
-                      )}
+                      <Link
+                        href="/pay-fee"
+                        className="inline-flex items-center gap-1.5 bg-sky-500 hover:bg-sky-600 active:scale-98 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition shadow-sm"
+                      >
+                        <TbCashBanknote className="w-3.5 h-3.5 text-amber-200" />
+                        <span>কোচিং ফি জমা (৳১২০০)</span>
+                      </Link>
+                      <Link
+                        href="/profile"
+                        className="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 active:scale-98 text-white text-xs font-bold px-3.5 py-2 rounded-xl border border-white/15 transition"
+                      >
+                        <FaUser className="w-3 h-3 text-sky-300" />
+                        <span>প্রোফাইল কার্ড</span>
+                      </Link>
                     </>
                   )}
                 </div>
               </div>
             </div>
-          </div>
-
-          {/* Side Menu Navigation Links */}
-          <div className="bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-3.5 border border-slate-200/90 shadow-sm space-y-1">
-            <span className="text-[10px] uppercase font-black text-slate-400 tracking-wider px-3 py-1 block">
-              অ্যাকাউন্ট মেনু
-            </span>
-
-            {sideMenuItems.map((item) => {
-              const Icon = item.icon;
-              return (
-                <Link
-                  key={item.id}
-                  href={item.href}
-                  className={`flex items-center justify-between p-3 rounded-xl transition-all duration-150 group ${
-                    item.active
-                      ? "bg-[#0A1E3C] text-white font-bold shadow-xs"
-                      : "text-slate-700 hover:bg-slate-50 hover:text-[#0A1E3C]"
-                  }`}
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div
-                      className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition ${
-                        item.active
-                          ? "bg-white/15 text-white"
-                          : "bg-slate-100 text-slate-500 group-hover:bg-red-50 group-hover:text-[#C8102E]"
-                      }`}
-                    >
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <p
-                        className={`text-xs font-bold truncate ${item.active ? "text-white" : "text-slate-800"}`}
-                      >
-                        {item.label}
-                      </p>
-                      <p
-                        className={`text-[10px] truncate ${item.active ? "text-blue-200" : "text-slate-400"}`}
-                      >
-                        {item.sublabel}
-                      </p>
-                    </div>
-                  </div>
-
-                  <FaChevronRight
-                    className={`w-3 h-3 shrink-0 transition-transform ${
-                      item.active
-                        ? "text-white/70"
-                        : "text-slate-300 group-hover:text-[#0A1E3C] group-hover:translate-x-0.5"
-                    }`}
-                  />
-                </Link>
-              );
-            })}
-
-            {/* Admin Link if role === 'ADMIN' */}
-            {isAdmin && (
-              <Link
-                href="/admin"
-                className="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-rose-50 to-amber-50 border border-rose-200/80 hover:border-rose-300 text-rose-800 transition group mt-2"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#C8102E] text-white flex items-center justify-center shrink-0 shadow-xs">
-                    <FaUserShield className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-rose-950">
-                      অ্যাডমিন প্যানেল
-                    </p>
-                    <p className="text-[10px] text-rose-700">
-                      সকল মডিউল ও ডাটা ম্যানেজ
-                    </p>
-                  </div>
-                </div>
-                <FaArrowRight className="w-3.5 h-3.5 text-rose-600 group-hover:translate-x-0.5 transition-transform" />
-              </Link>
-            )}
-
-            {/* Teacher Dashboard Link if role === 'TEACHER' */}
-            {isTeacher && (
-              <Link
-                href="/teacher"
-                className="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200/80 hover:border-emerald-300 text-emerald-800 transition group mt-2"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
-                    <FaChalkboardUser className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-emerald-950">
-                      শিক্ষক ড্যাশবোর্ড
-                    </p>
-                    <p className="text-[10px] text-emerald-700">
-                      প্রশ্ন, OMR ও স্মার্টবোর্ড
-                    </p>
-                  </div>
-                </div>
-                <FaArrowRight className="w-3.5 h-3.5 text-emerald-600 group-hover:translate-x-0.5 transition-transform" />
-              </Link>
-            )}
-
-            {/* Logout Button */}
-            <div className="pt-2 mt-2 border-t border-slate-100">
-              <button
-                type="button"
-                onClick={() => confirmSignOut()}
-                className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl bg-rose-50 hover:bg-rose-100/80 text-rose-600 text-xs font-bold transition active:scale-98 cursor-pointer"
-              >
-                <FaArrowRightFromBracket className="w-3.5 h-3.5" />
-                <span>লগআউট করুন</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Helpline Card in Side Menu */}
-          <div className="bg-gradient-to-r from-slate-900 to-[#0A1E3C] rounded-2xl p-4 text-white shadow-xs border border-white/10 hidden lg:block">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-emerald-400 shrink-0 border border-white/15">
-                <FaPhone className="w-4 h-4" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-[11px] text-slate-300">
-                  সাহায্য বা অনুসন্ধানের জন্য:
-                </p>
-                <a
-                  href="tel:01712592519"
-                  onClick={() => {
-                    navigator.clipboard?.writeText("01712592519");
-                    toast.success("হেল্পলাইন নম্বর (01712592519) কপি হয়েছে!");
-                  }}
-                  className="text-xs font-bold text-white hover:text-nova-400 font-mono transition cursor-pointer flex items-center gap-1.5"
-                  title="কল করতে ও নম্বর কপি করতে ক্লিক করুন"
-                >
-                  <span>০১৭১২৫৯২৫১৯</span>
-                  <FaCopy className="w-2.5 h-2.5 opacity-60 hover:opacity-100" />
-                </a>
-              </div>
-            </div>
-          </div>
-        </aside>
-
-        {/* ========================================================= */}
-        {/* MAIN CONTENT AREA (Col 5-12)                               */}
-        {/* ========================================================= */}
-        <main className="lg:col-span-8 xl:col-span-8 space-y-5 sm:space-y-6">
-          {/* Header Banner */}
-          <div
-            style={{
-              background:
-                "linear-gradient(135deg, #071426 0%, #0A1E3C 55%, #2A0B1E 100%)",
-            }}
-            className="rounded-2xl sm:rounded-3xl p-5 sm:p-7 text-white shadow-premium border-b-4 border-[#C8102E] relative overflow-hidden"
-          >
-            <div className="absolute right-0 top-0 w-80 h-80 bg-nova-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-            <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <div>
-                <span
-                  className={`inline-flex items-center gap-1.5 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-1.5 shadow-xs ${
-                    isAdmin
-                      ? "bg-[#C8102E]"
-                      : isTeacher
-                      ? "bg-emerald-600"
-                      : "bg-[#0d6efd]"
-                  }`}
-                >
-                  <FaGear className="w-3 h-3 text-amber-300" />
-                  {isAdmin
-                    ? "অ্যাডমিন অ্যাকাউন্ট সেটিংস"
-                    : isTeacher
-                    ? "শিক্ষক অ্যাকাউন্ট সেটিংস"
-                    : "একাউন্ট সেটিংস"}
-                </span>
-                <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-                  {isAdmin
-                    ? "অ্যাডমিন প্রোফাইল ও অ্যাকাউন্ট তথ্য"
-                    : isTeacher
-                    ? "শিক্ষকের ব্যক্তিগত প্রোফাইল ও তথ্য"
-                    : "ব্যক্তিগত ও একাডেমিক তথ্য পরিবর্তন"}
-                </h1>
-                <p className="text-xs text-blue-200 mt-1 max-w-xl">
-                  {isAdmin
-                    ? "আপনার অ্যাডমিন নাম, প্রোফাইল ছবি এবং যোগাযোগের নম্বর এখান থেকে আপডেট করুন।"
-                    : isTeacher
-                    ? "আপনার নাম, প্রোফাইল ছবি, মোবাইল নম্বর এবং প্রতিষ্ঠানের তথ্য সবসময় হালনাগাদ রাখুন।"
-                    : "আপনার ছবি, মোবাইল নম্বর এবং শ্রেণি-রোল আপডেট করে সবসময় হালনাগাদ রাখুন।"}
-                </p>
-              </div>
-
-              <div className="shrink-0 flex items-center gap-2 flex-wrap">
-                {isTeacher ? (
-                  <>
-                    <Link
-                      href="/teacher"
-                      className="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition shadow-xs"
-                    >
-                      <FaTableCellsLarge className="w-3.5 h-3.5 text-emerald-100" />
-                      <span>শিক্ষক ড্যাশবোর্ড</span>
-                    </Link>
-                    <Link
-                      href="/teacher/institution"
-                      className="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 active:scale-98 text-white text-xs font-bold px-3.5 py-2 rounded-xl border border-white/15 transition shadow-xs"
-                    >
-                      <FaBuildingColumns className="w-3 h-3 text-amber-300" />
-                      <span>আমার প্রতিষ্ঠান</span>
-                    </Link>
-                  </>
-                ) : isAdmin ? (
-                  <>
-                    <Link
-                      href="/admin"
-                      className="inline-flex items-center gap-1.5 bg-[#C8102E] hover:bg-[#a00d24] active:scale-98 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition shadow-xs"
-                    >
-                      <FaUserShield className="w-3.5 h-3.5 text-amber-300" />
-                      <span>অ্যাডমিন প্যানেল</span>
-                    </Link>
-                    <Link
-                      href="/password"
-                      className="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 active:scale-98 text-white text-xs font-bold px-3.5 py-2 rounded-xl border border-white/15 transition shadow-xs"
-                    >
-                      <FaLock className="w-3 h-3 text-nova-400" />
-                      <span>পাসওয়ার্ড পরিবর্তন</span>
-                    </Link>
-                  </>
-                ) : (
-                  <>
-                    <Link
-                      href="/pay-fee"
-                      className="inline-flex items-center gap-1.5 bg-[#0d6efd] hover:bg-[#a00d24] active:scale-98 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition shadow-xs"
-                    >
-                      <TbCashBanknote className="w-3.5 h-3.5 text-amber-300" />
-                      <span>কোচিং ফি জমা (৳১২০০)</span>
-                    </Link>
-                    <Link
-                      href="/profile"
-                      className="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 active:scale-98 text-white text-xs font-bold px-3.5 py-2 rounded-xl border border-white/15 transition shadow-xs"
-                    >
-                      <FaUser className="w-3 h-3 text-nova-400" />
-                      <span>প্রোফাইল কার্ড</span>
-                    </Link>
-                  </>
-                )}
-              </div>
-            </div>
-          </div>
 
           {/* Alert Message */}
           {msg && (

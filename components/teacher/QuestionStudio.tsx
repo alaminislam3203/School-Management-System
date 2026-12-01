@@ -551,10 +551,29 @@ export default function QuestionStudio({
 
   const printRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
+  const [isDownloadingPdf, setIsDownloadingPdf] = useState<boolean>(false);
 
-  // Build snapshot payload & sync to /api/public/question-pdf so scanning the QR auto-downloads the exact latest PDF
-  const syncPublicQuestionPdf = async () => {
-    if (!showQrCode || questions.length === 0) return;
+  const getPdfFileTitle = () =>
+    `${institutionName || "প্রশ্নপত্র"}-${initialSubject || "MCQ"}-${
+      initialExamName || "পরীক্ষা"
+    }`
+      .replace(/[\\/:*?"<>|]/g, "")
+      .trim();
+
+  // Builds the exact WYSIWYG print HTML (same DOM as on screen, QR code SVG included)
+  const buildCurrentPrintHtml = (): string | null => {
+    const paperEl =
+      printRef.current || document.getElementById("exam-paper-container");
+    if (!paperEl) return null;
+    return buildPrintHtmlDocument(paperEl as HTMLElement, {
+      title: getPdfFileTitle(),
+      paperSize,
+    });
+  };
+
+  // Sync snapshot + exact print HTML to /api/public/question-pdf (powers QR auto-download & vector PDF)
+  const syncPublicQuestionPdf = async (force = false): Promise<boolean> => {
+    if ((!showQrCode && !force) || questions.length === 0) return false;
     try {
       const addressText = showAddress
         ? [
@@ -567,11 +586,16 @@ export default function QuestionStudio({
             .join(", ")
         : "";
 
-      await fetch("/api/public/question-pdf", {
+      const html = buildCurrentPrintHtml();
+
+      const res = await fetch("/api/public/question-pdf", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           shareId: qrShareId,
+          html,
+          fileName: getPdfFileTitle(),
+          paperSize,
           institutionName: institutionName || institution?.institutionName || "শিক্ষা নোভা",
           institutionColor,
           headerFontSize,
@@ -598,17 +622,19 @@ export default function QuestionStudio({
           questions,
         }),
       });
+      return res.ok;
     } catch {
       // Silently ignore for guests or offline state
+      return false;
     }
   };
 
-  // Auto-sync QR PDF snapshot whenever question paper or key header settings change
+  // Auto-sync QR PDF snapshot whenever question paper or settings change
   useEffect(() => {
     if (!showQrCode || questions.length === 0) return;
     const timer = setTimeout(() => {
       syncPublicQuestionPdf();
-    }, 750);
+    }, 2000);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
@@ -642,6 +668,11 @@ export default function QuestionStudio({
     addressBivagText,
     columns,
     optionStyle,
+    paperSize,
+    fontFamily,
+    fontSize,
+    hideQuestions,
+    showOmr,
   ]);
 
   // Save current paper to teacher's Cloud Saved Papers (/api/teacher/my-questions)

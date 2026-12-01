@@ -390,11 +390,18 @@ export default function DynamicQRCode({
         viewBox={`0 0 ${totalModules} ${totalModules}`}
         width={size}
         height={size}
-        className={`w-full h-full block select-none ${
+        className={`block select-none shrink-0 ${
           clickableDownload ? "cursor-pointer" : ""
         }`}
         onClick={handleDownload}
-        style={{ shapeRendering: "crispEdges" }}
+        style={{
+          shapeRendering: "crispEdges",
+          width: `${size}px`,
+          height: `${size}px`,
+          minWidth: `${size}px`,
+          minHeight: `${size}px`,
+          maxWidth: "none",
+        }}
       >
         <rect
           x={0}

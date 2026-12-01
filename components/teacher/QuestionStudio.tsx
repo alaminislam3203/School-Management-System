@@ -197,6 +197,7 @@ interface QuestionStudioProps {
   initialChapter?: string;
   initialExamName?: string;
   initialInstitution?: string;
+  initialQuestionCount?: number;
   initialHideQuestions?: boolean;
   initialShowOmr?: boolean;
   initialQuestions?: QuestionItem[];
@@ -209,12 +210,16 @@ export default function QuestionStudio({
   initialClassGrade = 9,
   initialChapter = "",
   initialExamName = "মডেল টেস্ট পরীক্ষা",
-  initialInstitution = "প্রধান প্রতিষ্ঠান",
+  initialInstitution = "",
+  initialQuestionCount,
   initialHideQuestions = false,
   initialShowOmr = false,
   initialQuestions,
   onBack,
 }: QuestionStudioProps) {
+  // Teacher Institution Profile (Fetched dynamically from /api/teacher/institution)
+  const [institution, setInstitution] = useState<any>(null);
+
   // Questions State
   const [questions, setQuestions] = useState<QuestionItem[]>(
     initialQuestions && initialQuestions.length > 0 ? initialQuestions : DEFAULT_QUESTIONS
@@ -224,17 +229,24 @@ export default function QuestionStudio({
   useEffect(() => {
     if (initialQuestions && initialQuestions.length > 0) {
       setQuestions(initialQuestions);
+      setTimeMinutes(initialQuestionCount || initialQuestions.length);
+      setOmrQuestionCount(Math.max(10, Math.min(100, initialQuestions.length)));
     }
-  }, [initialQuestions]);
+  }, [initialQuestions, initialQuestionCount]);
+
   const [setCodeIndex, setSetCodeIndex] = useState<number>(0); // 0 = ক, 1 = খ...
-  const [timeMinutes, setTimeMinutes] = useState<number>(15);
+  const [timeMinutes, setTimeMinutes] = useState<number>(
+    initialQuestionCount || (initialQuestions && initialQuestions.length > 0 ? initialQuestions.length : 15)
+  );
 
   // SECTION 1: প্রশ্নে সংযুক্তি (Attachments)
   const [showAnswerSheet, setShowAnswerSheet] = useState<boolean>(false);
   const [showChirbut, setShowChirbut] = useState<boolean>(true); // default ON in screenshot 2 & 6
   const [hideQuestions, setHideQuestions] = useState<boolean>(initialHideQuestions);
   const [showOmr, setShowOmr] = useState<boolean>(initialShowOmr);
-  const [omrQuestionCount, setOmrQuestionCount] = useState<number>(20);
+  const [omrQuestionCount, setOmrQuestionCount] = useState<number>(
+    Math.max(10, Math.min(100, initialQuestionCount || (initialQuestions?.length || 20)))
+  );
   const [omrColumns, setOmrColumns] = useState<2 | 3 | 4>(4);
   const [showImportant, setShowImportant] = useState<boolean>(false);
   const [showQuestionInfo, setShowQuestionInfo] = useState<boolean>(false);
@@ -243,7 +255,9 @@ export default function QuestionStudio({
   const [showMarksBox, setShowMarksBox] = useState<boolean>(false); // default OFF, turned ON in screenshot 6
 
   // SECTION 2: প্রশ্নের মেটাডাটা (হেডার)
-  const [institutionName, setInstitutionName] = useState<string>(initialInstitution);
+  const [institutionName, setInstitutionName] = useState<string>(
+    initialInstitution || "প্রধান প্রতিষ্ঠান"
+  );
   const [headerFontSize, setHeaderFontSize] = useState<number>(19); // 19px in screenshot
   const [showClassName, setShowClassName] = useState<boolean>(true);
   const [showSubjectName, setShowSubjectName] = useState<boolean>(true);
@@ -359,32 +373,93 @@ export default function QuestionStudio({
   const [selectedBankIds, setSelectedBankIds] = useState<Set<number>>(new Set());
   const [isBankLoading, setIsBankLoading] = useState<boolean>(false);
   const [bankChapterFilter, setBankChapterFilter] = useState<string>(initialChapter || "");
+  const [bankScope, setBankScope] = useState<"subject" | "chapter" | "all">("subject");
+
+  // Sync institution name from prop & dynamically fetch /api/teacher/institution
+  useEffect(() => {
+    if (initialInstitution && initialInstitution.trim()) {
+      setInstitutionName(initialInstitution.trim());
+    }
+  }, [initialInstitution]);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/teacher/institution", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data?.success || !data.institution) return;
+        const inst = data.institution;
+        setInstitution(inst);
+        if (inst.institutionName && inst.institutionName.trim()) {
+          setInstitutionName(inst.institutionName.trim());
+        }
+        if (inst.teacherName && inst.teacherName.trim()) {
+          setSheetInstructorName(inst.teacherName.trim());
+        }
+        if (inst.address) setAddressSpecificText(inst.address);
+        if (inst.upazila) setAddressUpazilaText(inst.upazila);
+        if (inst.district) setAddressZillaText(inst.district);
+        if (inst.division) setAddressBivagText(`${inst.division} বিভাগ`);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Load questions from Question Bank API
-  const loadBankQuestions = async (search = bankSearchQuery, chapter = bankChapterFilter) => {
+  const loadBankQuestions = async (
+    search = bankSearchQuery,
+    scopeOverride: "subject" | "chapter" | "all" = bankScope
+  ) => {
     setIsBankLoading(true);
     try {
       const params = new URLSearchParams();
       if (initialClassGrade) params.set("classGrade", String(initialClassGrade));
-      if (initialSubject) params.set("subject", initialSubject);
-      if (chapter) params.set("chapter", chapter);
+      if (scopeOverride !== "all" && initialSubject) {
+        params.set("subject", initialSubject);
+      }
+      if (
+        scopeOverride === "chapter" &&
+        bankChapterFilter &&
+        !bankChapterFilter.includes("সকল অধ্যায়")
+      ) {
+        params.set("chapter", bankChapterFilter);
+      }
+      params.set("scope", scopeOverride);
       if (search && search.trim()) params.set("search", search.trim());
-      params.set("limit", "60");
+      params.set("limit", "100");
 
-      const res = await fetch(`/api/teacher/questions?${params.toString()}`);
+      const res = await fetch(`/api/teacher/questions?${params.toString()}`, {
+        cache: "no-store",
+      });
       if (res.ok) {
         const data = await res.json();
-        const mappedList: QuestionItem[] = (data.questions || []).map((q: any, idx: number) => ({
-          id: typeof q.id === "number" ? q.id : idx + 1000,
-          q: q.q,
-          opts: Array.isArray(q.opts) ? q.opts : Array.isArray(q.options) ? q.options : ["ক", "খ", "গ", "ঘ"],
-          ans: typeof q.ans === "number" ? q.ans : 0,
-          context: q.context,
-          romanPoints: q.romanPoints,
-          info: q.info || (q.classGrade ? `${q.classGrade}ম শ্রেণি` : "জ্ঞানমূলক"),
-          boardInfo: q.boardInfo || q.chapter || "NCTB প্রশ্ন ব্যাংক",
-          isImportant: q.isImportant,
-        }));
+        const mappedList: QuestionItem[] = (data.questions || []).map(
+          (q: any, idx: number) => ({
+            id: idx + 1000,
+            q: q.q,
+            opts: Array.isArray(q.opts)
+              ? q.opts
+              : Array.isArray(q.options)
+              ? q.options
+              : ["ক", "খ", "গ", "ঘ"],
+            ans: typeof q.ans === "number" ? q.ans : 0,
+            context: q.context || q.stem,
+            romanPoints: Array.isArray(q.romanPoints || q.items)
+              ? q.romanPoints || q.items
+              : undefined,
+            info:
+              q.info ||
+              (q.subject
+                ? q.subject
+                : q.classGrade
+                ? `${q.classGrade}ম শ্রেণি`
+                : "জ্ঞানমূলক"),
+            boardInfo: q.boardInfo || q.chapter || "NCTB প্রশ্ন ব্যাংক",
+            isImportant: q.isImportant,
+          })
+        );
         setBankQuestions(mappedList);
       } else {
         toast.error("প্রশ্ন ব্যাংক লোড করতে ব্যর্থ হয়েছে");
@@ -593,9 +668,10 @@ export default function QuestionStudio({
     }
   };
 
-  // Calculate Column Split for 2 Columns (Matching Screenshot 2: Col 1 has 1-6, Col 2 has 7-9)
-  const col1Questions = columns === 2 ? questions.slice(0, 6) : questions;
-  const col2Questions = columns === 2 ? questions.slice(6) : [];
+  // Calculate Column Split for 2 Columns dynamically based on total questions
+  const splitIdx = Math.ceil(questions.length / 2);
+  const col1Questions = columns === 2 ? questions.slice(0, splitIdx) : questions;
+  const col2Questions = columns === 2 ? questions.slice(splitIdx) : [];
 
   // Helper to format page numbers in selected style
   const formatPageNumber = (num: number, format: string) => {
@@ -748,9 +824,8 @@ export default function QuestionStudio({
               <button
                 onClick={() => {
                   setIsBankModalOpen(true);
-                  if (bankQuestions.length === 0) {
-                    loadBankQuestions();
-                  }
+                  setSelectedBankIds(new Set());
+                  loadBankQuestions(bankSearchQuery, bankScope);
                 }}
                 className="px-3.5 py-1.5 rounded-sm bg-[#008f5d] hover:bg-[#007a4f] text-white text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-colors cursor-pointer"
               >
@@ -1536,26 +1611,25 @@ export default function QuestionStudio({
           <div className="border-t-2 border-[#008f5d] pt-3 space-y-2.5">
             <h3 className="font-bold text-slate-900 text-sm">প্রশ্নের মেটাডাটা (হেডার)</h3>
 
-            {/* প্রতিষ্ঠানের নাম Input Group (Exact Row Match to Screenshot 2) */}
+            {/* প্রতিষ্ঠানের নাম Input Group (Dynamic from /teacher/institution) */}
             <div className="flex items-center border border-slate-300 rounded-sm overflow-hidden text-xs">
               <span className="bg-slate-100 px-2 py-1.5 text-slate-600 font-medium border-r border-slate-300 whitespace-nowrap">
                 প্রতিষ্ঠানের নাম
               </span>
-              <select
+              <input
+                type="text"
                 value={institutionName}
                 onChange={(e) => setInstitutionName(e.target.value)}
-                className="flex-1 px-2 py-1.5 bg-white text-slate-800 font-medium focus:outline-none"
-              >
-                <option value="প্রধান প্রতিষ্ঠান">প্রধান প্রতিষ্ঠান</option>
-                <option value="আদর্শ উচ্চ বিদ্যালয় ও কলেজ">আদর্শ উচ্চ বিদ্যালয় ও কলেজ</option>
-                <option value="ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ">ক্যান্টনমেন্ট পাবলিক স্কুল</option>
-              </select>
+                placeholder="প্রতিষ্ঠানের নাম লিখুন"
+                className="flex-1 min-w-0 px-2 py-1.5 bg-white text-slate-800 font-semibold focus:outline-none truncate"
+              />
               <button
+                type="button"
                 onClick={() => {
                   const custom = prompt("প্রতিষ্ঠানের নাম লিখুন:", institutionName);
-                  if (custom !== null) setInstitutionName(custom);
+                  if (custom !== null && custom.trim()) setInstitutionName(custom.trim());
                 }}
-                className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 border-l border-slate-300 font-bold text-slate-700 cursor-pointer"
+                className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 border-l border-slate-300 font-bold text-slate-700 cursor-pointer shrink-0"
                 title="কাস্টম নাম লিখুন"
               >
                 A
@@ -3468,7 +3542,7 @@ export default function QuestionStudio({
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  loadBankQuestions();
+                  loadBankQuestions(bankSearchQuery, bankScope);
                 }}
                 className="flex gap-2"
               >
@@ -3496,6 +3570,39 @@ export default function QuestionStudio({
                   <span>খুঁজুন</span>
                 </button>
               </form>
+
+              {/* Scope Filter Pills */}
+              <div className="flex flex-wrap items-center gap-1.5">
+                {(
+                  [
+                    { id: "subject", label: `সম্পূর্ণ বিষয় (${initialSubject})` },
+                    ...(bankChapterFilter && !bankChapterFilter.includes("সকল অধ্যায়")
+                      ? [{ id: "chapter", label: "শুধু নির্বাচিত অধ্যায়" }]
+                      : []),
+                    { id: "all", label: "সকল বিষয় (সম্পূর্ণ ব্যাংক)" },
+                  ] as { id: "subject" | "chapter" | "all"; label: string }[]
+                ).map((tab) => {
+                  const active = bankScope === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => {
+                        setBankScope(tab.id);
+                        setSelectedBankIds(new Set());
+                        loadBankQuestions(bankSearchQuery, tab.id);
+                      }}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all cursor-pointer ${
+                        active
+                          ? "bg-[#008f5d] text-white border-[#008f5d] shadow-2xs"
+                          : "bg-white text-slate-600 border-slate-200 hover:bg-slate-100"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
 
               {/* Selection Bar */}
               <div className="flex items-center justify-between text-xs text-slate-600 font-sans">

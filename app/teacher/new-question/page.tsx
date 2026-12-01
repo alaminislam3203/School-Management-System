@@ -120,9 +120,9 @@ function toBnNum(num: number | string): string {
 export default function NewQuestionPage() {
   const [institution, setInstitution] = useState<TeacherInstitution | null>(null);
 
-  // Form State - Dynamic /quiz Subject-Wise Curriculum
+  // Form State - Dynamic /quiz Subject-Wise Curriculum (No default class/subject pre-selected)
   const [programName, setProgramName] = useState<string>("");
-  const [selectedClassGrade, setSelectedClassGrade] = useState<number>(12); // Default: HSC / 11-12
+  const [selectedClassGrade, setSelectedClassGrade] = useState<number | null>(null);
   const [selectedGroupFilter, setSelectedGroupFilter] =
     useState<GroupFilterOption>("all");
   const [selectedSubject, setSelectedSubject] =
@@ -150,35 +150,36 @@ export default function NewQuestionPage() {
 
   // All subjects for the currently selected class (exact same list as /quiz)
   const allClassSubjects = useMemo(
-    () => getQuizSubjectsOrdered(selectedClassGrade, "all"),
+    () =>
+      selectedClassGrade
+        ? getQuizSubjectsOrdered(selectedClassGrade, "all")
+        : [],
     [selectedClassGrade]
   );
 
   // Subjects filtered by selected group inside modal (for SSC & HSC)
-  const hasGroupFilter = selectedClassGrade >= 9;
+  const hasGroupFilter = (selectedClassGrade ?? 0) >= 9;
   const availableSubjects = useMemo(
     () =>
-      hasGroupFilter
+      !selectedClassGrade
+        ? []
+        : hasGroupFilter
         ? getQuizSubjectsOrdered(selectedClassGrade, selectedGroupFilter)
         : allClassSubjects,
     [selectedClassGrade, selectedGroupFilter, hasGroupFilter, allClassSubjects]
   );
 
-  // Initialize Selected Subject whenever class changes
+  // Reset subject & chapter whenever class changes (never auto-select a subject)
   useEffect(() => {
     setSelectedGroupFilter("all");
-    if (allClassSubjects.length > 0) {
-      setSelectedSubject(allClassSubjects[0]);
-    } else {
-      setSelectedSubject(null);
-      setAvailableChapters([]);
-      setSelectedChapter("");
-    }
-  }, [selectedClassGrade, allClassSubjects]);
+    setSelectedSubject(null);
+    setAvailableChapters([]);
+    setSelectedChapter("");
+  }, [selectedClassGrade]);
 
   // Dynamically load chapters for the selected class & subject (/quiz chapter-tests API + NCTB fallback)
   useEffect(() => {
-    if (!selectedSubject) {
+    if (!selectedClassGrade || !selectedSubject) {
       setAvailableChapters([]);
       setSelectedChapter("");
       return;
@@ -211,7 +212,10 @@ export default function NewQuestionPage() {
             .map((c: any) => c.name || c.title)
             .filter(Boolean);
           if (liveChapterNames.length > 0) {
-            setAvailableChapters(liveChapterNames);
+            setAvailableChapters([
+              "সকল অধ্যায় (পূর্ণাঙ্গ সিলেবাস)",
+              ...liveChapterNames,
+            ]);
             setSelectedChapter(liveChapterNames[0]);
           }
         }
@@ -230,7 +234,9 @@ export default function NewQuestionPage() {
   useEffect(() => {
     async function loadInst() {
       try {
-        const res = await fetch("/api/teacher/institution");
+        const res = await fetch("/api/teacher/institution", {
+          cache: "no-store",
+        });
         const data = await res.json();
         if (data.success && data.institution) {
           setInstitution(data.institution);
@@ -241,13 +247,18 @@ export default function NewQuestionPage() {
   }, []);
 
   // Class Change Handler
-  const handleClassChange = (grade: number) => {
+  const handleClassChange = (gradeStr: string) => {
+    const grade = gradeStr ? Number(gradeStr) : null;
     setSelectedClassGrade(grade);
     setSelectedGroupFilter("all");
   };
 
   // Open Subject Modal
   const handleOpenSubjectModal = () => {
+    if (!selectedClassGrade) {
+      toast.error("অনুগ্রহ করে আগে শ্রেণি নির্বাচন করুন");
+      return;
+    }
     setTempSubjectName(selectedSubject ? selectedSubject.name : "");
     setSubjectSearch("");
     setIsSubjectModalOpen(true);
@@ -265,6 +276,10 @@ export default function NewQuestionPage() {
 
   // Open Chapter Modal
   const handleOpenChapterModal = () => {
+    if (!selectedClassGrade) {
+      toast.error("অনুগ্রহ করে আগে শ্রেণি নির্বাচন করুন");
+      return;
+    }
     if (!selectedSubject) {
       toast.error("অনুগ্রহ করে আগে বিষয় নির্বাচন করুন");
       setIsSubjectModalOpen(true);
@@ -283,9 +298,14 @@ export default function NewQuestionPage() {
     setIsChapterModalOpen(false);
   };
 
-  // Form Submit: Generate Question Paper by Fetching from Real MCQ Database
+  // Form Submit: Generate Question Paper by Fetching Exact Requested Question Count from Real MCQ Database
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!selectedClassGrade) {
+      toast.error("অনুগ্রহ করে শ্রেণি নির্বাচন করুন");
+      return;
+    }
 
     if (!selectedType) {
       setShowTypeError(true);
@@ -300,17 +320,14 @@ export default function NewQuestionPage() {
       return;
     }
 
-    if (!selectedChapter) {
-      toast.error("অনুগ্রহ করে অধ্যায় সিলেক্ট করুন");
-      setIsChapterModalOpen(true);
-      return;
-    }
+    const requestedCount = Math.max(1, Math.min(100, Number(totalMarks) || 30));
 
     setIsLoadingQuestions(true);
     toast.loading("ডেটাবেজ থেকে আসল MCQ লোড হচ্ছে...", { id: "load-mcq" });
 
     try {
-      const isAllChapters = selectedChapter.includes("সকল অধ্যায়");
+      const isAllChapters =
+        !selectedChapter || selectedChapter.includes("সকল অধ্যায়");
       const chapterParam = isAllChapters
         ? ""
         : `&chapter=${encodeURIComponent(selectedChapter)}`;
@@ -320,11 +337,12 @@ export default function NewQuestionPage() {
       const res = await fetch(
         `/api/teacher/questions?classGrade=${selectedClassGrade}&subject=${encodeURIComponent(
           selectedSubject.name
-        )}${chapterParam}&limit=${totalMarks || 30}`
+        )}${chapterParam}&limit=${requestedCount}`,
+        { cache: "no-store" }
       );
       const data = await res.json();
       if (data.success && Array.isArray(data.questions) && data.questions.length > 0) {
-        fetchedList = data.questions;
+        fetchedList = data.questions.slice(0, requestedCount);
       } else {
         // Fallback: fetch directly from /api/quiz/questions (same source as /quiz)
         const quizRes = await fetch(
@@ -335,7 +353,7 @@ export default function NewQuestionPage() {
         );
         const quizData = await quizRes.json();
         if (Array.isArray(quizData?.questions) && quizData.questions.length > 0) {
-          fetchedList = quizData.questions.slice(0, totalMarks || 30);
+          fetchedList = quizData.questions.slice(0, requestedCount);
         }
       }
 
@@ -345,15 +363,23 @@ export default function NewQuestionPage() {
           q: q.q,
           opts: q.options && q.options.length === 4 ? q.options : ["ক", "খ", "গ", "ঘ"],
           ans: typeof q.ans === "number" ? q.ans : 0,
+          context: q.context || q.stem || undefined,
+          romanPoints: Array.isArray(q.romanPoints || q.items)
+            ? q.romanPoints || q.items
+            : undefined,
           info: q.boardInfo || "জ্ঞানমূলক",
-          boardInfo: q.boardInfo || "বোর্ড স্ট্যান্ডার্ড",
+          boardInfo: q.boardInfo || q.chapter || "বোর্ড স্ট্যান্ডার্ড",
           isImportant: i === 0 || i === 7,
         }));
         setLoadedQuestions(mapped);
-        toast.success(`${mapped.length}টি MCQ প্রশ্ন সফলভাবে লোড হয়েছে!`, { id: "load-mcq" });
+        toast.success(`${toBnNum(mapped.length)}টি MCQ প্রশ্ন সফলভাবে লোড হয়েছে!`, {
+          id: "load-mcq",
+        });
       } else {
         setLoadedQuestions([]);
-        toast.success("প্রশ্নপত্র সফলভাবে তৈরি হয়েছে!", { id: "load-mcq" });
+        toast.success("প্রশ্নপত্র প্রস্তুত হয়েছে — প্রশ্ন ব্যাংক বা ম্যানুয়াল থেকে প্রশ্ন যুক্ত করুন!", {
+          id: "load-mcq",
+        });
       }
     } catch (err) {
       console.warn("Questions fetch error, falling back:", err);
@@ -374,7 +400,7 @@ export default function NewQuestionPage() {
   );
 
   const currentClassObj =
-    NCTB_CLASSES.find((c) => c.grade === selectedClassGrade) || NCTB_CLASSES[6];
+    NCTB_CLASSES.find((c) => c.grade === selectedClassGrade) || null;
 
   return (
     <div className="space-y-6 pb-20 animate-fadeIn">
@@ -451,12 +477,18 @@ export default function NewQuestionPage() {
             {/* Dropdown 2: শ্রেণি / স্তর (Dynamic Website NCTB Classes) */}
             <div className="relative">
               <select
-                value={selectedClassGrade}
-                onChange={(e) => handleClassChange(Number(e.target.value))}
-                className="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm font-bold text-slate-800 bg-white appearance-none pr-10 focus:outline-hidden focus:border-emerald-600 focus:ring-1 focus:ring-emerald-500 font-bangla cursor-pointer"
+                value={selectedClassGrade ?? ""}
+                onChange={(e) => handleClassChange(e.target.value)}
+                required
+                className={`w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm bg-white appearance-none pr-10 focus:outline-hidden focus:border-emerald-600 focus:ring-1 focus:ring-emerald-500 font-bangla cursor-pointer ${
+                  selectedClassGrade ? "font-bold text-slate-800" : "font-medium text-slate-400"
+                }`}
               >
+                <option value="" disabled>
+                  শ্রেণি নির্বাচন করুন *
+                </option>
                 {NCTB_CLASSES.map((c) => (
-                  <option key={c.id} value={c.grade}>
+                  <option key={c.id} value={c.grade} className="text-slate-800 font-bold">
                     {c.label}
                   </option>
                 ))}
@@ -589,11 +621,12 @@ export default function NewQuestionPage() {
         ───────────────────────────────────────────────────────────── */
         <QuestionStudio
           initialSubject={selectedSubject?.name || "বাংলা ১ম পত্র"}
-          initialClass={currentClassObj.label}
-          initialClassGrade={selectedClassGrade}
+          initialClass={currentClassObj?.label || ""}
+          initialClassGrade={selectedClassGrade || 10}
           initialChapter={selectedChapter}
           initialExamName={programName || "মডেল টেস্ট পরীক্ষা"}
-          initialInstitution={institution?.institutionName || "প্রধান প্রতিষ্ঠান"}
+          initialInstitution={institution?.institutionName || ""}
+          initialQuestionCount={totalMarks || 30}
           initialQuestions={loadedQuestions}
           onBack={() => setIsGenerated(false)}
         />
@@ -614,7 +647,7 @@ export default function NewQuestionPage() {
               </div>
 
               <span className="font-bold text-xs sm:text-sm text-slate-700 tracking-wide font-bangla">
-                বিষয় সিলেক্ট করুন ({currentClassObj.shortName})
+                বিষয় সিলেক্ট করুন {currentClassObj ? `(${currentClassObj.shortName})` : ""}
               </span>
             </div>
 

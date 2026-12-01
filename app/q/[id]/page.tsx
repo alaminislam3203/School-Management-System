@@ -278,20 +278,18 @@ export default function PublicQuestionPdfAutoDownloadPage() {
               {qrUrl && (
                 <div
                   data-qr-header-box="true"
-                  className="absolute top-0 left-0 flex flex-col items-center shrink-0"
+                  className="absolute top-0 left-0 bg-white border border-slate-300 rounded-md p-1 shadow-2xs flex flex-col items-center shrink-0"
                 >
-                  <div className="bg-white border border-slate-300 rounded-md p-1 shadow-2xs">
-                    <DynamicQRCode
-                      value={qrUrl}
-                      size={52}
-                      fgColor="#0f172a"
-                      bgColor="#ffffff"
-                      includeMargin={true}
-                      clickableDownload={false}
-                      title={`PDF অটো ডাউনলোড QR: ${qrUrl}`}
-                    />
-                  </div>
-                  <span className="text-[8px] font-bold text-slate-600 mt-0.5 leading-none">
+                  <DynamicQRCode
+                    value={qrUrl}
+                    size={52}
+                    fgColor="#0f172a"
+                    bgColor="#ffffff"
+                    includeMargin={true}
+                    clickableDownload={false}
+                    title={`PDF অটো ডাউনলোড QR: ${qrUrl}`}
+                  />
+                  <span className="text-[8px] font-bold text-slate-700 mt-0.5 leading-none">
                     PDF স্ক্যান
                   </span>
                 </div>

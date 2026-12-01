@@ -1272,24 +1272,18 @@ export default function QuestionStudio({
                     {showQrCode && (
                       <div
                         data-qr-header-box="true"
-                        className="flex flex-col items-center shrink-0"
+                        className="bg-white border border-slate-300 rounded-md p-1 shadow-2xs flex flex-col items-center shrink-0"
                       >
-                        <div className="bg-white border border-slate-300 rounded-md p-1 shadow-2xs">
-                          <DynamicQRCode
-                            value={qrPdfUrl}
-                            size={52}
-                            fgColor="#0f172a"
-                            bgColor="#ffffff"
-                            includeMargin={true}
-                            clickableDownload={false}
-                            title={`PDF ডাউনলোড QR: ${qrPdfUrl}`}
-                          />
-                        </div>
-                        <span
-                          className={`text-[8px] font-bold mt-0.5 leading-none ${
-                            isColoredBackground ? "text-white/90" : "text-slate-600"
-                          }`}
-                        >
+                        <DynamicQRCode
+                          value={qrPdfUrl}
+                          size={52}
+                          fgColor="#0f172a"
+                          bgColor="#ffffff"
+                          includeMargin={true}
+                          clickableDownload={false}
+                          title={`PDF ডাউনলোড QR: ${qrPdfUrl}`}
+                        />
+                        <span className="text-[8px] font-bold text-slate-700 mt-0.5 leading-none tracking-tight font-sans">
                           PDF স্ক্যান
                         </span>
                       </div>
@@ -1345,20 +1339,18 @@ export default function QuestionStudio({
                   {showQrCode && (
                     <div
                       data-qr-header-box="true"
-                      className="absolute top-0 left-0 flex flex-col items-center shrink-0"
+                      className="absolute top-0 left-0 bg-white border border-slate-300 rounded-md p-1 shadow-2xs flex flex-col items-center shrink-0"
                     >
-                      <div className="bg-white border border-slate-300 rounded-md p-1 shadow-2xs">
-                        <DynamicQRCode
-                          value={qrPdfUrl}
-                          size={56}
-                          fgColor="#0f172a"
-                          bgColor="#ffffff"
-                          includeMargin={true}
-                          clickableDownload={false}
-                          title={`PDF অটো ডাউনলোড QR: ${qrPdfUrl}`}
-                        />
-                      </div>
-                      <span className="text-[8px] font-bold text-slate-600 mt-0.5 tracking-tight font-sans leading-none">
+                      <DynamicQRCode
+                        value={qrPdfUrl}
+                        size={56}
+                        fgColor="#0f172a"
+                        bgColor="#ffffff"
+                        includeMargin={true}
+                        clickableDownload={false}
+                        title={`PDF অটো ডাউনলোড QR: ${qrPdfUrl}`}
+                      />
+                      <span className="text-[8px] font-bold text-slate-700 mt-0.5 tracking-tight font-sans leading-none">
                         PDF স্ক্যান
                       </span>
                     </div>

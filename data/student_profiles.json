@@ -35,11 +35,12 @@
     "religion": "ইসলাম"
   },
   "6_1": {
-    "fatherName": "মো: গোলাম মোস্তফা",
-    "motherName": "মোসা: রেহানা সুলতানা",
-    "schoolName": "নীলফামারী সরকারি উচ্চ বিদ্যালয়",
-    "dateOfBirth": "14/02/2014",
-    "religion": "ইসলাম"
+    "fatherName": "জাহানুর রহমান ",
+    "motherName": "মোতাহারাতন ",
+    "schoolName": "নীলফামারী সরকারি উচ্চ বিদ্যালয় ",
+    "dateOfBirth": "2026-11-29",
+    "religion": "ইসলাম",
+    "studentType": "coaching"
   },
   "6_2": {
     "fatherName": "মো: সিরাজুল ইসলাম",
@@ -72,9 +73,11 @@
   "7_1": {
     "fatherName": "মো: লিয়াকত আলী",
     "motherName": "মোসা: কোহিনুর বেগম",
-    "schoolName": "নীলফামারী সরকারি উচ্চ বিদ্যালয়",
+    "schoolName": "নিলফামারী সরকারি বালিকা উচ্চ বিদ্যালয়",
     "dateOfBirth": "11/01/2013",
-    "religion": "ইসলাম"
+    "religion": "ইসলাম",
+    "studentType": "coaching",
+    "fourthSubject": "উচ্চতর গণিত"
   },
   "7_2": {
     "fatherName": "মো: শফিকুল ইসলাম",
@@ -217,6 +220,23 @@
     "schoolName": "নীলফামারী সরকারি উচ্চ বিদ্যালয়",
     "dateOfBirth": "02/11/2010",
     "religion": "ইসলাম",
+    "fourthSubject": "উচ্চতর গণিত"
+  },
+  "jahanurnilpha@gmail.com": {
+    "fatherName": "জাহানুর রহমান ",
+    "motherName": "মোতাহারাতন ",
+    "schoolName": "নীলফামারী সরকারি উচ্চ বিদ্যালয় ",
+    "dateOfBirth": "2026-11-29",
+    "religion": "ইসলাম",
+    "studentType": "coaching"
+  },
+  "shikkhanova@gmail.com": {
+    "fatherName": "মো: লিয়াকত আলী",
+    "motherName": "মোসা: কোহিনুর বেগম",
+    "schoolName": "নিলফামারী সরকারি বালিকা উচ্চ বিদ্যালয়",
+    "dateOfBirth": "11/01/2013",
+    "religion": "ইসলাম",
+    "studentType": "coaching",
     "fourthSubject": "উচ্চতর গণিত"
   }
 }

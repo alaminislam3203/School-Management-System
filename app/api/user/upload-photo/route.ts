@@ -96,6 +96,7 @@ export async function POST(req: Request) {
       success: true,
       message: 'ছবি সফলভাবে Cloudinary ক্লাউডে আপলোড ও ডেটাবেজে সংরক্ষিত হয়েছে!',
       imageUrl: finalImageUrl,
+      url: finalImageUrl,
       isCloudinary: true,
     });
   } catch (error: any) {

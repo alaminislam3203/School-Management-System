@@ -316,6 +316,7 @@ export default function Navbar() {
   const [aboutMenuOpen, setAboutMenuOpen] = useState(false);
   const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [liveAvatar, setLiveAvatar] = useState<string>("");
   const aboutDropdownRef = useRef<HTMLDivElement>(null);
 
   // Instant 0ms Global Website Search State
@@ -331,6 +332,39 @@ export default function Navbar() {
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  // Sync user avatar from session, DB profile, and instant upload events
+  useEffect(() => {
+    if (session?.user?.image) {
+      setLiveAvatar(session.user.image);
+    } else if (session?.user) {
+      fetch("/api/user/profile")
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data?.user?.image) {
+            setLiveAvatar(data.user.image);
+          }
+        })
+        .catch(() => {});
+    } else {
+      setLiveAvatar("");
+    }
+  }, [session?.user?.email, session?.user?.image]);
+
+  useEffect(() => {
+    const handlePhotoUpdate = (e: Event) => {
+      const customEvent = e as CustomEvent<{ image?: string }>;
+      if (customEvent.detail?.image) {
+        setLiveAvatar(customEvent.detail.image);
+      }
+    };
+    window.addEventListener("profile-photo-updated", handlePhotoUpdate);
+    return () => {
+      window.removeEventListener("profile-photo-updated", handlePhotoUpdate);
+    };
+  }, []);
+
+  const userAvatar = liveAvatar || session?.user?.image || "";
 
   // Track window scroll to smoothly animate top announcement bar in and out
   useEffect(() => {
@@ -863,9 +897,9 @@ export default function Navbar() {
                         maxHeight: "40px",
                       }}
                     >
-                      {session.user.image ? (
+                      {userAvatar ? (
                         <img
-                          src={session.user.image}
+                          src={userAvatar}
                           alt={session.user.name || "User"}
                           width={40}
                           height={40}
@@ -1045,9 +1079,9 @@ export default function Navbar() {
                       className="w-full text-left px-4 py-2.5 bg-slate-50 hover:bg-slate-100 rounded-2xl flex items-center gap-3 transition"
                     >
                       <div className="w-9 h-9 rounded-full overflow-hidden border border-brand-500 bg-brand-50 flex items-center justify-center shrink-0">
-                        {session.user.image ? (
+                        {userAvatar ? (
                           <img
-                            src={session.user.image}
+                            src={userAvatar}
                             alt="Avatar"
                             className="w-full h-full object-cover"
                           />
@@ -1299,9 +1333,9 @@ export default function Navbar() {
             {session?.user && (
               <div className="flex items-center gap-3.5 pb-5 border-b border-slate-100">
                 <div className="w-14 h-14 rounded-full overflow-hidden border border-slate-200 bg-slate-100 flex items-center justify-center shrink-0 shadow-xs">
-                  {session.user.image ? (
+                  {userAvatar ? (
                     <img
-                      src={session.user.image}
+                      src={userAvatar}
                       alt={session.user.name || "User"}
                       className="w-full h-full object-cover"
                     />

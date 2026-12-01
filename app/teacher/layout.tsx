@@ -3,6 +3,7 @@ import TeacherSidebar from "@/components/teacher/TeacherSidebar";
 import Link from "next/link";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
+import prisma from "@/lib/prisma";
 import {
   getTeacherInstitution,
   getRemainingTrialDays,
@@ -30,6 +31,17 @@ export default async function TeacherLayout({
   const userId = session?.user?.id || "demo-teacher";
   const institution = await getTeacherInstitution(userId);
   const remainingDays = getRemainingTrialDays(institution?.trialEndDate);
+
+  let teacherAvatar = session?.user?.image || null;
+  if (!teacherAvatar && session?.user?.email) {
+    try {
+      const dbUser = await prisma.user.findUnique({
+        where: { email: session.user.email },
+        select: { image: true },
+      });
+      if (dbUser?.image) teacherAvatar = dbUser.image;
+    } catch {}
+  }
 
   return (
     <div className="min-h-screen bg-slate-100/70 flex flex-col lg:flex-row antialiased text-slate-800">
@@ -95,9 +107,23 @@ export default async function TeacherLayout({
 
             {/* Profile Pill */}
             <div className="flex items-center gap-2 pl-2 border-l border-slate-200">
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-xs uppercase shadow-xs">
-                {session?.user?.name ? session.user.name.charAt(0) : "T"}
-              </div>
+              <Link
+                href="/account"
+                title={session?.user?.name || "আমার অ্যাকাউন্ট"}
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border border-slate-300 bg-slate-800 text-white flex items-center justify-center font-bold text-xs uppercase shadow-xs hover:ring-2 hover:ring-blue-500/40 transition"
+              >
+                {teacherAvatar ? (
+                  <img
+                    src={teacherAvatar}
+                    alt={session?.user?.name || "Teacher"}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <span>
+                    {session?.user?.name ? session.user.name.charAt(0) : "T"}
+                  </span>
+                )}
+              </Link>
             </div>
           </div>
         </header>

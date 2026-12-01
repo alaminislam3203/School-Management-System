@@ -266,6 +266,9 @@ export default function QuestionStudio({
   const [institutionName, setInstitutionName] = useState<string>(
     initialInstitution || "প্রধান প্রতিষ্ঠান"
   );
+  const [institutionColor, setInstitutionColor] = useState<string>("#0f172a");
+  const [isInstitutionModalOpen, setIsInstitutionModalOpen] = useState<boolean>(false);
+  const [tempInstitutionName, setTempInstitutionName] = useState<string>("");
   const [headerFontSize, setHeaderFontSize] = useState<number>(19); // 19px in screenshot
   const [showClassName, setShowClassName] = useState<boolean>(true);
   const [showSubjectName, setShowSubjectName] = useState<boolean>(true);
@@ -1215,8 +1218,11 @@ export default function QuestionStudio({
                   {/* Optional Main School Pad Name */}
                   {institutionName && institutionName !== "প্রধান প্রতিষ্ঠান" && (
                     <h1
-                      className="font-black text-slate-900 leading-tight mb-1"
-                      style={{ fontSize: `${headerFontSize}px` }}
+                      className="font-black leading-tight mb-1"
+                      style={{
+                        fontSize: `${headerFontSize}px`,
+                        color: institutionColor,
+                      }}
                       contentEditable={isEditMode}
                       suppressContentEditableWarning
                     >
@@ -1881,11 +1887,13 @@ export default function QuestionStudio({
               <button
                 type="button"
                 onClick={() => {
-                  const custom = prompt("প্রতিষ্ঠানের নাম লিখুন:", institutionName);
-                  if (custom !== null && custom.trim()) setInstitutionName(custom.trim());
+                  setTempInstitutionName(
+                    institutionName === "প্রধান প্রতিষ্ঠান" ? "" : institutionName
+                  );
+                  setIsInstitutionModalOpen(true);
                 }}
-                className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 border-l border-slate-300 font-bold text-slate-700 cursor-pointer shrink-0"
-                title="কাস্টম নাম লিখুন"
+                className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 border-l border-slate-300 font-bold text-slate-700 cursor-pointer shrink-0 transition-colors"
+                title="প্রতিষ্ঠানের নাম ও স্টাইল কাস্টমাইজ করুন"
               >
                 A
               </button>
@@ -4016,6 +4024,174 @@ export default function QuestionStudio({
                 <span>নির্বাচিত {selectedBankIds.size}টি প্রশ্ন যুক্ত করুন</span>
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* ─────────────────────────────────────────────────────────────
+          MODAL: প্রতিষ্ঠানের নাম ও স্টাইল কাস্টমাইজেশন (Replaces native prompt)
+      ───────────────────────────────────────────────────────────── */}
+      {isInstitutionModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fadeIn no-print"
+          onClick={() => setIsInstitutionModalOpen(false)}
+        >
+          <div
+            className="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 animate-scaleUp"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header */}
+            <div className="bg-[#051e36] px-5 py-3.5 flex items-center justify-between text-white">
+              <div className="flex items-center gap-2">
+                <span className="w-7 h-7 rounded-lg bg-white/15 flex items-center justify-center font-black text-xs">
+                  A
+                </span>
+                <div>
+                  <h3 className="font-bold text-sm leading-tight">
+                    প্রতিষ্ঠানের নাম ও স্টাইল
+                  </h3>
+                  <p className="text-[10px] text-slate-300">
+                    প্রশ্নপত্রের শীর্ষে প্রদর্শিত হেডার কাস্টমাইজ করুন
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsInstitutionModalOpen(false)}
+                className="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <FaXmark className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            {/* Body */}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                const cleaned = tempInstitutionName.trim();
+                if (cleaned) {
+                  setInstitutionName(cleaned);
+                  toast.success("প্রতিষ্ঠানের নাম আপডেট হয়েছে");
+                }
+                setIsInstitutionModalOpen(false);
+              }}
+              className="p-5 space-y-4 font-sans"
+            >
+              {/* Live Preview Box */}
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center">
+                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
+                  প্রিভিউ
+                </span>
+                <div
+                  className="font-black leading-snug break-words"
+                  style={{
+                    fontSize: `${headerFontSize}px`,
+                    color: institutionColor,
+                  }}
+                >
+                  {tempInstitutionName.trim() || "আপনার প্রতিষ্ঠানের নাম"}
+                </div>
+              </div>
+
+              {/* Input Field */}
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <label className="text-xs font-bold text-slate-700">
+                    প্রতিষ্ঠানের নাম লিখুন
+                  </label>
+                  {institution?.institutionName && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setTempInstitutionName(institution.institutionName)
+                      }
+                      className="text-[11px] font-bold text-emerald-700 hover:underline cursor-pointer"
+                    >
+                      আমার প্রতিষ্ঠানের নাম বসান
+                    </button>
+                  )}
+                </div>
+                <input
+                  type="text"
+                  autoFocus
+                  value={tempInstitutionName}
+                  onChange={(e) => setTempInstitutionName(e.target.value)}
+                  placeholder="যেমন: নীলফামারী সরকারি বালিকা উচ্চ বিদ্যালয়"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 bg-white focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/15 transition"
+                />
+              </div>
+
+              {/* Font Size Slider */}
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-bold text-slate-700">লেখার আকার</span>
+                  <span className="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
+                    {headerFontSize}px
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={14}
+                  max={32}
+                  value={headerFontSize}
+                  onChange={(e) => setHeaderFontSize(parseInt(e.target.value))}
+                  className="w-full accent-[#008f5d] h-1.5 bg-slate-200 rounded-lg cursor-pointer"
+                />
+              </div>
+
+              {/* Color Swatches */}
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold text-slate-700 block">
+                  লেখার রং
+                </label>
+                <div className="flex items-center gap-2 flex-wrap">
+                  {[
+                    "#0f172a",
+                    "#051e36",
+                    "#065f46",
+                    "#991b1b",
+                    "#1d4ed8",
+                    "#581c87",
+                    "#78350f",
+                  ].map((col) => (
+                    <button
+                      key={col}
+                      type="button"
+                      onClick={() => setInstitutionColor(col)}
+                      className={`w-7 h-7 rounded-full border-2 transition-transform cursor-pointer flex items-center justify-center ${
+                        institutionColor === col
+                          ? "border-emerald-500 scale-110 ring-2 ring-emerald-500/30"
+                          : "border-white shadow-xs hover:scale-105"
+                      }`}
+                      style={{ backgroundColor: col }}
+                      title={col}
+                    >
+                      {institutionColor === col && (
+                        <FaCheck className="w-2.5 h-2.5 text-white" />
+                      )}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setIsInstitutionModalOpen(false)}
+                  className="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 transition cursor-pointer"
+                >
+                  বাতিল
+                </button>
+                <button
+                  type="submit"
+                  className="px-5 py-2 rounded-xl bg-[#008f5d] hover:bg-[#007a4f] text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5 cursor-pointer"
+                >
+                  <FaCheck className="w-3 h-3" />
+                  <span>সংরক্ষণ করুন</span>
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}

@@ -63,7 +63,15 @@ const WATERMARK_QUICK_CHIPS = [
 const isLightColor = (hex: string) => {
   if (!hex || !hex.startsWith("#")) return false;
   const c = hex.substring(1);
-  const rgb = parseInt(c.length === 3 ? c.split("").map(x => x+x).join("") : c, 16);
+  const rgb = parseInt(
+    c.length === 3
+      ? c
+          .split("")
+          .map((x) => x + x)
+          .join("")
+      : c,
+    16,
+  );
   const r = (rgb >> 16) & 0xff;
   const g = (rgb >> 8) & 0xff;
   const b = (rgb >> 0) & 0xff;
@@ -137,7 +145,12 @@ const DEFAULT_QUESTIONS: QuestionItem[] = [
   {
     id: 7,
     q: "আসমানের তারাকে কবি সাক্ষী মেনেছেন কেন?",
-    opts: ["সৌন্দর্যের কারণে", "উজ্জ্বলতার কারণে", "শাশ্বত অবস্থানের কারণে", "কবির খুব পছন্দের কারণে"],
+    opts: [
+      "সৌন্দর্যের কারণে",
+      "উজ্জ্বলতার কারণে",
+      "শাশ্বত অবস্থানের কারণে",
+      "কবির খুব পছন্দের কারণে",
+    ],
     ans: 2,
     info: "উচ্চতর দক্ষতা",
     boardInfo: "ঢা. বো. '২০২৩",
@@ -154,7 +167,8 @@ const DEFAULT_QUESTIONS: QuestionItem[] = [
   },
   {
     id: 9,
-    context: "সকলের তরে সকলে আমরা\nপ্রত্যেকে মোরা পরের তরে\nউদ্দীপক ও 'উমর ফারুক' কবিতায় ফুটে উঠেছে",
+    context:
+      "সকলের তরে সকলে আমরা\nপ্রত্যেকে মোরা পরের তরে\nউদ্দীপক ও 'উমর ফারুক' কবিতায় ফুটে উঠেছে",
     romanPoints: ["পরোপকার", "আত্মত্যাগ", "মানব সেবা"],
     q: "নিচের কোনটি সঠিক?",
     opts: ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"],
@@ -236,7 +250,9 @@ export default function QuestionStudio({
 
   // Questions State
   const [questions, setQuestions] = useState<QuestionItem[]>(
-    initialQuestions && initialQuestions.length > 0 ? initialQuestions : DEFAULT_QUESTIONS
+    initialQuestions && initialQuestions.length > 0
+      ? initialQuestions
+      : DEFAULT_QUESTIONS,
   );
 
   // Sync when initialQuestions change
@@ -250,16 +266,23 @@ export default function QuestionStudio({
 
   const [setCodeIndex, setSetCodeIndex] = useState<number>(0); // 0 = ক, 1 = খ...
   const [timeMinutes, setTimeMinutes] = useState<number>(
-    initialQuestionCount || (initialQuestions && initialQuestions.length > 0 ? initialQuestions.length : 15)
+    initialQuestionCount ||
+      (initialQuestions && initialQuestions.length > 0
+        ? initialQuestions.length
+        : 15),
   );
 
   // SECTION 1: প্রশ্নে সংযুক্তি (Attachments)
   const [showAnswerSheet, setShowAnswerSheet] = useState<boolean>(false);
   const [showChirbut, setShowChirbut] = useState<boolean>(false);
-  const [hideQuestions, setHideQuestions] = useState<boolean>(initialHideQuestions);
+  const [hideQuestions, setHideQuestions] =
+    useState<boolean>(initialHideQuestions);
   const [showOmr, setShowOmr] = useState<boolean>(initialShowOmr);
   const [omrQuestionCount, setOmrQuestionCount] = useState<number>(
-    Math.max(10, Math.min(100, initialQuestionCount || (initialQuestions?.length || 20)))
+    Math.max(
+      10,
+      Math.min(100, initialQuestionCount || initialQuestions?.length || 20),
+    ),
   );
   const [omrColumns, setOmrColumns] = useState<2 | 3 | 4>(4);
   const [showImportant, setShowImportant] = useState<boolean>(false);
@@ -294,10 +317,11 @@ export default function QuestionStudio({
 
   // SECTION 2: প্রশ্নের মেটাডাটা (হেডার)
   const [institutionName, setInstitutionName] = useState<string>(
-    initialInstitution || "প্রধান প্রতিষ্ঠান"
+    initialInstitution || "প্রধান প্রতিষ্ঠান",
   );
   const [institutionColor, setInstitutionColor] = useState<string>("#0f172a");
-  const [isInstitutionModalOpen, setIsInstitutionModalOpen] = useState<boolean>(false);
+  const [isInstitutionModalOpen, setIsInstitutionModalOpen] =
+    useState<boolean>(false);
   const [tempInstitutionName, setTempInstitutionName] = useState<string>("");
   const [headerFontSize, setHeaderFontSize] = useState<number>(19); // 19px in screenshot
   const [showClassName, setShowClassName] = useState<boolean>(true);
@@ -309,14 +333,21 @@ export default function QuestionStudio({
 
   // SECTION 3: ডকুমেন্ট কাস্টমাইজেশন
   const [isEditMode, setIsEditMode] = useState<boolean>(false);
-  const [textAlignment, setTextAlignment] = useState<"left" | "center" | "right" | "justify">("justify");
-  const [paperSize, setPaperSize] = useState<"A4" | "Letter" | "Legal" | "A5">("A4");
+  const [textAlignment, setTextAlignment] = useState<
+    "left" | "center" | "right" | "justify"
+  >("justify");
+  const [paperSize, setPaperSize] = useState<"A4" | "Letter" | "Legal" | "A5">(
+    "A4",
+  );
   const [showPageNumber, setShowPageNumber] = useState<boolean>(false);
-  const [isPageNumberModalOpen, setIsPageNumberModalOpen] = useState<boolean>(false);
+  const [isPageNumberModalOpen, setIsPageNumberModalOpen] =
+    useState<boolean>(false);
   const [pageNumberText, setPageNumberText] = useState<string>("পৃষ্ঠা");
-  const [pageNumberPosition, setPageNumberPosition] = useState<string>("উপরে ডানে");
+  const [pageNumberPosition, setPageNumberPosition] =
+    useState<string>("উপরে ডানে");
   const [pageNumberFontSize, setPageNumberFontSize] = useState<number>(16);
-  const [pageNumberFormat, setPageNumberFormat] = useState<string>("বাংলা (১, ২, ৩)");
+  const [pageNumberFormat, setPageNumberFormat] =
+    useState<string>("বাংলা (১, ২, ৩)");
   const [optionStyle, setOptionStyle] = useState<number>(1); // 0: ○, 1: ( ), 2: ., 3: )
   const [fontFamily, setFontFamily] = useState<string>("বাংলা");
   const [fontSize, setFontSize] = useState<number>(14); // 14px in screenshot
@@ -334,23 +365,30 @@ export default function QuestionStudio({
 
   // SECTION 4: সহায়ক টুলস & Sheet Settings State (Screenshot 2: media_1796015861604_a9a48e84.png)
   const [detectDuplicates, setDetectDuplicates] = useState<boolean>(false);
-  const [showSheetOption, setShowSheetOption] = useState<boolean>(initialShowSheet);
-  const [isSheetSettingsOpen, setIsSheetSettingsOpen] = useState<boolean>(false);
-  const [sheetInstructorName, setSheetInstructorName] = useState<string>("Merxo Dev");
+  const [showSheetOption, setShowSheetOption] =
+    useState<boolean>(initialShowSheet);
+  const [isSheetSettingsOpen, setIsSheetSettingsOpen] =
+    useState<boolean>(false);
+  const [sheetInstructorName, setSheetInstructorName] =
+    useState<string>("Merxo Dev");
   const [showInstructorName, setShowInstructorName] = useState<boolean>(true);
   const [sheetLectureNo, setSheetLectureNo] = useState<string>("০১");
   const [showLectureNo, setShowLectureNo] = useState<boolean>(true);
-  const [sheetLectureTopic, setSheetLectureTopic] = useState<string>("মডেল টেস্ট");
+  const [sheetLectureTopic, setSheetLectureTopic] =
+    useState<string>("মডেল টেস্ট");
   const [showLectureTopic, setShowLectureTopic] = useState<boolean>(true);
   const [sheetDate, setSheetDate] = useState<string>("৩০/১১/২০২৬");
   const [showDate, setShowDate] = useState<boolean>(true);
-  const [isColoredBackground, setIsColoredBackground] = useState<boolean>(false);
+  const [isColoredBackground, setIsColoredBackground] =
+    useState<boolean>(false);
   const [sheetThemeColor, setSheetThemeColor] = useState<string>("#064e3b");
 
   // SECTION 5: ব্র্যান্ডিং
   const [showLogo, setShowLogo] = useState<boolean>(false);
   const [isLogoModalOpen, setIsLogoModalOpen] = useState<boolean>(false);
-  const [logoPositionType, setLogoPositionType] = useState<"simple" | "drag">("drag");
+  const [logoPositionType, setLogoPositionType] = useState<"simple" | "drag">(
+    "drag",
+  );
   const [logoSize, setLogoSize] = useState<number>(48);
   const [logoOpacity, setLogoOpacity] = useState<number>(100);
   const [logoX, setLogoX] = useState<number>(10);
@@ -362,7 +400,9 @@ export default function QuestionStudio({
   const [headerColor, setHeaderColor] = useState<string>("#065f46");
   const [headerBannerFontSize, setHeaderBannerFontSize] = useState<number>(20);
   const [headerHeight, setHeaderHeight] = useState<number>(40);
-  const [headerAlign, setHeaderAlign] = useState<"left" | "center" | "right">("center");
+  const [headerAlign, setHeaderAlign] = useState<"left" | "center" | "right">(
+    "center",
+  );
   const [headerFont, setHeaderFont] = useState<string>("একুশ");
   const [headerBold, setHeaderBold] = useState<boolean>(true);
   const [headerItalic, setHeaderItalic] = useState<boolean>(false);
@@ -370,24 +410,31 @@ export default function QuestionStudio({
 
   const [showFooterBranding, setShowFooterBranding] = useState<boolean>(false);
   const [isFooterModalOpen, setIsFooterModalOpen] = useState<boolean>(false);
-  const [footerText, setFooterText] = useState<string>("সফলতার ৩টি ধাপ। অনুশীলন! অনুশীলন! অনুশীলন!");
+  const [footerText, setFooterText] = useState<string>(
+    "সফলতার ৩টি ধাপ। অনুশীলন! অনুশীলন! অনুশীলন!",
+  );
   const [footerColor, setFooterColor] = useState<string>("#065f46");
   const [footerFontSize, setFooterFontSize] = useState<number>(16);
   const [footerHeight, setFooterHeight] = useState<number>(30);
-  const [footerAlign, setFooterAlign] = useState<"left" | "center" | "right">("center");
+  const [footerAlign, setFooterAlign] = useState<"left" | "center" | "right">(
+    "center",
+  );
   const [footerFont, setFooterFont] = useState<string>("একুশ");
   const [footerBold, setFooterBold] = useState<boolean>(true);
   const [footerItalic, setFooterItalic] = useState<boolean>(false);
   const [footerUrl, setFooterUrl] = useState<string>("");
 
   const [showWatermark, setShowWatermark] = useState<boolean>(false);
-  const [isWatermarkModalOpen, setIsWatermarkModalOpen] = useState<boolean>(false);
-  const [watermarkTextEnabled, setWatermarkTextEnabled] = useState<boolean>(true);
+  const [isWatermarkModalOpen, setIsWatermarkModalOpen] =
+    useState<boolean>(false);
+  const [watermarkTextEnabled, setWatermarkTextEnabled] =
+    useState<boolean>(true);
   const [watermarkText, setWatermarkText] = useState<string>("CONFIDENTIAL");
   const [watermarkFont, setWatermarkFont] = useState<string>("একুশ");
   const [watermarkFontSize, setWatermarkFontSize] = useState<number>(40);
   const [watermarkOpacity, setWatermarkOpacity] = useState<number>(20);
-  const [watermarkImageEnabled, setWatermarkImageEnabled] = useState<boolean>(false);
+  const [watermarkImageEnabled, setWatermarkImageEnabled] =
+    useState<boolean>(false);
   const [watermarkRotation, setWatermarkRotation] = useState<number>(-45);
 
   const [showAddress, setShowAddress] = useState<boolean>(false);
@@ -395,10 +442,13 @@ export default function QuestionStudio({
   const [showAddressUpazila, setShowAddressUpazila] = useState<boolean>(true);
   const [showAddressZilla, setShowAddressZilla] = useState<boolean>(true);
   const [showAddressBivag, setShowAddressBivag] = useState<boolean>(false);
-  const [addressSpecificText, setAddressSpecificText] = useState<string>("মিরপুর-১০");
-  const [addressUpazilaText, setAddressUpazilaText] = useState<string>("মিরপুর");
+  const [addressSpecificText, setAddressSpecificText] =
+    useState<string>("মিরপুর-১০");
+  const [addressUpazilaText, setAddressUpazilaText] =
+    useState<string>("মিরপুর");
   const [addressZillaText, setAddressZillaText] = useState<string>("ঢাকা");
-  const [addressBivagText, setAddressBivagText] = useState<string>("ঢাকা বিভাগ");
+  const [addressBivagText, setAddressBivagText] =
+    useState<string>("ঢাকা বিভাগ");
 
   // Add Question Modal State
   const [isAddModalOpen, setIsAddModalOpen] = useState<boolean>(false);
@@ -411,10 +461,16 @@ export default function QuestionStudio({
   const [isBankModalOpen, setIsBankModalOpen] = useState<boolean>(false);
   const [bankSearchQuery, setBankSearchQuery] = useState<string>("");
   const [bankQuestions, setBankQuestions] = useState<QuestionItem[]>([]);
-  const [selectedBankIds, setSelectedBankIds] = useState<Set<number>>(new Set());
+  const [selectedBankIds, setSelectedBankIds] = useState<Set<number>>(
+    new Set(),
+  );
   const [isBankLoading, setIsBankLoading] = useState<boolean>(false);
-  const [bankChapterFilter, setBankChapterFilter] = useState<string>(initialChapter || "");
-  const [bankScope, setBankScope] = useState<"subject" | "chapter" | "all">("subject");
+  const [bankChapterFilter, setBankChapterFilter] = useState<string>(
+    initialChapter || "",
+  );
+  const [bankScope, setBankScope] = useState<"subject" | "chapter" | "all">(
+    "subject",
+  );
 
   // Sync institution name from prop & dynamically fetch /api/teacher/institution
   useEffect(() => {
@@ -451,12 +507,13 @@ export default function QuestionStudio({
   // Load questions from Question Bank API
   const loadBankQuestions = async (
     search = bankSearchQuery,
-    scopeOverride: "subject" | "chapter" | "all" = bankScope
+    scopeOverride: "subject" | "chapter" | "all" = bankScope,
   ) => {
     setIsBankLoading(true);
     try {
       const params = new URLSearchParams();
-      if (initialClassGrade) params.set("classGrade", String(initialClassGrade));
+      if (initialClassGrade)
+        params.set("classGrade", String(initialClassGrade));
       if (scopeOverride !== "all" && initialSubject) {
         params.set("subject", initialSubject);
       }
@@ -483,8 +540,8 @@ export default function QuestionStudio({
             opts: Array.isArray(q.opts)
               ? q.opts
               : Array.isArray(q.options)
-              ? q.options
-              : ["ক", "খ", "গ", "ঘ"],
+                ? q.options
+                : ["ক", "খ", "গ", "ঘ"],
             ans: typeof q.ans === "number" ? q.ans : 0,
             context: q.context || q.stem,
             romanPoints: Array.isArray(q.romanPoints || q.items)
@@ -495,11 +552,11 @@ export default function QuestionStudio({
               (q.subject
                 ? q.subject
                 : q.classGrade
-                ? `${q.classGrade}ম শ্রেণি`
-                : "জ্ঞানমূলক"),
+                  ? `${q.classGrade}ম শ্রেণি`
+                  : "জ্ঞানমূলক"),
             boardInfo: q.boardInfo || q.chapter || "NCTB প্রশ্ন ব্যাংক",
             isImportant: q.isImportant,
-          })
+          }),
         );
         setBankQuestions(mappedList);
       } else {
@@ -528,7 +585,10 @@ export default function QuestionStudio({
 
   // Select / Unselect all in question bank
   const handleSelectAllBank = () => {
-    if (selectedBankIds.size === bankQuestions.length && bankQuestions.length > 0) {
+    if (
+      selectedBankIds.size === bankQuestions.length &&
+      bankQuestions.length > 0
+    ) {
       setSelectedBankIds(new Set());
     } else {
       setSelectedBankIds(new Set(bankQuestions.map((q) => q.id)));
@@ -601,7 +661,8 @@ export default function QuestionStudio({
           html,
           fileName: getPdfFileTitle(),
           paperSize,
-          institutionName: institutionName || institution?.institutionName || "শিক্ষা নোভা",
+          institutionName:
+            institutionName || institution?.institutionName || "শিক্ষা নোভা",
           institutionColor,
           headerFontSize,
           addressText,
@@ -701,7 +762,8 @@ export default function QuestionStudio({
           chapter: initialChapter,
           type: "বহুনির্বাচনী",
           tag: initialChapter || "মডেল টেস্ট",
-          institutionName: institutionName || institution?.institutionName || "",
+          institutionName:
+            institutionName || institution?.institutionName || "",
           isPrivate: true,
           questions,
           questionCount: questions.length,
@@ -747,7 +809,10 @@ export default function QuestionStudio({
       })),
     };
     try {
-      localStorage.setItem("teacher_smartboard_current_paper", JSON.stringify(smartboardPayload));
+      localStorage.setItem(
+        "teacher_smartboard_current_paper",
+        JSON.stringify(smartboardPayload),
+      );
     } catch {}
     toast.success(`${questions.length}টি প্রশ্ন স্মার্টবোর্ডে পাঠানো হয়েছে!`);
     router.push("/teacher/smartboard?load=current");
@@ -785,7 +850,9 @@ export default function QuestionStudio({
       if (res.ok && contentType.includes("application/pdf")) {
         const blob = await res.blob();
         triggerBlobDownload(blob, `${fileTitle}.pdf`);
-        toast.success("অরিজিনাল HD PDF ডাউনলোড সম্পন্ন হয়েছে!", { id: toastId });
+        toast.success("অরিজিনাল HD PDF ডাউনলোড সম্পন্ন হয়েছে!", {
+          id: toastId,
+        });
         return;
       }
 
@@ -793,7 +860,7 @@ export default function QuestionStudio({
       toast.dismiss(toastId);
       toast.success(
         "প্রিন্ট ডায়ালগ খোলা হচ্ছে — 'Save as PDF' সিলেক্ট করলে অরিজিনাল কপিযোগ্য টেক্সট PDF সেভ হবে",
-        { duration: 4000 }
+        { duration: 4000 },
       );
       await nativePrintHtml(html);
     } catch (err) {
@@ -818,7 +885,7 @@ export default function QuestionStudio({
 
     toast.success(
       "প্রিন্ট / PDF ডায়ালগ খোলা হচ্ছে — 'Save as PDF' দিয়েও অরিজিনাল PDF সেভ করতে পারবেন",
-      { duration: 3500 }
+      { duration: 3500 },
     );
     await nativePrintHtml(html);
   };
@@ -831,7 +898,9 @@ export default function QuestionStudio({
     // Shuffle questions array
     const shuffled = [...questions].sort(() => Math.random() - 0.5);
     setQuestions(shuffled);
-    toast.success(`প্রশ্ন শাফল করা হয়েছে এবং সেট কোড '${SET_CODES[nextCode]}' নির্বাচিত হয়েছে!`);
+    toast.success(
+      `প্রশ্ন শাফল করা হয়েছে এবং সেট কোড '${SET_CODES[nextCode]}' নির্বাচিত হয়েছে!`,
+    );
   };
 
   // Add Custom Question
@@ -941,7 +1010,8 @@ export default function QuestionStudio({
 
   // Calculate Column Split for 2 Columns dynamically based on total questions
   const splitIdx = Math.ceil(questions.length / 2);
-  const col1Questions = columns === 2 ? questions.slice(0, splitIdx) : questions;
+  const col1Questions =
+    columns === 2 ? questions.slice(0, splitIdx) : questions;
   const col2Questions = columns === 2 ? questions.slice(splitIdx) : [];
 
   // Helper to format page numbers in selected style
@@ -950,11 +1020,33 @@ export default function QuestionStudio({
       case "English (1, 2, 3)":
         return num.toString();
       case "i, ii, iii": {
-        const romanLower = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"];
+        const romanLower = [
+          "i",
+          "ii",
+          "iii",
+          "iv",
+          "v",
+          "vi",
+          "vii",
+          "viii",
+          "ix",
+          "x",
+        ];
         return romanLower[num - 1] || num.toString();
       }
       case "I, II, III": {
-        const romanUpper = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+        const romanUpper = [
+          "I",
+          "II",
+          "III",
+          "IV",
+          "V",
+          "VI",
+          "VII",
+          "VIII",
+          "IX",
+          "X",
+        ];
         return romanUpper[num - 1] || num.toString();
       }
       case "বাংলা (১, ২, ৩)":
@@ -993,19 +1085,25 @@ export default function QuestionStudio({
     <div className="min-h-screen bg-[#f3f4f6] -m-4 sm:-m-6 pb-20 animate-fadeIn font-sans relative">
       {/* Print Specific CSS */}
       <style jsx global>{`
-        @import url('https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600;700&family=Hind+Siliguri:wght@400;600;700&family=Tiro+Bangla:ital@0;1&family=Noto+Serif+Bengali:wght@400;600;700&family=Inter:wght@400;600;700&display=swap');
+        @import url("https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600;700&family=Hind+Siliguri:wght@400;600;700&family=Tiro+Bangla:ital@0;1&family=Noto+Serif+Bengali:wght@400;600;700&family=Inter:wght@400;600;700&display=swap");
 
         .font-kalpurush {
-          font-family: 'Tiro Bangla', 'Noto Serif Bengali', 'Kalpurush', serif !important;
+          font-family:
+            "Tiro Bangla", "Noto Serif Bengali", "Kalpurush", serif !important;
         }
         .font-solaiman {
-          font-family: 'Anek Bangla', 'SolaimanLipi', sans-serif !important;
+          font-family: "Anek Bangla", "SolaimanLipi", sans-serif !important;
         }
         .font-default-bn {
-          font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif !important;
+          font-family:
+            "Hind Siliguri", "Noto Sans Bengali", sans-serif !important;
         }
         .font-default-en {
-          font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+          font-family:
+            "Inter",
+            -apple-system,
+            BlinkMacSystemFont,
+            sans-serif !important;
         }
 
         .no-scrollbar::-webkit-scrollbar {
@@ -1087,9 +1185,15 @@ export default function QuestionStudio({
             )}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-2 mb-2 pb-2 border-b border-slate-100">
               <div className="text-left">
-                <h2 className="text-sm font-bold text-slate-800">কুইক সেটিংস ও প্রশ্ন ব্যাংক</h2>
+                <h2 className="text-sm font-bold text-slate-800">
+                  কুইক সেটিংস ও প্রশ্ন ব্যাংক
+                </h2>
                 <div className="text-[11px] text-slate-500 font-sans">
-                  {initialClass} • {initialSubject} {initialChapter ? `(${initialChapter})` : ""} | মোট প্রশ্ন: <span className="font-bold text-emerald-700">{questions.length}টি</span>
+                  {initialClass} • {initialSubject}{" "}
+                  {initialChapter ? `(${initialChapter})` : ""} | মোট প্রশ্ন:{" "}
+                  <span className="font-bold text-emerald-700">
+                    {questions.length}টি
+                  </span>
                 </div>
               </div>
               <div className="flex items-center gap-2">
@@ -1200,7 +1304,7 @@ export default function QuestionStudio({
               {showPageNumber && (
                 <div
                   className={`absolute z-20 pointer-events-none text-slate-700 font-sans ${getPageNumberPositionStyle(
-                    pageNumberPosition
+                    pageNumberPosition,
                   )}`}
                   style={{ fontSize: `${pageNumberFontSize}px` }}
                 >
@@ -1220,8 +1324,8 @@ export default function QuestionStudio({
                       headerAlign === "left"
                         ? "flex-start"
                         : headerAlign === "right"
-                        ? "flex-end"
-                        : "center",
+                          ? "flex-end"
+                          : "center",
                     paddingLeft: "16px",
                     paddingRight: "16px",
                     fontSize: `${headerBannerFontSize}px`,
@@ -1351,25 +1455,26 @@ export default function QuestionStudio({
                         title={`PDF অটো ডাউনলোড QR: ${qrPdfUrl}`}
                       />
                       <span className="text-[8px] font-bold text-slate-700 mt-0.5 tracking-tight font-sans leading-none">
-                        PDF স্ক্যান
+                        SCAN ME
                       </span>
                     </div>
                   )}
 
                   {/* Optional Main School Pad Name */}
-                  {institutionName && institutionName !== "প্রধান প্রতিষ্ঠান" && (
-                    <h1
-                      className="font-black leading-tight mb-1"
-                      style={{
-                        fontSize: `${headerFontSize}px`,
-                        color: institutionColor,
-                      }}
-                      contentEditable={isEditMode}
-                      suppressContentEditableWarning
-                    >
-                      {institutionName}
-                    </h1>
-                  )}
+                  {institutionName &&
+                    institutionName !== "প্রধান প্রতিষ্ঠান" && (
+                      <h1
+                        className="font-black leading-tight mb-1"
+                        style={{
+                          fontSize: `${headerFontSize}px`,
+                          color: institutionColor,
+                        }}
+                        contentEditable={isEditMode}
+                        suppressContentEditableWarning
+                      >
+                        {institutionName}
+                      </h1>
+                    )}
 
                   {/* Address (if enabled) */}
                   {showAddress && (
@@ -1379,7 +1484,8 @@ export default function QuestionStudio({
                       suppressContentEditableWarning
                     >
                       {[
-                        showAddressSpecific && (addressSpecificText || "মিরপুর-১০"),
+                        showAddressSpecific &&
+                          (addressSpecificText || "মিরপুর-১০"),
                         showAddressUpazila && (addressUpazilaText || "মিরপুর"),
                         showAddressZilla && (addressZillaText || "ঢাকা"),
                         showAddressBivag && (addressBivagText || "ঢাকা বিভাগ"),
@@ -1472,14 +1578,20 @@ export default function QuestionStudio({
               {/* Subject Code (if enabled) */}
               {showSubjectCode && (
                 <div className="text-right text-xs font-bold text-slate-700 mt-1 font-sans">
-                  বিষয় কোড: <span className="border border-slate-800 px-1.5 py-0.5">১০১</span>
+                  বিষয় কোড:{" "}
+                  <span className="border border-slate-800 px-1.5 py-0.5">
+                    ১০১
+                  </span>
                 </div>
               )}
 
               {/* Student Info Box (if enabled) */}
               {showStudentInfo && (
                 <div className="my-3 p-2 border border-dashed border-slate-400 text-xs font-sans flex flex-wrap items-center justify-between gap-3 text-slate-700">
-                  <div>নাম: ............................................................</div>
+                  <div>
+                    নাম:
+                    ............................................................
+                  </div>
                   <div>রোল: ......................</div>
                   <div>শ্রেণি: ......................</div>
                   <div>শাখা: ............</div>
@@ -1490,7 +1602,11 @@ export default function QuestionStudio({
               {showInstructions && (
                 <div className="text-[11px] sm:text-xs text-slate-800 leading-relaxed font-serif my-2.5 space-y-0.5 border-b border-slate-400 pb-2">
                   <p>
-                    <span className="font-bold">দ্রষ্টব্য:</span> সরবরাহকৃত বহুনির্বাচনি অভীক্ষার উত্তরপত্রে প্রশ্নের ক্রমিক নম্বরের বিপরীতে প্রদত্ত বর্ণসম্বলিত বৃত্তসমূহ হতে সঠিক উত্তরের বৃত্তটি (●) বল পয়েন্ট কলম দ্বারা সম্পূর্ণ ভরাট করো। প্রতিটি প্রশ্নের মান ১।
+                    <span className="font-bold">দ্রষ্টব্য:</span> সরবরাহকৃত
+                    বহুনির্বাচনি অভীক্ষার উত্তরপত্রে প্রশ্নের ক্রমিক নম্বরের
+                    বিপরীতে প্রদত্ত বর্ণসম্বলিত বৃত্তসমূহ হতে সঠিক উত্তরের
+                    বৃত্তটি (●) বল পয়েন্ট কলম দ্বারা সম্পূর্ণ ভরাট করো। প্রতিটি
+                    প্রশ্নের মান ১।
                   </p>
                   <p className="text-center font-bold text-slate-900">
                     প্রশ্নপত্রে কোনো প্রকার দাগ/চিহ্ন দেয়া যাবে না।
@@ -1528,7 +1644,9 @@ export default function QuestionStudio({
                     {/* Column 2 (Questions 7-9) */}
                     <div
                       className={`space-y-3 ${
-                        showColumnDivider ? "border-l border-slate-300 pl-3.5" : ""
+                        showColumnDivider
+                          ? "border-l border-slate-300 pl-3.5"
+                          : ""
                       }`}
                     >
                       {col2Questions.map((qItem, idx) => (
@@ -1577,253 +1695,265 @@ export default function QuestionStudio({
               ) : null}
 
               {/* ─── ATTACHMENT: CHIRBUT ANSWER SHEET (AUTO-WRAPPING MULTI-ROW, ZERO SCROLLBAR) ─── */}
-              {showChirbut && (() => {
-                const perRow = paperSize === "A5" ? 10 : 15;
-                const chunks: { q: QuestionItem; num: number }[][] = [];
-                for (let i = 0; i < questions.length; i += perRow) {
-                  chunks.push(
-                    questions.slice(i, i + perRow).map((q, offset) => ({
-                      q,
-                      num: i + offset + 1,
-                    }))
-                  );
-                }
+              {showChirbut &&
+                (() => {
+                  const perRow = paperSize === "A5" ? 10 : 15;
+                  const chunks: { q: QuestionItem; num: number }[][] = [];
+                  for (let i = 0; i < questions.length; i += perRow) {
+                    chunks.push(
+                      questions.slice(i, i + perRow).map((q, offset) => ({
+                        q,
+                        num: i + offset + 1,
+                      })),
+                    );
+                  }
 
-                return (
-                  <div className="mt-8 pt-4 border-t-2 border-dashed border-slate-400 break-inside-avoid">
-                    <div className="text-center font-bold text-xs text-slate-900 mb-2.5 font-sans flex items-center justify-center gap-2">
-                      <span>✂️ চিরকুট উত্তরপত্র</span>
-                      <span className="text-[11px] font-normal text-slate-600">
-                        (সেট কোড: {SET_CODES[setCodeIndex]})
-                      </span>
-                    </div>
-                    <div className="space-y-2 w-full">
-                      {chunks.map((rowItems, rowIdx) => (
-                        <table
-                          key={rowIdx}
-                          className="w-full table-fixed border-collapse border border-slate-900 text-center text-[11px] font-sans"
-                        >
-                          <tbody>
-                            <tr className="bg-slate-100 font-bold">
-                              <td className="border border-slate-900 px-1.5 py-0.5 text-[10px] w-14 whitespace-nowrap">
-                                প্রশ্ন নং
-                              </td>
-                              {rowItems.map((item) => (
-                                <td
-                                  key={item.num}
-                                  className="border border-slate-900 px-0.5 py-0.5"
-                                >
-                                  {toBnNum(item.num)}
+                  return (
+                    <div className="mt-8 pt-4 border-t-2 border-dashed border-slate-400 break-inside-avoid">
+                      <div className="text-center font-bold text-xs text-slate-900 mb-2.5 font-sans flex items-center justify-center gap-2">
+                        <span>✂️ চিরকুট উত্তরপত্র</span>
+                        <span className="text-[11px] font-normal text-slate-600">
+                          (সেট কোড: {SET_CODES[setCodeIndex]})
+                        </span>
+                      </div>
+                      <div className="space-y-2 w-full">
+                        {chunks.map((rowItems, rowIdx) => (
+                          <table
+                            key={rowIdx}
+                            className="w-full table-fixed border-collapse border border-slate-900 text-center text-[11px] font-sans"
+                          >
+                            <tbody>
+                              <tr className="bg-slate-100 font-bold">
+                                <td className="border border-slate-900 px-1.5 py-0.5 text-[10px] w-14 whitespace-nowrap">
+                                  প্রশ্ন নং
                                 </td>
-                              ))}
-                              {rowItems.length < perRow &&
-                                chunks.length > 1 &&
-                                Array.from({
-                                  length: perRow - rowItems.length,
-                                }).map((_, emptyIdx) => (
+                                {rowItems.map((item) => (
                                   <td
-                                    key={`empty-h-${emptyIdx}`}
-                                    className="border border-slate-900 px-0.5 py-0.5 bg-white"
-                                  />
-                                ))}
-                            </tr>
-                            <tr>
-                              <td className="border border-slate-900 px-1.5 py-0.5 font-bold text-[10px] whitespace-nowrap">
-                                উত্তর
-                              </td>
-                              {rowItems.map((item) => (
-                                <td
-                                  key={item.num}
-                                  className="border border-slate-900 px-0.5 py-0.5 font-bold text-slate-900"
-                                >
-                                  {OPTION_LETTERS[item.q.ans]}
-                                </td>
-                              ))}
-                              {rowItems.length < perRow &&
-                                chunks.length > 1 &&
-                                Array.from({
-                                  length: perRow - rowItems.length,
-                                }).map((_, emptyIdx) => (
-                                  <td
-                                    key={`empty-a-${emptyIdx}`}
-                                    className="border border-slate-900 px-0.5 py-0.5 bg-white"
-                                  />
-                                ))}
-                            </tr>
-                          </tbody>
-                        </table>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })()}
-
-              {/* ─── ATTACHMENT: BOTTOM ANSWER TABLE (DYNAMIC MULTI-ROW, ALL QUESTIONS) ─── */}
-              {showAnswerSheet && (() => {
-                const perRow = 5;
-                const rows: { q: QuestionItem; num: number }[][] = [];
-                for (let i = 0; i < questions.length; i += perRow) {
-                  rows.push(
-                    questions.slice(i, i + perRow).map((q, offset) => ({
-                      q,
-                      num: i + offset + 1,
-                    }))
-                  );
-                }
-
-                return (
-                  <div className="mt-8 pt-2 break-inside-avoid">
-                    <div className="text-center font-bold text-xs text-slate-900 mb-1.5 font-sans">
-                      উত্তরপত্র
-                    </div>
-                    <div className="w-full flex justify-center">
-                      <table className="w-full table-fixed border-collapse border border-slate-900 text-center text-xs font-sans">
-                        <tbody>
-                          {rows.map((rowItems, rowIdx) => (
-                            <tr key={rowIdx}>
-                              {rowItems.map((item) => (
-                                <React.Fragment key={item.num}>
-                                  <td className="border border-slate-900 px-1 py-0.5 font-normal bg-slate-50">
+                                    key={item.num}
+                                    className="border border-slate-900 px-0.5 py-0.5"
+                                  >
                                     {toBnNum(item.num)}
                                   </td>
-                                  <td className="border border-slate-900 px-1 py-0.5 font-bold bg-white">
+                                ))}
+                                {rowItems.length < perRow &&
+                                  chunks.length > 1 &&
+                                  Array.from({
+                                    length: perRow - rowItems.length,
+                                  }).map((_, emptyIdx) => (
+                                    <td
+                                      key={`empty-h-${emptyIdx}`}
+                                      className="border border-slate-900 px-0.5 py-0.5 bg-white"
+                                    />
+                                  ))}
+                              </tr>
+                              <tr>
+                                <td className="border border-slate-900 px-1.5 py-0.5 font-bold text-[10px] whitespace-nowrap">
+                                  উত্তর
+                                </td>
+                                {rowItems.map((item) => (
+                                  <td
+                                    key={item.num}
+                                    className="border border-slate-900 px-0.5 py-0.5 font-bold text-slate-900"
+                                  >
                                     {OPTION_LETTERS[item.q.ans]}
                                   </td>
-                                </React.Fragment>
-                              ))}
-                              {rowItems.length < perRow &&
-                                Array.from({
-                                  length: perRow - rowItems.length,
-                                }).map((_, i) => (
-                                  <React.Fragment key={`empty-${i}`}>
-                                    <td className="border border-slate-900 px-1 py-0.5 bg-white" />
-                                    <td className="border border-slate-900 px-1 py-0.5 bg-white" />
-                                  </React.Fragment>
                                 ))}
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                );
-              })()}
-
-              {/* ─── ATTACHMENT: OMR SHEET (EXACT SCANNER-READY REPLICA) ─── */}
-              {showOmr && (() => {
-                const perCol = Math.ceil(omrQuestionCount / omrColumns);
-                const columns = Array.from({ length: omrColumns }).map((_, c) => {
-                  const start = c * perCol + 1;
-                  const end = Math.min(omrQuestionCount, (c + 1) * perCol);
-                  const qList: number[] = [];
-                  for (let q = start; q <= end; q++) {
-                    qList.push(q);
-                  }
-                  return qList;
-                });
-
-                return (
-                  <div className="mt-8 break-inside-avoid">
-                    {/* Top Divider with Italic Title */}
-                    <div className="relative flex items-center justify-center my-5">
-                      <div className="border-t border-slate-300 w-full absolute"></div>
-                      <span className="bg-white px-5 text-sm font-serif italic text-slate-500 relative z-10 tracking-wide">
-                        OMR Area
-                      </span>
-                    </div>
-
-                    {/* Student Info Inputs: নাম & রোল */}
-                    <div className="flex items-center justify-between text-xs text-slate-800 font-sans mb-3 px-1">
-                      <div className="flex items-center gap-2 flex-1 max-w-[65%]">
-                        <span className="font-bold shrink-0">নাম:</span>
-                        <span className="border-b border-dashed border-slate-400 flex-1 h-3.5"></span>
-                      </div>
-                      <div className="flex items-center gap-2 w-[30%]">
-                        <span className="font-bold shrink-0">রোল :</span>
-                        <span className="border-b border-dashed border-slate-400 flex-1 h-3.5"></span>
-                      </div>
-                    </div>
-
-                    {/* Outer Scannable OMR Box */}
-                    <div className="border-2 border-slate-900 rounded-none p-3 bg-white">
-                      {/* Top Timing / Calibration Row */}
-                      <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-dashed border-slate-400">
-                        {/* Left calibration mark */}
-                        <div className="w-3.5 h-3.5 bg-black shrink-0"></div>
-
-                        {/* Mid-left calibration squares (5 blocks) */}
-                        <div className="flex items-center gap-2">
-                          <div className="w-3.5 h-3.5 bg-black"></div>
-                          <div className="w-3.5 h-3.5 bg-black"></div>
-                          <div className="w-3.5 h-3.5 bg-black"></div>
-                          <div className="w-3.5 h-3.5 bg-black"></div>
-                          <div className="w-3.5 h-3.5 bg-black"></div>
-                        </div>
-
-                        {/* Spacer */}
-                        <div className="flex-1"></div>
-
-                        {/* Right calibration squares (2 blocks) */}
-                        <div className="flex items-center gap-2 shrink-0">
-                          <div className="w-3.5 h-3.5 bg-black"></div>
-                          <div className="w-3.5 h-3.5 bg-black"></div>
-                        </div>
-                      </div>
-
-                      {/* Question Columns with Vertical Flow */}
-                      <div
-                        className="grid gap-x-6 gap-y-2 text-xs font-sans"
-                        style={{
-                          gridTemplateColumns: `repeat(${omrColumns}, minmax(0, 1fr))`,
-                        }}
-                      >
-                        {columns.map((colQuestions, cIdx) => (
-                          <div key={cIdx} className="space-y-1.5">
-                            {colQuestions.map((qNum) => (
-                              <div
-                                key={qNum}
-                                className="flex items-center justify-between gap-1"
-                              >
-                                <span className="w-5 text-right font-bold text-xs shrink-0 font-bangla text-slate-900">
-                                  {toBnNum(qNum)}
-                                </span>
-                                <div className="flex items-center gap-1.5">
-                                  {OPTION_LETTERS.map((letter, lIdx) => (
-                                    <span
-                                      key={lIdx}
-                                      className="w-5 h-5 rounded-full border border-slate-800 text-[10px] flex items-center justify-center font-serif text-slate-900 font-medium"
-                                    >
-                                      {letter}
-                                    </span>
+                                {rowItems.length < perRow &&
+                                  chunks.length > 1 &&
+                                  Array.from({
+                                    length: perRow - rowItems.length,
+                                  }).map((_, emptyIdx) => (
+                                    <td
+                                      key={`empty-a-${emptyIdx}`}
+                                      className="border border-slate-900 px-0.5 py-0.5 bg-white"
+                                    />
                                   ))}
-                                </div>
-                              </div>
-                            ))}
-                          </div>
+                              </tr>
+                            </tbody>
+                          </table>
                         ))}
                       </div>
                     </div>
+                  );
+                })()}
 
-                    {/* Bottom Verification / Code */}
-                    <div className="mt-3 text-center space-y-0.5">
-                      <div className="flex items-center justify-center gap-1.5 text-xs text-slate-600 italic">
-                        <span className="w-3.5 h-3.5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[9px] not-italic font-bold">
-                          ✓
-                        </span>
-                        <span>This OMR is scanable</span>
+              {/* ─── ATTACHMENT: BOTTOM ANSWER TABLE (DYNAMIC MULTI-ROW, ALL QUESTIONS) ─── */}
+              {showAnswerSheet &&
+                (() => {
+                  const perRow = 5;
+                  const rows: { q: QuestionItem; num: number }[][] = [];
+                  for (let i = 0; i < questions.length; i += perRow) {
+                    rows.push(
+                      questions.slice(i, i + perRow).map((q, offset) => ({
+                        q,
+                        num: i + offset + 1,
+                      })),
+                    );
+                  }
+
+                  return (
+                    <div className="mt-8 pt-2 break-inside-avoid">
+                      <div className="text-center font-bold text-xs text-slate-900 mb-1.5 font-sans">
+                        উত্তরপত্র
                       </div>
-                      <div className="flex items-center justify-center gap-2">
-                        <div className="text-xs text-slate-600 italic font-sans">
-                          OMR Code : <span className="font-bold text-slate-900 not-italic">14120</span>
+                      <div className="w-full flex justify-center">
+                        <table className="w-full table-fixed border-collapse border border-slate-900 text-center text-xs font-sans">
+                          <tbody>
+                            {rows.map((rowItems, rowIdx) => (
+                              <tr key={rowIdx}>
+                                {rowItems.map((item) => (
+                                  <React.Fragment key={item.num}>
+                                    <td className="border border-slate-900 px-1 py-0.5 font-normal bg-slate-50">
+                                      {toBnNum(item.num)}
+                                    </td>
+                                    <td className="border border-slate-900 px-1 py-0.5 font-bold bg-white">
+                                      {OPTION_LETTERS[item.q.ans]}
+                                    </td>
+                                  </React.Fragment>
+                                ))}
+                                {rowItems.length < perRow &&
+                                  Array.from({
+                                    length: perRow - rowItems.length,
+                                  }).map((_, i) => (
+                                    <React.Fragment key={`empty-${i}`}>
+                                      <td className="border border-slate-900 px-1 py-0.5 bg-white" />
+                                      <td className="border border-slate-900 px-1 py-0.5 bg-white" />
+                                    </React.Fragment>
+                                  ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  );
+                })()}
+
+              {/* ─── ATTACHMENT: OMR SHEET (EXACT SCANNER-READY REPLICA) ─── */}
+              {showOmr &&
+                (() => {
+                  const perCol = Math.ceil(omrQuestionCount / omrColumns);
+                  const columns = Array.from({ length: omrColumns }).map(
+                    (_, c) => {
+                      const start = c * perCol + 1;
+                      const end = Math.min(omrQuestionCount, (c + 1) * perCol);
+                      const qList: number[] = [];
+                      for (let q = start; q <= end; q++) {
+                        qList.push(q);
+                      }
+                      return qList;
+                    },
+                  );
+
+                  return (
+                    <div className="mt-8 break-inside-avoid">
+                      {/* Top Divider with Italic Title */}
+                      <div className="relative flex items-center justify-center my-5">
+                        <div className="border-t border-slate-300 w-full absolute"></div>
+                        <span className="bg-white px-5 text-sm font-serif italic text-slate-500 relative z-10 tracking-wide">
+                          OMR Area
+                        </span>
+                      </div>
+
+                      {/* Student Info Inputs: নাম & রোল */}
+                      <div className="flex items-center justify-between text-xs text-slate-800 font-sans mb-3 px-1">
+                        <div className="flex items-center gap-2 flex-1 max-w-[65%]">
+                          <span className="font-bold shrink-0">নাম:</span>
+                          <span className="border-b border-dashed border-slate-400 flex-1 h-3.5"></span>
                         </div>
-                        <div className="p-0.5 bg-white border border-slate-300 rounded-xs shadow-2xs">
-                          <DynamicQRCode value="OMR:14120" size={24} title="OMR Code: 14120" />
+                        <div className="flex items-center gap-2 w-[30%]">
+                          <span className="font-bold shrink-0">রোল :</span>
+                          <span className="border-b border-dashed border-slate-400 flex-1 h-3.5"></span>
+                        </div>
+                      </div>
+
+                      {/* Outer Scannable OMR Box */}
+                      <div className="border-2 border-slate-900 rounded-none p-3 bg-white">
+                        {/* Top Timing / Calibration Row */}
+                        <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-dashed border-slate-400">
+                          {/* Left calibration mark */}
+                          <div className="w-3.5 h-3.5 bg-black shrink-0"></div>
+
+                          {/* Mid-left calibration squares (5 blocks) */}
+                          <div className="flex items-center gap-2">
+                            <div className="w-3.5 h-3.5 bg-black"></div>
+                            <div className="w-3.5 h-3.5 bg-black"></div>
+                            <div className="w-3.5 h-3.5 bg-black"></div>
+                            <div className="w-3.5 h-3.5 bg-black"></div>
+                            <div className="w-3.5 h-3.5 bg-black"></div>
+                          </div>
+
+                          {/* Spacer */}
+                          <div className="flex-1"></div>
+
+                          {/* Right calibration squares (2 blocks) */}
+                          <div className="flex items-center gap-2 shrink-0">
+                            <div className="w-3.5 h-3.5 bg-black"></div>
+                            <div className="w-3.5 h-3.5 bg-black"></div>
+                          </div>
+                        </div>
+
+                        {/* Question Columns with Vertical Flow */}
+                        <div
+                          className="grid gap-x-6 gap-y-2 text-xs font-sans"
+                          style={{
+                            gridTemplateColumns: `repeat(${omrColumns}, minmax(0, 1fr))`,
+                          }}
+                        >
+                          {columns.map((colQuestions, cIdx) => (
+                            <div key={cIdx} className="space-y-1.5">
+                              {colQuestions.map((qNum) => (
+                                <div
+                                  key={qNum}
+                                  className="flex items-center justify-between gap-1"
+                                >
+                                  <span className="w-5 text-right font-bold text-xs shrink-0 font-bangla text-slate-900">
+                                    {toBnNum(qNum)}
+                                  </span>
+                                  <div className="flex items-center gap-1.5">
+                                    {OPTION_LETTERS.map((letter, lIdx) => (
+                                      <span
+                                        key={lIdx}
+                                        className="w-5 h-5 rounded-full border border-slate-800 text-[10px] flex items-center justify-center font-serif text-slate-900 font-medium"
+                                      >
+                                        {letter}
+                                      </span>
+                                    ))}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Bottom Verification / Code */}
+                      <div className="mt-3 text-center space-y-0.5">
+                        <div className="flex items-center justify-center gap-1.5 text-xs text-slate-600 italic">
+                          <span className="w-3.5 h-3.5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[9px] not-italic font-bold">
+                            ✓
+                          </span>
+                          <span>This OMR is scanable</span>
+                        </div>
+                        <div className="flex items-center justify-center gap-2">
+                          <div className="text-xs text-slate-600 italic font-sans">
+                            OMR Code :{" "}
+                            <span className="font-bold text-slate-900 not-italic">
+                              14120
+                            </span>
+                          </div>
+                          <div className="p-0.5 bg-white border border-slate-300 rounded-xs shadow-2xs">
+                            <DynamicQRCode
+                              value="OMR:14120"
+                              size={24}
+                              title="OMR Code: 14120"
+                            />
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                );
-              })()}
+                  );
+                })()}
 
               {/* ─── FOOTER BRANDING BANNER ─── */}
               {showFooterBranding && (
@@ -1837,8 +1967,8 @@ export default function QuestionStudio({
                       footerAlign === "left"
                         ? "flex-start"
                         : footerAlign === "right"
-                        ? "flex-end"
-                        : "center",
+                          ? "flex-end"
+                          : "center",
                     paddingLeft: "16px",
                     paddingRight: "16px",
                     fontSize: `${footerFontSize}px`,
@@ -1876,7 +2006,9 @@ export default function QuestionStudio({
                 ) : (
                   <FaDownload className="w-3.5 h-3.5" />
                 )}
-                <span>{isDownloadingPdf ? "তৈরি হচ্ছে..." : "PDF ডাউনলোড"}</span>
+                <span>
+                  {isDownloadingPdf ? "তৈরি হচ্ছে..." : "PDF ডাউনলোড"}
+                </span>
               </button>
 
               <button
@@ -1895,24 +2027,34 @@ export default function QuestionStudio({
               SECTION 1: প্রশ্নে সংযুক্তি (ATTACHMENTS)
           ───────────────────────────────────────────────────────────── */}
           <div className="border-t-2 border-[#008f5d] pt-3 space-y-2.5">
-            <h3 className="font-bold text-slate-900 text-sm">প্রশ্নে সংযুক্তি</h3>
+            <h3 className="font-bold text-slate-900 text-sm">
+              প্রশ্নে সংযুক্তি
+            </h3>
 
             {/* উত্তরপত্র */}
             <div className="flex items-center justify-between">
               <span className="text-slate-700 font-medium">উত্তরপত্র</span>
-              <ToggleSwitch checked={showAnswerSheet} onChange={setShowAnswerSheet} />
+              <ToggleSwitch
+                checked={showAnswerSheet}
+                onChange={setShowAnswerSheet}
+              />
             </div>
 
             {/* চিরকুট উত্তরপত্র */}
             <div className="flex items-center justify-between">
-              <span className="text-slate-700 font-medium">চিরকুট উত্তরপত্র</span>
+              <span className="text-slate-700 font-medium">
+                চিরকুট উত্তরপত্র
+              </span>
               <ToggleSwitch checked={showChirbut} onChange={setShowChirbut} />
             </div>
 
             {/* প্রশ্ন লুকান (Screenshot 1: media_1796021956742_6b583ae9.png) */}
             <div className="flex items-center justify-between">
               <span className="text-slate-700 font-medium">প্রশ্ন লুকান</span>
-              <ToggleSwitch checked={hideQuestions} onChange={setHideQuestions} />
+              <ToggleSwitch
+                checked={hideQuestions}
+                onChange={setHideQuestions}
+              />
             </div>
 
             {/* OMR সংযুক্ত (Screenshot 1 & 2) */}
@@ -1943,7 +2085,10 @@ export default function QuestionStudio({
                         value={omrQuestionCount}
                         onChange={(e) =>
                           setOmrQuestionCount(
-                            Math.max(10, Math.min(100, Number(e.target.value) || 10))
+                            Math.max(
+                              10,
+                              Math.min(100, Number(e.target.value) || 10),
+                            ),
                           )
                         }
                         className="w-full px-3 py-1.5 mt-1 rounded-md border border-slate-300 text-xs text-slate-800 bg-white focus:outline-none focus:ring-1 focus:ring-emerald-600 font-sans"
@@ -1989,10 +2134,15 @@ export default function QuestionStudio({
 
             {/* গুরুত্বপূর্ণ প্রশ্ন */}
             <div className="flex items-center justify-between">
-              <span className="text-slate-700 font-medium">গুরুত্বপূর্ণ প্রশ্ন</span>
+              <span className="text-slate-700 font-medium">
+                গুরুত্বপূর্ণ প্রশ্ন
+              </span>
               <div className="flex items-center gap-2">
                 <FaPalette className="w-3.5 h-3.5 text-slate-600" />
-                <ToggleSwitch checked={showImportant} onChange={setShowImportant} />
+                <ToggleSwitch
+                  checked={showImportant}
+                  onChange={setShowImportant}
+                />
               </div>
             </div>
 
@@ -2001,25 +2151,38 @@ export default function QuestionStudio({
               <span className="text-slate-700 font-medium">প্রশ্নের তথ্য</span>
               <div className="flex items-center gap-2">
                 <FaLightbulb className="w-3.5 h-3.5 text-amber-400" />
-                <ToggleSwitch checked={showQuestionInfo} onChange={setShowQuestionInfo} />
+                <ToggleSwitch
+                  checked={showQuestionInfo}
+                  onChange={setShowQuestionInfo}
+                />
               </div>
             </div>
 
             {/* শিক্ষার্থীর তথ্য */}
             <div className="flex items-center justify-between">
-              <span className="text-slate-700 font-medium">শিক্ষার্থীর তথ্য</span>
-              <ToggleSwitch checked={showStudentInfo} onChange={setShowStudentInfo} />
+              <span className="text-slate-700 font-medium">
+                শিক্ষার্থীর তথ্য
+              </span>
+              <ToggleSwitch
+                checked={showStudentInfo}
+                onChange={setShowStudentInfo}
+              />
             </div>
 
             {/* বিষয় কোড */}
             <div className="flex items-center justify-between">
               <span className="text-slate-700 font-medium">বিষয় কোড</span>
-              <ToggleSwitch checked={showSubjectCode} onChange={setShowSubjectCode} />
+              <ToggleSwitch
+                checked={showSubjectCode}
+                onChange={setShowSubjectCode}
+              />
             </div>
 
             {/* প্রাপ্ত নম্বর ঘর (SCREENSHOT 6) */}
             <div className="flex items-center justify-between">
-              <span className="text-slate-700 font-medium">প্রাপ্ত নম্বর ঘর</span>
+              <span className="text-slate-700 font-medium">
+                প্রাপ্ত নম্বর ঘর
+              </span>
               <ToggleSwitch checked={showMarksBox} onChange={setShowMarksBox} />
             </div>
 
@@ -2037,7 +2200,9 @@ export default function QuestionStudio({
               SECTION 2: প্রশ্নের মেটাডাটা (হেডার) (SCREENSHOT 2 & 3)
           ───────────────────────────────────────────────────────────── */}
           <div className="border-t-2 border-[#008f5d] pt-3 space-y-2.5">
-            <h3 className="font-bold text-slate-900 text-sm">প্রশ্নের মেটাডাটা (হেডার)</h3>
+            <h3 className="font-bold text-slate-900 text-sm">
+              প্রশ্নের মেটাডাটা (হেডার)
+            </h3>
 
             {/* প্রতিষ্ঠানের নাম Input Group (Dynamic from /teacher/institution) */}
             <div className="flex items-center border border-slate-300 rounded-sm overflow-hidden text-xs">
@@ -2055,7 +2220,9 @@ export default function QuestionStudio({
                 type="button"
                 onClick={() => {
                   setTempInstitutionName(
-                    institutionName === "প্রধান প্রতিষ্ঠান" ? "" : institutionName
+                    institutionName === "প্রধান প্রতিষ্ঠান"
+                      ? ""
+                      : institutionName,
                   );
                   setIsInstitutionModalOpen(true);
                 }}
@@ -2068,7 +2235,9 @@ export default function QuestionStudio({
 
             {/* লেখার আকার Slider (Exact Row Match: 19px) */}
             <div className="flex items-center justify-between gap-2.5 text-xs">
-              <span className="text-slate-700 font-medium whitespace-nowrap">লেখার আকার</span>
+              <span className="text-slate-700 font-medium whitespace-nowrap">
+                লেখার আকার
+              </span>
               <input
                 type="range"
                 min="12"
@@ -2077,25 +2246,36 @@ export default function QuestionStudio({
                 onChange={(e) => setHeaderFontSize(parseInt(e.target.value))}
                 className="flex-1 accent-[#008f5d] h-1.5 bg-slate-200 rounded-lg cursor-pointer"
               />
-              <span className="text-slate-700 font-bold w-9 text-right">{headerFontSize}px</span>
+              <span className="text-slate-700 font-bold w-9 text-right">
+                {headerFontSize}px
+              </span>
             </div>
 
             {/* শ্রেণির নাম */}
             <div className="flex items-center justify-between">
               <span className="text-slate-700 font-medium">শ্রেণির নাম</span>
-              <ToggleSwitch checked={showClassName} onChange={setShowClassName} />
+              <ToggleSwitch
+                checked={showClassName}
+                onChange={setShowClassName}
+              />
             </div>
 
             {/* বিষয়ের নাম */}
             <div className="flex items-center justify-between">
               <span className="text-slate-700 font-medium">বিষয়ের নাম</span>
-              <ToggleSwitch checked={showSubjectName} onChange={setShowSubjectName} />
+              <ToggleSwitch
+                checked={showSubjectName}
+                onChange={setShowSubjectName}
+              />
             </div>
 
             {/* অধ্যায়ের নাম */}
             <div className="flex items-center justify-between">
               <span className="text-slate-700 font-medium">অধ্যায়ের নাম</span>
-              <ToggleSwitch checked={showChapterName} onChange={setShowChapterName} />
+              <ToggleSwitch
+                checked={showChapterName}
+                onChange={setShowChapterName}
+              />
             </div>
 
             {/* সেট কোড */}
@@ -2106,14 +2286,19 @@ export default function QuestionStudio({
 
             {/* প্রোগ্রাম/পরীক্ষার নাম */}
             <div className="flex items-center justify-between">
-              <span className="text-slate-700 font-medium">প্রোগ্রাম/পরীক্ষার নাম</span>
+              <span className="text-slate-700 font-medium">
+                প্রোগ্রাম/পরীক্ষার নাম
+              </span>
               <ToggleSwitch checked={showExamName} onChange={setShowExamName} />
             </div>
 
             {/* নির্দেশনা */}
             <div className="flex items-center justify-between">
               <span className="text-slate-700 font-medium">নির্দেশনা</span>
-              <ToggleSwitch checked={showInstructions} onChange={setShowInstructions} />
+              <ToggleSwitch
+                checked={showInstructions}
+                onChange={setShowInstructions}
+              />
             </div>
           </div>
 
@@ -2121,7 +2306,9 @@ export default function QuestionStudio({
               SECTION 3: ডকুমেন্ট কাস্টমাইজেশন (SCREENSHOT 3 & 4)
           ───────────────────────────────────────────────────────────── */}
           <div className="border-t-2 border-[#008f5d] pt-3 space-y-3">
-            <h3 className="font-bold text-slate-900 text-sm">ডকুমেন্ট কাস্টমাইজেশন</h3>
+            <h3 className="font-bold text-slate-900 text-sm">
+              ডকুমেন্ট কাস্টমাইজেশন
+            </h3>
 
             {/* এডিটিং মোড (Screenshots: media_1796019730214_211223e8.png, media_1796019750457_a9ef5714.png) */}
             <div className="space-y-2">
@@ -2154,7 +2341,8 @@ export default function QuestionStudio({
                       <span className="text-[13px]">সতর্কতা!</span>
                     </div>
                     <p className="text-[11px] text-[#713f12] leading-tight pl-5">
-                      এডিট স্থায়ী নয়, সম্পাদনার পর অবশ্যই ডাউনলোড করে সংরক্ষণ করুন।
+                      এডিট স্থায়ী নয়, সম্পাদনার পর অবশ্যই ডাউনলোড করে সংরক্ষণ
+                      করুন।
                     </p>
                   </div>
                 </div>
@@ -2163,7 +2351,9 @@ export default function QuestionStudio({
 
             {/* টেক্সট এলাইনমেন্ট */}
             <div className="space-y-1">
-              <label className="text-xs text-slate-700 font-medium">টেক্সট এলাইনমেন্ট</label>
+              <label className="text-xs text-slate-700 font-medium">
+                টেক্সট এলাইনমেন্ট
+              </label>
               <div className="flex items-center gap-1.5">
                 {[
                   { id: "left", icon: FaAlignLeft },
@@ -2192,7 +2382,9 @@ export default function QuestionStudio({
 
             {/* পেপার সাইজ */}
             <div className="space-y-1">
-              <label className="text-xs text-slate-700 font-medium">পেপার সাইজ</label>
+              <label className="text-xs text-slate-700 font-medium">
+                পেপার সাইজ
+              </label>
               <div className="grid grid-cols-4 gap-1.5 text-xs">
                 {(["A4", "Letter", "Legal", "A5"] as const).map((size) => {
                   const isSelected = paperSize === size;
@@ -2254,7 +2446,9 @@ export default function QuestionStudio({
 
             {/* অপশন স্টাইল (Screenshot 4) */}
             <div className="space-y-1">
-              <label className="text-xs text-slate-700 font-medium">অপশন স্টাইল</label>
+              <label className="text-xs text-slate-700 font-medium">
+                অপশন স্টাইল
+              </label>
               <div className="grid grid-cols-4 gap-1.5 text-xs">
                 {[
                   { id: 0, label: "○" },
@@ -2332,7 +2526,10 @@ export default function QuestionStudio({
                       }`}
                     >
                       {Array.from({ length: col }).map((_, i) => (
-                        <span key={i} className="inline-block w-1.5 h-3 bg-current rounded-2xs"></span>
+                        <span
+                          key={i}
+                          className="inline-block w-1.5 h-3 bg-current rounded-2xs"
+                        ></span>
                       ))}
                     </button>
                   );
@@ -2343,7 +2540,10 @@ export default function QuestionStudio({
             {/* কলাম ডিভাইডার (Screenshot 4) */}
             <div className="flex items-center justify-between text-xs">
               <span className="text-slate-700 font-medium">কলাম ডিভাইডার</span>
-              <ToggleSwitch checked={showColumnDivider} onChange={setShowColumnDivider} />
+              <ToggleSwitch
+                checked={showColumnDivider}
+                onChange={setShowColumnDivider}
+              />
             </div>
 
             {/* প্রশ্নের নিচের গ্যাপ (Screenshot 4: 0px) */}
@@ -2388,11 +2588,17 @@ export default function QuestionStudio({
             {/* পুনরাবৃত্ত প্রশ্ন শনাক্ত */}
             <div className="space-y-0.5">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-slate-700 font-medium">পুনরাবৃত্ত প্রশ্ন শনাক্ত</span>
-                <ToggleSwitch checked={detectDuplicates} onChange={setDetectDuplicates} />
+                <span className="text-slate-700 font-medium">
+                  পুনরাবৃত্ত প্রশ্ন শনাক্ত
+                </span>
+                <ToggleSwitch
+                  checked={detectDuplicates}
+                  onChange={setDetectDuplicates}
+                />
               </div>
               <p className="text-[11px] text-slate-500 leading-tight">
-                একই প্রশ্ন একাধিকবার নির্বাচিত হলে সহজে শনাক্ত ও পরিবর্তন করা যাবে।
+                একই প্রশ্ন একাধিকবার নির্বাচিত হলে সহজে শনাক্ত ও পরিবর্তন করা
+                যাবে।
               </p>
             </div>
 
@@ -2428,7 +2634,9 @@ export default function QuestionStudio({
 
             {/* শাফল (সেট কোড তৈরী) (Screenshot 5: 🔀 button) */}
             <div className="flex items-center justify-between text-xs">
-              <span className="text-slate-700 font-medium">শাফল (সেট কোড তৈরী)</span>
+              <span className="text-slate-700 font-medium">
+                শাফল (সেট কোড তৈরী)
+              </span>
               <button
                 onClick={handleShuffle}
                 className="p-1.5 rounded-sm border border-slate-200 hover:bg-slate-100 text-slate-700 transition-colors cursor-pointer"
@@ -2560,7 +2768,9 @@ export default function QuestionStudio({
             {/* ঠিকানা (Screenshots: media_1796019147969_296f89e1.png, media_1796019150885_c04e9149.png) */}
             <div className="pt-1">
               <div className="flex items-center justify-between p-2.5 bg-slate-50 border border-slate-200/80 rounded-md">
-                <span className="text-slate-800 font-medium text-xs">ঠিকানা</span>
+                <span className="text-slate-800 font-medium text-xs">
+                  ঠিকানা
+                </span>
                 <ToggleSwitch checked={showAddress} onChange={setShowAddress} />
               </div>
 
@@ -2576,7 +2786,9 @@ export default function QuestionStudio({
                   <div className="p-2.5 rounded-lg border border-dashed border-slate-300 bg-white space-y-2.5 shadow-2xs">
                     {/* স্পেসিফিক ঠিকানা */}
                     <div className="flex items-center justify-between p-2 bg-slate-50/80 rounded-md">
-                      <span className="text-xs font-medium text-slate-800">স্পেসিফিক ঠিকানা</span>
+                      <span className="text-xs font-medium text-slate-800">
+                        স্পেসিফিক ঠিকানা
+                      </span>
                       <BlueToggleSwitch
                         checked={showAddressSpecific}
                         onChange={setShowAddressSpecific}
@@ -2585,7 +2797,9 @@ export default function QuestionStudio({
 
                     {/* উপজেলা */}
                     <div className="flex items-center justify-between p-2 bg-slate-50/80 rounded-md">
-                      <span className="text-xs font-medium text-slate-800">উপজেলা</span>
+                      <span className="text-xs font-medium text-slate-800">
+                        উপজেলা
+                      </span>
                       <BlueToggleSwitch
                         checked={showAddressUpazila}
                         onChange={setShowAddressUpazila}
@@ -2594,7 +2808,9 @@ export default function QuestionStudio({
 
                     {/* জেলা */}
                     <div className="flex items-center justify-between p-2 bg-slate-50/80 rounded-md">
-                      <span className="text-xs font-medium text-slate-800">জেলা</span>
+                      <span className="text-xs font-medium text-slate-800">
+                        জেলা
+                      </span>
                       <BlueToggleSwitch
                         checked={showAddressZilla}
                         onChange={setShowAddressZilla}
@@ -2603,7 +2819,9 @@ export default function QuestionStudio({
 
                     {/* বিভাগ */}
                     <div className="flex items-center justify-between p-2 bg-slate-50/80 rounded-md">
-                      <span className="text-xs font-medium text-slate-800">বিভাগ</span>
+                      <span className="text-xs font-medium text-slate-800">
+                        বিভাগ
+                      </span>
                       <BlueToggleSwitch
                         checked={showAddressBivag}
                         onChange={setShowAddressBivag}
@@ -2625,7 +2843,9 @@ export default function QuestionStudio({
           <div className="bg-white rounded-xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 animate-scaleUp">
             {/* Header: Dark Navy with Close X button */}
             <div className="bg-[#233044] px-5 py-3.5 flex items-center justify-between select-none">
-              <h3 className="text-white font-bold text-sm sm:text-base">Page Setup</h3>
+              <h3 className="text-white font-bold text-sm sm:text-base">
+                Page Setup
+              </h3>
               <button
                 type="button"
                 onClick={() => setIsPageSetupOpen(false)}
@@ -2711,7 +2931,9 @@ export default function QuestionStudio({
 
               {/* পেপার সাইজ */}
               <div className="space-y-1.5 pt-1">
-                <label className="text-xs text-slate-700 font-medium">পেপার সাইজ</label>
+                <label className="text-xs text-slate-700 font-medium">
+                  পেপার সাইজ
+                </label>
                 <div className="grid grid-cols-4 gap-2 text-xs">
                   {(["A4", "Letter", "Legal", "A5"] as const).map((size) => {
                     const isSelected = paperSize === size;
@@ -2746,7 +2968,9 @@ export default function QuestionStudio({
           <div className="bg-white rounded-xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 animate-scaleUp">
             {/* Header: Dark Navy with Close X button */}
             <div className="bg-[#233044] px-5 py-3.5 flex items-center justify-between select-none">
-              <h3 className="text-white font-bold text-sm sm:text-base">Sheet Settings</h3>
+              <h3 className="text-white font-bold text-sm sm:text-base">
+                Sheet Settings
+              </h3>
               <button
                 type="button"
                 onClick={() => setIsSheetSettingsOpen(false)}
@@ -2768,10 +2992,15 @@ export default function QuestionStudio({
                 {/* ইন্সট্রাক্টর নেম */}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="font-medium text-slate-700">ইন্সট্রাক্টর নেম</span>
+                    <span className="font-medium text-slate-700">
+                      ইন্সট্রাক্টর নেম
+                    </span>
                     <button
                       onClick={() => {
-                        const custom = prompt("ইন্সট্রাক্টরের নাম লিখুন:", sheetInstructorName);
+                        const custom = prompt(
+                          "ইন্সট্রাক্টরের নাম লিখুন:",
+                          sheetInstructorName,
+                        );
                         if (custom !== null) setSheetInstructorName(custom);
                       }}
                       className="text-[10px] text-blue-600 hover:underline cursor-pointer"
@@ -2788,10 +3017,15 @@ export default function QuestionStudio({
                 {/* লেকচার নম্বর */}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="font-medium text-slate-700">লেকচার নম্বর</span>
+                    <span className="font-medium text-slate-700">
+                      লেকচার নম্বর
+                    </span>
                     <button
                       onClick={() => {
-                        const custom = prompt("লেকচার নম্বর লিখুন:", sheetLectureNo);
+                        const custom = prompt(
+                          "লেকচার নম্বর লিখুন:",
+                          sheetLectureNo,
+                        );
                         if (custom !== null) setSheetLectureNo(custom);
                       }}
                       className="text-[10px] text-blue-600 hover:underline cursor-pointer"
@@ -2808,10 +3042,15 @@ export default function QuestionStudio({
                 {/* লেকচার টপিক */}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="font-medium text-slate-700">লেকচার টপিক</span>
+                    <span className="font-medium text-slate-700">
+                      লেকচার টপিক
+                    </span>
                     <button
                       onClick={() => {
-                        const custom = prompt("লেকচার টপিক লিখুন:", sheetLectureTopic);
+                        const custom = prompt(
+                          "লেকচার টপিক লিখুন:",
+                          sheetLectureTopic,
+                        );
                         if (custom !== null) setSheetLectureTopic(custom);
                       }}
                       className="text-[10px] text-blue-600 hover:underline cursor-pointer"
@@ -2839,15 +3078,14 @@ export default function QuestionStudio({
                       ({sheetDate})
                     </button>
                   </div>
-                  <BlueToggleSwitch
-                    checked={showDate}
-                    onChange={setShowDate}
-                  />
+                  <BlueToggleSwitch checked={showDate} onChange={setShowDate} />
                 </div>
 
                 {/* রঙ্গিন ব্যাকগ্রাউন্ড */}
                 <div className="flex items-center justify-between">
-                  <span className="font-medium text-slate-700">রঙ্গিন ব্যাকগ্রাউন্ড</span>
+                  <span className="font-medium text-slate-700">
+                    রঙ্গিন ব্যাকগ্রাউন্ড
+                  </span>
                   <BlueToggleSwitch
                     checked={isColoredBackground}
                     onChange={setIsColoredBackground}
@@ -2857,7 +3095,9 @@ export default function QuestionStudio({
 
               {/* রঙের থিম (12 Swatches in 2 Rows of 6) */}
               <div className="space-y-1.5 pt-1">
-                <label className="text-xs text-slate-700 font-medium">রঙের থিম</label>
+                <label className="text-xs text-slate-700 font-medium">
+                  রঙের থিম
+                </label>
                 <div className="grid grid-cols-6 gap-2">
                   {SHEET_THEME_COLORS.map((color) => {
                     const isSelected = sheetThemeColor === color;
@@ -2982,7 +3222,9 @@ export default function QuestionStudio({
                       min={10}
                       max={28}
                       value={pageNumberFontSize}
-                      onChange={(e) => setPageNumberFontSize(Number(e.target.value))}
+                      onChange={(e) =>
+                        setPageNumberFontSize(Number(e.target.value))
+                      }
                       className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#2563eb]"
                     />
                   </div>
@@ -2999,7 +3241,9 @@ export default function QuestionStudio({
                         className="w-full px-3 py-2 rounded-md border border-slate-300 text-xs text-slate-800 bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 font-sans cursor-pointer appearance-none pr-8"
                       >
                         <option value="বাংলা (১, ২, ৩)">বাংলা (১, ২, ৩)</option>
-                        <option value="English (1, 2, 3)">English (1, 2, 3)</option>
+                        <option value="English (1, 2, 3)">
+                          English (1, 2, 3)
+                        </option>
                         <option value="i, ii, iii">i, ii, iii</option>
                         <option value="I, II, III">I, II, III</option>
                       </select>
@@ -3017,7 +3261,7 @@ export default function QuestionStudio({
                     <div className="border border-slate-200 rounded-lg bg-[#f8fafc] p-4 h-28 relative overflow-hidden shadow-inner">
                       <div
                         className={`absolute font-sans text-slate-800 font-normal transition-all ${getPageNumberPositionStyle(
-                          pageNumberPosition
+                          pageNumberPosition,
                         )}`}
                         style={{ fontSize: `${pageNumberFontSize}px` }}
                       >
@@ -3124,7 +3368,9 @@ export default function QuestionStudio({
                   <label className="text-xs font-semibold text-slate-800">
                     স্বচ্ছতা
                   </label>
-                  <span className="text-slate-600 font-bold">{logoOpacity}%</span>
+                  <span className="text-slate-600 font-bold">
+                    {logoOpacity}%
+                  </span>
                 </div>
                 <input
                   type="range"
@@ -3145,13 +3391,30 @@ export default function QuestionStudio({
                   onMouseDown={(e) => {
                     const rect = e.currentTarget.getBoundingClientRect();
                     const updatePos = (clientX: number, clientY: number) => {
-                      const x = Math.max(0, Math.min(85, Math.round(((clientX - rect.left) / rect.width) * 100)));
-                      const y = Math.max(0, Math.min(80, Math.round(((clientY - rect.top) / rect.height) * 100)));
+                      const x = Math.max(
+                        0,
+                        Math.min(
+                          85,
+                          Math.round(
+                            ((clientX - rect.left) / rect.width) * 100,
+                          ),
+                        ),
+                      );
+                      const y = Math.max(
+                        0,
+                        Math.min(
+                          80,
+                          Math.round(
+                            ((clientY - rect.top) / rect.height) * 100,
+                          ),
+                        ),
+                      );
                       setLogoX(x);
                       setLogoY(y);
                     };
                     updatePos(e.clientX, e.clientY);
-                    const handleMove = (ev: MouseEvent) => updatePos(ev.clientX, ev.clientY);
+                    const handleMove = (ev: MouseEvent) =>
+                      updatePos(ev.clientX, ev.clientY);
                     const handleUp = () => {
                       window.removeEventListener("mousemove", handleMove);
                       window.removeEventListener("mouseup", handleUp);
@@ -3223,7 +3486,8 @@ export default function QuestionStudio({
               <div className="space-y-2">
                 <div className="grid grid-cols-7 gap-2">
                   {BRANDING_PALETTE_ROWS.flat().map((color, idx) => {
-                    const isSelected = headerColor.toLowerCase() === color.toLowerCase();
+                    const isSelected =
+                      headerColor.toLowerCase() === color.toLowerCase();
                     return (
                       <button
                         key={idx}
@@ -3242,7 +3506,8 @@ export default function QuestionStudio({
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   {BRANDING_THEME_BARS.map((color, idx) => {
-                    const isSelected = headerColor.toLowerCase() === color.toLowerCase();
+                    const isSelected =
+                      headerColor.toLowerCase() === color.toLowerCase();
                     return (
                       <button
                         key={idx}
@@ -3264,15 +3529,21 @@ export default function QuestionStudio({
               {/* Font Size Slider */}
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-800 font-semibold">Font Size</span>
-                  <span className="text-slate-600 font-bold">{headerBannerFontSize}px</span>
+                  <span className="text-slate-800 font-semibold">
+                    Font Size
+                  </span>
+                  <span className="text-slate-600 font-bold">
+                    {headerBannerFontSize}px
+                  </span>
                 </div>
                 <input
                   type="range"
                   min={12}
                   max={36}
                   value={headerBannerFontSize}
-                  onChange={(e) => setHeaderBannerFontSize(Number(e.target.value))}
+                  onChange={(e) =>
+                    setHeaderBannerFontSize(Number(e.target.value))
+                  }
                   className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#2563eb]"
                 />
               </div>
@@ -3281,7 +3552,9 @@ export default function QuestionStudio({
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="text-slate-800 font-semibold">Height</span>
-                  <span className="text-slate-600 font-bold">{headerHeight}px</span>
+                  <span className="text-slate-600 font-bold">
+                    {headerHeight}px
+                  </span>
                 </div>
                 <input
                   type="range"
@@ -3426,7 +3699,8 @@ export default function QuestionStudio({
               <div className="space-y-2">
                 <div className="grid grid-cols-7 gap-2">
                   {BRANDING_PALETTE_ROWS.flat().map((color, idx) => {
-                    const isSelected = footerColor.toLowerCase() === color.toLowerCase();
+                    const isSelected =
+                      footerColor.toLowerCase() === color.toLowerCase();
                     return (
                       <button
                         key={idx}
@@ -3445,7 +3719,8 @@ export default function QuestionStudio({
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   {BRANDING_THEME_BARS.map((color, idx) => {
-                    const isSelected = footerColor.toLowerCase() === color.toLowerCase();
+                    const isSelected =
+                      footerColor.toLowerCase() === color.toLowerCase();
                     return (
                       <button
                         key={idx}
@@ -3467,8 +3742,12 @@ export default function QuestionStudio({
               {/* Font Size Slider */}
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-800 font-semibold">Font Size</span>
-                  <span className="text-slate-600 font-bold">{footerFontSize}px</span>
+                  <span className="text-slate-800 font-semibold">
+                    Font Size
+                  </span>
+                  <span className="text-slate-600 font-bold">
+                    {footerFontSize}px
+                  </span>
                 </div>
                 <input
                   type="range"
@@ -3484,7 +3763,9 @@ export default function QuestionStudio({
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="text-slate-800 font-semibold">Height</span>
-                  <span className="text-slate-600 font-bold">{footerHeight}px</span>
+                  <span className="text-slate-600 font-bold">
+                    {footerHeight}px
+                  </span>
                 </div>
                 <input
                   type="range"
@@ -3605,7 +3886,9 @@ export default function QuestionStudio({
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-slate-900 text-sm">জলছাপ</span>
+                      <span className="font-bold text-slate-900 text-sm">
+                        জলছাপ
+                      </span>
                       <span
                         className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
                           showWatermark
@@ -3621,13 +3904,17 @@ export default function QuestionStudio({
                     </p>
                   </div>
                 </div>
-                <ToggleSwitch checked={showWatermark} onChange={setShowWatermark} />
+                <ToggleSwitch
+                  checked={showWatermark}
+                  onChange={setShowWatermark}
+                />
               </div>
 
               {/* Yellow Alert Box when Watermark is OFF */}
               {!showWatermark && (
                 <div className="bg-[#fefce8] border border-[#fef08a] rounded-lg p-3 text-[11px] text-[#a16207] leading-relaxed animate-fadeIn">
-                  জলছাপ বর্তমানে বন্ধ আছে। নিচের সেটিংস পরিবর্তন করতে পারবেন, তবে প্রশ্নপত্রে দেখাতে উপরের সুইচটি চালু করুন।
+                  জলছাপ বর্তমানে বন্ধ আছে। নিচের সেটিংস পরিবর্তন করতে পারবেন,
+                  তবে প্রশ্নপত্রে দেখাতে উপরের সুইচটি চালু করুন।
                 </div>
               )}
 
@@ -3639,7 +3926,9 @@ export default function QuestionStudio({
                       A
                     </div>
                     <div>
-                      <div className="font-bold text-slate-900 text-sm">লেখা জলছাপ</div>
+                      <div className="font-bold text-slate-900 text-sm">
+                        লেখা জলছাপ
+                      </div>
                       <p className="text-[11px] text-slate-500">
                         প্রতিষ্ঠানের নাম, ফোন, তারিখ বা নিজের লেখা ব্যবহার করুন।
                       </p>
@@ -3648,7 +3937,9 @@ export default function QuestionStudio({
                   {/* Dark Switch matching screenshot */}
                   <button
                     type="button"
-                    onClick={() => setWatermarkTextEnabled(!watermarkTextEnabled)}
+                    onClick={() =>
+                      setWatermarkTextEnabled(!watermarkTextEnabled)
+                    }
                     className={`w-11 h-6 flex items-center rounded-full p-1 cursor-pointer transition-colors ${
                       watermarkTextEnabled ? "bg-[#0f172a]" : "bg-slate-200"
                     }`}
@@ -3738,7 +4029,9 @@ export default function QuestionStudio({
                     {/* লেখার সাইজ Slider */}
                     <div className="space-y-1">
                       <div className="flex items-center justify-between">
-                        <span className="text-slate-800 font-semibold">লেখার সাইজ</span>
+                        <span className="text-slate-800 font-semibold">
+                          লেখার সাইজ
+                        </span>
                         <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-bold text-[11px]">
                           {watermarkFontSize}px
                         </span>
@@ -3748,7 +4041,9 @@ export default function QuestionStudio({
                         min={16}
                         max={80}
                         value={watermarkFontSize}
-                        onChange={(e) => setWatermarkFontSize(Number(e.target.value))}
+                        onChange={(e) =>
+                          setWatermarkFontSize(Number(e.target.value))
+                        }
                         className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#0f172a]"
                       />
                     </div>
@@ -3756,7 +4051,9 @@ export default function QuestionStudio({
                     {/* লেখার স্বচ্ছতা Slider */}
                     <div className="space-y-1">
                       <div className="flex items-center justify-between">
-                        <span className="text-slate-800 font-semibold">লেখার স্বচ্ছতা</span>
+                        <span className="text-slate-800 font-semibold">
+                          লেখার স্বচ্ছতা
+                        </span>
                         <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-bold text-[11px]">
                           {watermarkOpacity}%
                         </span>
@@ -3766,7 +4063,9 @@ export default function QuestionStudio({
                         min={5}
                         max={100}
                         value={watermarkOpacity}
-                        onChange={(e) => setWatermarkOpacity(Number(e.target.value))}
+                        onChange={(e) =>
+                          setWatermarkOpacity(Number(e.target.value))
+                        }
                         className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#0f172a]"
                       />
                     </div>
@@ -3781,7 +4080,9 @@ export default function QuestionStudio({
                     <FaImage className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="font-bold text-slate-900 text-sm">ছবি বা লোগো জলছাপ</div>
+                    <div className="font-bold text-slate-900 text-sm">
+                      ছবি বা লোগো জলছাপ
+                    </div>
                     <p className="text-[11px] text-slate-500 mt-0.5">
                       আপনার প্রতিষ্ঠান বা ব্র্যান্ডের লোগো ব্যবহার করুন।
                     </p>
@@ -3800,7 +4101,9 @@ export default function QuestionStudio({
                     <FaRotate className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="font-bold text-slate-900 text-sm">জলছাপ ঘোরানো</div>
+                    <div className="font-bold text-slate-900 text-sm">
+                      জলছাপ ঘোরানো
+                    </div>
                     <p className="text-[11px] text-slate-500 mt-0.5">
                       লেখা এবং ছবি কত ডিগ্রি ঘোরানো থাকবে সেটি নির্ধারণ করুন।
                     </p>
@@ -3810,7 +4113,9 @@ export default function QuestionStudio({
                 {/* Slider */}
                 <div className="space-y-1 pt-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-800 font-semibold">ঘোরানোর পরিমাণ</span>
+                    <span className="text-slate-800 font-semibold">
+                      ঘোরানোর পরিমাণ
+                    </span>
                     <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-bold text-[11px]">
                       {watermarkRotation}°
                     </span>
@@ -3820,7 +4125,9 @@ export default function QuestionStudio({
                     min={-90}
                     max={90}
                     value={watermarkRotation}
-                    onChange={(e) => setWatermarkRotation(Number(e.target.value))}
+                    onChange={(e) =>
+                      setWatermarkRotation(Number(e.target.value))
+                    }
                     className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#0f172a]"
                   />
                 </div>
@@ -3955,7 +4262,8 @@ export default function QuestionStudio({
                   <span>প্রশ্ন ব্যাংক থেকে প্রশ্ন নির্বাচন করুন</span>
                 </h3>
                 <p className="text-xs text-emerald-100 font-sans mt-0.5">
-                  {initialClass} • {initialSubject} {initialChapter ? `(${initialChapter})` : ""}
+                  {initialClass} • {initialSubject}{" "}
+                  {initialChapter ? `(${initialChapter})` : ""}
                 </p>
               </div>
               <button
@@ -4005,8 +4313,12 @@ export default function QuestionStudio({
               <div className="flex flex-wrap items-center gap-1.5">
                 {(
                   [
-                    { id: "subject", label: `সম্পূর্ণ বিষয় (${initialSubject})` },
-                    ...(bankChapterFilter && !bankChapterFilter.includes("সকল অধ্যায়")
+                    {
+                      id: "subject",
+                      label: `সম্পূর্ণ বিষয় (${initialSubject})`,
+                    },
+                    ...(bankChapterFilter &&
+                    !bankChapterFilter.includes("সকল অধ্যায়")
                       ? [{ id: "chapter", label: "শুধু নির্বাচিত অধ্যায়" }]
                       : []),
                     { id: "all", label: "সকল বিষয় (সম্পূর্ণ ব্যাংক)" },
@@ -4037,8 +4349,15 @@ export default function QuestionStudio({
               {/* Selection Bar */}
               <div className="flex items-center justify-between text-xs text-slate-600 font-sans">
                 <div>
-                  পাওয়া গেছে: <span className="font-bold text-slate-900">{bankQuestions.length}</span> টি প্রশ্ন |
-                  নির্বাচিত: <span className="font-bold text-emerald-700">{selectedBankIds.size}</span> টি
+                  পাওয়া গেছে:{" "}
+                  <span className="font-bold text-slate-900">
+                    {bankQuestions.length}
+                  </span>{" "}
+                  টি প্রশ্ন | নির্বাচিত:{" "}
+                  <span className="font-bold text-emerald-700">
+                    {selectedBankIds.size}
+                  </span>{" "}
+                  টি
                 </div>
                 {bankQuestions.length > 0 && (
                   <button
@@ -4059,13 +4378,18 @@ export default function QuestionStudio({
               {isBankLoading ? (
                 <div className="py-12 flex flex-col items-center justify-center text-slate-500 gap-2">
                   <FaSpinner className="w-6 h-6 animate-spin text-emerald-600" />
-                  <span className="text-xs font-sans">প্রশ্ন ব্যাংক লোড হচ্ছে...</span>
+                  <span className="text-xs font-sans">
+                    প্রশ্ন ব্যাংক লোড হচ্ছে...
+                  </span>
                 </div>
               ) : bankQuestions.length === 0 ? (
                 <div className="py-12 text-center text-slate-500 font-sans space-y-2">
-                  <div className="text-sm font-bold text-slate-700">কোনো প্রশ্ন পাওয়া যায়নি</div>
+                  <div className="text-sm font-bold text-slate-700">
+                    কোনো প্রশ্ন পাওয়া যায়নি
+                  </div>
                   <p className="text-xs">
-                    অন্য কিওয়ার্ড দিয়ে খুঁজুন অথবা নিচের বোতাম দিয়ে নতুন প্রশ্ন তৈরি করুন।
+                    অন্য কিওয়ার্ড দিয়ে খুঁজুন অথবা নিচের বোতাম দিয়ে নতুন প্রশ্ন
+                    তৈরি করুন।
                   </p>
                   <button
                     onClick={() => {
@@ -4188,7 +4512,9 @@ export default function QuestionStudio({
                 className="px-5 py-2 rounded-lg bg-[#008f5d] hover:bg-[#007a4f] text-white text-xs font-bold transition-all shadow-sm flex items-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <FaCheck className="w-3.5 h-3.5" />
-                <span>নির্বাচিত {selectedBankIds.size}টি প্রশ্ন যুক্ত করুন</span>
+                <span>
+                  নির্বাচিত {selectedBankIds.size}টি প্রশ্ন যুক্ত করুন
+                </span>
               </button>
             </div>
           </div>
@@ -4444,10 +4770,7 @@ function QuestionCard({
       <div className="font-bold text-slate-900 leading-snug flex items-start justify-between gap-1">
         <div className="flex items-start gap-1">
           <span className="shrink-0">{qNum}।</span>
-          <span
-            contentEditable={isEditMode}
-            suppressContentEditableWarning
-          >
+          <span contentEditable={isEditMode} suppressContentEditableWarning>
             {qItem.q}
           </span>
         </div>
@@ -4464,7 +4787,10 @@ function QuestionCard({
         <div className="flex items-end justify-between mt-1 pl-4">
           <div className="space-y-0.5 flex-1 text-xs font-serif text-slate-800">
             {qItem.opts.map((opt, optIdx) => (
-              <div key={optIdx} className="flex items-start gap-1 leading-tight">
+              <div
+                key={optIdx}
+                className="flex items-start gap-1 leading-tight"
+              >
                 <span className="shrink-0">{renderOptionBullet(optIdx)}</span>
                 <span
                   contentEditable={isEditMode}

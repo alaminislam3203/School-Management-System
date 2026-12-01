@@ -77,3 +77,13 @@ export async function getCachedPdf(id: string) {
 export async function saveCachedPdf(id: string, data: CachedPdfFile) {
   return setDbSetting(pdfCacheKey(id), data);
 }
+
+/** Strips scripts / inline handlers from stored HTML before rendering or serving */
+export function sanitizePrintHtml(html: string): string {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, "")
+    .replace(/<iframe[\s\S]*?<\/iframe>/gi, "")
+    .replace(/\son[a-z]+\s*=\s*"[^"]*"/gi, "")
+    .replace(/\son[a-z]+\s*=\s*'[^']*'/gi, "")
+    .replace(/javascript:/gi, "");
+}

@@ -26,6 +26,10 @@ const ALLOWED_REMOTE_HOSTS = [
   "res.cloudinary.com",
 ];
 
+const runtimeImport = new Function("pkg", "return import(pkg)") as (
+  pkg: string
+) => Promise<any>;
+
 async function resolveLaunchOptions(): Promise<any> {
   const isServerless =
     !!process.env.VERCEL ||
@@ -33,7 +37,7 @@ async function resolveLaunchOptions(): Promise<any> {
     (process.env.NODE_ENV === "production" && process.platform === "linux");
 
   if (isServerless) {
-    const chromiumMod: any = await import("@sparticuz/chromium");
+    const chromiumMod: any = await runtimeImport("@sparticuz/chromium");
     const chromium = chromiumMod.default || chromiumMod;
     return {
       args: chromium.args,
@@ -70,7 +74,7 @@ export async function renderHtmlToPdf(
   html: string,
   options: { paperSize?: string; siteOrigin?: string } = {}
 ): Promise<Buffer> {
-  const puppeteerMod: any = await import("puppeteer-core");
+  const puppeteerMod: any = await runtimeImport("puppeteer-core");
   const puppeteer = puppeteerMod.default || puppeteerMod;
 
   const launchOptions = await resolveLaunchOptions();
@@ -128,14 +132,4 @@ export async function renderHtmlToPdf(
   } finally {
     await browser.close().catch(() => {});
   }
-}
-
-/** Strips scripts / inline handlers from stored HTML before rendering or serving */
-export function sanitizePrintHtml(html: string): string {
-  return html
-    .replace(/<script[\s\S]*?<\/script>/gi, "")
-    .replace(/<iframe[\s\S]*?<\/iframe>/gi, "")
-    .replace(/\son[a-z]+\s*=\s*"[^"]*"/gi, "")
-    .replace(/\son[a-z]+\s*=\s*'[^']*'/gi, "")
-    .replace(/javascript:/gi, "");
 }

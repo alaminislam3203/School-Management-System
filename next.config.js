@@ -11,6 +11,16 @@ const nextConfig = {
   experimental: {
     // Headless Chrome for true vector (copyable text) PDF generation must stay external
     serverComponentsExternalPackages: ['puppeteer-core', '@sparticuz/chromium'],
+    outputFileTracingIncludes: {
+      '/api/q/[id]': [
+        './node_modules/@sparticuz/chromium/**/*',
+        './node_modules/puppeteer-core/**/*',
+      ],
+      '/api/teacher/export-pdf': [
+        './node_modules/@sparticuz/chromium/**/*',
+        './node_modules/puppeteer-core/**/*',
+      ],
+    },
     optimizePackageImports: [
       'react-icons',
       'react-icons/fa6',

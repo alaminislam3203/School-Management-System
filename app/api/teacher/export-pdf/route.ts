@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
-import { renderHtmlToPdf, sanitizePrintHtml } from "@/lib/htmlToPdf";
+import { renderHtmlToPdf } from "@/lib/htmlToPdf";
+import { sanitizePrintHtml } from "@/lib/publicQuestionPdf";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

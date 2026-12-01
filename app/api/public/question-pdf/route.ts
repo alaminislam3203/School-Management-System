@@ -2,12 +2,12 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { getDbSetting, setDbSetting } from "@/lib/dbSettings";
-import { sanitizePrintHtml } from "@/lib/htmlToPdf";
 import {
   PublicQuestionItem,
   PublicQuestionPaperSnapshot,
   StoredPrintHtml,
   sanitizeShareId,
+  sanitizePrintHtml,
   snapshotKey,
   getStoredPrintHtml,
   saveStoredPrintHtml,

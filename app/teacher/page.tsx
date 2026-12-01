@@ -21,7 +21,7 @@ import InstitutionOnboardingModal from "@/components/teacher/InstitutionOnboardi
 import { TeacherInstitution, getRemainingTrialDays } from "@/lib/teacherTypes";
 
 export default function TeacherDashboardPage() {
-  const { data: session } = useSession();
+  const { data: session, status } = useSession();
   const [institution, setInstitution] = useState<TeacherInstitution | null>(
     null,
   );
@@ -29,6 +29,13 @@ export default function TeacherDashboardPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (status === "loading") return;
+    if (status === "unauthenticated") {
+      setLoading(false);
+      setIsOnboardingOpen(false);
+      return;
+    }
+
     async function loadInstitution() {
       try {
         const res = await fetch("/api/teacher/institution");
@@ -36,7 +43,7 @@ export default function TeacherDashboardPage() {
         if (data.success && data.institution) {
           setInstitution(data.institution);
         } else {
-          // If no institution registered yet, show modal
+          // Only show onboarding modal when user is logged in and has no institution
           setIsOnboardingOpen(true);
         }
       } catch (err) {
@@ -46,7 +53,7 @@ export default function TeacherDashboardPage() {
       }
     }
     loadInstitution();
-  }, []);
+  }, [status]);
 
   const remainingDays = getRemainingTrialDays(institution?.trialEndDate);
 

@@ -22,16 +22,25 @@ export interface SavedQuestionPaper {
   updatedAt: string;
 }
 
-async function getTeacherKey(): Promise<string> {
+async function getAuthenticatedTeacherKey(): Promise<string | null> {
   const session = await getServerSession(authOptions);
-  const userId = session?.user?.id || session?.user?.email || 'demo-teacher';
+  if (!session?.user) return null;
+  const userId = session.user.id || session.user.email;
+  if (!userId) return null;
   const safeId = String(userId).replace(/[^a-zA-Z0-9_-]/g, '_');
   return `teacher_saved_papers_${safeId}`;
 }
 
 export async function GET() {
   try {
-    const key = await getTeacherKey();
+    const key = await getAuthenticatedTeacherKey();
+    if (!key) {
+      return NextResponse.json({
+        success: true,
+        papers: [],
+        requiresLogin: true,
+      });
+    }
     const papers = await getDbSetting<SavedQuestionPaper[]>(key, []);
     const sorted = Array.isArray(papers)
       ? [...papers].sort((a, b) =>
@@ -55,6 +64,14 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
+    const key = await getAuthenticatedTeacherKey();
+    if (!key) {
+      return NextResponse.json(
+        { error: 'এই কাজটি করতে অনুগ্রহ করে আগে লগইন করুন' },
+        { status: 401 }
+      );
+    }
+
     const body = await req.json();
     const incoming = body.paper || body;
 
@@ -65,7 +82,6 @@ export async function POST(req: Request) {
       );
     }
 
-    const key = await getTeacherKey();
     const existing = await getDbSetting<SavedQuestionPaper[]>(key, []);
     const list: SavedQuestionPaper[] = Array.isArray(existing) ? [...existing] : [];
 
@@ -126,6 +142,14 @@ export async function POST(req: Request) {
 
 export async function DELETE(req: Request) {
   try {
+    const key = await getAuthenticatedTeacherKey();
+    if (!key) {
+      return NextResponse.json(
+        { error: 'এই কাজটি করতে অনুগ্রহ করে আগে লগইন করুন' },
+        { status: 401 }
+      );
+    }
+
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
     if (!id) {
@@ -135,7 +159,6 @@ export async function DELETE(req: Request) {
       );
     }
 
-    const key = await getTeacherKey();
     const existing = await getDbSetting<SavedQuestionPaper[]>(key, []);
     const list: SavedQuestionPaper[] = Array.isArray(existing) ? existing : [];
     const updated = list.filter((p) => p.id !== id);

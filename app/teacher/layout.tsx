@@ -1,5 +1,6 @@
 import React from "react";
 import TeacherSidebar from "@/components/teacher/TeacherSidebar";
+import TeacherActionGuard from "@/components/teacher/TeacherActionGuard";
 import Link from "next/link";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
@@ -13,7 +14,7 @@ import {
   FaListUl,
   FaBuildingColumns,
   FaClock,
-  FaUserCheck,
+  FaRightToBracket,
 } from "react-icons/fa6";
 
 export const metadata = {
@@ -28,8 +29,9 @@ export default async function TeacherLayout({
   children: React.ReactNode;
 }) {
   const session = await getServerSession(authOptions);
-  const userId = session?.user?.id || "demo-teacher";
-  const institution = await getTeacherInstitution(userId);
+  const isLoggedIn = Boolean(session?.user);
+  const userId = session?.user?.id || "";
+  const institution = userId ? await getTeacherInstitution(userId) : null;
   const remainingDays = getRemainingTrialDays(institution?.trialEndDate);
 
   let teacherAvatar = session?.user?.image || null;
@@ -89,7 +91,7 @@ export default async function TeacherLayout({
 
             {/* Quick Action: Create Question */}
             <Link
-              href="/teacher/questions"
+              href="/teacher/new-question"
               className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-[#0d6efd] text-white text-xs font-bold transition-colors shadow-xs"
             >
               <FaSquarePlus className="w-3.5 h-3.5" />
@@ -105,32 +107,44 @@ export default async function TeacherLayout({
               <span>OMR তৈরি</span>
             </Link>
 
-            {/* Profile Pill */}
+            {/* Profile Pill or Login CTA */}
             <div className="flex items-center gap-2 pl-2 border-l border-slate-200">
-              <Link
-                href="/account"
-                title={session?.user?.name || "আমার অ্যাকাউন্ট"}
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border border-slate-300 bg-slate-800 text-white flex items-center justify-center font-bold text-xs uppercase shadow-xs hover:ring-2 hover:ring-blue-500/40 transition"
-              >
-                {teacherAvatar ? (
-                  <img
-                    src={teacherAvatar}
-                    alt={session?.user?.name || "Teacher"}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <span>
-                    {session?.user?.name ? session.user.name.charAt(0) : "T"}
-                  </span>
-                )}
-              </Link>
+              {isLoggedIn ? (
+                <Link
+                  href="/account"
+                  title={session?.user?.name || "আমার অ্যাকাউন্ট"}
+                  className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border border-slate-300 bg-slate-800 text-white flex items-center justify-center font-bold text-xs uppercase shadow-xs hover:ring-2 hover:ring-blue-500/40 transition"
+                >
+                  {teacherAvatar ? (
+                    <img
+                      src={teacherAvatar}
+                      alt={session?.user?.name || "Teacher"}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <span>
+                      {session?.user?.name ? session.user.name.charAt(0) : "T"}
+                    </span>
+                  )}
+                </Link>
+              ) : (
+                <Link
+                  href="/login?callbackUrl=/teacher"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shadow-xs"
+                >
+                  <FaRightToBracket className="w-3 h-3" />
+                  <span>লগইন</span>
+                </Link>
+              )}
             </div>
           </div>
         </header>
 
-        {/* Page Content */}
+        {/* Page Content (Viewable by all, interactive actions require login) */}
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
-          {children}
+          <TeacherActionGuard initialAuthenticated={isLoggedIn}>
+            {children}
+          </TeacherActionGuard>
         </main>
       </div>
     </div>

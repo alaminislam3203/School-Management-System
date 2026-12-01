@@ -29,6 +29,8 @@ import {
   FaGem,
   FaGift,
   FaTrophy,
+  FaChalkboardUser,
+  FaPlus,
 } from "react-icons/fa6";
 import { HiSparkles } from "react-icons/hi2";
 
@@ -37,10 +39,49 @@ export default function MobileBottomNav() {
   const { data: session } = useSession();
   const [mounted, setMounted] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [liveAvatar, setLiveAvatar] = useState<string>("");
+  const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  // Sync user avatar from session, DB profile (/api/user/profile), and live upload events
+  useEffect(() => {
+    setImgError(false);
+    if (session?.user?.image) {
+      setLiveAvatar(session.user.image);
+    }
+    if (session?.user) {
+      fetch("/api/user/profile", { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data?.user?.image) {
+            setLiveAvatar(data.user.image);
+            setImgError(false);
+          }
+        })
+        .catch(() => {});
+    } else {
+      setLiveAvatar("");
+    }
+  }, [session?.user?.id, session?.user?.email, session?.user?.image]);
+
+  useEffect(() => {
+    const handlePhotoUpdate = (e: Event) => {
+      const customEvent = e as CustomEvent<{ image?: string }>;
+      if (customEvent.detail?.image) {
+        setLiveAvatar(customEvent.detail.image);
+        setImgError(false);
+      }
+    };
+    window.addEventListener("profile-photo-updated", handlePhotoUpdate);
+    return () => {
+      window.removeEventListener("profile-photo-updated", handlePhotoUpdate);
+    };
+  }, []);
+
+  const userAvatar = liveAvatar || session?.user?.image || "";
 
   // Close menu on route change
   useEffect(() => {
@@ -239,17 +280,18 @@ export default function MobileBottomNav() {
                     {/* User Avatar with Bottom-Right Menu Hamburger Badge */}
                     <div className="relative">
                       <div className="w-7 h-7 rounded-full overflow-hidden ring-[2.5px] ring-slate-400/90 bg-slate-800 flex items-center justify-center shadow-xs">
-                        {session?.user?.image ? (
+                        {userAvatar && !imgError ? (
                           <img
-                            src={session.user.image}
+                            src={userAvatar}
                             alt={session?.user?.name || "User"}
+                            onError={() => setImgError(true)}
                             className="w-full h-full object-cover"
                           />
                         ) : (
                           <span className="text-[11px] font-black text-white">
                             {session?.user?.name
                               ? session.user.name.charAt(0)
-                              : "S"}
+                              : "U"}
                           </span>
                         )}
                       </div>

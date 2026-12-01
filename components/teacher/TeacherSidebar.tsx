@@ -25,7 +25,7 @@ import {
   FaGraduationCap,
   FaArrowRightFromBracket,
 } from "react-icons/fa6";
-import { signOut } from "next-auth/react";
+import { signOut, useSession } from "next-auth/react";
 
 interface TeacherSidebarProps {
   institutionName?: string;
@@ -35,6 +35,7 @@ export default function TeacherSidebar({
   institutionName,
 }: TeacherSidebarProps) {
   const pathname = usePathname();
+  const { status } = useSession();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const menuSections = [
@@ -289,13 +290,24 @@ export default function TeacherSidebar({
           <FaGraduationCap className="w-3.5 h-3.5 text-sky-400" />
           <span>শিক্ষার্থী সাইটে ফিরে যান</span>
         </Link>
-        <button
-          onClick={() => signOut({ callbackUrl: "/login" })}
-          className="w-full flex items-center justify-center gap-2 py-1.5 px-3 rounded-lg hover:bg-red-500/20 text-[11px] text-slate-400 hover:text-red-300 font-semibold transition-colors"
-        >
-          <FaArrowRightFromBracket className="w-3 h-3" />
-          <span>লগআউট</span>
-        </button>
+        {status === "authenticated" ? (
+          <button
+            onClick={() => signOut({ callbackUrl: "/login" })}
+            className="w-full flex items-center justify-center gap-2 py-1.5 px-3 rounded-lg hover:bg-red-500/20 text-[11px] text-slate-400 hover:text-red-300 font-semibold transition-colors cursor-pointer"
+          >
+            <FaArrowRightFromBracket className="w-3 h-3" />
+            <span>লগআউট</span>
+          </button>
+        ) : (
+          <Link
+            href={`/login?callbackUrl=${encodeURIComponent(pathname || "/teacher")}`}
+            onClick={() => setMobileOpen(false)}
+            className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs text-white font-bold transition-colors"
+          >
+            <FaArrowRightFromBracket className="w-3 h-3" />
+            <span>লগইন করুন</span>
+          </Link>
+        )}
       </div>
     </div>
   );

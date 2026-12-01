@@ -1,4 +1,6 @@
 import { NextResponse } from 'next/server';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/lib/auth';
 import {
   FREE_CLASS_QUESTIONS,
   PAID_CLASS_QUESTIONS,
@@ -283,6 +285,14 @@ export async function GET(req: Request) {
 // POST: Add Custom Question manually by Teacher
 export async function POST(req: Request) {
   try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user) {
+      return NextResponse.json(
+        { error: 'প্রশ্ন সংরক্ষণ করতে অনুগ্রহ করে আগে লগইন করুন' },
+        { status: 401 }
+      );
+    }
+
     const body = await req.json();
     const qData = body.question || body;
     const qText = qData.q;

@@ -28,12 +28,12 @@ export async function GET(req: Request) {
 export async function POST(req: Request) {
   try {
     const session = await getServerSession(authOptions);
+    if (!session?.user?.id) {
+      return NextResponse.json({ error: 'প্রতিষ্ঠান সংরক্ষণ করতে অনুগ্রহ করে আগে লগইন করুন' }, { status: 401 });
+    }
     const body = await req.json();
 
-    const userId = body.userId || session?.user?.id;
-    if (!userId) {
-      return NextResponse.json({ error: 'ব্যবহারকারী লগইন অবস্থায় নেই' }, { status: 401 });
-    }
+    const userId = session.user.id;
 
     if (!body.institutionName || !body.institutionName.trim()) {
       return NextResponse.json({ error: 'প্রতিষ্ঠানের নাম আবশ্যক' }, { status: 400 });

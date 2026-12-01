@@ -34,6 +34,11 @@ import {
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
 import DynamicQRCode from "@/components/common/DynamicQRCode";
+import {
+  buildPrintHtmlDocument,
+  nativePrintHtml,
+  triggerBlobDownload,
+} from "@/lib/questionPaperPdf";
 
 // Branding Color Palette (Matching Header/Footer Settings Screenshots)
 const BRANDING_PALETTE_ROWS = [
@@ -748,146 +753,74 @@ export default function QuestionStudio({
     router.push("/teacher/smartboard?load=current");
   };
 
-  // Download / Print handler (Isolated hidden iframe for 100% reliable crisp multi-page PDF / Print)
-  const handlePrint = () => {
-    // Ensure latest paper is synced for the QR code before printing / exporting PDF
-    if (showQrCode) {
-      syncPublicQuestionPdf();
-    }
-    const paperEl =
-      printRef.current || document.getElementById("exam-paper-container");
-    if (!paperEl) {
+  // Direct HD Vector PDF Download (Real copyable text + crisp vector QR code)
+  const handleDownloadPdf = async () => {
+    const html = buildCurrentPrintHtml();
+    if (!html) {
       toast.error("প্রশ্নপত্র পাওয়া যায়নি");
       return;
     }
 
-    const safeFileName = `${institutionName || "প্রশ্নপত্র"}-${initialSubject || "MCQ"}-${
-      initialExamName || "পরীক্ষা"
-    }`
-      .replace(/[\\/:*?"<>|]/g, "")
-      .trim();
+    setIsDownloadingPdf(true);
+    const toastId = toast.loading("অরিজিনাল HD PDF তৈরি হচ্ছে...");
 
     try {
-      // Remove any leftover print iframe
-      const existing = document.getElementById("sn-question-print-frame");
-      if (existing) existing.remove();
+      // Sync QR snapshot & print HTML so scanning QR gives identical PDF
+      if (showQrCode) {
+        syncPublicQuestionPdf();
+      }
 
-      const iframe = document.createElement("iframe");
-      iframe.id = "sn-question-print-frame";
-      iframe.style.position = "fixed";
-      iframe.style.right = "0";
-      iframe.style.bottom = "0";
-      iframe.style.width = "0";
-      iframe.style.height = "0";
-      iframe.style.border = "0";
-      document.body.appendChild(iframe);
+      const fileTitle = getPdfFileTitle() || "question-paper";
+      const res = await fetch("/api/teacher/export-pdf", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          html,
+          paperSize,
+          fileName: fileTitle,
+        }),
+      });
 
-      const doc = iframe.contentWindow?.document;
-      if (!doc) {
-        iframe.remove();
-        window.print();
+      const contentType = res.headers.get("content-type") || "";
+      if (res.ok && contentType.includes("application/pdf")) {
+        const blob = await res.blob();
+        triggerBlobDownload(blob, `${fileTitle}.pdf`);
+        toast.success("অরিজিনাল HD PDF ডাউনলোড সম্পন্ন হয়েছে!", { id: toastId });
         return;
       }
 
-      // Copy all active stylesheets & inline styles from current page so Tailwind & fonts match 100%
-      const styleTags = Array.from(
-        document.querySelectorAll('link[rel="stylesheet"], style')
-      )
-        .map((node) => node.outerHTML)
-        .join("\n");
-
-      const clonedPaper = paperEl.cloneNode(true) as HTMLElement;
-      clonedPaper.style.margin = "0 auto";
-      clonedPaper.style.boxShadow = "none";
-      clonedPaper.style.border = "none";
-      clonedPaper.style.maxWidth = "100%";
-      clonedPaper.style.width = "100%";
-      clonedPaper.style.minHeight = "auto";
-      // Remove edit-mode delete buttons from printed output
-      clonedPaper.querySelectorAll("button").forEach((btn) => btn.remove());
-
-      doc.open();
-      doc.write(`<!DOCTYPE html>
-<html lang="bn">
-<head>
-  <meta charset="utf-8" />
-  <title>${safeFileName}</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600;700&family=Hind+Siliguri:wght@400;600;700&family=Tiro+Bangla:ital@0;1&family=Noto+Serif+Bengali:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" />
-  ${styleTags}
-  <style>
-    @page {
-      size: ${paperSize} portrait;
-      margin: 8mm;
-    }
-    html, body {
-      margin: 0 !important;
-      padding: 0 !important;
-      background: #ffffff !important;
-      color: #0f172a !important;
-      -webkit-print-color-adjust: exact !important;
-      print-color-adjust: exact !important;
-    }
-    .no-print {
-      display: none !important;
-    }
-    #exam-paper-container {
-      position: static !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      box-shadow: none !important;
-      border: none !important;
-      margin: 0 !important;
-      min-height: auto !important;
-      background: #ffffff !important;
-      visibility: visible !important;
-    }
-    @media print {
-      body, body * {
-        visibility: visible !important;
-      }
-      #exam-paper-container {
-        position: static !important;
-        left: auto !important;
-        top: auto !important;
-      }
-    }
-  </style>
-</head>
-<body>
-  ${clonedPaper.outerHTML}
-</body>
-</html>`);
-      doc.close();
-
+      // If headless Chrome isn't available in local environment, open native vector Save as PDF
+      toast.dismiss(toastId);
       toast.success(
-        "প্রিন্ট / PDF ডায়ালগ খোলা হচ্ছে — 'Save as PDF' সিলেক্ট করে ডাউনলোড করুন",
-        { duration: 3500 }
+        "প্রিন্ট ডায়ালগ খোলা হচ্ছে — 'Save as PDF' সিলেক্ট করলে অরিজিনাল কপিযোগ্য টেক্সট PDF সেভ হবে",
+        { duration: 4000 }
       );
-
-      const triggerPrint = () => {
-        try {
-          iframe.contentWindow?.focus();
-          iframe.contentWindow?.print();
-        } catch {
-          window.print();
-        }
-        setTimeout(() => {
-          iframe.remove();
-        }, 1500);
-      };
-
-      // Wait briefly for fonts & styles in the iframe to settle
-      if (iframe.contentWindow?.document.fonts?.ready) {
-        iframe.contentWindow.document.fonts.ready
-          .then(() => setTimeout(triggerPrint, 250))
-          .catch(() => setTimeout(triggerPrint, 450));
-      } else {
-        setTimeout(triggerPrint, 500);
-      }
+      await nativePrintHtml(html);
     } catch (err) {
-      console.error("Print iframe error:", err);
-      window.print();
+      console.error("PDF export error:", err);
+      toast.dismiss(toastId);
+      await nativePrintHtml(html);
+    } finally {
+      setIsDownloadingPdf(false);
     }
+  };
+
+  // Crisp Native Print handler (with vector QR Code preserved)
+  const handlePrint = async () => {
+    if (showQrCode) {
+      syncPublicQuestionPdf();
+    }
+    const html = buildCurrentPrintHtml();
+    if (!html) {
+      toast.error("প্রশ্নপত্র পাওয়া যায়নি");
+      return;
+    }
+
+    toast.success(
+      "প্রিন্ট / PDF ডায়ালগ খোলা হচ্ছে — 'Save as PDF' দিয়েও অরিজিনাল PDF সেভ করতে পারবেন",
+      { duration: 3500 }
+    );
+    await nativePrintHtml(html);
   };
 
   // Shuffle Questions and Rotate Set Code
@@ -1094,6 +1027,16 @@ export default function QuestionStudio({
           }
           #exam-paper-container,
           #exam-paper-container * {
+            visibility: visible !important;
+          }
+          #exam-paper-container svg {
+            max-width: none !important;
+            shape-rendering: crispEdges !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+          }
+          [data-qr-header-box="true"] {
+            display: flex !important;
             visibility: visible !important;
           }
           #exam-paper-container {
@@ -1327,7 +1270,10 @@ export default function QuestionStudio({
                   {/* Top Left: Dynamic PDF QR Code + লেকচার নং */}
                   <div className="absolute top-0 left-0 flex items-start gap-2 font-sans">
                     {showQrCode && (
-                      <div className="flex flex-col items-center">
+                      <div
+                        data-qr-header-box="true"
+                        className="flex flex-col items-center shrink-0"
+                      >
                         <div className="bg-white border border-slate-300 rounded-md p-1 shadow-2xs">
                           <DynamicQRCode
                             value={qrPdfUrl}
@@ -1397,7 +1343,10 @@ export default function QuestionStudio({
                 >
                   {/* Top-Left: Dynamic PDF Auto-Download QR Code */}
                   {showQrCode && (
-                    <div className="absolute top-0 left-0 flex flex-col items-center">
+                    <div
+                      data-qr-header-box="true"
+                      className="absolute top-0 left-0 flex flex-col items-center shrink-0"
+                    >
                       <div className="bg-white border border-slate-300 rounded-md p-1 shadow-2xs">
                         <DynamicQRCode
                           value={qrPdfUrl}
@@ -1923,14 +1872,31 @@ export default function QuestionStudio({
               <span>সেটিংস</span>
             </div>
 
-            <button
-              type="button"
-              onClick={handlePrint}
-              className="w-full py-2 px-4 rounded-sm bg-[#051e36] hover:bg-[#072d52] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-2xs transition-colors cursor-pointer"
-            >
-              <FaDownload className="w-3.5 h-3.5" />
-              <span>ডাউনলোড</span>
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleDownloadPdf}
+                disabled={isDownloadingPdf}
+                className="flex-1 py-2 px-3 rounded-sm bg-[#051e36] hover:bg-[#072d52] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-2xs transition-colors cursor-pointer disabled:opacity-60"
+              >
+                {isDownloadingPdf ? (
+                  <FaSpinner className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <FaDownload className="w-3.5 h-3.5" />
+                )}
+                <span>{isDownloadingPdf ? "তৈরি হচ্ছে..." : "PDF ডাউনলোড"}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handlePrint}
+                title="প্রিন্ট / ব্রাউজার Save as PDF"
+                className="py-2 px-3 rounded-sm bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold text-xs flex items-center justify-center gap-1.5 shadow-2xs transition-colors cursor-pointer shrink-0"
+              >
+                <FaPrint className="w-3.5 h-3.5" />
+                <span>প্রিন্ট</span>
+              </button>
+            </div>
           </div>
 
           {/* ─────────────────────────────────────────────────────────────

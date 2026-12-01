@@ -106,8 +106,24 @@ ${links}
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
-  body, body * { visibility: visible !important; }
-  .no-print { display: none !important; }
+  body, body > *, body * { visibility: visible !important; }
+  .no-print { display: none !important; visibility: hidden !important; }
+  [data-qr-header-box="true"],
+  [data-qr-header-box="true"] * {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  svg {
+    max-width: none !important;
+    shape-rendering: crispEdges !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  @media print {
+    body, body > *, body * { visibility: visible !important; }
+    .no-print { display: none !important; visibility: hidden !important; }
+  }
   #exam-paper-container {
     position: static !important;
     left: auto !important;

@@ -12,11 +12,9 @@ import {
   FaPrint,
   FaHouse,
 } from "react-icons/fa6";
-import type { PublicQuestionPaperSnapshot } from "@/app/api/public/question-pdf/route";
-import {
-  generateQuestionPaperPdfBlob,
-  triggerPdfDownload,
-} from "@/lib/questionPaperPdf";
+import type { PublicQuestionPaperSnapshot } from "@/lib/publicQuestionPdf";
+import DynamicQRCode from "@/components/common/DynamicQRCode";
+import { nativePrintHtml, triggerUrlDownload } from "@/lib/questionPaperPdf";
 
 const BANGLA_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
 const OPTION_LETTERS = ["ক", "খ", "গ", "ঘ", "ঙ", "চ"];
@@ -36,17 +34,22 @@ export default function PublicQuestionPdfAutoDownloadPage() {
   const id = typeof params?.id === "string" ? params.id : "";
 
   const [paper, setPaper] = useState<PublicQuestionPaperSnapshot | null>(null);
+  const [printHtml, setPrintHtml] = useState<string>("");
   const [status, setStatus] = useState<
-    "loading" | "generating" | "downloaded" | "error"
+    "loading" | "generating" | "downloaded" | "print-fallback" | "error"
   >("loading");
   const [errorMsg, setErrorMsg] = useState<string>("");
-  const [pdfMeta, setPdfMeta] = useState<{
-    blob: Blob;
-    fileName: string;
-    pageCount: number;
-  } | null>(null);
+  const [fileName, setFileName] = useState<string>("question-paper.pdf");
+  const [serverPdfAvailable, setServerPdfAvailable] = useState<boolean>(false);
+  const [qrUrl, setQrUrl] = useState<string>("");
 
   const hasAutoTriggeredRef = useRef(false);
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && id) {
+      setQrUrl(`${window.location.origin}/q/${id}`);
+    }
+  }, [id]);
 
   useEffect(() => {
     if (!id) {
@@ -62,38 +65,75 @@ export default function PublicQuestionPdfAutoDownloadPage() {
       setErrorMsg("");
 
       try {
-        const res = await fetch(
-          `/api/public/question-pdf?id=${encodeURIComponent(id)}`,
-          { cache: "no-store" }
-        );
-        const data = await res.json();
+        // 1. Load paper metadata/questions + stored WYSIWYG print HTML in parallel
+        const [metaRes, htmlRes] = await Promise.all([
+          fetch(`/api/public/question-pdf?id=${encodeURIComponent(id)}`, {
+            cache: "no-store",
+          }),
+          fetch(
+            `/api/public/question-pdf?id=${encodeURIComponent(id)}&html=1`,
+            { cache: "no-store" }
+          ),
+        ]);
+
+        const metaData = await metaRes.json();
+        const htmlData = await htmlRes.json().catch(() => null);
 
         if (cancelled) return;
 
-        if (!res.ok || !data?.success || !data?.paper) {
+        if (!metaRes.ok || !metaData?.success || !metaData?.paper) {
           setErrorMsg(
-            data?.error || "এই QR কোডের প্রশ্নপত্রটি খুঁজে পাওয়া যায়নি।"
+            metaData?.error || "এই QR কোডের প্রশ্নপত্রটি খুঁজে পাওয়া যায়নি।"
           );
           setStatus("error");
           return;
         }
 
-        const loadedPaper: PublicQuestionPaperSnapshot = data.paper;
-        setPaper(loadedPaper);
-        setStatus("generating");
-
-        // Automatically build crisp multi-page A4 Bengali PDF and trigger download immediately
-        const result = await generateQuestionPaperPdfBlob(loadedPaper);
-        if (cancelled) return;
-
-        setPdfMeta(result);
-
-        if (!hasAutoTriggeredRef.current) {
-          hasAutoTriggeredRef.current = true;
-          triggerPdfDownload(result.blob, result.fileName);
+        setPaper(metaData.paper);
+        if (htmlData?.success && htmlData?.html) {
+          setPrintHtml(htmlData.html);
+          if (htmlData.fileName) {
+            setFileName(`${htmlData.fileName}.pdf`);
+          }
         }
 
-        setStatus("downloaded");
+        // 2. Prepare TRUE vector HD PDF on server (real selectable/copyable text + crisp QR code)
+        setStatus("generating");
+        const pdfCheckRes = await fetch(
+          `/api/q/${encodeURIComponent(id)}?check=1`,
+          { cache: "no-store" }
+        );
+
+        if (cancelled) return;
+
+        if (pdfCheckRes.ok) {
+          const checkData = await pdfCheckRes.json();
+          if (checkData?.fileName) setFileName(checkData.fileName);
+          setServerPdfAvailable(true);
+
+          if (!hasAutoTriggeredRef.current) {
+            hasAutoTriggeredRef.current = true;
+            triggerUrlDownload(
+              `/api/q/${encodeURIComponent(id)}`,
+              checkData?.fileName || "question-paper.pdf"
+            );
+          }
+          setStatus("downloaded");
+          return;
+        }
+
+        // 3. Fallback when headless Chromium is unavailable in local dev:
+        // Use browser native Print -> "Save as PDF" (still 100% vector HD copyable text!)
+        setServerPdfAvailable(false);
+        setStatus("print-fallback");
+        if (!hasAutoTriggeredRef.current) {
+          hasAutoTriggeredRef.current = true;
+          if (htmlData?.success && htmlData?.html) {
+            await nativePrintHtml(htmlData.html);
+          } else {
+            window.print();
+          }
+        }
       } catch (err) {
         console.error("Auto PDF download error:", err);
         if (!cancelled) {
@@ -110,20 +150,41 @@ export default function PublicQuestionPdfAutoDownloadPage() {
   }, [id]);
 
   const handleManualDownload = async () => {
-    if (pdfMeta) {
-      triggerPdfDownload(pdfMeta.blob, pdfMeta.fileName);
+    if (serverPdfAvailable) {
+      triggerUrlDownload(`/api/q/${encodeURIComponent(id)}`, fileName);
       return;
     }
-    if (!paper) return;
     setStatus("generating");
     try {
-      const result = await generateQuestionPaperPdfBlob(paper);
-      setPdfMeta(result);
-      triggerPdfDownload(result.blob, result.fileName);
-      setStatus("downloaded");
-    } catch {
-      setErrorMsg("PDF ডাউনলোড ব্যর্থ হয়েছে।");
-      setStatus("error");
+      const checkRes = await fetch(
+        `/api/q/${encodeURIComponent(id)}?check=1`,
+        { cache: "no-store" }
+      );
+      if (checkRes.ok) {
+        const data = await checkRes.json();
+        setServerPdfAvailable(true);
+        triggerUrlDownload(
+          `/api/q/${encodeURIComponent(id)}`,
+          data?.fileName || fileName
+        );
+        setStatus("downloaded");
+        return;
+      }
+    } catch {}
+
+    setStatus("print-fallback");
+    if (printHtml) {
+      await nativePrintHtml(printHtml);
+    } else {
+      window.print();
+    }
+  };
+
+  const handlePrint = async () => {
+    if (printHtml) {
+      await nativePrintHtml(printHtml);
+    } else {
+      window.print();
     }
   };
 
@@ -159,7 +220,7 @@ export default function PublicQuestionPdfAutoDownloadPage() {
         <div className="no-print bg-gradient-to-r from-[#051e36] via-[#073157] to-[#0a3e6b] text-white rounded-2xl p-5 shadow-lg border border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <div className="w-12 h-12 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
-              {status === "downloaded" ? (
+              {status === "downloaded" || status === "print-fallback" ? (
                 <FaCircleCheck className="w-6 h-6 text-emerald-400" />
               ) : (
                 <FaSpinner className="w-6 h-6 text-sky-300 animate-spin" />
@@ -169,14 +230,18 @@ export default function PublicQuestionPdfAutoDownloadPage() {
               <h1 className="text-base sm:text-lg font-extrabold leading-tight">
                 {status === "loading" && "প্রশ্নপত্র লোড হচ্ছে..."}
                 {status === "generating" &&
-                  "PDF তৈরি ও অটো ডাউনলোড হচ্ছে..."}
+                  "অরিজিনাল HD PDF তৈরি ও ডাউনলোড হচ্ছে..."}
                 {status === "downloaded" &&
-                  "PDF অটো ডাউনলোড শুরু হয়েছে!"}
+                  "অরিজিনাল HD PDF অটো ডাউনলোড শুরু হয়েছে!"}
+                {status === "print-fallback" &&
+                  "প্রিন্ট / 'Save as PDF' প্রস্তুত হয়েছে!"}
               </h1>
               <p className="text-xs sm:text-sm text-sky-100/85 mt-0.5">
-                {status === "downloaded" && pdfMeta
-                  ? `${pdfMeta.fileName} (${toBn(pdfMeta.pageCount)} পৃষ্ঠা) — ডাউনলোড শুরু না হলে নিচের বাটনে ক্লিক করুন।`
-                  : "কোনো বাটনে ক্লিক করতে হবে না, কয়েক সেকেন্ডের মধ্যে PDF ফাইলটি অটোমেটিক ডাউনলোড হয়ে যাবে।"}
+                {status === "downloaded"
+                  ? `${fileName} (HD ভেক্টর টেক্সট ও QR কোডসহ) — ডাউনলোড শুরু না হলে পাশের বাটনে ক্লিক করুন।`
+                  : status === "print-fallback"
+                  ? "প্রিন্ট ডায়ালগ থেকে 'Save as PDF' সিলেক্ট করলে একদম ক্লিয়ার কপিযোগ্য টেক্সট PDF সেভ হবে।"
+                  : "কোনো বাটনে ক্লিক করতে হবে না, কয়েক সেকেন্ডের মধ্যে অরিজিনাল PDF ডাউনলোড হয়ে যাবে।"}
               </p>
             </div>
           </div>
@@ -194,7 +259,7 @@ export default function PublicQuestionPdfAutoDownloadPage() {
 
             <button
               type="button"
-              onClick={() => window.print()}
+              onClick={handlePrint}
               disabled={!paper}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer disabled:opacity-60"
             >
@@ -204,11 +269,34 @@ export default function PublicQuestionPdfAutoDownloadPage() {
           </div>
         </div>
 
-        {/* Clean On-Screen Question Paper Preview */}
+        {/* Clean On-Screen Question Paper Preview (with Vector QR Code in Header) */}
         {paper ? (
           <div className="bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-10 text-slate-900">
             {/* Header */}
-            <div className="text-center border-b border-slate-300 pb-4 mb-5 relative">
+            <div className="text-center border-b border-slate-300 pb-4 mb-5 relative min-h-[78px] px-16 sm:px-20">
+              {/* Top-Left: Dynamic Scannable QR Code */}
+              {qrUrl && (
+                <div
+                  data-qr-header-box="true"
+                  className="absolute top-0 left-0 flex flex-col items-center shrink-0"
+                >
+                  <div className="bg-white border border-slate-300 rounded-md p-1 shadow-2xs">
+                    <DynamicQRCode
+                      value={qrUrl}
+                      size={52}
+                      fgColor="#0f172a"
+                      bgColor="#ffffff"
+                      includeMargin={true}
+                      clickableDownload={false}
+                      title={`PDF অটো ডাউনলোড QR: ${qrUrl}`}
+                    />
+                  </div>
+                  <span className="text-[8px] font-bold text-slate-600 mt-0.5 leading-none">
+                    PDF স্ক্যান
+                  </span>
+                </div>
+              )}
+
               {paper.showSetCode && (
                 <div className="sm:absolute sm:top-0 sm:right-0 inline-flex items-center gap-1.5 text-xs font-bold mb-2 sm:mb-0">
                   <span>সেট কোড:</span>

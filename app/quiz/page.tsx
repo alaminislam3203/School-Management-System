@@ -2761,8 +2761,8 @@ export default function QuizPage() {
                 <div className="bg-gradient-to-r from-purple-50 to-indigo-50 border border-purple-200 p-3 rounded-xl text-xs text-purple-900 font-bold flex items-center gap-2">
                   <FaStar className="w-4 h-4 text-purple-600 shrink-0" />
                   <span>
-                    এই অল-ইন-ওয়ান প্যাকেজটি কিনলে ৫ম থেকে ১০ম সকল শ্রেণির সব
-                    মডেল টেস্ট সম্পূর্ণ আনলক হবে!
+                    এই অল-ইন-ওয়ান প্যাকেজটি কিনলে চতুর্থ থেকে দ্বাদশ সকল শ্রেণির
+                    সব মডেল টেস্ট সম্পূর্ণ আনলক হবে!
                   </span>
                 </div>
               ) : (

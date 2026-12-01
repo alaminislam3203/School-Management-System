@@ -20,12 +20,11 @@ import {
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
 import { TeacherInstitution } from "@/lib/teacherTypes";
-import QuestionStudio, { QuestionItem } from "@/components/teacher/QuestionStudio";
+import QuestionStudio, {
+  QuestionItem,
+} from "@/components/teacher/QuestionStudio";
 import SubjectIconBadge from "@/components/quiz/SubjectIconBadge";
-import {
-  NCTB_CLASSES,
-  NCTB_SUBJECT_DATABASE,
-} from "@/lib/nctbSubjects";
+import { NCTB_CLASSES, NCTB_SUBJECT_DATABASE } from "@/lib/nctbSubjects";
 import {
   AcademicGroup,
   QuizSubjectItem,
@@ -44,7 +43,7 @@ const GROUP_LABELS: Record<GroupFilterOption, string> = {
 
 function getQuizSubjectsOrdered(
   grade: number,
-  group: GroupFilterOption = "all"
+  group: GroupFilterOption = "all",
 ): QuizSubjectItem[] {
   const list = getSubjectsForClassAndGroup(grade, group);
   if (group === "all" && (grade === 9 || grade === 10)) {
@@ -55,7 +54,7 @@ function getQuizSubjectsOrdered(
       commerce: 3,
     };
     return [...list].sort(
-      (a, b) => (order[a.group || ""] ?? 4) - (order[b.group || ""] ?? 4)
+      (a, b) => (order[a.group || ""] ?? 4) - (order[b.group || ""] ?? 4),
     );
   }
   return list;
@@ -63,7 +62,7 @@ function getQuizSubjectsOrdered(
 
 function getFallbackChaptersForSubject(
   grade: number,
-  subject: QuizSubjectItem
+  subject: QuizSubjectItem,
 ): string[] {
   const normalizedTarget = subject.name.split("(")[0].trim().toLowerCase();
 
@@ -118,11 +117,15 @@ function toBnNum(num: number | string): string {
 }
 
 export default function NewQuestionPage() {
-  const [institution, setInstitution] = useState<TeacherInstitution | null>(null);
+  const [institution, setInstitution] = useState<TeacherInstitution | null>(
+    null,
+  );
 
   // Form State - Dynamic /quiz Subject-Wise Curriculum (No default class/subject pre-selected)
   const [programName, setProgramName] = useState<string>("");
-  const [selectedClassGrade, setSelectedClassGrade] = useState<number | null>(null);
+  const [selectedClassGrade, setSelectedClassGrade] = useState<number | null>(
+    null,
+  );
   const [selectedGroupFilter, setSelectedGroupFilter] =
     useState<GroupFilterOption>("all");
   const [selectedSubject, setSelectedSubject] =
@@ -154,7 +157,7 @@ export default function NewQuestionPage() {
       selectedClassGrade
         ? getQuizSubjectsOrdered(selectedClassGrade, "all")
         : [],
-    [selectedClassGrade]
+    [selectedClassGrade],
   );
 
   // Subjects filtered by selected group inside modal (for SSC & HSC)
@@ -164,9 +167,9 @@ export default function NewQuestionPage() {
       !selectedClassGrade
         ? []
         : hasGroupFilter
-        ? getQuizSubjectsOrdered(selectedClassGrade, selectedGroupFilter)
-        : allClassSubjects,
-    [selectedClassGrade, selectedGroupFilter, hasGroupFilter, allClassSubjects]
+          ? getQuizSubjectsOrdered(selectedClassGrade, selectedGroupFilter)
+          : allClassSubjects,
+    [selectedClassGrade, selectedGroupFilter, hasGroupFilter, allClassSubjects],
   );
 
   // Reset subject & chapter whenever class changes (never auto-select a subject)
@@ -188,7 +191,7 @@ export default function NewQuestionPage() {
     let cancelled = false;
     const fallbackChapters = getFallbackChaptersForSubject(
       selectedClassGrade,
-      selectedSubject
+      selectedSubject,
     );
     setAvailableChapters(fallbackChapters);
     setSelectedChapter(fallbackChapters[0] || "");
@@ -196,9 +199,9 @@ export default function NewQuestionPage() {
 
     fetch(
       `/api/quiz/chapter-tests?action=chapters&subject=${encodeURIComponent(
-        selectedSubject.name
+        selectedSubject.name,
       )}&classGrade=${selectedClassGrade}`,
-      { cache: "no-store" }
+      { cache: "no-store" },
     )
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
@@ -336,23 +339,30 @@ export default function NewQuestionPage() {
 
       const res = await fetch(
         `/api/teacher/questions?classGrade=${selectedClassGrade}&subject=${encodeURIComponent(
-          selectedSubject.name
+          selectedSubject.name,
         )}${chapterParam}&limit=${requestedCount}`,
-        { cache: "no-store" }
+        { cache: "no-store" },
       );
       const data = await res.json();
-      if (data.success && Array.isArray(data.questions) && data.questions.length > 0) {
+      if (
+        data.success &&
+        Array.isArray(data.questions) &&
+        data.questions.length > 0
+      ) {
         fetchedList = data.questions.slice(0, requestedCount);
       } else {
         // Fallback: fetch directly from /api/quiz/questions (same source as /quiz)
         const quizRes = await fetch(
           `/api/quiz/questions?classGrade=${selectedClassGrade}&subject=${encodeURIComponent(
-            selectedSubject.name
+            selectedSubject.name,
           )}&category=subject`,
-          { cache: "no-store" }
+          { cache: "no-store" },
         );
         const quizData = await quizRes.json();
-        if (Array.isArray(quizData?.questions) && quizData.questions.length > 0) {
+        if (
+          Array.isArray(quizData?.questions) &&
+          quizData.questions.length > 0
+        ) {
           fetchedList = quizData.questions.slice(0, requestedCount);
         }
       }
@@ -361,7 +371,10 @@ export default function NewQuestionPage() {
         const mapped: QuestionItem[] = fetchedList.map((q: any, i: number) => ({
           id: i + 1,
           q: q.q,
-          opts: q.options && q.options.length === 4 ? q.options : ["ক", "খ", "গ", "ঘ"],
+          opts:
+            q.options && q.options.length === 4
+              ? q.options
+              : ["ক", "খ", "গ", "ঘ"],
           ans: typeof q.ans === "number" ? q.ans : 0,
           context: q.context || q.stem || undefined,
           romanPoints: Array.isArray(q.romanPoints || q.items)
@@ -372,14 +385,20 @@ export default function NewQuestionPage() {
           isImportant: i === 0 || i === 7,
         }));
         setLoadedQuestions(mapped);
-        toast.success(`${toBnNum(mapped.length)}টি MCQ প্রশ্ন সফলভাবে লোড হয়েছে!`, {
-          id: "load-mcq",
-        });
+        toast.success(
+          `${toBnNum(mapped.length)}টি MCQ প্রশ্ন সফলভাবে লোড হয়েছে!`,
+          {
+            id: "load-mcq",
+          },
+        );
       } else {
         setLoadedQuestions([]);
-        toast.success("প্রশ্নপত্র প্রস্তুত হয়েছে — প্রশ্ন ব্যাংক বা ম্যানুয়াল থেকে প্রশ্ন যুক্ত করুন!", {
-          id: "load-mcq",
-        });
+        toast.success(
+          "প্রশ্নপত্র প্রস্তুত হয়েছে — প্রশ্ন ব্যাংক বা ম্যানুয়াল থেকে প্রশ্ন যুক্ত করুন!",
+          {
+            id: "load-mcq",
+          },
+        );
       }
     } catch (err) {
       console.warn("Questions fetch error, falling back:", err);
@@ -396,7 +415,7 @@ export default function NewQuestionPage() {
       s.name.toLowerCase().includes(subjectSearch.toLowerCase()) ||
       (s.code &&
         (s.code.includes(subjectSearch) ||
-          toBnNum(s.code).includes(subjectSearch)))
+          toBnNum(s.code).includes(subjectSearch))),
   );
 
   const currentClassObj =
@@ -404,38 +423,13 @@ export default function NewQuestionPage() {
 
   return (
     <div className="space-y-6 pb-20 animate-fadeIn">
-      {/* Print Specific CSS */}
-      <style jsx global>{`
-        @media print {
-          body * {
-            visibility: hidden;
-          }
-          #printable-paper-view,
-          #printable-paper-view * {
-            visibility: visible;
-          }
-          #printable-paper-view {
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 100%;
-            margin: 0;
-            padding: 10mm;
-            background: white !important;
-            box-shadow: none !important;
-            border: none !important;
-          }
-          @page {
-            size: A4 portrait;
-            margin: 10mm;
-          }
-        }
-      `}</style>
-
       {/* Breadcrumb / Top Bar */}
       <div className="flex items-center justify-between no-print">
         <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
-          <Link href="/teacher" className="hover:text-slate-800 transition-colors">
+          <Link
+            href="/teacher"
+            className="hover:text-slate-800 transition-colors"
+          >
             ড্যাশবোর্ড
           </Link>
           <span>/</span>
@@ -481,14 +475,20 @@ export default function NewQuestionPage() {
                 onChange={(e) => handleClassChange(e.target.value)}
                 required
                 className={`w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm bg-white appearance-none pr-10 focus:outline-hidden focus:border-emerald-600 focus:ring-1 focus:ring-emerald-500 font-bangla cursor-pointer ${
-                  selectedClassGrade ? "font-bold text-slate-800" : "font-medium text-slate-400"
+                  selectedClassGrade
+                    ? "font-bold text-slate-800"
+                    : "font-medium text-slate-400"
                 }`}
               >
                 <option value="" disabled>
                   শ্রেণি নির্বাচন করুন *
                 </option>
                 {NCTB_CLASSES.map((c) => (
-                  <option key={c.id} value={c.grade} className="text-slate-800 font-bold">
+                  <option
+                    key={c.id}
+                    value={c.grade}
+                    className="text-slate-800 font-bold"
+                  >
                     {c.label}
                   </option>
                 ))}
@@ -505,14 +505,21 @@ export default function NewQuestionPage() {
             >
               <div className="flex items-center gap-2 truncate">
                 {selectedSubject && (
-                  <SubjectIconBadge subjectName={selectedSubject.name} size="sm" />
+                  <SubjectIconBadge
+                    subjectName={selectedSubject.name}
+                    size="sm"
+                  />
                 )}
                 <span
                   className={`font-semibold truncate ${
-                    selectedSubject ? "text-slate-900 font-bold" : "text-slate-400"
+                    selectedSubject
+                      ? "text-slate-900 font-bold"
+                      : "text-slate-400"
                   }`}
                 >
-                  {selectedSubject ? selectedSubject.name : "বিষয় নির্বাচন করুন"}
+                  {selectedSubject
+                    ? selectedSubject.name
+                    : "বিষয় নির্বাচন করুন"}
                 </span>
               </div>
               <span className="text-xs text-blue-600 font-medium shrink-0 group-hover:underline">
@@ -527,7 +534,9 @@ export default function NewQuestionPage() {
             >
               <span
                 className={`font-semibold truncate ${
-                  selectedChapter ? "text-slate-900 font-bold" : "text-slate-400"
+                  selectedChapter
+                    ? "text-slate-900 font-bold"
+                    : "text-slate-400"
                 }`}
               >
                 {selectedChapter ? selectedChapter : "অধ্যায় নির্বাচন করুন"}
@@ -585,19 +594,6 @@ export default function NewQuestionPage() {
               </p>
             )}
 
-            {/* Subscription Alert Card */}
-            <div className="bg-[#fef9c3] border border-amber-200/80 rounded-xl p-3 flex items-center justify-between gap-3 text-xs font-bangla">
-              <span className="font-semibold text-amber-900 leading-tight">
-                সম্পূর্ণ ডেটাবেজ ও আনলিমিটেড প্রশ্ন এক্সেস করুন
-              </span>
-              <Link
-                href="/teacher/subscription"
-                className="shrink-0 bg-[#10b981] hover:bg-[#059669] text-white px-3.5 py-1.5 rounded-lg font-bold text-xs shadow-2xs transition-colors"
-              >
-                Subscribe
-              </Link>
-            </div>
-
             {/* Submit Button */}
             <button
               type="submit"
@@ -647,7 +643,8 @@ export default function NewQuestionPage() {
               </div>
 
               <span className="font-bold text-xs sm:text-sm text-slate-700 tracking-wide font-bangla">
-                বিষয় সিলেক্ট করুন {currentClassObj ? `(${currentClassObj.shortName})` : ""}
+                বিষয় সিলেক্ট করুন{" "}
+                {currentClassObj ? `(${currentClassObj.shortName})` : ""}
               </span>
             </div>
 

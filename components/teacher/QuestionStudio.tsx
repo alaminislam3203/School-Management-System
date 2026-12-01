@@ -1435,27 +1435,26 @@ export default function QuestionStudio({
                 /* ─── STANDARD EXAM HEADER ─── */
                 <div
                   className={`text-center relative ${
-                    showQrCode ? "min-h-[78px] px-20" : ""
+                    showQrCode ? "min-h-[86px] px-20" : ""
                   }`}
                 >
-                  {/* Top-Left: Dynamic PDF Auto-Download QR Code */}
+                  {/* Top-Left: Dynamic PDF Auto-Download QR Code (SCAN ME Frame) */}
                   {showQrCode && (
                     <div
                       data-qr-header-box="true"
-                      className="absolute top-0 left-0 bg-white border border-slate-300 rounded-md p-1 shadow-2xs flex flex-col items-center shrink-0"
+                      className="absolute top-0 left-0 flex flex-col items-center shrink-0"
                     >
                       <DynamicQRCode
                         value={qrPdfUrl}
-                        size={56}
-                        fgColor="#0f172a"
+                        size={54}
+                        fgColor="#000000"
                         bgColor="#ffffff"
                         includeMargin={true}
                         clickableDownload={false}
+                        scanMeFrame={true}
+                        scanMeLabel="SCAN ME"
                         title={`PDF অটো ডাউনলোড QR: ${qrPdfUrl}`}
                       />
-                      <span className="text-[8px] font-bold text-slate-700 mt-0.5 tracking-tight font-sans leading-none">
-                        SCAN ME
-                      </span>
                     </div>
                   )}
 

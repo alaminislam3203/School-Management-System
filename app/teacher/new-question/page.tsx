@@ -636,29 +636,54 @@ export default function NewQuestionPage() {
               </div>
             </div>
 
-            {/* Selector 3: বিষয় with Expand Modal Trigger */}
+            {/* Selector 3: বিষয় (এক বা একাধিক বিষয় সিলেক্ট করা যাবে) */}
             <div
               onClick={handleOpenSubjectModal}
-              className="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm bg-white cursor-pointer hover:border-slate-400 flex items-center justify-between transition-colors group font-bangla"
+              className="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm bg-white cursor-pointer hover:border-slate-400 flex items-center justify-between gap-2 transition-colors group font-bangla"
             >
-              <div className="flex items-center gap-2 truncate">
-                {selectedSubject && (
-                  <SubjectIconBadge
-                    subjectName={selectedSubject.name}
-                    size="sm"
-                  />
+              <div className="flex items-center gap-2 min-w-0 flex-1 flex-wrap">
+                {selectedSubjects.length === 0 ? (
+                  <span className="font-semibold text-slate-400">
+                    বিষয় নির্বাচন করুন (১ বা একাধিক)
+                  </span>
+                ) : selectedSubjects.length === 1 ? (
+                  <>
+                    <SubjectIconBadge
+                      subjectName={primarySubject!.name}
+                      size="sm"
+                    />
+                    <span className="font-bold text-slate-900 truncate">
+                      {primarySubject!.name}
+                    </span>
+                  </>
+                ) : (
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold shrink-0">
+                      {toBnNum(selectedSubjects.length)}টি বিষয়
+                    </span>
+                    {selectedSubjects.map((sub) => (
+                      <span
+                        key={sub.name}
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 text-xs font-semibold border border-slate-200"
+                      >
+                        <span>{sub.name}</span>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSelectedSubjects((prev) =>
+                              prev.filter((item) => item.name !== sub.name),
+                            );
+                          }}
+                          className="text-slate-400 hover:text-rose-600 cursor-pointer"
+                          title="সরান"
+                        >
+                          <FaXmark className="w-2.5 h-2.5" />
+                        </button>
+                      </span>
+                    ))}
+                  </div>
                 )}
-                <span
-                  className={`font-semibold truncate ${
-                    selectedSubject
-                      ? "text-slate-900 font-bold"
-                      : "text-slate-400"
-                  }`}
-                >
-                  {selectedSubject
-                    ? selectedSubject.name
-                    : "বিষয় নির্বাচন করুন"}
-                </span>
               </div>
               <span className="text-xs text-blue-600 font-medium shrink-0 group-hover:underline">
                 পরিবর্তন
@@ -668,16 +693,20 @@ export default function NewQuestionPage() {
             {/* Selector 4: অধ্যায় with Expand Modal Trigger */}
             <div
               onClick={handleOpenChapterModal}
-              className="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm bg-white cursor-pointer hover:border-slate-400 flex items-center justify-between transition-colors group font-bangla"
+              className="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm bg-white cursor-pointer hover:border-slate-400 flex items-center justify-between gap-2 transition-colors group font-bangla"
             >
               <span
                 className={`font-semibold truncate ${
-                  selectedChapter
+                  selectedChapters.length > 0
                     ? "text-slate-900 font-bold"
                     : "text-slate-400"
                 }`}
               >
-                {selectedChapter ? selectedChapter : "অধ্যায় নির্বাচন করুন"}
+                {selectedChapters.length === 0
+                  ? "অধ্যায় নির্বাচন করুন"
+                  : selectedChapters.length === 1
+                    ? selectedChapters[0]
+                    : `${toBnNum(selectedChapters.length)}টি অধ্যায় নির্বাচিত`}
               </span>
               <span className="text-xs text-blue-600 font-medium shrink-0 group-hover:underline">
                 পরিবর্তন
@@ -755,10 +784,10 @@ export default function NewQuestionPage() {
         ───────────────────────────────────────────────────────────── */
         <QuestionStudio
           paperId={generatedPaperId}
-          initialSubject={selectedSubject?.name || "বাংলা ১ম পত্র"}
+          initialSubject={combinedSubjectLabel || "বাংলা ১ম পত্র"}
           initialClass={currentClassObj?.label || ""}
           initialClassGrade={selectedClassGrade || 10}
-          initialChapter={selectedChapter}
+          initialChapter={combinedChapterLabel}
           initialExamName={programName || "মডেল টেস্ট পরীক্ষা"}
           initialInstitution={institution?.institutionName || ""}
           initialQuestionCount={totalMarks || 30}
@@ -784,7 +813,43 @@ export default function NewQuestionPage() {
               <span className="font-bold text-xs sm:text-sm text-slate-700 tracking-wide font-bangla">
                 বিষয় সিলেক্ট করুন{" "}
                 {currentClassObj ? `(${currentClassObj.shortName})` : ""}
+                {tempSubjectNames.length > 0 && (
+                  <span className="ml-1.5 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold">
+                    {toBnNum(tempSubjectNames.length)}টি
+                  </span>
+                )}
               </span>
+
+              <div className="flex items-center gap-2 text-[11px] font-bangla">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setTempSubjectNames(
+                      Array.from(
+                        new Set([
+                          ...tempSubjectNames,
+                          ...filteredSubjects.map((s) => s.name),
+                        ]),
+                      ),
+                    )
+                  }
+                  className="text-emerald-700 hover:underline font-bold cursor-pointer"
+                >
+                  সব সিলেক্ট
+                </button>
+                {tempSubjectNames.length > 0 && (
+                  <>
+                    <span className="text-slate-300">|</span>
+                    <button
+                      type="button"
+                      onClick={() => setTempSubjectNames([])}
+                      className="text-rose-600 hover:underline font-bold cursor-pointer"
+                    >
+                      মুছুন
+                    </button>
+                  </>
+                )}
+              </div>
             </div>
 
             {/* Search Input & Group Filter Tabs (for SSC & HSC like /quiz) */}
@@ -839,11 +904,11 @@ export default function NewQuestionPage() {
                 </div>
               ) : (
                 filteredSubjects.map((sub) => {
-                  const isSelected = tempSubjectName === sub.name;
+                  const isSelected = tempSubjectNames.includes(sub.name);
                   return (
                     <div
                       key={`${sub.name}-${sub.code || ""}`}
-                      onClick={() => setTempSubjectName(sub.name)}
+                      onClick={() => toggleTempSubject(sub.name)}
                       className={`p-2.5 sm:p-3 rounded-xl border cursor-pointer transition-all flex items-center justify-between ${
                         isSelected
                           ? "border-emerald-500 bg-emerald-50/50 shadow-2xs"
@@ -873,7 +938,7 @@ export default function NewQuestionPage() {
                       </div>
 
                       <div
-                        className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${
+                        className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
                           isSelected
                             ? "border-emerald-500 bg-emerald-500 text-white"
                             : "border-slate-300 bg-white"
@@ -911,19 +976,19 @@ export default function NewQuestionPage() {
       {/* ─────────────────────────────────────────────────────────────
           MODAL 2: অধ্যায় সিলেক্ট করুন (NCTB Chapter Selector)
       ───────────────────────────────────────────────────────────── */}
-      {isChapterModalOpen && selectedSubject && (
+      {isChapterModalOpen && selectedSubjects.length > 0 && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
           <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200 animate-scaleUp flex flex-col max-h-[85vh]">
             {/* Top Mac-style Window Header */}
-            <div className="bg-[#f3f4f6] px-4 py-3 border-b border-slate-200 flex items-center justify-between select-none">
-              <div className="flex items-center gap-1.5">
+            <div className="bg-[#f3f4f6] px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-2 select-none">
+              <div className="flex items-center gap-1.5 shrink-0">
                 <span className="w-3 h-3 rounded-full bg-[#ff5f56] inline-block shadow-2xs" />
                 <span className="w-3 h-3 rounded-full bg-[#ffbd2e] inline-block shadow-2xs" />
                 <span className="w-3 h-3 rounded-full bg-[#27c93f] inline-block shadow-2xs" />
               </div>
 
-              <span className="font-bold text-xs sm:text-sm text-slate-700 tracking-wide font-bangla">
-                অধ্যায় সিলেক্ট করুন ({selectedSubject.name})
+              <span className="font-bold text-xs sm:text-sm text-slate-700 tracking-wide font-bangla truncate">
+                অধ্যায় সিলেক্ট করুন ({combinedSubjectLabel})
               </span>
             </div>
 
@@ -936,11 +1001,11 @@ export default function NewQuestionPage() {
                 </div>
               ) : (
                 availableChapters.map((ch, idx) => {
-                  const isSelected = tempChapter === ch;
+                  const isSelected = tempChapters.includes(ch);
                   return (
                     <div
                       key={idx}
-                      onClick={() => setTempChapter(ch)}
+                      onClick={() => toggleTempChapter(ch)}
                       className={`p-2.5 sm:p-3 rounded-xl border cursor-pointer transition-all flex items-center justify-between font-bangla ${
                         isSelected
                           ? "border-emerald-500 bg-emerald-50/50 shadow-2xs"
@@ -957,7 +1022,7 @@ export default function NewQuestionPage() {
                       </div>
 
                       <div
-                        className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${
+                        className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
                           isSelected
                             ? "border-emerald-500 bg-emerald-500 text-white"
                             : "border-slate-300 bg-white"

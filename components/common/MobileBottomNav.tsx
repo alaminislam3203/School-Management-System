@@ -415,17 +415,18 @@ export default function MobileBottomNav() {
                 <div className="flex items-center gap-3.5">
                   {/* Avatar */}
                   <div className="w-14 h-14 rounded-2xl overflow-hidden ring-2 ring-white/30 bg-slate-900 flex items-center justify-center shrink-0 shadow-md">
-                    {session?.user?.image ? (
+                    {userAvatar && !imgError ? (
                       <img
-                        src={session.user.image}
+                        src={userAvatar}
                         alt={session?.user?.name || "User"}
+                        onError={() => setImgError(true)}
                         className="w-full h-full object-cover"
                       />
                     ) : (
                       <span className="text-2xl font-black text-white">
                         {session?.user?.name
                           ? session.user.name.charAt(0)
-                          : "S"}
+                          : "U"}
                       </span>
                     )}
                   </div>
@@ -439,7 +440,9 @@ export default function MobileBottomNav() {
                       <span className="bg-[#0d6efd] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shrink-0">
                         {session?.user?.role === "ADMIN"
                           ? "অ্যাডমিন"
-                          : "শিক্ষার্থী"}
+                          : session?.user?.role === "TEACHER"
+                            ? "শিক্ষক"
+                            : "শিক্ষার্থী"}
                       </span>
                     </div>
                     <p className="text-[11px] text-blue-200 truncate">
@@ -479,6 +482,17 @@ export default function MobileBottomNav() {
                     >
                       <FaUserShield className="w-3.5 h-3.5" />
                       <span>অ্যাডমিন</span>
+                    </Link>
+                  )}
+
+                  {session?.user?.role === "TEACHER" && (
+                    <Link
+                      href="/teacher"
+                      onClick={() => setIsMenuOpen(false)}
+                      className="py-2 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-xs font-bold text-white shadow-xs flex items-center gap-1.5 transition active:scale-98"
+                    >
+                      <FaChalkboardUser className="w-3.5 h-3.5" />
+                      <span>শিক্ষক প্যানেল</span>
                     </Link>
                   )}
                 </div>
@@ -627,26 +641,49 @@ export default function MobileBottomNav() {
                   <span>অ্যাকাউন্ট ও প্রোফাইল</span>
                 </div>
 
-                <Link
-                  href="/profile"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition group"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-xl bg-blue-50 text-brand-700 flex items-center justify-center shrink-0">
-                      <FaUser className="w-4 h-4" />
+                {session?.user?.role === "TEACHER" ? (
+                  <Link
+                    href="/teacher/new-question"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition group"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                        <FaPlus className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-bold text-slate-800 group-hover:text-[#C8102E] transition">
+                          ১ ক্লিকে প্রশ্ন তৈরী (শিক্ষক)
+                        </p>
+                        <p className="text-[10px] text-slate-400">
+                          প্রশ্নপত্র ও OMR স্টুডিওতে যান
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-xs font-bold text-slate-800 group-hover:text-[#C8102E] transition">
-                        আমার শিক্ষার্থী প্রোফাইল
-                      </p>
-                      <p className="text-[10px] text-slate-400">
-                        ব্যক্তিগত ও একাডেমিক পরিচিতি
-                      </p>
+                    <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
+                  </Link>
+                ) : (
+                  <Link
+                    href="/profile"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition group"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-xl bg-blue-50 text-brand-700 flex items-center justify-center shrink-0">
+                        <FaUser className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-bold text-slate-800 group-hover:text-[#C8102E] transition">
+                          আমার শিক্ষার্থী প্রোফাইল
+                        </p>
+                        <p className="text-[10px] text-slate-400">
+                          ব্যক্তিগত ও একাডেমিক পরিচিতি
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                  <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
-                </Link>
+                    <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
+                  </Link>
+                )}
 
                 <Link
                   href="/account"

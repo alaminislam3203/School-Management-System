@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import Link from "next/link";
 import {
   FaLock,
@@ -25,10 +25,83 @@ import SubjectIconBadge from "@/components/quiz/SubjectIconBadge";
 import {
   NCTB_CLASSES,
   NCTB_SUBJECT_DATABASE,
-  NCTBClass,
-  NCTBSubject,
-  getSubjectsForGrade,
 } from "@/lib/nctbSubjects";
+import {
+  AcademicGroup,
+  QuizSubjectItem,
+  getSubjectsForClassAndGroup,
+} from "@/lib/defaultQuizData";
+
+type GroupFilterOption = "all" | AcademicGroup;
+
+const GROUP_LABELS: Record<GroupFilterOption, string> = {
+  all: "সকল বিভাগ",
+  compulsory: "আবশ্যিক",
+  science: "বিজ্ঞান",
+  humanities: "মানবিক",
+  commerce: "ব্যবসায় শিক্ষা",
+};
+
+function getQuizSubjectsOrdered(
+  grade: number,
+  group: GroupFilterOption = "all"
+): QuizSubjectItem[] {
+  const list = getSubjectsForClassAndGroup(grade, group);
+  if (group === "all" && (grade === 9 || grade === 10)) {
+    const order: Record<string, number> = {
+      compulsory: 0,
+      science: 1,
+      humanities: 2,
+      commerce: 3,
+    };
+    return [...list].sort(
+      (a, b) => (order[a.group || ""] ?? 4) - (order[b.group || ""] ?? 4)
+    );
+  }
+  return list;
+}
+
+function getFallbackChaptersForSubject(
+  grade: number,
+  subject: QuizSubjectItem
+): string[] {
+  const normalizedTarget = subject.name.split("(")[0].trim().toLowerCase();
+
+  // Try exact grade + code or name match in NCTB_SUBJECT_DATABASE
+  const matched = NCTB_SUBJECT_DATABASE.find((item) => {
+    const gradeMatch =
+      item.classGrades.includes(grade) ||
+      (grade === 9 && item.classGrades.includes(10)) ||
+      (grade === 11 && item.classGrades.includes(12));
+    if (!gradeMatch) return false;
+
+    const itemBase = item.name.split("(")[0].trim().toLowerCase();
+    if (itemBase === normalizedTarget) return true;
+    if (item.name.toLowerCase() === subject.name.toLowerCase()) return true;
+    if (subject.code && item.code && item.code === subject.code) return true;
+    if (
+      normalizedTarget.includes("ict") &&
+      item.name.toLowerCase().includes("ict")
+    ) {
+      return true;
+    }
+    return false;
+  });
+
+  if (matched && matched.chapters.length > 0) {
+    return matched.chapters;
+  }
+
+  return [
+    "সকল অধ্যায় (পূর্ণাঙ্গ সিলেবাস)",
+    "১ম অধ্যায়",
+    "২য় অধ্যায়",
+    "৩য় অধ্যায়",
+    "৪র্থ অধ্যায়",
+    "৫ম অধ্যায়",
+    "৬ষ্ঠ অধ্যায়",
+  ];
+}
 
 const QUESTION_TYPES = [
   { id: "MCQ", label: "বহুনির্বাচনী" },

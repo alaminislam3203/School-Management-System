@@ -147,6 +147,7 @@ export default function NewQuestionPage() {
 
   // Generated Paper View & Loaded Questions
   const [loadedQuestions, setLoadedQuestions] = useState<QuestionItem[]>([]);
+  const [generatedPaperId, setGeneratedPaperId] = useState<string>("");
   const [isLoadingQuestions, setIsLoadingQuestions] = useState<boolean>(false);
   const [isGenerated, setIsGenerated] = useState<boolean>(false);
   const printRef = useRef<HTMLDivElement>(null);

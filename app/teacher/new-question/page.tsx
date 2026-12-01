@@ -120,10 +120,15 @@ function toBnNum(num: number | string): string {
 export default function NewQuestionPage() {
   const [institution, setInstitution] = useState<TeacherInstitution | null>(null);
 
-  // Form State - Dynamic NCTB Curriculum
+  // Form State - Dynamic /quiz Subject-Wise Curriculum
   const [programName, setProgramName] = useState<string>("");
   const [selectedClassGrade, setSelectedClassGrade] = useState<number>(12); // Default: HSC / 11-12
-  const [selectedSubject, setSelectedSubject] = useState<NCTBSubject | null>(null);
+  const [selectedGroupFilter, setSelectedGroupFilter] =
+    useState<GroupFilterOption>("all");
+  const [selectedSubject, setSelectedSubject] =
+    useState<QuizSubjectItem | null>(null);
+  const [availableChapters, setAvailableChapters] = useState<string[]>([]);
+  const [isLoadingChapters, setIsLoadingChapters] = useState<boolean>(false);
   const [selectedChapter, setSelectedChapter] = useState<string>("");
   const [selectedType, setSelectedType] = useState<string>("MCQ");
   const [totalMarks, setTotalMarks] = useState<number>(30);
@@ -134,7 +139,7 @@ export default function NewQuestionPage() {
   const [isSubjectModalOpen, setIsSubjectModalOpen] = useState<boolean>(false);
   const [isChapterModalOpen, setIsChapterModalOpen] = useState<boolean>(false);
   const [subjectSearch, setSubjectSearch] = useState<string>("");
-  const [tempSubjectId, setTempSubjectId] = useState<string>("");
+  const [tempSubjectName, setTempSubjectName] = useState<string>("");
   const [tempChapter, setTempChapter] = useState<string>("");
 
   // Generated Paper View & Loaded Questions
@@ -143,17 +148,83 @@ export default function NewQuestionPage() {
   const [isGenerated, setIsGenerated] = useState<boolean>(false);
   const printRef = useRef<HTMLDivElement>(null);
 
-  // Initialize Available Subjects for selected class
+  // All subjects for the currently selected class (exact same list as /quiz)
+  const allClassSubjects = useMemo(
+    () => getQuizSubjectsOrdered(selectedClassGrade, "all"),
+    [selectedClassGrade]
+  );
+
+  // Subjects filtered by selected group inside modal (for SSC & HSC)
+  const hasGroupFilter = selectedClassGrade >= 9;
+  const availableSubjects = useMemo(
+    () =>
+      hasGroupFilter
+        ? getQuizSubjectsOrdered(selectedClassGrade, selectedGroupFilter)
+        : allClassSubjects,
+    [selectedClassGrade, selectedGroupFilter, hasGroupFilter, allClassSubjects]
+  );
+
+  // Initialize Selected Subject whenever class changes
   useEffect(() => {
-    const subs = getSubjectsForGrade(selectedClassGrade);
-    if (subs.length > 0) {
-      setSelectedSubject(subs[0]);
-      setSelectedChapter(subs[0].chapters[0] || "");
+    setSelectedGroupFilter("all");
+    if (allClassSubjects.length > 0) {
+      setSelectedSubject(allClassSubjects[0]);
     } else {
       setSelectedSubject(null);
+      setAvailableChapters([]);
       setSelectedChapter("");
     }
-  }, [selectedClassGrade]);
+  }, [selectedClassGrade, allClassSubjects]);
+
+  // Dynamically load chapters for the selected class & subject (/quiz chapter-tests API + NCTB fallback)
+  useEffect(() => {
+    if (!selectedSubject) {
+      setAvailableChapters([]);
+      setSelectedChapter("");
+      return;
+    }
+
+    let cancelled = false;
+    const fallbackChapters = getFallbackChaptersForSubject(
+      selectedClassGrade,
+      selectedSubject
+    );
+    setAvailableChapters(fallbackChapters);
+    setSelectedChapter(fallbackChapters[0] || "");
+    setIsLoadingChapters(true);
+
+    fetch(
+      `/api/quiz/chapter-tests?action=chapters&subject=${encodeURIComponent(
+        selectedSubject.name
+      )}&classGrade=${selectedClassGrade}`,
+      { cache: "no-store" }
+    )
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled) return;
+        if (
+          data?.success &&
+          Array.isArray(data.chapters) &&
+          data.chapters.length > 0
+        ) {
+          const liveChapterNames: string[] = data.chapters
+            .map((c: any) => c.name || c.title)
+            .filter(Boolean);
+          if (liveChapterNames.length > 0) {
+            setAvailableChapters(liveChapterNames);
+            setSelectedChapter(liveChapterNames[0]);
+          }
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setIsLoadingChapters(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedClassGrade, selectedSubject]);
 
   // Load teacher's institution profile
   useEffect(() => {
@@ -172,30 +243,21 @@ export default function NewQuestionPage() {
   // Class Change Handler
   const handleClassChange = (grade: number) => {
     setSelectedClassGrade(grade);
-    const subs = getSubjectsForGrade(grade);
-    if (subs.length > 0) {
-      setSelectedSubject(subs[0]);
-      setSelectedChapter(subs[0].chapters[0] || "");
-    } else {
-      setSelectedSubject(null);
-      setSelectedChapter("");
-    }
+    setSelectedGroupFilter("all");
   };
 
   // Open Subject Modal
   const handleOpenSubjectModal = () => {
-    setTempSubjectId(selectedSubject ? selectedSubject.id : "");
+    setTempSubjectName(selectedSubject ? selectedSubject.name : "");
     setSubjectSearch("");
     setIsSubjectModalOpen(true);
   };
 
   // Confirm Subject
   const handleConfirmSubject = () => {
-    const available = getSubjectsForGrade(selectedClassGrade);
-    const found = available.find((s) => s.id === tempSubjectId);
+    const found = allClassSubjects.find((s) => s.name === tempSubjectName);
     if (found) {
       setSelectedSubject(found);
-      setSelectedChapter(found.chapters[0] || "");
       toast.success(`${found.name} নির্বাচিত হয়েছে`);
     }
     setIsSubjectModalOpen(false);
@@ -208,7 +270,7 @@ export default function NewQuestionPage() {
       setIsSubjectModalOpen(true);
       return;
     }
-    setTempChapter(selectedChapter || selectedSubject.chapters[0] || "");
+    setTempChapter(selectedChapter || availableChapters[0] || "");
     setIsChapterModalOpen(true);
   };
 
@@ -248,14 +310,37 @@ export default function NewQuestionPage() {
     toast.loading("ডেটাবেজ থেকে আসল MCQ লোড হচ্ছে...", { id: "load-mcq" });
 
     try {
+      const isAllChapters = selectedChapter.includes("সকল অধ্যায়");
+      const chapterParam = isAllChapters
+        ? ""
+        : `&chapter=${encodeURIComponent(selectedChapter)}`;
+
+      let fetchedList: any[] = [];
+
       const res = await fetch(
         `/api/teacher/questions?classGrade=${selectedClassGrade}&subject=${encodeURIComponent(
           selectedSubject.name
-        )}&chapter=${encodeURIComponent(selectedChapter)}&limit=${totalMarks || 30}`
+        )}${chapterParam}&limit=${totalMarks || 30}`
       );
       const data = await res.json();
       if (data.success && Array.isArray(data.questions) && data.questions.length > 0) {
-        const mapped: QuestionItem[] = data.questions.map((q: any, i: number) => ({
+        fetchedList = data.questions;
+      } else {
+        // Fallback: fetch directly from /api/quiz/questions (same source as /quiz)
+        const quizRes = await fetch(
+          `/api/quiz/questions?classGrade=${selectedClassGrade}&subject=${encodeURIComponent(
+            selectedSubject.name
+          )}&category=subject`,
+          { cache: "no-store" }
+        );
+        const quizData = await quizRes.json();
+        if (Array.isArray(quizData?.questions) && quizData.questions.length > 0) {
+          fetchedList = quizData.questions.slice(0, totalMarks || 30);
+        }
+      }
+
+      if (fetchedList.length > 0) {
+        const mapped: QuestionItem[] = fetchedList.map((q: any, i: number) => ({
           id: i + 1,
           q: q.q,
           opts: q.options && q.options.length === 4 ? q.options : ["ক", "খ", "গ", "ঘ"],
@@ -279,14 +364,13 @@ export default function NewQuestionPage() {
     }
   };
 
-  // Available subjects for currently selected class grade
-  const availableSubjects = getSubjectsForGrade(selectedClassGrade);
-
   // Filtered subjects for modal search
   const filteredSubjects = availableSubjects.filter(
     (s) =>
       s.name.toLowerCase().includes(subjectSearch.toLowerCase()) ||
-      (s.code && s.code.includes(subjectSearch))
+      (s.code &&
+        (s.code.includes(subjectSearch) ||
+          toBnNum(s.code).includes(subjectSearch)))
   );
 
   const currentClassObj =
@@ -534,8 +618,8 @@ export default function NewQuestionPage() {
               </span>
             </div>
 
-            {/* Search Input */}
-            <div className="p-3 border-b border-slate-100 bg-white">
+            {/* Search Input & Group Filter Tabs (for SSC & HSC like /quiz) */}
+            <div className="p-3 border-b border-slate-100 bg-white space-y-2.5">
               <div className="relative">
                 <input
                   type="text"
@@ -546,6 +630,36 @@ export default function NewQuestionPage() {
                 />
                 <FaMagnifyingGlass className="w-3 h-3 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               </div>
+
+              {hasGroupFilter && (
+                <div className="flex flex-wrap items-center gap-1.5 font-bangla">
+                  {(
+                    [
+                      "all",
+                      "compulsory",
+                      "science",
+                      "humanities",
+                      "commerce",
+                    ] as GroupFilterOption[]
+                  ).map((grp) => {
+                    const active = selectedGroupFilter === grp;
+                    return (
+                      <button
+                        key={grp}
+                        type="button"
+                        onClick={() => setSelectedGroupFilter(grp)}
+                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all cursor-pointer ${
+                          active
+                            ? "bg-emerald-600 text-white border-emerald-600 shadow-2xs"
+                            : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
+                        }`}
+                      >
+                        {GROUP_LABELS[grp]}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             {/* Subjects List */}
@@ -556,26 +670,36 @@ export default function NewQuestionPage() {
                 </div>
               ) : (
                 filteredSubjects.map((sub) => {
-                  const isSelected = tempSubjectId === sub.id;
+                  const isSelected = tempSubjectName === sub.name;
                   return (
                     <div
-                      key={sub.id}
-                      onClick={() => setTempSubjectId(sub.id)}
+                      key={`${sub.name}-${sub.code || ""}`}
+                      onClick={() => setTempSubjectName(sub.name)}
                       className={`p-2.5 sm:p-3 rounded-xl border cursor-pointer transition-all flex items-center justify-between ${
                         isSelected
                           ? "border-emerald-500 bg-emerald-50/50 shadow-2xs"
                           : "border-slate-200 hover:border-slate-300 bg-white"
                       }`}
                     >
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-3 min-w-0">
                         <SubjectIconBadge subjectName={sub.name} size="md" />
-                        <div>
-                          <h4 className="text-xs sm:text-sm font-bold text-slate-900 font-bangla">
+                        <div className="min-w-0">
+                          <h4 className="text-xs sm:text-sm font-bold text-slate-900 font-bangla truncate">
                             {sub.name}
                           </h4>
-                          <p className="text-[11px] text-slate-500 font-bangla mt-0.5">
-                            {toBnNum(sub.chapters.length)}টি অধ্যায় {sub.code ? `• বিষয় কোড: ${toBnNum(sub.code)}` : ""}
-                          </p>
+                          <div className="flex items-center gap-1.5 text-[11px] text-slate-500 font-bangla mt-0.5 flex-wrap">
+                            {sub.code && (
+                              <span>বিষয় কোড: {toBnNum(sub.code)}</span>
+                            )}
+                            {sub.group && (
+                              <>
+                                {sub.code && <span>•</span>}
+                                <span className="px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 text-[10px] font-semibold">
+                                  {GROUP_LABELS[sub.group]}
+                                </span>
+                              </>
+                            )}
+                          </div>
                         </div>
                       </div>
 
@@ -636,39 +760,46 @@ export default function NewQuestionPage() {
 
             {/* Chapters List */}
             <div className="p-3 sm:p-4 overflow-y-auto space-y-1.5 flex-1">
-              {selectedSubject.chapters.map((ch, idx) => {
-                const isSelected = tempChapter === ch;
-                return (
-                  <div
-                    key={idx}
-                    onClick={() => setTempChapter(ch)}
-                    className={`p-2.5 sm:p-3 rounded-xl border cursor-pointer transition-all flex items-center justify-between font-bangla ${
-                      isSelected
-                        ? "border-emerald-500 bg-emerald-50/50 shadow-2xs"
-                        : "border-slate-200 hover:border-slate-300 bg-white"
-                    }`}
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <span className="w-6 h-6 rounded-md bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">
-                        {toBnNum(idx + 1)}
-                      </span>
-                      <span className="text-xs sm:text-sm font-semibold text-slate-800">
-                        {ch}
-                      </span>
-                    </div>
-
+              {isLoadingChapters && availableChapters.length === 0 ? (
+                <div className="py-8 flex items-center justify-center gap-2 text-xs text-slate-500 font-bangla">
+                  <FaSpinner className="w-3.5 h-3.5 animate-spin text-emerald-600" />
+                  <span>অধ্যায় লোড হচ্ছে...</span>
+                </div>
+              ) : (
+                availableChapters.map((ch, idx) => {
+                  const isSelected = tempChapter === ch;
+                  return (
                     <div
-                      className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${
+                      key={idx}
+                      onClick={() => setTempChapter(ch)}
+                      className={`p-2.5 sm:p-3 rounded-xl border cursor-pointer transition-all flex items-center justify-between font-bangla ${
                         isSelected
-                          ? "border-emerald-500 bg-emerald-500 text-white"
-                          : "border-slate-300 bg-white"
+                          ? "border-emerald-500 bg-emerald-50/50 shadow-2xs"
+                          : "border-slate-200 hover:border-slate-300 bg-white"
                       }`}
                     >
-                      {isSelected && <FaCheck className="w-3 h-3" />}
+                      <div className="flex items-center gap-2.5">
+                        <span className="w-6 h-6 rounded-md bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">
+                          {toBnNum(idx + 1)}
+                        </span>
+                        <span className="text-xs sm:text-sm font-semibold text-slate-800">
+                          {ch}
+                        </span>
+                      </div>
+
+                      <div
+                        className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${
+                          isSelected
+                            ? "border-emerald-500 bg-emerald-500 text-white"
+                            : "border-slate-300 bg-white"
+                        }`}
+                      >
+                        {isSelected && <FaCheck className="w-3 h-3" />}
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })
+              )}
             </div>
 
             {/* Modal Actions */}

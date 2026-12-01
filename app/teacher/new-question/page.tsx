@@ -128,11 +128,12 @@ export default function NewQuestionPage() {
   );
   const [selectedGroupFilter, setSelectedGroupFilter] =
     useState<GroupFilterOption>("all");
-  const [selectedSubject, setSelectedSubject] =
-    useState<QuizSubjectItem | null>(null);
+  const [selectedSubjects, setSelectedSubjects] = useState<QuizSubjectItem[]>(
+    [],
+  );
   const [availableChapters, setAvailableChapters] = useState<string[]>([]);
   const [isLoadingChapters, setIsLoadingChapters] = useState<boolean>(false);
-  const [selectedChapter, setSelectedChapter] = useState<string>("");
+  const [selectedChapters, setSelectedChapters] = useState<string[]>([]);
   const [selectedType, setSelectedType] = useState<string>("MCQ");
   const [totalMarks, setTotalMarks] = useState<number>(30);
   const [timeMinutes, setTimeMinutes] = useState<number>(30);
@@ -142,8 +143,12 @@ export default function NewQuestionPage() {
   const [isSubjectModalOpen, setIsSubjectModalOpen] = useState<boolean>(false);
   const [isChapterModalOpen, setIsChapterModalOpen] = useState<boolean>(false);
   const [subjectSearch, setSubjectSearch] = useState<string>("");
-  const [tempSubjectName, setTempSubjectName] = useState<string>("");
-  const [tempChapter, setTempChapter] = useState<string>("");
+  const [tempSubjectNames, setTempSubjectNames] = useState<string[]>([]);
+  const [tempChapters, setTempChapters] = useState<string[]>([]);
+
+  const primarySubject = selectedSubjects[0] || null;
+  const combinedSubjectLabel = selectedSubjects.map((s) => s.name).join(", ");
+  const combinedChapterLabel = selectedChapters.join(", ");
 
   // Generated Paper View & Loaded Questions
   const [loadedQuestions, setLoadedQuestions] = useState<QuestionItem[]>([]);
@@ -176,55 +181,100 @@ export default function NewQuestionPage() {
   // Reset subject & chapter whenever class changes (never auto-select a subject)
   useEffect(() => {
     setSelectedGroupFilter("all");
-    setSelectedSubject(null);
+    setSelectedSubjects([]);
     setAvailableChapters([]);
-    setSelectedChapter("");
+    setSelectedChapters([]);
   }, [selectedClassGrade]);
 
-  // Dynamically load chapters for the selected class & subject (/quiz chapter-tests API + NCTB fallback)
+  // Dynamically load chapters for the selected class & subject(s) (/quiz chapter-tests API + NCTB fallback)
   useEffect(() => {
-    if (!selectedClassGrade || !selectedSubject) {
+    if (!selectedClassGrade || selectedSubjects.length === 0) {
       setAvailableChapters([]);
-      setSelectedChapter("");
+      setSelectedChapters([]);
       return;
     }
 
     let cancelled = false;
-    const fallbackChapters = getFallbackChaptersForSubject(
-      selectedClassGrade,
-      selectedSubject,
-    );
-    setAvailableChapters(fallbackChapters);
-    setSelectedChapter(fallbackChapters[0] || "");
+    const isMulti = selectedSubjects.length > 1;
+
+    const fallbackList = isMulti
+      ? [
+          "সকল অধ্যায় (পূর্ণাঙ্গ সিলেবাস)",
+          ...selectedSubjects.flatMap((sub) =>
+            getFallbackChaptersForSubject(selectedClassGrade, sub)
+              .filter((ch) => !ch.includes("সকল অধ্যায়"))
+              .map((ch) => `${sub.name} — ${ch}`),
+          ),
+        ]
+      : getFallbackChaptersForSubject(selectedClassGrade, selectedSubjects[0]);
+
+    setAvailableChapters(fallbackList);
+    setSelectedChapters(fallbackList[0] ? [fallbackList[0]] : []);
     setIsLoadingChapters(true);
 
-    fetch(
-      `/api/quiz/chapter-tests?action=chapters&subject=${encodeURIComponent(
-        selectedSubject.name,
-      )}&classGrade=${selectedClassGrade}`,
-      { cache: "no-store" },
+    Promise.all(
+      selectedSubjects.map((sub) =>
+        fetch(
+          `/api/quiz/chapter-tests?action=chapters&subject=${encodeURIComponent(
+            sub.name,
+          )}&classGrade=${selectedClassGrade}`,
+          { cache: "no-store" },
+        )
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => ({ sub, data }))
+          .catch(() => ({ sub, data: null })),
+      ),
     )
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
+      .then((results) => {
         if (cancelled) return;
-        if (
-          data?.success &&
-          Array.isArray(data.chapters) &&
-          data.chapters.length > 0
-        ) {
-          const liveChapterNames: string[] = data.chapters
-            .map((c: any) => c.name || c.title)
-            .filter(Boolean);
-          if (liveChapterNames.length > 0) {
+
+        if (!isMulti) {
+          const only = results[0]?.data;
+          if (
+            only?.success &&
+            Array.isArray(only.chapters) &&
+            only.chapters.length > 0
+          ) {
+            const liveChapterNames: string[] = only.chapters
+              .map((c: any) => c.name || c.title)
+              .filter(Boolean);
+            if (liveChapterNames.length > 0) {
+              setAvailableChapters([
+                "সকল অধ্যায় (পূর্ণাঙ্গ সিলেবাস)",
+                ...liveChapterNames,
+              ]);
+              setSelectedChapters([liveChapterNames[0]]);
+            }
+          }
+        } else {
+          const mergedChapters: string[] = [];
+          results.forEach(({ sub, data }) => {
+            if (
+              data?.success &&
+              Array.isArray(data.chapters) &&
+              data.chapters.length > 0
+            ) {
+              data.chapters
+                .map((c: any) => c.name || c.title)
+                .filter(Boolean)
+                .forEach((ch: string) =>
+                  mergedChapters.push(`${sub.name} — ${ch}`),
+                );
+            } else {
+              getFallbackChaptersForSubject(selectedClassGrade, sub)
+                .filter((ch) => !ch.includes("সকল অধ্যায়"))
+                .forEach((ch) => mergedChapters.push(`${sub.name} — ${ch}`));
+            }
+          });
+          if (mergedChapters.length > 0) {
             setAvailableChapters([
               "সকল অধ্যায় (পূর্ণাঙ্গ সিলেবাস)",
-              ...liveChapterNames,
+              ...mergedChapters,
             ]);
-            setSelectedChapter(liveChapterNames[0]);
+            setSelectedChapters(["সকল অধ্যায় (পূর্ণাঙ্গ সিলেবাস)"]);
           }
         }
       })
-      .catch(() => {})
       .finally(() => {
         if (!cancelled) setIsLoadingChapters(false);
       });
@@ -232,7 +282,7 @@ export default function NewQuestionPage() {
     return () => {
       cancelled = true;
     };
-  }, [selectedClassGrade, selectedSubject]);
+  }, [selectedClassGrade, selectedSubjects]);
 
   // Load teacher's institution profile
   useEffect(() => {
@@ -257,47 +307,92 @@ export default function NewQuestionPage() {
     setSelectedGroupFilter("all");
   };
 
-  // Open Subject Modal
+  // Open Subject Modal (supports multiple subject selection)
   const handleOpenSubjectModal = () => {
     if (!selectedClassGrade) {
       toast.error("অনুগ্রহ করে আগে শ্রেণি নির্বাচন করুন");
       return;
     }
-    setTempSubjectName(selectedSubject ? selectedSubject.name : "");
+    setTempSubjectNames(selectedSubjects.map((s) => s.name));
     setSubjectSearch("");
     setIsSubjectModalOpen(true);
   };
 
-  // Confirm Subject
+  const toggleTempSubject = (subName: string) => {
+    setTempSubjectNames((prev) =>
+      prev.includes(subName)
+        ? prev.filter((name) => name !== subName)
+        : [...prev, subName],
+    );
+  };
+
+  // Confirm Subjects (1 or multiple)
   const handleConfirmSubject = () => {
-    const found = allClassSubjects.find((s) => s.name === tempSubjectName);
-    if (found) {
-      setSelectedSubject(found);
-      toast.success(`${found.name} নির্বাচিত হয়েছে`);
+    if (tempSubjectNames.length === 0) {
+      toast.error("অন্তত একটি বিষয় নির্বাচন করুন");
+      return;
+    }
+    const picked = allClassSubjects.filter((s) =>
+      tempSubjectNames.includes(s.name),
+    );
+    if (picked.length > 0) {
+      setSelectedSubjects(picked);
+      toast.success(
+        picked.length === 1
+          ? `${picked[0].name} নির্বাচিত হয়েছে`
+          : `${toBnNum(picked.length)}টি বিষয় নির্বাচিত হয়েছে`,
+      );
     }
     setIsSubjectModalOpen(false);
   };
 
-  // Open Chapter Modal
+  // Open Chapter Modal (supports single or multiple chapters)
   const handleOpenChapterModal = () => {
     if (!selectedClassGrade) {
       toast.error("অনুগ্রহ করে আগে শ্রেণি নির্বাচন করুন");
       return;
     }
-    if (!selectedSubject) {
+    if (selectedSubjects.length === 0) {
       toast.error("অনুগ্রহ করে আগে বিষয় নির্বাচন করুন");
-      setIsSubjectModalOpen(true);
+      handleOpenSubjectModal();
       return;
     }
-    setTempChapter(selectedChapter || availableChapters[0] || "");
+    setTempChapters(
+      selectedChapters.length > 0
+        ? selectedChapters
+        : availableChapters[0]
+          ? [availableChapters[0]]
+          : [],
+    );
     setIsChapterModalOpen(true);
   };
 
-  // Confirm Chapter
+  const toggleTempChapter = (ch: string) => {
+    if (ch.includes("সকল অধ্যায়")) {
+      setTempChapters([ch]);
+      return;
+    }
+    setTempChapters((prev) => {
+      const cleaned = prev.filter((item) => !item.includes("সকল অধ্যায়"));
+      return cleaned.includes(ch)
+        ? cleaned.filter((item) => item !== ch)
+        : [...cleaned, ch];
+    });
+  };
+
+  // Confirm Chapters
   const handleConfirmChapter = () => {
-    if (tempChapter) {
-      setSelectedChapter(tempChapter);
-      toast.success(`অধ্যায় '${tempChapter}' নির্বাচিত হয়েছে`);
+    const finalChs =
+      tempChapters.length > 0
+        ? tempChapters
+        : availableChapters[0]
+          ? [availableChapters[0]]
+          : [];
+    setSelectedChapters(finalChs);
+    if (finalChs.length === 1) {
+      toast.success(`অধ্যায় '${finalChs[0]}' নির্বাচিত হয়েছে`);
+    } else if (finalChs.length > 1) {
+      toast.success(`${toBnNum(finalChs.length)}টি অধ্যায় নির্বাচিত হয়েছে`);
     }
     setIsChapterModalOpen(false);
   };
@@ -318,9 +413,9 @@ export default function NewQuestionPage() {
     }
     setShowTypeError(false);
 
-    if (!selectedSubject) {
-      toast.error("অনুগ্রহ করে বিষয় সিলেক্ট করুন");
-      setIsSubjectModalOpen(true);
+    if (selectedSubjects.length === 0) {
+      toast.error("অনুগ্রহ করে অন্তত একটি বিষয় সিলেক্ট করুন");
+      handleOpenSubjectModal();
       return;
     }
 
@@ -330,17 +425,22 @@ export default function NewQuestionPage() {
     toast.loading("ডেটাবেজ থেকে আসল MCQ লোড হচ্ছে...", { id: "load-mcq" });
 
     try {
-      const isAllChapters =
-        !selectedChapter || selectedChapter.includes("সকল অধ্যায়");
-      const chapterParam = isAllChapters
-        ? ""
-        : `&chapter=${encodeURIComponent(selectedChapter)}`;
+      const specificChapters = selectedChapters
+        .filter((ch) => !ch.includes("সকল অধ্যায়"))
+        .map((ch) => (ch.includes(" — ") ? ch.split(" — ").slice(1).join(" — ") : ch));
+
+      const chapterParam =
+        specificChapters.length > 0
+          ? `&chapter=${encodeURIComponent(specificChapters.join("||"))}`
+          : "";
+
+      const subjectQuery = selectedSubjects.map((s) => s.name).join("||");
 
       let fetchedList: any[] = [];
 
       const res = await fetch(
         `/api/teacher/questions?classGrade=${selectedClassGrade}&subject=${encodeURIComponent(
-          selectedSubject.name,
+          subjectQuery,
         )}${chapterParam}&limit=${requestedCount}`,
         { cache: "no-store" },
       );
@@ -352,19 +452,27 @@ export default function NewQuestionPage() {
       ) {
         fetchedList = data.questions.slice(0, requestedCount);
       } else {
-        // Fallback: fetch directly from /api/quiz/questions (same source as /quiz)
-        const quizRes = await fetch(
-          `/api/quiz/questions?classGrade=${selectedClassGrade}&subject=${encodeURIComponent(
-            selectedSubject.name,
-          )}&category=subject`,
-          { cache: "no-store" },
+        // Fallback: fetch directly from /api/quiz/questions across selected subjects
+        const quizResults = await Promise.all(
+          selectedSubjects.map((sub) =>
+            fetch(
+              `/api/quiz/questions?classGrade=${selectedClassGrade}&subject=${encodeURIComponent(
+                sub.name,
+              )}&category=subject`,
+              { cache: "no-store" },
+            )
+              .then((r) => (r.ok ? r.json() : null))
+              .catch(() => null),
+          ),
         );
-        const quizData = await quizRes.json();
-        if (
-          Array.isArray(quizData?.questions) &&
-          quizData.questions.length > 0
-        ) {
-          fetchedList = quizData.questions.slice(0, requestedCount);
+        const combinedQuizQs: any[] = [];
+        quizResults.forEach((qr) => {
+          if (Array.isArray(qr?.questions)) {
+            combinedQuizQs.push(...qr.questions);
+          }
+        });
+        if (combinedQuizQs.length > 0) {
+          fetchedList = combinedQuizQs.slice(0, requestedCount);
         }
       }
 
@@ -415,13 +523,15 @@ export default function NewQuestionPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           id: newPaperId,
-          title: programName.trim() || `${selectedSubject.name} মডেল টেস্ট`,
-          subject: selectedSubject.name,
+          title:
+            programName.trim() ||
+            `${combinedSubjectLabel || "মডেল টেস্ট"} মডেল টেস্ট`,
+          subject: combinedSubjectLabel,
           className: clsObj?.label || `${selectedClassGrade}ম শ্রেণি`,
           classGrade: selectedClassGrade,
-          chapter: selectedChapter || "",
+          chapter: combinedChapterLabel || "",
           type: selectedType === "COMBINED" ? "সমন্বিত" : typeLabel,
-          tag: selectedChapter || `${clsObj?.shortName || ""} প্রশ্নপত্র`,
+          tag: combinedChapterLabel || `${clsObj?.shortName || ""} প্রশ্নপত্র`,
           institutionName: institution?.institutionName || "",
           isPrivate: true,
           questions: finalMapped,

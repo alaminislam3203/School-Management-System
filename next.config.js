@@ -9,6 +9,8 @@ const nextConfig = {
     ignoreDuringBuilds: true,
   },
   experimental: {
+    // Headless Chrome for true vector (copyable text) PDF generation must stay external
+    serverComponentsExternalPackages: ['puppeteer-core', '@sparticuz/chromium'],
     optimizePackageImports: [
       'react-icons',
       'react-icons/fa6',

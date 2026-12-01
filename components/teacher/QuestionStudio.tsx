@@ -30,6 +30,7 @@ import {
   FaItalic,
   FaMagnifyingGlass,
   FaSpinner,
+  FaQrcode,
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
 import DynamicQRCode from "@/components/common/DynamicQRCode";
@@ -261,6 +262,30 @@ export default function QuestionStudio({
   const [showStudentInfo, setShowStudentInfo] = useState<boolean>(false);
   const [showSubjectCode, setShowSubjectCode] = useState<boolean>(false);
   const [showMarksBox, setShowMarksBox] = useState<boolean>(false); // default OFF, turned ON in screenshot 6
+  const [showQrCode, setShowQrCode] = useState<boolean>(true); // Dynamic PDF auto-download QR code (ON by default)
+
+  // Stable short share ID for scannable low-density PDF auto-download QR code
+  const [qrShareId] = useState<string>(() => {
+    if (paperId) {
+      const clean = paperId.replace(/[^a-zA-Z0-9]/g, "").slice(-10);
+      if (clean.length >= 6) return `q${clean}`;
+    }
+    const chars = "abcdefghjkmnpqrstuvwxyz23456789";
+    let id = "q";
+    for (let i = 0; i < 8; i++) {
+      id += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return id;
+  });
+  const [qrOrigin, setQrOrigin] = useState<string>("https://shikkhanova.com");
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.location?.origin) {
+      setQrOrigin(window.location.origin);
+    }
+  }, []);
+
+  const qrPdfUrl = `${qrOrigin}/q/${qrShareId}`;
 
   // SECTION 2: প্রশ্নের মেটাডাটা (হেডার)
   const [institutionName, setInstitutionName] = useState<string>(
@@ -527,6 +552,98 @@ export default function QuestionStudio({
   const printRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
+  // Build snapshot payload & sync to /api/public/question-pdf so scanning the QR auto-downloads the exact latest PDF
+  const syncPublicQuestionPdf = async () => {
+    if (!showQrCode || questions.length === 0) return;
+    try {
+      const addressText = showAddress
+        ? [
+            showAddressSpecific && (addressSpecificText || "মিরপুর-১০"),
+            showAddressUpazila && (addressUpazilaText || "মিরপুর"),
+            showAddressZilla && (addressZillaText || "ঢাকা"),
+            showAddressBivag && (addressBivagText || "ঢাকা বিভাগ"),
+          ]
+            .filter(Boolean)
+            .join(", ")
+        : "";
+
+      await fetch("/api/public/question-pdf", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          shareId: qrShareId,
+          institutionName: institutionName || institution?.institutionName || "শিক্ষা নোভা",
+          institutionColor,
+          headerFontSize,
+          addressText,
+          examName: initialExamName || "মডেল টেস্ট পরীক্ষা",
+          className: initialClass,
+          subject: initialSubject,
+          chapter: initialChapter,
+          setCode: SET_CODES[setCodeIndex] || "ক",
+          timeMinutes,
+          showClassName,
+          showSubjectName,
+          showChapterName,
+          showSetCode,
+          showExamName,
+          showInstructions,
+          showMarksBox,
+          showSubjectCode,
+          showStudentInfo,
+          showAnswerSheet,
+          showChirbut,
+          columns,
+          optionStyle,
+          questions,
+        }),
+      });
+    } catch {
+      // Silently ignore for guests or offline state
+    }
+  };
+
+  // Auto-sync QR PDF snapshot whenever question paper or key header settings change
+  useEffect(() => {
+    if (!showQrCode || questions.length === 0) return;
+    const timer = setTimeout(() => {
+      syncPublicQuestionPdf();
+    }, 750);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    showQrCode,
+    qrShareId,
+    questions,
+    institutionName,
+    institutionColor,
+    headerFontSize,
+    initialExamName,
+    initialClass,
+    initialSubject,
+    initialChapter,
+    setCodeIndex,
+    timeMinutes,
+    showClassName,
+    showSubjectName,
+    showChapterName,
+    showSetCode,
+    showExamName,
+    showInstructions,
+    showMarksBox,
+    showSubjectCode,
+    showStudentInfo,
+    showAnswerSheet,
+    showChirbut,
+    showAddress,
+    addressSpecificText,
+    addressUpazilaText,
+    addressZillaText,
+    addressBivagText,
+    columns,
+    optionStyle,
+  ]);
+
   // Save current paper to teacher's Cloud Saved Papers (/api/teacher/my-questions)
   const handleSavePaperToCloud = async () => {
     if (questions.length === 0) {
@@ -602,6 +719,10 @@ export default function QuestionStudio({
 
   // Download / Print handler (Isolated hidden iframe for 100% reliable crisp multi-page PDF / Print)
   const handlePrint = () => {
+    // Ensure latest paper is synced for the QR code before printing / exporting PDF
+    if (showQrCode) {
+      syncPublicQuestionPdf();
+    }
     const paperEl =
       printRef.current || document.getElementById("exam-paper-container");
     if (!paperEl) {
@@ -1165,19 +1286,43 @@ export default function QuestionStudio({
                 <div
                   className={`relative mb-4 pb-2 border-b border-slate-300 transition-colors ${
                     isColoredBackground ? "p-3 rounded-md text-white" : ""
-                  }`}
+                  } ${showQrCode ? "min-h-[82px]" : ""}`}
                   style={
                     isColoredBackground
                       ? { backgroundColor: sheetThemeColor }
                       : undefined
                   }
                 >
-                  {/* Top Left: লেকচার নং */}
-                  {showLectureNo && (
-                    <div className="absolute top-0 left-0 text-xs font-bold font-sans">
-                      লেকচার নং: {sheetLectureNo}
-                    </div>
-                  )}
+                  {/* Top Left: Dynamic PDF QR Code + লেকচার নং */}
+                  <div className="absolute top-0 left-0 flex items-start gap-2 font-sans">
+                    {showQrCode && (
+                      <div className="flex flex-col items-center">
+                        <div className="bg-white border border-slate-300 rounded-md p-1 shadow-2xs">
+                          <DynamicQRCode
+                            value={qrPdfUrl}
+                            size={52}
+                            fgColor="#0f172a"
+                            bgColor="#ffffff"
+                            includeMargin={true}
+                            clickableDownload={false}
+                            title={`PDF ডাউনলোড QR: ${qrPdfUrl}`}
+                          />
+                        </div>
+                        <span
+                          className={`text-[8px] font-bold mt-0.5 leading-none ${
+                            isColoredBackground ? "text-white/90" : "text-slate-600"
+                          }`}
+                        >
+                          PDF স্ক্যান
+                        </span>
+                      </div>
+                    )}
+                    {showLectureNo && (
+                      <div className="text-xs font-bold pt-0.5">
+                        লেকচার নং: {sheetLectureNo}
+                      </div>
+                    )}
+                  </div>
 
                   {/* Top Right: সেট কোড & তারিখ */}
                   <div className="absolute top-0 right-0 flex flex-col items-end gap-0.5 font-sans">
@@ -1214,7 +1359,31 @@ export default function QuestionStudio({
                 </div>
               ) : (
                 /* ─── STANDARD EXAM HEADER ─── */
-                <div className="text-center relative">
+                <div
+                  className={`text-center relative ${
+                    showQrCode ? "min-h-[78px] px-20" : ""
+                  }`}
+                >
+                  {/* Top-Left: Dynamic PDF Auto-Download QR Code */}
+                  {showQrCode && (
+                    <div className="absolute top-0 left-0 flex flex-col items-center">
+                      <div className="bg-white border border-slate-300 rounded-md p-1 shadow-2xs">
+                        <DynamicQRCode
+                          value={qrPdfUrl}
+                          size={56}
+                          fgColor="#0f172a"
+                          bgColor="#ffffff"
+                          includeMargin={true}
+                          clickableDownload={false}
+                          title={`PDF অটো ডাউনলোড QR: ${qrPdfUrl}`}
+                        />
+                      </div>
+                      <span className="text-[8px] font-bold text-slate-600 mt-0.5 tracking-tight font-sans leading-none">
+                        PDF স্ক্যান
+                      </span>
+                    </div>
+                  )}
+
                   {/* Optional Main School Pad Name */}
                   {institutionName && institutionName !== "প্রধান প্রতিষ্ঠান" && (
                     <h1
@@ -1321,7 +1490,7 @@ export default function QuestionStudio({
               {/* Time & Total Marks Row */}
               <div className="flex items-center justify-between text-xs sm:text-[13px] font-bold text-slate-800 mt-2.5 pt-1 border-b border-transparent font-sans">
                 <div className="flex items-center gap-1">
-                  <span>সময়— ১৫ মিনিট</span>
+                  <span>সময়— {toBnNum(timeMinutes)} মিনিট</span>
                 </div>
                 <div className="flex items-center gap-1">
                   <span>পূর্ণমান— {toBnNum(questions.length)}</span>
@@ -1863,6 +2032,15 @@ export default function QuestionStudio({
             <div className="flex items-center justify-between">
               <span className="text-slate-700 font-medium">প্রাপ্ত নম্বর ঘর</span>
               <ToggleSwitch checked={showMarksBox} onChange={setShowMarksBox} />
+            </div>
+
+            {/* QR কোড (PDF অটো ডাউনলোড) */}
+            <div className="flex items-center justify-between">
+              <span className="text-slate-700 font-medium">QR কোড (PDF)</span>
+              <div className="flex items-center gap-2">
+                <FaQrcode className="w-3.5 h-3.5 text-[#051e36]" />
+                <ToggleSwitch checked={showQrCode} onChange={setShowQrCode} />
+              </div>
             </div>
           </div>
 

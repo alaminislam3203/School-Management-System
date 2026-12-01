@@ -1798,11 +1798,11 @@ export const DEFAULT_QUIZ_PACKAGES: QuizPackageItem[] = [
     id: 'vip_all',
     title: 'Full VIP Package',
     badge: 'সর্বোচ্চ ছাড় • অল-ইন-ওয়ান',
-    tagline: '৪র্থ থেকে দ্বাদশ শ্রেণির সকল বিষয়ের টেস্ট ও এক্সক্লুসিভ সাজেশন।',
+    tagline: 'চতুর্থ থেকে দ্বাদশ শ্রেণির সকল বিষয়ের টেস্ট ও এক্সক্লুসিভ সাজেশন।',
     price: 200,
     originalPrice: 400,
     features: [
-      '৪র্থ থেকে দ্বাদশ সকল ক্লাসের আনলিমিটেড টেস্ট',
+      'চতুর্থ থেকে দ্বাদশ সকল ক্লাসের আনলিমিটেড টেস্ট',
       'সবগুলো ক্লাসের সকল বিষয় একসাথে সম্পূর্ণ আনলক',
       'মডেল টেস্ট + স্পেশাল সাজেশন সাপোর্ট',
       'লাইভ মেধা তালিকা ও পারফরম্যান্স অ্যানালাইসিস',
@@ -1815,6 +1815,28 @@ export const DEFAULT_QUIZ_PACKAGES: QuizPackageItem[] = [
   },
 ];
 
+export function normalizeQuizPackages(packages: QuizPackageItem[]): QuizPackageItem[] {
+  const replaceRange = (str: string) =>
+    str
+      .replace(/৫ম\s*থেকে\s*১০ম/g, 'চতুর্থ থেকে দ্বাদশ')
+      .replace(/৫ম\s*-\s*১০ম/g, 'চতুর্থ থেকে দ্বাদশ')
+      .replace(/৪র্থ\s*থেকে\s*দ্বাদশ/g, 'চতুর্থ থেকে দ্বাদশ')
+      .replace(/চতুর্থ\s{2,}থেকে\s+দ্বাদশ/g, 'চতুর্থ থেকে দ্বাদশ')
+      .replace(/চতুর্থ থেকে দ্বাদশ\s{2,}/g, 'চতুর্থ থেকে দ্বাদশ ');
+
+  return packages.map((pkg) => {
+    const isVip = pkg.id === 'vip_all' || pkg.unlockScope === 'all_classes';
+    if (!isVip) return pkg;
+    return {
+      ...pkg,
+      tagline: replaceRange(pkg.tagline || ''),
+      features: Array.isArray(pkg.features)
+        ? pkg.features.map((f) => replaceRange(String(f)))
+        : pkg.features,
+    };
+  });
+}
+
 export function getStoredQuizPackages(): QuizPackageItem[] {
   if (typeof window === 'undefined') return DEFAULT_QUIZ_PACKAGES;
   try {
@@ -1822,7 +1844,7 @@ export function getStoredQuizPackages(): QuizPackageItem[] {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed) && parsed.length > 0) {
-        return parsed;
+        return normalizeQuizPackages(parsed);
       }
     }
   } catch {}

@@ -24,6 +24,7 @@ import {
   DEFAULT_QUIZ_PACKAGES,
   getStoredQuizPackages,
   saveStoredQuizPackages,
+  normalizeQuizPackages,
   PackageUnlockScope,
   QuizCovers,
   DEFAULT_QUIZ_COVERS,
@@ -545,8 +546,9 @@ export default function QuizPage() {
       .then((res) => res.json())
       .then((data) => {
         if (data?.packages && Array.isArray(data.packages)) {
-          setQuizPackages(data.packages);
-          saveStoredQuizPackages(data.packages);
+          const normalized = normalizeQuizPackages(data.packages);
+          setQuizPackages(normalized);
+          saveStoredQuizPackages(normalized);
         }
       })
       .catch(() => {});

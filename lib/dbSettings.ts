@@ -10,6 +10,7 @@ import {
   DEFAULT_QUIZ_PRICES,
   QuizPackageItem,
   DEFAULT_QUIZ_PACKAGES,
+  normalizeQuizPackages,
 } from './defaultQuizData';
 
 let tableReady = false;
@@ -230,7 +231,11 @@ export async function saveQuizPricesToDb(prices: QuizPrices): Promise<void> {
 export async function getQuizPackagesFromDb(): Promise<QuizPackageItem[]> {
   const dbPkgs = await getDbSetting<QuizPackageItem[] | null>('quiz_packages', null);
   if (Array.isArray(dbPkgs) && dbPkgs.length > 0) {
-    return dbPkgs;
+    const normalized = normalizeQuizPackages(dbPkgs);
+    if (JSON.stringify(normalized) !== JSON.stringify(dbPkgs)) {
+      await setDbSetting('quiz_packages', normalized);
+    }
+    return normalized;
   }
 
   // Fallback to read-only seed file
@@ -239,8 +244,9 @@ export async function getQuizPackagesFromDb(): Promise<QuizPackageItem[]> {
       const raw = fs.readFileSync(PACKAGES_FILE_PATH, 'utf-8');
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed) && parsed.length > 0) {
-        await setDbSetting('quiz_packages', parsed);
-        return parsed;
+        const normalized = normalizeQuizPackages(parsed);
+        await setDbSetting('quiz_packages', normalized);
+        return normalized;
       }
     }
   } catch {}

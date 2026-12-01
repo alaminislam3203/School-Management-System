@@ -249,7 +249,7 @@ export default function QuestionStudio({
 
   // SECTION 1: প্রশ্নে সংযুক্তি (Attachments)
   const [showAnswerSheet, setShowAnswerSheet] = useState<boolean>(false);
-  const [showChirbut, setShowChirbut] = useState<boolean>(true); // default ON in screenshot 2 & 6
+  const [showChirbut, setShowChirbut] = useState<boolean>(false);
   const [hideQuestions, setHideQuestions] = useState<boolean>(initialHideQuestions);
   const [showOmr, setShowOmr] = useState<boolean>(initialShowOmr);
   const [omrQuestionCount, setOmrQuestionCount] = useState<number>(
@@ -1429,85 +1429,138 @@ export default function QuestionStudio({
                 )
               ) : null}
 
-              {/* ─── ATTACHMENT: CHIRBUT ANSWER SHEET (SCREENSHOT 2 & 6) ─── */}
-              {showChirbut && (
-                <div className="mt-8 pt-4 border-t-2 border-dashed border-slate-400 break-inside-avoid">
-                  <div className="text-center font-bold text-xs text-slate-900 mb-2 font-sans flex items-center justify-center gap-2">
-                    <span>✂️ চিরকুট উত্তরপত্র</span>
-                    <span className="text-[11px] font-normal text-slate-600">
-                      (সেট কোড: {SET_CODES[setCodeIndex]})
-                    </span>
-                  </div>
-                  <div className="overflow-x-auto">
-                    <table className="mx-auto border-collapse border border-slate-900 text-center text-xs font-sans">
-                      <tbody>
-                        <tr className="bg-slate-100 font-bold">
-                          <td className="border border-slate-900 px-2 py-0.5 text-[11px]">প্রশ্ন নং</td>
-                          {questions.map((_, i) => (
-                            <td key={i} className="border border-slate-900 px-1.5 py-0.5 min-w-[22px]">
-                              {toBnNum(i + 1)}
-                            </td>
-                          ))}
-                        </tr>
-                        <tr>
-                          <td className="border border-slate-900 px-2 py-0.5 font-bold text-[11px]">উত্তর</td>
-                          {questions.map((q, i) => (
-                            <td key={i} className="border border-slate-900 px-1.5 py-0.5 font-bold text-slate-800">
-                              {OPTION_LETTERS[q.ans]}
-                            </td>
-                          ))}
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              )}
+              {/* ─── ATTACHMENT: CHIRBUT ANSWER SHEET (AUTO-WRAPPING MULTI-ROW, ZERO SCROLLBAR) ─── */}
+              {showChirbut && (() => {
+                const perRow = paperSize === "A5" ? 10 : 15;
+                const chunks: { q: QuestionItem; num: number }[][] = [];
+                for (let i = 0; i < questions.length; i += perRow) {
+                  chunks.push(
+                    questions.slice(i, i + perRow).map((q, offset) => ({
+                      q,
+                      num: i + offset + 1,
+                    }))
+                  );
+                }
 
-              {/* ─── ATTACHMENT: BOTTOM ANSWER TABLE (SCREENSHOT 1 & 3: উত্তরপত্র) ─── */}
-              {showAnswerSheet && (
-                <div className="mt-8 pt-2 break-inside-avoid">
-                  <div className="text-center font-bold text-xs text-slate-900 mb-1.5 font-sans">
-                    উত্তরপত্র
+                return (
+                  <div className="mt-8 pt-4 border-t-2 border-dashed border-slate-400 break-inside-avoid">
+                    <div className="text-center font-bold text-xs text-slate-900 mb-2.5 font-sans flex items-center justify-center gap-2">
+                      <span>✂️ চিরকুট উত্তরপত্র</span>
+                      <span className="text-[11px] font-normal text-slate-600">
+                        (সেট কোড: {SET_CODES[setCodeIndex]})
+                      </span>
+                    </div>
+                    <div className="space-y-2 w-full">
+                      {chunks.map((rowItems, rowIdx) => (
+                        <table
+                          key={rowIdx}
+                          className="w-full table-fixed border-collapse border border-slate-900 text-center text-[11px] font-sans"
+                        >
+                          <tbody>
+                            <tr className="bg-slate-100 font-bold">
+                              <td className="border border-slate-900 px-1.5 py-0.5 text-[10px] w-14 whitespace-nowrap">
+                                প্রশ্ন নং
+                              </td>
+                              {rowItems.map((item) => (
+                                <td
+                                  key={item.num}
+                                  className="border border-slate-900 px-0.5 py-0.5"
+                                >
+                                  {toBnNum(item.num)}
+                                </td>
+                              ))}
+                              {rowItems.length < perRow &&
+                                chunks.length > 1 &&
+                                Array.from({
+                                  length: perRow - rowItems.length,
+                                }).map((_, emptyIdx) => (
+                                  <td
+                                    key={`empty-h-${emptyIdx}`}
+                                    className="border border-slate-900 px-0.5 py-0.5 bg-white"
+                                  />
+                                ))}
+                            </tr>
+                            <tr>
+                              <td className="border border-slate-900 px-1.5 py-0.5 font-bold text-[10px] whitespace-nowrap">
+                                উত্তর
+                              </td>
+                              {rowItems.map((item) => (
+                                <td
+                                  key={item.num}
+                                  className="border border-slate-900 px-0.5 py-0.5 font-bold text-slate-900"
+                                >
+                                  {OPTION_LETTERS[item.q.ans]}
+                                </td>
+                              ))}
+                              {rowItems.length < perRow &&
+                                chunks.length > 1 &&
+                                Array.from({
+                                  length: perRow - rowItems.length,
+                                }).map((_, emptyIdx) => (
+                                  <td
+                                    key={`empty-a-${emptyIdx}`}
+                                    className="border border-slate-900 px-0.5 py-0.5 bg-white"
+                                  />
+                                ))}
+                            </tr>
+                          </tbody>
+                        </table>
+                      ))}
+                    </div>
                   </div>
-                  <div className="overflow-x-auto flex justify-center">
-                    <table className="border-collapse border border-slate-900 text-center text-xs font-sans">
-                      <tbody>
-                        <tr>
-                          {questions.slice(0, 5).map((q, idx) => (
-                            <React.Fragment key={q.id}>
-                              <td className="border border-slate-900 px-3 py-0.5 font-normal w-12 bg-white">
-                                {toBnNum(idx + 1)}
-                              </td>
-                              <td className="border border-slate-900 px-3 py-0.5 font-bold w-12 bg-white">
-                                {OPTION_LETTERS[q.ans]}
-                              </td>
-                            </React.Fragment>
+                );
+              })()}
+
+              {/* ─── ATTACHMENT: BOTTOM ANSWER TABLE (DYNAMIC MULTI-ROW, ALL QUESTIONS) ─── */}
+              {showAnswerSheet && (() => {
+                const perRow = 5;
+                const rows: { q: QuestionItem; num: number }[][] = [];
+                for (let i = 0; i < questions.length; i += perRow) {
+                  rows.push(
+                    questions.slice(i, i + perRow).map((q, offset) => ({
+                      q,
+                      num: i + offset + 1,
+                    }))
+                  );
+                }
+
+                return (
+                  <div className="mt-8 pt-2 break-inside-avoid">
+                    <div className="text-center font-bold text-xs text-slate-900 mb-1.5 font-sans">
+                      উত্তরপত্র
+                    </div>
+                    <div className="w-full flex justify-center">
+                      <table className="w-full table-fixed border-collapse border border-slate-900 text-center text-xs font-sans">
+                        <tbody>
+                          {rows.map((rowItems, rowIdx) => (
+                            <tr key={rowIdx}>
+                              {rowItems.map((item) => (
+                                <React.Fragment key={item.num}>
+                                  <td className="border border-slate-900 px-1 py-0.5 font-normal bg-slate-50">
+                                    {toBnNum(item.num)}
+                                  </td>
+                                  <td className="border border-slate-900 px-1 py-0.5 font-bold bg-white">
+                                    {OPTION_LETTERS[item.q.ans]}
+                                  </td>
+                                </React.Fragment>
+                              ))}
+                              {rowItems.length < perRow &&
+                                Array.from({
+                                  length: perRow - rowItems.length,
+                                }).map((_, i) => (
+                                  <React.Fragment key={`empty-${i}`}>
+                                    <td className="border border-slate-900 px-1 py-0.5 bg-white" />
+                                    <td className="border border-slate-900 px-1 py-0.5 bg-white" />
+                                  </React.Fragment>
+                                ))}
+                            </tr>
                           ))}
-                        </tr>
-                        <tr>
-                          {questions.slice(5, 10).map((q, idx) => (
-                            <React.Fragment key={q.id}>
-                              <td className="border border-slate-900 px-3 py-0.5 font-normal w-12 bg-white">
-                                {toBnNum(idx + 6)}
-                              </td>
-                              <td className="border border-slate-900 px-3 py-0.5 font-bold w-12 bg-white">
-                                {OPTION_LETTERS[q.ans]}
-                              </td>
-                            </React.Fragment>
-                          ))}
-                          {questions.length < 10 &&
-                            Array.from({ length: 10 - questions.length }).map((_, i) => (
-                              <React.Fragment key={`empty-${i}`}>
-                                <td className="border border-slate-900 px-3 py-0.5 font-normal w-12 bg-white"></td>
-                                <td className="border border-slate-900 px-3 py-0.5 font-bold w-12 bg-white"></td>
-                              </React.Fragment>
-                            ))}
-                        </tr>
-                      </tbody>
-                    </table>
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
-                </div>
-              )}
+                );
+              })()}
 
               {/* ─── ATTACHMENT: OMR SHEET (EXACT SCANNER-READY REPLICA) ─── */}
               {showOmr && (() => {

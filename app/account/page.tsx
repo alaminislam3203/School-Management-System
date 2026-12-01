@@ -878,19 +878,19 @@ export default function AccountPage() {
           )}
 
           {/* Main Profile Edit Form Card */}
-          <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-slate-200/90 shadow-sm space-y-6">
+          <div className="bg-white/95 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-slate-200/80 shadow-[0_4px_24px_rgba(15,23,42,0.04)] space-y-6">
             {/* Photo Upload Box inside Form */}
-            <div className="p-4 bg-gradient-to-r from-slate-50 to-blue-50/50 rounded-2xl border border-slate-200/90 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="p-4 sm:p-5 bg-gradient-to-r from-[#f8fafc] via-[#f3f7fc] to-[#eef4fb] rounded-2xl border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-3.5 w-full sm:w-auto">
-                <div className="w-14 h-14 rounded-2xl overflow-hidden border-2 border-brand-600 bg-brand-50 flex items-center justify-center shadow-md shrink-0">
+                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border border-slate-200 bg-white p-0.5 flex items-center justify-center shadow-sm shrink-0">
                   {profile.image ? (
                     <img
                       src={profile.image}
                       alt={profile.name}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full rounded-[13px] object-cover"
                     />
                   ) : (
-                    <span className="text-2xl font-black text-brand-700">
+                    <span className="text-2xl font-black text-[#051e36]">
                       {profile.name?.charAt(0) || "U"}
                     </span>
                   )}
@@ -909,16 +909,16 @@ export default function AccountPage() {
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={uploading}
-                className="w-full sm:w-auto bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-brand transition flex items-center justify-center gap-2 shrink-0 active:scale-98 disabled:opacity-60"
+                className="w-full sm:w-auto bg-[#051e36] hover:bg-[#092d50] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center justify-center gap-2 shrink-0 active:scale-98 disabled:opacity-60 cursor-pointer"
               >
                 {uploading ? (
                   <>
-                    <FaClock className="w-3.5 h-3.5 animate-spin" />
+                    <FaClock className="w-3.5 h-3.5 animate-spin text-sky-300" />
                     <span>আপলোড হচ্ছে...</span>
                   </>
                 ) : (
                   <>
-                    <FaCloudArrowUp className="w-3.5 h-3.5 text-nova-400" />
+                    <FaCloudArrowUp className="w-3.5 h-3.5 text-emerald-300" />
                     <span>নতুন ছবি আপলোড</span>
                   </>
                 )}
@@ -955,7 +955,7 @@ export default function AccountPage() {
                     setProfile({ ...profile, name: e.target.value })
                   }
                   placeholder="আপনার পূর্ণ নাম লিখুন"
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white transition"
+                  className="w-full bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#092d50] focus:ring-2 focus:ring-[#092d50]/10 focus:bg-white transition"
                 />
               </div>
 
@@ -970,7 +970,7 @@ export default function AccountPage() {
                   type="email"
                   disabled
                   value={profile.email}
-                  className="w-full bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-500 font-mono cursor-not-allowed"
+                  className="w-full bg-slate-100/90 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-500 font-mono cursor-not-allowed"
                 />
               </div>
 
@@ -1030,7 +1030,7 @@ export default function AccountPage() {
                         onChange={(e) =>
                           setProfile({ ...profile, classGrade: e.target.value })
                         }
-                        className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white transition text-xs sm:text-sm"
+                        className="w-full bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#092d50] focus:ring-2 focus:ring-[#092d50]/10 focus:bg-white transition text-xs sm:text-sm"
                       >
                         <option value="4">৪র্থ শ্রেণি</option>
                         <option value="5">৫ম শ্রেণি</option>
@@ -1055,7 +1055,7 @@ export default function AccountPage() {
                           setProfile({ ...profile, rollNumber: e.target.value })
                         }
                         placeholder="যেমন: 1, 5, 12"
-                        className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white transition text-xs sm:text-sm"
+                        className="w-full bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#092d50] focus:ring-2 focus:ring-[#092d50]/10 focus:bg-white transition text-xs sm:text-sm"
                       />
                     </div>
 
@@ -1068,7 +1068,7 @@ export default function AccountPage() {
                         onChange={(e) =>
                           setProfile({ ...profile, religion: e.target.value })
                         }
-                        className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white transition text-xs sm:text-sm"
+                        className="w-full bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#092d50] focus:ring-2 focus:ring-[#092d50]/10 focus:bg-white transition text-xs sm:text-sm"
                       >
                         <option value="ইসলাম">ইসলাম</option>
                         <option value="হিন্দু">হিন্দু</option>
@@ -1124,7 +1124,7 @@ export default function AccountPage() {
                           setProfile({ ...profile, fatherName: e.target.value })
                         }
                         placeholder="যেমন: মো: রফিকুল ইসলাম"
-                        className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white transition text-xs sm:text-sm"
+                        className="w-full bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#092d50] focus:ring-2 focus:ring-[#092d50]/10 focus:bg-white transition text-xs sm:text-sm"
                       />
                     </div>
 
@@ -1139,7 +1139,7 @@ export default function AccountPage() {
                           setProfile({ ...profile, motherName: e.target.value })
                         }
                         placeholder="যেমন: মোসা: রোকেয়া বেগম"
-                        className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white transition text-xs sm:text-sm"
+                        className="w-full bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#092d50] focus:ring-2 focus:ring-[#092d50]/10 focus:bg-white transition text-xs sm:text-sm"
                       />
                     </div>
                   </div>
@@ -1157,7 +1157,7 @@ export default function AccountPage() {
                           setProfile({ ...profile, schoolName: e.target.value })
                         }
                         placeholder="যেমন: নীলফামারী সরকারি উচ্চ বিদ্যালয়"
-                        className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white transition text-xs sm:text-sm"
+                        className="w-full bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#092d50] focus:ring-2 focus:ring-[#092d50]/10 focus:bg-white transition text-xs sm:text-sm"
                       />
                     </div>
 
@@ -1175,7 +1175,7 @@ export default function AccountPage() {
                           })
                         }
                         placeholder="DD/MM/YYYY"
-                        className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white transition text-xs sm:text-sm"
+                        className="w-full bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#092d50] focus:ring-2 focus:ring-[#092d50]/10 focus:bg-white transition text-xs sm:text-sm"
                       />
                     </div>
                   </div>
@@ -1197,7 +1197,7 @@ export default function AccountPage() {
                     setProfile({ ...profile, phone: e.target.value })
                   }
                   placeholder="01XXXXXXXXX"
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-mono font-bold text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white transition"
+                  className="w-full bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 font-mono font-bold text-slate-800 focus:outline-none focus:border-[#092d50] focus:ring-2 focus:ring-[#092d50]/10 focus:bg-white transition"
                 />
               </div>
 
@@ -1205,7 +1205,7 @@ export default function AccountPage() {
                 <button
                   type="submit"
                   disabled={savingProfile}
-                  className="w-full sm:w-auto bg-[#0d6efd] hover:bg-[#A00D24] text-white font-bold px-8 py-2.5 sm:py-3 rounded-xl shadow-xs transition active:scale-98 flex items-center justify-center gap-2 disabled:opacity-60"
+                  className="w-full sm:w-auto bg-gradient-to-r from-[#051e36] to-[#0f3f6c] hover:from-[#092d50] hover:to-[#134e84] text-white font-bold px-8 py-2.5 sm:py-3 rounded-xl shadow-[0_6px_18px_rgba(5,30,54,0.2)] transition active:scale-98 flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
                 >
                   {savingProfile ? (
                     <>
@@ -1214,7 +1214,7 @@ export default function AccountPage() {
                     </>
                   ) : (
                     <>
-                      <FaCheck className="w-4 h-4" />
+                      <FaCheck className="w-4 h-4 text-emerald-300" />
                       <span>তথ্য সংরক্ষণ করুন</span>
                     </>
                   )}
@@ -1227,14 +1227,14 @@ export default function AccountPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             <Link
               href="/password"
-              className="p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-[#0A1E3C] shadow-xs hover:shadow-md transition flex items-center justify-between group"
+              className="p-4 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 hover:border-[#092d50] shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:shadow-[0_8px_24px_rgba(5,30,54,0.08)] transition flex items-center justify-between group"
             >
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center shrink-0 group-hover:bg-[#0A1E3C] group-hover:text-white transition">
+                <div className="w-10 h-10 rounded-xl bg-slate-100 text-[#051e36] flex items-center justify-center shrink-0 group-hover:bg-[#051e36] group-hover:text-white transition">
                   <FaLock className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="text-xs sm:text-sm font-black text-slate-800 group-hover:text-[#C8102E] transition">
+                  <p className="text-xs sm:text-sm font-black text-slate-800 group-hover:text-[#051e36] transition">
                     পাসওয়ার্ড ও নিরাপত্তা
                   </p>
                   <p className="text-[10px] text-slate-500">
@@ -1242,14 +1242,14 @@ export default function AccountPage() {
                   </p>
                 </div>
               </div>
-              <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-1 transition-transform" />
+              <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#092d50] group-hover:translate-x-1 transition-all" />
             </Link>
 
             {isTeacher ? (
               <>
                 <Link
                   href="/teacher/institution"
-                  className="p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-emerald-500 shadow-xs hover:shadow-md transition flex items-center justify-between group"
+                  className="p-4 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 hover:border-emerald-500 shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:shadow-[0_8px_24px_rgba(16,185,129,0.1)] transition flex items-center justify-between group"
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition">
@@ -1264,19 +1264,19 @@ export default function AccountPage() {
                       </p>
                     </div>
                   </div>
-                  <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-1 transition-transform" />
+                  <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-1 transition-all" />
                 </Link>
 
                 <Link
                   href="/teacher/new-question"
-                  className="p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-blue-500 shadow-xs hover:shadow-md transition flex items-center justify-between group"
+                  className="p-4 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 hover:border-sky-500 shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:shadow-[0_8px_24px_rgba(14,165,233,0.1)] transition flex items-center justify-between group"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition">
+                    <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0 group-hover:bg-sky-600 group-hover:text-white transition">
                       <FaSquarePlus className="w-4 h-4" />
                     </div>
                     <div>
-                      <p className="text-xs sm:text-sm font-black text-slate-800 group-hover:text-blue-700 transition">
+                      <p className="text-xs sm:text-sm font-black text-slate-800 group-hover:text-sky-700 transition">
                         ১ ক্লিকে প্রশ্ন তৈরী
                       </p>
                       <p className="text-[10px] text-slate-500">
@@ -1284,21 +1284,21 @@ export default function AccountPage() {
                       </p>
                     </div>
                   </div>
-                  <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-1 transition-transform" />
+                  <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-sky-600 group-hover:translate-x-1 transition-all" />
                 </Link>
               </>
             ) : isAdmin ? (
               <>
                 <Link
                   href="/admin"
-                  className="p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-[#C8102E] shadow-xs hover:shadow-md transition flex items-center justify-between group"
+                  className="p-4 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 hover:border-amber-500 shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:shadow-[0_8px_24px_rgba(245,158,11,0.1)] transition flex items-center justify-between group"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-rose-50 text-[#C8102E] flex items-center justify-center shrink-0 group-hover:bg-[#C8102E] group-hover:text-white transition">
+                    <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 group-hover:bg-amber-500 group-hover:text-white transition">
                       <FaUserShield className="w-4 h-4" />
                     </div>
                     <div>
-                      <p className="text-xs sm:text-sm font-black text-slate-800 group-hover:text-[#C8102E] transition">
+                      <p className="text-xs sm:text-sm font-black text-slate-800 group-hover:text-amber-700 transition">
                         অ্যাডমিন প্যানেল
                       </p>
                       <p className="text-[10px] text-slate-500">
@@ -1306,12 +1306,12 @@ export default function AccountPage() {
                       </p>
                     </div>
                   </div>
-                  <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-1 transition-transform" />
+                  <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-amber-600 group-hover:translate-x-1 transition-all" />
                 </Link>
 
                 <Link
                   href="/teacher"
-                  className="p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-emerald-500 shadow-xs hover:shadow-md transition flex items-center justify-between group"
+                  className="p-4 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 hover:border-emerald-500 shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:shadow-[0_8px_24px_rgba(16,185,129,0.1)] transition flex items-center justify-between group"
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition">
@@ -1326,21 +1326,21 @@ export default function AccountPage() {
                       </p>
                     </div>
                   </div>
-                  <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-1 transition-transform" />
+                  <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-1 transition-all" />
                 </Link>
               </>
             ) : (
               <>
                 <Link
                   href="/my-notes"
-                  className="p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-[#C8102E] shadow-xs hover:shadow-md transition flex items-center justify-between group"
+                  className="p-4 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 hover:border-sky-500 shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:shadow-[0_8px_24px_rgba(14,165,233,0.1)] transition flex items-center justify-between group"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-rose-50 text-[#C8102E] flex items-center justify-center shrink-0 group-hover:bg-[#0d6efd] group-hover:text-white transition">
+                    <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0 group-hover:bg-sky-600 group-hover:text-white transition">
                       <FaFilePdf className="w-4 h-4" />
                     </div>
                     <div>
-                      <p className="text-xs sm:text-sm font-black text-slate-800 group-hover:text-[#C8102E] transition">
+                      <p className="text-xs sm:text-sm font-black text-slate-800 group-hover:text-sky-700 transition">
                         সংগৃহীত শিট ও নোট
                       </p>
                       <p className="text-[10px] text-slate-500">
@@ -1348,12 +1348,12 @@ export default function AccountPage() {
                       </p>
                     </div>
                   </div>
-                  <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-1 transition-transform" />
+                  <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-sky-600 group-hover:translate-x-1 transition-all" />
                 </Link>
 
                 <Link
                   href="/leaderboard"
-                  className="p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-amber-500 shadow-xs hover:shadow-md transition flex items-center justify-between group"
+                  className="p-4 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 hover:border-amber-500 shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:shadow-[0_8px_24px_rgba(245,158,11,0.1)] transition flex items-center justify-between group"
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 group-hover:bg-amber-500 group-hover:text-white transition">
@@ -1368,12 +1368,13 @@ export default function AccountPage() {
                       </p>
                     </div>
                   </div>
-                  <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-1 transition-transform" />
+                  <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-amber-600 group-hover:translate-x-1 transition-all" />
                 </Link>
               </>
             )}
           </div>
-        </main>
+          </main>
+        </div>
       </div>
     </div>
   );

@@ -14,6 +14,8 @@ interface DynamicQRCodeProps {
   svgId?: string;
   downloadFileName?: string;
   clickableDownload?: boolean;
+  scanMeFrame?: boolean;
+  scanMeLabel?: string;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -354,6 +356,8 @@ export default function DynamicQRCode({
   svgId,
   downloadFileName,
   clickableDownload = true,
+  scanMeFrame = false,
+  scanMeLabel = "SCAN ME",
 }: DynamicQRCodeProps) {
   const svgRef = useRef<SVGSVGElement>(null);
 
@@ -366,8 +370,8 @@ export default function DynamicQRCode({
   }, [value]);
 
   const numModules = matrix.length;
-  // Standard 4-module quiet zone for instant mobile camera recognition
-  const margin = includeMargin ? 4 : 0;
+  // Use 4-module quiet zone normally, or compact 2-module quiet zone inside SCAN ME frame (outer padding completes quiet zone)
+  const margin = includeMargin ? (scanMeFrame ? 2 : 4) : 0;
   const totalModules = numModules + margin * 2;
 
   // Single vector path (no seams between modules -> razor sharp in print & PDF)
@@ -389,41 +393,147 @@ export default function DynamicQRCode({
     downloadQRCodeSvgAsPng(svgRef.current, safeName, Math.max(600, size * 4));
   };
 
+  const qrSvgElement = (
+    <svg
+      id={svgId}
+      ref={svgRef}
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox={`0 0 ${totalModules} ${totalModules}`}
+      width={size}
+      height={size}
+      className={`block select-none shrink-0 ${
+        clickableDownload ? "cursor-pointer" : ""
+      }`}
+      onClick={handleDownload}
+      style={{
+        shapeRendering: "crispEdges",
+        width: `${size}px`,
+        height: `${size}px`,
+        minWidth: `${size}px`,
+        minHeight: `${size}px`,
+        maxWidth: "none",
+      }}
+    >
+      <rect
+        x={0}
+        y={0}
+        width={totalModules}
+        height={totalModules}
+        fill={bgColor}
+      />
+
+      <path d={modulesPath} fill={fgColor} />
+    </svg>
+  );
+
+  if (scanMeFrame) {
+    const pad = Math.max(4, Math.round(size * 0.08));
+    const frameSize = size + pad * 2;
+    const bannerH = Math.max(16, Math.round(frameSize * 0.28));
+
+    return (
+      <div
+        className={`inline-flex flex-col items-center justify-center bg-white select-none shrink-0 ${
+          clickableDownload ? "cursor-pointer" : ""
+        } ${className}`}
+        onClick={handleDownload}
+        title={title || `QR Code: ${value}`}
+        style={{ width: `${frameSize}px` }}
+      >
+        {/* Corner-Bracketed QR Box */}
+        <div
+          className="relative flex items-center justify-center bg-white"
+          style={{
+            width: `${frameSize}px`,
+            height: `${frameSize}px`,
+            padding: `${pad}px`,
+          }}
+        >
+          {qrSvgElement}
+
+          {/* Pure Vector 4 Rounded Corner Viewfinder Brackets */}
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 100 100"
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              width: `${frameSize}px`,
+              height: `${frameSize}px`,
+              maxWidth: "none",
+            }}
+          >
+            {/* Top-Left */}
+            <path
+              d="M2.5 20 V6 Q2.5 2.5 6 2.5 H20"
+              fill="none"
+              stroke="#000000"
+              strokeWidth="4.2"
+              strokeLinecap="round"
+            />
+            {/* Top-Right */}
+            <path
+              d="M80 2.5 H94 Q97.5 2.5 97.5 6 V20"
+              fill="none"
+              stroke="#000000"
+              strokeWidth="4.2"
+              strokeLinecap="round"
+            />
+            {/* Bottom-Left */}
+            <path
+              d="M2.5 80 V94 Q2.5 97.5 6 97.5 H20"
+              fill="none"
+              stroke="#000000"
+              strokeWidth="4.2"
+              strokeLinecap="round"
+            />
+            {/* Bottom-Right */}
+            <path
+              d="M80 97.5 H94 Q97.5 97.5 97.5 94 V80"
+              fill="none"
+              stroke="#000000"
+              strokeWidth="4.2"
+              strokeLinecap="round"
+            />
+          </svg>
+        </div>
+
+        {/* Pure Vector Black Speech-Bubble Banner: SCAN ME (always prints solid black even without background-graphics) */}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 100 28"
+          className="block"
+          style={{
+            width: `${frameSize}px`,
+            height: `${bannerH}px`,
+            maxWidth: "none",
+            marginTop: "2px",
+          }}
+        >
+          <polygon points="50,0 56,6 44,6" fill="#000000" />
+          <rect x="4" y="5.5" width="92" height="22" fill="#000000" />
+          <text
+            x="50"
+            y="21"
+            textAnchor="middle"
+            fill="#ffffff"
+            fontFamily="Arial, Helvetica, sans-serif"
+            fontWeight="900"
+            fontSize="13.5"
+            letterSpacing="1.2"
+          >
+            {scanMeLabel}
+          </text>
+        </svg>
+      </div>
+    );
+  }
+
   return (
     <div
       className={`inline-flex flex-col items-center justify-center ${className}`}
       title={title || `QR Code: ${value}`}
     >
-      <svg
-        id={svgId}
-        ref={svgRef}
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox={`0 0 ${totalModules} ${totalModules}`}
-        width={size}
-        height={size}
-        className={`block select-none shrink-0 ${
-          clickableDownload ? "cursor-pointer" : ""
-        }`}
-        onClick={handleDownload}
-        style={{
-          shapeRendering: "crispEdges",
-          width: `${size}px`,
-          height: `${size}px`,
-          minWidth: `${size}px`,
-          minHeight: `${size}px`,
-          maxWidth: "none",
-        }}
-      >
-        <rect
-          x={0}
-          y={0}
-          width={totalModules}
-          height={totalModules}
-          fill={bgColor}
-        />
-
-        <path d={modulesPath} fill={fgColor} />
-      </svg>
+      {qrSvgElement}
     </div>
   );
 }

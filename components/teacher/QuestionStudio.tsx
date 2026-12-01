@@ -1364,7 +1364,7 @@ export default function QuestionStudio({
                 <div
                   className={`relative mb-4 pb-2 border-b border-slate-300 transition-colors ${
                     isColoredBackground ? "p-3 rounded-md text-white" : ""
-                  } ${showQrCode ? "min-h-[82px]" : ""}`}
+                  } ${showQrCode ? "min-h-[86px]" : ""}`}
                   style={
                     isColoredBackground
                       ? { backgroundColor: sheetThemeColor }
@@ -1372,24 +1372,23 @@ export default function QuestionStudio({
                   }
                 >
                   {/* Top Left: Dynamic PDF QR Code + লেকচার নং */}
-                  <div className="absolute top-0 left-0 flex items-start gap-2 font-sans">
+                  <div className="absolute top-0 left-0 flex items-start gap-2.5 font-sans">
                     {showQrCode && (
                       <div
                         data-qr-header-box="true"
-                        className="bg-white border border-slate-300 rounded-md p-1 shadow-2xs flex flex-col items-center shrink-0"
+                        className="shrink-0 bg-white rounded-md p-0.5"
                       >
                         <DynamicQRCode
                           value={qrPdfUrl}
-                          size={52}
-                          fgColor="#0f172a"
+                          size={50}
+                          fgColor="#000000"
                           bgColor="#ffffff"
                           includeMargin={true}
                           clickableDownload={false}
+                          scanMeFrame={true}
+                          scanMeLabel="SCAN ME"
                           title={`PDF ডাউনলোড QR: ${qrPdfUrl}`}
                         />
-                        <span className="text-[8px] font-bold text-slate-700 mt-0.5 leading-none tracking-tight font-sans">
-                          PDF স্ক্যান
-                        </span>
                       </div>
                     )}
                     {showLectureNo && (

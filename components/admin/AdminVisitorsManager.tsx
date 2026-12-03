@@ -145,6 +145,11 @@ export default function AdminVisitorsManager({
     ip: string;
     reason: string;
   } | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<{
+    visitorId: string;
+    ip: string;
+  } | null>(null);
+  const [deletingVisitor, setDeletingVisitor] = useState(false);
   const [manualIp, setManualIp] = useState("");
   const [manualReason, setManualReason] = useState("");
 
@@ -224,8 +229,10 @@ export default function AdminVisitorsManager({
     }
   };
 
-  const handleDeleteVisitor = async (visitorId: string) => {
-    if (!confirm("এই ভিজিটর রেকর্ডটি মুছে ফেলতে চান?")) return;
+  const confirmDeleteVisitor = async () => {
+    if (!deleteTarget || deletingVisitor) return;
+    const visitorId = deleteTarget.visitorId;
+    setDeletingVisitor(true);
     try {
       const res = await fetch("/api/admin/visitors", {
         method: "POST",
@@ -235,10 +242,15 @@ export default function AdminVisitorsManager({
       if (res.ok) {
         toast.success("ভিজিটর রেকর্ড মুছে ফেলা হয়েছে");
         if (selectedVisitor?.visitorId === visitorId) setSelectedVisitor(null);
+        setDeleteTarget(null);
         loadVisitors();
+      } else {
+        toast.error("মুছতে সমস্যা হয়েছে");
       }
     } catch {
       toast.error("মুছতে সমস্যা হয়েছে");
+    } finally {
+      setDeletingVisitor(false);
     }
   };
 
@@ -684,7 +696,12 @@ export default function AdminVisitorsManager({
                           )}
                           <button
                             type="button"
-                            onClick={() => handleDeleteVisitor(v.visitorId)}
+                            onClick={() =>
+                              setDeleteTarget({
+                                visitorId: v.visitorId,
+                                ip: v.ip,
+                              })
+                            }
                             title="রেকর্ড মুছে ফেলুন"
                             className="p-1.5 rounded-lg bg-slate-100 hover:bg-red-600 hover:text-white text-slate-500 transition cursor-pointer"
                           >
@@ -899,6 +916,54 @@ export default function AdminVisitorsManager({
                 <Send size={13} />{" "}
                 {sendingProactive ? "পাঠানো হচ্ছে..." : "বার্তা পাঠান"}
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Styled Delete Visitor Confirmation Modal */}
+      {deleteTarget && (
+        <div className="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150">
+          <div className="bg-white border border-slate-200 rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl">
+            <div className="h-1.5 bg-gradient-to-r from-[#051e36] via-[#0F2C59] to-[#C8102E]" />
+            <div className="p-6 space-y-4">
+              <div className="flex items-start gap-3.5">
+                <div className="w-11 h-11 rounded-2xl bg-red-50 border border-red-200 text-[#C8102E] flex items-center justify-center shrink-0">
+                  <Trash2 size={20} />
+                </div>
+                <div>
+                  <h3 className="text-base font-black text-[#051e36]">
+                    ভিজিটর রেকর্ড মুছে ফেলতে চান?
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-0.5 font-mono font-semibold">
+                    IP: {deleteTarget.ip}
+                  </p>
+                </div>
+              </div>
+
+              <div className="bg-red-50/70 border border-red-200/80 rounded-xl p-3 text-xs text-[#9e0b22] leading-relaxed">
+                এই ভিজিটরের সেশন এবং পেজ ভ্রমণের ইতিহাস স্থায়ীভাবে মুছে যাবে।
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-1">
+                <button
+                  type="button"
+                  disabled={deletingVisitor}
+                  onClick={() => setDeleteTarget(null)}
+                  className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer"
+                >
+                  বাতিল
+                </button>
+                <button
+                  type="button"
+                  disabled={deletingVisitor}
+                  onClick={confirmDeleteVisitor}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#C8102E] to-[#9e0b22] text-white text-xs font-bold shadow-xs hover:opacity-95 disabled:opacity-60 transition cursor-pointer"
+                >
+                  <Trash2 size={13} />
+                  {deletingVisitor ? "মুছে ফেলা হচ্ছে..." : "হ্যাঁ, মুছে ফেলুন"}
+                </button>
+              </div>
             </div>
           </div>
         </div>

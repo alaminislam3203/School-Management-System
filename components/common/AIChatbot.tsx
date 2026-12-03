@@ -13,7 +13,6 @@ import {
   VolumeX,
   ArrowUpRight,
   RotateCcw,
-  MessageCircle,
   Loader2,
   PhoneCall,
 } from "lucide-react";
@@ -797,7 +796,7 @@ export default function AIChatbot() {
         </div>
       )}
 
-      {/* Floating Launcher Pill Button (Icon-only on mobile, animates to icon-only on desktop scroll) */}
+      {/* Floating Launcher Button (Matches droplet speech-bubble icon in Shikkha Nova theme; icon-only on mobile & desktop scroll) */}
       <button
         type="button"
         onClick={() => {
@@ -809,21 +808,35 @@ export default function AIChatbot() {
             setShowProactiveTeaser(false);
           }
         }}
-        className={`group relative items-center rounded-full bg-gradient-to-r from-[#051e36] via-[#0F2C59] to-[#C8102E] text-white shadow-[0_12px_32px_-4px_rgba(200,16,46,0.45)] hover:shadow-[0_16px_38px_-4px_rgba(5,30,54,0.55)] hover:-translate-y-0.5 transition-all duration-300 ease-out border border-white/20 p-2.5 ${
+        className={`group relative items-center justify-center rounded-tl-[28px] rounded-tr-[28px] rounded-bl-[28px] rounded-br-[10px] bg-gradient-to-br from-[#051e36] via-[#0F2C59] to-[#C8102E] text-white shadow-[0_12px_30px_-4px_rgba(200,16,46,0.42)] hover:shadow-[0_16px_38px_-4px_rgba(5,30,54,0.55)] hover:-translate-y-0.5 transition-all duration-300 ease-out border border-white/15 h-[54px] ${
           isOpen ? "hidden sm:inline-flex" : "inline-flex"
-        } ${isScrolled ? "sm:p-3 sm:gap-0" : "sm:px-4 sm:py-3"}`}
+        } ${
+          isScrolled
+            ? "w-[54px] p-0"
+            : "w-[54px] sm:w-auto p-0 sm:px-4"
+        }`}
         aria-label="Open Shikkha Nova Live Chat & AI"
       >
-        <div className="relative flex items-center justify-center w-8 h-8 sm:w-7 sm:h-7 rounded-full bg-white/15 shrink-0">
+        <div className="relative flex items-center justify-center w-[54px] h-[54px] sm:w-9 sm:h-9 shrink-0">
           {isOpen ? (
-            <X size={18} />
+            <X size={20} className="text-white" />
           ) : (
-            <MessageCircle
-              size={18}
-              className="group-hover:scale-110 transition"
-            />
+            <svg
+              viewBox="0 0 32 32"
+              className="w-8 h-8 sm:w-[30px] sm:h-[30px] group-hover:scale-105 transition-transform duration-200 drop-shadow-xs"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M16 4.5C9.65 4.5 4.5 9.15 4.5 14.9C4.5 17.6 5.65 20.05 7.55 21.88C7.2 23.45 6.3 25.1 5.65 25.9C5.38 26.24 5.68 26.74 6.12 26.64C7.95 26.22 10.22 25.4 11.78 24.48C13.1 24.98 14.52 25.25 16 25.25C22.35 25.25 27.5 20.6 27.5 14.9C27.5 9.15 22.35 4.5 16 4.5Z"
+                fill="#FFFFFF"
+              />
+              <rect x="10.8" y="11.9" width="10.4" height="2.3" rx="1.15" fill="#0F2C59" />
+              <rect x="10.8" y="16.1" width="10.4" height="2.3" rx="1.15" fill="#C8102E" />
+            </svg>
           )}
-          <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#051e36] animate-pulse" />
+          <span className="absolute top-2.5 right-2.5 sm:top-0.5 sm:right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#051e36] animate-pulse" />
         </div>
         <div
           className={`hidden sm:block text-left leading-tight overflow-hidden whitespace-nowrap transition-all duration-300 ease-out ${

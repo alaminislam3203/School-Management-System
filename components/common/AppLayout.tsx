@@ -6,6 +6,8 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import MobileBottomNav from '@/components/common/MobileBottomNav';
 import RouteProgressBar from '@/components/common/RouteProgressBar';
+import VisitorTracker from '@/components/common/VisitorTracker';
+import AIChatbot from '@/components/common/AIChatbot';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -38,6 +40,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       </main>
       <Footer />
       <MobileBottomNav />
+      <VisitorTracker />
+      <AIChatbot />
     </div>
   );
 }

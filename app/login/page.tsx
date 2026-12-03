@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useState, useMemo, useEffect, Suspense } from "react";
+import React, { useState, useMemo, useEffect, Suspense, useRef } from "react";
 import { signIn, useSession } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import toast from "react-hot-toast";
-import { FiMail, FiLock, FiEye, FiEyeOff } from "react-icons/fi";
+import { FiMail, FiLock, FiEye, FiEyeOff, FiShield, FiArrowLeft, FiRefreshCw } from "react-icons/fi";
 
 function LoginFormInner() {
   const router = useRouter();
@@ -25,6 +25,21 @@ function LoginFormInner() {
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [loading, setLoading] = useState(false);
+
+  // 2FA Step State
+  const [is2FAStep, setIs2FAStep] = useState(false);
+  const [otpDigits, setOtpDigits] = useState<string[]>(["", "", "", "", "", ""]);
+  const [resendCooldown, setResendCooldown] = useState(0);
+  const [resending, setResending] = useState(false);
+  const otpInputRefs = useRef<Array<HTMLInputElement | null>>([]);
+
+  useEffect(() => {
+    if (resendCooldown <= 0) return;
+    const t = setInterval(() => {
+      setResendCooldown((c) => (c > 0 ? c - 1 : 0));
+    }, 1000);
+    return () => clearInterval(t);
+  }, [resendCooldown]);
 
   const canSubmit = useMemo(() => {
     const validEmail = /\S+@\S+\.\S+/.test(email);
@@ -60,6 +75,32 @@ function LoginFormInner() {
     }
 
     try {
+      const checkRes = await fetch("/api/auth/2fa/login-check", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: cleanEmail, password }),
+      });
+
+      const checkData = await checkRes.json().catch(() => ({}));
+      if (!checkRes.ok) {
+        toast.error(checkData.error || "ইমেইল অথবা পাসওয়ার্ড সঠিক নয়");
+        setLoading(false);
+        return;
+      }
+
+      if (checkData.requires2FA) {
+        setIs2FAStep(true);
+        setOtpDigits(["", "", "", "", "", ""]);
+        setResendCooldown(120);
+        setLoading(false);
+        toast.success(
+          checkData.message ||
+            "আপনার ইমেইলে ৬ ডিজিটের ২FA ভেরিফিকেশন কোড পাঠানো হয়েছে!"
+        );
+        setTimeout(() => otpInputRefs.current[0]?.focus(), 120);
+        return;
+      }
+
       const res = await signIn("credentials", {
         redirect: false,
         email: cleanEmail,
@@ -85,6 +126,111 @@ function LoginFormInner() {
     }
   };
 
+  const handleVerify2FALogin = async (codeOverride?: string) => {
+    const cleanEmail = email.trim().toLowerCase();
+    const code = codeOverride || otpDigits.join("");
+    if (code.length !== 6) {
+      toast.error("অনুগ্রহ করে ৬ ডিজিটের কোডটি সম্পূর্ণ লিখুন");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const res = await signIn("credentials", {
+        redirect: false,
+        email: cleanEmail,
+        password,
+        twoFactorCode: code,
+      });
+
+      if (res?.error) {
+        toast.error(
+          res.error === "CredentialsSignin"
+            ? "২FA ভেরিফিকেশন কোড সঠিক নয় বা মেয়াদ শেষ হয়েছে"
+            : res.error
+        );
+        setLoading(false);
+      } else {
+        toast.success("২FA ভেরিফিকেশন সফল! স্বাগতম।");
+        router.push(callbackUrl);
+        router.refresh();
+      }
+    } catch {
+      toast.error("যাচাই করতে সমস্যা হয়েছে");
+      setLoading(false);
+    }
+  };
+
+  const handleResend2FA = async () => {
+    if (resendCooldown > 0 || resending) return;
+    setResending(true);
+    try {
+      const res = await fetch("/api/auth/2fa/resend", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim().toLowerCase() }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        toast.error(data.error || "নতুন কোড পাঠানো যায়নি");
+        return;
+      }
+      setResendCooldown(120);
+      setOtpDigits(["", "", "", "", "", ""]);
+      toast.success("নতুন ৬ ডিজিটের কোড আপনার ইমেইলে পাঠানো হয়েছে");
+      setTimeout(() => otpInputRefs.current[0]?.focus(), 100);
+    } catch {
+      toast.error("নেটওয়ার্ক ত্রুটি");
+    } finally {
+      setResending(false);
+    }
+  };
+
+  const handleOtpDigitChange = (idx: number, val: string) => {
+    const clean = val.replace(/\D/g, "");
+    if (!clean) {
+      const next = [...otpDigits];
+      next[idx] = "";
+      setOtpDigits(next);
+      return;
+    }
+    if (clean.length > 1) {
+      const arr = clean.slice(0, 6).split("");
+      const next = ["", "", "", "", "", ""];
+      arr.forEach((d, i) => {
+        next[i] = d;
+      });
+      setOtpDigits(next);
+      if (arr.length === 6) {
+        handleVerify2FALogin(next.join(""));
+      } else {
+        otpInputRefs.current[Math.min(5, arr.length)]?.focus();
+      }
+      return;
+    }
+    const next = [...otpDigits];
+    next[idx] = clean;
+    setOtpDigits(next);
+    if (idx < 5) {
+      otpInputRefs.current[idx + 1]?.focus();
+    } else if (next.every((x) => x.length === 1)) {
+      handleVerify2FALogin(next.join(""));
+    }
+  };
+
+  const handleOtpKeyDown = (
+    idx: number,
+    e: React.KeyboardEvent<HTMLInputElement>
+  ) => {
+    if (e.key === "Backspace" && !otpDigits[idx] && idx > 0) {
+      otpInputRefs.current[idx - 1]?.focus();
+    } else if (e.key === "ArrowLeft" && idx > 0) {
+      otpInputRefs.current[idx - 1]?.focus();
+    } else if (e.key === "ArrowRight" && idx < 5) {
+      otpInputRefs.current[idx + 1]?.focus();
+    }
+  };
+
   return (
     <div className="w-full">
       <div className="max-w-7xl mx-auto px-5 py-10">
@@ -106,6 +252,73 @@ function LoginFormInner() {
 
           {/* Card Body & Form */}
           <div className="p-6 border-t border-gray-100">
+            {is2FAStep ? (
+              <div className="space-y-5">
+                <div className="bg-blue-50/80 border border-blue-200 rounded-xl p-4 text-center space-y-1.5">
+                  <div className="w-10 h-10 rounded-full bg-[#0F2C59] text-white flex items-center justify-center mx-auto">
+                    <FiShield className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-sm font-black text-[#0F2C59]">
+                    টু-ফ্যাক্টর ভেরিফিকেশন (2FA)
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    আপনার <span className="font-mono font-bold text-[#0F2C59]">{email}</span> ইমেইলে পাঠানো ৬ ডিজিটের কোডটি প্রবেশ করান (মেয়াদ ২ মিনিট):
+                  </p>
+                </div>
+
+                <div className="flex items-center justify-center gap-2">
+                  {otpDigits.map((digit, idx) => (
+                    <input
+                      key={idx}
+                      ref={(el) => {
+                        otpInputRefs.current[idx] = el;
+                      }}
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={6}
+                      value={digit}
+                      onChange={(e) => handleOtpDigitChange(idx, e.target.value)}
+                      onKeyDown={(e) => handleOtpKeyDown(idx, e)}
+                      className="w-11 h-12 sm:w-12 sm:h-13 text-center text-lg font-black font-mono rounded-xl border-2 border-slate-200 focus:border-[#0F2C59] focus:ring-2 focus:ring-[#0F2C59]/15 bg-slate-50 focus:bg-white text-[#0F2C59] focus:outline-none transition"
+                    />
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  disabled={loading || otpDigits.join("").length !== 6}
+                  onClick={() => handleVerify2FALogin()}
+                  className="bg-[#0F2C59] hover:bg-[#0A1E3C] p-2.5 rounded text-white w-full disabled:opacity-50 font-semibold transition cursor-pointer"
+                >
+                  {loading ? "যাচাই হচ্ছে..." : "ভেরিফাই ও লগইন করুন"}
+                </button>
+
+                <div className="flex items-center justify-between text-xs pt-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIs2FAStep(false);
+                      setOtpDigits(["", "", "", "", "", ""]);
+                    }}
+                    className="inline-flex items-center gap-1 font-semibold text-slate-600 hover:text-[#0F2C59] cursor-pointer"
+                  >
+                    <FiArrowLeft /> ফিরে যান
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={resendCooldown > 0 || resending}
+                    onClick={handleResend2FA}
+                    className="inline-flex items-center gap-1 font-bold text-[#C8102E] hover:underline disabled:opacity-50 cursor-pointer"
+                  >
+                    <FiRefreshCw className={resending ? "animate-spin" : ""} />
+                    {resendCooldown > 0
+                      ? `পুনরায় পাঠান (${resendCooldown}s)`
+                      : "নতুন কোড পাঠান"}
+                  </button>
+                </div>
+              </div>
+            ) : (
             <form onSubmit={handleLogin} className="flex flex-col gap-4">
               {/* Email Input with exact FiMail icon */}
               <div className="relative">
@@ -170,9 +383,10 @@ function LoginFormInner() {
                 type="submit"
                 disabled={!canSubmit}
               >
-                {loading ? "লগইন হচ্ছে..." : "লগইন করুন"}
+                {loading ? "যাচাই হচ্ছে..." : "লগইন করুন"}
               </button>
             </form>
+            )}
 
             {/* Registration Link */}
             <div className="flex flex-col items-center justify-center gap-2 mt-4 text-sm text-gray-600">

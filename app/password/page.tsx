@@ -17,6 +17,7 @@ import {
   FaXmark,
 } from 'react-icons/fa6';
 import { HiSparkles } from 'react-icons/hi2';
+import TwoFactorSettingsCard from '@/components/common/TwoFactorSettingsCard';
 
 export default function PasswordPage() {
   const { data: session, status } = useSession();

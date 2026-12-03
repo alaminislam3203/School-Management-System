@@ -1492,7 +1492,7 @@ export default function AdminLiveChatManager({
 
       {/* Edit Visitor Contact Modal */}
       {editContactOpen && (
-        <div className="fixed inset-0 z-[110] bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[130] bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white border border-slate-200 rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-3">
             <h3 className="text-sm font-black text-[#051e36]">
               ভিজিটরের যোগাযোগের তথ্য

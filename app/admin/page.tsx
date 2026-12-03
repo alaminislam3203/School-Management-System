@@ -28,6 +28,8 @@ import AdminSmsManager from "@/components/admin/AdminSmsManager";
 import AdminCoachingFeesManager from "@/components/admin/AdminCoachingFeesManager";
 import AdminVisitorsManager from "@/components/admin/AdminVisitorsManager";
 import AdminLiveChatManager from "@/components/admin/AdminLiveChatManager";
+import AdminUsersManager from "@/components/admin/AdminUsersManager";
+import TwoFactorSettingsCard from "@/components/common/TwoFactorSettingsCard";
 import { playAdminAlertSound, playUrgentAdminRing } from "@/lib/chatSound";
 import { PurchaseRecord } from "@/types";
 import {
@@ -55,6 +57,7 @@ import {
   FaChartPie,
   FaGlobe,
   FaComments,
+  FaUsersGear,
 } from "react-icons/fa6";
 
 const VALID_ADMIN_TABS: AdminTab[] = [
@@ -70,6 +73,7 @@ const VALID_ADMIN_TABS: AdminTab[] = [
   "gallery",
   "notices",
   "students",
+  "users",
   "subjects",
   "attendance",
   "sms",
@@ -734,6 +738,7 @@ export default function AdminPage() {
                   {activeTab === "gallery" && "ফটো গ্যালারি"}
                   {activeTab === "notices" && "নোটিশ বোর্ড"}
                   {activeTab === "students" && "শিক্ষার্থী তালিকা"}
+                  {activeTab === "users" && "ইউজার ও ২FA"}
                   {activeTab === "subjects" && "বিষয় ও পাঠ্যবই"}
                   {activeTab === "attendance" && "উপস্থিতি"}
                   {activeTab === "sms" && "এসএমএস সেন্টার"}
@@ -755,6 +760,7 @@ export default function AdminPage() {
                 {activeTab === "gallery" && "ফটো গ্যালারি আপলোড ও অ্যালবাম ব্যবস্থাপনা"}
                 {activeTab === "notices" && "ডায়নামিক নোটিশ প্রকাশ ও সম্পাদন"}
                 {activeTab === "students" && "শিক্ষার্থী ভর্তি ও ডাটাবেজ ব্যবস্থাপনা"}
+                {activeTab === "users" && "ইউজার ম্যানেজমেন্ট ও ২FA নিরাপত্তা"}
                 {activeTab === "subjects" && "শ্রেণিভিত্তিক বিষয় ও NCTB পাঠ্যবই"}
                 {activeTab === "attendance" && "রোল উপস্থিতি ও ক্লাসের ডিজিটাল হাজিরা"}
                 {activeTab === "sms" && "বাল্ক এসএমএস সেন্টার (BulkSMSBD)"}
@@ -775,6 +781,7 @@ export default function AdminPage() {
                 {activeTab === "gallery" && "কোচিং ও উৎসবের মুহূর্তগুলোর ছবি অ্যালবাম পরিচালনা করুন।"}
                 {activeTab === "notices" && "জরুরি বিজ্ঞপ্তি তৈরি করুন যা শিক্ষার্থী ও অভিভাবকদের ড্যাশবোর্ডে ভাসবে।"}
                 {activeTab === "students" && "নতুন শিক্ষার্থী নিবন্ধন, রোল নম্বর প্রদান ও তথ্য হালনাগাদ করুন।"}
+                {activeTab === "users" && "অ্যাডমিন, শিক্ষক ও শিক্ষার্থীদের রোল, পাসওয়ার্ড, সাসপেনশন এবং ২FA নিয়ন্ত্রণ করুন।"}
                 {activeTab === "subjects" && "শ্রেণি ৪-১২ এর পাঠ্যবই ও বিষয়ভিত্তিক কভার ছবি পরিচালনা করুন।"}
                 {activeTab === "attendance" && "প্রতিদিনের ক্লাসের রোলভিত্তিক উপস্থিতি শিট গ্রহণ করুন।"}
                 {activeTab === "sms" && "অভিভাবকদের কাছে ফি রিমাইন্ডার ও ফলাফল এসএমএস পাঠান।"}
@@ -924,6 +931,9 @@ export default function AdminPage() {
 
         {/* TAB 4: Manage & Add Students */}
         {activeTab === "students" && <AdminStudentsManager />}
+
+        {/* TAB 4.1: Admin User Management & 2FA Controls */}
+        {activeTab === "users" && <AdminUsersManager />}
 
         {/* TAB 4.5: Manage Class-wise Subjects & NCTB Books */}
         {activeTab === "subjects" && <AdminSubjectsManager />}
@@ -1161,6 +1171,9 @@ export default function AdminPage() {
               </div>
             </div>
 
+            {/* Two-Factor Authentication Settings */}
+            <TwoFactorSettingsCard />
+
             {/* Dynamic Landing Page Content Manager */}
             <AdminLandingManager />
           </div>
@@ -1254,6 +1267,7 @@ export default function AdminPage() {
                   {[
                     { id: "dashboard", label: "ড্যাশবোর্ড ওভারভিউ ও চার্ট", icon: FaChartPie, desc: "সার্বিক পরিসংখ্যান ও আয়" },
                     { id: "students", label: "শিক্ষার্থী তালিকা ও প্রোফাইল", icon: FaUsers, desc: "ভর্তি, রোল ও আইডি কার্ড" },
+                    { id: "users", label: "ইউজার ও ২FA ম্যানেজমেন্ট", icon: FaUsersGear, desc: "রোল, সাসপেন্ড, পাসওয়ার্ড ও ২FA" },
                     { id: "attendance", label: "দৈনিক রোল উপস্থিতি", icon: FaUserShield, desc: "উপস্থিতি গ্রহণ ও শিট" },
                     { id: "coachingFees", label: "কোচিং ফি ও রসিদ", icon: FaCircleCheck, desc: "বকেয়া, আদায় ও মানি রিসিট" },
                     { id: "sms", label: "বাল্ক ও সিঙ্গেল এসএমএস", icon: FaCommentSms, desc: "অভিভাবকদের নোটিফিকেশন" },

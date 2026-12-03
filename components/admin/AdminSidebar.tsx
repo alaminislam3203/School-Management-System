@@ -26,6 +26,7 @@ import {
   FaGraduationCap,
   FaGlobe,
   FaComments,
+  FaUsersGear,
 } from "react-icons/fa6";
 import { TbCashBanknote } from "react-icons/tb";
 
@@ -42,6 +43,7 @@ export type AdminTab =
   | "gallery"
   | "notices"
   | "students"
+  | "users"
   | "subjects"
   | "attendance"
   | "sms"
@@ -152,6 +154,12 @@ export default function AdminSidebar({
       label: "শিক্ষার্থী তালিকা ও ভর্তি",
       shortLabel: "শিক্ষার্থী",
       icon: FaUserGroup,
+    },
+    {
+      id: "users",
+      label: "ইউজার ও ২FA ম্যানেজমেন্ট",
+      shortLabel: "Users & 2FA",
+      icon: FaUsersGear,
     },
     {
       id: "purchases",

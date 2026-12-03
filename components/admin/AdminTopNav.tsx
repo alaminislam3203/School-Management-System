@@ -48,6 +48,7 @@ export const ADMIN_TAB_META: Record<AdminTab, RouteMeta> = {
   gallery: { title: "Photo Gallery", category: "Media" },
   notices: { title: "Notice Board", category: "Communication" },
   students: { title: "Student Database", category: "Records" },
+  users: { title: "User Management", category: "Security" },
   subjects: { title: "NCTB Books & Subjects", category: "Academics" },
   attendance: { title: "Daily Attendance", category: "Academics" },
   sms: { title: "Bulk SMS Center", category: "Communication" },
@@ -167,6 +168,7 @@ export default function AdminTopNav({
           m: "sms",
           v: "visitors",
           l: "liveChat",
+          u: "users",
           c: "settings",
         };
         if (keyMap[key]) {

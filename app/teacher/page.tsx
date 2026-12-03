@@ -372,7 +372,7 @@ export default function TeacherDashboardPage() {
 
           {/* Circle 4: PDF Protect */}
           <Link
-            href="/teacher/pdf-tools#protect"
+            href="/teacher/pdf-tools/protect"
             className="flex flex-col items-center group cursor-pointer text-center"
           >
             <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-slate-50 border-2 border-red-500/40 group-hover:border-red-600 shadow-2xs flex items-center justify-center transition-all group-hover:scale-105 group-hover:shadow-md mb-2">
@@ -424,7 +424,7 @@ export default function TeacherDashboardPage() {
 
           {/* Circle 5: PDF to Booklet */}
           <Link
-            href="/teacher/pdf-tools#booklet"
+            href="/teacher/pdf-tools/booklet"
             className="flex flex-col items-center group cursor-pointer text-center col-span-2 sm:col-span-1"
           >
             <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-slate-50 border-2 border-sky-500/40 group-hover:border-sky-600 shadow-2xs flex items-center justify-center transition-all group-hover:scale-105 group-hover:shadow-md mb-2">

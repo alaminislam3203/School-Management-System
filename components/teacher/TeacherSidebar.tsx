@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -39,16 +39,6 @@ export default function TeacherSidebar({
   const pathname = usePathname();
   const { status } = useSession();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeHash, setActiveHash] = useState("");
-
-  useEffect(() => {
-    const syncHash = () => {
-      setActiveHash(typeof window !== "undefined" ? window.location.hash : "");
-    };
-    syncHash();
-    window.addEventListener("hashchange", syncHash);
-    return () => window.removeEventListener("hashchange", syncHash);
-  }, [pathname]);
 
   const menuSections = [
     {
@@ -155,12 +145,12 @@ export default function TeacherSidebar({
       items: [
         {
           name: "PDF Protect",
-          href: "/teacher/pdf-tools#protect",
+          href: "/teacher/pdf-tools/protect",
           icon: FaFileShield,
         },
         {
           name: "PDF to Booklet",
-          href: "/teacher/pdf-tools#booklet",
+          href: "/teacher/pdf-tools/booklet",
           icon: FaBookOpen,
         },
       ],
@@ -233,31 +223,13 @@ export default function TeacherSidebar({
             <div className="space-y-1">
               {sec.items.map((item, iIdx) => {
                 const Icon = item.icon;
-                const [itemBasePath, itemHash] = item.href.split("#");
-                const isHashLink = Boolean(itemHash);
-                const isActive = isHashLink
-                  ? pathname === itemBasePath &&
-                    (activeHash === `#${itemHash}` ||
-                      (!activeHash && itemHash === "protect"))
-                  : item.exact
+                const isActive = item.exact
                   ? pathname === item.href
                   : pathname === item.href ||
                     (item.href !== "/teacher" &&
                       pathname.startsWith(item.href));
 
-                const handleItemClick = () => {
-                  setMobileOpen(false);
-                  if (itemHash) {
-                    setActiveHash(`#${itemHash}`);
-                    const targetEl = document.getElementById(itemHash);
-                    if (targetEl) {
-                      targetEl.scrollIntoView({
-                        behavior: "smooth",
-                        block: "start",
-                      });
-                    }
-                  }
-                };
+                const handleItemClick = () => setMobileOpen(false);
 
                 // Special Green style for 'পার্সোনাল ডেটাবেজ'
                 if (item.isSpecialGreen) {

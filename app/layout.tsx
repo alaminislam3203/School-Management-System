@@ -206,7 +206,7 @@ const organizationJsonLd = {
       description:
         "৪র্থ থেকে দ্বাদশ (HSC) শ্রেণি পর্যন্ত ডিজিটাল শিক্ষা, অনলাইন কুইজ, মডেল টেস্ট, লেকচার শিট ও পরীক্ষার ফলাফল ব্যবস্থাপনা একাডেমি।",
       telephone: "01712592519",
-      email: "robiulnil101@gmail.com",
+      email: "shikkhanova@gmail.com",
       address: {
         "@type": "PostalAddress",
         streetAddress: "জুম্মাপাড়া",

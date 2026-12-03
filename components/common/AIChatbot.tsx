@@ -110,6 +110,8 @@ export default function AIChatbot() {
   const [actions, setActions] = useState<ActionChip[]>([]);
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [unreadCount, setUnreadCount] = useState(0);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [animatedPlaceholder, setAnimatedPlaceholder] = useState("");
   const [showProactiveTeaser, setShowProactiveTeaser] = useState(false);
   const [proactivePreview, setProactivePreview] = useState<{
     senderName?: string | null;
@@ -433,10 +435,106 @@ export default function AIChatbot() {
     if (next) unlockChatAudio();
   };
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 80);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Mobile full-screen body scroll lock when chat is open
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (isOpen && window.innerWidth < 640) {
+      const prev = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = prev;
+      };
+    }
+  }, [isOpen]);
+
+  // Typewriter loop animation for input placeholder
+  useEffect(() => {
+    if (!isOpen || input.length > 0) {
+      setAnimatedPlaceholder("");
+      return;
+    }
+
+    const fullText =
+      mode === "live"
+        ? "টিমের জন্য আপনার বার্তা লিখুন..."
+        : "আপনার প্রশ্ন লিখুন (বাংলা / English)...";
+
+    let graphemes: string[];
+    const intlObj = Intl as unknown as {
+      Segmenter?: new (
+        locale: string,
+        opts: { granularity: "grapheme" }
+      ) => { segment: (s: string) => Iterable<{ segment: string }> };
+    };
+    if (typeof Intl !== "undefined" && intlObj.Segmenter) {
+      const seg = new intlObj.Segmenter("bn", { granularity: "grapheme" });
+      graphemes = Array.from(seg.segment(fullText), (x) => x.segment);
+    } else {
+      graphemes = Array.from(fullText);
+    }
+
+    let idx = 0;
+    let phase: "typing" | "hold" | "erasing" | "wait" = "typing";
+    let timer: ReturnType<typeof setTimeout>;
+    let cancelled = false;
+
+    const tick = () => {
+      if (cancelled) return;
+      if (phase === "typing") {
+        idx += 1;
+        setAnimatedPlaceholder(graphemes.slice(0, idx).join("") + "|");
+        if (idx >= graphemes.length) {
+          phase = "hold";
+          timer = setTimeout(tick, 1300);
+        } else {
+          timer = setTimeout(tick, 68);
+        }
+      } else if (phase === "hold") {
+        setAnimatedPlaceholder(fullText);
+        phase = "erasing";
+        timer = setTimeout(tick, 450);
+      } else if (phase === "erasing") {
+        idx -= 1;
+        if (idx <= 0) {
+          idx = 0;
+          setAnimatedPlaceholder("");
+          phase = "wait";
+          timer = setTimeout(tick, 380);
+        } else {
+          setAnimatedPlaceholder(graphemes.slice(0, idx).join("") + "|");
+          timer = setTimeout(tick, 28);
+        }
+      } else {
+        phase = "typing";
+        timer = setTimeout(tick, 120);
+      }
+    };
+
+    timer = setTimeout(tick, 180);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [isOpen, input, mode]);
+
   if (isAdminRoute) return null;
 
   return (
-    <div className="fixed bottom-[78px] right-3 lg:bottom-6 lg:right-6 z-40 flex flex-col items-end">
+    <div
+      className={`fixed bottom-[78px] right-3 lg:bottom-6 lg:right-6 flex flex-col items-end ${
+        isOpen ? "z-50" : "z-40"
+      }`}
+    >
       {/* Proactive Admin Message Teaser */}
       {!isOpen && showProactiveTeaser && (
         <div
@@ -472,9 +570,9 @@ export default function AIChatbot() {
         </div>
       )}
 
-      {/* Expanded Chat Window */}
+      {/* Expanded Chat Window (Full screen on mobile, compact card on desktop) */}
       {isOpen && (
-        <div className="mb-3 w-[calc(100vw-24px)] sm:w-[395px] h-[540px] max-h-[calc(100vh-120px)] bg-white border border-slate-200/90 rounded-3xl shadow-[0_24px_65px_-12px_rgba(5,30,54,0.35)] flex flex-col overflow-hidden">
+        <div className="fixed inset-0 w-screen h-[100dvh] rounded-none mb-0 z-50 sm:static sm:mb-3 sm:w-[395px] sm:h-[540px] sm:max-h-[calc(100vh-120px)] sm:rounded-3xl bg-white border-0 sm:border sm:border-slate-200/90 shadow-[0_24px_65px_-12px_rgba(5,30,54,0.35)] flex flex-col overflow-hidden">
           {/* Header — Shikkha Nova Deep Navy + Signature Crimson */}
           <div className="bg-gradient-to-r from-[#051e36] via-[#0A1E3C] to-[#0F2C59] text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-2.5 min-w-0">
@@ -534,7 +632,8 @@ export default function AIChatbot() {
                 title="বন্ধ করুন"
                 className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition"
               >
-                <Minimize2 size={16} />
+                <X size={18} className="sm:hidden" />
+                <Minimize2 size={16} className="hidden sm:block" />
               </button>
             </div>
           </div>
@@ -679,11 +778,7 @@ export default function AIChatbot() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder={
-                mode === "live"
-                  ? "টিমের জন্য আপনার বার্তা লিখুন..."
-                  : "আপনার প্রশ্ন লিখুন (বাংলা / English)..."
-              }
+              placeholder={animatedPlaceholder}
               className="flex-1 text-xs sm:text-[13px] px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0F2C59]/25 focus:bg-white text-slate-900 placeholder:text-slate-400"
             />
             <button
@@ -702,7 +797,7 @@ export default function AIChatbot() {
         </div>
       )}
 
-      {/* Floating Launcher Pill Button */}
+      {/* Floating Launcher Pill Button (Icon-only on mobile, animates to icon-only on desktop scroll) */}
       <button
         type="button"
         onClick={() => {
@@ -714,28 +809,36 @@ export default function AIChatbot() {
             setShowProactiveTeaser(false);
           }
         }}
-        className="group relative inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-[#051e36] via-[#0F2C59] to-[#C8102E] text-white shadow-[0_12px_32px_-4px_rgba(200,16,46,0.45)] hover:shadow-[0_16px_38px_-4px_rgba(5,30,54,0.55)] hover:-translate-y-0.5 transition-all duration-200 border border-white/20"
+        className={`group relative items-center rounded-full bg-gradient-to-r from-[#051e36] via-[#0F2C59] to-[#C8102E] text-white shadow-[0_12px_32px_-4px_rgba(200,16,46,0.45)] hover:shadow-[0_16px_38px_-4px_rgba(5,30,54,0.55)] hover:-translate-y-0.5 transition-all duration-300 ease-out border border-white/20 p-2.5 ${
+          isOpen ? "hidden sm:inline-flex" : "inline-flex"
+        } ${isScrolled ? "sm:p-3 sm:gap-0" : "sm:px-4 sm:py-3"}`}
         aria-label="Open Shikkha Nova Live Chat & AI"
       >
-        <div className="relative flex items-center justify-center w-7 h-7 rounded-full bg-white/15">
+        <div className="relative flex items-center justify-center w-8 h-8 sm:w-7 sm:h-7 rounded-full bg-white/15 shrink-0">
           {isOpen ? (
-            <X size={17} />
+            <X size={18} />
           ) : (
             <MessageCircle
-              size={17}
+              size={18}
               className="group-hover:scale-110 transition"
             />
           )}
           <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#051e36] animate-pulse" />
         </div>
-        <div className="text-left leading-tight pr-0.5">
+        <div
+          className={`hidden sm:block text-left leading-tight overflow-hidden whitespace-nowrap transition-all duration-300 ease-out ${
+            isScrolled
+              ? "max-w-0 opacity-0 ml-0 pr-0"
+              : "max-w-[160px] opacity-100 ml-2.5 pr-0.5"
+          }`}
+        >
           <div className="text-[11px] font-extrabold tracking-wide uppercase flex items-center gap-1">
             {mode === "live" ? "LIVE CHAT" : "AI CHAT"}
             <span className="px-1 py-0.2 rounded bg-white/20 text-[9px]">
               24/7
             </span>
           </div>
-          <div className="text-[10px] text-slate-200 font-medium hidden sm:block">
+          <div className="text-[10px] text-slate-200 font-medium">
             সহায়তা ও প্রশ্নোত্তর
           </div>
         </div>

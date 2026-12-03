@@ -31,7 +31,6 @@ interface CardLightConfig {
   badgeBg: string;
   badgeBorder: string;
   badgeText: string;
-  topBarGradient: string;
   cardBg: string;
   borderHover: string;
   numberColor: string;
@@ -46,7 +45,6 @@ const LIGHT_CARD_CONFIGS: CardLightConfig[] = [
     badgeBg: 'bg-blue-50 text-blue-700',
     badgeBorder: 'border-blue-200/80',
     badgeText: 'সক্রিয় ব্যাচ',
-    topBarGradient: 'from-blue-500 via-indigo-500 to-blue-400',
     cardBg: 'bg-gradient-to-b from-blue-50/30 via-white to-white',
     borderHover: 'hover:border-blue-300 hover:shadow-blue-500/10',
     numberColor: 'text-[#0A1E3C] group-hover:text-blue-600',
@@ -59,7 +57,6 @@ const LIGHT_CARD_CONFIGS: CardLightConfig[] = [
     badgeBg: 'bg-amber-50 text-amber-800',
     badgeBorder: 'border-amber-200/80',
     badgeText: 'ধারাবাহিক সাফল্য',
-    topBarGradient: 'from-amber-400 via-orange-400 to-amber-300',
     cardBg: 'bg-gradient-to-b from-amber-50/30 via-white to-white',
     borderHover: 'hover:border-amber-300 hover:shadow-amber-500/10',
     numberColor: 'text-[#0A1E3C] group-hover:text-amber-600',
@@ -72,7 +69,6 @@ const LIGHT_CARD_CONFIGS: CardLightConfig[] = [
     badgeBg: 'bg-emerald-50 text-emerald-800',
     badgeBorder: 'border-emerald-200/80',
     badgeText: 'আপডেটেড রিসোর্স',
-    topBarGradient: 'from-emerald-500 via-teal-500 to-emerald-400',
     cardBg: 'bg-gradient-to-b from-emerald-50/30 via-white to-white',
     borderHover: 'hover:border-emerald-300 hover:shadow-emerald-500/10',
     numberColor: 'text-[#0A1E3C] group-hover:text-emerald-600',
@@ -85,7 +81,6 @@ const LIGHT_CARD_CONFIGS: CardLightConfig[] = [
     badgeBg: 'bg-rose-50 text-rose-800',
     badgeBorder: 'border-rose-200/80',
     badgeText: 'রিয়েল-টাইম টেস্ট',
-    topBarGradient: 'from-[#C8102E] via-rose-500 to-red-400',
     cardBg: 'bg-gradient-to-b from-rose-50/30 via-white to-white',
     borderHover: 'hover:border-rose-300 hover:shadow-rose-500/10',
     numberColor: 'text-[#0A1E3C] group-hover:text-[#C8102E]',
@@ -146,7 +141,7 @@ const INITIAL_STATS: StatData[] = [
   },
   {
     id: 'stat-quizzes',
-    targetNumber: 100,
+    targetNumber: 5700,
     suffix: '+',
     label: 'মডেল টেস্ট ও কুইজ',
     badgeText: 'রিয়েল-টাইম টেস্ট',
@@ -287,11 +282,6 @@ export default function StatsCounterSection() {
               suppressHydrationWarning
               className={`group relative overflow-hidden rounded-2xl sm:rounded-3xl ${config.cardBg} border border-slate-200/80 p-3.5 sm:p-5 lg:p-6 shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between ${config.borderHover}`}
             >
-              {/* Top Accent Strip with Hover Expansion */}
-              <div
-                className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${config.topBarGradient} opacity-80 group-hover:opacity-100 group-hover:h-1.5 transition-all duration-300`}
-              />
-
               {/* Faint Background Watermark Icon */}
               <div className="absolute -right-3 -top-3 opacity-[0.035] group-hover:opacity-[0.07] group-hover:scale-125 group-hover:rotate-6 transition-all duration-500 pointer-events-none text-slate-800">
                 <IconComp className="w-20 h-20 sm:w-28 sm:h-28" />

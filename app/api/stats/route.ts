@@ -91,7 +91,7 @@ export async function GET() {
 
     // 6 free class tests + packages + custom cards + subject question sets
     const baseQuizzes = 6 + DEFAULT_QUIZ_PACKAGES.length + customCardsCount * 10;
-    const configuredQuizzes = parseNumber(landingStats[3]?.value || '১০০+', 100);
+    const configuredQuizzes = parseNumber(landingStats[3]?.value || '৫,৭০০+', 5700);
     const finalQuizzesCount = Math.max(configuredQuizzes.num, baseQuizzes);
 
     return NextResponse.json({

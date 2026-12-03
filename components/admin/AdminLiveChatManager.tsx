@@ -894,7 +894,16 @@ export default function AdminLiveChatManager({
 
                   <button
                     type="button"
-                    onClick={() => handleDeleteSession(selectedSession.id)}
+                    onClick={() =>
+                      setDeleteSessionTarget({
+                        id: selectedSession.id,
+                        label:
+                          selectedSession.visitorName ||
+                          selectedSession.visitorPhone ||
+                          selectedSession.visitorEmail ||
+                          `Visitor #${selectedSession.id.slice(-5)}`,
+                      })
+                    }
                     className="p-1.5 rounded-xl bg-red-50 text-[#C8102E] hover:bg-[#C8102E] hover:text-white transition cursor-pointer"
                     title="সেশন মুছুন"
                   >
@@ -1571,6 +1580,58 @@ export default function AdminLiveChatManager({
               >
                 সেভ করুন
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Styled Delete Chat Session Confirmation Modal */}
+      {deleteSessionTarget && (
+        <div className="fixed inset-0 z-[130] bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150">
+          <div className="bg-white border border-slate-200 rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl">
+            <div className="h-1.5 bg-gradient-to-r from-[#051e36] via-[#0F2C59] to-[#C8102E]" />
+            <div className="p-6 space-y-4">
+              <div className="flex items-start gap-3.5">
+                <div className="w-11 h-11 rounded-2xl bg-red-50 border border-red-200 text-[#C8102E] flex items-center justify-center shrink-0">
+                  <Trash2 size={20} />
+                </div>
+                <div>
+                  <h3 className="text-base font-black text-[#051e36]">
+                    চ্যাট সেশন মুছে ফেলতে চান?
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    সেশন:{" "}
+                    <span className="font-bold text-slate-700">
+                      {deleteSessionTarget.label}
+                    </span>
+                  </p>
+                </div>
+              </div>
+
+              <div className="bg-red-50/70 border border-red-200/80 rounded-xl p-3 text-xs text-[#9e0b22] leading-relaxed">
+                এই চ্যাট সেশনের সব মেসেজ ও কথোপকথন স্থায়ীভাবে মুছে যাবে এবং
+                পুনরুদ্ধার করা যাবে না।
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-1">
+                <button
+                  type="button"
+                  disabled={deletingSession}
+                  onClick={() => setDeleteSessionTarget(null)}
+                  className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer"
+                >
+                  বাতিল
+                </button>
+                <button
+                  type="button"
+                  disabled={deletingSession}
+                  onClick={confirmDeleteSession}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#C8102E] to-[#9e0b22] text-white text-xs font-bold shadow-xs hover:opacity-95 disabled:opacity-60 transition cursor-pointer"
+                >
+                  <Trash2 size={13} />
+                  {deletingSession ? "মুছে ফেলা হচ্ছে..." : "হ্যাঁ, মুছে ফেলুন"}
+                </button>
+              </div>
             </div>
           </div>
         </div>

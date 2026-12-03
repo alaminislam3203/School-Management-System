@@ -6,7 +6,7 @@ import {
   DEFAULT_QUIZ_PRICES,
   DEFAULT_QUIZ_PACKAGES,
 } from "@/lib/defaultQuizData";
-import { NCTB_CLASSES, getSubjectsForClass } from "@/lib/nctbSubjects";
+import { NCTB_CLASSES, NCTB_SUBJECT_DATABASE } from "@/lib/nctbSubjects";
 import fs from "fs";
 import path from "path";
 
@@ -805,29 +805,52 @@ function generateFullKnowledgeBuiltInReply(
   // 9. Class-Specific Subjects & NCTB Info (Class 4-12!)
   if (
     reqClass !== null ||
-    /subject|বিষয়|বই|nctb|class|শ্রেণি|৪র্থ|৫ম|৬ষ্ঠ|৭ম|৮ম|নবম|দশম|একাদশ|দ্বাদশ|ssc|hsc/i.test(
+    /subject|বিষয়|বই|nctb|class|শ্রেণি|অধ্যায়|chapter|৪র্থ|৫ম|৬ষ্ঠ|৭ম|৮ম|নবম|দশম|একাদশ|দ্বাদশ|ssc|hsc/i.test(
       m
     )
   ) {
-    const targetCls = reqClass || 9;
-    const classMeta = NCTB_CLASSES.find((c) => c.grade === targetCls);
-    const subjData = getSubjectsForClass(targetCls);
-    const subjList =
-      subjData.type === "simple"
-        ? subjData.subjects.slice(0, 8).map((s) => s.bn).join(", ")
-        : `**বাধ্যতামূলক:** ${subjData.compulsory.map((s) => s.bn).join(", ")}\n• **বিজ্ঞান:** ${subjData.science.map((s) => s.bn).join(", ")}\n• **মানবিক:** ${subjData.humanities.slice(0, 5).map((s) => s.bn).join(", ")}...\n• **ব্যবসায় শিক্ষা:** ${subjData.commerce.map((s) => s.bn).join(", ")}`;
+    const rawCls = reqClass || 10;
+    const mappedGrade = rawCls === 9 ? 10 : rawCls === 11 ? 12 : rawCls;
+    const classMeta = NCTB_CLASSES.find((c) => c.grade === mappedGrade);
+    const matchingSubjects = NCTB_SUBJECT_DATABASE.filter((s) =>
+      s.classGrades.includes(mappedGrade)
+    );
 
-    const classPdfs = knowledge.pdfs.filter((p) => p.classGrade === targetCls).slice(0, 3);
+    const subjList =
+      matchingSubjects.length > 0
+        ? matchingSubjects
+            .slice(0, 10)
+            .map((s) => `${s.name}${s.code ? ` (${s.code})` : ""}`)
+            .join(", ")
+        : "বাংলা, ইংরেজি, গণিত, বিজ্ঞান ও আইসিটি";
+
+    // Also show chapters if a specific subject is mentioned
+    const specificSubj = matchingSubjects.find((s) =>
+      m
+        .split(/\s+/)
+        .some((w) => w.length >= 2 && s.name.toLowerCase().includes(w))
+    );
+    const chapterBlock =
+      specificSubj && specificSubj.chapters.length > 0
+        ? `\n\n**${specificSubj.name}-এর অধ্যায়সমূহ:**\n${specificSubj.chapters
+            .slice(0, 8)
+            .map((ch) => `• ${ch}`)
+            .join("\n")}`
+        : "";
+
+    const classPdfs = knowledge.pdfs
+      .filter((p) => p.classGrade === rawCls || p.classGrade === mappedGrade)
+      .slice(0, 3);
     const pdfHighlight =
       classPdfs.length > 0
-        ? `\n\n**${classMeta?.bn || `শ্রেণি ${targetCls}`}-এর জনপ্রিয় পিডিএফ শিট:**\n${classPdfs
+        ? `\n\n**${classMeta?.label || `শ্রেণি ${rawCls}`}-এর জনপ্রিয় পিডিএফ শিট:**\n${classPdfs
             .map((p) => `• ${p.title} (${p.isFree ? "ফ্রি" : `৳${p.price}`})`)
             .join("\n")}`
         : "";
 
     return isBn
-      ? `**${classMeta?.bn || `শ্রেণি ${targetCls}`} — বিষয় ও পড়াশোনার তথ্য:**\n• **বিষয়সমূহ:** ${subjList}\n• এই শ্রেণির অধ্যায়ভিত্তিক **পিডিএফ শিট**, **অনলাইন MCQ কুইজ**, **ভিডিও ক্লাস** ও **ব্যাচ ভর্তি** সবই চালু রয়েছে।${pdfHighlight}\n\nসংশ্লিষ্ট সেকশনে যেতে নিচের বাটনে ক্লিক করুন:`
-      : `**${classMeta?.en || `Class ${targetCls}`} Academic Program:**\n• **Subjects:** ${subjList}\n• Chapter-wise PDF sheets, MCQ quizzes, video lessons, and live batches are available. Use the buttons below to explore!`;
+      ? `**${classMeta?.label || `শ্রেণি ${rawCls}`} — বিষয় ও পড়াশোনার তথ্য:**\n• **বিষয়সমূহ:** ${subjList}\n• এই শ্রেণির অধ্যায়ভিত্তিক **পিডিএফ শিট**, **অনলাইন MCQ কুইজ**, **ভিডিও ক্লাস** ও **ব্যাচ ভর্তি** সবই চালু রয়েছে।${chapterBlock}${pdfHighlight}\n\nসংশ্লিষ্ট সেকশনে যেতে নিচের বাটনে ক্লিক করুন:`
+      : `**${classMeta?.label || `Class ${rawCls}`} Academic Program:**\n• **Subjects:** ${subjList}\n• Chapter-wise PDF sheets, MCQ quizzes, video lessons, and live batches are available.${chapterBlock} Use the buttons below to explore!`;
   }
 
   // 10. Video Lessons

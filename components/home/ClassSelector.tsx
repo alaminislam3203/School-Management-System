@@ -1,13 +1,89 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import type { AnimationItem } from "lottie-web";
 import {
   FaBookOpen,
   FaArrowRight,
   FaFilePdf,
   FaCircleQuestion,
 } from "react-icons/fa6";
+
+let lottiePromise: Promise<typeof import("lottie-web")> | null = null;
+const animationCache = new Map<string, Promise<Record<string, unknown> | null>>();
+
+function loadLottieWeb() {
+  if (!lottiePromise) {
+    lottiePromise = import("lottie-web");
+  }
+  return lottiePromise;
+}
+
+function loadAnimationJson(path: string) {
+  let cached = animationCache.get(path);
+  if (!cached) {
+    cached = fetch(path)
+      .then((res) => (res.ok ? res.json() : null))
+      .catch(() => null);
+    animationCache.set(path, cached);
+  }
+  return cached;
+}
+
+function HoverLottieIcon({ type }: { type: "sheet" | "mcq" }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let destroyed = false;
+    let animInstance: AnimationItem | null = null;
+    const path =
+      type === "sheet" ? "/animations/sheet.json" : "/animations/mcq.json";
+
+    Promise.all([loadLottieWeb(), loadAnimationJson(path)]).then(
+      ([lottieMod, rawData]) => {
+        if (destroyed || !containerRef.current || !rawData) return;
+        const lottie = lottieMod.default || lottieMod;
+        const clonedData =
+          typeof structuredClone === "function"
+            ? structuredClone(rawData)
+            : JSON.parse(JSON.stringify(rawData));
+
+        containerRef.current.innerHTML = "";
+        animInstance = lottie.loadAnimation({
+          container: containerRef.current,
+          renderer: "svg",
+          loop: true,
+          autoplay: true,
+          animationData: clonedData,
+          rendererSettings: {
+            preserveAspectRatio: "xMidYMid meet",
+          },
+        });
+      }
+    );
+
+    return () => {
+      destroyed = true;
+      if (animInstance) {
+        animInstance.destroy();
+        animInstance = null;
+      }
+    };
+  }, [type]);
+
+  return (
+    <div
+      className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white border flex items-center justify-center p-1 shadow-sm ${
+        type === "mcq"
+          ? "border-rose-200/90 shadow-rose-500/10"
+          : "border-sky-200/90 shadow-sky-500/10"
+      }`}
+    >
+      <div ref={containerRef} className="w-full h-full" />
+    </div>
+  );
+}
 
 type StageFilter = "all" | "primary" | "junior" | "ssc" | "hsc";
 
@@ -222,14 +298,23 @@ function ClassCardItem({
 
       {/* Center Content */}
       <div className="relative z-10 flex flex-col items-center space-y-1.5 mb-3 pt-1">
-        <div
-          className={`px-3 py-1.5 rounded-xl border ${c.accent.pillBg} shadow-2xs transition-transform duration-300 group-hover:scale-105`}
-        >
-          <span
-            className={`text-xl sm:text-2xl font-black ${c.accent.numText} inline-block tracking-tight leading-none`}
-          >
-            {c.shortNumber}
-          </span>
+        {/* Top Visual Slot: Grade Pill by default, Lottie Animation on Button Hover */}
+        <div className="h-14 flex items-center justify-center w-full">
+          {hoveredType ? (
+            <div className="animate-in fade-in zoom-in-95 duration-200">
+              <HoverLottieIcon type={hoveredType} />
+            </div>
+          ) : (
+            <div
+              className={`px-3.5 py-2 rounded-xl border ${c.accent.pillBg} shadow-2xs transition-transform duration-300 group-hover:scale-105`}
+            >
+              <span
+                className={`text-xl sm:text-2xl font-black ${c.accent.numText} inline-block tracking-tight leading-none`}
+              >
+                {c.shortNumber}
+              </span>
+            </div>
+          )}
         </div>
 
         <h3 className="text-xs sm:text-sm font-bold text-slate-800 leading-tight pt-0.5">
@@ -312,6 +397,11 @@ export default function ClassSelector() {
 
   useEffect(() => {
     let active = true;
+    // Warm up Lottie player + JSON animations for instant hover playback
+    loadLottieWeb().catch(() => {});
+    loadAnimationJson("/animations/sheet.json");
+    loadAnimationJson("/animations/mcq.json");
+
     fetch("/api/pdfs")
       .then((res) => res.json())
       .then((data) => {

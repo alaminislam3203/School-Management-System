@@ -163,6 +163,122 @@ model PasswordResetToken {
   @@index([email])
 }
 
+model DailyVisitor {
+  id           String   @id @default(cuid())
+  date         String   @unique
+  uniqueCount  Int      @default(0)
+  totalHits    Int      @default(0)
+  desktopCount Int      @default(0)
+  mobileCount  Int      @default(0)
+  tabletCount  Int      @default(0)
+  updatedAt    DateTime @updatedAt @default(now())
+}
+
+model VisitorLog {
+  id         String   @id @default(cuid())
+  visitorId  String
+  ip         String
+  page       String
+  referrer   String?
+  source     String?
+  country    String?
+  city       String?
+  region     String?
+  isp        String?
+  device     String?
+  os         String?
+  browser    String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+
+  @@index([visitorId])
+  @@index([ip])
+  @@index([createdAt])
+}
+
+model VisitorSession {
+  id            String   @id @default(cuid())
+  visitorId     String   @unique
+  ip            String
+  country       String?
+  countryCode   String?
+  city          String?
+  region        String?
+  timezone      String?
+  isp           String?
+  lat           Float?
+  lon           Float?
+  device        String?
+  os            String?
+  browser       String?
+  userAgent     String?
+  language      String?
+  screenSize    String?
+  referrer      String?
+  source        String?
+  utmSource     String?
+  utmMedium     String?
+  utmCampaign   String?
+  currentPage   String?
+  pagesVisited  Json?
+  pageViewCount Int      @default(1)
+  totalSeconds  Int      @default(0)
+  visitCount    Int      @default(1)
+  firstSeen     DateTime @default(now())
+  lastSeen      DateTime @default(now())
+  chatSessionId String?
+  visitorName   String?
+  visitorEmail  String?
+  visitorPhone  String?
+  isBot         Boolean  @default(false)
+
+  @@index([ip])
+  @@index([lastSeen])
+}
+
+model BlockedIp {
+  id        String   @id @default(cuid())
+  ip        String   @unique
+  reason    String?
+  blockedBy String   @default("Admin")
+  createdAt DateTime @default(now())
+}
+
+model ChatSession {
+  id               String        @id @default(cuid())
+  visitorName      String?
+  visitorEmail     String?
+  visitorPhone     String?
+  status           String        @default("active")
+  mode             String        @default("ai")
+  needsHuman       Boolean       @default(false)
+  unreadAdmin      Int           @default(0)
+  unreadVisitor    Int           @default(0)
+  language         String        @default("bn")
+  detectedInterest String?
+  pageUrl          String?
+  lastMessage      String?
+  lastMessageAt    DateTime      @default(now())
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt @default(now())
+  messages         ChatMessage[]
+}
+
+model ChatMessage {
+  id          String      @id @default(cuid())
+  sessionId   String
+  session     ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  sender      String
+  senderName  String?
+  senderImage String?
+  senderRole  String?
+  content     String      @db.Text
+  metadata    Json?
+  createdAt   DateTime    @default(now())
+
+  @@index([sessionId, createdAt])
+}
+
 
 
 

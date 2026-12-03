@@ -413,3 +413,59 @@ export function adminActivityAlertTemplate({
     useCid,
   });
 }
+
+/**
+ * 7. LIVE CHAT TEAM REPLY EMAIL (Shikkha Nova Support Team -> Visitor)
+ */
+export function liveChatReplyTemplate({
+  visitorName = "শিক্ষার্থী",
+  agentName = "Shikkha Nova Support",
+  replyMessage = "",
+  chatUrl = "/",
+  useCid = true,
+}: {
+  visitorName?: string;
+  agentName?: string;
+  replyMessage?: string;
+  chatUrl?: string;
+  useCid?: boolean;
+}) {
+  const { siteUrl } = getBrandImageUrls(useCid);
+  const fullUrl = chatUrl.startsWith("http") ? chatUrl : `${siteUrl}${chatUrl}`;
+
+  const bodyHtml = `
+    <p style="margin:0 0 12px;font-size:15.5px;color:#0f172a;">
+      আসসালামু আলাইকুম <strong>${escapeHtml(visitorName || "শিক্ষার্থী")}</strong>,
+    </p>
+    <p style="margin:0 0 18px;font-size:14px;color:#334155;line-height:1.7;">
+      শিক্ষানোভা একাডেমির লাইভ সাপোর্ট থেকে <strong>${escapeHtml(agentName)}</strong> আপনার বার্তার উত্তর দিয়েছেন:
+    </p>
+
+    <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background-color:#f8fafc;border-left:4px solid #C8102E;border-radius:14px;padding:18px 20px;margin-bottom:18px;">
+      <tr>
+        <td style="font-size:14px;color:#0f172a;line-height:1.75;white-space:pre-wrap;">
+          ${escapeHtml(replyMessage)}
+        </td>
+      </tr>
+    </table>
+
+    <p style="margin:0;font-size:13px;color:#64748b;line-height:1.6;">
+      সরাসরি ওয়েবসাইটে ফিরে গিয়ে লাইভ চ্যাট চালিয়ে যেতে নিচের বাটনে ক্লিক করুন অথবা জরুরি প্রয়োজনে কল করুন: <strong>01712592519</strong>।
+    </p>
+  `;
+
+  return renderBrandCardEmail({
+    title: "লাইভ চ্যাট থেকে নতুন উত্তর",
+    badgeText: "Live Support Reply",
+    badgeBg: "#ecfdf5",
+    badgeBorder: "#a7f3d0",
+    badgeColor: "#059669",
+    subtitle: "শিক্ষানোভা একাডেমি সাপোর্ট টিম",
+    bodyHtml,
+    ctaPrimary: {
+      label: "ওয়েবসাইটে ফিরে চ্যাট করুন",
+      url: fullUrl,
+    },
+    useCid,
+  });
+}

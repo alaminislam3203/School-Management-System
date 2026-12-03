@@ -1,0 +1,212 @@
+import { NextResponse } from "next/server";
+import {
+  getOrCreateSession,
+  addChatMessage,
+  getSessionMessages,
+  updateSessionState,
+} from "@/lib/chatStore";
+import {
+  generateAiResponse,
+  detectLanguage,
+  type ChatActionButton,
+} from "@/lib/aiEngine";
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+
+export const dynamic = "force-dynamic";
+
+export async function GET(req: Request) {
+  try {
+    const { searchParams } = new URL(req.url);
+    const sessionId = searchParams.get("sessionId");
+    const pageUrl = searchParams.get("pageUrl") || "/";
+    const markRead = searchParams.get("markRead") === "1";
+
+    if (!sessionId) {
+      return NextResponse.json({ session: null, messages: [] });
+    }
+
+    const session = await getOrCreateSession(sessionId, { pageUrl });
+    if (markRead && session.unreadVisitor > 0) {
+      await updateSessionState(session.id, { unreadVisitor: 0 });
+    }
+
+    const messages = await getSessionMessages(session.id);
+
+    return NextResponse.json({
+      session: {
+        id: session.id,
+        mode: session.mode,
+        needsHuman: session.needsHuman,
+        status: session.status,
+        language: session.language,
+        unreadVisitor: markRead ? 0 : session.unreadVisitor,
+        visitorName: session.visitorName,
+        visitorEmail: session.visitorEmail,
+        visitorPhone: session.visitorPhone,
+        detectedInterest: session.detectedInterest,
+      },
+      messages,
+    });
+  } catch (err) {
+    console.error("[/api/chat GET] error:", err);
+    return NextResponse.json(
+      { error: "Failed to fetch messages" },
+      { status: 500 }
+    );
+  }
+}
+
+export async function POST(req: Request) {
+  try {
+    const ip = getClientIp(req);
+    const rl = await checkRateLimit(`chat:${ip}`, 40, 60_000);
+    if (!rl.allowed) {
+      return NextResponse.json(
+        {
+          error:
+            "অনেক দ্রুত বার্তা পাঠানো হচ্ছে। অনুগ্রহ করে কিছুক্ষণ অপেক্ষা করুন।",
+        },
+        { status: 429 }
+      );
+    }
+
+    const body = (await req.json()) as {
+      sessionId?: string;
+      message?: string;
+      pageUrl?: string;
+      action?: string;
+      visitorName?: string;
+      visitorEmail?: string;
+      visitorPhone?: string;
+    };
+
+    const {
+      sessionId,
+      message,
+      pageUrl = "/",
+      action,
+      visitorName,
+      visitorEmail,
+      visitorPhone,
+    } = body;
+
+    const session = await getOrCreateSession(sessionId, { pageUrl });
+
+    if (visitorName || visitorEmail || visitorPhone) {
+      await updateSessionState(session.id, {
+        ...(visitorName ? { visitorName } : {}),
+        ...(visitorEmail ? { visitorEmail } : {}),
+        ...(visitorPhone ? { visitorPhone } : {}),
+      });
+    }
+
+    if (action === "request_human") {
+      await updateSessionState(session.id, {
+        mode: "live",
+        needsHuman: true,
+        unreadAdmin: (session.unreadAdmin || 0) + 1,
+      });
+
+      const sysMsg = await addChatMessage({
+        sessionId: session.id,
+        sender: "system",
+        senderName: "System",
+        content:
+          session.language === "en"
+            ? "Connecting you with the Shikkha Nova Live Support Team! Our advisor will reply right here shortly. Feel free to leave your phone number or question."
+            : "আপনাকে শিক্ষানোভা লাইভ সাপোর্ট টিমের সাথে সংযুক্ত করা হচ্ছে! আমাদের টিম মেম্বার শীঘ্রই এখানে উত্তর দেবেন। আপনার প্রশ্ন বা মোবাইল নম্বর লিখে রাখুন।",
+      });
+
+      return NextResponse.json({
+        sessionId: session.id,
+        mode: "live",
+        needsHuman: true,
+        messages: [sysMsg],
+      });
+    }
+
+    if (action === "switch_to_ai") {
+      await updateSessionState(session.id, {
+        mode: "ai",
+        needsHuman: false,
+      });
+      return NextResponse.json({
+        sessionId: session.id,
+        mode: "ai",
+        needsHuman: false,
+      });
+    }
+
+    const cleanMessage = String(message || "").trim();
+    if (!cleanMessage) {
+      return NextResponse.json(
+        { error: "Message is required" },
+        { status: 400 }
+      );
+    }
+
+    const detectedLang = detectLanguage(cleanMessage);
+    await updateSessionState(session.id, {
+      language: detectedLang,
+      needsHuman: session.mode === "live" ? true : session.needsHuman,
+    });
+
+    const userMsg = await addChatMessage({
+      sessionId: session.id,
+      sender: "visitor",
+      senderName: visitorName || session.visitorName || "Visitor",
+      content: cleanMessage,
+      incrementAdminUnread: true,
+    });
+
+    // Respect Live Human mode
+    if (session.mode === "live") {
+      return NextResponse.json({
+        sessionId: session.id,
+        mode: "live",
+        needsHuman: true,
+        userMessage: userMsg,
+        replyMessage: null,
+        suggestions: [],
+        actions: [],
+      });
+    }
+
+    const history = await getSessionMessages(session.id);
+    const aiResult = await generateAiResponse({
+      messages: history,
+      userMessage: cleanMessage,
+      pageUrl,
+    });
+
+    const aiMsg = await addChatMessage({
+      sessionId: session.id,
+      sender: "ai",
+      senderName: "Nova AI",
+      senderRole: "AI Academic Assistant",
+      content: aiResult.reply,
+      metadata: {
+        provider: aiResult.provider,
+        suggestions: aiResult.suggestions,
+        actions: aiResult.actions as ChatActionButton[],
+      },
+      incrementAdminUnread: false,
+    });
+
+    return NextResponse.json({
+      sessionId: session.id,
+      mode: "ai",
+      provider: aiResult.provider,
+      userMessage: userMsg,
+      replyMessage: aiMsg,
+      suggestions: aiResult.suggestions,
+      actions: aiResult.actions,
+    });
+  } catch (err) {
+    console.error("[/api/chat POST] error:", err);
+    return NextResponse.json(
+      { error: "Failed to process message" },
+      { status: 500 }
+    );
+  }
+}

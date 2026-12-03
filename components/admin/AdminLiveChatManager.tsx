@@ -314,6 +314,18 @@ export default function AdminLiveChatManager({
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages.length, selectedId]);
 
+  // Mobile full-screen body scroll lock when an admin opens a chat thread
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (mobileChatOpen && selectedSession && window.innerWidth < 1024) {
+      const prev = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = prev;
+      };
+    }
+  }, [mobileChatOpen, selectedSession]);
+
   const loadAiConfig = async () => {
     try {
       const res = await fetch("/api/admin/chat?config=1", { cache: "no-store" });
@@ -747,11 +759,13 @@ export default function AdminLiveChatManager({
           </div>
         </div>
 
-        {/* Right Column: Active Conversation Thread */}
+        {/* Right Column: Active Conversation Thread (Fullscreen on mobile when chat selected, docked 8 cols on desktop) */}
         <div
-          className={`lg:col-span-8 flex-col bg-white ${
-            mobileChatOpen ? "flex" : "hidden lg:flex"
-          }`}
+          className={
+            mobileChatOpen
+              ? "fixed inset-0 z-[105] w-screen h-[100dvh] rounded-none bg-white flex flex-col overflow-hidden lg:static lg:inset-auto lg:w-auto lg:h-auto lg:z-auto lg:col-span-8"
+              : "hidden lg:flex lg:flex-col lg:col-span-8 bg-white"
+          }
         >
           {!selectedSession ? (
             <div className="flex-1 flex flex-col items-center justify-center p-10 text-center text-slate-400">
@@ -876,7 +890,7 @@ export default function AdminLiveChatManager({
               </div>
 
               {/* Messages Feed */}
-              <div className="flex-1 overflow-y-auto p-3.5 sm:p-4 space-y-3 bg-slate-50/40 max-h-[430px]">
+              <div className="flex-1 min-h-0 overflow-y-auto p-3.5 sm:p-4 space-y-3 bg-slate-50/40 lg:max-h-[430px]">
                 {messages.map((m) => {
                   const isVisitor = m.sender === "visitor";
                   const isAdmin = m.sender === "admin";
@@ -978,7 +992,7 @@ export default function AdminLiveChatManager({
 
       {/* FULLSCREEN VISITOR & SESSION DETAILS VIEW (MerxoDev style in Shikkha Nova Theme — works on Desktop & Mobile!) */}
       {showVisitorInfoModal && selectedSession && (
-        <div className="fixed inset-0 z-[100] bg-slate-100 text-slate-900 flex flex-col overflow-hidden animate-in fade-in duration-150">
+        <div className="fixed inset-0 z-[120] bg-slate-100 text-slate-900 flex flex-col overflow-hidden animate-in fade-in duration-150">
           {/* Sticky Top Bar */}
           <div className="px-4 sm:px-6 py-3.5 bg-white border-b border-slate-200 flex items-center justify-between gap-3 shrink-0 shadow-2xs">
             <div className="flex items-center gap-3 min-w-0">

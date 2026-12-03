@@ -6,6 +6,8 @@ import fs from 'fs';
 import path from 'path';
 import { getStudentProfile } from '@/lib/studentProfiles';
 import { sendBulkSms, SMS_TEMPLATES } from '@/lib/smsService';
+import { sendBrandEmail } from '@/lib/templates/brandEmailLayout';
+import { examResultEmailTemplate } from '@/lib/templates/shikkhaEmailTemplates';
 
 export const dynamic = 'force-dynamic';
 
@@ -300,13 +302,14 @@ export async function POST(req: Request) {
     }
     writeLocalResults(local);
 
-    // 3. Optional Exam Result SMS Notification
-    if (body.sendResultSms) {
-      try {
-        const studentUser = await prisma.user.findFirst({
-          where: { classGrade: cGrade, rollNumber: rNum },
-          select: { phone: true, name: true },
-        });
+    // 3. Optional Exam Result SMS + Automatic Email Notification
+    try {
+      const studentUser = await prisma.user.findFirst({
+        where: { classGrade: cGrade, rollNumber: rNum },
+        select: { phone: true, name: true, email: true },
+      });
+
+      if (body.sendResultSms) {
         const targetPhone = studentUser?.phone || body.phone;
         if (targetPhone) {
           const smsText = SMS_TEMPLATES.examResult({
@@ -323,8 +326,28 @@ export async function POST(req: Request) {
             type: 'result',
           });
         }
-      } catch {}
-    }
+      }
+
+      if (studentUser?.email && body.sendResultEmail !== false) {
+        sendBrandEmail({
+          to: studentUser.email,
+          subject: `পরীক্ষার ফলাফল প্রকাশিত: ${resultRecord.examTitle}`,
+          text: `${resultRecord.studentName || studentUser.name} - ${resultRecord.examTitle}: প্রাপ্ত নম্বর ${oMarks}/${tMarks}, গ্রেড ${resultRecord.grade} (GPA ${fGpa})`,
+          buildHtml: (useCid) =>
+            examResultEmailTemplate({
+              studentName: resultRecord.studentName || studentUser.name || 'শিক্ষার্থী',
+              examTitle: resultRecord.examTitle,
+              classGrade: cGrade,
+              rollNumber: rNum,
+              obtainedMarks: oMarks,
+              totalMarks: tMarks,
+              grade: resultRecord.grade,
+              gpa: fGpa,
+              useCid,
+            }),
+        }).catch(() => {});
+      }
+    } catch {}
 
     return NextResponse.json({
       message: savedInDb

@@ -4,6 +4,11 @@ import { authOptions } from '@/lib/auth';
 import prisma from '@/lib/prisma';
 import bcrypt from 'bcryptjs';
 import { getStudentProfile, saveStudentProfile } from '@/lib/studentProfiles';
+import { sendBrandEmail } from '@/lib/templates/brandEmailLayout';
+import {
+  passwordChangedTemplate,
+  profileUpdatedTemplate,
+} from '@/lib/templates/shikkhaEmailTemplates';
 
 export async function GET() {
   try {
@@ -169,6 +174,45 @@ export async function PATCH(req: Request) {
         image: true,
       },
     });
+
+    // Send update email notification (non-blocking)
+    if (updated?.email) {
+      if (newPassword) {
+        sendBrandEmail({
+          to: updated.email,
+          subject: 'আপনার শিক্ষানোভা অ্যাকাউন্টের পাসওয়ার্ড পরিবর্তন হয়েছে',
+          text: `প্রিয় ${updated.name},\n\nআপনার শিক্ষানোভা অ্যাকাউন্টের পাসওয়ার্ড সফলভাবে পরিবর্তন করা হয়েছে।`,
+          buildHtml: (useCid) =>
+            passwordChangedTemplate({
+              name: updated.name,
+              email: updated.email,
+              method: 'change',
+              useCid,
+            }),
+        }).catch(() => {});
+      } else {
+        const changedFields: string[] = [];
+        if (name) changedFields.push('নাম');
+        if (phone !== undefined) changedFields.push('মোবাইল নম্বর');
+        if (classGrade !== undefined) changedFields.push('শ্রেণি');
+        if (rollNumber !== undefined) changedFields.push('রোল নম্বর');
+        if (body.image) changedFields.push('প্রোফাইল ছবি');
+        if (schoolName !== undefined) changedFields.push('প্রতিষ্ঠান');
+
+        sendBrandEmail({
+          to: updated.email,
+          subject: 'আপনার শিক্ষানোভা প্রোফাইল তথ্য আপডেট হয়েছে',
+          text: `প্রিয় ${updated.name},\n\nআপনার শিক্ষানোভা অ্যাকাউন্টের প্রোফাইল তথ্য সফলভাবে হালনাগাদ করা হয়েছে।`,
+          buildHtml: (useCid) =>
+            profileUpdatedTemplate({
+              name: updated.name,
+              email: updated.email,
+              updatedFields: changedFields,
+              useCid,
+            }),
+        }).catch(() => {});
+      }
+    }
 
     return NextResponse.json({ message: 'প্রোফাইল সফলভাবে আপডেট হয়েছে', user: updated });
   } catch (error: any) {

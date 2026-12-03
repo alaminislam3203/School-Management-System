@@ -9,6 +9,12 @@ import {
   FeePaymentStatus,
   FeePaymentMethod,
 } from '@/lib/coachingFeeStorage';
+import prisma from '@/lib/prisma';
+import { sendBrandEmail } from '@/lib/templates/brandEmailLayout';
+import {
+  paymentStatusUpdateTemplate,
+  adminActivityAlertTemplate,
+} from '@/lib/templates/shikkhaEmailTemplates';
 
 export const dynamic = 'force-dynamic';
 
@@ -136,6 +142,61 @@ export async function POST(req: NextRequest) {
       trxId: trxId.trim().toUpperCase(),
     });
 
+    // Notify Admin & matching student account via email (non-blocking)
+    const adminEmail = process.env.ADMIN_EMAIL || process.env.GMAIL_USER;
+    if (adminEmail) {
+      sendBrandEmail({
+        to: adminEmail,
+        subject: `নতুন কোচিং ফি জমা (শ্রেণি ${classGrade} • ৳${saved.amount}) — ${saved.trxId}`,
+        text: `${saved.studentName} (শ্রেণি ${classGrade}) কোচিং ফি জমা দিয়েছেন। TrxID: ${saved.trxId}`,
+        buildHtml: (useCid) =>
+          adminActivityAlertTemplate({
+            subjectTitle: 'নতুন কোচিং ফি রিকোয়েস্ট',
+            summaryLines: [
+              { label: 'শিক্ষার্থী', value: saved.studentName },
+              { label: 'শ্রেণি ও রোল', value: `শ্রেণি ${saved.classGrade} • রোল ${saved.rollNumber || '-'}` },
+              { label: 'মাস', value: saved.month },
+              { label: 'পরিমাণ', value: `৳${saved.amount}` },
+              { label: 'মাধ্যম ও TrxID', value: `${saved.paymentMethod} (${saved.trxId})` },
+            ],
+            actionUrl: '/admin?tab=fees',
+            useCid,
+          }),
+      }).catch(() => {});
+    }
+
+    if (saved.rollNumber) {
+      const rInt = parseInt(String(saved.rollNumber), 10);
+      if (!isNaN(rInt)) {
+        prisma.user
+          .findFirst({
+            where: { classGrade: Number(classGrade), rollNumber: rInt },
+            select: { email: true, name: true },
+          })
+          .then((stu) => {
+            if (!stu?.email) return;
+            return sendBrandEmail({
+              to: stu.email,
+              subject: `কোচিং ফি রিকোয়েস্ট জমা হয়েছে (${saved.month})`,
+              text: `প্রিয় ${saved.studentName}, আপনার ${saved.month} মাসের কোচিং ফি (TrxID: ${saved.trxId}) জমা হয়েছে।`,
+              buildHtml: (useCid) =>
+                paymentStatusUpdateTemplate({
+                  recipientName: saved.studentName || stu.name,
+                  itemTitle: `মাসিক কোচিং ফি (${saved.month})`,
+                  amount: saved.amount,
+                  trxId: saved.trxId,
+                  paymentMethod: saved.paymentMethod,
+                  status: 'PENDING',
+                  actionUrl: '/pay-fee',
+                  actionLabel: 'ফি স্ট্যাটাস দেখুন',
+                  useCid,
+                }),
+            });
+          })
+          .catch(() => {});
+      }
+    }
+
     return NextResponse.json({
       success: true,
       message: 'কোচিং ফি সফলভাবে সাবমিট হয়েছে! অ্যাডমিন ভেরিফাই করে অনুমোদন করবেন।',
@@ -171,6 +232,43 @@ export async function PATCH(req: NextRequest) {
     const updated = await updateCoachingFeeStatusInDb(id, status as FeePaymentStatus, note);
     if (!updated) {
       return NextResponse.json({ error: 'রেকর্ড পাওয়া যায়নি।' }, { status: 404 });
+    }
+
+    // Send Coaching Fee Status Email Update (non-blocking)
+    if (updated.rollNumber && (status === 'APPROVED' || status === 'REJECTED')) {
+      const rInt = parseInt(String(updated.rollNumber), 10);
+      if (!isNaN(rInt)) {
+        prisma.user
+          .findFirst({
+            where: { classGrade: Number(updated.classGrade), rollNumber: rInt },
+            select: { email: true, name: true },
+          })
+          .then((stu) => {
+            if (!stu?.email) return;
+            return sendBrandEmail({
+              to: stu.email,
+              subject:
+                status === 'APPROVED'
+                  ? `কোচিং ফি অনুমোদিত হয়েছে (${updated.month})`
+                  : `কোচিং ফি স্ট্যাটাস আপডেট (${updated.trxId})`,
+              text: `প্রিয় ${updated.studentName}, আপনার ${updated.month} মাসের কোচিং ফি (${updated.trxId}) স্ট্যাটাস ${status} করা হয়েছে।`,
+              buildHtml: (useCid) =>
+                paymentStatusUpdateTemplate({
+                  recipientName: updated.studentName || stu.name,
+                  itemTitle: `মাসিক কোচিং ফি (${updated.month})`,
+                  amount: updated.amount,
+                  trxId: updated.trxId,
+                  paymentMethod: updated.paymentMethod,
+                  status,
+                  note: updated.note || undefined,
+                  actionUrl: '/pay-fee',
+                  actionLabel: 'কোচিং ফি রসিদ দেখুন',
+                  useCid,
+                }),
+            });
+          })
+          .catch(() => {});
+      }
     }
 
     return NextResponse.json({

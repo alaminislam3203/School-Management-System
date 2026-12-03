@@ -4,6 +4,8 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { PaymentStatus } from '@prisma/client';
 import { sendBulkSms, SMS_TEMPLATES } from '@/lib/smsService';
+import { sendBrandEmail } from '@/lib/templates/brandEmailLayout';
+import { paymentStatusUpdateTemplate } from '@/lib/templates/shikkhaEmailTemplates';
 
 export async function GET(req: Request) {
   try {
@@ -88,8 +90,8 @@ export async function PATCH(req: Request) {
         note: updatedNote,
       },
       include: {
-        pdf: { select: { title: true } },
-        student: { select: { name: true, phone: true } },
+        pdf: { select: { title: true, subject: true } },
+        student: { select: { name: true, phone: true, email: true } },
       },
     });
 
@@ -112,6 +114,36 @@ export async function PATCH(req: Request) {
           });
         } catch {}
       }
+    }
+
+    // Send Email Update on Payment Approval / Rejection
+    if (updated.student?.email && (status === 'APPROVED' || status === 'REJECTED')) {
+      const isQuizPkg =
+        updated.pdf?.subject === 'কুইজ ও মডেল টেস্ট' ||
+        updated.note?.includes('QUIZ_PACKAGE') ||
+        updated.pdfId?.startsWith('quiz_');
+
+      sendBrandEmail({
+        to: updated.student.email,
+        subject:
+          status === 'APPROVED'
+            ? `পেমেন্ট অনুমোদিত হয়েছে: ${updated.pdf?.title || 'শিক্ষানোভা প্যাকেজ'}`
+            : `পেমেন্ট স্ট্যাটাস আপডেট (TrxID: ${updated.trxId})`,
+        text: `প্রিয় ${updated.student.name || 'শিক্ষার্থী'}, আপনার পেমেন্ট (${updated.trxId}) স্ট্যাটাস ${status} করা হয়েছে।`,
+        buildHtml: (useCid) =>
+          paymentStatusUpdateTemplate({
+            recipientName: updated.student?.name || 'শিক্ষার্থী',
+            itemTitle: updated.pdf?.title || 'পিডিএফ শিট / মডেল টেস্ট',
+            amount: updated.amount,
+            trxId: updated.trxId,
+            paymentMethod: String(updated.paymentMethod),
+            status,
+            note: updated.note || undefined,
+            actionUrl: isQuizPkg ? '/quiz' : '/my-notes',
+            actionLabel: isQuizPkg ? 'কুইজে ফিরে যান' : 'আমার শিট ও নোট দেখুন',
+            useCid,
+          }),
+      }).catch(() => {});
     }
 
     return NextResponse.json({ message: `স্ট্যাটাস সফলভাবে ${status} করা হয়েছে`, updated });

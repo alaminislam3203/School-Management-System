@@ -3,6 +3,11 @@ import prisma from '@/lib/prisma';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { PaymentMethod, PaymentStatus } from '@prisma/client';
+import { sendBrandEmail } from '@/lib/templates/brandEmailLayout';
+import {
+  paymentStatusUpdateTemplate,
+  adminActivityAlertTemplate,
+} from '@/lib/templates/shikkhaEmailTemplates';
 
 export const dynamic = 'force-dynamic';
 
@@ -285,6 +290,49 @@ export async function POST(req: Request) {
         },
       },
     });
+
+    // Notify student & admin via email (non-blocking)
+    const studentNotifyEmail = purchase.student?.email || session.user.email;
+    if (studentNotifyEmail) {
+      sendBrandEmail({
+        to: studentNotifyEmail,
+        subject: `কুইজ প্যাকেজ পেমেন্ট রিকোয়েস্ট জমা হয়েছে (TrxID: ${purchase.trxId})`,
+        text: `আপনার ${itemTitle} পেমেন্ট রিকোয়েস্ট (TrxID: ${purchase.trxId}) জমা হয়েছে।`,
+        buildHtml: (useCid) =>
+          paymentStatusUpdateTemplate({
+            recipientName: purchase.student?.name || session.user.name || 'শিক্ষার্থী',
+            itemTitle,
+            amount: purchase.amount,
+            trxId: purchase.trxId,
+            paymentMethod: methodStr,
+            status: 'PENDING',
+            actionUrl: '/quiz',
+            actionLabel: 'কুইজ পেজে যান',
+            useCid,
+          }),
+      }).catch(() => {});
+    }
+
+    const adminEmail = process.env.ADMIN_EMAIL || process.env.GMAIL_USER;
+    if (adminEmail) {
+      sendBrandEmail({
+        to: adminEmail,
+        subject: `নতুন কুইজ প্যাকেজ পেমেন্ট (৳${purchase.amount}) — ${cleanTrx}`,
+        text: `নতুন কুইজ পেমেন্ট রিকোয়েস্ট জমা হয়েছে। TrxID: ${cleanTrx}`,
+        buildHtml: (useCid) =>
+          adminActivityAlertTemplate({
+            subjectTitle: 'নতুন কুইজ প্যাকেজ পেমেন্ট রিকোয়েস্ট',
+            summaryLines: [
+              { label: 'শিক্ষার্থী', value: purchase.student?.name || session.user.name || 'শিক্ষার্থী' },
+              { label: 'প্যাকেজ', value: itemTitle },
+              { label: 'পরিমাণ', value: `৳${purchase.amount}` },
+              { label: 'মাধ্যম ও TrxID', value: `${methodStr} (${cleanTrx})` },
+            ],
+            actionUrl: '/admin?tab=purchases',
+            useCid,
+          }),
+      }).catch(() => {});
+    }
 
     return NextResponse.json({
       success: true,

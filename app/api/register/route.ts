@@ -3,6 +3,11 @@ import bcrypt from 'bcryptjs';
 import prisma from '@/lib/prisma';
 import { Role } from '@prisma/client';
 import { saveStudentProfile } from '@/lib/studentProfiles';
+import { sendBrandEmail } from '@/lib/templates/brandEmailLayout';
+import {
+  welcomeUserTemplate,
+  adminActivityAlertTemplate,
+} from '@/lib/templates/shikkhaEmailTemplates';
 
 export async function POST(req: Request) {
   try {
@@ -89,6 +94,41 @@ export async function POST(req: Request) {
       },
       cleanEmail
     );
+
+    // Send Welcome Email & Admin Notification (non-blocking)
+    sendBrandEmail({
+      to: newUser.email,
+      subject: 'শিক্ষানোভা একাডেমিতে স্বাগতম! আপনার অ্যাকাউন্ট তৈরি হয়েছে',
+      text: `প্রিয় ${newUser.name},\n\nশিক্ষানোভা একাডেমিতে আপনার অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে।`,
+      buildHtml: (useCid) =>
+        welcomeUserTemplate({
+          name: newUser.name,
+          email: newUser.email,
+          role: newUser.role,
+          useCid,
+        }),
+    }).catch(() => {});
+
+    const adminNotifyEmail = process.env.ADMIN_EMAIL || process.env.GMAIL_USER;
+    if (adminNotifyEmail && adminNotifyEmail.toLowerCase() !== newUser.email.toLowerCase()) {
+      sendBrandEmail({
+        to: adminNotifyEmail,
+        subject: `নতুন ${newUser.role === 'TEACHER' ? 'শিক্ষক' : 'শিক্ষার্থী'} রেজিস্ট্রেশন: ${newUser.name}`,
+        text: `নতুন অ্যাকাউন্ট তৈরি হয়েছে: ${newUser.name} (${newUser.email})`,
+        buildHtml: (useCid) =>
+          adminActivityAlertTemplate({
+            subjectTitle: `নতুন ${newUser.role === 'TEACHER' ? 'শিক্ষক' : 'শিক্ষার্থী'} রেজিস্ট্রেশন`,
+            summaryLines: [
+              { label: 'নাম', value: newUser.name },
+              { label: 'ইমেইল', value: newUser.email },
+              { label: 'ভূমিকা', value: newUser.role },
+              ...(newUser.phone ? [{ label: 'মোবাইল', value: newUser.phone }] : []),
+            ],
+            actionUrl: '/admin',
+            useCid,
+          }),
+      }).catch(() => {});
+    }
 
     return NextResponse.json(
       {

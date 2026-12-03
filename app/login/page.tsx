@@ -157,7 +157,7 @@ function LoginFormInner() {
                   <span>মনে রাখুন</span>
                 </label>
                 <Link
-                  href="/password"
+                  href="/forgot-password"
                   className="text-[#C8102E] text-sm hover:underline font-medium"
                 >
                   পাসওয়ার্ড ভুলে গেছেন?

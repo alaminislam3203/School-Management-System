@@ -100,6 +100,7 @@ export default function AdminSidebar({
 }: AdminSidebarProps) {
   const { data: session } = useSession();
   const [internalCollapsed, setInternalCollapsed] = useState(false);
+  const [showBottomBar, setShowBottomBar] = useState(false);
 
   // Lock body scroll on mobile drawer open
   useEffect(() => {
@@ -338,7 +339,13 @@ export default function AdminSidebar({
         </div>
 
         {/* Scrollable Navigation List */}
-        <nav className="admin-sidebar-nav">
+        <nav
+          className="admin-sidebar-nav"
+          onScroll={(e) => {
+            const st = e.currentTarget.scrollTop;
+            setShowBottomBar((prev) => (st > 30 ? true : st < 10 ? false : prev));
+          }}
+        >
           {!isCollapsed && (
             <p className="admin-sidebar-section-label">মেন্যু ও ফিচারস</p>
           )}
@@ -402,8 +409,15 @@ export default function AdminSidebar({
           })}
         </nav>
 
-        {/* Bottom Profile & Footer Section - TeacherSidebar Navy Style */}
-        <div className="admin-sidebar-bottom p-2.5 pt-2.5 border-t border-[#0b2b4c] space-y-2">
+        {/* Bottom Profile & Footer Section - Animated Scroll Reveal */}
+        <div
+          className={`admin-sidebar-bottom overflow-hidden transition-all duration-300 ease-out ${
+            showBottomBar
+              ? "max-h-[160px] opacity-100 translate-y-0 p-2.5 pt-2.5 border-t border-[#0b2b4c] space-y-2"
+              : "max-h-0 opacity-0 translate-y-3 !p-0 !border-t-0 pointer-events-none"
+          }`}
+          aria-hidden={!showBottomBar}
+        >
           {/* Admin Profile Card */}
           <div
             className={`bg-[#072545]/85 border border-[#154673] rounded-lg transition ${

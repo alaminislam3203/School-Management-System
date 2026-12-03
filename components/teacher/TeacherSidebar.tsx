@@ -39,6 +39,7 @@ export default function TeacherSidebar({
   const pathname = usePathname();
   const { status } = useSession();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [showBottomBar, setShowBottomBar] = useState(false);
 
   const menuSections = [
     {
@@ -212,7 +213,13 @@ export default function TeacherSidebar({
       </div>
 
       {/* Navigation Sections matching screenshot 1 & 2 */}
-      <div className="flex-1 px-3.5 py-4 space-y-5 teacher-sidebar-scroll">
+      <div
+        className="flex-1 px-3.5 py-4 space-y-5 teacher-sidebar-scroll"
+        onScroll={(e) => {
+          const st = e.currentTarget.scrollTop;
+          setShowBottomBar((prev) => (st > 30 ? true : st < 10 ? false : prev));
+        }}
+      >
         {menuSections.map((sec, sIdx) => (
           <div key={sIdx} className="space-y-1.5">
             {/* Category Title: Bold white Bengali text matching screenshot */}
@@ -300,8 +307,15 @@ export default function TeacherSidebar({
         ))}
       </div>
 
-      {/* Footer / Switch View */}
-      <div className="p-3 border-t border-[#0b2b4c] space-y-2 bg-[#04172a]">
+      {/* Footer / Switch View - Animated Scroll Reveal */}
+      <div
+        className={`bg-[#04172a] overflow-hidden transition-all duration-300 ease-out shrink-0 ${
+          showBottomBar
+            ? "max-h-[140px] opacity-100 translate-y-0 p-3 border-t border-[#0b2b4c] space-y-2"
+            : "max-h-0 opacity-0 translate-y-3 p-0 border-t-0 pointer-events-none"
+        }`}
+        aria-hidden={!showBottomBar}
+      >
         <Link
           href="/"
           className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-white/10 hover:bg-white/15 text-xs text-slate-200 font-bold transition-colors"

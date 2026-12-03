@@ -149,16 +149,17 @@ export async function POST(req: Request) {
           const siteUrl = (
             process.env.NEXT_PUBLIC_SITE_URL || "https://shikkhanova.com"
           ).replace(/\/$/, "");
-          const html = liveChatReplyTemplate({
-            visitorName: targetSession.visitorName || "শিক্ষার্থী",
-            agentName: auth.admin.name,
-            replyMessage: cleanReply,
-            chatUrl: `${siteUrl}${targetSession.pageUrl || "/"}`,
-          });
           await sendBrandEmail({
             to: targetSession.visitorEmail,
             subject: `শিক্ষানোভা লাইভ সাপোর্ট থেকে উত্তর — ${auth.admin.name}`,
-            html,
+            buildHtml: (useCid) =>
+              liveChatReplyTemplate({
+                visitorName: targetSession.visitorName || "শিক্ষার্থী",
+                agentName: auth.admin.name,
+                replyMessage: cleanReply,
+                chatUrl: `${siteUrl}${targetSession.pageUrl || "/"}`,
+                useCid,
+              }),
           });
         } catch (emailErr) {
           console.warn(

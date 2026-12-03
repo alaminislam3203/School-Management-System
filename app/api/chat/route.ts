@@ -59,8 +59,8 @@ export async function GET(req: Request) {
 export async function POST(req: Request) {
   try {
     const ip = getClientIp(req);
-    const rl = await checkRateLimit(`chat:${ip}`, 40, 60_000);
-    if (!rl.allowed) {
+    const rl = checkRateLimit(`chat:${ip}`, { limit: 40, windowMs: 60_000 });
+    if (!rl.success) {
       return NextResponse.json(
         {
           error:

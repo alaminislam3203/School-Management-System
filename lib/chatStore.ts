@@ -117,7 +117,7 @@ export async function cleanupExpiredChatSessions(): Promise<void> {
   const anonCutoff = new Date(now - CHAT_TTL_ANON_MS);
   const namedCutoff = new Date(now - CHAT_TTL_NAMED_MS);
 
-  for (const [id, s] of memorySessions.entries()) {
+  for (const [id, s] of Array.from(memorySessions.entries())) {
     const hasContact = !!(s.visitorName || s.visitorEmail || s.visitorPhone);
     const cutoff = hasContact ? namedCutoff : anonCutoff;
     if (new Date(s.lastMessageAt) < cutoff) {

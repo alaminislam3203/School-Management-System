@@ -28,7 +28,7 @@ async function getDynamicPlatformContext(): Promise<string> {
   if (cachedLiveContext && now - cachedAt < 60_000) return cachedLiveContext;
 
   try {
-    const [pdfs, quizzes] = await Promise.all([
+    const [pdfs, videos] = await Promise.all([
       prisma.pdfMaterial
         .findMany({
           take: 10,
@@ -42,15 +42,14 @@ async function getDynamicPlatformContext(): Promise<string> {
           },
         })
         .catch(() => []),
-      prisma.quizSet
+      prisma.videoLesson
         .findMany({
-          take: 8,
+          take: 6,
           orderBy: { createdAt: "desc" },
           select: {
             title: true,
             classGrade: true,
             subject: true,
-            durationMin: true,
           },
         })
         .catch(() => []),
@@ -68,12 +67,11 @@ async function getDynamicPlatformContext(): Promise<string> {
             .join("\n")
         : "- Class 6-12 chapter-wise free & premium PDF sheets available at /pdfs";
 
-    const quizLines =
-      quizzes.length > 0
-        ? quizzes
+    const videoLines =
+      videos.length > 0
+        ? videos
             .map(
-              (q) =>
-                `- Class ${q.classGrade} (${q.subject}): ${q.title} (${q.durationMin} min)`
+              (v) => `- Class ${v.classGrade} (${v.subject}): ${v.title}`
             )
             .join("\n")
         : "- Online MCQ & Model Tests available for Class 6-12 at /quiz";
@@ -82,8 +80,8 @@ async function getDynamicPlatformContext(): Promise<string> {
 LIVE PDF SHEETS IN DATABASE:
 ${pdfLines}
 
-LIVE ONLINE QUIZZES IN DATABASE:
-${quizLines}
+LIVE VIDEO LESSONS & SUBJECTS IN DATABASE:
+${videoLines}
 `;
     cachedAt = now;
   } catch {

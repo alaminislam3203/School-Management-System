@@ -6,6 +6,8 @@ export interface ChatSessionRecord {
   visitorName: string | null;
   visitorEmail: string | null;
   visitorPhone: string | null;
+  visitorImage: string | null;
+  visitorIp: string | null;
   status: string;
   mode: string;
   needsHuman: boolean;
@@ -74,6 +76,12 @@ export async function ensureChatTables(): Promise<void> {
         CONSTRAINT "ChatSession_pkey" PRIMARY KEY ("id")
       );
     `);
+    await prisma.$executeRawUnsafe(
+      `ALTER TABLE "ChatSession" ADD COLUMN IF NOT EXISTS "visitorImage" TEXT;`
+    );
+    await prisma.$executeRawUnsafe(
+      `ALTER TABLE "ChatSession" ADD COLUMN IF NOT EXISTS "visitorIp" TEXT;`
+    );
 
     await prisma.$executeRawUnsafe(`
       CREATE TABLE IF NOT EXISTS "ChatMessage" (
@@ -215,7 +223,15 @@ export function extractLeadInfo(text = ""): {
 
 export async function getOrCreateSession(
   sessionId?: string | null,
-  defaults: { pageUrl?: string | null; language?: string } = {}
+  defaults: {
+    pageUrl?: string | null;
+    language?: string;
+    visitorName?: string | null;
+    visitorEmail?: string | null;
+    visitorPhone?: string | null;
+    visitorImage?: string | null;
+    visitorIp?: string | null;
+  } = {}
 ): Promise<ChatSessionRecord> {
   await ensureChatTables();
   cleanupExpiredChatSessions().catch(() => {});
@@ -229,24 +245,54 @@ export async function getOrCreateSession(
       SELECT * FROM "ChatSession" WHERE "id" = ${id} LIMIT 1
     `;
     if (existing.length > 0) {
-      if (defaults.pageUrl && defaults.pageUrl !== existing[0].pageUrl) {
+      const cur = existing[0];
+      const nextName = defaults.visitorName || cur.visitorName;
+      const nextEmail = defaults.visitorEmail || cur.visitorEmail;
+      const nextPhone = defaults.visitorPhone || cur.visitorPhone;
+      const nextImage = defaults.visitorImage || cur.visitorImage;
+      const nextIp = defaults.visitorIp || cur.visitorIp;
+      const nextPage = defaults.pageUrl || cur.pageUrl;
+
+      if (
+        nextName !== cur.visitorName ||
+        nextEmail !== cur.visitorEmail ||
+        nextPhone !== cur.visitorPhone ||
+        nextImage !== cur.visitorImage ||
+        nextIp !== cur.visitorIp ||
+        nextPage !== cur.pageUrl
+      ) {
         await prisma.$executeRaw`
           UPDATE "ChatSession"
-          SET "pageUrl" = ${defaults.pageUrl}, "updatedAt" = ${now}
+          SET
+            "pageUrl" = ${nextPage},
+            "visitorName" = ${nextName},
+            "visitorEmail" = ${nextEmail},
+            "visitorPhone" = ${nextPhone},
+            "visitorImage" = ${nextImage},
+            "visitorIp" = ${nextIp},
+            "updatedAt" = ${now}
           WHERE "id" = ${id}
         `;
-        existing[0].pageUrl = defaults.pageUrl;
+        cur.pageUrl = nextPage;
+        cur.visitorName = nextName;
+        cur.visitorEmail = nextEmail;
+        cur.visitorPhone = nextPhone;
+        cur.visitorImage = nextImage;
+        cur.visitorIp = nextIp;
       }
-      memorySessions.set(id, existing[0]);
-      return existing[0];
+      memorySessions.set(id, cur);
+      return cur;
     }
 
     const inserted = await prisma.$queryRaw<ChatSessionRecord[]>`
       INSERT INTO "ChatSession" (
-        "id", "status", "mode", "needsHuman", "unreadAdmin", "unreadVisitor",
+        "id", "visitorName", "visitorEmail", "visitorPhone", "visitorImage", "visitorIp",
+        "status", "mode", "needsHuman", "unreadAdmin", "unreadVisitor",
         "language", "pageUrl", "lastMessageAt", "createdAt", "updatedAt"
       ) VALUES (
-        ${id}, 'active', 'ai', false, 0, 0,
+        ${id}, ${defaults.visitorName || null}, ${defaults.visitorEmail || null},
+        ${defaults.visitorPhone || null}, ${defaults.visitorImage || null}, ${defaults.visitorIp || null},
+        'active', 'ai', false, 0, 0,
         ${defaults.language || "bn"}, ${defaults.pageUrl || "/"},
         ${now}, ${now}, ${now}
       )
@@ -264,9 +310,11 @@ export async function getOrCreateSession(
   if (memorySessions.has(id)) return memorySessions.get(id)!;
   const fallback: ChatSessionRecord = {
     id,
-    visitorName: null,
-    visitorEmail: null,
-    visitorPhone: null,
+    visitorName: defaults.visitorName || null,
+    visitorEmail: defaults.visitorEmail || null,
+    visitorPhone: defaults.visitorPhone || null,
+    visitorImage: defaults.visitorImage || null,
+    visitorIp: defaults.visitorIp || null,
     status: "active",
     mode: "ai",
     needsHuman: false,

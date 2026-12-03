@@ -261,6 +261,8 @@ model ChatSession {
   visitorName      String?
   visitorEmail     String?
   visitorPhone     String?
+  visitorImage     String?
+  visitorIp        String?
   status           String        @default("active")
   mode             String        @default("ai")
   needsHuman       Boolean       @default(false)

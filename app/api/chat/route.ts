@@ -20,12 +20,22 @@ export async function GET(req: Request) {
     const sessionId = searchParams.get("sessionId");
     const pageUrl = searchParams.get("pageUrl") || "/";
     const markRead = searchParams.get("markRead") === "1";
+    const visitorName = searchParams.get("visitorName") || undefined;
+    const visitorEmail = searchParams.get("visitorEmail") || undefined;
+    const visitorImage = searchParams.get("visitorImage") || undefined;
+    const ip = getClientIp(req);
 
     if (!sessionId) {
       return NextResponse.json({ session: null, messages: [] });
     }
 
-    const session = await getOrCreateSession(sessionId, { pageUrl });
+    const session = await getOrCreateSession(sessionId, {
+      pageUrl,
+      visitorName,
+      visitorEmail,
+      visitorImage,
+      visitorIp: ip,
+    });
     if (markRead && session.unreadVisitor > 0) {
       await updateSessionState(session.id, { unreadVisitor: 0 });
     }
@@ -43,6 +53,8 @@ export async function GET(req: Request) {
         visitorName: session.visitorName,
         visitorEmail: session.visitorEmail,
         visitorPhone: session.visitorPhone,
+        visitorImage: session.visitorImage,
+        visitorIp: session.visitorIp,
         detectedInterest: session.detectedInterest,
       },
       messages,
@@ -78,6 +90,7 @@ export async function POST(req: Request) {
       visitorName?: string;
       visitorEmail?: string;
       visitorPhone?: string;
+      visitorImage?: string;
     };
 
     const {
@@ -88,9 +101,17 @@ export async function POST(req: Request) {
       visitorName,
       visitorEmail,
       visitorPhone,
+      visitorImage,
     } = body;
 
-    const session = await getOrCreateSession(sessionId, { pageUrl });
+    const session = await getOrCreateSession(sessionId, {
+      pageUrl,
+      visitorName,
+      visitorEmail,
+      visitorPhone,
+      visitorImage,
+      visitorIp: ip,
+    });
 
     if (visitorName || visitorEmail || visitorPhone) {
       await updateSessionState(session.id, {

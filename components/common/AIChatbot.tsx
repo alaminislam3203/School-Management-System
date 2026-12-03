@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useSession } from "next-auth/react";
 import {
   Send,
   X,
@@ -93,6 +94,7 @@ function formatTextWithLinks(text = "") {
 
 export default function AIChatbot() {
   const pathname = usePathname() || "/";
+  const { data: authSession } = useSession();
   const isAdminRoute = pathname.startsWith("/admin");
 
   const [isOpen, setIsOpen] = useState(false);
@@ -184,12 +186,21 @@ export default function AIChatbot() {
     async (sid: string, markRead = false) => {
       if (!sid || isAdminRoute) return;
       try {
-        const res = await fetch(
-          `/api/chat?sessionId=${encodeURIComponent(sid)}&pageUrl=${encodeURIComponent(
-            pathname,
-          )}${markRead ? "&markRead=1" : ""}`,
-          { cache: "no-store" },
-        );
+        const params = new URLSearchParams({
+          sessionId: sid,
+          pageUrl: pathname,
+        });
+        if (markRead) params.set("markRead", "1");
+        if (authSession?.user?.name)
+          params.set("visitorName", authSession.user.name);
+        if (authSession?.user?.email)
+          params.set("visitorEmail", authSession.user.email);
+        if (authSession?.user?.image)
+          params.set("visitorImage", authSession.user.image);
+
+        const res = await fetch(`/api/chat?${params.toString()}`, {
+          cache: "no-store",
+        });
         if (!res.ok) return;
         const data = (await res.json()) as {
           session?: {

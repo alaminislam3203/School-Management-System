@@ -328,6 +328,9 @@ export default function AIChatbot() {
           sessionId,
           message: text,
           pageUrl: pathname,
+          visitorName: authSession?.user?.name || undefined,
+          visitorEmail: authSession?.user?.email || undefined,
+          visitorImage: authSession?.user?.image || undefined,
         }),
       });
 
@@ -394,6 +397,9 @@ export default function AIChatbot() {
           sessionId,
           action: "request_human",
           pageUrl: pathname,
+          visitorName: authSession?.user?.name || undefined,
+          visitorEmail: authSession?.user?.email || undefined,
+          visitorImage: authSession?.user?.image || undefined,
         }),
       });
       const data = (await res.json()) as {

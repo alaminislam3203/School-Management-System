@@ -28,8 +28,8 @@ export interface EmailAttachment {
 }
 
 /**
- * Returns Nodemailer CID inline attachments for public/logo.png and public/icon.png
- * so Gmail, Outlook, and Apple Mail always display both brand images immediately.
+ * Returns Nodemailer CID inline attachment for public/logo.png
+ * so Gmail, Outlook, and Apple Mail always display the brand logo immediately.
  */
 export function getBrandEmailAttachments(): EmailAttachment[] {
   const attachments: EmailAttachment[] = [];
@@ -40,18 +40,6 @@ export function getBrandEmailAttachments(): EmailAttachment[] {
         filename: "logo.png",
         path: logoPath,
         cid: "shikkhanova_logo",
-        contentDisposition: "inline",
-      });
-    }
-  } catch {}
-
-  try {
-    const iconPath = path.join(process.cwd(), "public", "icon.png");
-    if (fs.existsSync(iconPath)) {
-      attachments.push({
-        filename: "icon.png",
-        path: iconPath,
-        cid: "shikkhanova_icon",
         contentDisposition: "inline",
       });
     }
@@ -68,19 +56,10 @@ export function getBrandImageUrls(useCid = true) {
       return false;
     }
   })();
-  const hasIconFile = (() => {
-    try {
-      return fs.existsSync(path.join(process.cwd(), "public", "icon.png"));
-    } catch {
-      return false;
-    }
-  })();
 
   return {
     logoSrc:
       useCid && hasLogoFile ? "cid:shikkhanova_logo" : `${SITE_URL}/logo.png`,
-    iconSrc:
-      useCid && hasIconFile ? "cid:shikkhanova_icon" : `${SITE_URL}/icon.png`,
     siteUrl: SITE_URL,
   };
 }
@@ -117,7 +96,7 @@ export function renderOtpSecurityEmail({
   footerWarning?: string;
   useCid?: boolean;
 }) {
-  const { logoSrc, iconSrc, siteUrl } = getBrandImageUrls(useCid);
+  const { logoSrc, siteUrl } = getBrandImageUrls(useCid);
   const year = new Date().getFullYear();
 
   return `<!DOCTYPE html>
@@ -140,28 +119,17 @@ export function renderOtpSecurityEmail({
             <td style="height:6px;background:linear-gradient(90deg,#051e36 0%,#0F2C59 55%,#C8102E 100%);"></td>
           </tr>
 
-          <!-- White Brand Header with icon.png + logo.png -->
+          <!-- White Brand Header with logo.png -->
           <tr>
             <td align="center" style="background-color:#ffffff;padding:32px 32px 22px;border-bottom:1px solid #f1f5f9;">
               <table cellpadding="0" cellspacing="0" style="margin:0 auto 16px;">
                 <tr>
-                  <td valign="middle" style="padding-right:12px;">
-                    <div style="width:42px;height:42px;border-radius:12px;background-color:#ffffff;border:2px solid #0F2C59;padding:5px;box-sizing:border-box;box-shadow:0 4px 12px rgba(15,44,89,0.16);">
-                      <img
-                        src="${iconSrc}"
-                        width="28"
-                        height="28"
-                        alt="Shikkha Nova Icon"
-                        style="display:block;width:28px;height:28px;object-fit:contain;border:0;"
-                      />
-                    </div>
-                  </td>
-                  <td valign="middle">
+                  <td align="center" valign="middle">
                     <img
                       src="${logoSrc}"
-                      height="36"
+                      height="40"
                       alt="${BRAND_NAME}"
-                      style="display:block;height:36px;width:auto;max-width:210px;object-fit:contain;border:0;"
+                      style="display:block;height:40px;width:auto;max-width:220px;object-fit:contain;border:0;"
                     />
                   </td>
                 </tr>
@@ -212,28 +180,17 @@ export function renderOtpSecurityEmail({
             </td>
           </tr>
 
-          <!-- Clean White Footer with icon.png & logo.png -->
+          <!-- Clean White Footer with logo.png -->
           <tr>
             <td align="center" style="background-color:#f8fafc;border-top:1px solid #e2e8f0;padding:24px 32px;">
               <table cellpadding="0" cellspacing="0" style="margin:0 auto 10px;">
                 <tr>
-                  <td valign="middle" style="padding-right:8px;">
-                    <div style="width:24px;height:24px;border-radius:7px;background:#ffffff;border:1.5px solid #0F2C59;padding:3px;box-sizing:border-box;">
-                      <img
-                        src="${iconSrc}"
-                        width="16"
-                        height="16"
-                        alt="Shikkha Nova"
-                        style="display:block;width:16px;height:16px;object-fit:contain;border:0;"
-                      />
-                    </div>
-                  </td>
-                  <td valign="middle">
+                  <td align="center" valign="middle">
                     <img
                       src="${logoSrc}"
-                      height="20"
+                      height="24"
                       alt="${BRAND_NAME}"
-                      style="display:block;height:20px;width:auto;object-fit:contain;border:0;"
+                      style="display:block;height:24px;width:auto;object-fit:contain;border:0;"
                     />
                   </td>
                 </tr>
@@ -282,7 +239,7 @@ export function renderBrandCardEmail({
   ctaSecondary?: { label: string; url: string } | null;
   useCid?: boolean;
 }) {
-  const { logoSrc, iconSrc, siteUrl } = getBrandImageUrls(useCid);
+  const { logoSrc, siteUrl } = getBrandImageUrls(useCid);
   const year = new Date().getFullYear();
 
   return `<!DOCTYPE html>
@@ -305,28 +262,17 @@ export function renderBrandCardEmail({
             <td style="height:6px;background:linear-gradient(90deg,#051e36 0%,#0F2C59 52%,#C8102E 100%);"></td>
           </tr>
 
-          <!-- White Header with icon.png + logo.png -->
+          <!-- White Header with logo.png -->
           <tr>
             <td align="center" style="background-color:#ffffff;padding:34px 36px 24px;border-bottom:1px solid #f1f5f9;">
               <table cellpadding="0" cellspacing="0" role="presentation" style="margin:0 auto 18px;">
                 <tr>
-                  <td valign="middle" style="padding-right:12px;">
-                    <div style="width:44px;height:44px;border-radius:12px;background-color:#ffffff;border:2px solid #0F2C59;padding:5px;box-sizing:border-box;box-shadow:0 6px 16px rgba(15,44,89,0.16);">
-                      <img
-                        src="${iconSrc}"
-                        width="28"
-                        height="28"
-                        alt="Shikkha Nova Icon"
-                        style="display:block;width:28px;height:28px;object-fit:contain;border:0;"
-                      />
-                    </div>
-                  </td>
-                  <td valign="middle">
+                  <td align="center" valign="middle">
                     <img
                       src="${logoSrc}"
-                      height="38"
+                      height="42"
                       alt="${BRAND_NAME}"
-                      style="display:block;height:38px;width:auto;max-width:220px;object-fit:contain;border:0;"
+                      style="display:block;height:42px;width:auto;max-width:230px;object-fit:contain;border:0;"
                     />
                   </td>
                 </tr>
@@ -384,28 +330,17 @@ export function renderBrandCardEmail({
             </td>
           </tr>
 
-          <!-- Clean White Footer with icon.png & logo.png -->
+          <!-- Clean White Footer with logo.png -->
           <tr>
             <td align="center" style="background-color:#f8fafc;border-top:1px solid #e2e8f0;padding:24px 32px;">
               <table cellpadding="0" cellspacing="0" role="presentation" style="margin:0 auto 10px;">
                 <tr>
-                  <td valign="middle" style="padding-right:8px;">
-                    <div style="width:24px;height:24px;border-radius:7px;background:#ffffff;border:1.5px solid #0F2C59;padding:3px;box-sizing:border-box;">
-                      <img
-                        src="${iconSrc}"
-                        width="16"
-                        height="16"
-                        alt="Shikkha Nova"
-                        style="display:block;width:16px;height:16px;object-fit:contain;border:0;"
-                      />
-                    </div>
-                  </td>
-                  <td valign="middle">
+                  <td align="center" valign="middle">
                     <img
                       src="${logoSrc}"
-                      height="20"
+                      height="24"
                       alt="${BRAND_NAME}"
-                      style="display:block;height:20px;width:auto;object-fit:contain;border:0;"
+                      style="display:block;height:24px;width:auto;object-fit:contain;border:0;"
                     />
                   </td>
                 </tr>
@@ -430,7 +365,7 @@ export function renderBrandCardEmail({
 
 /**
  * Unified non-blocking email sender with Gmail SMTP (Nodemailer) + Resend fallback.
- * Always attaches logo.png and icon.png inline for Nodemailer CID rendering.
+ * Always attaches logo.png inline for Nodemailer CID rendering.
  */
 export async function sendBrandEmail({
   to,
@@ -453,7 +388,7 @@ export async function sendBrandEmail({
   const htmlPublic = buildHtml(false);
   let lastError = "Email credentials are not configured";
 
-  // 1. Try Gmail SMTP first when configured so inline CID logo.png & icon.png always attach
+  // 1. Try Gmail SMTP first when configured so inline CID logo.png always attaches
   if (process.env.GMAIL_USER && process.env.GMAIL_PASS) {
     try {
       const transporter = nodemailer.createTransport({

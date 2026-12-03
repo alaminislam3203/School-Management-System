@@ -74,13 +74,13 @@ function HoverLottieIcon({ type }: { type: "sheet" | "mcq" }) {
 
   return (
     <div
-      className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white border flex items-center justify-center p-1 shadow-sm ${
+      className={`w-full h-full rounded-xl bg-white/95 border flex items-center justify-center p-1.5 shadow-2xs ${
         type === "mcq"
-          ? "border-rose-200/90 shadow-rose-500/10"
-          : "border-sky-200/90 shadow-sky-500/10"
+          ? "border-rose-200/80"
+          : "border-sky-200/80"
       }`}
     >
-      <div ref={containerRef} className="w-full h-full" />
+      <div ref={containerRef} className="w-24 h-24 sm:w-28 sm:h-28 max-w-full max-h-full" />
     </div>
   );
 }
@@ -287,47 +287,55 @@ function ClassCardItem({
         className={`pointer-events-none absolute -right-6 -top-6 w-20 h-20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${c.accent.glowBg}`}
       />
 
-      {/* Stage Badge (SSC / HSC) */}
+      {/* Stage Badge (SSC / HSC) - Hidden when full-card Lottie is active */}
       {c.badge && (
         <span
-          className={`absolute top-2.5 right-2.5 text-[9px] sm:text-[10px] font-black px-2 py-0.5 rounded-full border shadow-2xs z-10 ${c.accent.badgeBg} ${c.accent.badgeText}`}
+          className={`absolute top-2.5 right-2.5 text-[9px] sm:text-[10px] font-black px-2 py-0.5 rounded-full border shadow-2xs z-10 transition-opacity duration-200 ${
+            c.accent.badgeBg
+          } ${c.accent.badgeText} ${hoveredType ? "opacity-0 pointer-events-none" : "opacity-100"}`}
         >
           {c.badge}
         </span>
       )}
 
-      {/* Center Content */}
-      <div className="relative z-10 flex flex-col items-center space-y-1.5 mb-3 pt-1">
-        {/* Top Visual Slot: Grade Pill by default, Lottie Animation on Button Hover */}
-        <div className="h-14 flex items-center justify-center w-full">
-          {hoveredType ? (
-            <div className="animate-in fade-in zoom-in-95 duration-200">
-              <HoverLottieIcon type={hoveredType} />
-            </div>
-          ) : (
-            <div
-              className={`px-3.5 py-2 rounded-xl border ${c.accent.pillBg} shadow-2xs transition-transform duration-300 group-hover:scale-105`}
+      {/* Upper Card Area: Default Info OR Full-Card Lottie Preview above Footer Button */}
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center w-full pb-2.5">
+        <div
+          className={`flex flex-col items-center space-y-1.5 pt-1 transition-all duration-200 ${
+            hoveredType
+              ? "opacity-0 scale-95 pointer-events-none"
+              : "opacity-100 scale-100"
+          }`}
+        >
+          <div
+            className={`px-3.5 py-2 rounded-xl border ${c.accent.pillBg} shadow-2xs transition-transform duration-300 group-hover:scale-105`}
+          >
+            <span
+              className={`text-xl sm:text-2xl font-black ${c.accent.numText} inline-block tracking-tight leading-none`}
             >
-              <span
-                className={`text-xl sm:text-2xl font-black ${c.accent.numText} inline-block tracking-tight leading-none`}
-              >
-                {c.shortNumber}
-              </span>
-            </div>
-          )}
+              {c.shortNumber}
+            </span>
+          </div>
+
+          <h3 className="text-xs sm:text-sm font-bold text-slate-800 leading-tight pt-0.5">
+            {c.title}
+          </h3>
+
+          <p className="text-[10px] sm:text-[11px] font-medium text-slate-500 flex items-center justify-center gap-1">
+            <span>
+              {sheetCount && sheetCount > 0
+                ? `${toBengaliDigits(sheetCount)}টি শিট ও MCQ`
+                : c.subtitle}
+            </span>
+          </p>
         </div>
 
-        <h3 className="text-xs sm:text-sm font-bold text-slate-800 leading-tight pt-0.5">
-          {c.title}
-        </h3>
-
-        <p className="text-[10px] sm:text-[11px] font-medium text-slate-500 flex items-center justify-center gap-1">
-          <span>
-            {sheetCount && sheetCount > 0
-              ? `${toBengaliDigits(sheetCount)}টি শিট ও MCQ`
-              : c.subtitle}
-          </span>
-        </p>
+        {/* Full-Card Lottie Animation above Bottom Button */}
+        {hoveredType && (
+          <div className="absolute inset-0 bottom-2.5 flex items-center justify-center animate-in fade-in zoom-in-95 duration-200 pointer-events-none">
+            <HoverLottieIcon type={hoveredType} />
+          </div>
+        )}
       </div>
 
       {/* Footer Action Slot (Hides Sheet & MCQ when hoveredType is active) */}

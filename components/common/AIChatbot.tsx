@@ -369,7 +369,6 @@ export default function AIChatbot() {
       if (data.suggestions && data.suggestions.length > 0) {
         setSuggestions(data.suggestions);
       }
-      if (data.actions) setActions(data.actions);
       if (data.mode) setMode(data.mode);
     } catch {
       // Ignore network hiccup
@@ -422,7 +421,6 @@ export default function AIChatbot() {
     setSessionId(freshId);
     setMode("ai");
     setNeedsHuman(false);
-    setActions([]);
     setSuggestions(DEFAULT_SUGGESTIONS);
     lastMsgIdRef.current = null;
     isInitialLoadRef.current = true;
@@ -433,7 +431,8 @@ export default function AIChatbot() {
         senderName: "Nova AI",
         senderRole: "AI Academic Assistant",
         content:
-          "নতুন কথোপকথন শুরু হয়েছে! আপনার ক্লাস, পিডিএফ শিট, কুইজ বা ভর্তি সম্পর্কে জিজ্ঞাসা করুন।",
+          "নতুন কথোপকথন শুরু হয়েছে! আপনার ক্লাস, পিডিএফ শিট, কোর্স, কুইজ, রেজাল্ট বা ভর্তি সম্পর্কে যেকোনো প্রশ্ন করুন অথবা নিচের বাটন ব্যবহার করুন:",
+        metadata: { actions: WELCOME_ACTIONS },
         createdAt: new Date().toISOString(),
       },
     ]);

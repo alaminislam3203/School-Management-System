@@ -71,7 +71,9 @@ module.exports = {
           'sans-serif',
         ],
         mono: [
+          'ClearBanglaOne',
           'var(--font-exo2)',
+          'var(--font-hind-siliguri)',
           'monospace',
         ],
       },

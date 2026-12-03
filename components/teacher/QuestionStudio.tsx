@@ -1096,7 +1096,7 @@ export default function QuestionStudio({
         }
         .font-default-bn {
           font-family:
-            "Hind Siliguri", "Noto Sans Bengali", sans-serif !important;
+            "ClearBanglaOne", "Hind Siliguri", "Noto Sans Bengali", sans-serif !important;
         }
         .font-default-en {
           font-family:

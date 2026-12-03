@@ -5,9 +5,14 @@
 /* শুধুমাত্র বাংলা '১' সংখ্যার জন্য ক্রিস্প ও স্পষ্ট ফন্ট রুল */
 @font-face {
   font-family: 'ClearBanglaOne';
-  src: local('Noto Sans Bengali'), local('Kalpurush'), local('SolaimanLipi'), local('Segoe UI'), sans-serif;
-  unicode-range: U+09E7; /* U+09E7 হলো বাংলা '১' এর ইউনিকোড */
+  font-style: normal;
   font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/clear-bangla-one.woff2') format('woff2'),
+       local('Noto Sans Bengali'),
+       local('Kalpurush'),
+       local('SolaimanLipi');
+  unicode-range: U+09E7; /* U+09E7 হলো বাংলা '১' এর ইউনিকোড */
 }
 
 :root {

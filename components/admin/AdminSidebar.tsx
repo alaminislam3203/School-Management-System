@@ -273,24 +273,24 @@ export default function AdminSidebar({
           (isOpen ? " admin-sidebar-mobile-open" : "")
         }
       >
-        {/* Brand Header with icon.svg */}
+        {/* Brand Header (Hides logo when collapsed, showing only collapse/expand button) */}
         <div className="admin-sidebar-brand">
-          <Link
-            href="/"
-            onClick={onClose}
-            className="flex items-center gap-2.5 no-underline min-w-0 flex-1 overflow-hidden"
-            title="শিক্ষা নোভা অ্যাডমিন প্যানেল"
-          >
-            {/* icon.svg Brand Icon */}
-            <div className="w-8 h-8 rounded-lg bg-white border border-slate-200/90 shadow-2xs flex items-center justify-center shrink-0 overflow-hidden p-1">
-              <img
-                src="/icon.png"
-                alt="শিক্ষা নোভা"
-                className="w-full h-full object-contain"
-              />
-            </div>
+          {!isCollapsed && (
+            <Link
+              href="/"
+              onClick={onClose}
+              className="flex items-center gap-2.5 no-underline min-w-0 flex-1 overflow-hidden"
+              title="শিক্ষা নোভা অ্যাডমিন প্যানেল"
+            >
+              {/* icon.png Brand Icon */}
+              <div className="w-8 h-8 rounded-lg bg-white border border-slate-200/90 shadow-2xs flex items-center justify-center shrink-0 overflow-hidden p-1">
+                <img
+                  src="/icon.png"
+                  alt="শিক্ষা নোভা"
+                  className="w-full h-full object-contain"
+                />
+              </div>
 
-            {!isCollapsed && (
               <div className="flex flex-col min-w-0">
                 <span className="text-[13.5px] font-black text-white tracking-tight leading-tight truncate">
                   শিক্ষা নোভা
@@ -299,8 +299,8 @@ export default function AdminSidebar({
                   অ্যাডমিন প্যানেল
                 </span>
               </div>
-            )}
-          </Link>
+            </Link>
+          )}
 
           {/* Close button for mobile drawer */}
           <button
@@ -370,20 +370,18 @@ export default function AdminSidebar({
                   </span>
                 )}
 
-                {/* Badge indicator */}
-                {item.badge !== undefined && (
+                {/* Badge indicator (Hidden completely when sidebar is collapsed) */}
+                {!isCollapsed && item.badge !== undefined && (
                   <span
                     className={`inline-flex items-center justify-center text-[10px] font-black rounded-md transition ${
                       item.isAlertBadge
                         ? "bg-[#eab308] text-slate-950 px-1.5 py-0.5 min-w-[20px] shadow-2xs animate-pulse"
-                        : isCollapsed
-                          ? "w-2 h-2 rounded-full bg-emerald-400"
-                          : isActive
-                            ? "bg-[#051e36] text-white px-1.5 py-0.5 text-[9.5px]"
-                            : "bg-white/15 text-slate-100 px-1.5 py-0.5 text-[9.5px]"
+                        : isActive
+                          ? "bg-[#051e36] text-white px-1.5 py-0.5 text-[9.5px]"
+                          : "bg-white/15 text-slate-100 px-1.5 py-0.5 text-[9.5px]"
                     }`}
                   >
-                    {!isCollapsed || item.isAlertBadge ? item.badge : ""}
+                    {item.badge}
                   </span>
                 )}
 

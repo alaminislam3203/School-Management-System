@@ -1,14 +1,21 @@
 import { prisma } from "@/lib/prisma";
 import { getAiConfig, type ChatMessageRecord } from "@/lib/chatStore";
+import { DEFAULT_COURSES, type CourseItem } from "@/lib/defaultCourses";
+import { DEFAULT_LANDING_CONTENT } from "@/lib/defaultLandingContent";
+import {
+  DEFAULT_QUIZ_PRICES,
+  DEFAULT_QUIZ_PACKAGES,
+} from "@/lib/defaultQuizData";
+import { NCTB_CLASSES, getSubjectsForClass } from "@/lib/nctbSubjects";
+import fs from "fs";
+import path from "path";
 
-const SITE_NAME = "শিক্ষানোভা (Shikkha Nova Academy)";
+const SITE_NAME = "শিক্ষানোভা একাডেমি (Shikkha Nova Academy)";
 const CONTACT_PHONE = "01712592519";
 const WHATSAPP_NUM = "8801712592519";
 const CONTACT_EMAIL = "robiulnil101@gmail.com";
-const LOCATION = "জুম্মাপাড়া, নীলফামারী সদর";
-
-let cachedLiveContext = "";
-let cachedAt = 0;
+const LOCATION = "জুম্মাপাড়া, নীলফামারী সদর, নীলফামারী";
+const DIRECTOR = "মোঃ রবিউল ইসলাম (প্রতিষ্ঠাতা ও পরিচালক)";
 
 export interface ChatActionButton {
   label: string;
@@ -23,71 +30,270 @@ export interface AiEngineResponse {
   language: string;
 }
 
-async function getDynamicPlatformContext(): Promise<string> {
-  const now = Date.now();
-  if (cachedLiveContext && now - cachedAt < 60_000) return cachedLiveContext;
+interface PdfRow {
+  title: string;
+  classGrade: number;
+  subject: string;
+  isFree: boolean;
+  price: number;
+}
 
+interface VideoRow {
+  title: string;
+  classGrade: number;
+  subject: string;
+}
+
+interface NoticeRow {
+  title: string;
+  categoryLabel?: string | null;
+  date?: string | null;
+  summary?: string | null;
+  content?: string | null;
+  targetClass?: string | null;
+}
+
+interface AchieverRow {
+  name: string;
+  classLabel?: string | null;
+  achievement: string;
+  institution?: string | null;
+  year?: string | null;
+}
+
+interface LiveKnowledgeSnapshot {
+  pdfs: PdfRow[];
+  videos: VideoRow[];
+  courses: CourseItem[];
+  notices: NoticeRow[];
+  achievers: AchieverRow[];
+  quizPackages: Array<{ title: string; price: number; originalPrice?: number }>;
+  quizPrices: { subjectPrice: number; chapterPrice: number; hscPrice: number };
+  customExams: Array<{ title: string; classGrade?: number; subject?: string }>;
+  faqs: Array<{ question: string; answer: string }>;
+  stats: Array<{ label: string; value: string }>;
+  promptSummary: string;
+  fetchedAt: number;
+}
+
+let cachedKnowledge: LiveKnowledgeSnapshot | null = null;
+const KNOWLEDGE_TTL_MS = 60_000;
+
+function readCoursesSync(): CourseItem[] {
   try {
-    const [pdfs, videos] = await Promise.all([
-      prisma.pdfMaterial
-        .findMany({
-          take: 10,
-          orderBy: { createdAt: "desc" },
-          select: {
-            title: true,
-            classGrade: true,
-            subject: true,
-            isFree: true,
-            price: true,
+    const file = path.join(process.cwd(), "data", "courses.json");
+    if (fs.existsSync(file)) {
+      const parsed = JSON.parse(fs.readFileSync(file, "utf-8"));
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch {
+    // Fallback to default courses
+  }
+  return DEFAULT_COURSES;
+}
+
+async function getLiveKnowledge(): Promise<LiveKnowledgeSnapshot> {
+  if (
+    cachedKnowledge &&
+    Date.now() - cachedKnowledge.fetchedAt < KNOWLEDGE_TTL_MS
+  ) {
+    return cachedKnowledge;
+  }
+
+  const [pdfs, videos, settingsRows, notices, achievers] = await Promise.all([
+    prisma.pdfMaterial
+      .findMany({
+        take: 40,
+        orderBy: { createdAt: "desc" },
+        select: {
+          title: true,
+          classGrade: true,
+          subject: true,
+          isFree: true,
+          price: true,
+        },
+      })
+      .catch(() => [] as PdfRow[]),
+    prisma.videoLesson
+      .findMany({
+        take: 25,
+        orderBy: { createdAt: "desc" },
+        select: {
+          title: true,
+          classGrade: true,
+          subject: true,
+        },
+      })
+      .catch(() => [] as VideoRow[]),
+    prisma.systemSetting
+      .findMany({
+        where: {
+          key: {
+            in: [
+              "landing_content",
+              "quiz_prices",
+              "quiz_packages",
+              "custom_exams",
+            ],
           },
-        })
-        .catch(() => []),
-      prisma.videoLesson
-        .findMany({
-          take: 6,
-          orderBy: { createdAt: "desc" },
-          select: {
-            title: true,
-            classGrade: true,
-            subject: true,
-          },
-        })
-        .catch(() => []),
-    ]);
+        },
+      })
+      .catch(() => []),
+    prisma
+      .$queryRawUnsafe<NoticeRow[]>(
+        `SELECT "title", "categoryLabel", "date", "summary", "content", "targetClass" FROM "Notice" ORDER BY "isPinned" DESC, "createdAt" DESC LIMIT 8`
+      )
+      .catch(() => [] as NoticeRow[]),
+    prisma
+      .$queryRawUnsafe<AchieverRow[]>(
+        `SELECT "name", "classLabel", "achievement", "institution", "year" FROM "SuccessStory" ORDER BY "createdAt" DESC LIMIT 8`
+      )
+      .catch(() => [] as AchieverRow[]),
+  ]);
 
-    const pdfLines =
-      pdfs.length > 0
-        ? pdfs
-            .map(
-              (p) =>
-                `- Class ${p.classGrade} (${p.subject}): ${p.title} (${
-                  p.isFree ? "Free" : `৳${p.price}`
-                })`
-            )
-            .join("\n")
-        : "- Class 6-12 chapter-wise free & premium PDF sheets available at /pdfs";
+  const settingsMap = new Map<string, string>();
+  for (const row of settingsRows) {
+    settingsMap.set(row.key, row.value);
+  }
 
-    const videoLines =
-      videos.length > 0
-        ? videos
-            .map(
-              (v) => `- Class ${v.classGrade} (${v.subject}): ${v.title}`
-            )
-            .join("\n")
-        : "- Online MCQ & Model Tests available for Class 6-12 at /quiz";
+  const parseSetting = <T>(key: string, fallback: T): T => {
+    try {
+      const raw = settingsMap.get(key);
+      if (raw) return JSON.parse(raw) as T;
+    } catch {
+      // Ignore malformed JSON
+    }
+    return fallback;
+  };
 
-    cachedLiveContext = `
-LIVE PDF SHEETS IN DATABASE:
+  const landing = parseSetting("landing_content", DEFAULT_LANDING_CONTENT);
+  const rawPackages = parseSetting("quiz_packages", DEFAULT_QUIZ_PACKAGES);
+  const rawPrices = parseSetting("quiz_prices", DEFAULT_QUIZ_PRICES);
+  const customExams = parseSetting<
+    Array<{ title: string; classGrade?: number; subject?: string }>
+  >("custom_exams", []);
+
+  const courses = readCoursesSync();
+  const faqs = Array.isArray(landing?.faqs)
+    ? landing.faqs
+    : DEFAULT_LANDING_CONTENT.faqs;
+  const stats = Array.isArray(landing?.stats)
+    ? landing.stats
+    : DEFAULT_LANDING_CONTENT.stats;
+
+  const quizPackages = Array.isArray(rawPackages)
+    ? rawPackages.map((p) => ({
+        title: String((p as { title?: string }).title || "Quiz Package"),
+        price: Number((p as { price?: number }).price || 50),
+        originalPrice: Number(
+          (p as { originalPrice?: number }).originalPrice || 0
+        ),
+      }))
+    : DEFAULT_QUIZ_PACKAGES.map((p) => ({
+        title: p.title,
+        price: p.price,
+        originalPrice: p.originalPrice,
+      }));
+
+  const quizPrices = {
+    subjectPrice: Number(
+      (rawPrices as { subjectPrice?: number }).subjectPrice || 50
+    ),
+    chapterPrice: Number(
+      (rawPrices as { chapterPrice?: number }).chapterPrice || 30
+    ),
+    hscPrice: Number(
+      (rawPrices as { classes?: Record<string, number> }).classes?.["11"] || 60
+    ),
+  };
+
+  const courseLines = courses
+    .slice(0, 12)
+    .map(
+      (c) =>
+        `- ${c.title} [${c.category}] | Fee: ${c.price}${
+          c.originalPrice ? ` (was ${c.originalPrice})` : ""
+        } | Duration: ${c.duration} | Status: ${
+          c.status === "closed" ? "Admission Closed" : "Admission Open"
+        }`
+    )
+    .join("\n");
+
+  const pdfLines =
+    pdfs.length > 0
+      ? pdfs
+          .slice(0, 15)
+          .map(
+            (p) =>
+              `- Class ${p.classGrade} (${p.subject}): ${p.title} [${
+                p.isFree ? "Free" : `৳${p.price}`
+              }]`
+          )
+          .join("\n")
+      : "- Class 4–12 chapter-wise free & paid PDF sheets available in PDF Sheets section.";
+
+  const noticeLines =
+    notices.length > 0
+      ? notices
+          .slice(0, 5)
+          .map(
+            (n) =>
+              `- ${n.title} (${n.date || "Recent"}): ${
+                n.summary || n.content?.slice(0, 90) || ""
+              }`
+          )
+          .join("\n")
+      : "- Latest notices available on the Notice Board.";
+
+  const videoLines =
+    videos.length > 0
+      ? videos
+          .slice(0, 8)
+          .map((v) => `- Class ${v.classGrade} (${v.subject}): ${v.title}`)
+          .join("\n")
+      : "- Video lessons for Class 4–12 on Shikkha Nova.";
+
+  const promptSummary = `
+PLATFORM STATISTICS:
+${stats.map((s) => `- ${s.label}: ${s.value}`).join("\n")}
+
+LIVE COURSES IN PLATFORM (${courses.length} total):
+${courseLines}
+
+LIVE PDF STUDY SHEETS (${pdfs.length} loaded):
 ${pdfLines}
 
-LIVE VIDEO LESSONS & SUBJECTS IN DATABASE:
+QUIZ & MODEL TEST PRICING:
+- Single Subject Package: ৳${quizPrices.subjectPrice} | Chapter Test: ৳${quizPrices.chapterPrice}
+- Packages: ${quizPackages.map((p) => `${p.title} (৳${p.price})`).join(", ")}
+- Free 5-question model tests available for Classes 4–12
+
+LATEST NOTICES:
+${noticeLines}
+
+VIDEO LESSONS:
 ${videoLines}
+
+TEACHER PORTAL & TOOLS:
+- Teacher Portal: 3-month (90 days) free trial after approval, NCTB Question Studio (Class 4–12), Smartboard presentation, Printable OMR Generator (20–100 questions) & Camera/Image OMR Evaluator, PDF Protect/Watermark & PDF to Booklet tools.
 `;
-    cachedAt = now;
-  } catch {
-    cachedLiveContext = "";
-  }
-  return cachedLiveContext;
+
+  cachedKnowledge = {
+    pdfs,
+    videos,
+    courses,
+    notices,
+    achievers,
+    quizPackages,
+    quizPrices,
+    customExams,
+    faqs,
+    stats,
+    promptSummary,
+    fetchedAt: Date.now(),
+  };
+
+  return cachedKnowledge;
 }
 
 export function detectLanguage(text = ""): "bn" | "banglish" | "en" {
@@ -95,7 +301,7 @@ export function detectLanguage(text = ""): "bn" | "banglish" | "en" {
   if (!t) return "bn";
   if (/[\u0980-\u09FF]/.test(t)) return "bn";
   if (
-    /\b(kemon|koto|taka|ki|kobe|kivabe|lagbe|chai|hobe|parbo|vai|bhaiya|apu|sir|korbo|den|amake|amar|tumi|apni|sheet|vorti|borti|porikkha|result|class|batch|coaching)\b/i.test(
+    /\b(kemon|koto|taka|ki|kobe|kivabe|lagbe|chai|hobe|parbo|vai|bhaiya|apu|sir|korbo|den|amake|amar|tumi|apni|sheet|vorti|borti|porikkha|result|class|batch|coaching|notice|course|video|omr|teacher)\b/i.test(
       t
     )
   ) {
@@ -104,48 +310,105 @@ export function detectLanguage(text = ""): "bn" | "banglish" | "en" {
   return "en";
 }
 
+function normalizeBengaliDigits(str: string): string {
+  const map: Record<string, string> = {
+    "০": "0",
+    "১": "1",
+    "২": "2",
+    "৩": "3",
+    "৪": "4",
+    "৫": "5",
+    "৬": "6",
+    "৭": "7",
+    "৮": "8",
+    "৯": "9",
+  };
+  return str.replace(/[০-৯]/g, (d) => map[d] || d);
+}
+
+function detectRequestedClass(text: string): number | null {
+  const t = normalizeBengaliDigits(text.toLowerCase());
+  if (/\bhsc\b|একাদশ|দ্বাদশ|কলেজ|inter/.test(t)) return 11;
+  if (/\bssc\b|নবম|দশম/.test(t)) return 9;
+  if (/চতুর্থ/.test(t)) return 4;
+  if (/পঞ্চম/.test(t)) return 5;
+  if (/ষষ্ঠ/.test(t)) return 6;
+  if (/সপ্তম/.test(t)) return 7;
+  if (/অষ্টম/.test(t)) return 8;
+  const m = t.match(/\b(1[0-2]|[4-9])\b/);
+  return m ? Number(m[1]) : null;
+}
+
+const ROUTE_LABEL_REPLACEMENTS: Array<[RegExp, string]> = [
+  [/\/pay-fee\b/gi, "**ফি পরিশোধ**"],
+  [/\/register\b/gi, "**রেজিস্ট্রেশন**"],
+  [/\/login\b/gi, "**লগইন**"],
+  [/\/pdfs\b/gi, "**পিডিএফ শিট**"],
+  [/\/my-notes\b/gi, "**আমার শিট ও নোট**"],
+  [/\/quiz\/subject\b/gi, "**বিষয়ভিত্তিক কুইজ**"],
+  [/\/quiz\b/gi, "**অনলাইন কুইজ**"],
+  [/\/results\b/gi, "**পরীক্ষার রেজাল্ট**"],
+  [/\/courses\b/gi, "**কোর্সসমূহ**"],
+  [/\/notices\b/gi, "**নোটিশ বোর্ড**"],
+  [/\/videos\b/gi, "**ভিডিও ক্লাস**"],
+  [/\/leaderboard\b/gi, "**লিডারবোর্ড**"],
+  [/\/contact-us\b/gi, "**যোগাযোগ**"],
+  [/\/about\b/gi, "**আমাদের সম্পর্কে**"],
+  [/\/chairman-message\b/gi, "**চেয়ারম্যানের বার্তা**"],
+  [/\/account\b/gi, "**আমার অ্যাকাউন্ট**"],
+  [/\/password\b/gi, "**পাসওয়ার্ড ও ২FA নিরাপত্তা**"],
+  [/\/forgot-password\b/gi, "**পাসওয়ার্ড রিসেট**"],
+  [/\/teacher\/register\b/gi, "**শিক্ষক রেজিস্ট্রেশন**"],
+  [/\/teacher\/omr\b/gi, "**OMR মেকার ও মূল্যায়ন**"],
+  [/\/teacher\/pdf-tools\b/gi, "**PDF টুলস**"],
+  [/\/teacher\b/gi, "**শিক্ষক পোর্টাল**"],
+  [/\/gallery\b/gi, "**ফটো গ্যালারি**"],
+];
+
+function sanitizeNoRawPaths(text: string): string {
+  let out = String(text || "");
+  for (const [pattern, replacement] of ROUTE_LABEL_REPLACEMENTS) {
+    out = out.replace(pattern, replacement);
+  }
+  // Remove any remaining stray slash routes wrapped in backticks or plain words like `/something`
+  out = out.replace(/`\/[a-zA-Z0-9\-_/]+`/g, "");
+  return out.trim();
+}
+
 function buildSystemPrompt(
   lang: "bn" | "banglish" | "en",
-  customInstructions = "",
-  dynamicContext = ""
+  customInstructions: string,
+  liveSummary: string
 ): string {
   const langRule =
     lang === "bn"
-      ? "The student/parent wrote in Bengali. Reply naturally in warm, polite, clear Bengali (বাংলা)."
+      ? "The user wrote in Bengali. Answer clearly, politely, and thoroughly in Bengali (বাংলা)."
       : lang === "banglish"
-      ? "The user wrote in Banglish (Bengali in English letters). Reply in friendly Banglish OR easy Bengali."
-      : "The user wrote in English. Reply concisely and clearly in professional English.";
+      ? "The user wrote in Banglish. Answer in warm, easy Bengali (বাংলা)."
+      : "The user wrote in English. Answer clearly and professionally in English.";
 
-  return `You are "Nova AI", the intelligent academic assistant of ${SITE_NAME}, an EdTech & Coaching platform in Bangladesh.
+  return `You are "Nova AI", the all-knowing intelligent assistant for ${SITE_NAME}.
 
-IDENTITY & INFO:
+OFFICIAL ACADEMY INFO:
 - Name: ${SITE_NAME}
-- Helpline / Phone / WhatsApp: ${CONTACT_PHONE} (WhatsApp: https://wa.me/${WHATSAPP_NUM})
+- Founder & Director: ${DIRECTOR}
+- Helpline / bKash / Nagad / Rocket / Upay Personal Number: ${CONTACT_PHONE} (WhatsApp: https://wa.me/${WHATSAPP_NUM})
 - Email: ${CONTACT_EMAIL}
-- Address: ${LOCATION}
-- Classes Covered: Class 6, Class 7, Class 8, Class 9-10 (SSC), Class 11-12 (HSC — Science, Humanities, Commerce)
-- Key Platform Pages:
-  * Home & Classes: /
-  * Free & Premium PDF Sheets: /pdfs
-  * Online MCQ Quizzes & Model Tests: /quiz
-  * Live Exam Results & Marksheets: /results
-  * PDF Tools (Merge, Split, Compress, OMR): /pdf-tools
-  * Pay Coaching Fee / Admission Fee (bKash/Nagad/Rocket): /pay-fee
-  * Student Registration: /register
-  * Teacher Portal: /teacher
-  * Student Account / Purchases: /account
-- Typical Monthly Coaching Fee: Starts around ৳1,200/month (batch & class dependent), free demo classes & free PDF sheets also available.
+- Campus Address: ${LOCATION}
+- Office Hours: শনিবার – বৃহস্পতিবার, সকাল ৮:০০ – রাত ৮:০০
+- Academic Coverage: Class 4 to Class 12 (৪র্থ–৮ম, ৯ম-১০ম SSC, একাদশ-দ্বাদশ HSC — বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা)
+- Monthly Coaching Fee: Starts from ৳1,200/month (payable online via bKash, Nagad, Rocket, or Upay with instant digital receipt)
 
-${dynamicContext}
+${liveSummary}
 
-RULES:
+STRICT OUTPUT RULES:
 1. ${langRule}
-2. Be warm, helpful, concise (3–6 lines max with bullet points if needed). Never invent fake results or unverified prices.
-3. Include helpful clickable page links in plain format like /pdfs, /quiz, /results, /pay-fee, or phone ${CONTACT_PHONE}.
-4. If the student/parent asks to talk to a teacher/admin or needs personal admission counseling, invite them to click "Live Team" button or contact ${CONTACT_PHONE}.
+2. Answer EVERY question thoroughly directly inside the chat box using the real data above (exact fees, courses, PDFs, notices, subjects, features, phone numbers, steps). Never tell users "go check the website yourself" without giving the full answer first in chat!
+3. NEVER output raw URL slash paths like "/pay-fee", "/register", "/pdfs", "/quiz", "/results", "/courses", "/teacher" in your reply text! The UI automatically attaches clickable navigation buttons underneath your message—instead say things like "নিচের বাটনে ক্লিক করে সরাসরি ফি পরিশোধ পেজে যেতে পারবেন"।
+4. Keep formatting clean with bullet points (•) and **bold** highlights.
 ${
   customInstructions
-    ? `\nCUSTOM ADMIN INSTRUCTIONS:\n${customInstructions}\n`
+    ? `\nADMIN CUSTOM INSTRUCTIONS:\n${customInstructions}\n`
     : ""
 }`;
 }
@@ -155,18 +418,18 @@ async function callExternalLLM({
   userMessage,
   lang,
   config,
-  dynamicContext,
+  liveSummary,
 }: {
   messages: ChatMessageRecord[];
   userMessage: string;
   lang: "bn" | "banglish" | "en";
   config: Awaited<ReturnType<typeof getAiConfig>>;
-  dynamicContext: string;
+  liveSummary: string;
 }): Promise<{ text: string; provider: string } | null> {
   const systemPrompt = buildSystemPrompt(
     lang,
-    config.customInstructions,
-    dynamicContext
+    config.customInstructions || "",
+    liveSummary
   );
 
   const history = (messages || []).slice(-10).map((m) => ({
@@ -209,7 +472,7 @@ async function callExternalLLM({
             body: JSON.stringify({
               systemInstruction: { parts: [{ text: systemPrompt }] },
               contents,
-              generationConfig: { temperature: 0.65, maxOutputTokens: 550 },
+              generationConfig: { temperature: 0.6, maxOutputTokens: 650 },
             }),
           }
         );
@@ -238,8 +501,8 @@ async function callExternalLLM({
                 ...history,
                 { role: "user", content: userMessage },
               ],
-              temperature: 0.65,
-              max_tokens: 550,
+              temperature: 0.6,
+              max_tokens: 650,
             }),
           }
         );
@@ -267,8 +530,8 @@ async function callExternalLLM({
               ...history,
               { role: "user", content: userMessage },
             ],
-            temperature: 0.65,
-            max_tokens: 550,
+            temperature: 0.6,
+            max_tokens: 650,
           }),
         });
         if (res.ok) {
@@ -288,149 +551,375 @@ async function callExternalLLM({
 
 function buildContextualActionsAndSuggestions(
   userMessage: string,
+  replyText: string,
   lang: "bn" | "banglish" | "en"
 ): { actions: ChatActionButton[]; suggestions: string[] } {
-  const m = (userMessage || "").toLowerCase();
+  const m = `${userMessage} ${replyText}`.toLowerCase();
   const isBn = lang === "bn" || lang === "banglish";
-
-  if (/pdf|sheet|শিট|নোট|লেকচার|download|ডাউনলোড/i.test(m)) {
-    return {
-      actions: [
-        { label: isBn ? "সকল পিডিএফ শিট দেখুন" : "Browse PDF Sheets", href: "/pdfs" },
-        { label: isBn ? "পিডিএফ টুলস" : "PDF Tools", href: "/pdf-tools" },
-      ],
-      suggestions: isBn
-        ? ["ফ্রি শিট কিভাবে পাবো?", "অনলাইন MCQ পরীক্ষা", "কোচিং ফি কত?"]
-        : ["Free PDF sheets?", "Online MCQ quizzes", "Coaching fees?"],
-    };
-  }
-
-  if (/mcq|quiz|কুইজ|মডেল টেস্ট|test|exam|পরীক্ষা/i.test(m)) {
-    return {
-      actions: [
-        { label: isBn ? "অনলাইন কুইজ শুরু করুন" : "Start Online Quiz", href: "/quiz" },
-        { label: isBn ? "রেজাল্ট দেখুন" : "View Results", href: "/results" },
-      ],
-      suggestions: isBn
-        ? ["ফ্রি কুইজ কোনগুলো?", "রেজাল্ট কিভাবে দেখবো?", "সরাসরি টিচারের সাথে কথা"]
-        : ["How to check results?", "Admission & Batches", "Talk to Live Team"],
-    };
-  }
-
-  if (/result|রেজাল্ট|ফলাফল|marksheet|মার্কশিট/i.test(m)) {
-    return {
-      actions: [
-        { label: isBn ? "রেজাল্ট পোর্টাল" : "Result Portal", href: "/results" },
-        { label: isBn ? "আমার অ্যাকাউন্ট" : "My Account", href: "/account" },
-      ],
-      suggestions: isBn
-        ? ["পিডিএফ শিট দেখুন", "ভর্তি ও ব্যাচ তথ্য", "হেল্পলাইনে যোগাযোগ"]
-        : ["Browse PDF Sheets", "Admission Info", "Contact Support"],
-    };
-  }
-
-  if (/fee|ফি|payment|পেমেন্ট|bkash|nagad|rocket|ভর্তি|admission|batch|ব্যাচ/i.test(m)) {
-    return {
-      actions: [
-        { label: isBn ? "অনলাইন ফি পরিশোধ" : "Pay Coaching Fee", href: "/pay-fee" },
-        { label: isBn ? "শিক্ষার্থী রেজিস্ট্রেশন" : "Student Registration", href: "/register" },
-      ],
-      suggestions: isBn
-        ? ["মাসিক বেতন কত?", "বিকাশে পেমেন্ট পদ্ধতি", "অ্যাডমিনের সাথে কথা"]
-        : ["Monthly fee details", "bKash/Nagad payment guide", "Talk to Admin"],
-    };
-  }
-
-  return {
-    actions: [
-      { label: isBn ? "পিডিএফ শিট" : "PDF Sheets", href: "/pdfs" },
-      { label: isBn ? "অনলাইন কুইজ" : "Online Quiz", href: "/quiz" },
-      { label: isBn ? "ফি পরিশোধ" : "Pay Fee", href: "/pay-fee" },
-    ],
-    suggestions: isBn
-      ? ["কোন কোন ক্লাসের ব্যাচ আছে?", "ফ্রি পিডিএফ শিট চাই", "মডেল টেস্ট ও রেজাল্ট", "কোচিং ফি কত?"]
-      : ["Available classes?", "Free PDF sheets", "MCQ quizzes & results", "Coaching fees?"],
+  const actions: ChatActionButton[] = [];
+  const pushAction = (label: string, href: string) => {
+    if (!actions.some((a) => a.href === href) && actions.length < 4) {
+      actions.push({ label, href });
+    }
   };
+
+  if (/course|কোর্স|ব্যাচ|freelanc|graphic|office|editing|admission|hsc 27|ssc 26|ভর্তি/.test(m)) {
+    pushAction(isBn ? "সকল কোর্স দেখুন" : "Browse All Courses", "/courses");
+  }
+  if (/pdf|sheet|শিট|নোট|লেকচার|সাজেশন|আমার শিট|note/.test(m)) {
+    pushAction(isBn ? "পিডিএফ শিট দেখুন" : "Browse PDF Sheets", "/pdfs");
+    pushAction(isBn ? "আমার সংগৃহীত নোট" : "My Purchased Notes", "/my-notes");
+  }
+  if (/mcq|quiz|কুইজ|মডেল টেস্ট|model test|লিডারবোর্ড|leaderboard/.test(m)) {
+    pushAction(isBn ? "অনলাইন কুইজ শুরু করুন" : "Start Online Quiz", "/quiz");
+    pushAction(isBn ? "বিষয়ভিত্তিক পরীক্ষা" : "Subject-Wise Quiz", "/quiz/subject");
+    pushAction(isBn ? "কুইজ লিডারবোর্ড" : "Quiz Leaderboard", "/leaderboard");
+  }
+  if (/result|রেজাল্ট|ফলাফল|marksheet|মার্কশিট|gpa|রোল/.test(m)) {
+    pushAction(isBn ? "রেজাল্ট ও মার্কশিট দেখুন" : "Check Exam Results", "/results");
+  }
+  if (/fee|ফি|বেতন|payment|পেমেন্ট|bkash|nagad|rocket|upay|রসিদ|trx/.test(m)) {
+    pushAction(isBn ? "অনলাইনে ফি পরিশোধ করুন" : "Pay Coaching Fee", "/pay-fee");
+  }
+  if (/notice|নোটিশ|ঘোষণা|রুটিন|routine|ছুটি/.test(m)) {
+    pushAction(isBn ? "নোটিশ বোর্ড দেখুন" : "View Notice Board", "/notices");
+  }
+  if (/video|ভিডিও|youtube|ক্লাস রেকর্ড/.test(m)) {
+    pushAction(isBn ? "ভিডিও ক্লাস দেখুন" : "Watch Video Lessons", "/videos");
+  }
+  if (/teacher|শিক্ষক|omr|question|প্রশ্ন|smartboard|pdf-tools|protect|booklet|institution/.test(m)) {
+    pushAction(isBn ? "শিক্ষক পোর্টাল" : "Teacher Portal", "/teacher");
+    pushAction(isBn ? "OMR শীট মেকার" : "OMR Sheet Maker", "/teacher/omr");
+    pushAction(isBn ? "PDF Protect ও Booklet" : "Teacher PDF Tools", "/teacher/pdf-tools");
+  }
+  if (/register|রেজিস্ট্রেশন|নতুন অ্যাকাউন্ট|signup|join/.test(m)) {
+    pushAction(isBn ? "শিক্ষার্থী রেজিস্ট্রেশন" : "Student Registration", "/register");
+    pushAction(isBn ? "শিক্ষক রেজিস্ট্রেশন" : "Teacher Registration", "/teacher/register");
+  }
+  if (/login|লগইন|2fa|দুই স্তর|পাসওয়ার্ড|password|forgot|reset|অ্যাকাউন্ট|account/.test(m)) {
+    pushAction(isBn ? "লগইন করুন" : "Login", "/login");
+    pushAction(isBn ? "পাসওয়ার্ড ও ২FA সেটিংস" : "Password & 2FA Settings", "/password");
+  }
+  if (/about|পরিচিতি|চেয়ারম্যান|রবিউল|gallery|গ্যালারি|contact|যোগাযোগ|ঠিকানা|হেল্পলাইন/.test(m)) {
+    pushAction(isBn ? "যোগাযোগ ও ঠিকানা" : "Contact Us", "/contact-us");
+    pushAction(isBn ? "আমাদের সম্পর্কে" : "About Us", "/about");
+  }
+
+  if (actions.length === 0) {
+    pushAction(isBn ? "কোর্সসমূহ দেখুন" : "Browse Courses", "/courses");
+    pushAction(isBn ? "পিডিএফ শিট" : "PDF Sheets", "/pdfs");
+    pushAction(isBn ? "অনলাইন কুইজ" : "Online Quiz", "/quiz");
+    pushAction(isBn ? "ফি পরিশোধ" : "Pay Fee", "/pay-fee");
+  }
+
+  let suggestions: string[];
+  if (/course|কোর্স|ব্যাচ/.test(m)) {
+    suggestions = isBn
+      ? ["ফ্রি ও পেইড PDF শিট কী কী আছে?", "কোচিং মাসিক ফি কত?", "ভর্তি ও রেজিস্ট্রেশন কিভাবে করবো?"]
+      : ["Available PDF sheets?", "Monthly coaching fees?", "How to register?"];
+  } else if (/pdf|sheet|শিট/.test(m)) {
+    suggestions = isBn
+      ? ["অনলাইন MCQ কুইজ ও প্যাকেজ দাম", "কোর্সগুলোর তালিকা ও ফি", "রেজাল্ট কিভাবে দেখবো?"]
+      : ["MCQ Quiz packages?", "View courses & fees", "How to check results?"];
+  } else if (/quiz|mcq|কুইজ/.test(m)) {
+    suggestions = isBn
+      ? ["টিচার OMR ও প্রশ্ন তৈরি টুলস", "পিডিএফ শিট দেখান", "কোচিং ফি পরিশোধ পদ্ধতি"]
+      : ["Teacher OMR tools", "Show PDF sheets", "Fee payment guide"];
+  } else {
+    suggestions = isBn
+      ? ["সকল কোর্স ও ফি তালিকা", "ক্লাস ৪–১২ পিডিএফ শিট ও কুইজ", "সর্বশেষ নোটিশ কী কী?", "শিক্ষক পোর্টাল ও OMR টুলস"]
+      : ["All courses & fees", "Class 4-12 PDFs & Quizzes", "Latest notices", "Teacher portal & OMR"];
+  }
+
+  return { actions, suggestions };
 }
 
-function generateBuiltInIntelligentReply(
+function generateFullKnowledgeBuiltInReply(
   userMessage: string,
   lang: "bn" | "banglish" | "en",
-  pageUrl = "/"
+  knowledge: LiveKnowledgeSnapshot
 ): string {
   const m = userMessage.toLowerCase();
   const isBn = lang === "bn" || lang === "banglish";
+  const reqClass = detectRequestedClass(userMessage);
 
-  // Greeting
+  // 1. Greeting / Overview of full website
   if (
-    /^(hi|hello|hey|salam|assalam|সালাম|হ্যালো|হাই|কেমন|kemon|good morning|good evening)/i.test(
+    /^(hi|hello|hey|salam|assalam|সালাম|হ্যালো|হাই|কেমন|kemon|good morning|good evening)$/i.test(
       m.trim()
+    ) ||
+    /কি কি আছে|website somporke|ওয়েবসাইট সম্পর্কে|সব কিছু বলো|features|about website/i.test(m)
+  ) {
+    return isBn
+      ? `আসসালামু আলাইকুম! **${SITE_NAME}**-তে আপনাকে স্বাগতম।\n\nএখানে **চতুর্থ থেকে দ্বাদশ শ্রেণি (Class 4–12)** ও স্কিল ডেভেলপমেন্টের জন্য যা যা পাবেন:\n• **কোর্স ও ব্যাচ:** ${knowledge.courses.length}টি একাডেমিক ও ফ্রিল্যান্সিং/আইটি কোর্স\n• **পিডিএফ শিট ও নোট:** ${knowledge.pdfs.length > 0 ? `${knowledge.pdfs.length}+` : "৫০+"} অধ্যায়ভিত্তিক ফ্রি ও প্রিমিয়াম হ্যান্ডনোট\n• **অনলাইন কুইজ ও মডেল টেস্ট:** ৫,৭০০+ প্রশ্ন, বিষয়ভিত্তিক পরীক্ষা ও লাইভ লিডারবোর্ড\n• **ডিজিটাল রেজাল্ট ও ফি পরিশোধ:** রোল দিয়ে মার্কশিট এবং বিকাশ/নগদ/রকেটে অনলাইন ফি (৳১,২০০/মাস) ও মানি রসিদ\n• **শিক্ষক পোর্টাল (৩ মাস ফ্রি ট্রায়াল):** প্রশ্ন স্টুডিও, স্মার্টবোর্ড, OMR মেকার ও মূল্যায়ন এবং PDF Protect/Booklet টুলস\n\nআপনার কোন বিষয়টি সম্পর্কে বিস্তারিত জানতে চান? নিচের বাটন দিয়ে সরাসরি পেজেও যেতে পারেন!`
+      : `Welcome to **${SITE_NAME}**! We offer **Class 4–12** academic & IT courses (${knowledge.courses.length} active), chapter-wise PDF notes, **5,700+ MCQ & Model Tests**, online coaching fee payments with digital receipts, instant exam marksheets, and a full **Teacher Portal** (Question Studio, OMR Generator/Evaluator & PDF Tools). What would you like details on?`;
+  }
+
+  // 2. Notices / Announcements
+  if (/notice|নোটিশ|ঘোষণা|রুটিন|routine|ছুটি|বিজ্ঞপ্তি/i.test(m)) {
+    const list =
+      knowledge.notices.length > 0
+        ? knowledge.notices
+            .slice(0, 4)
+            .map(
+              (n, i) =>
+                `${i + 1}. **${n.title}**${n.date ? ` (${n.date})` : ""}${
+                  n.summary ? `\n   — ${n.summary}` : ""
+                }`
+            )
+            .join("\n")
+        : "• এই মুহূর্তে নতুন কোনো জরুরি পিন করা নোটিশ নেই, নিয়মিত নোটিশ বোর্ড দেখতে পারেন।";
+
+    return isBn
+      ? `**সর্বশেষ প্রাতিষ্ঠানিক নোটিশসমূহ:**\n${list}\n\nবিস্তারিত নোটিশ ও সংযুক্ত ফাইল দেখতে নিচের **"নোটিশ বোর্ড দেখুন"** বাটনে ক্লিক করুন।`
+      : `**Latest Academy Notices:**\n${list}\n\nClick **View Notice Board** below for full details.`;
+  }
+
+  // 3. Teacher Portal, OMR & PDF Tools
+  if (
+    /teacher|শিক্ষক|omr|ওএমআর|question studio|প্রশ্ন|smartboard|স্মার্টবোর্ড|pdf-tools|pdf tool|protect|booklet|watermark/i.test(
+      m
     )
   ) {
     return isBn
-      ? `আসসালামু আলাইকুম! **শিক্ষানোভা একাডেমি (Shikkha Nova)**-তে আপনাকে স্বাগতম।\n\nআমি **Nova AI**। আপনার পড়াশোনা, ক্লাস (৬ষ্ঠ–দ্বাদশ), পিডিএফ শিট, অনলাইন MCQ কুইজ, পরীক্ষার ফলাফল অথবা ব্যাচ ভর্তি ও মাসিক ফি সম্পর্কে যেকোনো প্রশ্ন করতে পারেন। কীভাবে সাহায্য করতে পারি?`
-      : `Welcome to **Shikkha Nova Academy**! I'm **Nova AI**. Ask me anything about Class 6–12 batches, PDF study sheets, online MCQ quizzes, exam results, or coaching fees.`;
+      ? `**শিক্ষানোভা শিক্ষক পোর্টাল ও ডিজিটাল টুলস:**\n• **শিক্ষক রেজিস্ট্রেশন ও ট্রায়াল:** প্রতিষ্ঠানের নামে রেজিস্ট্রেশন ও অ্যাডমিন অ্যাপ্রুভালের পর **৩ মাস (৯০ দিন) ফ্রি ট্রায়াল** সুবিধা পাবেন।\n• **১ ক্লিকে প্রশ্ন তৈরি (Question Studio):** ৪র্থ থেকে ১২শ শ্রেণির সকল বিষয়ে স্বয়ংক্রিয় ও কাস্টম প্রশ্নপত্র তৈরি ও QR কোড শেয়ার করা যায়।\n• **OMR শীট মেকার ও মূল্যায়ন:** ২০ থেকে ১০০ প্রশ্নের A4 OMR ফর্ম (বাংলা/ইংরেজি বাবল, ১০টি কালার থিম, সেট কোড) প্রিন্ট এবং ক্যামেরা/ছবি আপলোড করে স্বয়ংক্রিয় খাতা মূল্যায়ন করা যায়।\n• **PDF Tools:** প্রতিষ্ঠানের ওয়াটারমার্ক/পাসওয়ার্ড দিয়ে **PDF Protect** এবং A4 ফোল্ড-রেডি **PDF to Booklet** তৈরি করা যায়।\n• **স্মার্টবোর্ড:** ক্লাসরুমে টাইমার ও ড্রয়িং টুলসহ MCQ প্রেজেন্টেশন সুবিধা।\n\nসরাসরি ব্যবহার করতে নিচের বাটনগুলোতে ক্লিক করুন:`
+      : `**Shikkha Nova Teacher Portal & Tools:**\n• **90-Day Free Trial** after institution approval\n• **NCTB Question Studio (Class 4–12)** with printable papers & QR sharing\n• **A4 OMR Generator (20–100 MCQs)** + Answer Token & Camera/Image Evaluator\n• **PDF Tools:** Institution Watermark/Password Protect & Duplex Booklet Maker\n• **Classroom Smartboard:** Live timer & drawing annotations\n\nClick the buttons below to open Teacher Portal, OMR Maker, or PDF Tools directly!`;
   }
 
-  // Contact / Helpline / Live Human
-  if (/human|agent|admin|sir|teacher|call|phone|whatsapp|contact|নাম্বার|ফোন|কল|কথা|ঠিকানা|address|location/i.test(m)) {
+  // 4. Courses / Batches / Skills & IT
+  if (/course|কোর্স|freelanc|graphic|office|photography|video|editing|ssc 26|hsc 27|admission batch|ব্যাচ/i.test(m)) {
+    const matching = knowledge.courses.filter((c) => {
+      if (reqClass === 11 && /hsc|এইচএসসি/i.test(c.title + c.category)) return true;
+      if (reqClass === 9 && /ssc|এসএসসি/i.test(c.title + c.category)) return true;
+      if (
+        reqClass &&
+        reqClass >= 6 &&
+        reqClass <= 9 &&
+        /6-9|একাডেমিক/i.test(c.title + c.category)
+      )
+        return true;
+      if (/graphic|গ্রাফিক/.test(m) && /graphic/i.test(c.title)) return true;
+      if (/office|অফিস|word|excel/.test(m) && /office/i.test(c.title)) return true;
+      if (/video|ভিডিও/.test(m) && /video/i.test(c.title)) return true;
+      if (/photo|ফটোগ্রাফি/.test(m) && /photo/i.test(c.title)) return true;
+      if (/admission|ভর্তি পরীক্ষা|মেডিকেল|ভার্সিটি/.test(m) && /এডমিশন/i.test(c.category))
+        return true;
+      return false;
+    });
+
+    const listToShow = (matching.length > 0 ? matching : knowledge.courses).slice(0, 6);
+    const formatted = listToShow
+      .map(
+        (c, i) =>
+          `${i + 1}. **${c.title}** (${c.category})\n   • ফি: **${c.price}**${
+            c.originalPrice ? ` (আগে ${c.originalPrice})` : ""
+          } • মেয়াদ: ${c.duration} • অবস্থা: ${
+            c.status === "closed" ? "ভর্তি আপাতত বন্ধ" : "ভর্তি চলছে"
+          }`
+      )
+      .join("\n");
+
     return isBn
-      ? `আমাদের সরাসরি হেল্পলাইন ও যোগাযোগের তথ্য:\n• ফোন / WhatsApp: **${CONTACT_PHONE}**\n• ইমেইল: **${CONTACT_EMAIL}**\n• ঠিকানা: **${LOCATION}**\n\nচাইলে চ্যাটের উপরের **"Live Team"** বাটনে ক্লিক করুন—আমাদের টিচার/অ্যাডমিন টিম সরাসরি এই চ্যাটে জয়েন করবেন!`
-      : `You can reach our team directly:\n• Phone / WhatsApp: **${CONTACT_PHONE}**\n• Email: **${CONTACT_EMAIL}**\n• Center: **${LOCATION}**\n\nOr click **"Live Team"** above to speak with an advisor right inside this chat.`;
+      ? `**শিক্ষানোভা জনপ্রিয় কোর্স ও ব্যাচ তালিকা (মোট ${knowledge.courses.length}টি):**\n\n${formatted}\n\nযে কোনো কোর্সে ভর্তি হতে নিচের **"সকল কোর্স দেখুন"** বাটনে ক্লিক করুন অথবা হেল্পলাইন **${CONTACT_PHONE}** নম্বরে কল করুন।`
+      : `**Shikkha Nova Courses (${knowledge.courses.length} available):**\n\n${formatted}\n\nClick **Browse All Courses** below to enroll or call **${CONTACT_PHONE}**.`;
   }
 
-  // PDF Sheets
-  if (/pdf|sheet|শিট|নোট|লেকচার|সাজেশন|বই|note|download/i.test(m)) {
+  // 5. PDF Study Sheets (searches live DB by class or keyword!)
+  if (/pdf|sheet|শিট|নোট|লেকচার|সাজেশন|handnote|হ্যান্ডনোট/i.test(m)) {
+    const matched = knowledge.pdfs.filter((p) => {
+      if (reqClass && p.classGrade === reqClass) return true;
+      const words = m.split(/\s+/).filter((w) => w.length >= 2);
+      return words.some(
+        (w) =>
+          p.title.toLowerCase().includes(w) ||
+          p.subject.toLowerCase().includes(w)
+      );
+    });
+
+    const list = (matched.length > 0 ? matched : knowledge.pdfs).slice(0, 5);
+    const pdfDetails =
+      list.length > 0
+        ? list
+            .map(
+              (p, i) =>
+                `${i + 1}. **${p.title}** — শ্রেণি ${p.classGrade} (${p.subject}) • **${
+                  p.isFree ? "সম্পূর্ণ ফ্রি" : `৳${p.price}`
+                }**`
+            )
+            .join("\n")
+        : "• ৪র্থ থেকে ১২শ শ্রেণির প্রতিটি অধ্যায়ের ফ্রি ও প্রিমিয়াম PDF শিট রয়েছে।";
+
     return isBn
-      ? `**শিক্ষানোভা পিডিএফ শিট কর্নার:**\n• ৬ষ্ঠ থেকে দ্বাদশ (SSC ও HSC) শ্রেণির অধ্যায়ভিত্তিক হ্যান্ডনোট, সৃজনশীল ও MCQ শিট রয়েছে।\n• অনেকগুলো **ফ্রি শিট** এক ক্লিকেই ডাউনলোড করা যায় এবং প্রিমিয়াম শিটগুলো বিকাশ/নগদ/রকেটে আনলক করা যায়।\n\nসব শিট দেখতে ভিজিট করুন: **/pdfs**`
-      : `Explore **Class 6–12 chapter-wise PDF sheets** (free & premium notes) at **/pdfs**.\nApproved purchases are instantly unlocked inside **/account** for unlimited download.`;
+      ? `**পিডিএফ হ্যান্ডনোট ও লেকচার শিট${
+          reqClass ? ` (শ্রেণি ${reqClass})` : ""
+        }:**\n${pdfDetails}\n\n• **ফ্রি শিট:** সরাসরি এক ক্লিকেই ডাউনলোড করা যায়।\n• **পেইড শিট:** বিকাশ/নগদ (**${CONTACT_PHONE}**) এ পেমেন্ট করে TrxID সাবমিট করলে অ্যাপ্রুভালের পর **"আমার সংগৃহীত নোট"** থেকে আজীবন ডাউনলোড করা যাবে।\n\nসব শিট দেখতে নিচের বাটনে ক্লিক করুন:`
+      : `**PDF Study Sheets & Notes${reqClass ? ` (Class ${reqClass})` : ""}:**\n${pdfDetails}\n\nFree sheets download immediately; paid sheets unlock inside **My Purchased Notes** once verified. Click the buttons below!`;
   }
 
-  // MCQ / Quiz
-  if (/mcq|quiz|কুইজ|মডেল টেস্ট|test|exam|পরীক্ষা|প্রশ্ন/i.test(m)) {
+  // 6. Online MCQ Quiz & Model Tests + Live Package Pricing
+  if (/mcq|quiz|কুইজ|মডেল টেস্ট|model test|লিডারবোর্ড|leaderboard|প্র্যাকটিস/i.test(m)) {
+    const pkgText = knowledge.quizPackages
+      .map(
+        (p) =>
+          `• **${p.title}:** ৳${p.price}${
+            p.originalPrice ? ` (আগের মূল্য ৳${p.originalPrice})` : ""
+          }`
+      )
+      .join("\n");
+
+    const customList =
+      knowledge.customExams.length > 0
+        ? `\n\n**চলমান বিশেষ পরীক্ষা:**\n${knowledge.customExams
+            .slice(0, 3)
+            .map((e) => `• ${e.title}${e.classGrade ? ` (শ্রেণি ${e.classGrade})` : ""}`)
+            .join("\n")}`
+        : "";
+
     return isBn
-      ? `**অনলাইন MCQ কুইজ ও মডেল টেস্ট:**\n• **৫,৭০০+ মডেল টেস্ট ও কুইজ** প্রশ্নের মাধ্যমে ঘরে বসেই প্রস্তুতি নিতে পারবেন।\n• প্রতিটি পরীক্ষা শেষে সাথে সাথে সঠিক উত্তর, ব্যাখ্যা ও স্কোরকার্ড দেখা যায়।\n\nকুইজ শুরু করতে যান: **/quiz**`
-      : `Practice **5,700+ MCQ & Model Tests** online with instant scorecards and answer reviews at **/quiz**.`;
+      ? `**অনলাইন MCQ কুইজ ও মডেল টেস্ট (৪র্থ – ১২শ শ্রেণি):**\n• প্ল্যাটফর্মে **৫,৭০০+ মডেল টেস্ট ও কুইজ** প্রশ্ন রয়েছে।\n• প্রতিটি শ্রেণির জন্য **ফ্রি ৫ প্রশ্নের মডেল টেস্ট** এবং অধ্যায়/বিষয়ভিত্তিক লাইভ টাইমারসহ পরীক্ষা ও তাৎক্ষণিক ব্যাখ্যা পাওয়া যায়।\n\n**প্রিমিয়াম কুইজ প্যাকেজ:**\n${pkgText}${customList}\n\nকুইজ শুরু করতে ও র‍্যাঙ্কিং দেখতে নিচের বাটনে ক্লিক করুন:`
+      : `**Online MCQ Quizzes & Model Tests (Class 4–12):**\n• Over **5,700+ MCQ & Model Tests** with live timers and instant explanations.\n• **Packages:**\n${pkgText}\n\nClick the buttons below to start a quiz or view the leaderboard!`;
   }
 
-  // Results
-  if (/result|রেজাল্ট|ফলাফল|marksheet|মার্কশিট|omr|রোল|roll/i.test(m)) {
+  // 7. Results & Marksheet + Success Stories
+  if (/result|রেজাল্ট|ফলাফল|marksheet|মার্কশিট|gpa|মেধা|কৃতী|সাফল্য/i.test(m)) {
+    const topAchievers =
+      knowledge.achievers.length > 0
+        ? `\n\n**আমাদের সাম্প্রতিক কৃতি শিক্ষার্থী:**\n${knowledge.achievers
+            .slice(0, 3)
+            .map((a) => `• **${a.name}** — ${a.achievement} (${a.classLabel || "শিক্ষার্থী"})`)
+            .join("\n")}`
+        : "";
+
     return isBn
-      ? `**পরীক্ষার ফলাফল ও মার্কশিট:**\n• আপনার **রোল নম্বর ও শ্রেণি** দিয়ে সাথে সাথে পরীক্ষার নম্বর, GPA ও গ্রেডশিট দেখতে পারবেন।\n• প্রিন্টযোগ্য ডিজিটাল মার্কশিট ডাউনলোড সুবিধাও রয়েছে।\n\nরেজাল্ট দেখতে যান: **/results**`
-      : `Check your exam marks, GPA, and printable digital marksheet by Roll Number & Class at **/results**.`;
+      ? `**পরীক্ষার ফলাফল ও ডিজিটাল মার্কশিট:**\n• আপনার **শ্রেণি (৪র্থ–১২শ), রোল নম্বর এবং পরীক্ষার নাম** দিয়ে তাৎক্ষণিকভাবে বিষয়ভিত্তিক নম্বর, গ্রেড ও GPA দেখা যায়।\n• প্রিন্ট ও ডাউনলোডযোগ্য অফিশিয়াল ডিজিটাল মার্কশিট পাওয়া যায়।${topAchievers}\n\nএখনই ফলাফল দেখতে নিচের **"রেজাল্ট ও মার্কশিট দেখুন"** বাটনে ক্লিক করুন:`
+      : `**Exam Results & Printable Marksheet:**\nSearch by Class (4–12), Roll Number, and Exam Title to view grades, GPA, and download a printable marksheet. Click the button below!`;
   }
 
-  // Coaching Fee / Payment / Admission
-  if (/fee|ফি|বেতন|taka|টাকা|payment|পেমেন্ট|bkash|nagad|rocket|ভর্তি|admission|batch|ব্যাচ/i.test(m)) {
+  // 8. Monthly Coaching Fee & Payment Guide
+  if (/fee|ফি|বেতন|taka|টাকা|payment|পেমেন্ট|bkash|nagad|rocket|upay|রসিদ|trx/i.test(m)) {
     return isBn
-      ? `**ব্যাচ ভর্তি ও মাসিক কোচিং ফি:**\n• শ্রেণি ও ব্যাচ ভেদে মাসিক ফি সাধারণত **৳১,২০০** থেকে শুরু (৬ষ্ঠ–দ্বাদশ একাডেমিক ও স্পেশাল ব্যাচ)।\n• **বিকাশ, নগদ বা রকেটে** ঘরে বসেই নিরাপদে ফি পরিশোধ করে ডিজিটাল রশিদ সংগ্রহ করতে পারবেন।\n\n• ফি পরিশোধ: **/pay-fee**\n• নতুন ভর্তি/রেজিস্ট্রেশন: **/register**\n• যেকোনো ব্যাচ সিডিউল জানতে কল করুন: **${CONTACT_PHONE}**`
-      : `**Admission & Monthly Fees:**\n• Monthly coaching fees typically start from **৳1,200/month** depending on class & batch.\n• Pay securely via **bKash, Nagad, or Rocket** at **/pay-fee**, or register at **/register**. Call **${CONTACT_PHONE}** for batch schedules.`;
+      ? `**কোচিং মাসিক ফি ও অনলাইন পেমেন্ট পদ্ধতি:**\n• সাধারণ মাসিক কোচিং ফি: **৳১,২০০ / মাস** (ক্লাস ও ব্যাচভেদে কাস্টমাইজযোগ্য)।\n• পেমেন্ট মাধ্যম: **বিকাশ (bKash), নগদ (Nagad), রকেট (Rocket) বা উপায় (Upay)**।\n• পার্সোনাল নম্বর: **${CONTACT_PHONE}**\n\n**কিভাবে পরিশোধ করবেন:**\n১. নিচের **"অনলাইনে ফি পরিশোধ করুন"** বাটনে ক্লিক করুন।\n২. **${CONTACT_PHONE}** নম্বরে Send Money করে শিক্ষার্থী তথ্য, মাস ও **TrxID** সাবমিট করুন।\n৩. অ্যাডমিন যাচাই করলেই **ইমেইল কনফার্মেশন** ও প্রিন্টযোগ্য **ডিজিটাল মানি রসিদ** পাবেন!`
+      : `**Monthly Coaching Fee & Payment Guide:**\n• Standard monthly coaching fee: **৳1,200/month**.\n• Accepted methods: **bKash, Nagad, Rocket, Upay** (Personal: **${CONTACT_PHONE}**).\n• Submit your **TrxID** via the **Pay Coaching Fee** button below to get email verification & a printable digital receipt!`;
   }
 
-  // Classes / Subjects / HSC / SSC
-  if (/class|শ্রেণি|ssc|hsc|6|7|8|9|10|11|12|ষষ্ঠ|সপ্তম|অষ্টম|নবম|দশম|একাদশ|দ্বাদশ|physics|math|ict|chemistry|science/i.test(m)) {
+  // 9. Class-Specific Subjects & NCTB Info (Class 4-12!)
+  if (
+    reqClass !== null ||
+    /subject|বিষয়|বই|nctb|class|শ্রেণি|৪র্থ|৫ম|৬ষ্ঠ|৭ম|৮ম|নবম|দশম|একাদশ|দ্বাদশ|ssc|hsc/i.test(
+      m
+    )
+  ) {
+    const targetCls = reqClass || 9;
+    const classMeta = NCTB_CLASSES.find((c) => c.grade === targetCls);
+    const subjData = getSubjectsForClass(targetCls);
+    const subjList =
+      subjData.type === "simple"
+        ? subjData.subjects.slice(0, 8).map((s) => s.bn).join(", ")
+        : `**বাধ্যতামূলক:** ${subjData.compulsory.map((s) => s.bn).join(", ")}\n• **বিজ্ঞান:** ${subjData.science.map((s) => s.bn).join(", ")}\n• **মানবিক:** ${subjData.humanities.slice(0, 5).map((s) => s.bn).join(", ")}...\n• **ব্যবসায় শিক্ষা:** ${subjData.commerce.map((s) => s.bn).join(", ")}`;
+
+    const classPdfs = knowledge.pdfs.filter((p) => p.classGrade === targetCls).slice(0, 3);
+    const pdfHighlight =
+      classPdfs.length > 0
+        ? `\n\n**${classMeta?.bn || `শ্রেণি ${targetCls}`}-এর জনপ্রিয় পিডিএফ শিট:**\n${classPdfs
+            .map((p) => `• ${p.title} (${p.isFree ? "ফ্রি" : `৳${p.price}`})`)
+            .join("\n")}`
+        : "";
+
     return isBn
-      ? `**শিক্ষানোভা একাডেমিক প্রোগ্রাম (৬ষ্ঠ – দ্বাদশ শ্রেণি):**\n• **৬ষ্ঠ – ৮ম শ্রেণি:** গণিত, বিজ্ঞান, ইংরেজি ও আইসিটি ফাউন্ডেশন।\n• **৯ম – ১০ম (SSC):** পদার্থ, রসায়ন, উচ্চতর গণিত, জীববিজ্ঞান ও মানবিক/ব্যবসায় শিক্ষা।\n• **একাদশ – দ্বাদশ (HSC):** বিজ্ঞান ও আইসিটি স্পেশাল ব্যাচ।\n\nবিস্তারিত শিট ও কুইজ দেখতে **/pdfs** এবং **/quiz** ভিজিট করুন বা কল করুন **${CONTACT_PHONE}**।`
-      : `We cover **Class 6–8 Foundation, Class 9–10 (SSC), and Class 11–12 (HSC)** with PDF notes (**/pdfs**), live MCQ quizzes (**/quiz**), and regular model tests. Call **${CONTACT_PHONE}** for batch timings.`;
+      ? `**${classMeta?.bn || `শ্রেণি ${targetCls}`} — বিষয় ও পড়াশোনার তথ্য:**\n• **বিষয়সমূহ:** ${subjList}\n• এই শ্রেণির অধ্যায়ভিত্তিক **পিডিএফ শিট**, **অনলাইন MCQ কুইজ**, **ভিডিও ক্লাস** ও **ব্যাচ ভর্তি** সবই চালু রয়েছে।${pdfHighlight}\n\nসংশ্লিষ্ট সেকশনে যেতে নিচের বাটনে ক্লিক করুন:`
+      : `**${classMeta?.en || `Class ${targetCls}`} Academic Program:**\n• **Subjects:** ${subjList}\n• Chapter-wise PDF sheets, MCQ quizzes, video lessons, and live batches are available. Use the buttons below to explore!`;
   }
 
-  // Page-aware fallback
-  const pageHint =
-    pageUrl && pageUrl.includes("/pay-fee")
-      ? isBn
-        ? "আপনি এখন **ফি পরিশোধ পেজে** আছেন—TrxID দিয়ে ফর্ম সাবমিট করলেই অ্যাডমিন দ্রুত যাচাই করবেন।"
-        : "You are on the **Fee Payment** page—submit your TrxID for quick verification."
-      : "";
+  // 10. Video Lessons
+  if (/video|ভিডিও|youtube|ইউটিউব|রেকর্ড|লেকচার/i.test(m)) {
+    const vList =
+      knowledge.videos.length > 0
+        ? knowledge.videos
+            .slice(0, 4)
+            .map((v) => `• **${v.title}** (শ্রেণি ${v.classGrade} • ${v.subject})`)
+            .join("\n")
+        : "• ৪র্থ থেকে ১২শ শ্রেণির প্রতিটি অধ্যায়ের রেকর্ড করা YouTube ভিডিও ক্লাস রয়েছে (@shikkhanova)।";
 
+    return isBn
+      ? `**ভিডিও ক্লাস ও অনলাইন লেকচার:**\n${vList}\n\nসব ক্লাস দেখতে নিচের **"ভিডিও ক্লাস দেখুন"** বাটনে ক্লিক করুন।`
+      : `**Video Lessons (@shikkhanova):**\n${vList}\n\nClick **Watch Video Lessons** below!`;
+  }
+
+  // 11. Login, Registration, Password Reset & 2FA Security
+  if (/register|রেজিস্ট্রেশন|ভর্তি হতে|account|অ্যাকাউন্ট|login|লগইন|password|পাসওয়ার্ড|2fa|টু-ফ্যাক্টর/i.test(m)) {
+    return isBn
+      ? `**অ্যাকাউন্ট, রেজিস্ট্রেশন ও ২FA নিরাপত্তা গাইড:**\n• **শিক্ষার্থী রেজিস্ট্রেশন:** নাম, ইমেইল, ফোন, শ্রেণি (৪র্থ–১২শ) ও রোল দিয়ে সহজেই অ্যাকাউন্ট খুলতে পারবেন।\n• **শিক্ষক রেজিস্ট্রেশন:** শিক্ষকদের জন্য থাকছে **৩ মাস (৯০ দিন) ফ্রি ট্রায়াল**।\n• **টু-ফ্যাক্টর নিরাপত্তা (2FA):** লগইনের পর প্রোফাইল বা **পাসওয়ার্ড ও ২FA সেটিংস** থেকে ইমেইল OTP ভিত্তিক ২FA চালু/বন্ধ করতে পারবেন।\n• **পাসওয়ার্ড ভুলে গেলে:** লগইন পেজ থেকে ইমেইলে ৬ ডিজিটের কোড পাঠিয়ে রিসেট করা যায়।\n\nপ্রয়োজনীয় পেজে যেতে নিচের বাটনে ক্লিক করুন:`
+      : `**Account, Registration & 2FA Security Guide:**\n• **Students** can register with Class (4–12) & Roll; **Teachers** receive a **90-day free trial**.\n• **2FA Email Security:** Toggle Two-Factor Authentication ON/OFF anytime inside **Password & 2FA Settings**.\n• Forgot password? Reset securely via a 6-digit email OTP.\n\nUse the buttons below to get started!`;
+  }
+
+  // 12. About / Chairman / Contact / Helpline / Live Human
+  if (/human|agent|admin|sir|call|phone|whatsapp|contact|নাম্বার|ফোন|কল|কথা|ঠিকানা|address|location|about|পরিচিতি|চেয়ারম্যান|রবিউল|সময়|open|খোলা/i.test(m)) {
+    return isBn
+      ? `**শিক্ষানোভা একাডেমি — পরিচিতি ও যোগাযোগ:**\n• **প্রতিষ্ঠাতা ও পরিচালক:** ${DIRECTOR}\n• **ফোন / WhatsApp হেল্পলাইন:** **${CONTACT_PHONE}**\n• **ইমেইল:** **${CONTACT_EMAIL}**\n• **ঠিকানা:** ${LOCATION}\n• **অফিস সময়:** শনিবার – বৃহস্পতিবার (সকাল ৮:০০ – রাত ৮:০০)\n\nসরাসরি চ্যাটে আমাদের টিম মেম্বারের সাথে কথা বলতে চাইলে উপরের **"Live Team-এর সাথে কথা বলুন"** বাটনে ক্লিক করুন অথবা নিচের বাটন ব্যবহার করুন:`
+      : `**Shikkha Nova Academy Info & Support:**\n• **Founder & Director:** ${DIRECTOR}\n• **Phone / WhatsApp:** **${CONTACT_PHONE}**\n• **Email:** **${CONTACT_EMAIL}**\n• **Address:** ${LOCATION}\n• **Hours:** Saturday – Thursday, 8:00 AM – 8:00 PM\n\nClick **"Live Team"** above for live human support right here!`;
+  }
+
+  // 13. Live Knowledge Search across FAQs, PDFs, Courses & Notices for any other custom query!
+  const qWords = m.split(/[\s,?.!]+/).filter((w) => w.length >= 2);
+  const faqMatch = knowledge.faqs.find((f) =>
+    qWords.some((w) => f.question.toLowerCase().includes(w))
+  );
+  if (faqMatch) {
+    return isBn
+      ? `**${faqMatch.question}**\n${faqMatch.answer}\n\nআরও কিছু জানতে চাইলে আমাকে জিজ্ঞাসা করুন অথবা নিচের বাটনগুলো ব্যবহার করুন:`
+      : `**${faqMatch.question}**\n${faqMatch.answer}`;
+  }
+
+  const courseMatches = knowledge.courses.filter((c) =>
+    qWords.some(
+      (w) =>
+        c.title.toLowerCase().includes(w) ||
+        c.category.toLowerCase().includes(w) ||
+        c.description.toLowerCase().includes(w)
+    )
+  );
+  const pdfMatches = knowledge.pdfs.filter((p) =>
+    qWords.some(
+      (w) =>
+        p.title.toLowerCase().includes(w) || p.subject.toLowerCase().includes(w)
+    )
+  );
+
+  if (courseMatches.length > 0 || pdfMatches.length > 0) {
+    const parts: string[] = [];
+    if (courseMatches.length > 0) {
+      parts.push(
+        `**সম্পর্কিত কোর্স:**\n${courseMatches
+          .slice(0, 3)
+          .map((c) => `• **${c.title}** — ফি: **${c.price}** (${c.duration})`)
+          .join("\n")}`
+      );
+    }
+    if (pdfMatches.length > 0) {
+      parts.push(
+        `**সম্পর্কিত পিডিএফ শিট:**\n${pdfMatches
+          .slice(0, 3)
+          .map(
+            (p) =>
+              `• **${p.title}** (শ্রেণি ${p.classGrade} • ${
+                p.isFree ? "ফ্রি" : `৳${p.price}`
+              })`
+          )
+          .join("\n")}`
+      );
+    }
+    return `${parts.join("\n\n")}\n\nনিচের বাটনে ক্লিক করে সরাসরি বিস্তারিত দেখতে পারবেন।`;
+  }
+
+  // Comprehensive helpful fallback with live summary
   return isBn
-    ? `${pageHint ? pageHint + "\n\n" : ""}ধন্যবাদ আপনার বার্তার জন্য! **শিক্ষানোভা একাডেমি** সম্পর্কে আপনি জানতে পারেন:\n• **পিডিএফ শিট ও নোট:** /pdfs\n• **অনলাইন MCQ কুইজ:** /quiz\n• **পরীক্ষার রেজাল্ট:** /results\n• **ফি পরিশোধ ও ভর্তি:** /pay-fee\n\nসরাসরি স্যারের সাথে কথা বলতে চাইলে উপরের **"Live Team"** বাটনে ক্লিক করুন বা কল করুন **${CONTACT_PHONE}**।`
-    : `${pageHint ? pageHint + "\n\n" : ""}Thanks for reaching out! Explore **Shikkha Nova Academy**:\n• **PDF Sheets:** /pdfs\n• **Online MCQ Quizzes:** /quiz\n• **Exam Results:** /results\n• **Fee Payment:** /pay-fee\n\nClick **"Live Team"** above or call **${CONTACT_PHONE}** for direct help.`;
+    ? `ধন্যবাদ আপনার প্রশ্নের জন্য! **${SITE_NAME}** প্ল্যাটফর্মে আপনি পাচ্ছেন:\n• **৪র্থ – ১২শ শ্রেণির একাডেমিক ও স্কিল কোর্স** (${knowledge.courses.length}টি কোর্স)\n• **অধ্যায়ভিত্তিক ফ্রি ও পেইড PDF শিট** ও **৫,৭০০+ অনলাইন MCQ কুইজ**\n• **রোল নম্বর দিয়ে রেজাল্ট ও ডিজিটাল মার্কশিট**\n• **অনলাইনে কোচিং ফি পরিশোধ (৳১,২০০/মাস)** ও তাৎক্ষণিক মানি রসিদ\n• **শিক্ষকদের জন্য প্রশ্ন স্টুডিও, OMR মেকার ও PDF টুলস**\n\nআপনার নির্দিষ্ট প্রশ্নটি লিখুন (যেমন: কোনো ক্লাসের শিট, কোর্স ফি বা পরীক্ষার রেজাল্ট) অথবা নিচের বাটন থেকে সরাসরি সেই পেজে যান। জরুরি প্রয়োজনে কল করুন **${CONTACT_PHONE}**।`
+    : `Thanks for asking! At **${SITE_NAME}**, you can explore **${knowledge.courses.length} Courses**, **Class 4–12 PDF Sheets**, **5,700+ Online MCQ Quizzes**, **Exam Results**, **Online Fee Payments**, and **Teacher OMR/PDF Tools**. Ask me anything specific or use the buttons below!`;
 }
 
 export async function generateAiResponse({
   messages = [],
   userMessage = "",
-  pageUrl = "/",
 }: {
   messages?: ChatMessageRecord[];
   userMessage: string;
@@ -438,11 +927,10 @@ export async function generateAiResponse({
 }): Promise<AiEngineResponse> {
   const lang = detectLanguage(userMessage);
   const config = await getAiConfig();
-  const dynamicContext = await getDynamicPlatformContext();
-  const { actions, suggestions } = buildContextualActionsAndSuggestions(
-    userMessage,
-    lang
-  );
+  const knowledge = await getLiveKnowledge();
+
+  let rawReply: string | null = null;
+  let provider = "shikkhanova-built-in-ai";
 
   if (config.geminiApiKey || config.groqApiKey || config.openaiApiKey) {
     const llmResult = await callExternalLLM({
@@ -450,23 +938,28 @@ export async function generateAiResponse({
       userMessage,
       lang,
       config,
-      dynamicContext,
+      liveSummary: knowledge.promptSummary,
     });
     if (llmResult?.text) {
-      return {
-        reply: llmResult.text,
-        provider: llmResult.provider,
-        suggestions,
-        actions,
-        language: lang,
-      };
+      rawReply = llmResult.text;
+      provider = llmResult.provider;
     }
   }
 
-  const reply = generateBuiltInIntelligentReply(userMessage, lang, pageUrl);
+  if (!rawReply) {
+    rawReply = generateFullKnowledgeBuiltInReply(userMessage, lang, knowledge);
+  }
+
+  const reply = sanitizeNoRawPaths(rawReply);
+  const { actions, suggestions } = buildContextualActionsAndSuggestions(
+    userMessage,
+    reply,
+    lang
+  );
+
   return {
     reply,
-    provider: "shikkhanova-built-in-ai",
+    provider,
     suggestions,
     actions,
     language: lang,

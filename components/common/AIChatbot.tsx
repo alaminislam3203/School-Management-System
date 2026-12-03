@@ -41,16 +41,23 @@ interface ChatMsg {
   createdAt?: string | Date;
 }
 
-const DEFAULT_SUGGESTIONS = [
-  "কোন কোন শ্রেণির ব্যাচ আছে?",
-  "ফ্রি পিডিএফ শিট চাই",
-  "অনলাইন MCQ কুইজ ও রেজাল্ট",
-  "কোচিং ফি ও ভর্তি তথ্য",
+const WELCOME_ACTIONS: ActionChip[] = [
+  { label: "কোর্সসমূহ দেখুন", href: "/courses" },
+  { label: "পিডিএফ শিট", href: "/pdfs" },
+  { label: "অনলাইন কুইজ", href: "/quiz" },
+  { label: "ফি পরিশোধ", href: "/pay-fee" },
 ];
 
-function formatTextWithLinks(text = "") {
+const DEFAULT_SUGGESTIONS = [
+  "সকল কোর্স ও ফি তালিকা",
+  "ফ্রি পিডিএফ শিট কী কী আছে?",
+  "অনলাইন MCQ কুইজ ও রেজাল্ট",
+  "শিক্ষক পোর্টাল ও OMR টুলস",
+];
+
+function formatTextClean(text = "") {
   const parts = String(text).split(
-    /(\*\*[^*]+\*\*|\/[a-zA-Z0-9-/?=&_]+|https?:\/\/[^\s]+)/g,
+    /(\*\*[^*]+\*\*|https?:\/\/[^\s]+)/g,
   );
 
   return parts.map((part, i) => {
@@ -60,18 +67,6 @@ function formatTextWithLinks(text = "") {
         <strong key={i} className="font-bold text-[#051e36]">
           {part.slice(2, -2)}
         </strong>
-      );
-    }
-    if (part.startsWith("/") && part.length > 1 && !part.startsWith("//")) {
-      return (
-        <Link
-          key={i}
-          href={part}
-          className="inline-flex items-center gap-0.5 text-[#C8102E] underline underline-offset-2 font-semibold hover:text-[#9e0b22]"
-        >
-          {part}
-          <ArrowUpRight size={12} />
-        </Link>
       );
     }
     if (part.startsWith("http://") || part.startsWith("https://")) {
@@ -108,7 +103,6 @@ export default function AIChatbot() {
   const [streamingMsgId, setStreamingMsgId] = useState<string | null>(null);
   const [streamedText, setStreamedText] = useState("");
   const [suggestions, setSuggestions] = useState<string[]>(DEFAULT_SUGGESTIONS);
-  const [actions, setActions] = useState<ActionChip[]>([]);
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [unreadCount, setUnreadCount] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -228,7 +222,8 @@ export default function AIChatbot() {
               senderName: "Nova AI",
               senderRole: "AI Academic Assistant",
               content:
-                "আসসালামু আলাইকুম! **শিক্ষানোভা একাডেমি**-তে স্বাগতম। আপনার পড়াশোনা, PDF শিট, অনলাইন কুইজ, পরীক্ষার রেজাল্ট বা ভর্তি/ফি সম্পর্কে যেকোনো প্রশ্ন করুন অথবা **Live Team** বাটনে ক্লিক করে সরাসরি টিচারের সাথে কথা বলুন।",
+                "আসসালামু আলাইকুম! **শিক্ষানোভা একাডেমি**-তে স্বাগতম। আমি আপনার ওয়েবসাইটের সকল কোর্স, ৪র্থ–১২শ শ্রেণির পিডিএফ শিট, অনলাইন কুইজ, পরীক্ষার রেজাল্ট, ফি পরিশোধ ও টিচার টুলস সম্পর্কে সবকিছু জানি—যেকোনো প্রশ্ন করুন অথবা নিচের বাটন ব্যবহার করুন:",
+              metadata: { actions: WELCOME_ACTIONS },
               createdAt: new Date().toISOString(),
             },
           ]);
@@ -729,8 +724,28 @@ export default function AIChatbot() {
                           : "bg-white border border-slate-200/90 text-slate-800 rounded-bl-sm"
                     }`}
                   >
-                    {isVisitor ? displayText : formatTextWithLinks(displayText)}
+                    {isVisitor ? displayText : formatTextClean(displayText)}
                   </div>
+
+                  {/* Per-Message Interactive Navigation Buttons (instead of raw /path text) */}
+                  {!isVisitor &&
+                    streamingMsgId !== msg.id &&
+                    Array.isArray(msg.metadata?.actions) &&
+                    msg.metadata.actions.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 mt-2 max-w-[90%]">
+                        {msg.metadata.actions.map((act, aIdx) => (
+                          <Link
+                            key={aIdx}
+                            href={act.href}
+                            onClick={() => setIsOpen(false)}
+                            className="inline-flex items-center gap-1.5 text-[11.5px] font-bold px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#051e36] to-[#0F2C59] hover:from-[#0F2C59] hover:to-[#C8102E] text-white transition-all shadow-xs"
+                          >
+                            <span>{act.label}</span>
+                            <ArrowUpRight size={12} />
+                          </Link>
+                        ))}
+                      </div>
+                    )}
                 </div>
               );
             })}
@@ -742,22 +757,6 @@ export default function AIChatbot() {
                   <span className="w-1.5 h-1.5 rounded-full bg-[#C8102E] animate-bounce [animation-delay:0.15s]" />
                   <span className="w-1.5 h-1.5 rounded-full bg-[#0d6efd] animate-bounce [animation-delay:0.3s]" />
                 </div>
-              </div>
-            )}
-
-            {/* Quick Contextual Action Links */}
-            {actions.length > 0 && (
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {actions.map((act, idx) => (
-                  <Link
-                    key={idx}
-                    href={act.href}
-                    className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-white border border-[#0F2C59]/20 text-[#051e36] hover:bg-[#051e36] hover:text-white transition shadow-xs"
-                  >
-                    {act.label}
-                    <ArrowUpRight size={11} />
-                  </Link>
-                ))}
               </div>
             )}
 

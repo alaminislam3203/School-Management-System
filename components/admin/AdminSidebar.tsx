@@ -24,6 +24,8 @@ import {
   FaCommentSms,
   FaGear,
   FaGraduationCap,
+  FaGlobe,
+  FaComments,
 } from "react-icons/fa6";
 import { TbCashBanknote } from "react-icons/tb";
 
@@ -43,6 +45,8 @@ export type AdminTab =
   | "subjects"
   | "attendance"
   | "sms"
+  | "visitors"
+  | "liveChat"
   | "settings";
 
 export interface AdminProfileInfo {
@@ -58,6 +62,8 @@ interface AdminSidebarProps {
   pendingCount: number;
   feePendingCount?: number;
   pdfCount?: number;
+  chatAlertCount?: number;
+  onlineVisitorsCount?: number;
   isOpen: boolean;
   onClose: () => void;
   collapsed?: boolean;
@@ -81,6 +87,8 @@ export default function AdminSidebar({
   pendingCount,
   feePendingCount,
   pdfCount,
+  chatAlertCount,
+  onlineVisitorsCount,
   isOpen,
   onClose,
   collapsed: controlledCollapsed,
@@ -188,6 +196,24 @@ export default function AdminSidebar({
       shortLabel: "এসএমএস",
       icon: FaCommentSms,
       badge: "SMS",
+    },
+    {
+      id: "visitors",
+      label: "ভিজিটর ও IP ট্র্যাক",
+      shortLabel: "Visitors & IP",
+      icon: FaGlobe,
+      badge:
+        onlineVisitorsCount && onlineVisitorsCount > 0
+          ? onlineVisitorsCount
+          : undefined,
+    },
+    {
+      id: "liveChat",
+      label: "লাইভ চ্যাট ও AI",
+      shortLabel: "Live Chat & AI",
+      icon: FaComments,
+      badge: chatAlertCount && chatAlertCount > 0 ? chatAlertCount : "AI",
+      isAlertBadge: chatAlertCount !== undefined && chatAlertCount > 0,
     },
     {
       id: "subjects",

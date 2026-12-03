@@ -31,17 +31,19 @@ enum PaymentMethod {
 }
 
 model User {
-  id            String         @id @default(cuid())
-  name          String
-  email         String         @unique
-  password      String
-  image         String?        // Profile Photo URL or path
-  phone         String?
-  role          Role           @default(STUDENT)
-  classGrade    Int?           // 4 to 12 (Classes 4-12)
-  rollNumber    Int?           // Student Roll
-  createdAt     DateTime       @default(now())
-  updatedAt     DateTime       @updatedAt
+  id               String         @id @default(cuid())
+  name             String
+  email            String         @unique
+  password         String
+  image            String?        // Profile Photo URL or path
+  phone            String?
+  role             Role           @default(STUDENT)
+  classGrade       Int?           // 4 to 12 (Classes 4-12)
+  rollNumber       Int?           // Student Roll
+  twoFactorEnabled Boolean        @default(false)
+  isActive         Boolean        @default(true)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
 
   attendances   Attendance[]
   results       ExamResult[]
@@ -154,6 +156,16 @@ model SystemSetting {
 }
 
 model PasswordResetToken {
+  id        String   @id @default(cuid())
+  email     String
+  code      String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([email])
+}
+
+model TwoFactorToken {
   id        String   @id @default(cuid())
   email     String
   code      String

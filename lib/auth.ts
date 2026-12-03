@@ -3,6 +3,10 @@ import CredentialsProvider from 'next-auth/providers/credentials';
 import bcrypt from 'bcryptjs';
 import prisma from './prisma';
 import { Role } from '@prisma/client';
+import {
+  getUserSecurityState,
+  verifyAndConsumeTwoFactorToken,
+} from './twoFactorStore';
 
 export const authOptions: NextAuthOptions = {
   session: {
@@ -36,6 +40,7 @@ export const authOptions: NextAuthOptions = {
       credentials: {
         email: { label: 'Email', type: 'email', placeholder: 'robiulnil101@gmail.com' },
         password: { label: 'Password', type: 'password' },
+        twoFactorCode: { label: '2FA Code', type: 'text' },
       },
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) {
@@ -44,12 +49,21 @@ export const authOptions: NextAuthOptions = {
 
         const email = credentials.email.trim().toLowerCase();
         const password = credentials.password;
+        const twoFactorCode = String((credentials as Record<string, unknown>).twoFactorCode || '').trim();
 
         // 1. Check Master Admin Credentials strictly from Environment Variables
         const adminEmail = (process.env.ADMIN_EMAIL || 'robiulnil101@gmail.com').toLowerCase().trim();
         const adminPassword = process.env.ADMIN_PASSWORD;
 
         if (adminPassword && email === adminEmail && password === adminPassword) {
+          const adminSec = await getUserSecurityState(adminEmail);
+          if (adminSec.twoFactorEnabled) {
+            const otpValid = await verifyAndConsumeTwoFactorToken(adminEmail, twoFactorCode);
+            if (!otpValid) {
+              throw new Error('২FA ভেরিফিকেশন কোড ভুল অথবা মেয়াদ শেষ হয়েছে');
+            }
+          }
+
           let adminImage: string | null = null;
           try {
             const dbAdmin = await prisma.user.findUnique({ where: { email: adminEmail } });
@@ -78,9 +92,21 @@ export const authOptions: NextAuthOptions = {
             throw new Error('এই ইমেইলে কোনো অ্যাকাউন্ট পাওয়া যায়নি');
           }
 
+          const userSec = await getUserSecurityState(email);
+          if (!userSec.isActive) {
+            throw new Error('আপনার অ্যাকাউন্টটি সাময়িকভাবে স্থগিত করা হয়েছে। অ্যাডমিনের সাথে যোগাযোগ করুন');
+          }
+
           const isValid = await bcrypt.compare(password, user.password);
           if (!isValid) {
             throw new Error('ভুল পাসওয়ার্ড! আবার চেষ্টা করুন');
+          }
+
+          if (userSec.twoFactorEnabled) {
+            const otpValid = await verifyAndConsumeTwoFactorToken(email, twoFactorCode);
+            if (!otpValid) {
+              throw new Error('২FA ভেরিফিকেশন কোড ভুল অথবা মেয়াদ শেষ হয়েছে');
+            }
           }
 
           return {

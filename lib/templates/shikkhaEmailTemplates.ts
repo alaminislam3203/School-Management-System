@@ -469,3 +469,63 @@ export function liveChatReplyTemplate({
     useCid,
   });
 }
+
+/**
+ * 8. ROLE UPDATED / PROMOTION EMAIL (Admin -> User)
+ */
+export function roleUpdatedEmailTemplate({
+  name = "সম্মানিত ব্যবহারকারী",
+  newRole = "STUDENT",
+  useCid = true,
+}: {
+  name?: string;
+  newRole?: string;
+  useCid?: boolean;
+}) {
+  const { siteUrl } = getBrandImageUrls(useCid);
+  const cleanRole = String(newRole).toUpperCase();
+  const roleLabel =
+    cleanRole === "ADMIN"
+      ? "অ্যাডমিন (Admin)"
+      : cleanRole === "TEACHER"
+      ? "শিক্ষক (Teacher)"
+      : "শিক্ষার্থী (Student)";
+  const actionUrl =
+    cleanRole === "ADMIN"
+      ? "/admin"
+      : cleanRole === "TEACHER"
+      ? "/teacher"
+      : "/account";
+
+  const bodyHtml = `
+    <p style="margin:0 0 12px;font-size:15.5px;color:#0f172a;">
+      প্রিয় <strong>${escapeHtml(name)}</strong>,
+    </p>
+    <p style="margin:0 0 18px;font-size:14px;color:#334155;line-height:1.7;">
+      শিক্ষানোভা একাডেমির অ্যাডমিন আপনার অ্যাকাউন্টের রোল পরিবর্তন করে <strong style="color:#0F2C59;">${roleLabel}</strong> হিসেবে আপডেট করেছেন।
+    </p>
+    <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:16px 20px;">
+      <tr>
+        <td style="font-size:13.5px;color:#1e293b;line-height:1.75;">
+          <div><strong>নতুন রোল:</strong> <span style="color:#C8102E;font-weight:800;">${roleLabel}</span></div>
+          <div>এখন আপনার অ্যাকাউন্টে লগইন করে নির্ধারিত ড্যাশবোর্ড ব্যবহার করতে পারবেন।</div>
+        </td>
+      </tr>
+    </table>
+  `;
+
+  return renderBrandCardEmail({
+    title: "অ্যাকাউন্ট রোল আপডেট হয়েছে",
+    badgeText: "Role Update",
+    badgeBg: "#eff6ff",
+    badgeBorder: "#bfdbfe",
+    badgeColor: "#1d4ed8",
+    subtitle: "শিক্ষানোভা একাডেমি অ্যাকাউন্ট ম্যানেজমেন্ট",
+    bodyHtml,
+    ctaPrimary: {
+      label: "ড্যাশবোর্ডে প্রবেশ করুন",
+      url: `${siteUrl}${actionUrl}`,
+    },
+    useCid,
+  });
+}

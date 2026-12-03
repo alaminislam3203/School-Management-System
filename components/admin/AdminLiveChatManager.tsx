@@ -194,6 +194,13 @@ export default function AdminLiveChatManager({
     visitorEmail: "",
   });
 
+  // Delete Session Confirmation Modal
+  const [deleteSessionTarget, setDeleteSessionTarget] = useState<{
+    id: string;
+    label: string;
+  } | null>(null);
+  const [deletingSession, setDeletingSession] = useState(false);
+
   // AI Brain Settings Modal
   const [aiModalOpen, setAiModalOpen] = useState(false);
   const [aiConfig, setAiConfig] = useState({
@@ -441,8 +448,10 @@ export default function AdminLiveChatManager({
     }
   };
 
-  const handleDeleteSession = async (sid: string) => {
-    if (!confirm("এই চ্যাট সেশনটি স্থায়ীভাবে মুছে ফেলতে চান?")) return;
+  const confirmDeleteSession = async () => {
+    if (!deleteSessionTarget || deletingSession) return;
+    const sid = deleteSessionTarget.id;
+    setDeletingSession(true);
     try {
       const res = await fetch(
         `/api/admin/chat?sessionId=${encodeURIComponent(sid)}`,
@@ -454,10 +463,15 @@ export default function AdminLiveChatManager({
           setSelectedId(null);
           setMobileChatOpen(false);
         }
+        setDeleteSessionTarget(null);
         loadSessions();
+      } else {
+        toast.error("মুছতে সমস্যা হয়েছে");
       }
     } catch {
       toast.error("মুছতে সমস্যা হয়েছে");
+    } finally {
+      setDeletingSession(false);
     }
   };
 

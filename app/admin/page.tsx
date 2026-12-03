@@ -666,6 +666,8 @@ export default function AdminPage() {
         pendingCount={pendingPurchases.length}
         feePendingCount={feePendingCount}
         pdfCount={pdfCount}
+        chatAlertCount={chatAlertCount}
+        onlineVisitorsCount={onlineVisitorsCount}
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
         collapsed={sidebarCollapsed}
@@ -735,6 +737,8 @@ export default function AdminPage() {
                   {activeTab === "subjects" && "বিষয় ও পাঠ্যবই"}
                   {activeTab === "attendance" && "উপস্থিতি"}
                   {activeTab === "sms" && "এসএমএস সেন্টার"}
+                  {activeTab === "visitors" && "Visitors & IP Track"}
+                  {activeTab === "liveChat" && "Live Chat & AI"}
                   {activeTab === "settings" && "সিস্টেম সেটিংস"}
                 </span>
               </div>
@@ -754,6 +758,8 @@ export default function AdminPage() {
                 {activeTab === "subjects" && "শ্রেণিভিত্তিক বিষয় ও NCTB পাঠ্যবই"}
                 {activeTab === "attendance" && "রোল উপস্থিতি ও ক্লাসের ডিজিটাল হাজিরা"}
                 {activeTab === "sms" && "বাল্ক এসএমএস সেন্টার (BulkSMSBD)"}
+                {activeTab === "visitors" && "রিয়েল-টাইম ভিজিটর ও IP ফায়ারওয়াল"}
+                {activeTab === "liveChat" && "লাইভ চ্যাট ও Nova AI সাপোর্ট"}
                 {activeTab === "settings" && "প্রোফাইল ও একাডেমি সেটিংস"}
               </h1>
               <p className="text-xs sm:text-sm text-slate-500">
@@ -772,6 +778,8 @@ export default function AdminPage() {
                 {activeTab === "subjects" && "শ্রেণি ৪-১২ এর পাঠ্যবই ও বিষয়ভিত্তিক কভার ছবি পরিচালনা করুন।"}
                 {activeTab === "attendance" && "প্রতিদিনের ক্লাসের রোলভিত্তিক উপস্থিতি শিট গ্রহণ করুন।"}
                 {activeTab === "sms" && "অভিভাবকদের কাছে ফি রিমাইন্ডার ও ফলাফল এসএমএস পাঠান।"}
+                {activeTab === "visitors" && "ভিজিটরদের IP, দেশ, ডিভাইস, পেজ ভ্রমণ দেখুন এবং ক্ষতিকর IP ব্লক করুন।"}
+                {activeTab === "liveChat" && "শিক্ষার্থী ও অভিভাবকদের সাথে রিয়েল-টাইম লাইভ চ্যাট ও AI Brain পরিচালনা করুন।"}
                 {activeTab === "settings" && "অ্যাডমিন পাসওয়ার্ড, প্রোফাইল ছবি ও হেল্পলাইন নাম্বার পরিবর্তন করুন।"}
               </p>
             </div>
@@ -925,6 +933,21 @@ export default function AdminPage() {
 
         {/* TAB 4.9: BulkSMSBD Notification & SMS Center */}
         {activeTab === "sms" && <AdminSmsManager />}
+
+        {/* TAB 4.95: Visitors & IP Tracker */}
+        {activeTab === "visitors" && (
+          <AdminVisitorsManager
+            onOpenChatSession={(sid) => {
+              setFocusedChatSessionId(sid);
+              handleTabChange("liveChat");
+            }}
+          />
+        )}
+
+        {/* TAB 4.96: Live Chat & AI Console */}
+        {activeTab === "liveChat" && (
+          <AdminLiveChatManager initialSessionId={focusedChatSessionId} />
+        )}
 
         {/* TAB 5: Admin Profile Photo & Center Settings */}
         {activeTab === "settings" && (
@@ -1234,6 +1257,8 @@ export default function AdminPage() {
                     { id: "attendance", label: "দৈনিক রোল উপস্থিতি", icon: FaUserShield, desc: "উপস্থিতি গ্রহণ ও শিট" },
                     { id: "coachingFees", label: "কোচিং ফি ও রসিদ", icon: FaCircleCheck, desc: "বকেয়া, আদায় ও মানি রিসিট" },
                     { id: "sms", label: "বাল্ক ও সিঙ্গেল এসএমএস", icon: FaCommentSms, desc: "অভিভাবকদের নোটিফিকেশন" },
+                    { id: "visitors", label: "Visitors & IP Track", icon: FaGlobe, desc: "রিয়েল-টাইম ভিজিটর ও IP ফায়ারওয়াল" },
+                    { id: "liveChat", label: "Live Chat & AI কনসোল", icon: FaComments, desc: "শিক্ষার্থী চ্যাট ও Nova AI Brain" },
                     { id: "purchases", label: "শিট ক্রয় অনুমোদন", icon: FaClock, desc: "পেইড শিট বিক্রয় ভেরিফিকেশন" },
                     { id: "addPdf", label: "নতুন শিট আপলোড", icon: FaFilePdf, desc: "ফ্রি ও পেইড লেকচার শিট" },
                     { id: "mcqQuiz", label: "অনলাইন কুইজ ও প্রশ্ন", icon: FaGraduationCap, desc: "ক্লাস ভিত্তিক পরীক্ষা" },

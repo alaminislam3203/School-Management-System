@@ -1,142 +1,199 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { FaBookOpen, FaArrowRight } from "react-icons/fa6";
+import {
+  FaBookOpen,
+  FaArrowRight,
+  FaFilePdf,
+  FaCircleQuestion,
+} from "react-icons/fa6";
+
+type StageFilter = "all" | "primary" | "junior" | "ssc" | "hsc";
 
 interface ClassItem {
   id: string;
   grade: number;
   pdfGrade: string;
+  stage: Exclude<StageFilter, "all">;
   shortNumber: string;
   title: string;
-  rolls: string;
+  subtitle: string;
   badge: string | null;
   accent: {
+    pillBg: string;
     numText: string;
-    topBar: string;
+    cardTint: string;
     borderHover: string;
     badgeBg: string;
     badgeText: string;
+    glowBg: string;
   };
 }
+
+const STAGE_TABS: { id: StageFilter; label: string }[] = [
+  { id: "all", label: "সকল (৪-১২)" },
+  { id: "primary", label: "প্রাথমিক (৪-৫)" },
+  { id: "junior", label: "মাধ্যমিক (৬-৮)" },
+  { id: "ssc", label: "SSC (৯-১০)" },
+  { id: "hsc", label: "HSC (১১-১২)" },
+];
 
 const CLASSES: ClassItem[] = [
   {
     id: "class-4",
     grade: 4,
     pdfGrade: "4",
+    stage: "primary",
     shortNumber: "৪র্থ",
     title: "৪র্থ শ্রেণি",
-    rolls: "রোল ১-৫০",
+    subtitle: "প্রাথমিক ভিত্তি",
     badge: null,
     accent: {
+      pillBg: "bg-emerald-50 border-emerald-200/80",
       numText: "text-emerald-700",
-      topBar: "bg-emerald-500",
-      borderHover: "hover:border-emerald-300",
-      badgeBg: "",
-      badgeText: "",
+      cardTint: "from-emerald-50/45 via-white to-white",
+      borderHover:
+        "hover:border-emerald-300 hover:shadow-[0_14px_30px_-10px_rgba(16,185,129,0.2)]",
+      badgeBg: "bg-emerald-50",
+      badgeText: "text-emerald-700 border-emerald-200",
+      glowBg: "bg-emerald-400/10",
     },
   },
   {
     id: "class-5",
     grade: 5,
     pdfGrade: "5",
+    stage: "primary",
     shortNumber: "৫ম",
     title: "৫ম শ্রেণি",
-    rolls: "রোল ১-৫০",
+    subtitle: "বৃত্তি ও সমাপনী",
     badge: null,
     accent: {
-      numText: "text-emerald-700",
-      topBar: "bg-emerald-500",
-      borderHover: "hover:border-emerald-300",
-      badgeBg: "",
-      badgeText: "",
+      pillBg: "bg-teal-50 border-teal-200/80",
+      numText: "text-teal-700",
+      cardTint: "from-teal-50/45 via-white to-white",
+      borderHover:
+        "hover:border-teal-300 hover:shadow-[0_14px_30px_-10px_rgba(20,184,166,0.2)]",
+      badgeBg: "bg-teal-50",
+      badgeText: "text-teal-700 border-teal-200",
+      glowBg: "bg-teal-400/10",
     },
   },
   {
     id: "class-6",
     grade: 6,
     pdfGrade: "6",
+    stage: "junior",
     shortNumber: "৬ষ্ঠ",
     title: "৬ষ্ঠ শ্রেণি",
-    rolls: "রোল ১-৫০",
+    subtitle: "নতুন কারিকুলাম",
     badge: null,
     accent: {
+      pillBg: "bg-sky-50 border-sky-200/80",
       numText: "text-sky-700",
-      topBar: "bg-sky-500",
-      borderHover: "hover:border-sky-300",
-      badgeBg: "",
-      badgeText: "",
+      cardTint: "from-sky-50/45 via-white to-white",
+      borderHover:
+        "hover:border-sky-300 hover:shadow-[0_14px_30px_-10px_rgba(14,165,233,0.2)]",
+      badgeBg: "bg-sky-50",
+      badgeText: "text-sky-700 border-sky-200",
+      glowBg: "bg-sky-400/10",
     },
   },
   {
     id: "class-7",
     grade: 7,
     pdfGrade: "7",
+    stage: "junior",
     shortNumber: "৭ম",
     title: "৭ম শ্রেণি",
-    rolls: "রোল ১-৫০",
+    subtitle: "বিজ্ঞান ও গণিত",
     badge: null,
     accent: {
-      numText: "text-sky-700",
-      topBar: "bg-sky-500",
-      borderHover: "hover:border-sky-300",
-      badgeBg: "",
-      badgeText: "",
+      pillBg: "bg-blue-50 border-blue-200/80",
+      numText: "text-blue-700",
+      cardTint: "from-blue-50/45 via-white to-white",
+      borderHover:
+        "hover:border-blue-300 hover:shadow-[0_14px_30px_-10px_rgba(59,130,246,0.2)]",
+      badgeBg: "bg-blue-50",
+      badgeText: "text-blue-700 border-blue-200",
+      glowBg: "bg-blue-400/10",
     },
   },
   {
     id: "class-8",
     grade: 8,
     pdfGrade: "8",
+    stage: "junior",
     shortNumber: "৮ম",
     title: "৮ম শ্রেণি",
-    rolls: "রোল ১-৫০",
+    subtitle: "জুনিয়র প্রস্তুতি",
     badge: null,
     accent: {
-      numText: "text-sky-700",
-      topBar: "bg-sky-500",
-      borderHover: "hover:border-sky-300",
-      badgeBg: "",
-      badgeText: "",
+      pillBg: "bg-indigo-50 border-indigo-200/80",
+      numText: "text-indigo-700",
+      cardTint: "from-indigo-50/45 via-white to-white",
+      borderHover:
+        "hover:border-indigo-300 hover:shadow-[0_14px_30px_-10px_rgba(99,102,241,0.2)]",
+      badgeBg: "bg-indigo-50",
+      badgeText: "text-indigo-700 border-indigo-200",
+      glowBg: "bg-indigo-400/10",
     },
   },
   {
     id: "class-9-10",
     grade: 10,
     pdfGrade: "9-10",
+    stage: "ssc",
     shortNumber: "৯ম-১০ম",
     title: "৯ম-১০ম শ্রেণি",
-    rolls: "রোল ১-৫০",
+    subtitle: "বোর্ড ও মডেল টেস্ট",
     badge: "SSC",
     accent: {
+      pillBg: "bg-amber-50 border-amber-200/90",
       numText: "text-amber-700",
-      topBar: "bg-amber-500",
-      borderHover: "hover:border-amber-400",
-      badgeBg: "bg-amber-100",
+      cardTint: "from-amber-50/50 via-white to-white",
+      borderHover:
+        "hover:border-amber-300 hover:shadow-[0_14px_30px_-10px_rgba(245,158,11,0.22)]",
+      badgeBg: "bg-amber-100/90",
       badgeText: "text-amber-800 border-amber-300",
+      glowBg: "bg-amber-400/15",
     },
   },
   {
     id: "class-11-12",
     grade: 12,
     pdfGrade: "11-12",
+    stage: "hsc",
     shortNumber: "১১-১২",
     title: "একাদশ-দ্বাদশ শ্রেণি",
-    rolls: "রোল ১-৫০",
+    subtitle: "কলেজ ও অ্যাডমিশন",
     badge: "HSC",
     accent: {
+      pillBg: "bg-rose-50 border-rose-200/90",
       numText: "text-[#C8102E]",
-      topBar: "bg-[#0d6efd]",
-      borderHover: "hover:border-red-400",
-      badgeBg: "bg-red-100",
-      badgeText: "text-[#C8102E] border-red-300",
+      cardTint: "from-rose-50/50 via-white to-white",
+      borderHover:
+        "hover:border-rose-300 hover:shadow-[0_14px_30px_-10px_rgba(200,16,46,0.2)]",
+      badgeBg: "bg-rose-100/90",
+      badgeText: "text-[#C8102E] border-rose-300",
+      glowBg: "bg-rose-400/15",
     },
   },
 ];
 
-function ClassCardItem({ c }: { c: ClassItem }) {
+function toBengaliDigits(num: number): string {
+  const bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+  return String(num).replace(/\d/g, (d) => bnDigits[parseInt(d, 10)] || d);
+}
+
+function ClassCardItem({
+  c,
+  sheetCount,
+}: {
+  c: ClassItem;
+  sheetCount: number | null;
+}) {
   const [hoveredType, setHoveredType] = useState<"sheet" | "mcq" | null>(null);
 
   // Form grammatical label like "৪র্থ শ্রেণির শিট দেখুন"
@@ -147,107 +204,187 @@ function ClassCardItem({ c }: { c: ClassItem }) {
   return (
     <div
       onMouseLeave={() => setHoveredType(null)}
-      className={`relative bg-white border border-slate-200/90 ${c.accent.borderHover} p-3 sm:p-3.5 rounded-2xl text-center shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between group hover:-translate-y-1 overflow-hidden min-h-[175px]`}
+      className={`relative bg-gradient-to-b ${c.accent.cardTint} border border-slate-200/85 ${c.accent.borderHover} p-3.5 sm:p-4 rounded-2xl text-center shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1 overflow-hidden min-h-[178px]`}
     >
-      {/* Top Color Accent Line */}
-      <div className={`absolute top-0 left-0 right-0 h-1.5 ${c.accent.topBar}`} />
+      {/* Subtle Ambient Corner Glow on Hover */}
+      <div
+        className={`pointer-events-none absolute -right-6 -top-6 w-20 h-20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${c.accent.glowBg}`}
+      />
 
       {/* Stage Badge (SSC / HSC) */}
       {c.badge && (
         <span
-          className={`absolute top-2.5 right-2 text-[9px] sm:text-[10px] font-black px-1.5 py-0.5 rounded-md border shadow-2xs ${c.accent.badgeBg} ${c.accent.badgeText}`}
+          className={`absolute top-2.5 right-2.5 text-[9px] sm:text-[10px] font-black px-2 py-0.5 rounded-full border shadow-2xs z-10 ${c.accent.badgeBg} ${c.accent.badgeText}`}
         >
           {c.badge}
         </span>
       )}
 
-      <div className="space-y-1 mb-2 pt-1.5">
-        <span
-          className={`text-2xl sm:text-3xl font-black ${c.accent.numText} inline-block tracking-tight`}
+      {/* Center Content */}
+      <div className="relative z-10 flex flex-col items-center space-y-1.5 mb-3 pt-1">
+        <div
+          className={`px-3 py-1.5 rounded-xl border ${c.accent.pillBg} shadow-2xs transition-transform duration-300 group-hover:scale-105`}
         >
-          {c.shortNumber}
-        </span>
-        <h3 className="text-xs sm:text-sm font-bold text-slate-800 leading-tight">
+          <span
+            className={`text-xl sm:text-2xl font-black ${c.accent.numText} inline-block tracking-tight leading-none`}
+          >
+            {c.shortNumber}
+          </span>
+        </div>
+
+        <h3 className="text-xs sm:text-sm font-bold text-slate-800 leading-tight pt-0.5">
           {c.title}
         </h3>
-        <p className="text-[10px] sm:text-[11px] font-medium text-slate-400">
-          {c.rolls}
+
+        <p className="text-[10px] sm:text-[11px] font-medium text-slate-500 flex items-center justify-center gap-1">
+          <span>
+            {sheetCount && sheetCount > 0
+              ? `${toBengaliDigits(sheetCount)}টি শিট ও MCQ`
+              : c.subtitle}
+          </span>
         </p>
       </div>
 
-      {/* Side-by-side action buttons */}
-      <div className="pt-2.5 border-t border-slate-100 mt-auto">
-        <div className="grid grid-cols-2 gap-1.5 w-full">
+      {/* Footer Action Slot (Hides Sheet & MCQ when hoveredType is active) */}
+      <div
+        onMouseLeave={() => setHoveredType(null)}
+        className="relative pt-2.5 border-t border-slate-100/90 mt-auto"
+      >
+        {/* Default Side-by-Side Buttons (Hidden smoothly when Hover CTA is shown) */}
+        <div
+          className={`grid grid-cols-2 gap-1.5 w-full transition-all duration-200 ${
+            hoveredType
+              ? "opacity-0 scale-95 pointer-events-none"
+              : "opacity-100 scale-100"
+          }`}
+        >
           <Link
             href={`/pdfs?classGrade=${c.pdfGrade}`}
             onMouseEnter={() => setHoveredType("sheet")}
-            className="py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-amber-50 hover:bg-amber-600 hover:text-white text-amber-900 border border-amber-200/90 flex items-center justify-center gap-1 transition-all shadow-2xs active:scale-95 group/sheet"
+            className="py-1.5 px-1.5 rounded-xl text-[11px] sm:text-xs font-bold bg-sky-50/90 hover:bg-[#051e36] hover:text-white text-[#092d50] border border-sky-200/80 flex items-center justify-center gap-1 transition-all shadow-2xs active:scale-95"
             title={`${c.title} শিট ও নোট`}
           >
+            <FaFilePdf className="w-3 h-3 shrink-0 opacity-80" />
             <span>শিট</span>
           </Link>
           <Link
             href={`/quiz?class=${c.grade}`}
             onMouseEnter={() => setHoveredType("mcq")}
-            className="py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-red-50 hover:bg-[#0d6efd] text-[#C8102E] hover:text-white border border-red-200/90 hover:border-[#C8102E] flex items-center justify-center gap-1 transition-all shadow-2xs active:scale-95 group/mcq"
+            className="py-1.5 px-1.5 rounded-xl text-[11px] sm:text-xs font-bold bg-rose-50/90 hover:bg-[#C8102E] text-[#C8102E] hover:text-white border border-rose-200/80 flex items-center justify-center gap-1 transition-all shadow-2xs active:scale-95"
             title={`${c.title} MCQ`}
           >
+            <FaCircleQuestion className="w-3 h-3 shrink-0 opacity-80" />
             <span>MCQ</span>
           </Link>
         </div>
-      </div>
 
-      {/* Full-width Card Bottom Action Button with Smooth Slide-Up Animation (Matches User's Reference Screenshot) */}
-      <Link
-        href={
-          hoveredType === "sheet"
-            ? `/pdfs?classGrade=${c.pdfGrade}`
-            : `/quiz?class=${c.grade}`
-        }
-        onMouseEnter={() => setHoveredType(hoveredType || "sheet")}
-        onMouseLeave={() => setHoveredType(null)}
-        tabIndex={hoveredType ? 0 : -1}
-        className={`absolute inset-x-0 bottom-0 py-2.5 px-2 text-white font-black text-[11px] sm:text-xs flex items-center justify-center gap-1.5 z-20 shadow-lg transform transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          hoveredType
-            ? "translate-y-0 opacity-100 pointer-events-auto"
-            : "translate-y-full opacity-0 pointer-events-none"
-        } ${
-          hoveredType === "mcq"
-            ? "bg-gradient-to-r from-[#C8102E] via-[#C8102E] to-[#a00c24] hover:brightness-110 active:scale-98"
-            : "bg-gradient-to-r from-[#0d6efd] via-[#0d6efd] to-[#0b5ed7] hover:brightness-110 active:scale-98"
-        }`}
-      >
-        <span className="truncate tracking-tight font-extrabold">
-          {classLabel} {hoveredType === "sheet" ? "শিট দেখুন" : "MCQ দেখুন"}
-        </span>
-        <FaArrowRight className="w-3 h-3 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
-      </Link>
+        {/* Full-width Hover Action Button occupying the exact footer slot */}
+        <Link
+          href={
+            hoveredType === "sheet"
+              ? `/pdfs?classGrade=${c.pdfGrade}`
+              : `/quiz?class=${c.grade}`
+          }
+          tabIndex={hoveredType ? 0 : -1}
+          className={`absolute inset-x-0 bottom-0 top-2.5 rounded-xl px-2 text-white font-bold text-[11px] sm:text-xs flex items-center justify-center gap-1.5 z-20 shadow-md transition-all duration-200 ease-out ${
+            hoveredType
+              ? "translate-y-0 opacity-100 pointer-events-auto"
+              : "translate-y-2 opacity-0 pointer-events-none"
+          } ${
+            hoveredType === "mcq"
+              ? "bg-gradient-to-r from-[#C8102E] to-[#a00c24] hover:brightness-110 active:scale-98"
+              : "bg-gradient-to-r from-[#051e36] to-[#0f3f6c] hover:brightness-110 active:scale-98"
+          }`}
+        >
+          <span className="truncate tracking-tight">
+            {classLabel} {hoveredType === "sheet" ? "শিট দেখুন" : "MCQ দেখুন"}
+          </span>
+          <FaArrowRight className="w-3 h-3 shrink-0" />
+        </Link>
+      </div>
     </div>
   );
 }
 
 export default function ClassSelector() {
+  const [stageFilter, setStageFilter] = useState<StageFilter>("all");
+  const [sheetCounts, setSheetCounts] = useState<Record<string, number>>({});
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/pdfs")
+      .then((res) => res.json())
+      .then((data) => {
+        if (!active || !Array.isArray(data?.pdfs)) return;
+        const map: Record<string, number> = {};
+        for (const item of data.pdfs) {
+          const g = Number(item?.classGrade);
+          if (!g) continue;
+          const key = g === 9 || g === 10 ? "9-10" : g === 11 || g === 12 ? "11-12" : String(g);
+          map[key] = (map[key] || 0) + 1;
+        }
+        setSheetCounts(map);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const visibleClasses = useMemo(() => {
+    if (stageFilter === "all") return CLASSES;
+    return CLASSES.filter((c) => c.stage === stageFilter);
+  }, [stageFilter]);
+
   return (
     <section className="space-y-4">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2">
             <FaBookOpen className="text-[#C8102E]" /> শ্রেণি নির্বাচন (৪র্থ -
             দ্বাদশ শ্রেণি)
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500">
+          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
             আপনার শ্রেণি নির্বাচন করে সরাসরি শিট ও নোট অথবা MCQ কুইজ অনুশীলন
             করুন
           </p>
         </div>
-        <span className="text-xs font-bold text-brand-700 bg-brand-50 px-3 py-1 rounded-full border border-brand-200">
-          শ্রেণি অনুযায়ী সাজানো
-        </span>
+
+        {/* Dynamic Stage Filter Pills */}
+        <div className="flex items-center gap-1.5 flex-wrap">
+          {STAGE_TABS.map((tab) => {
+            const active = stageFilter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setStageFilter(tab.id)}
+                className={`px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold border transition-all cursor-pointer ${
+                  active
+                    ? "bg-[#051e36] text-white border-[#051e36] shadow-xs"
+                    : "bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:text-slate-900"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 sm:gap-3.5">
-        {CLASSES.map((c) => (
-          <ClassCardItem key={c.id} c={c} />
+      <div
+        className={`grid gap-2.5 sm:gap-3.5 ${
+          visibleClasses.length <= 3
+            ? "grid-cols-2 sm:grid-cols-3"
+            : "grid-cols-2 sm:grid-cols-4 lg:grid-cols-7"
+        }`}
+      >
+        {visibleClasses.map((c) => (
+          <ClassCardItem
+            key={c.id}
+            c={c}
+            sheetCount={sheetCounts[c.pdfGrade] ?? null}
+          />
         ))}
       </div>
     </section>

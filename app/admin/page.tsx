@@ -26,6 +26,9 @@ import AdminGalleryManager from "@/components/admin/AdminGalleryManager";
 import AdminLandingManager from "@/components/admin/AdminLandingManager";
 import AdminSmsManager from "@/components/admin/AdminSmsManager";
 import AdminCoachingFeesManager from "@/components/admin/AdminCoachingFeesManager";
+import AdminVisitorsManager from "@/components/admin/AdminVisitorsManager";
+import AdminLiveChatManager from "@/components/admin/AdminLiveChatManager";
+import { playAdminAlertSound, playUrgentAdminRing } from "@/lib/chatSound";
 import { PurchaseRecord } from "@/types";
 import {
   FaBars,
@@ -50,6 +53,8 @@ import {
   FaUsers,
   FaCommentSms,
   FaChartPie,
+  FaGlobe,
+  FaComments,
 } from "react-icons/fa6";
 
 const VALID_ADMIN_TABS: AdminTab[] = [
@@ -68,6 +73,8 @@ const VALID_ADMIN_TABS: AdminTab[] = [
   "subjects",
   "attendance",
   "sms",
+  "visitors",
+  "liveChat",
   "settings",
 ];
 
@@ -102,6 +109,9 @@ export default function AdminPage() {
   const [purchases, setPurchases] = useState<PurchaseRecord[]>([]);
   const [pdfCount, setPdfCount] = useState<number>(0);
   const [feePendingCount, setFeePendingCount] = useState<number>(0);
+  const [chatAlertCount, setChatAlertCount] = useState<number>(0);
+  const [onlineVisitorsCount, setOnlineVisitorsCount] = useState<number>(0);
+  const [focusedChatSessionId, setFocusedChatSessionId] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [uploadingPhoto, setUploadingPhoto] = useState<boolean>(false);
   const [savingAdminProfile, setSavingAdminProfile] = useState<boolean>(false);
@@ -205,22 +215,32 @@ export default function AdminPage() {
 
   const prevPendingPurchasesRef = useRef<number | null>(null);
   const prevPendingFeesRef = useRef<number | null>(null);
+  const prevChatUnreadRef = useRef<number | null>(null);
+  const prevChatHumanRef = useRef<number | null>(null);
 
-  // Poll for live incoming purchases and fees every 25 seconds
+  // Poll for live incoming purchases, fees, visitors & live chat alerts every 15 seconds
   useEffect(() => {
-    const pollInterval = setInterval(async () => {
+    const checkLiveTelemetry = async () => {
       try {
-        const [pRes, fRes] = await Promise.all([
+        const [pRes, fRes, cRes, vRes] = await Promise.all([
           fetch("/api/admin/purchases", { cache: "no-store" }),
           fetch("/api/coaching-fees?limit=1", { cache: "no-store" }),
+          fetch("/api/admin/chat", { cache: "no-store" }),
+          fetch("/api/admin/visitors?filter=online", { cache: "no-store" }),
         ]);
-        const pData = await pRes.json();
-        const fData = await fRes.json();
+        const pData = await pRes.json().catch(() => ({}));
+        const fData = await fRes.json().catch(() => ({}));
+        const cData = await cRes.json().catch(() => ({}));
+        const vData = await vRes.json().catch(() => ({}));
 
         const curPendingPurchases = Array.isArray(pData?.purchases)
           ? pData.purchases.filter((p: any) => p.status === "PENDING").length
           : 0;
         const curPendingFees = typeof fData?.stats?.pendingCount === "number" ? fData.stats.pendingCount : 0;
+
+        const curChatUnread = typeof cData?.totalUnread === "number" ? cData.totalUnread : 0;
+        const curChatHuman = typeof cData?.needsHumanCount === "number" ? cData.needsHumanCount : 0;
+        const curOnlineVisitors = typeof vData?.stats?.onlineNow === "number" ? vData.stats.onlineNow : 0;
 
         if (prevPendingPurchasesRef.current !== null && curPendingPurchases > prevPendingPurchasesRef.current) {
           if (soundEnabled) playNotificationChime(true);
@@ -234,18 +254,33 @@ export default function AdminPage() {
             text: `নতুন কোচিং ফি পেমেন্ট জমা পড়েছে (${curPendingFees - prevPendingFeesRef.current}টি)!`,
             type: "success",
           });
+        } else if (prevChatHumanRef.current !== null && curChatHuman > prevChatHumanRef.current) {
+          if (soundEnabled) playUrgentAdminRing();
+          setMsg({
+            text: `লাইভ চ্যাটে একজন শিক্ষার্থী সরাসরি টিমের সাথে কথা বলতে চাইছেন!`,
+            type: "success",
+          });
+        } else if (prevChatUnreadRef.current !== null && curChatUnread > prevChatUnreadRef.current) {
+          if (soundEnabled) playAdminAlertSound();
         }
 
         prevPendingPurchasesRef.current = curPendingPurchases;
         prevPendingFeesRef.current = curPendingFees;
+        prevChatUnreadRef.current = curChatUnread;
+        prevChatHumanRef.current = curChatHuman;
 
+        setChatAlertCount(curChatUnread + curChatHuman);
+        setOnlineVisitorsCount(curOnlineVisitors);
         if (Array.isArray(pData?.purchases)) setPurchases(pData.purchases);
         if (typeof fData?.stats?.pendingCount === "number") setFeePendingCount(fData.stats.pendingCount);
       } catch {}
-    }, 25000);
+    };
+
+    checkLiveTelemetry();
+    const pollInterval = setInterval(checkLiveTelemetry, 15000);
 
     return () => clearInterval(pollInterval);
-  }, []);
+  }, [soundEnabled]);
 
   // Keyboard shortcut for Command Palette: Ctrl+K / Cmd+K
   useEffect(() => {

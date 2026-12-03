@@ -41,6 +41,7 @@ import {
 } from "react-icons/fa6";
 import { TbCashBanknote } from "react-icons/tb";
 import { HiSparkles } from "react-icons/hi2";
+import TwoFactorSettingsCard from "@/components/common/TwoFactorSettingsCard";
 
 export default function AccountPage() {
   const { data: session, status, update } = useSession();
@@ -1222,6 +1223,9 @@ export default function AccountPage() {
               </div>
             </form>
           </div>
+
+          {/* Two-Factor Authentication (2FA) Security Toggle */}
+          <TwoFactorSettingsCard compact />
 
           {/* Quick Shortcuts Cards Grid (Role-based Dynamic) */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">

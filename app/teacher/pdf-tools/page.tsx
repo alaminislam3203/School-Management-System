@@ -38,7 +38,10 @@ export default function PdfToolsPage() {
       {/* Top Header */}
       <div>
         <div className="flex items-center gap-2 text-xs font-bold text-slate-500 mb-1">
-          <Link href="/teacher" className="hover:text-slate-800 transition-colors">
+          <Link
+            href="/teacher"
+            className="hover:text-slate-800 transition-colors"
+          >
             ড্যাশবোর্ড
           </Link>
           <span>/</span>
@@ -48,13 +51,17 @@ export default function PdfToolsPage() {
           শিক্ষকদের পিডিএফ প্রটেকশন ও বুকলেট টুলস
         </h1>
         <p className="text-xs text-slate-500 font-medium">
-          আপনার শিট ও নোটে প্রতিষ্ঠানের ওয়াটারমার্ক দিয়ে পাইরেসি রোধ করুন এবং বুকলেট ফরম্যাটে প্রিন্ট করুন।
+          আপনার শিট ও নোটে প্রতিষ্ঠানের ওয়াটারমার্ক দিয়ে পাইরেসি রোধ করুন এবং
+          বুকলেট ফরম্যাটে প্রিন্ট করুন।
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
         {/* Tool 1: PDF Protect & Watermark */}
-        <div id="protect" className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-5">
+        <div
+          id="protect"
+          className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-5"
+        >
           <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
             <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center shrink-0">
               <FaFileShield className="w-5 h-5" />
@@ -86,7 +93,9 @@ export default function PdfToolsPage() {
               <label htmlFor="pdf-input" className="cursor-pointer block">
                 <FaFilePdf className="w-8 h-8 text-amber-500 mx-auto mb-2" />
                 <span className="text-xs font-bold text-slate-700 block">
-                  {fileName ? fileName : "পিডিএফ ফাইল সিলেক্ট করুন বা ড্র্যাগ করুন"}
+                  {fileName
+                    ? fileName
+                    : "পিডিএফ ফাইল সিলেক্ট করুন বা ড্র্যাগ করুন"}
                 </span>
                 <span className="text-[10px] text-slate-400 block mt-0.5">
                   সর্বোচ্চ ২৫ এমবি পর্যন্ত
@@ -127,14 +136,18 @@ export default function PdfToolsPage() {
               disabled={processing}
               className="w-full py-2.5 bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-slate-950 font-black text-xs rounded-xl flex items-center justify-center gap-2 transition-colors shadow-xs"
             >
-              <FaLock className="w-3.5 h-3.5" />
-              <span>{processing ? "সুরক্ষিত করা হচ্ছে..." : "পিডিএফ সুরক্ষিত করুন"}</span>
+              <span>
+                {processing ? "সুরক্ষিত করা হচ্ছে..." : "পিডিএফ সুরক্ষিত করুন"}
+              </span>
             </button>
           </form>
         </div>
 
         {/* Tool 2: PDF to Booklet */}
-        <div id="booklet" className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-5">
+        <div
+          id="booklet"
+          className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-5"
+        >
           <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
             <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-200 flex items-center justify-center shrink-0">
               <FaBookOpen className="w-5 h-5" />
@@ -161,11 +174,15 @@ export default function PdfToolsPage() {
             </div>
 
             <div className="bg-indigo-50/70 border border-indigo-100 rounded-xl p-3 text-xs text-indigo-900 font-medium leading-relaxed">
-              💡 <strong>বুকলেট প্রিন্টিং টিপস:</strong> A4 সাইজ কাগজের দুই পাশে (Duplex) প্রিন্ট করে মাঝখান দিয়ে স্ট্যাপলার পিন মারলে চমৎকার হ্যান্ডনোট বই তৈরি হয়।
+              💡 <strong>বুকলেট প্রিন্টিং টিপস:</strong> A4 সাইজ কাগজের দুই পাশে
+              (Duplex) প্রিন্ট করে মাঝখান দিয়ে স্ট্যাপলার পিন মারলে চমৎকার
+              হ্যান্ডনোট বই তৈরি হয়।
             </div>
 
             <button
-              onClick={() => toast.success("বুকলেট প্রিন্ট প্রসেসিং শুরু হয়েছে")}
+              onClick={() =>
+                toast.success("বুকলেট প্রিন্ট প্রসেসিং শুরু হয়েছে")
+              }
               className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs rounded-xl flex items-center justify-center gap-2 transition-colors shadow-xs"
             >
               <FaPrint className="w-3.5 h-3.5" />

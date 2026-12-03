@@ -50,7 +50,7 @@ const DEFAULT_SUGGESTIONS = [
 
 function formatTextWithLinks(text = "") {
   const parts = String(text).split(
-    /(\*\*[^*]+\*\*|\/[a-zA-Z0-9-/?=&_]+|https?:\/\/[^\s]+)/g
+    /(\*\*[^*]+\*\*|\/[a-zA-Z0-9-/?=&_]+|https?:\/\/[^\s]+)/g,
   );
 
   return parts.map((part, i) => {
@@ -185,9 +185,9 @@ export default function AIChatbot() {
       try {
         const res = await fetch(
           `/api/chat?sessionId=${encodeURIComponent(sid)}&pageUrl=${encodeURIComponent(
-            pathname
+            pathname,
           )}${markRead ? "&markRead=1" : ""}`,
-          { cache: "no-store" }
+          { cache: "no-store" },
         );
         if (!res.ok) return;
         const data = (await res.json()) as {
@@ -245,7 +245,7 @@ export default function AIChatbot() {
         // Silent fail
       }
     },
-    [isAdminRoute, isOpen, pathname, soundEnabled]
+    [isAdminRoute, isOpen, pathname, soundEnabled],
   );
 
   useEffect(() => {
@@ -334,7 +334,8 @@ export default function AIChatbot() {
           {
             id: `err_${Date.now()}`,
             sender: "system",
-            content: data.error || "বার্তা পাঠাতে সমস্যা হয়েছে, আবার চেষ্টা করুন।",
+            content:
+              data.error || "বার্তা পাঠাতে সমস্যা হয়েছে, আবার চেষ্টা করুন।",
           },
         ]);
         return;
@@ -342,7 +343,7 @@ export default function AIChatbot() {
 
       setMessages((prev) => {
         const replaced = prev.map((m) =>
-          m.id === tempId && data.userMessage ? data.userMessage : m
+          m.id === tempId && data.userMessage ? data.userMessage : m,
         );
         if (data.replyMessage) {
           lastMsgIdRef.current = data.replyMessage.id;
@@ -477,9 +478,9 @@ export default function AIChatbot() {
           {/* Header — Shikkha Nova Deep Navy + Signature Crimson */}
           <div className="bg-gradient-to-r from-[#051e36] via-[#0A1E3C] to-[#0F2C59] text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="relative w-10 h-10 rounded-xl bg-white p-1 shadow-sm shrink-0 flex items-center justify-center">
+              <div className="relative w-10 h-10 rounded-xl p-1 shadow-sm shrink-0 flex items-center justify-center">
                 <img
-                  src="/logo.png"
+                  src="/icon.png"
                   alt="Shikkha Nova"
                   className="w-full h-full object-contain"
                 />
@@ -488,9 +489,7 @@ export default function AIChatbot() {
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
                   <h3 className="text-sm font-extrabold tracking-tight truncate">
-                    {mode === "live"
-                      ? "শিক্ষানোভা লাইভ টিম"
-                      : "Nova AI সহায়ক"}
+                    {mode === "live" ? "শিক্ষানোভা লাইভ টিম" : "Nova AI সহায়ক"}
                   </h3>
                   <span
                     className={`px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider ${
@@ -611,8 +610,8 @@ export default function AIChatbot() {
                       isVisitor
                         ? "bg-gradient-to-br from-[#051e36] to-[#0F2C59] text-white rounded-br-sm"
                         : msg.sender === "admin"
-                        ? "bg-emerald-50 border border-emerald-200 text-slate-800 rounded-bl-sm"
-                        : "bg-white border border-slate-200/90 text-slate-800 rounded-bl-sm"
+                          ? "bg-emerald-50 border border-emerald-200 text-slate-800 rounded-bl-sm"
+                          : "bg-white border border-slate-200/90 text-slate-800 rounded-bl-sm"
                     }`}
                   >
                     {isVisitor ? displayText : formatTextWithLinks(displayText)}
@@ -722,7 +721,10 @@ export default function AIChatbot() {
           {isOpen ? (
             <X size={17} />
           ) : (
-            <MessageCircle size={17} className="group-hover:scale-110 transition" />
+            <MessageCircle
+              size={17}
+              className="group-hover:scale-110 transition"
+            />
           )}
           <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#051e36] animate-pulse" />
         </div>

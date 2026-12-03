@@ -60,7 +60,7 @@ export default function PdfToolsPage() {
         {/* Tool 1: PDF Protect & Watermark */}
         <div
           id="protect"
-          className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-5"
+          className="scroll-mt-20 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-5"
         >
           <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
             <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center shrink-0">
@@ -146,7 +146,7 @@ export default function PdfToolsPage() {
         {/* Tool 2: PDF to Booklet */}
         <div
           id="booklet"
-          className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-5"
+          className="scroll-mt-20 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-5"
         >
           <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
             <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-200 flex items-center justify-center shrink-0">

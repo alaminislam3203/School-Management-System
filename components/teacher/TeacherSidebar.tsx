@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -18,6 +18,8 @@ import {
   FaCirclePlay,
   FaKey,
   FaSquareCheck,
+  FaFileShield,
+  FaBookOpen,
   FaAddressBook,
   FaEnvelopeOpenText,
   FaBars,
@@ -37,6 +39,16 @@ export default function TeacherSidebar({
   const pathname = usePathname();
   const { status } = useSession();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeHash, setActiveHash] = useState("");
+
+  useEffect(() => {
+    const syncHash = () => {
+      setActiveHash(typeof window !== "undefined" ? window.location.hash : "");
+    };
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, [pathname]);
 
   const menuSections = [
     {
@@ -139,6 +151,21 @@ export default function TeacherSidebar({
       ],
     },
     {
+      groupTitle: "PDF টুলস",
+      items: [
+        {
+          name: "PDF Protect",
+          href: "/teacher/pdf-tools#protect",
+          icon: FaFileShield,
+        },
+        {
+          name: "PDF to Booklet",
+          href: "/teacher/pdf-tools#booklet",
+          icon: FaBookOpen,
+        },
+      ],
+    },
+    {
       groupTitle: "হেল্প লাইন",
       items: [
         {
@@ -206,11 +233,31 @@ export default function TeacherSidebar({
             <div className="space-y-1">
               {sec.items.map((item, iIdx) => {
                 const Icon = item.icon;
-                const isActive = item.exact
+                const [itemBasePath, itemHash] = item.href.split("#");
+                const isHashLink = Boolean(itemHash);
+                const isActive = isHashLink
+                  ? pathname === itemBasePath &&
+                    (activeHash === `#${itemHash}` ||
+                      (!activeHash && itemHash === "protect"))
+                  : item.exact
                   ? pathname === item.href
                   : pathname === item.href ||
                     (item.href !== "/teacher" &&
                       pathname.startsWith(item.href));
+
+                const handleItemClick = () => {
+                  setMobileOpen(false);
+                  if (itemHash) {
+                    setActiveHash(`#${itemHash}`);
+                    const targetEl = document.getElementById(itemHash);
+                    if (targetEl) {
+                      targetEl.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start",
+                      });
+                    }
+                  }
+                };
 
                 // Special Green style for 'পার্সোনাল ডেটাবেজ'
                 if (item.isSpecialGreen) {
@@ -218,7 +265,7 @@ export default function TeacherSidebar({
                     <Link
                       key={iIdx}
                       href={item.href}
-                      onClick={() => setMobileOpen(false)}
+                      onClick={handleItemClick}
                       className={`flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] font-bold border transition-all ${
                         isActive
                           ? "bg-[#cbd5e1] text-[#0f172a] border-white"
@@ -245,7 +292,7 @@ export default function TeacherSidebar({
                     <Link
                       key={iIdx}
                       href={item.href}
-                      onClick={() => setMobileOpen(false)}
+                      onClick={handleItemClick}
                       className="flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] font-bold bg-[#cbd5e1] text-[#0f172a] shadow-xs transition-all"
                     >
                       <div className="flex items-center gap-2.5">
@@ -264,7 +311,7 @@ export default function TeacherSidebar({
                   <Link
                     key={iIdx}
                     href={item.href}
-                    onClick={() => setMobileOpen(false)}
+                    onClick={handleItemClick}
                     className="flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] font-medium text-white hover:bg-white/10 transition-colors"
                   >
                     <div className="flex items-center gap-2.5">

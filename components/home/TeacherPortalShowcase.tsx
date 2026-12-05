@@ -125,39 +125,39 @@ export default function TeacherPortalShowcase() {
         </div>
       </div>
 
-      {/* 4 Core Tools Grid */}
-      <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* 4 Core Tools Grid (2 per row on mobile, 4 on desktop) */}
+      <div className="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
         {TEACHER_CORE_TOOLS.map((tool) => {
           const Icon = tool.icon;
           return (
             <Link
               key={tool.title}
               href={tool.href}
-              className="group rounded-2xl bg-slate-50/70 hover:bg-white border border-slate-200/80 hover:border-[#0d6efd]/40 hover:shadow-md p-5 transition-all duration-200 flex flex-col justify-between gap-4 hover:-translate-y-0.5"
+              className="group rounded-xl sm:rounded-2xl bg-slate-50/70 hover:bg-white border border-slate-200/80 hover:border-[#0d6efd]/40 hover:shadow-md p-3.5 sm:p-5 transition-all duration-200 flex flex-col justify-between gap-2.5 sm:gap-4 hover:-translate-y-0.5"
             >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2">
+              <div className="space-y-2 sm:space-y-3">
+                <div className="flex items-center justify-between gap-1.5 sm:gap-2">
                   <div
-                    className={`w-11 h-11 rounded-xl bg-gradient-to-br ${tool.accent} text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform`}
+                    className={`w-9 h-9 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-gradient-to-br ${tool.accent} text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform shrink-0`}
                   >
-                    <Icon className="w-5 h-5" />
+                    <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
-                  <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white text-slate-600 border border-slate-200">
+                  <span className="text-[9px] sm:text-[10px] font-bold px-2 sm:px-2.5 py-0.5 rounded-full bg-white text-slate-600 border border-slate-200 truncate">
                     {tool.badge}
                   </span>
                 </div>
 
-                <h3 className="text-sm sm:text-base font-black text-[#0A1E3C] group-hover:text-[#0d6efd] transition-colors leading-snug">
+                <h3 className="text-xs sm:text-base font-black text-[#0A1E3C] group-hover:text-[#0d6efd] transition-colors leading-snug">
                   {tool.title}
                 </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed line-clamp-3 sm:line-clamp-none">
                   {tool.desc}
                 </p>
               </div>
 
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C8102E] group-hover:gap-2.5 transition-all">
+              <div className="inline-flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-bold text-[#C8102E] group-hover:gap-2.5 transition-all">
                 <span>ব্যবহার করে দেখুন</span>
-                <FaArrowRight className="w-3 h-3" />
+                <FaArrowRight className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
               </div>
             </Link>
           );
@@ -226,9 +226,9 @@ export default function TeacherPortalShowcase() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+        <div className="flex md:grid md:grid-cols-3 gap-3.5 sm:gap-5 items-stretch overflow-x-auto md:overflow-visible snap-x snap-mandatory scrollbar-none pb-1 md:pb-0">
           {/* Plan 1: Free Trial (৩ মাস) */}
-          <div className="bg-white rounded-2xl p-6 border-2 border-emerald-500 shadow-sm flex flex-col justify-between relative overflow-hidden">
+          <div className="w-[82%] max-w-[310px] sm:w-[300px] md:w-auto md:max-w-none shrink-0 snap-start md:snap-align-none bg-white rounded-2xl p-5 sm:p-6 border-2 border-emerald-500 shadow-sm flex flex-col justify-between relative overflow-hidden">
             <div className="absolute top-0 right-0 bg-emerald-600 text-white text-[10px] font-black px-3 py-1 rounded-bl-xl uppercase tracking-wider">
               ৯০ দিন ফ্রি
             </div>
@@ -280,7 +280,7 @@ export default function TeacherPortalShowcase() {
           </div>
 
           {/* Plan 2: Monthly Plan (৳৪৯) */}
-          <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-[#C8102E]/60 transition-all flex flex-col justify-between">
+          <div className="w-[82%] max-w-[310px] sm:w-[300px] md:w-auto md:max-w-none shrink-0 snap-start md:snap-align-none bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm hover:border-[#C8102E]/60 transition-all flex flex-col justify-between">
             <div>
               <h3 className="text-base font-black text-slate-800">
                 MONTHLY PLAN
@@ -328,7 +328,7 @@ export default function TeacherPortalShowcase() {
           </div>
 
           {/* Plan 3: Yearly Plan (৳২৯৯ - Best Value) */}
-          <div className="bg-white rounded-2xl p-6 border-2 border-[#C8102E] shadow-md flex flex-col justify-between relative overflow-hidden">
+          <div className="w-[82%] max-w-[310px] sm:w-[300px] md:w-auto md:max-w-none shrink-0 snap-start md:snap-align-none bg-white rounded-2xl p-5 sm:p-6 border-2 border-[#C8102E] shadow-md flex flex-col justify-between relative overflow-hidden">
             <div className="absolute top-0 right-0 bg-[#C8102E] text-white text-[10px] font-black px-3 py-1 rounded-bl-xl uppercase tracking-wider">
               সেরা অফার • ৪৯% সাশ্রয়
             </div>

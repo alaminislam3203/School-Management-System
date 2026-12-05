@@ -88,12 +88,12 @@ export default function OneClickQuestionDemoSection() {
   const totalPages = Math.ceil(DEMO_QUESTIONS.length / PAGE_SIZE);
   const paginatedQuestions = DEMO_QUESTIONS.slice(
     (page - 1) * PAGE_SIZE,
-    page * PAGE_SIZE
+    page * PAGE_SIZE,
   );
 
   const toggleQuestion = (id: number) => {
     setSelectedIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
     );
   };
 
@@ -105,13 +105,15 @@ export default function OneClickQuestionDemoSection() {
 
     // Preserve natural bank order for clean numbering
     const ordered = DEMO_QUESTIONS.filter((q) =>
-      selectedIds.includes(q.id)
+      selectedIds.includes(q.id),
     ).map((q) => q.id);
 
     setSubmittedIds(ordered);
     setJustGenerated(true);
     setTimeout(() => setJustGenerated(false), 700);
-    toast.success(`${toBnNumber(ordered.length)}টি প্রশ্নের প্রশ্নপত্র তৈরি হয়েছে!`);
+    toast.success(
+      `${toBnNumber(ordered.length)}টি প্রশ্নের প্রশ্নপত্র তৈরি হয়েছে!`,
+    );
 
     // On mobile viewports, scroll gently to show the generated A4 paper preview
     if (typeof window !== "undefined" && window.innerWidth < 1024) {
@@ -123,7 +125,7 @@ export default function OneClickQuestionDemoSection() {
   };
 
   const generatedQuestions = DEMO_QUESTIONS.filter((q) =>
-    submittedIds.includes(q.id)
+    submittedIds.includes(q.id),
   );
   const hasPendingChanges =
     selectedIds.length !== submittedIds.length ||
@@ -157,7 +159,7 @@ export default function OneClickQuestionDemoSection() {
 
         <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-slate-800">
           ১ ক্লিকে{" "}
-          <span className="text-slate-400 font-bold">প্রশ্ন তৈরী !</span>
+          <span className="text-slate-800 font-bold">প্রশ্ন তৈরী !</span>
         </h2>
 
         <p className="text-xs sm:text-sm md:text-base text-slate-600 font-medium">
@@ -292,15 +294,14 @@ export default function OneClickQuestionDemoSection() {
               {/* Time & Total Marks Row */}
               <div className="flex items-center justify-between text-[11px] sm:text-xs font-semibold text-slate-700 border-b border-slate-300 pb-1.5 mb-3.5">
                 <span>সময়: {toBnNumber(generatedQuestions.length)} মিনিট</span>
-                <span>
-                  পূর্ণমান: {toBnNumber(generatedQuestions.length)}
-                </span>
+                <span>পূর্ণমান: {toBnNumber(generatedQuestions.length)}</span>
               </div>
 
               {/* Generated Questions List */}
               {generatedQuestions.length === 0 ? (
                 <div className="py-16 text-center text-xs text-slate-400 font-medium">
-                  বাম পাশ থেকে প্রশ্ন সিলেক্ট করে &ldquo;সাবমিট করুন&rdquo; বাটনে ক্লিক করুন...
+                  বাম পাশ থেকে প্রশ্ন সিলেক্ট করে &ldquo;সাবমিট করুন&rdquo;
+                  বাটনে ক্লিক করুন...
                 </div>
               ) : (
                 <div className="space-y-3 text-slate-800">
@@ -346,7 +347,8 @@ export default function OneClickQuestionDemoSection() {
       {/* Bottom Trust & Call-To-Action Line */}
       <div className="text-center space-y-0.5 pt-1">
         <p className="text-xs sm:text-sm font-bold text-slate-700">
-          সারাদেশে শিক্ষক ও শিক্ষাপ্রতিষ্ঠান এখন স্মার্ট ওয়েতে প্রশ্ন তৈরী করছে !
+          সারাদেশে শিক্ষক ও শিক্ষাপ্রতিষ্ঠান এখন স্মার্ট ওয়েতে প্রশ্ন তৈরী করছে
+          !
         </p>
         <p className="text-xs sm:text-sm font-semibold text-slate-500">
           আপনি কেন পিছিয়ে থাকবেন?{" "}

@@ -71,6 +71,7 @@ import {
   FaTrophy,
   FaMedal,
   FaUserGraduate,
+  FaClipboardList,
 } from "react-icons/fa6";
 
 interface SubjectExamItem {
@@ -104,6 +105,7 @@ export interface UserQuizPurchase {
   targetClass?: number;
   targetSubject?: string | null;
   packageName?: string;
+  pdf?: { title?: string | null } | null;
 }
 
 function SubjectDetailsContent() {
@@ -129,6 +131,7 @@ function SubjectDetailsContent() {
       name: string;
       type: string;
       author?: string;
+      chNum?: number;
       testCount: number;
       totalQuestions: number;
       isFree?: boolean;

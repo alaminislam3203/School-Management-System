@@ -196,7 +196,8 @@ export function getAllBdwp6ChapterTests(): ChapterTest[] {
         if (formattedTests.length > 0) {
           cachedClass6BdwpTests = formattedTests;
 
-          const dataDir = path.join(process.cwd(), 'data');
+          const cachePath = candidatePaths[0];
+          const dataDir = path.dirname(cachePath);
           if (!fs.existsSync(dataDir)) {
             fs.mkdirSync(dataDir, { recursive: true });
           }

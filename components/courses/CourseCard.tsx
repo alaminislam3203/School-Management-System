@@ -30,9 +30,7 @@ export default function CourseCard({ course, onEnroll }: CourseCardProps) {
         typeof window !== "undefined" ? window.location.pathname : "/courses";
       const payUrl = `/payment?scope=course&courseId=${encodeURIComponent(
         course.id
-      )}&packageName=${encodeURIComponent(course.title)}&amount=${
-        course.price || 0
-      }&returnUrl=${encodeURIComponent(currentReturn)}`;
+      )}&returnUrl=${encodeURIComponent(currentReturn)}`;
       router.push(payUrl);
     }
   };

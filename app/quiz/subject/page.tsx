@@ -748,9 +748,7 @@ function SubjectDetailsContent() {
   const handleStartExam = (exam: SubjectExamItem) => {
     const payUrl = `/payment?scope=single_subject&class=${exam.classGrade}&subject=${encodeURIComponent(
       exam.subject,
-    )}&packageName=${encodeURIComponent(
-      exam.title,
-    )}&amount=${exam.price || quizPrices.subjectPrice || 50}&returnUrl=${encodeURIComponent(
+    )}${exam.id ? `&examId=${encodeURIComponent(exam.id)}` : ""}&returnUrl=${encodeURIComponent(
       `/quiz/subject?class=${selectedClass}&subject=${encodeURIComponent(selectedSubject)}`,
     )}`;
 
@@ -885,11 +883,9 @@ function SubjectDetailsContent() {
     const isUnlocked = hasVipAll || isChapterFree || isSubjectUnlocked;
 
     if (!isUnlocked) {
-      const payUrl = `/payment?scope=single_subject&class=${selectedClass}&subject=${encodeURIComponent(
+      const payUrl = `/payment?scope=single_subject&mode=chapter&class=${selectedClass}&subject=${encodeURIComponent(
         selectedSubject,
-      )}&packageName=${encodeURIComponent(
-        `${toBengaliClass(selectedClass)} শ্রেণি — ${selectedSubject} (পেইড অধ্যায়সমূহ)`,
-      )}&amount=${quizPrices.chapterPrice || 30}&returnUrl=${encodeURIComponent(
+      )}&returnUrl=${encodeURIComponent(
         `/quiz/subject?class=${selectedClass}&subject=${encodeURIComponent(selectedSubject)}`,
       )}`;
 
@@ -2092,11 +2088,9 @@ function SubjectDetailsContent() {
                                 <button
                                   type="button"
                                   onClick={() => {
-                                    const payUrl = `/payment?scope=single_subject&class=${selectedClass}&subject=${encodeURIComponent(
+                                    const payUrl = `/payment?scope=single_subject&mode=chapter&class=${selectedClass}&subject=${encodeURIComponent(
                                       selectedSubject,
-                                    )}&packageName=${encodeURIComponent(
-                                      `${toBengaliClass(selectedClass)} শ্রেণি — ${selectedSubject} (পেইড অধ্যায়সমূহ)`,
-                                    )}&amount=${quizPrices.chapterPrice || 30}&returnUrl=${encodeURIComponent(
+                                    )}&returnUrl=${encodeURIComponent(
                                       `/quiz/subject?class=${selectedClass}&subject=${encodeURIComponent(selectedSubject)}`,
                                     )}`;
 

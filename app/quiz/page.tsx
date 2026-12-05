@@ -884,9 +884,7 @@ export default function QuizPage() {
 
   // Start or open Paid Test — Strictly Requires Login & Purchase Verification
   const handleOpenPaidClassTest = (classGrade: number) => {
-    const payUrl = `/payment?scope=single_class&class=${classGrade}&packageName=${encodeURIComponent(
-      `${toBengaliClass(classGrade)} শ্রেণির প্রিমিয়াম মডেল টেস্ট`,
-    )}&amount=${quizPrices.classPrices[classGrade] || 50}&returnUrl=/quiz`;
+    const payUrl = `/payment?scope=single_class&class=${classGrade}&returnUrl=/quiz`;
 
     if (!session?.user) {
       requireLoginForQuiz(
@@ -2344,9 +2342,9 @@ export default function QuizPage() {
                             type="button"
                             onClick={() => {
                               const targetCls = selectedClass || 6;
-                              const payUrl = `/payment?scope=${pkg.unlockScope}&packageName=${encodeURIComponent(
-                                pkg.title,
-                              )}&amount=${pkg.price}&class=${targetCls}&returnUrl=/quiz`;
+                              const payUrl = `/payment?scope=${pkg.unlockScope}&packageId=${encodeURIComponent(
+                                pkg.id,
+                              )}&class=${targetCls}&returnUrl=/quiz`;
                               router.push(payUrl);
                             }}
                             className="w-full py-3 rounded-2xl font-black text-xs text-center bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 transition cursor-pointer flex items-center justify-center gap-1.5"
@@ -2362,9 +2360,9 @@ export default function QuizPage() {
                           type="button"
                           onClick={() => {
                             const targetCls = selectedClass || 6;
-                            const payUrl = `/payment?scope=${pkg.unlockScope}&packageName=${encodeURIComponent(
-                              pkg.title,
-                            )}&amount=${pkg.price}&class=${targetCls}&returnUrl=/quiz`;
+                            const payUrl = `/payment?scope=${pkg.unlockScope}&packageId=${encodeURIComponent(
+                              pkg.id,
+                            )}&class=${targetCls}&returnUrl=/quiz`;
 
                             if (!session?.user) {
                               requireLoginForQuiz(

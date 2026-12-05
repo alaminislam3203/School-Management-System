@@ -1,18 +1,18 @@
-import React from 'react';
-import dynamic from 'next/dynamic';
-import HeroSection from '@/components/home/HeroSection';
-import DualAudienceStrip from '@/components/home/DualAudienceStrip';
-import AboutPreviewSection from '@/components/home/AboutPreviewSection';
-import ClassSelector from '@/components/home/ClassSelector';
-import ModelTestShowcaseSection from '@/components/home/ModelTestShowcaseSection';
-import TeacherPortalShowcase from '@/components/home/TeacherPortalShowcase';
-import SuccessStoriesSection from '@/components/home/SuccessStoriesSection';
-import WhyChooseUsSection from '@/components/home/WhyChooseUsSection';
-import FeaturesGrid from '@/components/home/FeaturesGrid';
+import React from "react";
+import dynamic from "next/dynamic";
+import HeroSection from "@/components/home/HeroSection";
+import DualAudienceStrip from "@/components/home/DualAudienceStrip";
+import AboutPreviewSection from "@/components/home/AboutPreviewSection";
+import ClassSelector from "@/components/home/ClassSelector";
+import ModelTestShowcaseSection from "@/components/home/ModelTestShowcaseSection";
+import TeacherPortalShowcase from "@/components/home/TeacherPortalShowcase";
+import SuccessStoriesSection from "@/components/home/SuccessStoriesSection";
+import WhyChooseUsSection from "@/components/home/WhyChooseUsSection";
+import FeaturesGrid from "@/components/home/FeaturesGrid";
 
 // Dynamically import client-only animated stats counter
 const StatsCounterSection = dynamic(
-  () => import('@/components/home/StatsCounterSection'),
+  () => import("@/components/home/StatsCounterSection"),
   {
     ssr: false,
     loading: () => (
@@ -25,40 +25,37 @@ const StatsCounterSection = dynamic(
         ))}
       </div>
     ),
-  }
+  },
 );
 
 // Deep below-the-fold sections client-hydrated to minimize initial mobile HTML size from 215KB to ~60KB
 const HomeCoursesSection = dynamic(
-  () => import('@/components/home/HomeCoursesSection'),
+  () => import("@/components/home/HomeCoursesSection"),
   {
     ssr: false,
     loading: () => <div className="min-h-[250px]" />,
-  }
+  },
 );
 
 const HomeGallerySection = dynamic(
-  () => import('@/components/home/HomeGallerySection'),
+  () => import("@/components/home/HomeGallerySection"),
   {
     ssr: false,
     loading: () => <div className="min-h-[200px]" />,
-  }
+  },
 );
 
-const FaqSection = dynamic(
-  () => import('@/components/home/FaqSection'),
-  {
-    ssr: false,
-    loading: () => <div className="min-h-[200px]" />,
-  }
-);
+const FaqSection = dynamic(() => import("@/components/home/FaqSection"), {
+  ssr: false,
+  loading: () => <div className="min-h-[200px]" />,
+});
 
 const BranchContactSection = dynamic(
-  () => import('@/components/home/BranchContactSection'),
+  () => import("@/components/home/BranchContactSection"),
   {
     ssr: false,
     loading: () => <div className="min-h-[200px]" />,
-  }
+  },
 );
 
 export default function HomePage() {
@@ -67,14 +64,14 @@ export default function HomePage() {
       {/* 1. Hero Dynamic Banners & Notice Board */}
       <HeroSection />
 
-      {/* 1.5. Dual Audience Entry (Coaching Students vs Teacher Portal) */}
-      <DualAudienceStrip />
-
       {/* 2. Institutional About Showcase */}
       <AboutPreviewSection />
 
       {/* 3. Live Impact Stats Counter (Dynamic Social Proof) */}
       <StatsCounterSection />
+
+      {/* 1.5. Dual Audience Entry (Coaching Students vs Teacher Portal) */}
+      <DualAudienceStrip />
 
       {/* 4. Class 4 to 12 Academic Section Selector */}
       <ClassSelector />

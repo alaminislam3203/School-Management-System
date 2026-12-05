@@ -34,9 +34,9 @@ import {
   FaLock,
 } from "react-icons/fa6";
 
-export type PaymentGatewayType = "BKASH" | "NAGAD" | "ROCKET" | "UPAY";
+type PaymentGatewayType = "BKASH" | "NAGAD" | "ROCKET" | "UPAY";
 
-export interface PaymentGatewayItem {
+interface PaymentGatewayItem {
   id: PaymentGatewayType;
   name: string;
   type: string;
@@ -49,7 +49,7 @@ export interface PaymentGatewayItem {
   instructions: string;
 }
 
-export const PAYMENT_GATEWAYS: PaymentGatewayItem[] = [
+const PAYMENT_GATEWAYS: PaymentGatewayItem[] = [
   {
     id: "BKASH",
     name: "bKash (বিকাশ)",
@@ -109,15 +109,20 @@ function PaymentContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  // URL Query Parameters
+  // URL Query Parameters (identifiers only — prices & titles are ALWAYS resolved server-side)
   const rawScope = searchParams.get("scope") || "single_class";
   const rawClass = parseInt(searchParams.get("class") || "7", 10);
   const rawSubject = searchParams.get("subject") || "";
-  const rawPackageName = searchParams.get("packageName") || "";
-  const rawAmount = parseInt(searchParams.get("amount") || "50", 10);
   const rawPlan = searchParams.get("plan") || "";
   const rawCourseId = searchParams.get("courseId") || "";
-  const returnUrl = searchParams.get("returnUrl") || "/quiz";
+  const rawPackageId = searchParams.get("packageId") || "";
+  const rawMode = searchParams.get("mode") || "";
+  const rawExamId = searchParams.get("examId") || "";
+  const rawReturnUrl = searchParams.get("returnUrl") || "/quiz";
+  const returnUrl =
+    rawReturnUrl.startsWith("/") && !rawReturnUrl.startsWith("//")
+      ? rawReturnUrl
+      : "/quiz";
 
   // Form & Selection States
   const [selectedGateway, setSelectedGateway] =
@@ -138,13 +143,11 @@ function PaymentContent() {
       ? rawScope
       : "single_class",
   );
-  const [packageName, setPackageName] = useState<string>(
-    rawPackageName ||
-      `${toBengaliClass(targetClass)} শ্রেণির মডেল টেস্ট প্যাকেজ`,
-  );
-  const [paymentAmount, setPaymentAmount] = useState<number>(
-    !isNaN(rawAmount) && rawAmount > 0 ? rawAmount : 50,
-  );
+  const [packageName, setPackageName] = useState<string>("লোড হচ্ছে...");
+  const [paymentAmount, setPaymentAmount] = useState<number>(0);
+  const [resolvedBadge, setResolvedBadge] = useState<string>("");
+  const [resolvingPayment, setResolvingPayment] = useState<boolean>(true);
+  const [resolveError, setResolveError] = useState<string>("");
 
   const [senderPhoneInput, setSenderPhoneInput] = useState<string>("");
   const [trxIdInput, setTrxIdInput] = useState<string>("");
@@ -182,6 +185,61 @@ function PaymentContent() {
       fetchUserPurchases();
     }
   }, [session?.user]);
+
+  // Authoritative Server-Side Price & Package Resolution (prevents URL tampering)
+  useEffect(() => {
+    let active = true;
+    const resolveFromServer = async () => {
+      setResolvingPayment(true);
+      setResolveError("");
+      try {
+        const params = new URLSearchParams();
+        params.set("scope", packageScope);
+        if (rawCourseId) params.set("courseId", rawCourseId);
+        if (rawPlan) params.set("plan", rawPlan);
+        if (rawPackageId) params.set("packageId", rawPackageId);
+        if (rawMode) params.set("mode", rawMode);
+        if (rawExamId) params.set("examId", rawExamId);
+        params.set("class", String(targetClass));
+        if (targetSubject) params.set("subject", targetSubject);
+
+        const res = await fetch(`/api/payment/resolve?${params.toString()}`, {
+          cache: "no-store",
+        });
+        const data = await res.json();
+        if (!active) return;
+
+        if (!res.ok || !data?.success || !data?.payment) {
+          setResolveError(data?.error || "অকার্যকর বা মেয়াদোত্তীর্ণ পেমেন্ট লিংক।");
+          return;
+        }
+
+        setPackageName(data.payment.packageName);
+        setPaymentAmount(Number(data.payment.amount) || 0);
+        setResolvedBadge(data.payment.badgeText || "");
+      } catch {
+        if (active) {
+          setResolveError("সার্ভার থেকে পেমেন্ট তথ্য যাচাই করা যায়নি।");
+        }
+      } finally {
+        if (active) setResolvingPayment(false);
+      }
+    };
+
+    resolveFromServer();
+    return () => {
+      active = false;
+    };
+  }, [
+    packageScope,
+    rawCourseId,
+    rawPlan,
+    rawPackageId,
+    rawMode,
+    rawExamId,
+    targetClass,
+    targetSubject,
+  ]);
 
   // Available subjects for selected class
   const availableSubjects = useMemo(() => {
@@ -262,12 +320,12 @@ function PaymentContent() {
           paymentMethod: activeGateway.id,
           senderPhone: phone,
           trxId: code,
-          amount: paymentAmount,
-          packageName:
-            packageName || `${toBengaliClass(targetClass)} শ্রেণির মডেল টেস্ট`,
           scope: packageScope,
           plan: rawPlan || undefined,
           courseId: rawCourseId || undefined,
+          packageId: rawPackageId || undefined,
+          mode: rawMode || undefined,
+          examId: rawExamId || undefined,
           targetClass: targetClass,
           targetSubject:
             packageScope === "single_subject" ? targetSubject : null,
@@ -310,14 +368,39 @@ function PaymentContent() {
     }
   };
 
-  if (status === "loading") {
+  if (status === "loading" || (resolvingPayment && !paymentAmount && !resolveError)) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
         <div className="text-center space-y-3">
           <FaClock className="w-8 h-8 text-[#C8102E] animate-spin mx-auto" />
           <p className="text-sm font-bold text-slate-700">
-            পেমেন্ট গেটওয়ে লোড হচ্ছে...
+            সার্ভার থেকে নিরাপদ পেমেন্ট তথ্য যাচাই হচ্ছে...
           </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (resolveError) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+        <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 border border-rose-200 shadow-lg text-center space-y-4">
+          <div className="w-12 h-12 rounded-2xl bg-rose-50 text-[#C8102E] flex items-center justify-center mx-auto">
+            <FaLock className="w-5 h-5" />
+          </div>
+          <h2 className="text-lg font-black text-[#0A1E3C]">
+            পেমেন্ট লিংক যাচাই করা যায়নি
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            {resolveError}
+          </p>
+          <Link
+            href={returnUrl}
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0A1E3C] hover:bg-[#0d6efd] text-white text-xs font-bold transition"
+          >
+            <FaArrowLeft className="w-3.5 h-3.5" />
+            <span>আগের পেজে ফিরে যান</span>
+          </Link>
         </div>
       </div>
     );
@@ -396,17 +479,18 @@ function PaymentContent() {
                 </div>
 
                 <span className="text-xs font-black text-[#C8102E] bg-red-50 px-2.5 py-1 rounded-lg border border-red-100">
-                  {packageScope === "teacher_subscription"
-                    ? rawPlan === "YEARLY"
-                      ? "বাৎসরিক প্রো (YEARLY)"
-                      : "মাসিক প্রো (MONTHLY)"
-                    : packageScope === "course"
-                      ? "অফিশিয়াল কোর্স ভর্তি"
-                      : packageScope === "all_classes"
-                        ? "সকল শ্রেণি (VIP)"
-                        : packageScope === "single_subject"
-                          ? `${toBengaliClass(targetClass)} শ্রেণি • ${targetSubject}`
-                          : `${toBengaliClass(targetClass)} শ্রেণি`}
+                  {resolvedBadge ||
+                    (packageScope === "teacher_subscription"
+                      ? rawPlan === "YEARLY"
+                        ? "বাৎসরিক প্রো (YEARLY)"
+                        : "মাসিক প্রো (MONTHLY)"
+                      : packageScope === "course"
+                        ? "অফিশিয়াল কোর্স ভর্তি"
+                        : packageScope === "all_classes"
+                          ? "সকল শ্রেণি (VIP)"
+                          : packageScope === "single_subject"
+                            ? `${toBengaliClass(targetClass)} শ্রেণি • ${targetSubject}`
+                            : `${toBengaliClass(targetClass)} শ্রেণি`)}
                 </span>
               </div>
 

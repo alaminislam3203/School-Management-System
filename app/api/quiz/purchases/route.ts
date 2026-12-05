@@ -8,6 +8,10 @@ import {
   paymentStatusUpdateTemplate,
   adminActivityAlertTemplate,
 } from '@/lib/templates/shikkhaEmailTemplates';
+import {
+  PaymentResolveError,
+  resolvePaymentTarget,
+} from '@/lib/paymentPricing';
 
 export const dynamic = 'force-dynamic';
 
@@ -155,13 +159,14 @@ export async function POST(req: Request) {
       paymentMethod,
       senderPhone,
       trxId,
-      amount,
-      packageName,
       scope,
       targetClass,
       targetSubject,
       plan,
       courseId,
+      packageId,
+      mode,
+      examId,
     } = body;
 
     if (!senderPhone || !trxId) {
@@ -222,85 +227,38 @@ export async function POST(req: Request) {
     const methodStr = String(paymentMethod || 'BKASH').toUpperCase();
     const isNagad = methodStr === 'NAGAD';
 
-    const isTeacherSubscription = scope === 'teacher_subscription';
-    const isCourseEnroll = scope === 'course';
+    // Always resolve authoritative amount, title, and metadata server-side (ignore client-tamperable amount/packageName)
+    let resolved;
+    try {
+      resolved = await resolvePaymentTarget({
+        scope,
+        courseId,
+        plan,
+        packageId,
+        mode,
+        examId,
+        classGrade: targetClass,
+        subject: targetSubject,
+      });
+    } catch (err: any) {
+      if (err instanceof PaymentResolveError) {
+        return NextResponse.json({ error: err.message }, { status: err.status });
+      }
+      throw err;
+    }
 
-    const isAllScope =
-      !isTeacherSubscription &&
-      !isCourseEnroll &&
-      (scope === 'all_classes' ||
-        String(packageName || '').toLowerCase().includes('vip'));
-
-    const safeScope = isTeacherSubscription
-      ? 'teacher_subscription'
-      : isCourseEnroll
-      ? 'course'
-      : isAllScope
-      ? 'all_classes'
-      : scope === 'single_subject'
-      ? 'single_subject'
-      : 'single_class';
-
-    const normalizedPlan = String(plan || '').toUpperCase() === 'YEARLY' ? 'YEARLY' : 'MONTHLY';
-    const safeCourseId =
-      String(courseId || 'general')
-        .replace(/[^a-zA-Z0-9_-]/g, '')
-        .slice(0, 40) || 'general';
-
-    const safeTargetClass =
-      isTeacherSubscription || isCourseEnroll || isAllScope
-        ? 0
-        : Number(targetClass) || 7;
-    const safeSubject =
-      safeScope === 'single_subject' && targetSubject
-        ? String(targetSubject).trim()
-        : null;
-    const safeAmount = parseFloat(
-      amount ||
-        (isTeacherSubscription
-          ? normalizedPlan === 'YEARLY'
-            ? '299'
-            : '49'
-          : isAllScope
-          ? '200'
-          : '150')
-    );
-
-    const materialId = isTeacherSubscription
-      ? `teacher_sub_${normalizedPlan.toLowerCase()}`
-      : isCourseEnroll
-      ? `course_${safeCourseId}`.slice(0, 60)
-      : isAllScope
-      ? 'quiz_pkg_all_classes_vip'
-      : `quiz_pkg_${safeScope}_${safeTargetClass}_${safeSubject ? encodeURIComponent(safeSubject) : 'all'}`.slice(0, 60);
-
-    const itemTitle = isTeacherSubscription
-      ? `[টিচার সাবস্ক্রিপশন] ${packageName || (normalizedPlan === 'YEARLY' ? 'YEARLY PLAN' : 'MONTHLY PLAN')}`
-      : isCourseEnroll
-      ? `[কোর্স ভর্তি] ${packageName || 'শিক্ষানোভা কোর্স'}`
-      : isAllScope
-      ? '[অনলাইন কুইজ] Full VIP Package'
-      : `[অনলাইন কুইজ] ${packageName || `${safeTargetClass}ম শ্রেণি মডেল টেস্ট`}`;
-
-    const itemDescription = isTeacherSubscription
-      ? `টিচার পোর্টাল ${normalizedPlan === 'YEARLY' ? 'বাৎসরিক প্রো (৳২৯৯)' : 'মাসিক (৳৪৯)'} সাবস্ক্রিপশন`
-      : isCourseEnroll
-      ? `${packageName || 'শিক্ষানোভা কোর্স'} — কোর্স এনরোলমেন্ট ও ভর্তি`
-      : isAllScope
-      ? 'Full VIP Package — সকল শ্রেণির সকল বিষয়ের কুইজ ও মডেল টেস্ট আনলক'
-      : `${packageName} — অনলাইন কুইজ ও মডেল টেস্ট প্যাকেজ`;
-
-    const itemSubject = isTeacherSubscription
-      ? 'টিচার সাবস্ক্রিপশন'
-      : isCourseEnroll
-      ? 'কোর্স ভর্তি'
-      : 'কুইজ ও মডেল টেস্ট';
-
-    const itemUrl = isTeacherSubscription
-      ? '/teacher/subscription'
-      : isCourseEnroll
-      ? '/courses'
-      : '/quiz';
+    const isTeacherSubscription = resolved.scope === 'teacher_subscription';
+    const isCourseEnroll = resolved.scope === 'course';
+    const isAllScope = resolved.scope === 'all_classes';
+    const safeScope = resolved.scope;
+    const safeTargetClass = resolved.targetClass;
+    const safeSubject = resolved.targetSubject;
+    const safeAmount = resolved.amount;
+    const materialId = resolved.materialId;
+    const itemTitle = resolved.itemTitle;
+    const itemDescription = resolved.description;
+    const itemSubject = resolved.itemSubject;
+    const itemUrl = resolved.itemUrl;
 
     // Upsert virtual material entry so admin purchases table can link and display title cleanly
     const material = await prisma.pdfMaterial.upsert({
@@ -324,9 +282,9 @@ export async function POST(req: Request) {
     });
 
     const noteStr = isTeacherSubscription
-      ? `TEACHER_SUBSCRIPTION | Plan: ${normalizedPlan} | UserId: ${studentId} | Method: ${methodStr}`
+      ? `TEACHER_SUBSCRIPTION | Plan: ${resolved.plan} | UserId: ${studentId} | Method: ${methodStr}`
       : isCourseEnroll
-      ? `COURSE_ENROLL | CourseId: ${safeCourseId} | Course: ${packageName || 'Course'} | Method: ${methodStr}`
+      ? `COURSE_ENROLL | CourseId: ${resolved.courseId} | Course: ${resolved.packageName} | Method: ${methodStr}`
       : `QUIZ_PACKAGE | Scope: ${safeScope} | Class: ${isAllScope ? 'ALL' : safeTargetClass} | Subject: ${safeSubject || 'ALL'} | Method: ${methodStr}`;
 
     const purchase = await prisma.pdfPurchase.create({

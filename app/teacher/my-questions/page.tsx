@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import React, {
+  useState,
+  useEffect,
+  useCallback,
+  useMemo,
+  useRef,
+} from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -25,7 +31,9 @@ import {
   FaLock,
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
-import QuestionStudio, { QuestionItem } from "@/components/teacher/QuestionStudio";
+import QuestionStudio, {
+  QuestionItem,
+} from "@/components/teacher/QuestionStudio";
 import SubjectIconBadge from "@/components/quiz/SubjectIconBadge";
 import { NCTB_CLASSES } from "@/lib/nctbSubjects";
 
@@ -75,7 +83,9 @@ export default function MyQuestionsPage() {
   const [loading, setLoading] = useState<boolean>(true);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [itemLimit, setItemLimit] = useState<number>(10);
-  const [selectedClassGradeFilter, setSelectedClassGradeFilter] = useState<number | null>(null);
+  const [selectedClassGradeFilter, setSelectedClassGradeFilter] = useState<
+    number | null
+  >(null);
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
   const [institutionName, setInstitutionName] = useState<string>("");
@@ -107,7 +117,7 @@ export default function MyQuestionsPage() {
         try {
           localStorage.setItem(
             "teacher_saved_papers_cache_v1",
-            JSON.stringify(data.papers)
+            JSON.stringify(data.papers),
           );
         } catch {}
         if (showToast) {
@@ -166,7 +176,9 @@ export default function MyQuestionsPage() {
 
   const handleDelete = async (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    if (!confirm("আপনি কি নিশ্চিত এই প্রশ্নপত্রটি স্থায়ীভাবে মুছে ফেলতে চান?")) {
+    if (
+      !confirm("আপনি কি নিশ্চিত এই প্রশ্নপত্রটি স্থায়ীভাবে মুছে ফেলতে চান?")
+    ) {
       return;
     }
     setActiveMenuId(null);
@@ -176,7 +188,7 @@ export default function MyQuestionsPage() {
     try {
       const res = await fetch(
         `/api/teacher/my-questions?id=${encodeURIComponent(id)}`,
-        { method: "DELETE" }
+        { method: "DELETE" },
       );
       const data = await res.json();
       if (res.ok && data.success) {
@@ -191,7 +203,10 @@ export default function MyQuestionsPage() {
     }
   };
 
-  const handleDuplicate = async (paper: QuestionRecord, e: React.MouseEvent) => {
+  const handleDuplicate = async (
+    paper: QuestionRecord,
+    e: React.MouseEvent,
+  ) => {
     e.stopPropagation();
     setActiveMenuId(null);
     const newId = `paper-${Date.now()}`;
@@ -244,7 +259,7 @@ export default function MyQuestionsPage() {
     try {
       localStorage.setItem(
         "teacher_smartboard_current_paper",
-        JSON.stringify(payload)
+        JSON.stringify(payload),
       );
     } catch {}
     toast.success(`${toBnNum(qs.length)}টি প্রশ্ন স্মার্টবোর্ডে পাঠানো হয়েছে!`);
@@ -347,17 +362,17 @@ export default function MyQuestionsPage() {
         selectedClassGradeFilter === null
           ? true
           : selectedClassGradeFilter === 10
-          ? p.classGrade === 9 || p.classGrade === 10
-          : selectedClassGradeFilter === 12
-          ? p.classGrade === 11 || p.classGrade === 12
-          : p.classGrade === selectedClassGradeFilter;
+            ? p.classGrade === 9 || p.classGrade === 10
+            : selectedClassGradeFilter === 12
+              ? p.classGrade === 11 || p.classGrade === 12
+              : p.classGrade === selectedClassGradeFilter;
 
       return matchesSearch && matchesClass;
     });
   }, [papers, searchQuery, selectedClassGradeFilter]);
 
   const activeClassObj = NCTB_CLASSES.find(
-    (c) => c.grade === selectedClassGradeFilter
+    (c) => c.grade === selectedClassGradeFilter,
   );
 
   // If viewing a saved paper in Studio mode
@@ -376,13 +391,14 @@ export default function MyQuestionsPage() {
         }
         initialShowSheet={viewMode === "sheet"}
         initialQuestions={
-          Array.isArray(viewingPaper.questions) && viewingPaper.questions.length > 0
+          Array.isArray(viewingPaper.questions) &&
+          viewingPaper.questions.length > 0
             ? viewingPaper.questions
             : undefined
         }
         onPaperSaved={(updatedPaper) => {
           setPapers((curr) =>
-            curr.map((p) => (p.id === updatedPaper.id ? updatedPaper : p))
+            curr.map((p) => (p.id === updatedPaper.id ? updatedPaper : p)),
           );
           setViewingPaper(updatedPaper);
         }}
@@ -588,7 +604,10 @@ export default function MyQuestionsPage() {
                       <td className="py-3.5 px-4 text-center">
                         <div className="inline-flex items-center justify-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold whitespace-nowrap">
                           <span>
-                            {toBnNum(q.questions?.length || q.questionCount || 0)}টি প্রশ্ন
+                            {toBnNum(
+                              q.questions?.length || q.questionCount || 0,
+                            )}
+                            টি প্রশ্ন
                           </span>
                           {q.isPrivate && (
                             <FaLock
@@ -628,7 +647,9 @@ export default function MyQuestionsPage() {
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
-                              setActiveMenuId(activeMenuId === q.id ? null : q.id);
+                              setActiveMenuId(
+                                activeMenuId === q.id ? null : q.id,
+                              );
                             }}
                             className="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
                             title="আরও অপশন"
@@ -676,7 +697,7 @@ export default function MyQuestionsPage() {
                                 <button
                                   type="button"
                                   onClick={() => handleOpenInSmartboard(q)}
-                                  className="w-full text-left px-3 py-2.5 bg-[#16a34a] hover:bg-[#15803d] text-white rounded-lg flex items-center gap-2.5 font-semibold transition-colors shadow-xs my-1 cursor-pointer"
+                                  className="w-full text-left px-3 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg flex items-center gap-2.5 font-semibold transition-colors shadow-xs my-1 cursor-pointer"
                                 >
                                   <FaTv className="w-3.5 h-3.5 text-white" />
                                   <span>স্মার্টবোর্ডে চালু করুন</span>
@@ -689,10 +710,10 @@ export default function MyQuestionsPage() {
                                     setActiveMenuId(null);
                                     router.push(
                                       `/teacher/exams?create=true&title=${encodeURIComponent(
-                                        q.title
+                                        q.title,
                                       )}&class=${encodeURIComponent(
-                                        q.className
-                                      )}&subject=${encodeURIComponent(q.subject)}`
+                                        q.className,
+                                      )}&subject=${encodeURIComponent(q.subject)}`,
                                     );
                                   }}
                                   className="w-full text-left px-3 py-2 hover:bg-slate-50 rounded-lg flex items-center gap-2.5 font-medium transition-colors text-slate-700 cursor-pointer"
@@ -807,7 +828,8 @@ export default function MyQuestionsPage() {
               শ্রেণি অনুযায়ী প্রশ্ন
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              শ্রেণি নির্বাচন করে আপনার সংরক্ষিত প্রশ্নপত্রগুলো ফিল্টার করে দেখুন।
+              শ্রেণি নির্বাচন করে আপনার সংরক্ষিত প্রশ্নপত্রগুলো ফিল্টার করে
+              দেখুন।
             </p>
           </div>
 
@@ -873,7 +895,9 @@ export default function MyQuestionsPage() {
                     <span>
                       {isFilterActive ? "ফিল্টার সক্রিয় ✓" : "প্রশ্ন দেখুন"}
                     </span>
-                    {!isFilterActive && <span className="text-[10px]">&gt;</span>}
+                    {!isFilterActive && (
+                      <span className="text-[10px]">&gt;</span>
+                    )}
                   </p>
                 </div>
               </div>
@@ -914,7 +938,8 @@ export default function MyQuestionsPage() {
                   {omrTokenModal.questionTitle}
                 </h4>
                 <p className="text-xs text-slate-500 font-bangla mt-0.5">
-                  {omrTokenModal.className} • {omrTokenModal.subject} ({toBnNum(omrTokenModal.totalQuestions)}টি প্রশ্ন)
+                  {omrTokenModal.className} • {omrTokenModal.subject} (
+                  {toBnNum(omrTokenModal.totalQuestions)}টি প্রশ্ন)
                 </p>
               </div>
 
@@ -933,7 +958,8 @@ export default function MyQuestionsPage() {
               </div>
 
               <p className="text-xs text-slate-500 font-bangla leading-relaxed">
-                এই প্রশ্নপত্রের সঠিক উত্তরগুলো স্বয়ংক্রিয়ভাবে OMR টোকেনে সেট করা হয়েছে। প্রয়োজনে সেট কোড অনুযায়ী উত্তর এডিট ও খাতা মূল্যায়ন করুন।
+                এই প্রশ্নপত্রের সঠিক উত্তরগুলো স্বয়ংক্রিয়ভাবে OMR টোকেনে সেট করা
+                হয়েছে। প্রয়োজনে সেট কোড অনুযায়ী উত্তর এডিট ও খাতা মূল্যায়ন করুন।
               </p>
 
               {/* Action Buttons */}
@@ -963,7 +989,7 @@ export default function MyQuestionsPage() {
 
                 <Link
                   href={`/teacher/omr/tokens?manage=${encodeURIComponent(
-                    omrTokenModal.token
+                    omrTokenModal.token,
                   )}`}
                   className="w-full sm:flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold font-bangla flex items-center justify-center gap-1.5 shadow-xs transition-colors"
                 >

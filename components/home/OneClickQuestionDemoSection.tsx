@@ -169,7 +169,7 @@ export default function OneClickQuestionDemoSection() {
         <div className="pt-1">
           <Link
             href="/teacher/new-question"
-            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#16a34a] hover:bg-[#15803d] text-white font-bold text-xs shadow-xs transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition cursor-pointer"
           >
             <span>Live Demo</span>
             <FaChevronRight className="w-2.5 h-2.5" />
@@ -253,7 +253,7 @@ export default function OneClickQuestionDemoSection() {
               <button
                 type="button"
                 onClick={handleSubmitPaper}
-                className="px-7 py-2.5 rounded-lg bg-[#16a34a] hover:bg-[#15803d] text-white font-bold text-xs sm:text-sm shadow-xs transition active:scale-98 cursor-pointer"
+                className="px-7 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-xs transition active:scale-98 cursor-pointer"
               >
                 সাবমিট করুন ({toBnNumber(selectedIds.length)}টি প্রশ্ন)
               </button>

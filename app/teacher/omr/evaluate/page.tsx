@@ -391,7 +391,7 @@ export default function OmrEvaluatePage() {
           <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
             <button
               onClick={() => fileInputRef.current?.click()}
-              className="px-5 py-2.5 rounded-lg bg-[#16a34a] hover:bg-[#15803d] text-white text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-xs transition-colors"
+              className="px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-xs transition-colors"
             >
               <FaFolderOpen className="w-4 h-4" />
               <span>Browse Files</span>

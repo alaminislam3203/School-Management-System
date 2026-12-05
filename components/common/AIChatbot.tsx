@@ -56,9 +56,7 @@ const DEFAULT_SUGGESTIONS = [
 ];
 
 function formatTextClean(text = "") {
-  const parts = String(text).split(
-    /(\*\*[^*]+\*\*|https?:\/\/[^\s]+)/g,
-  );
+  const parts = String(text).split(/(\*\*[^*]+\*\*|https?:\/\/[^\s]+)/g);
 
   return parts.map((part, i) => {
     if (!part) return null;
@@ -483,7 +481,7 @@ export default function AIChatbot() {
     const intlObj = Intl as unknown as {
       Segmenter?: new (
         locale: string,
-        opts: { granularity: "grapheme" }
+        opts: { granularity: "grapheme" },
       ) => { segment: (s: string) => Iterable<{ segment: string }> };
     };
     if (typeof Intl !== "undefined" && intlObj.Segmenter) {
@@ -643,7 +641,7 @@ export default function AIChatbot() {
                 className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition"
               >
                 <X size={18} className="sm:hidden" />
-                <Minimize2 size={16} className="hidden sm:block" />
+                <X size={16} className="hidden sm:block" />
               </button>
             </div>
           </div>
@@ -825,11 +823,7 @@ export default function AIChatbot() {
         }}
         className={`group relative items-center justify-center rounded-tl-[28px] rounded-tr-[28px] rounded-bl-[28px] rounded-br-[10px] bg-gradient-to-br from-[#051e36] via-[#0F2C59] to-[#C8102E] text-white shadow-[0_12px_30px_-4px_rgba(200,16,46,0.42)] hover:shadow-[0_16px_38px_-4px_rgba(5,30,54,0.55)] hover:-translate-y-0.5 transition-all duration-300 ease-out border border-white/15 h-[54px] ${
           isOpen ? "hidden sm:inline-flex" : "inline-flex"
-        } ${
-          isScrolled
-            ? "w-[54px] p-0"
-            : "w-[54px] sm:w-auto p-0 sm:px-4"
-        }`}
+        } ${isScrolled ? "w-[54px] p-0" : "w-[54px] sm:w-auto p-0 sm:px-4"}`}
         aria-label="Open Shikkha Nova Live Chat & AI"
       >
         <div className="relative flex items-center justify-center w-[54px] h-[54px] sm:w-9 sm:h-9 shrink-0">
@@ -847,8 +841,22 @@ export default function AIChatbot() {
                 d="M16 4.5C9.65 4.5 4.5 9.15 4.5 14.9C4.5 17.6 5.65 20.05 7.55 21.88C7.2 23.45 6.3 25.1 5.65 25.9C5.38 26.24 5.68 26.74 6.12 26.64C7.95 26.22 10.22 25.4 11.78 24.48C13.1 24.98 14.52 25.25 16 25.25C22.35 25.25 27.5 20.6 27.5 14.9C27.5 9.15 22.35 4.5 16 4.5Z"
                 fill="#FFFFFF"
               />
-              <rect x="10.8" y="11.9" width="10.4" height="2.3" rx="1.15" fill="#0F2C59" />
-              <rect x="10.8" y="16.1" width="10.4" height="2.3" rx="1.15" fill="#C8102E" />
+              <rect
+                x="10.8"
+                y="11.9"
+                width="10.4"
+                height="2.3"
+                rx="1.15"
+                fill="#0F2C59"
+              />
+              <rect
+                x="10.8"
+                y="16.1"
+                width="10.4"
+                height="2.3"
+                rx="1.15"
+                fill="#C8102E"
+              />
             </svg>
           )}
           <span className="absolute top-2.5 right-2.5 sm:top-0.5 sm:right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#051e36] animate-pulse" />

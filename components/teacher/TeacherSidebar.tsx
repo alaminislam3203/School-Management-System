@@ -24,9 +24,8 @@ import {
   FaEnvelopeOpenText,
   FaBars,
   FaXmark,
-  FaGraduationCap,
-  FaArrowRightFromBracket,
 } from "react-icons/fa6";
+import { FiExternalLink, FiLogOut, FiLogIn } from "react-icons/fi";
 import { signOut, useSession } from "next-auth/react";
 
 interface TeacherSidebarProps {
@@ -307,40 +306,48 @@ export default function TeacherSidebar({
         ))}
       </div>
 
-      {/* Footer / Switch View - Animated Scroll Reveal */}
+      {/* Footer / Switch View - 2 Column Layout & Animated Scroll Reveal */}
       <div
         className={`bg-[#04172a] overflow-hidden transition-all duration-300 ease-out shrink-0 ${
           showBottomBar
-            ? "max-h-[140px] opacity-100 translate-y-0 p-3 border-t border-[#0b2b4c] space-y-2"
+            ? "max-h-[100px] opacity-100 translate-y-0 p-2.5 border-t border-[#0b2b4c]"
             : "max-h-0 opacity-0 translate-y-3 p-0 border-t-0 pointer-events-none"
         }`}
         aria-hidden={!showBottomBar}
       >
-        <Link
-          href="/"
-          className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-white/10 hover:bg-white/15 text-xs text-slate-200 font-bold transition-colors"
-        >
-          <FaGraduationCap className="w-3.5 h-3.5 text-sky-400" />
-          <span>শিক্ষার্থী সাইটে ফিরে যান</span>
-        </Link>
-        {status === "authenticated" ? (
-          <button
-            onClick={() => signOut({ callbackUrl: "/login" })}
-            className="w-full flex items-center justify-center gap-2 py-1.5 px-3 rounded-lg hover:bg-red-500/20 text-[11px] text-slate-400 hover:text-red-300 font-semibold transition-colors cursor-pointer"
-          >
-            <FaArrowRightFromBracket className="w-3 h-3" />
-            <span>লগআউট</span>
-          </button>
-        ) : (
+        <div className="grid grid-cols-2 gap-1.5">
           <Link
-            href={`/login?callbackUrl=${encodeURIComponent(pathname || "/teacher")}`}
-            onClick={() => setMobileOpen(false)}
-            className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs text-white font-bold transition-colors"
+            href="/"
+            target="_blank"
+            title="ওয়েবসাইটে যান"
+            className="inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/20 text-white border border-[#1e4e7c] font-semibold py-2 px-2 rounded-lg text-[11px] transition"
           >
-            <FaArrowRightFromBracket className="w-3 h-3" />
-            <span>লগইন করুন</span>
+            <FiExternalLink className="w-3.5 h-3.5 shrink-0" />
+            <span>ওয়েবসাইট</span>
           </Link>
-        )}
+
+          {status === "authenticated" ? (
+            <button
+              type="button"
+              onClick={() => signOut({ callbackUrl: "/login" })}
+              title="লগআউট"
+              className="inline-flex items-center justify-center gap-1.5 bg-[#dc2626] hover:bg-[#b91c1c] text-white font-semibold py-2 px-2 rounded-lg text-[11px] transition cursor-pointer shadow-xs"
+            >
+              <FiLogOut className="w-3.5 h-3.5 shrink-0" />
+              <span>লগআউট</span>
+            </button>
+          ) : (
+            <Link
+              href={`/login?callbackUrl=${encodeURIComponent(pathname || "/teacher")}`}
+              onClick={() => setMobileOpen(false)}
+              title="লগইন করুন"
+              className="inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 px-2 rounded-lg text-[11px] transition shadow-xs"
+            >
+              <FiLogIn className="w-3.5 h-3.5 shrink-0" />
+              <span>লগইন</span>
+            </Link>
+          )}
+        </div>
       </div>
     </div>
   );

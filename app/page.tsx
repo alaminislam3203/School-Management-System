@@ -6,6 +6,7 @@ import AboutPreviewSection from "@/components/home/AboutPreviewSection";
 import ClassSelector from "@/components/home/ClassSelector";
 import ModelTestShowcaseSection from "@/components/home/ModelTestShowcaseSection";
 import TeacherPortalShowcase from "@/components/home/TeacherPortalShowcase";
+import OneClickQuestionDemoSection from "@/components/home/OneClickQuestionDemoSection";
 import SuccessStoriesSection from "@/components/home/SuccessStoriesSection";
 import WhyChooseUsSection from "@/components/home/WhyChooseUsSection";
 import FeaturesGrid from "@/components/home/FeaturesGrid";
@@ -84,6 +85,9 @@ export default function HomePage() {
 
       {/* 5.8. Dedicated Teacher & Institution Smart Portal Showcase */}
       <TeacherPortalShowcase />
+
+      {/* 5.9. Interactive 1-Click Question Builder Live Demo */}
+      <OneClickQuestionDemoSection />
 
       {/* 6. Success Stories & Achievers Showcase */}
       <SuccessStoriesSection />

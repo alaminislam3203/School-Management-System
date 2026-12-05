@@ -55,6 +55,7 @@ export const ADMIN_TAB_META: Record<AdminTab, RouteMeta> = {
   sms: { title: "Bulk SMS Center", category: "Communication" },
   visitors: { title: "Visitors & IP Track", category: "Security" },
   liveChat: { title: "Live Chat & AI", category: "Support" },
+  inquiries: { title: "Contact Inquiries", category: "Support" },
   settings: { title: "Admin Settings", category: "System" },
 };
 
@@ -169,6 +170,7 @@ export default function AdminTopNav({
           m: "sms",
           v: "visitors",
           l: "liveChat",
+          i: "inquiries",
           u: "users",
           t: "teachers",
           c: "settings",

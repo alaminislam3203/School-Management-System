@@ -28,6 +28,7 @@ import {
   FaComments,
   FaUsersGear,
   FaBuildingColumns,
+  FaInbox,
 } from "react-icons/fa6";
 import { TbCashBanknote } from "react-icons/tb";
 
@@ -51,6 +52,7 @@ export type AdminTab =
   | "sms"
   | "visitors"
   | "liveChat"
+  | "inquiries"
   | "settings";
 
 export interface AdminProfileInfo {
@@ -67,6 +69,7 @@ interface AdminSidebarProps {
   feePendingCount?: number;
   pdfCount?: number;
   chatAlertCount?: number;
+  inquiriesCount?: number;
   onlineVisitorsCount?: number;
   isOpen: boolean;
   onClose: () => void;
@@ -92,6 +95,7 @@ export default function AdminSidebar({
   feePendingCount,
   pdfCount,
   chatAlertCount,
+  inquiriesCount,
   onlineVisitorsCount,
   isOpen,
   onClose,
@@ -231,6 +235,14 @@ export default function AdminSidebar({
       icon: FaComments,
       badge: chatAlertCount && chatAlertCount > 0 ? chatAlertCount : "AI",
       isAlertBadge: chatAlertCount !== undefined && chatAlertCount > 0,
+    },
+    {
+      id: "inquiries",
+      label: "ইনকোয়ারি ও যোগাযোগ",
+      shortLabel: "ইনকোয়ারি",
+      icon: FaInbox,
+      badge: inquiriesCount && inquiriesCount > 0 ? inquiriesCount : undefined,
+      isAlertBadge: inquiriesCount !== undefined && inquiriesCount > 0,
     },
     {
       id: "subjects",

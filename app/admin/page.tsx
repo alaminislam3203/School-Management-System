@@ -28,6 +28,7 @@ import AdminSmsManager from "@/components/admin/AdminSmsManager";
 import AdminCoachingFeesManager from "@/components/admin/AdminCoachingFeesManager";
 import AdminVisitorsManager from "@/components/admin/AdminVisitorsManager";
 import AdminLiveChatManager from "@/components/admin/AdminLiveChatManager";
+import AdminInquiriesManager from "@/components/admin/AdminInquiriesManager";
 import AdminUsersManager from "@/components/admin/AdminUsersManager";
 import AdminTeachersManager from "@/components/admin/AdminTeachersManager";
 import TwoFactorSettingsCard from "@/components/common/TwoFactorSettingsCard";
@@ -115,6 +116,7 @@ export default function AdminPage() {
   const [pdfCount, setPdfCount] = useState<number>(0);
   const [feePendingCount, setFeePendingCount] = useState<number>(0);
   const [chatAlertCount, setChatAlertCount] = useState<number>(0);
+  const [inquiriesNewCount, setInquiriesNewCount] = useState<number>(0);
   const [onlineVisitorsCount, setOnlineVisitorsCount] = useState<number>(0);
   const [focusedChatSessionId, setFocusedChatSessionId] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
@@ -222,21 +224,24 @@ export default function AdminPage() {
   const prevPendingFeesRef = useRef<number | null>(null);
   const prevChatUnreadRef = useRef<number | null>(null);
   const prevChatHumanRef = useRef<number | null>(null);
+  const prevInquiriesRef = useRef<number | null>(null);
 
-  // Poll for live incoming purchases, fees, visitors & live chat alerts every 15 seconds
+  // Poll for live incoming purchases, fees, visitors, inquiries & live chat alerts every 15 seconds
   useEffect(() => {
     const checkLiveTelemetry = async () => {
       try {
-        const [pRes, fRes, cRes, vRes] = await Promise.all([
+        const [pRes, fRes, cRes, vRes, iRes] = await Promise.all([
           fetch("/api/admin/purchases", { cache: "no-store" }),
           fetch("/api/coaching-fees?limit=1", { cache: "no-store" }),
           fetch("/api/admin/chat", { cache: "no-store" }),
           fetch("/api/admin/visitors?filter=online", { cache: "no-store" }),
+          fetch("/api/admin/inquiries", { cache: "no-store" }),
         ]);
         const pData = await pRes.json().catch(() => ({}));
         const fData = await fRes.json().catch(() => ({}));
         const cData = await cRes.json().catch(() => ({}));
         const vData = await vRes.json().catch(() => ({}));
+        const iData = await iRes.json().catch(() => ({}));
 
         const curPendingPurchases = Array.isArray(pData?.purchases)
           ? pData.purchases.filter((p: any) => p.status === "PENDING").length
@@ -246,6 +251,7 @@ export default function AdminPage() {
         const curChatUnread = typeof cData?.totalUnread === "number" ? cData.totalUnread : 0;
         const curChatHuman = typeof cData?.needsHumanCount === "number" ? cData.needsHumanCount : 0;
         const curOnlineVisitors = typeof vData?.stats?.onlineNow === "number" ? vData.stats.onlineNow : 0;
+        const curInquiriesNew = typeof iData?.newCount === "number" ? iData.newCount : 0;
 
         if (prevPendingPurchasesRef.current !== null && curPendingPurchases > prevPendingPurchasesRef.current) {
           if (soundEnabled) playNotificationChime(true);
@@ -267,14 +273,22 @@ export default function AdminPage() {
           });
         } else if (prevChatUnreadRef.current !== null && curChatUnread > prevChatUnreadRef.current) {
           if (soundEnabled) playAdminAlertSound();
+        } else if (prevInquiriesRef.current !== null && curInquiriesNew > prevInquiriesRef.current) {
+          if (soundEnabled) playNotificationChime(false);
+          setMsg({
+            text: `নতুন ইনকোয়ারি বার্তা জমা পড়েছে (${curInquiriesNew - prevInquiriesRef.current}টি)!`,
+            type: "success",
+          });
         }
 
         prevPendingPurchasesRef.current = curPendingPurchases;
         prevPendingFeesRef.current = curPendingFees;
         prevChatUnreadRef.current = curChatUnread;
         prevChatHumanRef.current = curChatHuman;
+        prevInquiriesRef.current = curInquiriesNew;
 
         setChatAlertCount(curChatUnread + curChatHuman);
+        setInquiriesNewCount(curInquiriesNew);
         setOnlineVisitorsCount(curOnlineVisitors);
         if (Array.isArray(pData?.purchases)) setPurchases(pData.purchases);
         if (typeof fData?.stats?.pendingCount === "number") setFeePendingCount(fData.stats.pendingCount);
@@ -672,6 +686,7 @@ export default function AdminPage() {
         feePendingCount={feePendingCount}
         pdfCount={pdfCount}
         chatAlertCount={chatAlertCount}
+        inquiriesCount={inquiriesNewCount}
         onlineVisitorsCount={onlineVisitorsCount}
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
@@ -746,6 +761,7 @@ export default function AdminPage() {
                   {activeTab === "sms" && "এসএমএস সেন্টার"}
                   {activeTab === "visitors" && "Visitors & IP Track"}
                   {activeTab === "liveChat" && "Live Chat & AI"}
+                  {activeTab === "inquiries" && "ইনকোয়ারি ইনবক্স"}
                   {activeTab === "settings" && "সিস্টেম সেটিংস"}
                 </span>
               </div>
@@ -769,6 +785,7 @@ export default function AdminPage() {
                 {activeTab === "sms" && "বাল্ক এসএমএস সেন্টার (BulkSMSBD)"}
                 {activeTab === "visitors" && "রিয়েল-টাইম ভিজিটর ও IP ফায়ারওয়াল"}
                 {activeTab === "liveChat" && "লাইভ চ্যাট ও Nova AI সাপোর্ট"}
+                {activeTab === "inquiries" && "যোগাযোগ ও ইনকোয়ারি বার্তা ইনবক্স"}
                 {activeTab === "settings" && "প্রোফাইল ও একাডেমি সেটিংস"}
               </h1>
               <p className="text-xs sm:text-sm text-slate-500">
@@ -791,6 +808,7 @@ export default function AdminPage() {
                 {activeTab === "sms" && "অভিভাবকদের কাছে ফি রিমাইন্ডার ও ফলাফল এসএমএস পাঠান।"}
                 {activeTab === "visitors" && "ভিজিটরদের IP, দেশ, ডিভাইস, পেজ ভ্রমণ দেখুন এবং ক্ষতিকর IP ব্লক করুন।"}
                 {activeTab === "liveChat" && "শিক্ষার্থী ও অভিভাবকদের সাথে রিয়েল-টাইম লাইভ চ্যাট ও AI Brain পরিচালনা করুন।"}
+                {activeTab === "inquiries" && "হোমপেজ ও Contact Us থেকে আসা সকল শিক্ষার্থী ও শিক্ষক ইনকোয়ারি দেখুন এবং উত্তর দিন।"}
                 {activeTab === "settings" && "অ্যাডমিন পাসওয়ার্ড, প্রোফাইল ছবি ও হেল্পলাইন নাম্বার পরিবর্তন করুন।"}
               </p>
             </div>
@@ -964,6 +982,11 @@ export default function AdminPage() {
         {/* TAB 4.96: Live Chat & AI Console */}
         {activeTab === "liveChat" && (
           <AdminLiveChatManager initialSessionId={focusedChatSessionId} />
+        )}
+
+        {/* TAB 4.97: Contact & Inquiry Messages Inbox */}
+        {activeTab === "inquiries" && (
+          <AdminInquiriesManager onCountChange={setInquiriesNewCount} />
         )}
 
         {/* TAB 5: Admin Profile Photo & Center Settings */}

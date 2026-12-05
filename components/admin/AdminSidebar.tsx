@@ -324,7 +324,7 @@ export default function AdminSidebar({
                 <span className="text-[13.5px] font-black text-white tracking-tight leading-tight truncate">
                   শিক্ষা নোভা
                 </span>
-                <span className="text-[9.5px] font-bold text-emerald-400 tracking-wider uppercase leading-none mt-0.5">
+                <span className="text-[9.5px] font-bold text-yellow-400 tracking-wider uppercase leading-none mt-0.5">
                   অ্যাডমিন প্যানেল
                 </span>
               </div>
@@ -363,7 +363,9 @@ export default function AdminSidebar({
           className="admin-sidebar-nav"
           onScroll={(e) => {
             const st = e.currentTarget.scrollTop;
-            setShowBottomBar((prev) => (st > 30 ? true : st < 10 ? false : prev));
+            setShowBottomBar((prev) =>
+              st > 30 ? true : st < 10 ? false : prev,
+            );
           }}
         >
           {!isCollapsed && (
@@ -482,7 +484,7 @@ export default function AdminSidebar({
             {!isCollapsed && (
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-yellow-400 animate-pulse shrink-0" />
                   <p className="text-[11px] font-bold text-white truncate leading-tight">
                     {displayName}
                   </p>

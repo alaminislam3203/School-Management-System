@@ -731,7 +731,7 @@ export default function OmrTokensPage() {
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-lg bg-[#22c55e] hover:bg-[#16a34a] text-white font-bold text-sm tracking-wide transition-colors shadow-2xs"
+                  className="w-full py-3 rounded-lg bg-[#22c55e] hover:bg-[#facc15] text-white font-bold text-sm tracking-wide transition-colors shadow-2xs"
                 >
                   Generate Token
                 </button>
@@ -1113,7 +1113,7 @@ export default function OmrTokensPage() {
                         >
                           <span>সেট {set}</span>
                           {isSetFilled && (
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-yellow-400" />
                           )}
                         </button>
                       );

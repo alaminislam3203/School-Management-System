@@ -836,7 +836,7 @@ export default function NewQuestionPage() {
                       ),
                     )
                   }
-                  className="text-emerald-700 hover:underline font-bold cursor-pointer"
+                  className="text-yellow-700 hover:underline font-bold cursor-pointer"
                 >
                   সব সিলেক্ট
                 </button>
@@ -887,7 +887,7 @@ export default function NewQuestionPage() {
                         onClick={() => setSelectedGroupFilter(grp)}
                         className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all cursor-pointer ${
                           active
-                            ? "bg-emerald-600 text-white border-emerald-600 shadow-2xs"
+                            ? "bg-yellow-600 text-white border-yellow-600 shadow-2xs"
                             : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
                         }`}
                       >

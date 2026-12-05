@@ -3156,7 +3156,7 @@ export default function QuestionStudio({
                   {/* Alert Banner: পৃষ্ঠা নম্বর চালু আছে & বন্ধ করুন */}
                   <div className="bg-[#ecfdf5] border border-[#a7f3d0] rounded-lg p-3 flex items-center justify-between">
                     <div>
-                      <div className="text-[#047857] font-semibold text-xs sm:text-sm">
+                      <div className="text-[#facc15] font-semibold text-xs sm:text-sm">
                         পৃষ্ঠা নম্বর চালু আছে
                       </div>
                       <div className="text-[#059669] text-[11px] mt-0.5">

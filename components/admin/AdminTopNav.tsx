@@ -739,7 +739,7 @@ export default function AdminTopNav({
                   width: 8,
                   height: 8,
                   borderRadius: "50%",
-                  background: "#10b981",
+                  background: "#facc15",
                   border: "1.5px solid #ffffff",
                 }}
               />

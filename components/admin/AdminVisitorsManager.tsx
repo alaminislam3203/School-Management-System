@@ -101,7 +101,10 @@ function formatDuration(sec = 0): string {
 
 function timeAgo(iso?: string): string {
   if (!iso) return "-";
-  const diff = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+  const diff = Math.max(
+    0,
+    Math.floor((Date.now() - new Date(iso).getTime()) / 1000),
+  );
   if (diff < 60) return `${diff}s আগে`;
   if (diff < 3600) return `${Math.floor(diff / 60)}m আগে`;
   if (diff < 86400) return `${Math.floor(diff / 3600)}h আগে`;
@@ -139,7 +142,7 @@ export default function AdminVisitorsManager({
   >("all");
 
   const [selectedVisitor, setSelectedVisitor] = useState<VisitorItem | null>(
-    null
+    null,
   );
   const [blockModal, setBlockModal] = useState<{
     ip: string;
@@ -154,7 +157,7 @@ export default function AdminVisitorsManager({
   const [manualReason, setManualReason] = useState("");
 
   const [proactiveTarget, setProactiveTarget] = useState<VisitorItem | null>(
-    null
+    null,
   );
   const [proactiveText, setProactiveText] = useState("");
   const [sendingProactive, setSendingProactive] = useState(false);
@@ -169,9 +172,9 @@ export default function AdminVisitorsManager({
           : "all";
       const res = await fetch(
         `/api/admin/visitors?filter=${apiFilter}&search=${encodeURIComponent(
-          search
+          search,
         )}`,
-        { cache: "no-store" }
+        { cache: "no-store" },
       );
       if (!res.ok) return;
       const data = await res.json();
@@ -287,8 +290,10 @@ export default function AdminVisitorsManager({
   };
 
   const DeviceIcon = ({ device }: { device?: string | null }) => {
-    if (device === "Mobile") return <Smartphone size={14} className="text-blue-600" />;
-    if (device === "Tablet") return <Tablet size={14} className="text-purple-600" />;
+    if (device === "Mobile")
+      return <Smartphone size={14} className="text-blue-600" />;
+    if (device === "Tablet")
+      return <Tablet size={14} className="text-purple-600" />;
     return <Monitor size={14} className="text-slate-600" />;
   };
 
@@ -310,7 +315,8 @@ export default function AdminVisitorsManager({
             Visitors & IP Track এবং সিকিউরিটি ফায়ারওয়াল
           </h2>
           <p className="text-xs sm:text-sm text-slate-500">
-            ওয়েবসাইটের রিয়েল-টাইম ভিজিটর, দেশ/শহর, ISP, ডিভাইস, ব্রাউজ করা পেজ এবং IP ব্লক ম্যানেজ করুন।
+            ওয়েবসাইটের রিয়েল-টাইম ভিজিটর, দেশ/শহর, ISP, ডিভাইস, ব্রাউজ করা পেজ
+            এবং IP ব্লক ম্যানেজ করুন।
           </p>
         </div>
 
@@ -327,18 +333,24 @@ export default function AdminVisitorsManager({
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
         <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold text-slate-500">এখন অনলাইনে</span>
+            <span className="text-xs font-bold text-slate-500">
+              এখন অনলাইনে
+            </span>
             <Activity size={16} className="text-emerald-600" />
           </div>
           <div className="text-2xl font-black text-emerald-600">
             {stats.onlineNow}
           </div>
-          <p className="text-[11px] text-slate-400 mt-0.5">শেষ ৩ মিনিটে অ্যাক্টিভ</p>
+          <p className="text-[11px] text-slate-400 mt-0.5">
+            শেষ ৩ মিনিটে অ্যাক্টিভ
+          </p>
         </div>
 
         <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold text-slate-500">আজকের ইউনিক</span>
+            <span className="text-xs font-bold text-slate-500">
+              আজকের ইউনিক
+            </span>
             <Globe size={16} className="text-[#0d6efd]" />
           </div>
           <div className="text-2xl font-black text-[#051e36]">
@@ -351,7 +363,9 @@ export default function AdminVisitorsManager({
 
         <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold text-slate-500">মোট ট্র্যাককৃত IP</span>
+            <span className="text-xs font-bold text-slate-500">
+              মোট ট্র্যাককৃত IP
+            </span>
             <Repeat size={16} className="text-indigo-600" />
           </div>
           <div className="text-2xl font-black text-[#051e36]">
@@ -364,7 +378,9 @@ export default function AdminVisitorsManager({
 
         <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold text-slate-500">পরিচিত ভিজিটর</span>
+            <span className="text-xs font-bold text-slate-500">
+              পরিচিত ভিজিটর
+            </span>
             <UserCheck size={16} className="text-amber-600" />
           </div>
           <div className="text-2xl font-black text-amber-600">
@@ -434,7 +450,10 @@ export default function AdminVisitorsManager({
           {[
             { title: "শীর্ষ দেশসমূহ (Countries)", items: breakdowns.countries },
             { title: "জনপ্রিয় পেজসমূহ (Top Pages)", items: breakdowns.pages },
-            { title: "ট্রাফিক সোর্স (Traffic Sources)", items: breakdowns.sources },
+            {
+              title: "ট্রাফিক সোর্স (Traffic Sources)",
+              items: breakdowns.sources,
+            },
             { title: "ডিভাইস বিভাজন (Devices)", items: breakdowns.devices },
           ].map((panel) => {
             const max = Math.max(1, ...(panel.items || []).map((x) => x.count));
@@ -453,7 +472,9 @@ export default function AdminVisitorsManager({
                     {panel.items.map((item) => (
                       <div key={item.name} className="space-y-1">
                         <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
-                          <span className="truncate max-w-[75%]">{item.name}</span>
+                          <span className="truncate max-w-[75%]">
+                            {item.name}
+                          </span>
                           <span className="font-bold text-[#051e36]">
                             {item.count}
                           </span>
@@ -479,7 +500,8 @@ export default function AdminVisitorsManager({
           {/* Manual Block Form */}
           <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
             <h3 className="text-sm font-black text-[#051e36] mb-3 flex items-center gap-2">
-              <ShieldOff size={16} className="text-[#C8102E]" /> ম্যানুয়ালি কোনো IP ব্লক করুন
+              <ShieldOff size={16} className="text-[#C8102E]" /> ম্যানুয়ালি কোনো
+              IP ব্লক করুন
             </h3>
             <div className="flex flex-col sm:flex-row gap-2.5">
               <input
@@ -498,7 +520,9 @@ export default function AdminVisitorsManager({
               />
               <button
                 type="button"
-                onClick={() => manualIp.trim() && handleBlockIp(manualIp, manualReason)}
+                onClick={() =>
+                  manualIp.trim() && handleBlockIp(manualIp, manualReason)
+                }
                 className="px-4 py-2.5 rounded-xl bg-[#C8102E] text-white text-xs font-bold hover:bg-[#9e0b22] transition cursor-pointer shrink-0"
               >
                 IP ব্লক করুন
@@ -534,7 +558,7 @@ export default function AdminVisitorsManager({
                     <button
                       type="button"
                       onClick={() => handleUnblockIp(b.ip)}
-                      className="px-3.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold hover:bg-emerald-600 hover:text-white transition cursor-pointer self-start sm:self-center"
+                      className="px-3.5 py-1.5 rounded-xl bg-yellow-50 border border-yellow-200 text-yellow-700 text-xs font-bold hover:bg-emerald-600 hover:text-white transition cursor-pointer self-start sm:self-center"
                     >
                       আনব্লক করুন
                     </button>
@@ -552,7 +576,8 @@ export default function AdminVisitorsManager({
             </div>
           ) : visitors.length === 0 ? (
             <div className="p-10 text-center text-xs text-slate-500">
-              কোনো ভিজিটর রেকর্ড পাওয়া যায়নি। পাবলিক ওয়েবসাইটে ভিজিট করলেই এখানে রিয়েল-টাইম ডেটা দেখা যাবে।
+              কোনো ভিজিটর রেকর্ড পাওয়া যায়নি। পাবলিক ওয়েবসাইটে ভিজিট করলেই এখানে
+              রিয়েল-টাইম ডেটা দেখা যাবে।
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -569,10 +594,7 @@ export default function AdminVisitorsManager({
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-xs">
                   {visitors.map((v) => (
-                    <tr
-                      key={v.id}
-                      className="hover:bg-slate-50/80 transition"
-                    >
+                    <tr key={v.id} className="hover:bg-slate-50/80 transition">
                       <td className="py-3 px-4">
                         <div className="flex items-start gap-2">
                           <span
@@ -580,8 +602,8 @@ export default function AdminVisitorsManager({
                               v.isBlocked
                                 ? "bg-[#C8102E]"
                                 : v.isOnline
-                                ? "bg-emerald-500 animate-pulse"
-                                : "bg-slate-300"
+                                  ? "bg-emerald-500 animate-pulse"
+                                  : "bg-slate-300"
                             }`}
                           />
                           <div>
@@ -600,10 +622,14 @@ export default function AdminVisitorsManager({
                                 </span>
                               )}
                             </div>
-                            {(v.visitorName || v.visitorPhone || v.visitorEmail) && (
+                            {(v.visitorName ||
+                              v.visitorPhone ||
+                              v.visitorEmail) && (
                               <div className="mt-1 text-[11px] font-bold text-emerald-700 flex flex-wrap gap-x-2">
                                 {v.visitorName && <span>{v.visitorName}</span>}
-                                {v.visitorPhone && <span>{v.visitorPhone}</span>}
+                                {v.visitorPhone && (
+                                  <span>{v.visitorPhone}</span>
+                                )}
                               </div>
                             )}
                           </div>
@@ -612,7 +638,10 @@ export default function AdminVisitorsManager({
 
                       <td className="py-3 px-4">
                         <div className="font-semibold text-slate-800 flex items-center gap-1">
-                          <MapPin size={12} className="text-[#C8102E] shrink-0" />
+                          <MapPin
+                            size={12}
+                            className="text-[#C8102E] shrink-0"
+                          />
                           <span>
                             {v.city || "Unknown"}, {v.country || "Unknown"}
                           </span>
@@ -643,7 +672,8 @@ export default function AdminVisitorsManager({
 
                       <td className="py-3 px-4">
                         <div className="font-bold text-slate-700">
-                          {v.pageViewCount} পেজ • {formatDuration(v.totalSeconds)}
+                          {v.pageViewCount} পেজ •{" "}
+                          {formatDuration(v.totalSeconds)}
                         </div>
                         <div className="text-[11px] text-slate-400 flex items-center gap-1">
                           <Clock size={11} /> {timeAgo(v.lastSeen)}
@@ -665,7 +695,7 @@ export default function AdminVisitorsManager({
                             onClick={() => {
                               setProactiveTarget(v);
                               setProactiveText(
-                                "আসসালামু আলাইকুম! শিক্ষানোভা একাডেমি থেকে বলছি, আপনার কোনো ব্যাচ, পিডিএফ শিট বা ভর্তির বিষয়ে সাহায্য লাগবে কি?"
+                                "আসসালামু আলাইকুম! শিক্ষানোভা একাডেমি থেকে বলছি, আপনার কোনো ব্যাচ, পিডিএফ শিট বা ভর্তির বিষয়ে সাহায্য লাগবে কি?",
                               );
                             }}
                             title="সরাসরি লাইভ চ্যাট বার্তা পাঠান"
@@ -768,19 +798,26 @@ export default function AdminVisitorsManager({
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
               <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                <span className="text-slate-400 font-bold block">ডিভাইস / OS</span>
+                <span className="text-slate-400 font-bold block">
+                  ডিভাইস / OS
+                </span>
                 <span className="font-bold text-slate-800">
                   {selectedVisitor.device} ({selectedVisitor.os})
                 </span>
               </div>
               <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                <span className="text-slate-400 font-bold block">ব্রাউজার ও স্ক্রিন</span>
+                <span className="text-slate-400 font-bold block">
+                  ব্রাউজার ও স্ক্রিন
+                </span>
                 <span className="font-bold text-slate-800">
-                  {selectedVisitor.browser} • {selectedVisitor.screenSize || "-"}
+                  {selectedVisitor.browser} •{" "}
+                  {selectedVisitor.screenSize || "-"}
                 </span>
               </div>
               <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                <span className="text-slate-400 font-bold block">সোর্স ও ভাষা</span>
+                <span className="text-slate-400 font-bold block">
+                  সোর্স ও ভাষা
+                </span>
                 <span className="font-bold text-slate-800">
                   {selectedVisitor.source || "Direct"} •{" "}
                   {selectedVisitor.language || "-"}

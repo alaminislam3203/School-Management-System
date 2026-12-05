@@ -13,10 +13,7 @@ import {
   FaRotateRight,
 } from "react-icons/fa6";
 import DynamicQRCode from "@/components/common/DynamicQRCode";
-import {
-  DEFAULT_OMR_SETTINGS,
-  OmrSettings,
-} from "@/lib/teacherTypes";
+import { DEFAULT_OMR_SETTINGS, OmrSettings } from "@/lib/teacherTypes";
 
 const BANGLA_NUMS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
 function toBnNum(num: number): string {
@@ -49,9 +46,9 @@ export default function OmrGeneratorPage() {
   const [settings, setSettings] = useState<OmrSettings>({
     ...DEFAULT_OMR_SETTINGS,
     themeColor: "#e65364", // exact coral red from screenshot
-    headerSize: "SMALL",   // default small as seen in screenshots 1, 3, 4
+    headerSize: "SMALL", // default small as seen in screenshots 1, 3, 4
     infoType: "MANUAL",
-    questionCount: 40,     // default 40 questions as seen in screenshots
+    questionCount: 40, // default 40 questions as seen in screenshots
     templateType: "SIGNATURE",
   });
 
@@ -68,7 +65,8 @@ export default function OmrGeneratorPage() {
           setSettings((prev) => ({
             ...prev,
             institutionName: data.institution.institutionName,
-            institutionEnglishName: data.institution.institutionEnglishName || "",
+            institutionEnglishName:
+              data.institution.institutionEnglishName || "",
             institutionAddress:
               data.institution.address ||
               `${data.institution.district || ""}, ${data.institution.division || ""}`,
@@ -147,8 +145,8 @@ export default function OmrGeneratorPage() {
                       idx % 3 === 0
                         ? "bg-black"
                         : idx % 3 === 1
-                        ? "border border-black rounded-full"
-                        : "bg-black"
+                          ? "border border-black rounded-full"
+                          : "bg-black"
                     }`}
                   />
                 ))}
@@ -265,7 +263,10 @@ export default function OmrGeneratorPage() {
 
                       {/* 4 Rules Text */}
                       <div className="text-[8px] leading-tight text-slate-800 space-y-0.5 flex-1">
-                        <p>১। বৃত্তাকার ঘরগুলো এমন ভাবে ভরাট করতে হবে যাতে ভেতরের লেখাটি দেখা না যায়।</p>
+                        <p>
+                          ১। বৃত্তাকার ঘরগুলো এমন ভাবে ভরাট করতে হবে যাতে ভেতরের
+                          লেখাটি দেখা না যায়।
+                        </p>
                         <p>২। উত্তরপত্রে কোন অবাঞ্ছিত দাগ দেয়া যাবেনা।</p>
                         <p>৩। উত্তরপত্র কোন ভাবেই ভাঁজ করা যাবেনা।</p>
                         <p>৪। সেট কোড না ভরাট করলে উত্তরপত্র বাতিল হবে।</p>
@@ -286,7 +287,9 @@ export default function OmrGeneratorPage() {
                       className="mt-1.5 pt-1 border-t flex items-center justify-between text-[9px] font-bold"
                       style={{ borderColor: settings.themeColor }}
                     >
-                      <span style={{ color: settings.themeColor }}>প্রশ্নের সেট কোড</span>
+                      <span style={{ color: settings.themeColor }}>
+                        প্রশ্নের সেট কোড
+                      </span>
                       <div className="flex items-center gap-3">
                         {["ক", "খ", "গ", "ঘ"].map((st) => (
                           <div
@@ -454,7 +457,10 @@ export default function OmrGeneratorPage() {
                     </div>
                     <div className="p-1.5 flex items-start gap-1">
                       <div className="text-[7.5px] leading-tight text-slate-800 space-y-0.5 flex-1">
-                        <p>১। বৃত্তাকার ঘরগুলো এমন ভাবে ভরাট করতে হবে যাতে ভেতরের লেখাটি দেখা না যায়।</p>
+                        <p>
+                          ১। বৃত্তাকার ঘরগুলো এমন ভাবে ভরাট করতে হবে যাতে ভেতরের
+                          লেখাটি দেখা না যায়।
+                        </p>
                         <p>২। উত্তরপত্রে অবাঞ্ছিত দাগ দেয়া যাবেনা।</p>
                         <p>৩। উত্তরপত্র ভাঁজ করা যাবেনা।</p>
                         <p>৪। সেট কোডবিহীন উত্তরপত্র বাতিল হবে।</p>
@@ -492,7 +498,10 @@ export default function OmrGeneratorPage() {
                 >
                   <div
                     className="font-black text-[10px] pb-1 border-b mb-1"
-                    style={{ color: settings.themeColor, borderColor: settings.themeColor }}
+                    style={{
+                      color: settings.themeColor,
+                      borderColor: settings.themeColor,
+                    }}
                   >
                     শ্রেণি
                   </div>
@@ -501,7 +510,10 @@ export default function OmrGeneratorPage() {
                       <div
                         key={cls}
                         className="w-4 h-4 mx-auto rounded-full border text-[9px] font-bold flex items-center justify-center leading-none"
-                        style={{ borderColor: settings.themeColor, color: settings.themeColor }}
+                        style={{
+                          borderColor: settings.themeColor,
+                          color: settings.themeColor,
+                        }}
                       >
                         {toBnNum(cls)}
                       </div>
@@ -516,7 +528,10 @@ export default function OmrGeneratorPage() {
                 >
                   <div
                     className="font-black text-[10px] pb-1 border-b mb-1"
-                    style={{ color: settings.themeColor, borderColor: settings.themeColor }}
+                    style={{
+                      color: settings.themeColor,
+                      borderColor: settings.themeColor,
+                    }}
                   >
                     রোল নম্বর
                   </div>
@@ -536,7 +551,10 @@ export default function OmrGeneratorPage() {
                           <div
                             key={digit}
                             className="w-3.5 h-3.5 mx-auto rounded-full border text-[8px] font-bold flex items-center justify-center leading-none"
-                            style={{ borderColor: settings.themeColor, color: settings.themeColor }}
+                            style={{
+                              borderColor: settings.themeColor,
+                              color: settings.themeColor,
+                            }}
                           >
                             {toBnNum(digit)}
                           </div>
@@ -553,7 +571,10 @@ export default function OmrGeneratorPage() {
                 >
                   <div
                     className="font-black text-[10px] pb-1 border-b mb-1"
-                    style={{ color: settings.themeColor, borderColor: settings.themeColor }}
+                    style={{
+                      color: settings.themeColor,
+                      borderColor: settings.themeColor,
+                    }}
                   >
                     বিষয় কোড
                   </div>
@@ -573,7 +594,10 @@ export default function OmrGeneratorPage() {
                           <div
                             key={digit}
                             className="w-3.5 h-3.5 mx-auto rounded-full border text-[8px] font-bold flex items-center justify-center leading-none"
-                            style={{ borderColor: settings.themeColor, color: settings.themeColor }}
+                            style={{
+                              borderColor: settings.themeColor,
+                              color: settings.themeColor,
+                            }}
                           >
                             {toBnNum(digit)}
                           </div>
@@ -590,7 +614,10 @@ export default function OmrGeneratorPage() {
                 >
                   <div
                     className="font-black text-[10px] pb-1 border-b mb-1"
-                    style={{ color: settings.themeColor, borderColor: settings.themeColor }}
+                    style={{
+                      color: settings.themeColor,
+                      borderColor: settings.themeColor,
+                    }}
                   >
                     সেট কোড
                   </div>
@@ -603,7 +630,10 @@ export default function OmrGeneratorPage() {
                       <div
                         key={st}
                         className="w-4 h-4 mx-auto rounded-full border text-[9px] font-bold flex items-center justify-center leading-none"
-                        style={{ borderColor: settings.themeColor, color: settings.themeColor }}
+                        style={{
+                          borderColor: settings.themeColor,
+                          color: settings.themeColor,
+                        }}
                       >
                         {st}
                       </div>
@@ -624,7 +654,10 @@ export default function OmrGeneratorPage() {
                       নিয়মাবলী
                     </div>
                     <div className="p-1 space-y-0.5 text-slate-800">
-                      <p>১। বৃত্তাকার ঘরগুলো এমনভাবে ভরাট করতে হবে যাতে ভেতরের লেখাটি দেখা না যায়।</p>
+                      <p>
+                        ১। বৃত্তাকার ঘরগুলো এমনভাবে ভরাট করতে হবে যাতে ভেতরের
+                        লেখাটি দেখা না যায়।
+                      </p>
                       <p>২। উত্তরপত্রে অবাঞ্ছিত দাগ দেওয়া যাবে না।</p>
                       <p>৩। উত্তরপত্র ভাঁজ করা যাবে না।</p>
                       <p>৪। সেট কোডবিহীন উত্তরপত্র বাতিল হবে।</p>
@@ -658,10 +691,13 @@ export default function OmrGeneratorPage() {
             >
               {Array.from({ length: colsCount }).map((_, colIdx) => {
                 const startNum = colIdx * questionsPerCol + 1;
-                const endNum = Math.min((colIdx + 1) * questionsPerCol, totalQuestions);
+                const endNum = Math.min(
+                  (colIdx + 1) * questionsPerCol,
+                  totalQuestions,
+                );
                 const colQuestions = Array.from(
                   { length: endNum - startNum + 1 },
-                  (_, i) => startNum + i
+                  (_, i) => startNum + i,
                 );
 
                 return (
@@ -738,7 +774,7 @@ export default function OmrGeneratorPage() {
               {/* Green Download Button */}
               <button
                 onClick={handlePrint}
-                className="w-full py-2.5 bg-[#10b981] hover:bg-[#059669] text-white font-bold text-xs rounded-md flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+                className="w-full py-2.5 bg-yellow-400 hover:bg-[#0A1E3C] text-white font-bold text-xs rounded-md flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer"
               >
                 <FaDownload className="w-3.5 h-3.5" />
                 <span>ডাউনলোড</span>
@@ -755,7 +791,10 @@ export default function OmrGeneratorPage() {
                   type="text"
                   value={settings.institutionName}
                   onChange={(e) =>
-                    setSettings({ ...settings, institutionName: e.target.value })
+                    setSettings({
+                      ...settings,
+                      institutionName: e.target.value,
+                    })
                   }
                   placeholder="প্রতিষ্ঠানের নাম"
                   className="w-full px-3 py-1.5 rounded-md border border-slate-300 text-xs focus:outline-hidden focus:border-emerald-600"
@@ -782,7 +821,10 @@ export default function OmrGeneratorPage() {
                   type="text"
                   value={settings.institutionAddress}
                   onChange={(e) =>
-                    setSettings({ ...settings, institutionAddress: e.target.value })
+                    setSettings({
+                      ...settings,
+                      institutionAddress: e.target.value,
+                    })
                   }
                   placeholder="ঠিকানা বা কাস্টম কোনো লেখা"
                   className="w-full px-3 py-1.5 rounded-md border border-slate-300 text-xs focus:outline-hidden focus:border-emerald-600"
@@ -880,7 +922,9 @@ export default function OmrGeneratorPage() {
                       <button
                         key={col.hex}
                         type="button"
-                        onClick={() => setSettings({ ...settings, themeColor: col.hex })}
+                        onClick={() =>
+                          setSettings({ ...settings, themeColor: col.hex })
+                        }
                         className={`h-7 rounded-sm transition-all cursor-pointer ${
                           settings.themeColor === col.hex
                             ? "ring-2 ring-slate-800 ring-offset-1 scale-105"
@@ -901,7 +945,9 @@ export default function OmrGeneratorPage() {
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
-                      onClick={() => setSettings({ ...settings, headerSize: "SMALL" })}
+                      onClick={() =>
+                        setSettings({ ...settings, headerSize: "SMALL" })
+                      }
                       className={`py-1.5 rounded text-xs font-bold transition-all cursor-pointer ${
                         settings.headerSize === "SMALL"
                           ? "bg-[#e65364] text-white"
@@ -912,7 +958,9 @@ export default function OmrGeneratorPage() {
                     </button>
                     <button
                       type="button"
-                      onClick={() => setSettings({ ...settings, headerSize: "BIG" })}
+                      onClick={() =>
+                        setSettings({ ...settings, headerSize: "BIG" })
+                      }
                       className={`py-1.5 rounded text-xs font-bold transition-all cursor-pointer ${
                         settings.headerSize === "BIG"
                           ? "bg-[#e65364] text-white"
@@ -933,7 +981,9 @@ export default function OmrGeneratorPage() {
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
-                        onClick={() => setSettings({ ...settings, infoType: "DIGITAL" })}
+                        onClick={() =>
+                          setSettings({ ...settings, infoType: "DIGITAL" })
+                        }
                         className={`py-1.5 rounded text-xs font-bold transition-all cursor-pointer ${
                           settings.infoType === "DIGITAL"
                             ? "bg-[#e65364] text-white"
@@ -944,7 +994,9 @@ export default function OmrGeneratorPage() {
                       </button>
                       <button
                         type="button"
-                        onClick={() => setSettings({ ...settings, infoType: "MANUAL" })}
+                        onClick={() =>
+                          setSettings({ ...settings, infoType: "MANUAL" })
+                        }
                         className={`py-1.5 rounded text-xs font-bold transition-all cursor-pointer ${
                           settings.infoType === "MANUAL"
                             ? "bg-[#e65364] text-white"
@@ -968,7 +1020,10 @@ export default function OmrGeneratorPage() {
                         key={cnt}
                         type="button"
                         onClick={() =>
-                          setSettings({ ...settings, questionCount: cnt as any })
+                          setSettings({
+                            ...settings,
+                            questionCount: cnt as any,
+                          })
                         }
                         className={`py-1.5 rounded text-xs font-bold transition-all cursor-pointer ${
                           settings.questionCount === cnt
@@ -999,7 +1054,9 @@ export default function OmrGeneratorPage() {
                   <button
                     type="button"
                     onClick={() =>
-                      setOmrSheetCode("OMR-" + Math.floor(10000 + Math.random() * 90000))
+                      setOmrSheetCode(
+                        "OMR-" + Math.floor(10000 + Math.random() * 90000),
+                      )
                     }
                     title="নতুন কোড তৈরি করুন"
                     className="p-2 rounded bg-slate-100 hover:bg-slate-200 text-slate-700"
@@ -1014,7 +1071,7 @@ export default function OmrGeneratorPage() {
                 type="button"
                 onClick={() => {
                   router.push(
-                    `/teacher/omr/tokens?code=${omrSheetCode}&template=${settings.templateType.toLowerCase()}&questions=${settings.questionCount}`
+                    `/teacher/omr/tokens?code=${omrSheetCode}&template=${settings.templateType.toLowerCase()}&questions=${settings.questionCount}`,
                   );
                 }}
                 className="w-full py-2.5 px-3 rounded-lg bg-[#051e36] hover:bg-slate-800 text-white text-xs font-bold font-bangla flex items-center justify-center gap-2 shadow-2xs transition-colors"
@@ -1024,8 +1081,8 @@ export default function OmrGeneratorPage() {
               </button>
 
               {/* Scannable Verification Badge */}
-              <div className="border border-emerald-500 rounded p-2 text-center text-xs text-emerald-700 font-bold flex items-center justify-center gap-1.5 bg-emerald-50/30">
-                <FaCheck className="w-3.5 h-3.5 text-emerald-600" />
+              <div className="border border-yellow-500 rounded p-2 text-center text-xs text-yellow-700 font-bold flex items-center justify-center gap-1.5 bg-yellow-50/30">
+                <FaCheck className="w-3.5 h-3.5 text-yellow-600" />
                 <span>This OMR is scannable.</span>
               </div>
             </div>

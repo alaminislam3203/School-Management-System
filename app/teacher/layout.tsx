@@ -58,7 +58,7 @@ export default async function TeacherLayout({
           <div className="flex items-center gap-2.5 pl-10 lg:pl-0">
             {institution?.institutionName ? (
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-yellow-50 border border-yellow-200 text-yellow-700 flex items-center justify-center">
                   <FaBuildingColumns className="w-4 h-4" />
                 </div>
                 <div>
@@ -84,8 +84,8 @@ export default async function TeacherLayout({
           {/* Right Status Badges & Quick Action Buttons */}
           <div className="flex items-center gap-2 sm:gap-3">
             {/* Free Trial Countdown Badge */}
-            <div className="hidden md:flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-[11px] font-bold">
-              <FaClock className="w-3 h-3 text-emerald-600" />
+            <div className="hidden md:flex items-center gap-1.5 px-3 py-1 rounded-full bg-yellow-50 border border-yellow-200/80 text-yellow-800 text-[11px] font-bold">
+              <FaClock className="w-3 h-3 text-yellow-600" />
               <span>ফ্রি ট্রায়াল: {remainingDays} দিন বাকি</span>
             </div>
 

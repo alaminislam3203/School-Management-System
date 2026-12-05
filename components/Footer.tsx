@@ -239,7 +239,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li className="pt-2 border-t border-slate-200/70">
-                <p className="text-[11px] font-black uppercase tracking-wider text-emerald-700 mb-2">
+                <p className="text-[11px] font-black uppercase tracking-wider text-yellow-500 mb-2">
                   টিচার ও প্রতিষ্ঠান পোর্টাল
                 </p>
                 <div className="space-y-2.5 text-sm">
@@ -256,7 +256,7 @@ export default function Footer() {
                     className="hover:text-[#0d6efd] transition-colors flex items-center gap-2"
                   >
                     <span>টিচার ফ্রি রেজিস্ট্রেশন</span>
-                    <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-yellow-50 text-yellow-700 border border-yellow-200">
                       ৩ মাস ফ্রি
                     </span>
                   </Link>
@@ -438,7 +438,7 @@ export default function Footer() {
               একাডেমি — সর্বস্বত্ব সংরক্ষিত।
             </div>
             <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0A1E3C] bg-slate-100 border border-slate-200 px-3 py-1 rounded-full">
-              <span>ট্রেড লাইসেন্সঃ ০৬৮৯১</span>
+              <span>Trade License : 06891</span>
             </div>
           </div>
 

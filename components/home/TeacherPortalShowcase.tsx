@@ -91,7 +91,7 @@ export default function TeacherPortalShowcase() {
       <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-5 border-b border-slate-100">
         <div className="space-y-2.5 max-w-2xl">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-black">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-yellow-50 border border-yellow-200 text-yellow-700 text-xs font-black">
               <FaChalkboardUser className="w-3.5 h-3.5" />
               <span>শিক্ষক ও কোচিং পরিচালকদের স্মার্ট পোর্টাল</span>
             </span>
@@ -232,7 +232,7 @@ export default function TeacherPortalShowcase() {
         {/* Active Step Card + Next / Start Free Action Controls */}
         <div className="rounded-xl bg-white border border-slate-200 p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
-            <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-yellow-50 border border-yellow-200 text-yellow-700 flex items-center justify-center shrink-0">
               <StepIcon className="w-5 h-5" />
             </div>
             <div className="space-y-1">

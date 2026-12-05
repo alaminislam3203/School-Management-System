@@ -74,7 +74,7 @@ export default function TeacherDashboardPage() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-2xs">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-yellow-50 text-yellow-700 border border-yellow-200">
               শিক্ষক ড্যাশবোর্ড
             </span>
             <span className="text-xs text-slate-500 font-medium">
@@ -93,7 +93,7 @@ export default function TeacherDashboardPage() {
               onClick={() => setIsOnboardingOpen(true)}
               className="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 border border-slate-200 transition-colors flex items-center gap-1.5"
             >
-              <FaBuildingColumns className="w-3.5 h-3.5 text-emerald-600" />
+              <FaBuildingColumns className="w-3.5 h-3.5 text-yellow-600" />
               <span>প্রতিষ্ঠান সেটিংস</span>
             </button>
           ) : (
@@ -124,7 +124,7 @@ export default function TeacherDashboardPage() {
             href="/teacher/new-question"
             className="flex flex-col items-center group cursor-pointer text-center"
           >
-            <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-slate-50 border-2 border-emerald-500/40 group-hover:border-emerald-600 shadow-2xs flex items-center justify-center transition-all group-hover:scale-105 group-hover:shadow-md mb-2 relative">
+            <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-yellow-50 border-2 border-yellow-500/40 group-hover:border-yellow-600 shadow-2xs flex items-center justify-center transition-all group-hover:scale-105 group-hover:shadow-md mb-2 relative">
               {/* Custom SVG icon matching Screenshot 4: 2 exam sheets with click pointer */}
               <svg viewBox="0 0 48 48" className="w-10 h-10" fill="none">
                 <rect
@@ -134,7 +134,7 @@ export default function TeacherDashboardPage() {
                   height="26"
                   rx="3"
                   fill="#e6f4ea"
-                  stroke="#10b981"
+                  stroke="#facc15"
                   strokeWidth="1.8"
                 />
                 <line
@@ -142,7 +142,7 @@ export default function TeacherDashboardPage() {
                   y1="16"
                   x2="22"
                   y2="16"
-                  stroke="#10b981"
+                  stroke="#facc15"
                   strokeWidth="1.5"
                   strokeLinecap="round"
                 />
@@ -151,7 +151,7 @@ export default function TeacherDashboardPage() {
                   y1="21"
                   x2="24"
                   y2="21"
-                  stroke="#10b981"
+                  stroke="#facc15"
                   strokeWidth="1.5"
                   strokeLinecap="round"
                 />
@@ -160,7 +160,7 @@ export default function TeacherDashboardPage() {
                   y1="26"
                   x2="20"
                   y2="26"
-                  stroke="#10b981"
+                  stroke="#facc15"
                   strokeWidth="1.5"
                   strokeLinecap="round"
                 />
@@ -171,7 +171,7 @@ export default function TeacherDashboardPage() {
                   height="26"
                   rx="3"
                   fill="#ffffff"
-                  stroke="#059669"
+                  stroke="#facc15"
                   strokeWidth="1.8"
                 />
                 <line
@@ -179,7 +179,7 @@ export default function TeacherDashboardPage() {
                   y1="14"
                   x2="34"
                   y2="14"
-                  stroke="#059669"
+                  stroke="#facc15"
                   strokeWidth="1.5"
                   strokeLinecap="round"
                 />
@@ -188,7 +188,7 @@ export default function TeacherDashboardPage() {
                   y1="19"
                   x2="36"
                   y2="19"
-                  stroke="#059669"
+                  stroke="#facc15"
                   strokeWidth="1.5"
                   strokeLinecap="round"
                 />
@@ -197,12 +197,12 @@ export default function TeacherDashboardPage() {
                   y1="24"
                   x2="32"
                   y2="24"
-                  stroke="#059669"
+                  stroke="#facc15"
                   strokeWidth="1.5"
                   strokeLinecap="round"
                 />
                 {/* Pointer Arrow */}
-                <path d="M16 28l4 8 3-2-2-4 4-1-9-6z" fill="#047857" />
+                <path d="M16 28l4 8 3-2-2-4 4-1-9-6z" fill="#facc15" />
               </svg>
             </div>
             <span className="text-xs sm:text-[13px] font-bold text-slate-800 group-hover:text-emerald-700 transition-colors">
@@ -328,19 +328,19 @@ export default function TeacherDashboardPage() {
                   height="22"
                   rx="3"
                   fill="#f0fdfa"
-                  stroke="#0d9488"
+                  stroke="#facc15"
                   strokeWidth="1.8"
                 />
                 <circle
                   cx="16"
                   cy="18"
                   r="3"
-                  stroke="#0f766e"
+                  stroke="#facc15"
                   strokeWidth="1.2"
                 />
                 <path
                   d="M24 16l6 8M30 16l-6 8"
-                  stroke="#0f766e"
+                  stroke="#facc15"
                   strokeWidth="1.2"
                   strokeLinecap="round"
                 />
@@ -350,7 +350,7 @@ export default function TeacherDashboardPage() {
                   y1="32"
                   x2="10"
                   y2="40"
-                  stroke="#0d9488"
+                  stroke="#facc15"
                   strokeWidth="1.8"
                   strokeLinecap="round"
                 />
@@ -359,7 +359,7 @@ export default function TeacherDashboardPage() {
                   y1="32"
                   x2="38"
                   y2="40"
-                  stroke="#0d9488"
+                  stroke="#facc15"
                   strokeWidth="1.8"
                   strokeLinecap="round"
                 />
@@ -487,12 +487,12 @@ export default function TeacherDashboardPage() {
           {/* Stats Row 1: সময় সাশ্রয় */}
           <div className="py-2">
             <div className="flex items-center gap-2 text-xs font-bold text-slate-600 mb-1">
-              <div className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+              <div className="w-5 h-5 rounded-full bg-yellow-100 text-yellow-600 flex items-center justify-center">
                 <FaClock className="w-3 h-3" />
               </div>
               <span>সময় সাশ্রয়</span>
             </div>
-            <div className="text-2xl sm:text-3xl font-black text-[#10b981] tracking-tight">
+            <div className="text-2xl sm:text-3xl font-black text-yellow-400 tracking-tight">
               ৪১.১৪ লাখ ঘণ্টা
             </div>
           </div>

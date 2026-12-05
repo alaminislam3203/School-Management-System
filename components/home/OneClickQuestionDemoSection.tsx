@@ -274,7 +274,7 @@ export default function OneClickQuestionDemoSection() {
         >
           <div
             className={`w-full flex-1 h-full bg-white rounded-lg border border-slate-200/90 shadow-[0_8px_28px_rgba(15,23,42,0.08)] p-5 sm:p-7 flex flex-col justify-between transition-all duration-300 ${
-              justGenerated ? "ring-2 ring-[#16a34a]" : ""
+              justGenerated ? "ring-2 ring-[#facc15]" : ""
             }`}
           >
             <div className="flex-1 flex flex-col min-h-0">

@@ -54,9 +54,7 @@ function ForgotPasswordContent() {
 
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(
-          data.error || "ভেরিফিকেশন কোড পাঠাতে সমস্যা হয়েছে।"
-        );
+        throw new Error(data.error || "ভেরিফিকেশন কোড পাঠাতে সমস্যা হয়েছে।");
       }
 
       const okMsg =
@@ -65,9 +63,7 @@ function ForgotPasswordContent() {
       setSuccessMessage(okMsg);
       toast.success(okMsg);
       setTimeout(() => {
-        router.push(
-          `/verify-code?email=${encodeURIComponent(cleanEmail)}`
-        );
+        router.push(`/verify-code?email=${encodeURIComponent(cleanEmail)}`);
       }, 700);
     } catch (err: unknown) {
       const errMsg =
@@ -114,7 +110,7 @@ function ForgotPasswordContent() {
       )}
 
       {successMessage && (
-        <div className="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold flex items-start gap-2">
+        <div className="mb-4 p-3 rounded-xl bg-yellow-50 border border-yellow-200 text-yellow-700 text-xs font-bold flex items-start gap-2">
           <FiCheckCircle className="w-4 h-4 shrink-0 mt-0.5" />
           <span>{successMessage}</span>
         </div>
@@ -149,7 +145,9 @@ function ForgotPasswordContent() {
           disabled={loading}
           className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#051e36] to-[#0F2C59] hover:from-[#092d50] hover:to-[#163E7A] text-white font-bold text-sm shadow-brand transition flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
         >
-          <span>{loading ? "কোড পাঠানো হচ্ছে..." : "ভেরিফিকেশন কোড পাঠান"}</span>
+          <span>
+            {loading ? "কোড পাঠানো হচ্ছে..." : "ভেরিফিকেশন কোড পাঠান"}
+          </span>
           {!loading && <FiArrowRight className="w-4 h-4" />}
         </button>
       </form>

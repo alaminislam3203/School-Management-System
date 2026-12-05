@@ -90,14 +90,15 @@ function VerifyCodeContent() {
       }
 
       const okMsg =
-        data.message || "কোড সফলভাবে যাচাই হয়েছে! পাসওয়ার্ড সেটআপ খোলা হচ্ছে...";
+        data.message ||
+        "কোড সফলভাবে যাচাই হয়েছে! পাসওয়ার্ড সেটআপ খোলা হচ্ছে...";
       setSuccessMessage(okMsg);
       toast.success("কোড যাচাই সফল হয়েছে!");
       setTimeout(() => {
         router.push(
           `/reset-password?email=${encodeURIComponent(
-            email.trim()
-          )}&code=${encodeURIComponent(code.trim())}`
+            email.trim(),
+          )}&code=${encodeURIComponent(code.trim())}`,
         );
       }, 600);
     } catch (err: unknown) {
@@ -161,7 +162,7 @@ function VerifyCodeContent() {
 
   const handleKeyDown = (
     index: number,
-    e: React.KeyboardEvent<HTMLInputElement>
+    e: React.KeyboardEvent<HTMLInputElement>,
   ) => {
     if (e.key === "Backspace") {
       if (!digits[index] && index > 0) {
@@ -257,7 +258,7 @@ function VerifyCodeContent() {
       )}
 
       {successMessage && (
-        <div className="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold flex items-start gap-2">
+        <div className="mb-4 p-3 rounded-xl bg-yellow-50 border border-yellow-200 text-yellow-700 text-xs font-bold flex items-start gap-2">
           <FiCheckCircle className="w-4 h-4 shrink-0 mt-0.5" />
           <span>{successMessage}</span>
         </div>
@@ -311,7 +312,9 @@ function VerifyCodeContent() {
           disabled={resendCooldown > 0 || resending || !email}
           className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F2C59] hover:text-[#C8102E] disabled:text-slate-400 transition cursor-pointer disabled:cursor-not-allowed"
         >
-          <FiRotateCw className={`w-3.5 h-3.5 ${resending ? "animate-spin" : ""}`} />
+          <FiRotateCw
+            className={`w-3.5 h-3.5 ${resending ? "animate-spin" : ""}`}
+          />
           {resendCooldown > 0 ? (
             <span>
               পুনরায় কোড পাঠান ({Math.floor(resendCooldown / 60)}:

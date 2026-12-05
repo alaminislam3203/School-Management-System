@@ -1627,7 +1627,7 @@ function SubjectDetailsContent() {
                           // Feedback View (Submitted or Practice)
                           if (optIdx === q.ans) {
                             btnStyle =
-                              "bg-emerald-600 text-white border-emerald-600 font-bold shadow-xs";
+                              "bg-yellow-600 text-white border-yellow-600 font-bold shadow-xs";
                           } else if (
                             selectedOpt === optIdx &&
                             selectedOpt !== q.ans

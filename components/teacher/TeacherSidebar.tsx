@@ -204,7 +204,7 @@ export default function TeacherSidebar({
             <span className="text-[13.5px] font-black text-white tracking-tight leading-tight truncate">
               শিক্ষা নোভা
             </span>
-            <span className="text-[9.5px] font-bold text-emerald-400 tracking-wider uppercase leading-none mt-0.5">
+            <span className="text-[9.5px] font-bold text-yellow-400 tracking-wider uppercase leading-none mt-0.5">
               শিক্ষক প্যানেল
             </span>
           </div>
@@ -260,7 +260,7 @@ export default function TeacherSidebar({
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
-                        <div className="w-7 h-7 rounded-md bg-[#16a34a] text-white flex items-center justify-center shadow-xs shrink-0">
+                        <div className="w-7 h-7 rounded-md bg-[#facc15] text-white flex items-center justify-center shadow-xs shrink-0">
                           <Icon className="w-3.5 h-3.5" />
                         </div>
                         <span className="line-clamp-1">{item.name}</span>

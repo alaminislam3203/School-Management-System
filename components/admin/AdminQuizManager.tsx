@@ -1518,11 +1518,11 @@ export default function AdminQuizManager() {
                   onClick={() => setSelectedGroup("commerce")}
                   className={`p-2.5 rounded-xl text-xs font-black transition border flex items-center justify-center gap-2 ${
                     selectedGroup === "commerce"
-                      ? "bg-emerald-600 text-white border-emerald-600 shadow-sm"
-                      : "bg-white text-slate-700 hover:bg-emerald-50 hover:border-emerald-200 border-slate-200"
+                      ? "bg-yellow-600 text-white border-yellow-600 shadow-sm"
+                      : "bg-white text-slate-700 hover:bg-yellow-50 hover:border-yellow-200 border-slate-200"
                   }`}
                 >
-                  <FaBriefcase className="w-4 h-4 text-emerald-600 inline" />
+                  <FaBriefcase className="w-4 h-4 text-yellow-600 inline" />
                   <span>ব্যবসায় শিক্ষা</span>
                 </button>
 

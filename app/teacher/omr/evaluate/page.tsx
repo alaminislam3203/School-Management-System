@@ -566,7 +566,7 @@ export default function OmrEvaluatePage() {
             <button
               onClick={() => fileInputRef.current?.click()}
               title="ছবি যুক্ত করুন"
-              className="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:border-slate-300 text-emerald-600 flex items-center justify-center shadow-2xs transition-colors"
+              className="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:border-slate-300 text-yellow-600 flex items-center justify-center shadow-2xs transition-colors"
             >
               <FaPlus className="w-3.5 h-3.5" />
             </button>

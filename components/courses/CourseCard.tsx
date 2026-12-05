@@ -29,7 +29,7 @@ export default function CourseCard({ course, onEnroll }: CourseCardProps) {
       const currentReturn =
         typeof window !== "undefined" ? window.location.pathname : "/courses";
       const payUrl = `/payment?scope=course&courseId=${encodeURIComponent(
-        course.id
+        course.id,
       )}&returnUrl=${encodeURIComponent(currentReturn)}`;
       router.push(payUrl);
     }
@@ -37,7 +37,8 @@ export default function CourseCard({ course, onEnroll }: CourseCardProps) {
 
   const isClosed = course.status === "closed";
   const hasDiscount =
-    course.originalPrice > course.price || (course.discountAmount && course.discountAmount > 0);
+    course.originalPrice > course.price ||
+    (course.discountAmount && course.discountAmount > 0);
 
   return (
     <>
@@ -59,8 +60,8 @@ export default function CourseCard({ course, onEnroll }: CourseCardProps) {
                   course.badge === "POPULAR"
                     ? "bg-amber-400 text-slate-950 font-black"
                     : course.badge === "NEW"
-                    ? "bg-[#C8102E] text-white"
-                    : "bg-[#0A1E3C] text-white"
+                      ? "bg-[#C8102E] text-white"
+                      : "bg-[#0A1E3C] text-white"
                 }`}
               >
                 {course.badge}
@@ -71,7 +72,7 @@ export default function CourseCard({ course, onEnroll }: CourseCardProps) {
           {/* Top-Right Discount Badge (e.g. 22% ছাড়) */}
           {course.discountPercent && course.discountPercent > 0 ? (
             <div className="absolute top-2 right-2 z-10">
-              <span className="text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-300/90 px-2 py-0.5 rounded-md shadow-xs">
+              <span className="text-xs font-bold bg-yellow-50 text-yellow-700 border border-yellow-300/90 px-2 py-0.5 rounded-md shadow-xs">
                 {course.discountPercent}% ছাড়
               </span>
             </div>
@@ -93,7 +94,7 @@ export default function CourseCard({ course, onEnroll }: CourseCardProps) {
             {/* Pricing Row */}
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-baseline gap-1.5">
-                <span className="text-xl sm:text-2xl font-black text-emerald-600 font-sans tracking-tight">
+                <span className="text-xl sm:text-2xl font-black text-yellow-600 font-sans tracking-tight">
                   ৳{course.price}
                 </span>
                 {course.originalPrice > course.price && (
@@ -104,8 +105,10 @@ export default function CourseCard({ course, onEnroll }: CourseCardProps) {
               </div>
 
               {hasDiscount && (
-                <span className="text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-300/80 px-2 py-0.5 rounded-md">
-                  ৳{course.discountAmount || course.originalPrice - course.price} ছাড়
+                <span className="text-xs font-bold bg-yellow-50 text-yellow-700 border border-yellow-300/80 px-2 py-0.5 rounded-md">
+                  ৳
+                  {course.discountAmount || course.originalPrice - course.price}{" "}
+                  ছাড়
                 </span>
               )}
             </div>

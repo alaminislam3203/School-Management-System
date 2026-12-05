@@ -2103,8 +2103,8 @@ export default function QuizPage() {
                 onClick={() => setSelectedGroup("commerce")}
                 className={`py-2 px-3 rounded-xl text-xs font-black transition border flex items-center justify-center gap-2 ${
                   selectedGroup === "commerce"
-                    ? "bg-emerald-600 text-white border-emerald-600 shadow-sm"
-                    : "bg-slate-50 text-slate-700 hover:bg-emerald-50 hover:border-emerald-200 border-slate-200"
+                    ? "bg-yellow-600 text-white border-yellow-600 shadow-sm"
+                    : "bg-slate-50 text-slate-700 hover:bg-yellow-50 hover:border-yellow-200 border-slate-200"
                 }`}
               >
                 <FaBriefcase className="w-3.5 h-3.5" />

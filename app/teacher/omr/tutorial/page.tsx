@@ -26,11 +26,17 @@ export default function OmrTutorialPage() {
       {/* Breadcrumb Header */}
       <div className="flex items-center justify-between no-print px-1">
         <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
-          <Link href="/teacher" className="hover:text-slate-800 transition-colors">
+          <Link
+            href="/teacher"
+            className="hover:text-slate-800 transition-colors"
+          >
             ড্যাশবোর্ড
           </Link>
           <span>/</span>
-          <Link href="/teacher/omr" className="hover:text-slate-800 transition-colors">
+          <Link
+            href="/teacher/omr"
+            className="hover:text-slate-800 transition-colors"
+          >
             OMR সংক্রান্ত
           </Link>
           <span>/</span>
@@ -42,7 +48,7 @@ export default function OmrTutorialPage() {
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#051e36] hover:bg-[#072a4d] text-white text-xs font-bold shadow-2xs transition-all"
         >
           <span>সরাসরি মূল্যায়ন করুন</span>
-          <FaArrowRight className="w-3 h-3 text-emerald-400" />
+          <FaArrowRight className="w-3 h-3 text-yellow-400" />
         </Link>
       </div>
 
@@ -57,15 +63,21 @@ export default function OmrTutorialPage() {
             <div className="p-4 sm:p-6 flex items-start gap-4 sm:gap-5">
               <div className="w-18 h-18 sm:w-20 sm:h-20 shrink-0 border border-slate-300 rounded-sm flex flex-col items-center justify-center text-slate-900 bg-white shadow-2xs">
                 <FaListUl className="w-6 h-6 text-slate-800 mb-1" />
-                <span className="text-[11px] font-bold text-slate-700">Step 1</span>
+                <span className="text-[11px] font-bold text-slate-700">
+                  Step 1
+                </span>
               </div>
               <div className="space-y-1.5 text-xs sm:text-sm">
-                <h3 className="font-bold text-slate-900 text-sm sm:text-base">Generate OMR</h3>
+                <h3 className="font-bold text-slate-900 text-sm sm:text-base">
+                  Generate OMR
+                </h3>
                 <p className="text-slate-600 leading-relaxed font-normal">
-                  OMR Evaluate করার জন্য প্রথমেই আপনাকে একটি OMR তৈরি করতে হবে। আমাদের Website থেকে তৈরি ব্যতীত OMR Evaluate করতে পারবেন না।
+                  OMR Evaluate করার জন্য প্রথমেই আপনাকে একটি OMR তৈরি করতে হবে।
+                  আমাদের Website থেকে তৈরি ব্যতীত OMR Evaluate করতে পারবেন না।
                 </p>
                 <p className="text-xs text-slate-500">
-                  <span className="font-bold text-slate-700">Note:</span> একটি ইউনিক সেট কোড পাবেন যা পরবর্তী সময়ে Token তৈরিতে লাগবে।
+                  <span className="font-bold text-slate-700">Note:</span> একটি
+                  ইউনিক সেট কোড পাবেন যা পরবর্তী সময়ে Token তৈরিতে লাগবে।
                 </p>
                 <Link
                   href="/teacher/omr"
@@ -81,12 +93,18 @@ export default function OmrTutorialPage() {
             <div className="p-4 sm:p-6 flex items-start gap-4 sm:gap-5">
               <div className="w-18 h-18 sm:w-20 sm:h-20 shrink-0 border border-slate-300 rounded-sm flex flex-col items-center justify-center text-slate-900 bg-white shadow-2xs">
                 <FaKey className="w-6 h-6 text-slate-800 mb-1" />
-                <span className="text-[11px] font-bold text-slate-700">Step 2</span>
+                <span className="text-[11px] font-bold text-slate-700">
+                  Step 2
+                </span>
               </div>
               <div className="space-y-1.5 text-xs sm:text-sm">
-                <h3 className="font-bold text-slate-900 text-sm sm:text-base">Get OMR Token</h3>
+                <h3 className="font-bold text-slate-900 text-sm sm:text-base">
+                  Get OMR Token
+                </h3>
                 <p className="text-slate-600 leading-relaxed font-normal">
-                  একটি OMR Token তৈরি করতে হবে সেখানে আপনার প্রশ্নের উত্তরপত্র, সিলেক্টেড OMR, কতগুলো প্রশ্ন Evaluate করবেন তা সেটআপ করে সংরক্ষণ করবেন।
+                  একটি OMR Token তৈরি করতে হবে সেখানে আপনার প্রশ্নের উত্তরপত্র,
+                  সিলেক্টেড OMR, কতগুলো প্রশ্ন Evaluate করবেন তা সেটআপ করে
+                  সংরক্ষণ করবেন।
                 </p>
                 <Link
                   href="/teacher/omr/tokens"
@@ -102,12 +120,17 @@ export default function OmrTutorialPage() {
             <div className="p-4 sm:p-6 flex items-start gap-4 sm:gap-5">
               <div className="w-18 h-18 sm:w-20 sm:h-20 shrink-0 border border-slate-300 rounded-sm flex flex-col items-center justify-center text-slate-900 bg-white shadow-2xs">
                 <FaSquareCheck className="w-6 h-6 text-slate-800 mb-1" />
-                <span className="text-[11px] font-bold text-slate-700">Step 3</span>
+                <span className="text-[11px] font-bold text-slate-700">
+                  Step 3
+                </span>
               </div>
               <div className="space-y-1.5 text-xs sm:text-sm">
-                <h3 className="font-bold text-slate-900 text-sm sm:text-base">Evaluate OMR</h3>
+                <h3 className="font-bold text-slate-900 text-sm sm:text-base">
+                  Evaluate OMR
+                </h3>
                 <p className="text-slate-600 leading-relaxed font-normal">
-                  Token তৈরি সফল হলে একটি Token ID পাবেন। OMR Evaluate করার সময় Token input দিয়ে Evaluate করুন।
+                  Token তৈরি সফল হলে একটি Token ID পাবেন। OMR Evaluate করার সময়
+                  Token input দিয়ে Evaluate করুন।
                 </p>
                 <Link
                   href="/teacher/omr/evaluate"
@@ -135,7 +158,9 @@ export default function OmrTutorialPage() {
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50 text-slate-700 font-bold">
-                  <th className="py-2.5 px-4 w-44 border-r border-slate-200">Type</th>
+                  <th className="py-2.5 px-4 w-44 border-r border-slate-200">
+                    Type
+                  </th>
                   <th className="py-2.5 px-4">Description</th>
                 </tr>
               </thead>
@@ -145,7 +170,8 @@ export default function OmrTutorialPage() {
                     Update answer script
                   </td>
                   <td className="py-3 px-4 leading-relaxed font-medium">
-                    OMR Evaluate করার জন্য উত্তরপত্র আপডেট করতে হবে, Token থেকে উত্তরপত্র আপডেট করুন
+                    OMR Evaluate করার জন্য উত্তরপত্র আপডেট করতে হবে, Token থেকে
+                    উত্তরপত্র আপডেট করুন
                   </td>
                 </tr>
                 <tr>
@@ -153,7 +179,9 @@ export default function OmrTutorialPage() {
                     Reader not found
                   </td>
                   <td className="py-3 px-4 leading-relaxed font-medium">
-                    OMR Area খুজে পাওয়া যায়নি বুঝাবে, মূল OMR যেন ছবিতে স্পষ্ট থাকে এমন ভাবে ছবি তুলুন। আপনারা ক্যামেরার ফোকাস ঠিক রেখে ছবি তুলবেন।
+                    OMR Area খুজে পাওয়া যায়নি বুঝাবে, মূল OMR যেন ছবিতে স্পষ্ট
+                    থাকে এমন ভাবে ছবি তুলুন। আপনারা ক্যামেরার ফোকাস ঠিক রেখে ছবি
+                    তুলবেন।
                   </td>
                 </tr>
                 <tr>
@@ -161,7 +189,10 @@ export default function OmrTutorialPage() {
                     Mismatch OMR Token and OMR Sheet
                   </td>
                   <td className="py-3 px-4 leading-relaxed font-medium">
-                    টোকেন এ দেয়া OMR Code এর সাথে আপলোডকৃত OMR এর মিল নেই। অথবা ছবি অনেক অপরিচ্ছন্ন দাগ, জমা, অপর্যাপ্ত আলো, ছায়া রয়েছে। এক্ষেত্রে সমাধান হতে পারে আপনার OMR টি CamScanner App দিয়ে স্ক্যানিং কোয়ালিটি Enhance করে নিতে পারেন।
+                    টোকেন এ দেয়া OMR Code এর সাথে আপলোডকৃত OMR এর মিল নেই। অথবা
+                    ছবি অনেক অপরিচ্ছন্ন দাগ, জমা, অপর্যাপ্ত আলো, ছায়া রয়েছে।
+                    এক্ষেত্রে সমাধান হতে পারে আপনার OMR টি CamScanner App দিয়ে
+                    স্ক্যানিং কোয়ালিটি Enhance করে নিতে পারেন।
                   </td>
                 </tr>
               </tbody>
@@ -173,7 +204,8 @@ export default function OmrTutorialPage() {
             3. ALERT BANNER (Screenshot 1)
         ───────────────────────────────────────────────────────────── */}
         <div className="bg-[#fef2f2] text-[#b91c1c] text-xs font-bold text-center py-2 px-4 border-b border-rose-200">
-          যাদের OMR Sheet and OMR Token dose not match সমস্যা হচ্ছে তারা এই সমাধান দেখতে পারেন
+          যাদের OMR Sheet and OMR Token dose not match সমস্যা হচ্ছে তারা এই
+          সমাধান দেখতে পারেন
         </div>
 
         {/* ─────────────────────────────────────────────────────────────
@@ -213,12 +245,16 @@ export default function OmrTutorialPage() {
                   {Array.from({ length: 8 }).map((_, rIdx) => {
                     const qNum = col.start + rIdx;
                     return (
-                      <div key={qNum} className="flex items-center gap-1 justify-center">
+                      <div
+                        key={qNum}
+                        className="flex items-center gap-1 justify-center"
+                      >
                         <span className="w-3 text-right text-[9px] font-bold text-slate-700">
                           {toBnNum(qNum)}
                         </span>
                         {["ক", "খ", "গ", "ঘ"].map((b, bIdx) => {
-                          const isFilled = col.filled.includes(qNum) && bIdx === (qNum % 4);
+                          const isFilled =
+                            col.filled.includes(qNum) && bIdx === qNum % 4;
                           return (
                             <div
                               key={b}
@@ -283,12 +319,16 @@ export default function OmrTutorialPage() {
                   {Array.from({ length: 8 }).map((_, rIdx) => {
                     const qNum = col.start + rIdx;
                     return (
-                      <div key={qNum} className="flex items-center gap-1 justify-center">
+                      <div
+                        key={qNum}
+                        className="flex items-center gap-1 justify-center"
+                      >
                         <span className="w-3 text-right text-[9px] font-black">
                           {toBnNum(qNum)}
                         </span>
                         {["ক", "খ", "গ", "ঘ"].map((b, bIdx) => {
-                          const isFilled = col.filled.includes(qNum) && bIdx === (qNum % 4);
+                          const isFilled =
+                            col.filled.includes(qNum) && bIdx === qNum % 4;
                           return (
                             <div
                               key={b}
@@ -347,12 +387,19 @@ export default function OmrTutorialPage() {
             আমার ভালো ক্যামেরা ফোন নেই, আমি কি Evaluate করতে পারবো না?
           </h3>
           <div className="max-w-xl mx-auto space-y-2 text-xs text-slate-700 leading-relaxed font-medium">
-            <p className="font-bold text-emerald-700 text-sm">অবশ্যই পারবেন।</p>
+            <p className="font-bold text-yellow-700 text-sm">অবশ্যই পারবেন।</p>
             <p>
-              Play Store / App Store থেকে <strong className="text-slate-900 font-bold">CamScanner</strong> অ্যাপটি ডাউনলোড করুন, App টি দিয়ে আপনার ছবিটি <strong className="text-slate-900 font-bold">Black and White</strong> করুন, এবং অতিরিক্ত দাগ ও ছায়া বিমুক্ত করুন। এরপর আপলোড করুন।
+              Play Store / App Store থেকে{" "}
+              <strong className="text-slate-900 font-bold">CamScanner</strong>{" "}
+              অ্যাপটি ডাউনলোড করুন, App টি দিয়ে আপনার ছবিটি{" "}
+              <strong className="text-slate-900 font-bold">
+                Black and White
+              </strong>{" "}
+              করুন, এবং অতিরিক্ত দাগ ও ছায়া বিমুক্ত করুন। এরপর আপলোড করুন।
             </p>
             <p className="text-[11px] text-slate-500 italic pt-1">
-              পরবর্তীতে আপনাদের সুবিধার্থে সরাসরি আমাদের অ্যাপে OMR Evaluator 2.0 ফ্রেমলেস রেজাল্ট দেখার ফিচার প্রোভাইড করা হবে।
+              পরবর্তীতে আপনাদের সুবিধার্থে সরাসরি আমাদের অ্যাপে OMR Evaluator
+              2.0 ফ্রেমলেস রেজাল্ট দেখার ফিচার প্রোভাইড করা হবে।
             </p>
           </div>
         </div>
@@ -392,12 +439,16 @@ export default function OmrTutorialPage() {
                   {Array.from({ length: 8 }).map((_, rIdx) => {
                     const qNum = col.start + rIdx;
                     return (
-                      <div key={qNum} className="flex items-center gap-1 justify-center">
+                      <div
+                        key={qNum}
+                        className="flex items-center gap-1 justify-center"
+                      >
                         <span className="w-3 text-right text-[9px] font-black">
                           {toBnNum(qNum)}
                         </span>
                         {["ক", "খ", "গ", "ঘ"].map((b, bIdx) => {
-                          const isFilled = col.filled.includes(qNum) && bIdx === (qNum % 4);
+                          const isFilled =
+                            col.filled.includes(qNum) && bIdx === qNum % 4;
                           return (
                             <div
                               key={b}
@@ -446,28 +497,43 @@ export default function OmrTutorialPage() {
 
             <div className="grid grid-cols-4 gap-2 text-slate-800 text-[10px] font-bold">
               {[
-                { start: 1, answers: [true, false, true, false, true, false, true, false] },
-                { start: 11, answers: [false, true, false, true, true, false, true, false] },
-                { start: 21, answers: [true, false, true, true, false, true, false, true] },
-                { start: 31, answers: [false, true, true, false, true, false, false, true] },
+                {
+                  start: 1,
+                  answers: [true, false, true, false, true, false, true, false],
+                },
+                {
+                  start: 11,
+                  answers: [false, true, false, true, true, false, true, false],
+                },
+                {
+                  start: 21,
+                  answers: [true, false, true, true, false, true, false, true],
+                },
+                {
+                  start: 31,
+                  answers: [false, true, true, false, true, false, false, true],
+                },
               ].map((col, cIdx) => (
                 <div key={cIdx} className="space-y-1">
                   {col.answers.map((isCorrect, rIdx) => {
                     const qNum = col.start + rIdx;
                     return (
-                      <div key={qNum} className="flex items-center gap-1 justify-center">
+                      <div
+                        key={qNum}
+                        className="flex items-center gap-1 justify-center"
+                      >
                         <span className="w-3 text-right text-[9px] font-bold text-slate-600">
                           {toBnNum(qNum)}
                         </span>
                         {["ক", "খ", "গ", "ঘ"].map((b, bIdx) => {
-                          const isPicked = bIdx === (qNum % 4);
+                          const isPicked = bIdx === qNum % 4;
                           return (
                             <div
                               key={b}
                               className={`w-3.5 h-3.5 rounded-full border text-[7.5px] font-bold flex items-center justify-center leading-none ${
                                 isPicked
                                   ? isCorrect
-                                    ? "bg-emerald-500 text-white border-emerald-600"
+                                    ? "bg-emerald-500 text-white border-yellow-600"
                                     : "bg-red-500 text-white border-red-600"
                                   : "border-slate-300 text-slate-600"
                               }`}
@@ -517,10 +583,10 @@ export default function OmrTutorialPage() {
             <div className="space-y-1">
               <div className="flex justify-between text-[10px] font-bold text-slate-500">
                 <span>Completed</span>
-                <span className="text-emerald-600 font-black">100%</span>
+                <span className="text-yellow-600 font-black">100%</span>
               </div>
               <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                <div className="h-full bg-emerald-500 rounded-full w-full" />
+                <div className="h-full bg-yellow-500 rounded-full w-full" />
               </div>
             </div>
 
@@ -532,7 +598,7 @@ export default function OmrTutorialPage() {
               <div className="p-1.5 rounded-md bg-slate-100 text-slate-700">
                 মোট প্রশ্ন: ৩০
               </div>
-              <div className="p-1.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center gap-1">
+              <div className="p-1.5 rounded-md bg-yellow-50 text-yellow-700 border border-emerald-200 flex items-center justify-center gap-1">
                 <FaCheck className="w-2.5 h-2.5" />
                 <span>সঠিক: ২৪</span>
               </div>
@@ -544,7 +610,9 @@ export default function OmrTutorialPage() {
 
             {/* Bottom Meta */}
             <div className="flex items-center justify-between text-[11px] pt-1">
-              <span className="font-bold text-emerald-600">প্রাপ্ত নম্বর: ৮০</span>
+              <span className="font-bold text-yellow-600">
+                প্রাপ্ত নম্বর: ৮০
+              </span>
               <span className="text-sky-600 font-bold hover:underline cursor-pointer">
                 উত্তরপত্র দেখুন
               </span>
@@ -557,7 +625,7 @@ export default function OmrTutorialPage() {
             {/* Dark Blue Evaluate Now Button */}
             <Link
               href="/teacher/omr/evaluate"
-              className="block w-full py-2.5 bg-[#0a192f] hover:bg-slate-800 text-white font-bold text-xs rounded-lg text-center transition-colors shadow-xs"
+              className="block w-full py-2.5 bg-yellow-400 hover:bg-slate-800 text-slate-950 hover:text-white font-bold text-xs rounded-lg text-center transition-colors shadow-xs"
             >
               Evaluate Now!
             </Link>

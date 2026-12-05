@@ -44,17 +44,17 @@ export default function InstitutionOnboardingModal({
 
   // Form State
   const [institutionName, setInstitutionName] = useState(
-    initialData?.institutionName || ""
+    initialData?.institutionName || "",
   );
   const [institutionEnglishName, setInstitutionEnglishName] = useState(
-    initialData?.institutionEnglishName || ""
+    initialData?.institutionEnglishName || "",
   );
   const [division, setDivision] = useState(initialData?.division || "ঢাকা");
   const [district, setDistrict] = useState(initialData?.district || "ঢাকা");
   const [upazila, setUpazila] = useState(initialData?.upazila || "");
   const [address, setAddress] = useState(initialData?.address || "");
   const [officialPhone, setOfficialPhone] = useState(
-    initialData?.officialPhone || ""
+    initialData?.officialPhone || "",
   );
   const [helpline, setHelpline] = useState(initialData?.helpline || "");
 
@@ -105,7 +105,9 @@ export default function InstitutionOnboardingModal({
         throw new Error(data.error || "প্রতিষ্ঠান সংরক্ষণ করা সম্ভব হয়নি");
       }
 
-      toast.success("প্রতিষ্ঠান রেজিস্ট্রেশন সফল হয়েছে! ৩ মাসের ফ্রি ট্রায়াল সক্রিয় হয়েছে।");
+      toast.success(
+        "প্রতিষ্ঠান রেজিস্ট্রেশন সফল হয়েছে! ৩ মাসের ফ্রি ট্রায়াল সক্রিয় হয়েছে।",
+      );
       onComplete(data.institution);
       onClose();
     } catch (err: any) {
@@ -152,8 +154,8 @@ export default function InstitutionOnboardingModal({
                   step === 1
                     ? "border-2 border-slate-700 bg-white text-slate-800 shadow-xs"
                     : step > 1
-                    ? "bg-emerald-600 text-white"
-                    : "border border-slate-300 text-slate-400"
+                      ? "bg-emerald-600 text-white"
+                      : "border border-slate-300 text-slate-400"
                 }`}
               >
                 {step > 1 ? (
@@ -185,8 +187,8 @@ export default function InstitutionOnboardingModal({
                   step === 2
                     ? "border-2 border-slate-700 bg-white text-slate-800 shadow-xs"
                     : step > 2
-                    ? "bg-emerald-600 text-white"
-                    : "border border-slate-300 text-slate-400"
+                      ? "bg-emerald-600 text-white"
+                      : "border border-slate-300 text-slate-400"
                 }`}
               >
                 {step > 2 ? (
@@ -266,13 +268,16 @@ export default function InstitutionOnboardingModal({
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-hidden focus:border-emerald-600"
                 />
                 <p className="text-[11px] text-slate-400 mt-1">
-                  English প্রশ্নপত্র তৈরি করলে English নাম দিন। অন্যথায় প্রয়োজন নেই।
+                  English প্রশ্নপত্র তৈরি করলে English নাম দিন। অন্যথায় প্রয়োজন
+                  নেই।
                 </p>
               </div>
 
               {/* Informative Note Box matching Screenshot 4 */}
               <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex items-center gap-2">
-                <span className="text-amber-500 text-base leading-none">✨</span>
+                <span className="text-amber-500 text-base leading-none">
+                  ✨
+                </span>
                 <p className="text-xs text-slate-600 font-medium">
                   প্রতিষ্ঠানের নাম প্রশ্নপত্রে স্বয়ংক্রিয়ভাবে ব্যবহার করা যাবে।
                 </p>
@@ -282,7 +287,7 @@ export default function InstitutionOnboardingModal({
               <div className="pt-2 flex justify-end">
                 <button
                   type="submit"
-                  className="px-6 py-2 bg-[#10b981] hover:bg-[#059669] text-white rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors shadow-xs"
+                  className="px-6 py-2 bg-yellow-400 hover:bg-[#0A1E3C] text-white rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors shadow-xs"
                 >
                   <span>পরবর্তী</span>
                   <span>&gt;</span>
@@ -363,7 +368,7 @@ export default function InstitutionOnboardingModal({
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2 bg-[#10b981] hover:bg-[#059669] text-white rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors shadow-xs"
+                  className="px-6 py-2 bg-yellow-400 hover:bg-[#0A1E3C] text-white rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors shadow-xs"
                 >
                   <span>পরবর্তী</span>
                   <span>&gt;</span>
@@ -422,7 +427,7 @@ export default function InstitutionOnboardingModal({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="px-6 py-2 bg-[#10b981] hover:bg-[#059669] disabled:opacity-50 text-white rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors shadow-xs"
+                  className="px-6 py-2 bg-[#facc15] hover:bg-[#059669] disabled:opacity-50 text-white rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors shadow-xs"
                 >
                   {loading ? (
                     <span>সংরক্ষণ হচ্ছে...</span>

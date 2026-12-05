@@ -296,7 +296,7 @@ export function paymentStatusUpdateTemplate({
       label: actionLabel,
       url: `${siteUrl}${actionUrl}`,
       bg: isApproved
-        ? "linear-gradient(135deg,#059669 0%,#047857 100%)"
+        ? "linear-gradient(135deg,#059669 0%,#facc15 100%)"
         : isRejected
         ? "linear-gradient(135deg,#C8102E 0%,#9e0b22 100%)"
         : undefined,

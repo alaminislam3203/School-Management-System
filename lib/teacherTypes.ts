@@ -60,7 +60,7 @@ export const OMR_THEME_COLORS = [
   { name: 'Red', hex: '#e11d48', bg: 'bg-[#e11d48]' },
   { name: 'Slate', hex: '#475569', bg: 'bg-[#475569]' },
   { name: 'Blue', hex: '#2563eb', bg: 'bg-[#2563eb]' },
-  { name: 'Green', hex: '#16a34a', bg: 'bg-[#16a34a]' },
+  { name: 'Green', hex: '#facc15', bg: 'bg-[#facc15]' },
   { name: 'Purple', hex: '#9333ea', bg: 'bg-[#9333ea]' },
   { name: 'Orange', hex: '#ea580c', bg: 'bg-[#ea580c]' },
   { name: 'Cyan', hex: '#0891b2', bg: 'bg-[#0891b2]' },

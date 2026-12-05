@@ -1005,7 +1005,7 @@ export default function SmartboardPage() {
             className="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white text-xs font-bangla border border-white/20 transition-all flex items-center gap-1.5 shadow-2xs"
             title="সব ক্লিয়ার করে নতুন বোর্ড খুলুন"
           >
-            <FaPlus className="w-3 h-3 text-emerald-400" />
+            <FaPlus className="w-3 h-3 text-yellow-400" />
             <span>নতুন বোর্ড</span>
           </button>
 
@@ -1348,7 +1348,7 @@ export default function SmartboardPage() {
                     "#dc2626", // Red
                     "#06b6d4", // Cyan
                     "#2563eb", // Blue
-                    "#10b981", // Green
+                    "#facc15", // Green
                     "#f59e0b", // Amber
                     "#9333ea", // Purple
                     "#0f172a", // Black
@@ -1471,7 +1471,7 @@ export default function SmartboardPage() {
             disabled={currentSlide?.type !== "question"}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-all ${
               currentSlide?.revealedAnswer
-                ? "bg-emerald-600 text-white border-emerald-600 shadow-2xs font-bold"
+                ? "bg-yelllow-600 text-white border-yellow-600 shadow-2xs font-bold"
                 : "border-slate-200 text-slate-700 hover:bg-slate-50"
             }`}
           >

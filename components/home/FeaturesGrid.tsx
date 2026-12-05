@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import React from 'react';
-import Link from 'next/link';
+import React from "react";
+import Link from "next/link";
 import {
   FaLaptopCode,
   FaChalkboardUser,
@@ -18,7 +18,7 @@ import {
   FaFileShield,
   FaQrcode,
   FaBuildingColumns,
-} from 'react-icons/fa6';
+} from "react-icons/fa6";
 
 interface ServiceItem {
   id: string;
@@ -30,116 +30,116 @@ interface ServiceItem {
 
 const ALL_SERVICES: ServiceItem[] = [
   {
-    id: 'srv-1',
-    title: 'অফলাইন/অনলাইন প্রোগ্রাম',
-    subtitle: 'সরাসরি ক্লাসরুম ও ডিজিটাল লাইভ ক্লাস',
+    id: "srv-1",
+    title: "অফলাইন/অনলাইন প্রোগ্রাম",
+    subtitle: "সরাসরি ক্লাসরুম ও ডিজিটাল লাইভ ক্লাস",
     icon: FaLaptopCode,
-    href: '/videos',
+    href: "/videos",
   },
   {
-    id: 'srv-2',
-    title: 'মেধাবী ও অভিজ্ঞ শিক্ষক',
-    subtitle: 'বিষয়ভিত্তিক অভিজ্ঞ শিক্ষকমণ্ডলী দ্বারা পাঠদান',
+    id: "srv-2",
+    title: "মেধাবী ও অভিজ্ঞ শিক্ষক",
+    subtitle: "বিষয়ভিত্তিক অভিজ্ঞ শিক্ষকমণ্ডলী দ্বারা পাঠদান",
     icon: FaChalkboardUser,
-    href: '/about',
+    href: "/about",
   },
   {
-    id: 'srv-3',
-    title: 'মানসম্মত স্টাডি ম্যাটেরিয়ালস',
-    subtitle: 'অধ্যায়ভিত্তিক রঙিন হ্যান্ডনোট ও স্পেশাল শিট',
+    id: "srv-3",
+    title: "মানসম্মত স্টাডি ম্যাটেরিয়ালস",
+    subtitle: "অধ্যায়ভিত্তিক রঙিন হ্যান্ডনোট ও স্পেশাল শিট",
     icon: FaBookBookmark,
-    href: '/pdfs',
+    href: "/pdfs",
   },
   {
-    id: 'srv-4',
-    title: 'কনসেপ্ট বেইজড ক্লাস',
-    subtitle: 'মৌলিক বেসিক ক্লিয়ার ও প্রয়োগমূলক শিক্ষাদান',
+    id: "srv-4",
+    title: "কনসেপ্ট বেইজড ক্লাস",
+    subtitle: "মৌলিক বেসিক ক্লিয়ার ও প্রয়োগমূলক শিক্ষাদান",
     icon: FaUsersViewfinder,
-    href: '/videos',
+    href: "/videos",
   },
   {
-    id: 'srv-5',
-    title: 'ইউনিক এক্সাম সিস্টেম',
-    subtitle: 'সাপ্তাহিক, মাসিক ও বিশেষ মডেল টেস্ট পরীক্ষা',
+    id: "srv-5",
+    title: "ইউনিক এক্সাম সিস্টেম",
+    subtitle: "সাপ্তাহিক, মাসিক ও বিশেষ মডেল টেস্ট পরীক্ষা",
     icon: FaFileSignature,
-    href: '/quiz',
+    href: "/quiz",
   },
   {
-    id: 'srv-6',
-    title: 'AUTO SMS রেজাল্ট',
-    subtitle: 'পরীক্ষা শেষে অভিভাবকের ফোনে স্বয়ংক্রিয় রেজাল্ট SMS',
+    id: "srv-6",
+    title: "AUTO SMS রেজাল্ট",
+    subtitle: "পরীক্ষা শেষে অভিভাবকের ফোনে স্বয়ংক্রিয় রেজাল্ট SMS",
     icon: FaCommentSms,
-    href: '/results',
+    href: "/results",
   },
   {
-    id: 'srv-7',
-    title: 'এক্সাম এনালাইসিস রিপোর্ট',
-    subtitle: 'মার্কশিট, জিপিএ ও সাবজেক্টভিত্তিক দুর্বলতা বিশ্লেষণ',
+    id: "srv-7",
+    title: "এক্সাম এনালাইসিস রিপোর্ট",
+    subtitle: "মার্কশিট, জিপিএ ও সাবজেক্টভিত্তিক দুর্বলতা বিশ্লেষণ",
     icon: FaChartPie,
-    href: '/results',
+    href: "/results",
   },
   {
-    id: 'srv-8',
-    title: 'বেস্ট স্টুডেন্ট পোর্টাল',
-    subtitle: 'রোল হাজিরা, ফলাফল ও ডিজিটাল রিসোর্স ম্যানেজমেন্ট',
+    id: "srv-8",
+    title: "বেস্ট স্টুডেন্ট পোর্টাল",
+    subtitle: "রোল হাজিরা, ফলাফল ও ডিজিটাল রিসোর্স ম্যানেজমেন্ট",
     icon: FaWindowMaximize,
-    href: '/login',
+    href: "/login",
   },
   {
-    id: 'tsrv-1',
-    title: '১ ক্লিকে প্রশ্ন তৈরি',
-    subtitle: '৪র্থ–১২শ শ্রেণির NCTB প্রশ্নব্যাংক থেকে প্রশ্ন তৈরি',
+    id: "tsrv-1",
+    title: "১ ক্লিকে প্রশ্ন তৈরি",
+    subtitle: "৪র্থ–১২শ শ্রেণির NCTB প্রশ্নব্যাংক থেকে প্রশ্ন তৈরি",
     icon: FaPlus,
-    href: '/teacher/new-question',
+    href: "/teacher/new-question",
   },
   {
-    id: 'tsrv-2',
-    title: 'A4 OMR শীট মেকার',
-    subtitle: '২০–১০০ প্রশ্নের বাংলা/ইংরেজি OMR ফর্ম প্রিন্ট',
+    id: "tsrv-2",
+    title: "A4 OMR শীট মেকার",
+    subtitle: "২০–১০০ প্রশ্নের বাংলা/ইংরেজি OMR ফর্ম প্রিন্ট",
     icon: FaQrcode,
-    href: '/teacher/omr',
+    href: "/teacher/omr",
   },
   {
-    id: 'tsrv-3',
-    title: 'ক্যামেরা OMR মূল্যায়ন',
-    subtitle: 'মোবাইল ক্যামেরায় দ্রুত ও নির্ভুল খাতা চেকিং',
+    id: "tsrv-3",
+    title: "ক্যামেরা OMR মূল্যায়ন",
+    subtitle: "মোবাইল ক্যামেরায় দ্রুত ও নির্ভুল খাতা চেকিং",
     icon: FaSquareCheck,
-    href: '/teacher/omr/evaluate',
+    href: "/teacher/omr/evaluate",
   },
   {
-    id: 'tsrv-4',
-    title: 'ক্লাসরুম স্মার্টবোর্ড',
-    subtitle: 'লাইভ MCQ স্লাইড, টাইমার ও ড্রয়িং টুলস',
+    id: "tsrv-4",
+    title: "ক্লাসরুম স্মার্টবোর্ড",
+    subtitle: "লাইভ MCQ স্লাইড, টাইমার ও ড্রয়িং টুলস",
     icon: FaTv,
-    href: '/teacher/smartboard',
+    href: "/teacher/smartboard",
   },
   {
-    id: 'tsrv-5',
-    title: 'পার্সোনাল ডেটাবেজ',
-    subtitle: 'নিজের প্রতিষ্ঠানের প্রশ্ন ও ব্যাচ সংরক্ষণ',
+    id: "tsrv-5",
+    title: "পার্সোনাল ডেটাবেজ",
+    subtitle: "নিজের প্রতিষ্ঠানের প্রশ্ন ও ব্যাচ সংরক্ষণ",
     icon: FaDatabase,
-    href: '/teacher/personal-database',
+    href: "/teacher/personal-database",
   },
   {
-    id: 'tsrv-6',
-    title: 'অনলাইন ব্যাচ পরীক্ষা',
-    subtitle: 'শিক্ষার্থীদের ইনভাইট করে অনলাইন ও অফলাইন এক্সাম',
+    id: "tsrv-6",
+    title: "অনলাইন ব্যাচ পরীক্ষা",
+    subtitle: "শিক্ষার্থীদের ইনভাইট করে অনলাইন ও অফলাইন এক্সাম",
     icon: FaFileSignature,
-    href: '/teacher/exams',
+    href: "/teacher/exams",
   },
   {
-    id: 'tsrv-7',
-    title: 'PDF Protect ও Watermark',
-    subtitle: 'প্রতিষ্ঠানের লোগো ওয়াটারমার্ক ও পাসওয়ার্ড সুরক্ষা',
+    id: "tsrv-7",
+    title: "PDF Protect ও Watermark",
+    subtitle: "প্রতিষ্ঠানের লোগো ওয়াটারমার্ক ও পাসওয়ার্ড সুরক্ষা",
     icon: FaFileShield,
-    href: '/teacher/pdf-tools/protect',
+    href: "/teacher/pdf-tools/protect",
   },
   {
-    id: 'tsrv-8',
-    title: 'PDF to Booklet ও ৯০ দিন ট্রায়াল',
-    subtitle: 'প্রতিষ্ঠানের প্রোফাইল ও বুকলেট মেকার সুবিধা',
+    id: "tsrv-8",
+    title: "PDF to Booklet ও ৯০ দিন ট্রায়াল",
+    subtitle: "প্রতিষ্ঠানের প্রোফাইল ও বুকলেট মেকার সুবিধা",
     icon: FaBuildingColumns,
-    href: '/teacher/pdf-tools/booklet',
+    href: "/teacher/pdf-tools/booklet",
   },
 ];
 
@@ -177,21 +177,21 @@ export default function FeaturesGrid() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-6">
           {ALL_SERVICES.map((item) => {
             const Icon = item.icon;
-            const isTeacherCard = item.id.startsWith('tsrv-');
+            const isTeacherCard = item.id.startsWith("tsrv-");
             const content = (
               <div
                 className={`group h-full bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center text-center space-y-3 cursor-pointer border ${
                   isTeacherCard
-                    ? 'border-slate-200/90 shadow-[0_4px_20px_rgba(15,23,42,0.04)] hover:border-[#051e36]/40 hover:shadow-[0_10px_30px_rgba(5,30,54,0.12)]'
-                    : 'border-red-100/70 shadow-[0_4px_20px_rgba(200,16,46,0.05)] hover:border-[#C8102E]/40 hover:shadow-[0_10px_30px_rgba(200,16,46,0.12)]'
+                    ? "border-slate-200/90 shadow-[0_4px_20px_rgba(15,23,42,0.04)] hover:border-[#051e36]/40 hover:shadow-[0_10px_30px_rgba(5,30,54,0.12)]"
+                    : "border-red-100/70 shadow-[0_4px_20px_rgba(200,16,46,0.05)] hover:border-[#C8102E]/40 hover:shadow-[0_10px_30px_rgba(200,16,46,0.12)]"
                 }`}
               >
                 {/* Center Squircle Icon Container */}
                 <div
                   className={`w-13 h-13 sm:w-16 sm:h-16 rounded-2xl text-white flex items-center justify-center text-xl sm:text-2xl shadow-md group-hover:scale-110 group-hover:rotate-2 transition-transform duration-300 ${
                     isTeacherCard
-                      ? 'bg-gradient-to-br from-[#051e36] via-[#0F2C59] to-[#059669]'
-                      : 'bg-gradient-to-br from-[#FF334B] via-[#E11333] to-[#C8102E]'
+                      ? "bg-gradient-to-br from-[#facc15] via-[#0F2C59] to-[#facc15]"
+                      : "bg-gradient-to-br from-[#FF334B] via-[#E11333] to-[#C8102E]"
                   }`}
                 >
                   <Icon className="w-6 h-6 sm:w-7 sm:h-7" />
@@ -202,8 +202,8 @@ export default function FeaturesGrid() {
                   <h3
                     className={`text-xs sm:text-sm md:text-base font-bold transition-colors leading-snug ${
                       isTeacherCard
-                        ? 'text-[#051e36] group-hover:text-emerald-700'
-                        : 'text-[#0A1E3C] group-hover:text-[#C8102E]'
+                        ? "text-[#051e36] group-hover:text-yellow-700"
+                        : "text-[#0A1E3C] group-hover:text-[#C8102E]"
                     }`}
                   >
                     {item.title}

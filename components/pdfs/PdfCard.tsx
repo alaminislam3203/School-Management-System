@@ -106,7 +106,7 @@ export default function PdfCard({
     ) {
       return {
         gradient:
-          "linear-gradient(135deg, #059669 0%, #047857 50%, #022c22 100%)",
+          "linear-gradient(135deg, #059669 0%, #facc15 50%, #022c22 100%)",
         textColor: "text-emerald-100",
       };
     }

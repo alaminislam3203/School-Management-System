@@ -814,7 +814,7 @@ export default function AdminDashboard({
                   cy="60"
                   r="50"
                   fill="transparent"
-                  stroke="#10B981"
+                  stroke="#facc15"
                   strokeWidth="14"
                   strokeDasharray={`${coachingStrokeDash} ${donutCircumference}`}
                   strokeDashoffset={coachingOffset}
@@ -1046,7 +1046,7 @@ export default function AdminDashboard({
                   cy="60"
                   r="45"
                   fill="transparent"
-                  stroke="#10B981"
+                  stroke="#facc15"
                   strokeWidth="14"
                   strokeDasharray={`${cashStroke} ${payCircumference}`}
                   strokeDashoffset={-(bkashStroke + nagadStroke)}
@@ -1138,7 +1138,7 @@ export default function AdminDashboard({
                   fill="transparent"
                   stroke={
                     attRate >= 80
-                      ? "#0D9488"
+                      ? "#facc15"
                       : attRate >= 50
                         ? "#F59E0B"
                         : "#E11D48"

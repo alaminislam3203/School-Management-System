@@ -202,7 +202,7 @@ export default function OneClickQuestionDemoSection() {
                     onClick={() => toggleQuestion(item.id)}
                     className={`w-full text-left rounded-lg p-3 sm:p-3.5 transition-all cursor-pointer ${
                       isSelected
-                        ? "border-2 border-[#16a34a] bg-emerald-50/20 shadow-2xs"
+                        ? "border-2 border-yellow-400 bg-yellow-50/20 shadow-2xs"
                         : "border border-slate-200 hover:border-slate-300 bg-white"
                     }`}
                   >

@@ -309,8 +309,8 @@ export default function TeacherPortalShowcase() {
 
         <div className="flex md:grid md:grid-cols-3 gap-3.5 sm:gap-5 items-stretch overflow-x-auto md:overflow-visible snap-x snap-mandatory scrollbar-none pb-1 md:pb-0">
           {/* Plan 1: Free Trial (৩ মাস) */}
-          <div className="w-[82%] max-w-[310px] sm:w-[300px] md:w-auto md:max-w-none shrink-0 snap-start md:snap-align-none bg-white rounded-2xl p-5 sm:p-6 border-2 border-emerald-500 shadow-sm flex flex-col justify-between relative overflow-hidden">
-            <div className="absolute top-0 right-0 bg-emerald-600 text-white text-[10px] font-black px-3 py-1 rounded-bl-xl uppercase tracking-wider">
+          <div className="w-[82%] max-w-[310px] sm:w-[300px] md:w-auto md:max-w-none shrink-0 snap-start md:snap-align-none bg-white rounded-2xl p-5 sm:p-6 border-2 border-yellow-400 shadow-sm flex flex-col justify-between relative overflow-hidden">
+            <div className="absolute top-0 right-0 bg-yellow-400 text-slate-950 text-[10px] font-black px-3 py-1 rounded-bl-xl uppercase tracking-wider">
               ৯০ দিন ফ্রি
             </div>
 

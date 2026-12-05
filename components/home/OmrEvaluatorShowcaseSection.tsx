@@ -72,7 +72,7 @@ function BurstCheckIcon() {
     >
       {/* Subtle radiating ticks */}
       <g
-        stroke="#475569"
+        stroke="#facc15"
         strokeWidth="1.3"
         strokeLinecap="round"
         opacity="0.65"
@@ -89,7 +89,7 @@ function BurstCheckIcon() {
       {/* Green Stylized Check */}
       <path
         d="M12.5 21.2L17.8 26.5L28.5 13.5"
-        stroke="#22c55e"
+        stroke="#facc15"
         strokeWidth="3.2"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -140,7 +140,7 @@ function OmrBubble({
   // Phase 3 ("evaluated"): reveal Green (Correct), Red (Wrong), and Green center dot on right answer
   if (state === "correct") {
     return (
-      <span className="w-[17px] h-[17px] sm:w-[19px] sm:h-[19px] rounded-full bg-[#16a34a] border border-[#15803d] inline-block shadow-2xs transition-colors duration-300" />
+      <span className="w-[17px] h-[17px] sm:w-[19px] sm:h-[19px] rounded-full bg-yellow-400 border border-yellow-300 inline-block shadow-2xs transition-colors duration-300" />
     );
   }
   if (state === "wrong") {
@@ -157,13 +157,13 @@ function OmrBubble({
     if (isCalibrationRow) {
       return (
         <span className="w-[17px] h-[17px] sm:w-[19px] sm:h-[19px] rounded-full bg-slate-950 border border-slate-950 inline-flex items-center justify-center transition-colors duration-300">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#22c55e]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
         </span>
       );
     }
     return (
       <span className="w-[17px] h-[17px] sm:w-[19px] sm:h-[19px] rounded-full border border-slate-700 bg-white inline-flex items-center justify-center transition-colors duration-300">
-        <span className="w-2.5 h-2.5 rounded-full bg-[#22c55e]" />
+        <span className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
       </span>
     );
   }
@@ -185,7 +185,7 @@ function OmrColumn({ rows, phase }: { rows: OmrRowData[]; phase: ScanPhase }) {
           </span>
           {row.yellowMark && (
             <span
-              className={`w-3 h-3 bg-amber-300 border border-amber-500 rounded-[2px] -ml-1.5 shrink-0 transition-opacity duration-300 ${
+              className={`w-3 h-3 bg-yellow-300 border border-yellow-500 rounded-[2px] -ml-1.5 shrink-0 transition-opacity duration-300 ${
                 phase === "evaluated" ? "opacity-100" : "opacity-0"
               }`}
             />
@@ -291,7 +291,7 @@ export default function OmrEvaluatorShowcaseSection() {
           {OMR_FEATURES.map((feat, idx) => (
             <div
               key={idx}
-              className="rounded-xl bg-white border border-slate-200/90 hover:border-emerald-300 hover:shadow-md px-4 py-3.5 sm:py-4 transition-all duration-200 flex items-center gap-3 shadow-2xs"
+              className="rounded-xl bg-white border border-slate-200/90 hover:border-yellow-300 hover:shadow-md px-4 py-3.5 sm:py-4 transition-all duration-200 flex items-center gap-3 shadow-2xs"
             >
               <BurstCheckIcon />
               <p className="text-xs sm:text-[13px] font-semibold text-slate-700 leading-snug">
@@ -335,7 +335,7 @@ export default function OmrEvaluatorShowcaseSection() {
                 className="omr-scan-beam pointer-events-none absolute left-0 right-0 h-12 sm:h-14 z-20"
                 style={{
                   background:
-                    "linear-gradient(180deg, rgba(34,197,94,0) 0%, rgba(34,197,94,0.48) 35%, rgba(16,185,129,0.72) 50%, rgba(34,197,94,0.48) 65%, rgba(34,197,94,0) 100%)",
+                    "linear-gradient(180deg, rgba(250,204,21,0) 0%, rgba(250,204,21,0.48) 35%, rgba(234,179,8,0.72) 50%, rgba(250,204,21,0.48) 65%, rgba(250,204,21,0) 100%)",
                 }}
               />
             )}
@@ -348,9 +348,9 @@ export default function OmrEvaluatorShowcaseSection() {
             <span
               className={`w-1.5 h-1.5 rounded-full ${
                 phase === "scanning"
-                  ? "bg-emerald-500 animate-ping"
+                  ? "bg-yellow-400 animate-ping"
                   : phase === "evaluated"
-                    ? "bg-emerald-600"
+                    ? "bg-yellow-500"
                     : "bg-slate-800"
               }`}
             />

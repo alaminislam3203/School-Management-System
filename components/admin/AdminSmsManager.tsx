@@ -604,7 +604,7 @@ export default function AdminSmsManager() {
             type="button"
             onClick={handleToggleSms}
             disabled={togglingSms}
-            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#facc15] hover:bg-[#eab308] text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-2 cursor-pointer shrink-0"
+            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 font-bold text-xs shadow-md transition flex items-center justify-center gap-2 cursor-pointer shrink-0"
           >
             <FaCheck className="w-3.5 h-3.5" />
             <span>সুইচ অন (ON) করুন</span>
@@ -969,7 +969,7 @@ export default function AdminSmsManager() {
                 className={`px-6 py-3 rounded-2xl text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md transition disabled:opacity-50 cursor-pointer ${
                   !isSmsEnabled
                     ? "bg-rose-700 hover:bg-rose-800"
-                    : "bg-[#facc15] hover:bg-[#eab308]"
+                    : "bg-[#facc15] hover:bg-[#0A1E3C]"
                 }`}
               >
                 {sendingDirect ? (

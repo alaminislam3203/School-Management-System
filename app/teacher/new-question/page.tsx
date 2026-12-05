@@ -967,7 +967,7 @@ export default function NewQuestionPage() {
               <button
                 type="button"
                 onClick={handleConfirmSubject}
-                className="px-5 py-1.5 rounded-lg bg-[#facc15] hover:bg-[#eab308] text-white text-xs font-bold transition-colors shadow-2xs"
+                className="px-5 py-1.5 rounded-lg bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 text-xs font-bold transition-colors shadow-2xs"
               >
                 নিশ্চিত করুন
               </button>
@@ -1051,7 +1051,7 @@ export default function NewQuestionPage() {
               <button
                 type="button"
                 onClick={handleConfirmChapter}
-                className="px-5 py-1.5 rounded-lg bg-[#facc15] hover:bg-[#eab308] text-white text-xs font-bold transition-colors shadow-2xs"
+                className="px-5 py-1.5 rounded-lg bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 text-xs font-bold transition-colors shadow-2xs"
               >
                 নিশ্চিত করুন
               </button>

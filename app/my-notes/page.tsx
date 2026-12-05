@@ -256,7 +256,7 @@ export default function MyNotesPage() {
                     <a
                       href={`/api/pdfs/download?pdfId=${encodeURIComponent(pur.pdf.id)}&trxIds=${encodeURIComponent(pur.trxId)}`}
                       download={`${pur.pdf.title}.pdf`}
-                      className="w-full inline-flex items-center justify-center gap-1.5 bg-[#facc15] hover:bg-[#eab308] text-white font-bold py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs shadow-sm transition active:scale-98"
+                      className="w-full inline-flex items-center justify-center gap-1.5 bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 font-bold py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs shadow-sm transition active:scale-98"
                     >
                       <FaDownload className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
                       <span>ডাউনলোড (PDF)</span>

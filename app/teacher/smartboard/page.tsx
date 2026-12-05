@@ -1012,7 +1012,7 @@ export default function SmartboardPage() {
           {/* Load Question Paper Button */}
           <button
             onClick={() => setShowLoadModal(true)}
-            className="px-3 py-1 rounded bg-[#facc15] hover:bg-[#eab308] text-white text-xs font-bangla font-semibold transition-all flex items-center gap-1.5 shadow-2xs"
+            className="px-3 py-1 rounded bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 text-xs font-bangla font-semibold transition-all flex items-center gap-1.5 shadow-2xs"
           >
             <FaFileLines className="w-3 h-3 text-white" />
             <span>প্রশ্নপত্র লোড</span>
@@ -1048,7 +1048,7 @@ export default function SmartboardPage() {
               <div className="p-4 text-center space-y-3">
                 <button
                   onClick={() => setShowLoadModal(true)}
-                  className="w-full py-2 px-3 rounded-lg bg-[#facc15] hover:bg-[#eab308] text-white text-xs font-bold font-bangla transition-colors shadow-2xs"
+                  className="w-full py-2 px-3 rounded-lg bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 text-xs font-bold font-bangla transition-colors shadow-2xs"
                 >
                   প্রশ্নপত্র লোড করুন
                 </button>
@@ -1982,7 +1982,7 @@ export default function SmartboardPage() {
                               searchedQuestions,
                             )
                           }
-                          className="px-3 py-1.5 rounded-lg bg-[#facc15] hover:bg-[#eab308] text-white text-xs font-bold font-bangla shadow-2xs transition-colors flex items-center gap-1.5"
+                          className="px-3 py-1.5 rounded-lg bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 text-xs font-bold font-bangla shadow-2xs transition-colors flex items-center gap-1.5"
                         >
                           <FaCheck className="w-3 h-3" />
                           <span>সবগুলো লোড করুন</span>
@@ -2080,7 +2080,7 @@ export default function SmartboardPage() {
                                 currentStudioPaper.author,
                               )
                             }
-                            className="px-4 py-2 rounded-lg bg-[#facc15] hover:bg-[#eab308] text-white text-xs font-bold font-bangla flex items-center gap-1.5 shadow-2xs transition-colors shrink-0"
+                            className="px-4 py-2 rounded-lg bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 text-xs font-bold font-bangla flex items-center gap-1.5 shadow-2xs transition-colors shrink-0"
                           >
                             <FaCheck className="w-3 h-3" />
                             <span>Select</span>

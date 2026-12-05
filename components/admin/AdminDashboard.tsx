@@ -210,7 +210,7 @@ export default function AdminDashboard({
                 );
                 setTrxSearchQuery("");
               }}
-              className="bg-[#facc15] hover:bg-[#eab308] text-white font-black py-2.5 px-4 rounded-xl text-xs shadow-md transition flex items-center justify-center gap-1.5"
+              className="bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 font-black py-2.5 px-4 rounded-xl text-xs shadow-md transition flex items-center justify-center gap-1.5"
             >
               <FaCheck className="w-3.5 h-3.5" />
               <span>হ্যাঁ, অনুমোদন করুন</span>
@@ -1908,7 +1908,7 @@ export default function AdminDashboard({
                             type="button"
                             disabled={updatingId === pur.id}
                             onClick={() => triggerDashboardTrxConfirmation(pur)}
-                            className="inline-flex items-center gap-1 bg-[#facc15] hover:bg-[#eab308] text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-xs transition disabled:opacity-50"
+                            className="inline-flex items-center gap-1 bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 text-xs font-bold px-3 py-1.5 rounded-xl shadow-xs transition disabled:opacity-50"
                           >
                             <FaCheck className="w-3 h-3" /> অনুমোদন
                           </button>

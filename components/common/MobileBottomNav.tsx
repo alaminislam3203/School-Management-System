@@ -1010,7 +1010,7 @@ export default function MobileBottomNav() {
                 </div>
                 <a
                   href="tel:01712592519"
-                  className="bg-[#facc15] hover:bg-[#eab308] text-white text-[11px] font-bold px-3 py-1.5 rounded-xl shadow-xs transition"
+                  className="bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 text-[11px] font-bold px-3 py-1.5 rounded-xl shadow-xs transition"
                 >
                   কল করুন
                 </a>

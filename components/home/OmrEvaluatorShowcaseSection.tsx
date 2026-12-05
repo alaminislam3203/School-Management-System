@@ -369,7 +369,7 @@ export default function OmrEvaluatorShowcaseSection() {
       <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
         <Link
           href="/teacher/omr/evaluate"
-          className="inline-flex items-center gap-2 px-7 py-2.5 rounded-lg bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 font-bold text-xs sm:text-sm shadow-sm hover:shadow-md transition active:scale-98 cursor-pointer"
+          className="inline-flex items-center gap-2 px-7 py-2.5 rounded-lg bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white font-bold text-xs sm:text-sm shadow-sm hover:shadow-md transition active:scale-98 cursor-pointer"
         >
           <span>OMR Evaluate করুন</span>
           <FaChevronRight className="w-3 h-3" />

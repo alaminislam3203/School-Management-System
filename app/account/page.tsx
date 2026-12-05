@@ -1006,7 +1006,7 @@ export default function AccountPage() {
 
                       <Link
                         href="/teacher/institution"
-                        className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 text-xs font-bold transition shadow-xs shrink-0"
+                        className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white hover:text-white text-xs font-bold transition shadow-xs shrink-0"
                       >
                         <span>
                           {teacherInstitution?.institutionName

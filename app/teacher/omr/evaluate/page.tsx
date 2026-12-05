@@ -391,7 +391,7 @@ export default function OmrEvaluatePage() {
           <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
             <button
               onClick={() => fileInputRef.current?.click()}
-              className="px-5 py-2.5 rounded-lg bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-xs transition-colors"
+              className="px-5 py-2.5 rounded-lg bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-xs transition-colors"
             >
               <FaFolderOpen className="w-4 h-4" />
               <span>Browse Files</span>
@@ -626,7 +626,7 @@ export default function OmrEvaluatePage() {
               onClick={() =>
                 toast.success("ফলাফল এক্সেল শিট ডাউনলোড শুরু হয়েছে")
               }
-              className="px-3 py-1.5 rounded-lg bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 text-xs font-bold font-bangla flex items-center gap-1.5 shadow-2xs transition-colors"
+              className="px-3 py-1.5 rounded-lg bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white text-xs font-bold font-bangla flex items-center gap-1.5 shadow-2xs transition-colors"
             >
               <FaDownload className="w-3 h-3" />
               <span>ডাউনলোড রিপোর্ট</span>

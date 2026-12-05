@@ -301,7 +301,7 @@ export default function PdfCard({
               type="button"
               onClick={handleDynamicDownload}
               disabled={downloading}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 font-bold py-2 sm:py-3 rounded-xl sm:rounded-2xl text-[11px] sm:text-sm shadow-md transition transform active:scale-95 disabled:opacity-75"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white font-bold py-2 sm:py-3 rounded-xl sm:rounded-2xl text-[11px] sm:text-sm shadow-md transition transform active:scale-95 disabled:opacity-75"
             >
               <FaDownload
                 className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${downloading ? "animate-bounce" : ""}`}
@@ -324,7 +324,7 @@ export default function PdfCard({
                 type="button"
                 onClick={handleDynamicDownload}
                 disabled={downloading}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 font-bold py-2 sm:py-3 rounded-xl sm:rounded-2xl text-[11px] sm:text-sm shadow-md transition transform active:scale-95 disabled:opacity-75"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white font-bold py-2 sm:py-3 rounded-xl sm:rounded-2xl text-[11px] sm:text-sm shadow-md transition transform active:scale-95 disabled:opacity-75"
               >
                 <FaDownload
                   className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${downloading ? "animate-bounce" : ""}`}

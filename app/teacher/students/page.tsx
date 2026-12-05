@@ -608,7 +608,7 @@ export default function TeacherStudentsPage() {
                           onClick={() =>
                             handleStudentAction(student.id, "approve")
                           }
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 text-xs font-bold shadow-xs transition-colors cursor-pointer disabled:opacity-60"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white text-xs font-bold shadow-xs transition-colors cursor-pointer disabled:opacity-60"
                         >
                           {isBusy ? (
                             <FaSpinner className="w-3.5 h-3.5 animate-spin" />

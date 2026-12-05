@@ -126,7 +126,7 @@ export default function PurchasesTable({
                   { duration: 5000 },
                 );
               }}
-              className="flex-1 bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 font-bold py-2.5 px-4 rounded-xl text-xs shadow-md transition flex items-center justify-center gap-1.5 active:scale-95"
+              className="flex-1 bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white font-bold py-2.5 px-4 rounded-xl text-xs shadow-md transition flex items-center justify-center gap-1.5 active:scale-95"
             >
               <FaCheck className="w-3.5 h-3.5" />
               <span>হ্যাঁ, পেমেন্ট সফল করুন</span>

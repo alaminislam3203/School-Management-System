@@ -311,7 +311,7 @@ export default function PdfPurchaseModal({
           <button
             type="submit"
             disabled={submitting}
-            className="w-full bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 font-bold py-3 rounded-xl text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2 disabled:opacity-70"
+            className="w-full bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white font-bold py-3 rounded-xl text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2 disabled:opacity-70"
           >
             <span>
               {submitting

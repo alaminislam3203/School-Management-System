@@ -130,7 +130,7 @@ export default async function TeacherLayout({
               ) : (
                 <Link
                   href="/login?callbackUrl=/teacher"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 text-xs font-bold transition-colors shadow-xs"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white text-xs font-bold transition-colors shadow-xs"
                 >
                   <FaRightToBracket className="w-3 h-3" />
                   <span>লগইন</span>

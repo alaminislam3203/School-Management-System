@@ -625,7 +625,7 @@ export default function AdminCoachingFeesManager({
                             <button
                               type="button"
                               onClick={() => handleApprove(record)}
-                              className="px-2.5 py-1 bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-xs cursor-pointer active:scale-95"
+                              className="px-2.5 py-1 bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-xs cursor-pointer active:scale-95"
                               title="অনুমোদন করুন"
                             >
                               <FaCheck className="w-3 h-3" />

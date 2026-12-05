@@ -423,7 +423,7 @@ export default function AdminTeachersManager() {
                           type="button"
                           disabled={isBusy}
                           onClick={() => handleAction(inst.userId, "approve")}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 text-xs font-bold transition cursor-pointer disabled:opacity-60"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white text-xs font-bold transition cursor-pointer disabled:opacity-60"
                         >
                           <FaCircleCheck className="w-3 h-3" />
                           <span>অনুমোদন দিন</span>

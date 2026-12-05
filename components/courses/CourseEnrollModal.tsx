@@ -110,7 +110,7 @@ export default function CourseEnrollModal({
                 <button
                   type="button"
                   onClick={handleWhatsAppEnroll}
-                  className="inline-flex items-center justify-center gap-2 bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition cursor-pointer"
                 >
                   <FaWhatsapp className="w-4 h-4" />
                   <span>হোয়াটসঅ্যাপে দ্রুত মেসেজ দিন</span>
@@ -178,7 +178,7 @@ export default function CourseEnrollModal({
                 <button
                   type="button"
                   onClick={handleWhatsAppEnroll}
-                  className="flex items-center justify-center gap-1.5 bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 font-bold py-2.5 px-3 rounded-xl text-xs transition cursor-pointer"
+                  className="flex items-center justify-center gap-1.5 bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white font-bold py-2.5 px-3 rounded-xl text-xs transition cursor-pointer"
                 >
                   <FaWhatsapp className="w-4 h-4" />
                   <span>WhatsApp ভর্তি</span>

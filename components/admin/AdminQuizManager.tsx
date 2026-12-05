@@ -2051,7 +2051,7 @@ export default function AdminQuizManager() {
           <div className="flex items-center gap-3">
             <button
               type="submit"
-              className="px-6 py-3 rounded-2xl bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 font-black text-xs sm:text-sm shadow-md transition active:scale-98"
+              className="px-6 py-3 rounded-2xl bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white font-black text-xs sm:text-sm shadow-md transition active:scale-98"
             >
               সব প্রশ্ন যোগ করুন (Import Now)
             </button>
@@ -2274,7 +2274,7 @@ export default function AdminQuizManager() {
                 <button
                   type="button"
                   onClick={handleAddNewPackage}
-                  className="px-4 py-1.5 rounded-xl bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 font-black text-xs shadow-sm transition flex items-center gap-1.5"
+                  className="px-4 py-1.5 rounded-xl bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white font-black text-xs shadow-sm transition flex items-center gap-1.5"
                 >
                   <FaPlus className="w-3 h-3" />
                   <span>প্যাকেজ যোগ করুন</span>

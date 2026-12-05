@@ -37,7 +37,7 @@ function writeLocalSubjects(list: NctbSubjectItem[]) {
   } catch {}
 }
 
-export function getPairedClassGrade(grade: number): number | null {
+function getPairedClassGrade(grade: number): number | null {
   if (grade === 9) return 10;
   if (grade === 10) return 9;
   if (grade === 11) return 12;
@@ -45,7 +45,7 @@ export function getPairedClassGrade(grade: number): number | null {
   return null;
 }
 
-export function isMatchingSubject(
+function isMatchingSubject(
   subA: { subjectName: string; bookTitle?: string; subjectCode?: string },
   subB: { subjectName: string; bookTitle?: string; subjectCode?: string }
 ): boolean {
@@ -110,7 +110,7 @@ export function isMatchingSubject(
   return false;
 }
 
-export function syncPairedSubjectsInList(list: any[]): any[] {
+function syncPairedSubjectsInList(list: any[]): any[] {
   if (!Array.isArray(list) || list.length === 0) return list;
   const result = [...list];
   let changed = false;
@@ -148,7 +148,7 @@ let cachedSubjectsList: NctbSubjectItem[] | null = null;
 let lastCacheTimestamp = 0;
 const CACHE_LIFETIME = 60 * 1000; // 60 seconds
 
-export function invalidateSubjectsCache() {
+function invalidateSubjectsCache() {
   cachedSubjectsList = null;
   lastCacheTimestamp = 0;
 }

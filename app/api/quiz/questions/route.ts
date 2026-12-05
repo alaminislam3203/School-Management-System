@@ -27,7 +27,7 @@ try {
 } catch {}
 
 // Map raw JSON keys to standardized platform subject names
-export function mapSubjectKeyToName(key: string, classGrade: number = 6): string {
+function mapSubjectKeyToName(key: string, classGrade: number = 6): string {
   const normalized = key.toLowerCase().trim();
   if (normalized === 'bangla' || normalized === 'bengali') {
     return classGrade === 5 ? 'বাংলা' : 'বাংলা ১ম পত্র';
@@ -54,7 +54,7 @@ export function mapSubjectKeyToName(key: string, classGrade: number = 6): string
 }
 
 // Convert mcq_questions.json structure into flat RawQuestion[]
-export function parseMcqJsonSubject(subjectData: any): RawQuestion[] {
+function parseMcqJsonSubject(subjectData: any): RawQuestion[] {
   const result: RawQuestion[] = [];
   if (!subjectData) return result;
 

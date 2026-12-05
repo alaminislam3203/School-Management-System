@@ -112,8 +112,8 @@ export default function AccountPage() {
           classGrade: data.user.classGrade
             ? data.user.classGrade.toString()
             : userRole === "STUDENT"
-            ? "7"
-            : "",
+              ? "7"
+              : "",
           rollNumber: data.user.rollNumber
             ? data.user.rollNumber.toString()
             : "",
@@ -147,8 +147,8 @@ export default function AccountPage() {
           classGrade: session.user.classGrade
             ? session.user.classGrade.toString()
             : fallbackRole === "STUDENT"
-            ? "7"
-            : "",
+              ? "7"
+              : "",
           rollNumber: session.user.rollNumber
             ? session.user.rollNumber.toString()
             : "",
@@ -213,7 +213,7 @@ export default function AccountPage() {
         window.dispatchEvent(
           new CustomEvent("profile-photo-updated", {
             detail: { image: uploadedUrl },
-          })
+          }),
         );
       }
 
@@ -390,106 +390,106 @@ export default function AccountPage() {
         },
       ]
     : isAdmin
-    ? [
-        {
-          id: "profile",
-          label: "অ্যাডমিন প্রোফাইল তথ্য",
-          sublabel: "নাম, মোবাইল নম্বর ও ছবি আপডেট",
-          href: "/account",
-          icon: FaUser,
-          active: true,
-        },
-        {
-          id: "security",
-          label: "নিরাপত্তা ও পাসওয়ার্ড",
-          sublabel: "পাসওয়ার্ড পরিবর্তন করুন",
-          href: "/password",
-          icon: FaShieldHalved,
-          active: false,
-        },
-        {
-          id: "teacher-dashboard",
-          label: "শিক্ষক ড্যাশবোর্ড",
-          sublabel: "প্রশ্ন, OMR ও স্মার্টবোর্ড",
-          href: "/teacher",
-          icon: FaChalkboardUser,
-          active: false,
-        },
-        {
-          id: "results",
-          label: "পরীক্ষার রেজাল্ট অনুসন্ধান",
-          sublabel: "রোল ও শ্রেণি অনুযায়ী গ্রেডশিট",
-          href: "/results",
-          icon: FaAward,
-          active: false,
-        },
-        {
-          id: "leaderboard",
-          label: "কুইজ লিডারবোর্ড",
-          sublabel: "মেধাতালিকা ও সেরা র‍্যাঙ্কিং স্কোর",
-          href: "/leaderboard",
-          icon: FaTrophy,
-          active: false,
-        },
-      ]
-    : [
-        {
-          id: "profile",
-          label: "প্রোফাইল ও একাডেমিক তথ্য",
-          sublabel: "নাম, শ্রেণি, রোল ও মোবাইল আপডেট",
-          href: "/account",
-          icon: FaUser,
-          active: true,
-        },
-        {
-          id: "security",
-          label: "নিরাপত্তা ও পাসওয়ার্ড",
-          sublabel: "পাসওয়ার্ড পরিবর্তন করুন",
-          href: "/password",
-          icon: FaShieldHalved,
-          active: false,
-        },
-        {
-          id: "notes",
-          label: "আমার শিট ও ফলাফল",
-          sublabel: "সংগৃহীত শিট ও মার্কশিট",
-          href: "/my-notes",
-          icon: FaBookOpen,
-          active: false,
-        },
-        {
-          id: "fee",
-          label: "কোচিং মাসিক ফি (৳১২০০)",
-          sublabel: "অনলাইন ফি জমা ও রসিদ ডাউনলোড",
-          href: "/pay-fee",
-          icon: TbCashBanknote,
-          active: false,
-        },
-        {
-          id: "card",
-          label: "শিক্ষার্থী প্রোফাইল কার্ড",
-          sublabel: "অফিশিয়াল পরিচিতিপত্র দেখুন",
-          href: "/profile",
-          icon: FaGraduationCap,
-          active: false,
-        },
-        {
-          id: "results",
-          label: "পরীক্ষার রেজাল্ট অনুসন্ধান",
-          sublabel: "রোল ও শ্রেণি অনুযায়ী গ্রেডশিট",
-          href: "/results",
-          icon: FaAward,
-          active: false,
-        },
-        {
-          id: "leaderboard",
-          label: "কুইজ লিডারবোর্ড",
-          sublabel: "মেধাতালিকা ও সেরা র‍্যাঙ্কিং স্কোর",
-          href: "/leaderboard",
-          icon: FaTrophy,
-          active: false,
-        },
-      ];
+      ? [
+          {
+            id: "profile",
+            label: "অ্যাডমিন প্রোফাইল তথ্য",
+            sublabel: "নাম, মোবাইল নম্বর ও ছবি আপডেট",
+            href: "/account",
+            icon: FaUser,
+            active: true,
+          },
+          {
+            id: "security",
+            label: "নিরাপত্তা ও পাসওয়ার্ড",
+            sublabel: "পাসওয়ার্ড পরিবর্তন করুন",
+            href: "/password",
+            icon: FaShieldHalved,
+            active: false,
+          },
+          {
+            id: "teacher-dashboard",
+            label: "শিক্ষক ড্যাশবোর্ড",
+            sublabel: "প্রশ্ন, OMR ও স্মার্টবোর্ড",
+            href: "/teacher",
+            icon: FaChalkboardUser,
+            active: false,
+          },
+          {
+            id: "results",
+            label: "পরীক্ষার রেজাল্ট অনুসন্ধান",
+            sublabel: "রোল ও শ্রেণি অনুযায়ী গ্রেডশিট",
+            href: "/results",
+            icon: FaAward,
+            active: false,
+          },
+          {
+            id: "leaderboard",
+            label: "কুইজ লিডারবোর্ড",
+            sublabel: "মেধাতালিকা ও সেরা র‍্যাঙ্কিং স্কোর",
+            href: "/leaderboard",
+            icon: FaTrophy,
+            active: false,
+          },
+        ]
+      : [
+          {
+            id: "profile",
+            label: "প্রোফাইল ও একাডেমিক তথ্য",
+            sublabel: "নাম, শ্রেণি, রোল ও মোবাইল আপডেট",
+            href: "/account",
+            icon: FaUser,
+            active: true,
+          },
+          {
+            id: "security",
+            label: "নিরাপত্তা ও পাসওয়ার্ড",
+            sublabel: "পাসওয়ার্ড পরিবর্তন করুন",
+            href: "/password",
+            icon: FaShieldHalved,
+            active: false,
+          },
+          {
+            id: "notes",
+            label: "আমার শিট ও ফলাফল",
+            sublabel: "সংগৃহীত শিট ও মার্কশিট",
+            href: "/my-notes",
+            icon: FaBookOpen,
+            active: false,
+          },
+          {
+            id: "fee",
+            label: "কোচিং মাসিক ফি (৳১২০০)",
+            sublabel: "অনলাইন ফি জমা ও রসিদ ডাউনলোড",
+            href: "/pay-fee",
+            icon: TbCashBanknote,
+            active: false,
+          },
+          {
+            id: "card",
+            label: "শিক্ষার্থী প্রোফাইল কার্ড",
+            sublabel: "অফিশিয়াল পরিচিতিপত্র দেখুন",
+            href: "/profile",
+            icon: FaGraduationCap,
+            active: false,
+          },
+          {
+            id: "results",
+            label: "পরীক্ষার রেজাল্ট অনুসন্ধান",
+            sublabel: "রোল ও শ্রেণি অনুযায়ী গ্রেডশিট",
+            href: "/results",
+            icon: FaAward,
+            active: false,
+          },
+          {
+            id: "leaderboard",
+            label: "কুইজ লিডারবোর্ড",
+            sublabel: "মেধাতালিকা ও সেরা র‍্যাঙ্কিং স্কোর",
+            href: "/leaderboard",
+            icon: FaTrophy,
+            active: false,
+          },
+        ];
 
   return (
     <div className="-mx-4 sm:-mx-6 lg:-mx-8 -mt-6 sm:-mt-8 -mb-24 lg:-mb-8 px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-24 lg:pb-12 min-h-[calc(100vh-4rem)] bg-gradient-to-b from-[#eef3f9] via-[#f5f8fc] to-[#f8fafc] relative overflow-hidden">
@@ -556,15 +556,15 @@ export default function AccountPage() {
                         profile.role === "ADMIN"
                           ? "bg-amber-400/20 text-amber-200 border-amber-300/30"
                           : profile.role === "TEACHER"
-                          ? "bg-emerald-400/20 text-emerald-200 border-emerald-300/30"
-                          : "bg-sky-400/20 text-sky-200 border-sky-300/30"
+                            ? "bg-emerald-400/20 text-emerald-200 border-emerald-300/30"
+                            : "bg-sky-400/20 text-sky-200 border-sky-300/30"
                       }`}
                     >
                       {profile.role === "ADMIN"
                         ? "অ্যাডমিন"
                         : profile.role === "TEACHER"
-                        ? "শিক্ষক"
-                        : "শিক্ষার্থী"}
+                          ? "শিক্ষক"
+                          : "শিক্ষার্থী"}
                     </span>
                   </div>
 
@@ -769,30 +769,30 @@ export default function AccountPage() {
                       isAdmin
                         ? "bg-amber-400/20 text-amber-200 border-amber-300/30"
                         : isTeacher
-                        ? "bg-emerald-400/20 text-emerald-200 border-emerald-300/30"
-                        : "bg-sky-400/20 text-sky-200 border-sky-300/30"
+                          ? "bg-emerald-400/20 text-emerald-200 border-emerald-300/30"
+                          : "bg-sky-400/20 text-sky-200 border-sky-300/30"
                     }`}
                   >
                     <FaGear className="w-3 h-3" />
                     {isAdmin
                       ? "অ্যাডমিন অ্যাকাউন্ট সেটিংস"
                       : isTeacher
-                      ? "শিক্ষক অ্যাকাউন্ট সেটিংস"
-                      : "একাউন্ট সেটিংস"}
+                        ? "শিক্ষক অ্যাকাউন্ট সেটিংস"
+                        : "একাউন্ট সেটিংস"}
                   </span>
                   <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight">
                     {isAdmin
                       ? "অ্যাডমিন প্রোফাইল ও অ্যাকাউন্ট তথ্য"
                       : isTeacher
-                      ? "শিক্ষকের ব্যক্তিগত প্রোফাইল ও তথ্য"
-                      : "ব্যক্তিগত ও একাডেমিক তথ্য পরিবর্তন"}
+                        ? "শিক্ষকের ব্যক্তিগত প্রোফাইল ও তথ্য"
+                        : "ব্যক্তিগত ও একাডেমিক তথ্য পরিবর্তন"}
                   </h1>
                   <p className="text-xs text-sky-100/80 mt-1.5 max-w-xl leading-relaxed">
                     {isAdmin
                       ? "আপনার অ্যাডমিন নাম, প্রোফাইল ছবি এবং যোগাযোগের নম্বর এখান থেকে আপডেট করুন।"
                       : isTeacher
-                      ? "আপনার নাম, প্রোফাইল ছবি, মোবাইল নম্বর এবং প্রতিষ্ঠানের তথ্য সবসময় হালনাগাদ রাখুন।"
-                      : "আপনার ছবি, মোবাইল নম্বর এবং শ্রেণি-রোল আপডেট করে সবসময় হালনাগাদ রাখুন।"}
+                        ? "আপনার নাম, প্রোফাইল ছবি, মোবাইল নম্বর এবং প্রতিষ্ঠানের তথ্য সবসময় হালনাগাদ রাখুন।"
+                        : "আপনার ছবি, মোবাইল নম্বর এবং শ্রেণি-রোল আপডেট করে সবসময় হালনাগাদ রাখুন।"}
                   </p>
                 </div>
 
@@ -853,534 +853,549 @@ export default function AccountPage() {
               </div>
             </div>
 
-          {/* Alert Message */}
-          {msg && (
-            <div
-              className={`p-3.5 sm:p-4 rounded-2xl text-xs sm:text-sm font-bold transition flex items-center justify-between shadow-sm animate-in fade-in duration-200 ${
-                msg.type === "success"
-                  ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
-                  : "bg-rose-50 text-rose-800 border border-rose-200"
-              }`}
-            >
-              <div className="flex items-center gap-2">
-                {msg.type === "success" ? (
-                  <FaCircleCheck className="text-emerald-600 shrink-0 w-4 h-4" />
-                ) : (
-                  <FaCircleExclamation className="text-rose-600 shrink-0 w-4 h-4" />
-                )}
-                <span>{msg.text}</span>
-              </div>
-              <button
-                onClick={() => setMsg(null)}
-                className="text-xs opacity-70 hover:opacity-100 p-1 cursor-pointer"
+            {/* Alert Message */}
+            {msg && (
+              <div
+                className={`p-3.5 sm:p-4 rounded-2xl text-xs sm:text-sm font-bold transition flex items-center justify-between shadow-sm animate-in fade-in duration-200 ${
+                  msg.type === "success"
+                    ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                    : "bg-rose-50 text-rose-800 border border-rose-200"
+                }`}
               >
-                <FaXmark className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          )}
-
-          {/* Main Profile Edit Form Card */}
-          <div className="bg-white/95 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-slate-200/80 shadow-[0_4px_24px_rgba(15,23,42,0.04)] space-y-6">
-            {/* Photo Upload Box inside Form */}
-            <div className="p-4 sm:p-5 bg-gradient-to-r from-[#f8fafc] via-[#f3f7fc] to-[#eef4fb] rounded-2xl border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="flex items-center gap-3.5 w-full sm:w-auto">
-                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border border-slate-200 bg-white p-0.5 flex items-center justify-center shadow-sm shrink-0">
-                  {profile.image ? (
-                    <img
-                      src={profile.image}
-                      alt={profile.name}
-                      className="w-full h-full rounded-[13px] object-cover"
-                    />
+                <div className="flex items-center gap-2">
+                  {msg.type === "success" ? (
+                    <FaCircleCheck className="text-emerald-600 shrink-0 w-4 h-4" />
                   ) : (
-                    <span className="text-2xl font-black text-[#051e36]">
-                      {profile.name?.charAt(0) || "U"}
-                    </span>
+                    <FaCircleExclamation className="text-rose-600 shrink-0 w-4 h-4" />
                   )}
+                  <span>{msg.text}</span>
                 </div>
-                <div>
-                  <h3 className="text-sm font-black text-slate-800">
-                    প্রোফাইল ছবি পরিবর্তন
-                  </h3>
-                  <p className="text-[11px] text-slate-500 mt-0.5">
-                    JPG, PNG বা WebP ফরম্যাট (সর্বোচ্চ ৫ মেগাবাইট)
-                  </p>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                disabled={uploading}
-                className="w-full sm:w-auto bg-[#051e36] hover:bg-[#092d50] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center justify-center gap-2 shrink-0 active:scale-98 disabled:opacity-60 cursor-pointer"
-              >
-                {uploading ? (
-                  <>
-                    <FaClock className="w-3.5 h-3.5 animate-spin text-sky-300" />
-                    <span>আপলোড হচ্ছে...</span>
-                  </>
-                ) : (
-                  <>
-                    <FaCloudArrowUp className="w-3.5 h-3.5 text-emerald-300" />
-                    <span>নতুন ছবি আপলোড</span>
-                  </>
-                )}
-              </button>
-
-              <input
-                type="file"
-                ref={fileInputRef}
-                onChange={handlePhotoSelect}
-                accept="image/jpeg,image/png,image/webp"
-                className="hidden"
-              />
-            </div>
-
-            {/* Profile Fields Form */}
-            <form
-              onSubmit={handleProfileSubmit}
-              className="space-y-4 text-xs sm:text-sm"
-            >
-              <div>
-                <label className="block font-bold text-slate-700 mb-1.5">
-                  {isTeacher
-                    ? "শিক্ষকের পূর্ণ নাম"
-                    : isAdmin
-                    ? "অ্যাডমিনের পূর্ণ নাম"
-                    : "শিক্ষার্থীর পূর্ণ নাম"}{" "}
-                  <span className="text-rose-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={profile.name}
-                  onChange={(e) =>
-                    setProfile({ ...profile, name: e.target.value })
-                  }
-                  placeholder="আপনার পূর্ণ নাম লিখুন"
-                  className="w-full bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#092d50] focus:ring-2 focus:ring-[#092d50]/10 focus:bg-white transition"
-                />
-              </div>
-
-              <div>
-                <label className="block font-bold text-slate-700 mb-1.5">
-                  নিবন্ধিত ইমেইল ঠিকানা{" "}
-                  <span className="text-slate-400 font-normal">
-                    (অপরিবর্তনযোগ্য)
-                  </span>
-                </label>
-                <input
-                  type="email"
-                  disabled
-                  value={profile.email}
-                  className="w-full bg-slate-100/90 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-500 font-mono cursor-not-allowed"
-                />
-              </div>
-
-              {/* Teacher Institution Info Card (Only for TEACHER) */}
-              {isTeacher && (
-                <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-50/80 to-teal-50/50 border border-emerald-200/90 space-y-3">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
-                        <FaBuildingColumns className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <h4 className="text-xs sm:text-sm font-black text-emerald-950">
-                          {teacherInstitution?.institutionName ||
-                            "প্রতিষ্ঠান এখনো যুক্ত করা হয়নি"}
-                        </h4>
-                        <p className="text-[11px] text-emerald-700">
-                          {teacherInstitution?.institutionName
-                            ? [
-                                teacherInstitution.address,
-                                teacherInstitution.upazila,
-                                teacherInstitution.district,
-                                teacherInstitution.division,
-                              ]
-                                .filter(Boolean)
-                                .join(", ") || "প্রতিষ্ঠানের তথ্য সংযুক্ত আছে"
-                            : "প্রশ্নপত্র ও OMR-এ আপনার প্রতিষ্ঠানের নাম দেখাতে যুক্ত করুন"}
-                        </p>
-                      </div>
-                    </div>
-
-                    <Link
-                      href="/teacher/institution"
-                      className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs shrink-0"
-                    >
-                      <span>
-                        {teacherInstitution?.institutionName
-                          ? "প্রতিষ্ঠান এডিট করুন"
-                          : "প্রতিষ্ঠান যুক্ত করুন"}
-                      </span>
-                      <FaArrowRight className="w-3 h-3" />
-                    </Link>
-                  </div>
-                </div>
-              )}
-
-              {/* Student-Only Academic & Family Fields */}
-              {isStudent && (
-                <>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div>
-                      <label className="block font-bold text-slate-700 mb-1.5">
-                        শ্রেণি (Class 4 - 12)
-                      </label>
-                      <select
-                        value={profile.classGrade}
-                        onChange={(e) =>
-                          setProfile({ ...profile, classGrade: e.target.value })
-                        }
-                        className="w-full bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#092d50] focus:ring-2 focus:ring-[#092d50]/10 focus:bg-white transition text-xs sm:text-sm"
-                      >
-                        <option value="4">৪র্থ শ্রেণি</option>
-                        <option value="5">৫ম শ্রেণি</option>
-                        <option value="6">৬ষ্ঠ শ্রেণি</option>
-                        <option value="7">৭ম শ্রেণি</option>
-                        <option value="8">৮ম শ্রেণি</option>
-                        <option value="9">৯ম শ্রেণি</option>
-                        <option value="10">১০ম শ্রেণি</option>
-                        <option value="11">একাদশ শ্রেণি</option>
-                        <option value="12">দ্বাদশ শ্রেণি</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block font-bold text-slate-700 mb-1.5">
-                        শ্রেণির রোল নম্বর
-                      </label>
-                      <input
-                        type="number"
-                        value={profile.rollNumber}
-                        onChange={(e) =>
-                          setProfile({ ...profile, rollNumber: e.target.value })
-                        }
-                        placeholder="যেমন: 1, 5, 12"
-                        className="w-full bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#092d50] focus:ring-2 focus:ring-[#092d50]/10 focus:bg-white transition text-xs sm:text-sm"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block font-bold text-slate-700 mb-1.5">
-                        ধর্ম (ধর্মীয় বই নির্ধারণ)
-                      </label>
-                      <select
-                        value={profile.religion || "ইসলাম"}
-                        onChange={(e) =>
-                          setProfile({ ...profile, religion: e.target.value })
-                        }
-                        className="w-full bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#092d50] focus:ring-2 focus:ring-[#092d50]/10 focus:bg-white transition text-xs sm:text-sm"
-                      >
-                        <option value="ইসলাম">ইসলাম</option>
-                        <option value="হিন্দু">হিন্দু</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  {/* 4th Subject (ঐচ্ছিক বিষয়) for Class 9 & 10 */}
-                  {(profile.classGrade === "9" ||
-                    profile.classGrade === "10") && (
-                    <div className="p-3.5 bg-gradient-to-r from-purple-50 to-indigo-50/60 rounded-2xl border border-purple-200/90 shadow-xs space-y-1.5">
-                      <div className="flex items-center justify-between">
-                        <label className="block font-black text-purple-900 text-xs sm:text-sm">
-                          ৪র্থ বিষয় / ঐচ্ছিক বিষয় (Optional Subject)
-                        </label>
-                        <span className="text-[10px] font-black text-purple-700 bg-purple-100 px-2 py-0.5 rounded-full border border-purple-200">
-                          এসএসসি কারিকুলাম
-                        </span>
-                      </div>
-                      <select
-                        value={profile.fourthSubject || "উচ্চতর গণিত"}
-                        onChange={(e) =>
-                          setProfile({
-                            ...profile,
-                            fourthSubject: e.target.value,
-                          })
-                        }
-                        className="w-full bg-white border border-purple-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-purple-600 transition text-xs sm:text-sm cursor-pointer shadow-xs"
-                      >
-                        <option value="উচ্চতর গণিত">
-                          উচ্চতর গণিত (Higher Mathematics) — কোড: ১২৬
-                        </option>
-                        <option value="কৃষিশিক্ষা">
-                          কৃষিশিক্ষা (Agricultural Studies) — কোড: ১৩৪
-                        </option>
-                        <option value="গার্হস্থ্য বিজ্ঞান">
-                          গার্হস্থ্য বিজ্ঞান (Home Science) — কোড: ১৫১
-                        </option>
-                      </select>
-                    </div>
-                  )}
-
-                  {/* Parents Names */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block font-bold text-slate-700 mb-1.5">
-                        পিতার নাম (Father&apos;s Name)
-                      </label>
-                      <input
-                        type="text"
-                        value={profile.fatherName}
-                        onChange={(e) =>
-                          setProfile({ ...profile, fatherName: e.target.value })
-                        }
-                        placeholder="যেমন: মো: রফিকুল ইসলাম"
-                        className="w-full bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#092d50] focus:ring-2 focus:ring-[#092d50]/10 focus:bg-white transition text-xs sm:text-sm"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block font-bold text-slate-700 mb-1.5">
-                        মাতার নাম (Mother&apos;s Name)
-                      </label>
-                      <input
-                        type="text"
-                        value={profile.motherName}
-                        onChange={(e) =>
-                          setProfile({ ...profile, motherName: e.target.value })
-                        }
-                        placeholder="যেমন: মোসা: রোকেয়া বেগম"
-                        className="w-full bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#092d50] focus:ring-2 focus:ring-[#092d50]/10 focus:bg-white transition text-xs sm:text-sm"
-                      />
-                    </div>
-                  </div>
-
-                  {/* School & Date of Birth */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block font-bold text-slate-700 mb-1.5">
-                        বিদ্যালয়ের নাম (School Name)
-                      </label>
-                      <input
-                        type="text"
-                        value={profile.schoolName}
-                        onChange={(e) =>
-                          setProfile({ ...profile, schoolName: e.target.value })
-                        }
-                        placeholder="যেমন: নীলফামারী সরকারি উচ্চ বিদ্যালয়"
-                        className="w-full bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#092d50] focus:ring-2 focus:ring-[#092d50]/10 focus:bg-white transition text-xs sm:text-sm"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block font-bold text-slate-700 mb-1.5">
-                        জন্ম তারিখ (Date of Birth)
-                      </label>
-                      <input
-                        type="text"
-                        value={profile.dateOfBirth}
-                        onChange={(e) =>
-                          setProfile({
-                            ...profile,
-                            dateOfBirth: e.target.value,
-                          })
-                        }
-                        placeholder="DD/MM/YYYY"
-                        className="w-full bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#092d50] focus:ring-2 focus:ring-[#092d50]/10 focus:bg-white transition text-xs sm:text-sm"
-                      />
-                    </div>
-                  </div>
-                </>
-              )}
-
-              <div>
-                <label className="block font-bold text-slate-700 mb-1.5">
-                  {isTeacher
-                    ? "মোবাইল নম্বর (শিক্ষক)"
-                    : isAdmin
-                    ? "মোবাইল নম্বর (অ্যাডমিন)"
-                    : "মোবাইল নম্বর (অভিভাবক / শিক্ষার্থী)"}
-                </label>
-                <input
-                  type="tel"
-                  value={profile.phone}
-                  onChange={(e) =>
-                    setProfile({ ...profile, phone: e.target.value })
-                  }
-                  placeholder="01XXXXXXXXX"
-                  className="w-full bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 font-mono font-bold text-slate-800 focus:outline-none focus:border-[#092d50] focus:ring-2 focus:ring-[#092d50]/10 focus:bg-white transition"
-                />
-              </div>
-
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-end">
                 <button
-                  type="submit"
-                  disabled={savingProfile}
-                  className="w-full sm:w-auto bg-gradient-to-r from-[#051e36] to-[#0f3f6c] hover:from-[#092d50] hover:to-[#134e84] text-white font-bold px-8 py-2.5 sm:py-3 rounded-xl shadow-[0_6px_18px_rgba(5,30,54,0.2)] transition active:scale-98 flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+                  onClick={() => setMsg(null)}
+                  className="text-xs opacity-70 hover:opacity-100 p-1 cursor-pointer"
                 >
-                  {savingProfile ? (
+                  <FaXmark className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
+
+            {/* Main Profile Edit Form Card */}
+            <div className="bg-white/95 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-slate-200/80 shadow-[0_4px_24px_rgba(15,23,42,0.04)] space-y-6">
+              {/* Photo Upload Box inside Form */}
+              <div className="p-4 sm:p-5 bg-gradient-to-r from-[#f8fafc] via-[#f3f7fc] to-[#eef4fb] rounded-2xl border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="flex items-center gap-3.5 w-full sm:w-auto">
+                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border border-slate-200 bg-white p-0.5 flex items-center justify-center shadow-sm shrink-0">
+                    {profile.image ? (
+                      <img
+                        src={profile.image}
+                        alt={profile.name}
+                        className="w-full h-full rounded-[13px] object-cover"
+                      />
+                    ) : (
+                      <span className="text-2xl font-black text-[#051e36]">
+                        {profile.name?.charAt(0) || "U"}
+                      </span>
+                    )}
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-black text-slate-800">
+                      প্রোফাইল ছবি পরিবর্তন
+                    </h3>
+                    <p className="text-[11px] text-slate-500 mt-0.5">
+                      JPG, PNG বা WebP ফরম্যাট (সর্বোচ্চ ৫ মেগাবাইট)
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={uploading}
+                  className="w-full sm:w-auto bg-[#051e36] hover:bg-[#092d50] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center justify-center gap-2 shrink-0 active:scale-98 disabled:opacity-60 cursor-pointer"
+                >
+                  {uploading ? (
                     <>
-                      <FaClock className="w-4 h-4 animate-spin" />
-                      <span>সংরক্ষণ করা হচ্ছে...</span>
+                      <FaClock className="w-3.5 h-3.5 animate-spin text-sky-300" />
+                      <span>আপলোড হচ্ছে...</span>
                     </>
                   ) : (
                     <>
-                      <FaCheck className="w-4 h-4 text-emerald-300" />
-                      <span>তথ্য সংরক্ষণ করুন</span>
+                      <FaCloudArrowUp className="w-3.5 h-3.5 text-emerald-300" />
+                      <span>নতুন ছবি আপলোড</span>
                     </>
                   )}
                 </button>
+
+                <input
+                  type="file"
+                  ref={fileInputRef}
+                  onChange={handlePhotoSelect}
+                  accept="image/jpeg,image/png,image/webp"
+                  className="hidden"
+                />
               </div>
-            </form>
-          </div>
 
-          {/* Student Connected Institutions & Exam Results Panel */}
-          {!isTeacher && !isAdmin && <StudentInstitutionsCard />}
-
-          {/* Two-Factor Authentication (2FA) Security Toggle */}
-          <TwoFactorSettingsCard compact />
-
-          {/* Quick Shortcuts Cards Grid (Role-based Dynamic) */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-            <Link
-              href="/password"
-              className="p-4 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 hover:border-[#092d50] shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:shadow-[0_8px_24px_rgba(5,30,54,0.08)] transition flex items-center justify-between group"
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-slate-100 text-[#051e36] flex items-center justify-center shrink-0 group-hover:bg-[#051e36] group-hover:text-white transition">
-                  <FaLock className="w-4 h-4" />
-                </div>
+              {/* Profile Fields Form */}
+              <form
+                onSubmit={handleProfileSubmit}
+                className="space-y-4 text-xs sm:text-sm"
+              >
                 <div>
-                  <p className="text-xs sm:text-sm font-black text-slate-800 group-hover:text-[#051e36] transition">
-                    পাসওয়ার্ড ও নিরাপত্তা
-                  </p>
-                  <p className="text-[10px] text-slate-500">
-                    পাসওয়ার্ড পরিবর্তন করুন
-                  </p>
+                  <label className="block font-bold text-slate-700 mb-1.5">
+                    {isTeacher
+                      ? "শিক্ষকের পূর্ণ নাম"
+                      : isAdmin
+                        ? "অ্যাডমিনের পূর্ণ নাম"
+                        : "শিক্ষার্থীর পূর্ণ নাম"}{" "}
+                    <span className="text-rose-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={profile.name}
+                    onChange={(e) =>
+                      setProfile({ ...profile, name: e.target.value })
+                    }
+                    placeholder="আপনার পূর্ণ নাম লিখুন"
+                    className="w-full bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#092d50] focus:ring-2 focus:ring-[#092d50]/10 focus:bg-white transition"
+                  />
                 </div>
-              </div>
-              <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#092d50] group-hover:translate-x-1 transition-all" />
-            </Link>
 
-            {isTeacher ? (
-              <>
-                <Link
-                  href="/teacher/institution"
-                  className="p-4 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 hover:border-emerald-500 shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:shadow-[0_8px_24px_rgba(16,185,129,0.1)] transition flex items-center justify-between group"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition">
-                      <FaBuildingColumns className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <p className="text-xs sm:text-sm font-black text-slate-800 group-hover:text-emerald-700 transition">
-                        আমার প্রতিষ্ঠান
-                      </p>
-                      <p className="text-[10px] text-slate-500">
-                        নাম, লোগো ও ঠিকানা সেটআপ
-                      </p>
-                    </div>
-                  </div>
-                  <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-1 transition-all" />
-                </Link>
+                <div>
+                  <label className="block font-bold text-slate-700 mb-1.5">
+                    নিবন্ধিত ইমেইল ঠিকানা{" "}
+                    <span className="text-slate-400 font-normal">
+                      (অপরিবর্তনযোগ্য)
+                    </span>
+                  </label>
+                  <input
+                    type="email"
+                    disabled
+                    value={profile.email}
+                    className="w-full bg-slate-100/90 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-500 font-mono cursor-not-allowed"
+                  />
+                </div>
 
-                <Link
-                  href="/teacher/new-question"
-                  className="p-4 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 hover:border-sky-500 shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:shadow-[0_8px_24px_rgba(14,165,233,0.1)] transition flex items-center justify-between group"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0 group-hover:bg-sky-600 group-hover:text-white transition">
-                      <FaSquarePlus className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <p className="text-xs sm:text-sm font-black text-slate-800 group-hover:text-sky-700 transition">
-                        ১ ক্লিকে প্রশ্ন তৈরী
-                      </p>
-                      <p className="text-[10px] text-slate-500">
-                        প্রশ্ন স্টুডিও ও OMR মেকার
-                      </p>
-                    </div>
-                  </div>
-                  <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-sky-600 group-hover:translate-x-1 transition-all" />
-                </Link>
-              </>
-            ) : isAdmin ? (
-              <>
-                <Link
-                  href="/admin"
-                  className="p-4 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 hover:border-amber-500 shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:shadow-[0_8px_24px_rgba(245,158,11,0.1)] transition flex items-center justify-between group"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 group-hover:bg-amber-500 group-hover:text-white transition">
-                      <FaUserShield className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <p className="text-xs sm:text-sm font-black text-slate-800 group-hover:text-amber-700 transition">
-                        অ্যাডমিন প্যানেল
-                      </p>
-                      <p className="text-[10px] text-slate-500">
-                        সকল মডিউল নিয়ন্ত্রণ করুন
-                      </p>
-                    </div>
-                  </div>
-                  <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-amber-600 group-hover:translate-x-1 transition-all" />
-                </Link>
+                {/* Teacher Institution Info Card (Only for TEACHER) */}
+                {isTeacher && (
+                  <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-50/80 to-teal-50/50 border border-emerald-200/90 space-y-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                          <FaBuildingColumns className="w-4 h-4" />
+                        </div>
+                        <div>
+                          <h4 className="text-xs sm:text-sm font-black text-emerald-950">
+                            {teacherInstitution?.institutionName ||
+                              "প্রতিষ্ঠান এখনো যুক্ত করা হয়নি"}
+                          </h4>
+                          <p className="text-[11px] text-emerald-700">
+                            {teacherInstitution?.institutionName
+                              ? [
+                                  teacherInstitution.address,
+                                  teacherInstitution.upazila,
+                                  teacherInstitution.district,
+                                  teacherInstitution.division,
+                                ]
+                                  .filter(Boolean)
+                                  .join(", ") || "প্রতিষ্ঠানের তথ্য সংযুক্ত আছে"
+                              : "প্রশ্নপত্র ও OMR-এ আপনার প্রতিষ্ঠানের নাম দেখাতে যুক্ত করুন"}
+                          </p>
+                        </div>
+                      </div>
 
-                <Link
-                  href="/teacher"
-                  className="p-4 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 hover:border-emerald-500 shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:shadow-[0_8px_24px_rgba(16,185,129,0.1)] transition flex items-center justify-between group"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition">
-                      <FaChalkboardUser className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <p className="text-xs sm:text-sm font-black text-slate-800 group-hover:text-emerald-700 transition">
-                        শিক্ষক ড্যাশবোর্ড
-                      </p>
-                      <p className="text-[10px] text-slate-500">
-                        প্রশ্ন, OMR ও স্মার্টবোর্ড
-                      </p>
+                      <Link
+                        href="/teacher/institution"
+                        className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#facc15] hover:bg-[#eab308] text-white text-xs font-bold transition shadow-xs shrink-0"
+                      >
+                        <span>
+                          {teacherInstitution?.institutionName
+                            ? "প্রতিষ্ঠান এডিট করুন"
+                            : "প্রতিষ্ঠান যুক্ত করুন"}
+                        </span>
+                        <FaArrowRight className="w-3 h-3" />
+                      </Link>
                     </div>
                   </div>
-                  <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-1 transition-all" />
-                </Link>
-              </>
-            ) : (
-              <>
-                <Link
-                  href="/my-notes"
-                  className="p-4 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 hover:border-sky-500 shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:shadow-[0_8px_24px_rgba(14,165,233,0.1)] transition flex items-center justify-between group"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0 group-hover:bg-sky-600 group-hover:text-white transition">
-                      <FaFilePdf className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <p className="text-xs sm:text-sm font-black text-slate-800 group-hover:text-sky-700 transition">
-                        সংগৃহীত শিট ও নোট
-                      </p>
-                      <p className="text-[10px] text-slate-500">
-                        ক্রয়কৃত শিট ডাউনলোড
-                      </p>
-                    </div>
-                  </div>
-                  <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-sky-600 group-hover:translate-x-1 transition-all" />
-                </Link>
+                )}
 
-                <Link
-                  href="/leaderboard"
-                  className="p-4 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 hover:border-amber-500 shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:shadow-[0_8px_24px_rgba(245,158,11,0.1)] transition flex items-center justify-between group"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 group-hover:bg-amber-500 group-hover:text-white transition">
-                      <FaTrophy className="w-4 h-4" />
+                {/* Student-Only Academic & Family Fields */}
+                {isStudent && (
+                  <>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                      <div>
+                        <label className="block font-bold text-slate-700 mb-1.5">
+                          শ্রেণি (Class 4 - 12)
+                        </label>
+                        <select
+                          value={profile.classGrade}
+                          onChange={(e) =>
+                            setProfile({
+                              ...profile,
+                              classGrade: e.target.value,
+                            })
+                          }
+                          className="w-full bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#092d50] focus:ring-2 focus:ring-[#092d50]/10 focus:bg-white transition text-xs sm:text-sm"
+                        >
+                          <option value="4">৪র্থ শ্রেণি</option>
+                          <option value="5">৫ম শ্রেণি</option>
+                          <option value="6">৬ষ্ঠ শ্রেণি</option>
+                          <option value="7">৭ম শ্রেণি</option>
+                          <option value="8">৮ম শ্রেণি</option>
+                          <option value="9">৯ম শ্রেণি</option>
+                          <option value="10">১০ম শ্রেণি</option>
+                          <option value="11">একাদশ শ্রেণি</option>
+                          <option value="12">দ্বাদশ শ্রেণি</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block font-bold text-slate-700 mb-1.5">
+                          শ্রেণির রোল নম্বর
+                        </label>
+                        <input
+                          type="number"
+                          value={profile.rollNumber}
+                          onChange={(e) =>
+                            setProfile({
+                              ...profile,
+                              rollNumber: e.target.value,
+                            })
+                          }
+                          placeholder="যেমন: 1, 5, 12"
+                          className="w-full bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#092d50] focus:ring-2 focus:ring-[#092d50]/10 focus:bg-white transition text-xs sm:text-sm"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block font-bold text-slate-700 mb-1.5">
+                          ধর্ম (ধর্মীয় বই নির্ধারণ)
+                        </label>
+                        <select
+                          value={profile.religion || "ইসলাম"}
+                          onChange={(e) =>
+                            setProfile({ ...profile, religion: e.target.value })
+                          }
+                          className="w-full bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#092d50] focus:ring-2 focus:ring-[#092d50]/10 focus:bg-white transition text-xs sm:text-sm"
+                        >
+                          <option value="ইসলাম">ইসলাম</option>
+                          <option value="হিন্দু">হিন্দু</option>
+                        </select>
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-xs sm:text-sm font-black text-slate-800 group-hover:text-amber-700 transition">
-                        কুইজ লিডারবোর্ড
-                      </p>
-                      <p className="text-[10px] text-slate-500">
-                        মেধাতালিকা ও র‍্যাঙ্কিং
-                      </p>
+
+                    {/* 4th Subject (ঐচ্ছিক বিষয়) for Class 9 & 10 */}
+                    {(profile.classGrade === "9" ||
+                      profile.classGrade === "10") && (
+                      <div className="p-3.5 bg-gradient-to-r from-purple-50 to-indigo-50/60 rounded-2xl border border-purple-200/90 shadow-xs space-y-1.5">
+                        <div className="flex items-center justify-between">
+                          <label className="block font-black text-purple-900 text-xs sm:text-sm">
+                            ৪র্থ বিষয় / ঐচ্ছিক বিষয় (Optional Subject)
+                          </label>
+                          <span className="text-[10px] font-black text-purple-700 bg-purple-100 px-2 py-0.5 rounded-full border border-purple-200">
+                            এসএসসি কারিকুলাম
+                          </span>
+                        </div>
+                        <select
+                          value={profile.fourthSubject || "উচ্চতর গণিত"}
+                          onChange={(e) =>
+                            setProfile({
+                              ...profile,
+                              fourthSubject: e.target.value,
+                            })
+                          }
+                          className="w-full bg-white border border-purple-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-purple-600 transition text-xs sm:text-sm cursor-pointer shadow-xs"
+                        >
+                          <option value="উচ্চতর গণিত">
+                            উচ্চতর গণিত (Higher Mathematics) — কোড: ১২৬
+                          </option>
+                          <option value="কৃষিশিক্ষা">
+                            কৃষিশিক্ষা (Agricultural Studies) — কোড: ১৩৪
+                          </option>
+                          <option value="গার্হস্থ্য বিজ্ঞান">
+                            গার্হস্থ্য বিজ্ঞান (Home Science) — কোড: ১৫১
+                          </option>
+                        </select>
+                      </div>
+                    )}
+
+                    {/* Parents Names */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block font-bold text-slate-700 mb-1.5">
+                          পিতার নাম (Father&apos;s Name)
+                        </label>
+                        <input
+                          type="text"
+                          value={profile.fatherName}
+                          onChange={(e) =>
+                            setProfile({
+                              ...profile,
+                              fatherName: e.target.value,
+                            })
+                          }
+                          placeholder="যেমন: মো: রফিকুল ইসলাম"
+                          className="w-full bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#092d50] focus:ring-2 focus:ring-[#092d50]/10 focus:bg-white transition text-xs sm:text-sm"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block font-bold text-slate-700 mb-1.5">
+                          মাতার নাম (Mother&apos;s Name)
+                        </label>
+                        <input
+                          type="text"
+                          value={profile.motherName}
+                          onChange={(e) =>
+                            setProfile({
+                              ...profile,
+                              motherName: e.target.value,
+                            })
+                          }
+                          placeholder="যেমন: মোসা: রোকেয়া বেগম"
+                          className="w-full bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#092d50] focus:ring-2 focus:ring-[#092d50]/10 focus:bg-white transition text-xs sm:text-sm"
+                        />
+                      </div>
                     </div>
+
+                    {/* School & Date of Birth */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block font-bold text-slate-700 mb-1.5">
+                          বিদ্যালয়ের নাম (School Name)
+                        </label>
+                        <input
+                          type="text"
+                          value={profile.schoolName}
+                          onChange={(e) =>
+                            setProfile({
+                              ...profile,
+                              schoolName: e.target.value,
+                            })
+                          }
+                          placeholder="যেমন: নীলফামারী সরকারি উচ্চ বিদ্যালয়"
+                          className="w-full bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#092d50] focus:ring-2 focus:ring-[#092d50]/10 focus:bg-white transition text-xs sm:text-sm"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block font-bold text-slate-700 mb-1.5">
+                          জন্ম তারিখ (Date of Birth)
+                        </label>
+                        <input
+                          type="text"
+                          value={profile.dateOfBirth}
+                          onChange={(e) =>
+                            setProfile({
+                              ...profile,
+                              dateOfBirth: e.target.value,
+                            })
+                          }
+                          placeholder="DD/MM/YYYY"
+                          className="w-full bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#092d50] focus:ring-2 focus:ring-[#092d50]/10 focus:bg-white transition text-xs sm:text-sm"
+                        />
+                      </div>
+                    </div>
+                  </>
+                )}
+
+                <div>
+                  <label className="block font-bold text-slate-700 mb-1.5">
+                    {isTeacher
+                      ? "মোবাইল নম্বর (শিক্ষক)"
+                      : isAdmin
+                        ? "মোবাইল নম্বর (অ্যাডমিন)"
+                        : "মোবাইল নম্বর (অভিভাবক / শিক্ষার্থী)"}
+                  </label>
+                  <input
+                    type="tel"
+                    value={profile.phone}
+                    onChange={(e) =>
+                      setProfile({ ...profile, phone: e.target.value })
+                    }
+                    placeholder="01XXXXXXXXX"
+                    className="w-full bg-slate-50/70 border border-slate-200/90 rounded-xl px-3.5 py-2.5 font-mono font-bold text-slate-800 focus:outline-none focus:border-[#092d50] focus:ring-2 focus:ring-[#092d50]/10 focus:bg-white transition"
+                  />
+                </div>
+
+                <div className="pt-3 border-t border-slate-100 flex items-center justify-end">
+                  <button
+                    type="submit"
+                    disabled={savingProfile}
+                    className="w-full sm:w-auto bg-gradient-to-r from-[#051e36] to-[#0f3f6c] hover:from-[#092d50] hover:to-[#134e84] text-white font-bold px-8 py-2.5 sm:py-3 rounded-xl shadow-[0_6px_18px_rgba(5,30,54,0.2)] transition active:scale-98 flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+                  >
+                    {savingProfile ? (
+                      <>
+                        <FaClock className="w-4 h-4 animate-spin" />
+                        <span>সংরক্ষণ করা হচ্ছে...</span>
+                      </>
+                    ) : (
+                      <>
+                        <FaCheck className="w-4 h-4 text-emerald-300" />
+                        <span>তথ্য সংরক্ষণ করুন</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            {/* Student Connected Institutions & Exam Results Panel */}
+            {!isTeacher && !isAdmin && <StudentInstitutionsCard />}
+
+            {/* Two-Factor Authentication (2FA) Security Toggle */}
+            <TwoFactorSettingsCard compact />
+
+            {/* Quick Shortcuts Cards Grid (Role-based Dynamic) */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <Link
+                href="/password"
+                className="p-4 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 hover:border-[#092d50] shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:shadow-[0_8px_24px_rgba(5,30,54,0.08)] transition flex items-center justify-between group"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-slate-100 text-[#051e36] flex items-center justify-center shrink-0 group-hover:bg-[#051e36] group-hover:text-white transition">
+                    <FaLock className="w-4 h-4" />
                   </div>
-                  <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-amber-600 group-hover:translate-x-1 transition-all" />
-                </Link>
-              </>
-            )}
-          </div>
+                  <div>
+                    <p className="text-xs sm:text-sm font-black text-slate-800 group-hover:text-[#051e36] transition">
+                      পাসওয়ার্ড ও নিরাপত্তা
+                    </p>
+                    <p className="text-[10px] text-slate-500">
+                      পাসওয়ার্ড পরিবর্তন করুন
+                    </p>
+                  </div>
+                </div>
+                <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#092d50] group-hover:translate-x-1 transition-all" />
+              </Link>
+
+              {isTeacher ? (
+                <>
+                  <Link
+                    href="/teacher/institution"
+                    className="p-4 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 hover:border-emerald-500 shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:shadow-[0_8px_24px_rgba(16,185,129,0.1)] transition flex items-center justify-between group"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition">
+                        <FaBuildingColumns className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <p className="text-xs sm:text-sm font-black text-slate-800 group-hover:text-emerald-700 transition">
+                          আমার প্রতিষ্ঠান
+                        </p>
+                        <p className="text-[10px] text-slate-500">
+                          নাম, লোগো ও ঠিকানা সেটআপ
+                        </p>
+                      </div>
+                    </div>
+                    <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-1 transition-all" />
+                  </Link>
+
+                  <Link
+                    href="/teacher/new-question"
+                    className="p-4 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 hover:border-sky-500 shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:shadow-[0_8px_24px_rgba(14,165,233,0.1)] transition flex items-center justify-between group"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0 group-hover:bg-sky-600 group-hover:text-white transition">
+                        <FaSquarePlus className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <p className="text-xs sm:text-sm font-black text-slate-800 group-hover:text-sky-700 transition">
+                          ১ ক্লিকে প্রশ্ন তৈরী
+                        </p>
+                        <p className="text-[10px] text-slate-500">
+                          প্রশ্ন স্টুডিও ও OMR মেকার
+                        </p>
+                      </div>
+                    </div>
+                    <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-sky-600 group-hover:translate-x-1 transition-all" />
+                  </Link>
+                </>
+              ) : isAdmin ? (
+                <>
+                  <Link
+                    href="/admin"
+                    className="p-4 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 hover:border-amber-500 shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:shadow-[0_8px_24px_rgba(245,158,11,0.1)] transition flex items-center justify-between group"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 group-hover:bg-amber-500 group-hover:text-white transition">
+                        <FaUserShield className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <p className="text-xs sm:text-sm font-black text-slate-800 group-hover:text-amber-700 transition">
+                          অ্যাডমিন প্যানেল
+                        </p>
+                        <p className="text-[10px] text-slate-500">
+                          সকল মডিউল নিয়ন্ত্রণ করুন
+                        </p>
+                      </div>
+                    </div>
+                    <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-amber-600 group-hover:translate-x-1 transition-all" />
+                  </Link>
+
+                  <Link
+                    href="/teacher"
+                    className="p-4 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 hover:border-emerald-500 shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:shadow-[0_8px_24px_rgba(16,185,129,0.1)] transition flex items-center justify-between group"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition">
+                        <FaChalkboardUser className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <p className="text-xs sm:text-sm font-black text-slate-800 group-hover:text-emerald-700 transition">
+                          শিক্ষক ড্যাশবোর্ড
+                        </p>
+                        <p className="text-[10px] text-slate-500">
+                          প্রশ্ন, OMR ও স্মার্টবোর্ড
+                        </p>
+                      </div>
+                    </div>
+                    <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-1 transition-all" />
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <Link
+                    href="/my-notes"
+                    className="p-4 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 hover:border-sky-500 shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:shadow-[0_8px_24px_rgba(14,165,233,0.1)] transition flex items-center justify-between group"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0 group-hover:bg-sky-600 group-hover:text-white transition">
+                        <FaFilePdf className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <p className="text-xs sm:text-sm font-black text-slate-800 group-hover:text-sky-700 transition">
+                          সংগৃহীত শিট ও নোট
+                        </p>
+                        <p className="text-[10px] text-slate-500">
+                          ক্রয়কৃত শিট ডাউনলোড
+                        </p>
+                      </div>
+                    </div>
+                    <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-sky-600 group-hover:translate-x-1 transition-all" />
+                  </Link>
+
+                  <Link
+                    href="/leaderboard"
+                    className="p-4 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/80 hover:border-amber-500 shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:shadow-[0_8px_24px_rgba(245,158,11,0.1)] transition flex items-center justify-between group"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 group-hover:bg-amber-500 group-hover:text-white transition">
+                        <FaTrophy className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <p className="text-xs sm:text-sm font-black text-slate-800 group-hover:text-amber-700 transition">
+                          কুইজ লিডারবোর্ড
+                        </p>
+                        <p className="text-[10px] text-slate-500">
+                          মেধাতালিকা ও র‍্যাঙ্কিং
+                        </p>
+                      </div>
+                    </div>
+                    <FaArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-amber-600 group-hover:translate-x-1 transition-all" />
+                  </Link>
+                </>
+              )}
+            </div>
           </main>
         </div>
       </div>

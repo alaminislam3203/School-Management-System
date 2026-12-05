@@ -373,7 +373,7 @@ export default function OmrTokensPage() {
 
           <button
             onClick={() => setShowCreateModal(true)}
-            className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-colors"
+            className="px-4 py-2 rounded-lg bg-[#facc15] hover:bg-[#eab308] text-white text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-colors"
           >
             <FaPlus className="w-3 h-3" />
             <span>+ New Token</span>

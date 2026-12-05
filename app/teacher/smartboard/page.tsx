@@ -96,7 +96,8 @@ const DEFAULT_QUESTIONS: SmartboardQuestion[] = [
   {
     id: "q-4",
     questionNumber: 4,
-    questionText: "'তোমাকে পাওয়ার জন্যে, হে স্বাধীনতা' কবিতায় বর্ণিত মাঝির নাম কী?",
+    questionText:
+      "'তোমাকে পাওয়ার জন্যে, হে স্বাধীনতা' কবিতায় বর্ণিত মাঝির নাম কী?",
     options: [
       { label: "ক", text: "সগীর আলী" },
       { label: "খ", text: "করিম শেখ" },
@@ -148,7 +149,8 @@ const DEFAULT_QUESTIONS: SmartboardQuestion[] = [
   {
     id: "q-8",
     questionNumber: 8,
-    questionText: "'তোমাকে পাওয়ার জন্যে, হে স্বাধীনতা' কবিতায় তেজি তরুণদের পদভারে ব্যক্ত হয়েছে —",
+    questionText:
+      "'তোমাকে পাওয়ার জন্যে, হে স্বাধীনতা' কবিতায় তেজি তরুণদের পদভারে ব্যক্ত হয়েছে —",
     options: [
       { label: "ক", text: "i ও ii" },
       { label: "খ", text: "i ও iii" },
@@ -161,7 +163,8 @@ const DEFAULT_QUESTIONS: SmartboardQuestion[] = [
   {
     id: "q-9",
     questionNumber: 9,
-    questionText: "সকলের তরে সকলে আমরা প্রত্যেকে মোরা পরের তরে — উদ্দীপক ও 'উমর ফারুক' কবিতায় ফুটে উঠেছে —",
+    questionText:
+      "সকলের তরে সকলে আমরা প্রত্যেকে মোরা পরের তরে — উদ্দীপক ও 'উমর ফারুক' কবিতায় ফুটে উঠেছে —",
     options: [
       { label: "ক", text: "i ও ii" },
       { label: "খ", text: "i ও iii" },
@@ -241,7 +244,9 @@ export default function SmartboardPage() {
   const [searchPaperQuery, setSearchPaperQuery] = useState<string>("");
   const [searchedQuestions, setSearchedQuestions] = useState<any[]>([]);
   const [isLoadingSearch, setIsLoadingSearch] = useState<boolean>(false);
-  const [currentStudioPaper, setCurrentStudioPaper] = useState<any | null>(null);
+  const [currentStudioPaper, setCurrentStudioPaper] = useState<any | null>(
+    null,
+  );
 
   const currentSlide = slides[currentSlideIdx];
 
@@ -293,7 +298,8 @@ export default function SmartboardPage() {
       setIsFullscreen(Boolean(document.fullscreenElement));
     };
     document.addEventListener("fullscreenchange", handleFsChange);
-    return () => document.removeEventListener("fullscreenchange", handleFsChange);
+    return () =>
+      document.removeEventListener("fullscreenchange", handleFsChange);
   }, []);
 
   // Fetch institution name for branding
@@ -332,7 +338,8 @@ export default function SmartboardPage() {
             setPaperTitle(parsed.title || "মডেল টেস্ট");
             if (parsed.author) setAuthorBrand(parsed.author);
 
-              const loadedSlides: SlideItem[] = parsed.questions.map((q: any, i: number) => ({
+            const loadedSlides: SlideItem[] = parsed.questions.map(
+              (q: any, i: number) => ({
                 id: "slide-" + (q.id || i + 1),
                 type: "question",
                 question: {
@@ -341,26 +348,37 @@ export default function SmartboardPage() {
                   questionText: q.questionText || q.q,
                   options: Array.isArray(q.options)
                     ? q.options.map((opt: any, oIdx: number) => ({
-                        label: typeof opt === "string" ? ["ক", "খ", "গ", "ঘ"][oIdx] : (opt.label || ["ক", "খ", "গ", "ঘ"][oIdx]),
-                        text: typeof opt === "string" ? opt : (opt.text || ""),
+                        label:
+                          typeof opt === "string"
+                            ? ["ক", "খ", "গ", "ঘ"][oIdx]
+                            : opt.label || ["ক", "খ", "গ", "ঘ"][oIdx],
+                        text: typeof opt === "string" ? opt : opt.text || "",
                       }))
                     : (q.opts || []).map((optText: string, oIdx: number) => ({
                         label: ["ক", "খ", "গ", "ঘ"][oIdx] || String(oIdx + 1),
                         text: optText,
                       })),
-                  correctAnswer: typeof q.correctAnswer === "number" ? q.correctAnswer : (typeof q.ans === "number" ? q.ans : 0),
+                  correctAnswer:
+                    typeof q.correctAnswer === "number"
+                      ? q.correctAnswer
+                      : typeof q.ans === "number"
+                        ? q.ans
+                        : 0,
                   boardTag: q.boardTag || q.info || parsed.subject || "",
                 },
                 selectedOption: null,
                 revealedAnswer: false,
-              }));
+              }),
+            );
 
-              setSlides(loadedSlides);
-              setCurrentSlideIdx(0);
-              toast.success(`${loadedSlides.length}টি প্রশ্ন নিয়ে স্মার্টবোর্ড প্রস্তুত!`);
-              return;
-            }
+            setSlides(loadedSlides);
+            setCurrentSlideIdx(0);
+            toast.success(
+              `${loadedSlides.length}টি প্রশ্ন নিয়ে স্মার্টবোর্ড প্রস্তুত!`,
+            );
+            return;
           }
+        }
       } catch (err) {
         console.warn("Error reading teacher_smartboard_current_paper:", err);
       }
@@ -382,8 +400,8 @@ export default function SmartboardPage() {
       try {
         const res = await fetch(
           `/api/teacher/questions?search=${encodeURIComponent(
-            searchPaperQuery.trim()
-          )}&limit=15`
+            searchPaperQuery.trim(),
+          )}&limit=15`,
         );
         const data = await res.json();
         if (data.success && Array.isArray(data.questions)) {
@@ -410,8 +428,8 @@ export default function SmartboardPage() {
     // Update slide data
     setSlides((prev) =>
       prev.map((s, idx) =>
-        idx === currentSlideIdx ? { ...s, canvasDataUrl: dataUrl } : s
-      )
+        idx === currentSlideIdx ? { ...s, canvasDataUrl: dataUrl } : s,
+      ),
     );
   };
 
@@ -435,14 +453,14 @@ export default function SmartboardPage() {
       img.src = prevData;
       setSlides((prev) =>
         prev.map((s, idx) =>
-          idx === currentSlideIdx ? { ...s, canvasDataUrl: prevData } : s
-        )
+          idx === currentSlideIdx ? { ...s, canvasDataUrl: prevData } : s,
+        ),
       );
     } else {
       setSlides((prev) =>
         prev.map((s, idx) =>
-          idx === currentSlideIdx ? { ...s, canvasDataUrl: undefined } : s
-        )
+          idx === currentSlideIdx ? { ...s, canvasDataUrl: undefined } : s,
+        ),
       );
     }
   };
@@ -465,13 +483,17 @@ export default function SmartboardPage() {
     img.src = nextData;
     setSlides((prev) =>
       prev.map((s, idx) =>
-        idx === currentSlideIdx ? { ...s, canvasDataUrl: nextData } : s
-      )
+        idx === currentSlideIdx ? { ...s, canvasDataUrl: nextData } : s,
+      ),
     );
   };
 
   // ─── DRAWING EVENT HANDLERS ───
-  const getCanvasCoords = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
+  const getCanvasCoords = (
+    e:
+      | React.MouseEvent<HTMLCanvasElement>
+      | React.TouchEvent<HTMLCanvasElement>,
+  ) => {
     const canvas = canvasRef.current;
     if (!canvas) return { x: 0, y: 0 };
     const rect = canvas.getBoundingClientRect();
@@ -491,7 +513,11 @@ export default function SmartboardPage() {
     };
   };
 
-  const startDrawing = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
+  const startDrawing = (
+    e:
+      | React.MouseEvent<HTMLCanvasElement>
+      | React.TouchEvent<HTMLCanvasElement>,
+  ) => {
     if (activeTool === "pointer") return;
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -503,7 +529,12 @@ export default function SmartboardPage() {
     startPosRef.current = { x, y };
 
     // Save snapshot for shapes (rect, circle, arrow)
-    snapshotDataRef.current = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    snapshotDataRef.current = ctx.getImageData(
+      0,
+      0,
+      canvas.width,
+      canvas.height,
+    );
 
     ctx.beginPath();
     ctx.moveTo(x, y);
@@ -522,7 +553,11 @@ export default function SmartboardPage() {
     }
   };
 
-  const drawMove = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
+  const drawMove = (
+    e:
+      | React.MouseEvent<HTMLCanvasElement>
+      | React.TouchEvent<HTMLCanvasElement>,
+  ) => {
     if (!isDrawingRef.current) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -546,11 +581,20 @@ export default function SmartboardPage() {
           startPosRef.current.x,
           startPosRef.current.y,
           x - startPosRef.current.x,
-          y - startPosRef.current.y
+          y - startPosRef.current.y,
         );
       } else if (activeTool === "circle") {
-        const radius = Math.hypot(x - startPosRef.current.x, y - startPosRef.current.y);
-        ctx.arc(startPosRef.current.x, startPosRef.current.y, radius, 0, Math.PI * 2);
+        const radius = Math.hypot(
+          x - startPosRef.current.x,
+          y - startPosRef.current.y,
+        );
+        ctx.arc(
+          startPosRef.current.x,
+          startPosRef.current.y,
+          radius,
+          0,
+          Math.PI * 2,
+        );
         ctx.stroke();
       } else if (activeTool === "arrow") {
         drawArrow(ctx, startPosRef.current.x, startPosRef.current.y, x, y);
@@ -558,7 +602,11 @@ export default function SmartboardPage() {
     }
   };
 
-  const endDrawing = (e?: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
+  const endDrawing = (
+    e?:
+      | React.MouseEvent<HTMLCanvasElement>
+      | React.TouchEvent<HTMLCanvasElement>,
+  ) => {
     if (!isDrawingRef.current) return;
     isDrawingRef.current = false;
     const canvas = canvasRef.current;
@@ -587,8 +635,12 @@ export default function SmartboardPage() {
       if (clientX && clientY) {
         const rect = canvas.getBoundingClientRect();
         const curX = (clientX - rect.left) * (canvas.width / (rect.width || 1));
-        const curY = (clientY - rect.top) * (canvas.height / (rect.height || 1));
-        const dist = Math.hypot(curX - startPosRef.current.x, curY - startPosRef.current.y);
+        const curY =
+          (clientY - rect.top) * (canvas.height / (rect.height || 1));
+        const dist = Math.hypot(
+          curX - startPosRef.current.x,
+          curY - startPosRef.current.y,
+        );
 
         if (dist < 10) {
           const elements = document.elementsFromPoint(clientX, clientY);
@@ -615,8 +667,8 @@ export default function SmartboardPage() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     setSlides((prev) =>
       prev.map((s, idx) =>
-        idx === currentSlideIdx ? { ...s, canvasDataUrl: undefined } : s
-      )
+        idx === currentSlideIdx ? { ...s, canvasDataUrl: undefined } : s,
+      ),
     );
     setUndoStack([]);
     setRedoStack([]);
@@ -644,7 +696,7 @@ export default function SmartboardPage() {
     fromX: number,
     fromY: number,
     toX: number,
-    toY: number
+    toY: number,
   ) {
     const headLen = 14;
     const angle = Math.atan2(toY - fromY, toX - fromX);
@@ -656,11 +708,11 @@ export default function SmartboardPage() {
     ctx.moveTo(toX, toY);
     ctx.lineTo(
       toX - headLen * Math.cos(angle - Math.PI / 6),
-      toY - headLen * Math.sin(angle - Math.PI / 6)
+      toY - headLen * Math.sin(angle - Math.PI / 6),
     );
     ctx.lineTo(
       toX - headLen * Math.cos(angle + Math.PI / 6),
-      toY - headLen * Math.sin(angle + Math.PI / 6)
+      toY - headLen * Math.sin(angle + Math.PI / 6),
     );
     ctx.lineTo(toX, toY);
     ctx.fillStyle = penColor;
@@ -708,8 +760,10 @@ export default function SmartboardPage() {
     if (!currentSlide || currentSlide.type !== "question") return;
     setSlides((prev) =>
       prev.map((s, idx) =>
-        idx === currentSlideIdx ? { ...s, revealedAnswer: !s.revealedAnswer } : s
-      )
+        idx === currentSlideIdx
+          ? { ...s, revealedAnswer: !s.revealedAnswer }
+          : s,
+      ),
     );
   };
 
@@ -722,8 +776,8 @@ export default function SmartboardPage() {
               ...s,
               selectedOption: s.selectedOption === optIdx ? null : optIdx,
             }
-          : s
-      )
+          : s,
+      ),
     );
   };
 
@@ -745,7 +799,11 @@ export default function SmartboardPage() {
   // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLTextAreaElement
+      )
+        return;
       if (e.key === "ArrowLeft") handlePrevSlide();
       else if (e.key === "ArrowRight") handleNextSlide();
       else if (e.key === " ") {
@@ -758,11 +816,16 @@ export default function SmartboardPage() {
   }, [currentSlideIdx, slides.length]);
 
   // Load question paper from modal or API
-  const handleLoadPaper = (title: string, customQList?: any[], brandName?: string) => {
+  const handleLoadPaper = (
+    title: string,
+    customQList?: any[],
+    brandName?: string,
+  ) => {
     setPaperTitle(title);
     if (brandName) setAuthorBrand(brandName);
 
-    const source = customQList && customQList.length > 0 ? customQList : DEFAULT_QUESTIONS;
+    const source =
+      customQList && customQList.length > 0 ? customQList : DEFAULT_QUESTIONS;
     const newSlides: SlideItem[] = source.map((q: any, i: number) => ({
       id: "slide-" + (q.id || i + 1),
       type: "question",
@@ -772,8 +835,11 @@ export default function SmartboardPage() {
         questionText: q.questionText || q.q,
         options: Array.isArray(q.options)
           ? q.options.map((opt: any, oIdx: number) => ({
-              label: typeof opt === "string" ? ["ক", "খ", "গ", "ঘ"][oIdx] : (opt.label || ["ক", "খ", "গ", "ঘ"][oIdx]),
-              text: typeof opt === "string" ? opt : (opt.text || ""),
+              label:
+                typeof opt === "string"
+                  ? ["ক", "খ", "গ", "ঘ"][oIdx]
+                  : opt.label || ["ক", "খ", "গ", "ঘ"][oIdx],
+              text: typeof opt === "string" ? opt : opt.text || "",
             }))
           : (q.opts || []).map((optText: string, oIdx: number) => ({
               label: ["ক", "খ", "গ", "ঘ"][oIdx] || String(oIdx + 1),
@@ -783,8 +849,8 @@ export default function SmartboardPage() {
           typeof q.correctAnswer === "number"
             ? q.correctAnswer
             : typeof q.ans === "number"
-            ? q.ans
-            : 0,
+              ? q.ans
+              : 0,
         boardTag: q.boardTag || q.info || q.chapter || "",
       },
       selectedOption: null,
@@ -802,8 +868,16 @@ export default function SmartboardPage() {
     try {
       const res = await fetch("/api/teacher/questions?subject=ICT&limit=25");
       const data = await res.json();
-      if (data.success && Array.isArray(data.questions) && data.questions.length > 0) {
-        handleLoadPaper("তথ্য ও যোগাযোগ প্রযুক্তি (ICT) মডেল টেস্ট", data.questions, "এইচএসসি ২০২৬");
+      if (
+        data.success &&
+        Array.isArray(data.questions) &&
+        data.questions.length > 0
+      ) {
+        handleLoadPaper(
+          "তথ্য ও যোগাযোগ প্রযুক্তি (ICT) মডেল টেস্ট",
+          data.questions,
+          "এইচএসসি ২০২৬",
+        );
       } else {
         handleLoadPaper("তথ্য ও যোগাযোগ প্রযুক্তি (ICT)", DEFAULT_QUESTIONS);
       }
@@ -856,8 +930,7 @@ export default function SmartboardPage() {
       case "isometric":
         return {
           backgroundColor: "#ffffff",
-          backgroundImage:
-            "radial-gradient(#94a3b8 1.2px, transparent 1.2px)",
+          backgroundImage: "radial-gradient(#94a3b8 1.2px, transparent 1.2px)",
           backgroundSize: "25px 25px",
         };
       case "circuit":
@@ -870,8 +943,7 @@ export default function SmartboardPage() {
       case "chemistry":
         return {
           backgroundColor: "#ffffff",
-          backgroundImage:
-            "radial-gradient(#cbd5e1 1.5px, transparent 1.5px)",
+          backgroundImage: "radial-gradient(#cbd5e1 1.5px, transparent 1.5px)",
           backgroundSize: "32px 32px",
         };
       case "notebook":
@@ -901,7 +973,9 @@ export default function SmartboardPage() {
     <div
       ref={containerRef}
       className={`relative flex flex-col w-full bg-slate-900 text-slate-800 overflow-hidden font-sans select-none ${
-        isFullscreen ? "h-screen" : "h-[calc(100vh-100px)] min-h-[680px] rounded-2xl shadow-2xl border border-slate-700/80"
+        isFullscreen
+          ? "h-screen"
+          : "h-[calc(100vh-100px)] min-h-[680px] rounded-2xl shadow-2xl border border-slate-700/80"
       }`}
     >
       {/* ─── 1. TOP HEADER (SCREENSHOT 1) ─── */}
@@ -938,7 +1012,7 @@ export default function SmartboardPage() {
           {/* Load Question Paper Button */}
           <button
             onClick={() => setShowLoadModal(true)}
-            className="px-3 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bangla font-semibold transition-all flex items-center gap-1.5 shadow-2xs"
+            className="px-3 py-1 rounded bg-[#facc15] hover:bg-[#eab308] text-white text-xs font-bangla font-semibold transition-all flex items-center gap-1.5 shadow-2xs"
           >
             <FaFileLines className="w-3 h-3 text-white" />
             <span>প্রশ্নপত্র লোড</span>
@@ -974,7 +1048,7 @@ export default function SmartboardPage() {
               <div className="p-4 text-center space-y-3">
                 <button
                   onClick={() => setShowLoadModal(true)}
-                  className="w-full py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold font-bangla transition-colors shadow-2xs"
+                  className="w-full py-2 px-3 rounded-lg bg-[#facc15] hover:bg-[#eab308] text-white text-xs font-bold font-bangla transition-colors shadow-2xs"
                 >
                   প্রশ্নপত্র লোড করুন
                 </button>
@@ -1029,7 +1103,9 @@ export default function SmartboardPage() {
                         </span>
                         <span className="flex items-center gap-1 text-slate-600">
                           <FaFileLines className="w-2.5 h-2.5 text-slate-400" />
-                          <span>{s.type === "question" ? "Question" : "Canvas"}</span>
+                          <span>
+                            {s.type === "question" ? "Question" : "Canvas"}
+                          </span>
                         </span>
                       </div>
                       <span className="font-semibold text-slate-400">
@@ -1117,16 +1193,23 @@ export default function SmartboardPage() {
                         isDarkBoard ? "text-slate-300" : "text-slate-500"
                       }`}
                     >
-                      প্রশ্ন {currentSlide.question.boardTag ? `• ${currentSlide.question.boardTag}` : ""}
+                      প্রশ্ন{" "}
+                      {currentSlide.question.boardTag
+                        ? `• ${currentSlide.question.boardTag}`
+                        : ""}
                     </span>
                   </div>
 
                   {/* Mode Helper Badge */}
                   <div className="text-[11px] font-semibold font-bangla text-slate-400">
                     {activeTool === "pointer" ? (
-                      <span className="text-blue-500 font-bold">👆 পয়েন্টার মোড (অপশন নির্বাচন সক্রিয়)</span>
+                      <span className="text-blue-500 font-bold">
+                        👆 পয়েন্টার মোড (অপশন নির্বাচন সক্রিয়)
+                      </span>
                     ) : (
-                      <span>✏️ ড্রয়িং মোড (সরাসরি লিখুন বা অপশনে ট্যাপ করুন)</span>
+                      <span>
+                        ✏️ ড্রয়িং মোড (সরাসরি লিখুন বা অপশনে ট্যাপ করুন)
+                      </span>
                     )}
                   </div>
                 </div>
@@ -1147,10 +1230,13 @@ export default function SmartboardPage() {
                   {/* Right Column: 4 Options List */}
                   <div className="lg:col-span-6 space-y-3">
                     {currentSlide.question.options.map((opt, optIdx) => {
-                      const isCorrect = currentSlide.question?.correctAnswer === optIdx;
-                      const isRevealed = currentSlide.revealedAnswer && isCorrect;
+                      const isCorrect =
+                        currentSlide.question?.correctAnswer === optIdx;
+                      const isRevealed =
+                        currentSlide.revealedAnswer && isCorrect;
                       const isSelected = currentSlide.selectedOption === optIdx;
-                      const isWrongSelected = currentSlide.revealedAnswer && isSelected && !isCorrect;
+                      const isWrongSelected =
+                        currentSlide.revealedAnswer && isSelected && !isCorrect;
 
                       return (
                         <div
@@ -1161,12 +1247,12 @@ export default function SmartboardPage() {
                             isRevealed
                               ? "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold ring-2 ring-emerald-400"
                               : isWrongSelected
-                              ? "bg-rose-50 border-rose-400 text-rose-900 font-bold ring-2 ring-rose-300"
-                              : isSelected
-                              ? "bg-blue-50 border-blue-500 text-blue-900 font-semibold ring-1 ring-blue-300"
-                              : isDarkBoard
-                              ? "bg-slate-800/80 border-slate-700 text-slate-100 hover:bg-slate-700"
-                              : "bg-white border-slate-200 text-slate-800 hover:border-slate-300 hover:bg-slate-50"
+                                ? "bg-rose-50 border-rose-400 text-rose-900 font-bold ring-2 ring-rose-300"
+                                : isSelected
+                                  ? "bg-blue-50 border-blue-500 text-blue-900 font-semibold ring-1 ring-blue-300"
+                                  : isDarkBoard
+                                    ? "bg-slate-800/80 border-slate-700 text-slate-100 hover:bg-slate-700"
+                                    : "bg-white border-slate-200 text-slate-800 hover:border-slate-300 hover:bg-slate-50"
                           }`}
                         >
                           <span
@@ -1175,16 +1261,19 @@ export default function SmartboardPage() {
                               isRevealed
                                 ? "bg-emerald-600 text-white"
                                 : isWrongSelected
-                                ? "bg-rose-600 text-white"
-                                : isSelected
-                                ? "bg-blue-600 text-white"
-                                : "bg-slate-100 text-slate-700"
+                                  ? "bg-rose-600 text-white"
+                                  : isSelected
+                                    ? "bg-blue-600 text-white"
+                                    : "bg-slate-100 text-slate-700"
                             }`}
                           >
                             {opt.label}
                           </span>
 
-                          <span data-option-index={optIdx} className="text-sm sm:text-base font-bangla flex-1">
+                          <span
+                            data-option-index={optIdx}
+                            className="text-sm sm:text-base font-bangla flex-1"
+                          >
                             {opt.text}
                           </span>
 
@@ -1291,7 +1380,10 @@ export default function SmartboardPage() {
               >
                 <div
                   className="rounded-full bg-slate-800"
-                  style={{ width: `${penWidth * 1.5}px`, height: `${penWidth * 1.5}px` }}
+                  style={{
+                    width: `${penWidth * 1.5}px`,
+                    height: `${penWidth * 1.5}px`,
+                  }}
                 />
               </button>
 
@@ -1858,7 +1950,9 @@ export default function SmartboardPage() {
                 </div>
 
                 <div className="shrink-0 flex items-center gap-1.5 px-3 py-2 border border-slate-200 rounded-lg text-xs text-slate-700 bg-slate-50">
-                  <span className="text-[11px] text-slate-500 font-bangla">সর্বশেষ</span>
+                  <span className="text-[11px] text-slate-500 font-bangla">
+                    সর্বশেষ
+                  </span>
                   <span className="font-bold font-bangla">১০টি</span>
                 </div>
               </div>
@@ -1870,22 +1964,25 @@ export default function SmartboardPage() {
                   isLoadingSearch ? (
                     <div className="py-10 flex flex-col items-center justify-center text-slate-500 gap-2">
                       <FaSpinner className="w-6 h-6 animate-spin text-blue-600" />
-                      <p className="text-xs font-bangla">প্রশ্ন খোঁজা হচ্ছে...</p>
+                      <p className="text-xs font-bangla">
+                        প্রশ্ন খোঁজা হচ্ছে...
+                      </p>
                     </div>
                   ) : searchedQuestions.length > 0 ? (
                     <div className="space-y-3">
                       <div className="flex items-center justify-between pb-1">
                         <span className="text-xs font-bold text-slate-700 font-bangla">
-                          {toBnNum(searchedQuestions.length)}টি প্রশ্ন পাওয়া গেছে
+                          {toBnNum(searchedQuestions.length)}টি প্রশ্ন পাওয়া
+                          গেছে
                         </span>
                         <button
                           onClick={() =>
                             handleLoadPaper(
                               `অনুসন্ধান: ${searchPaperQuery}`,
-                              searchedQuestions
+                              searchedQuestions,
                             )
                           }
-                          className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold font-bangla shadow-2xs transition-colors flex items-center gap-1.5"
+                          className="px-3 py-1.5 rounded-lg bg-[#facc15] hover:bg-[#eab308] text-white text-xs font-bold font-bangla shadow-2xs transition-colors flex items-center gap-1.5"
                         >
                           <FaCheck className="w-3 h-3" />
                           <span>সবগুলো লোড করুন</span>
@@ -1914,8 +2011,9 @@ export default function SmartboardPage() {
                           <button
                             onClick={() =>
                               handleLoadPaper(
-                                q.questionText?.slice(0, 20) || "নির্বাচিত প্রশ্ন",
-                                [q]
+                                q.questionText?.slice(0, 20) ||
+                                  "নির্বাচিত প্রশ্ন",
+                                [q],
                               )
                             }
                             className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold font-bangla shrink-0 transition-colors"
@@ -1950,19 +2048,26 @@ export default function SmartboardPage() {
                             <div className="space-y-1">
                               <div className="flex items-center gap-2">
                                 <h5 className="text-sm font-bold text-slate-900 font-bangla">
-                                  {currentStudioPaper.title || "কাস্টম তৈরি প্রশ্নপত্র"}
+                                  {currentStudioPaper.title ||
+                                    "কাস্টম তৈরি প্রশ্নপত্র"}
                                 </h5>
                                 <span className="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold font-bangla">
                                   প্রশ্ন মেকার থেকে
                                 </span>
                               </div>
                               <div className="text-xs text-slate-500 font-bangla flex items-center gap-2">
-                                <span>{currentStudioPaper.className || "কাস্টম শ্রেণি"}</span>
+                                <span>
+                                  {currentStudioPaper.className ||
+                                    "কাস্টম শ্রেণি"}
+                                </span>
                                 <span>•</span>
-                                <span>{currentStudioPaper.subject || "কাস্টম বিষয়"}</span>
+                                <span>
+                                  {currentStudioPaper.subject || "কাস্টম বিষয়"}
+                                </span>
                               </div>
                               <div className="text-[11px] text-emerald-700 font-bangla font-semibold">
-                                মোট প্রশ্ন: {toBnNum(currentStudioPaper.questions.length)}টি
+                                মোট প্রশ্ন:{" "}
+                                {toBnNum(currentStudioPaper.questions.length)}টি
                               </div>
                             </div>
                           </div>
@@ -1972,10 +2077,10 @@ export default function SmartboardPage() {
                               handleLoadPaper(
                                 currentStudioPaper.title || "কাস্টম প্রশ্নপত্র",
                                 currentStudioPaper.questions,
-                                currentStudioPaper.author
+                                currentStudioPaper.author,
                               )
                             }
-                            className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold font-bangla flex items-center gap-1.5 shadow-2xs transition-colors shrink-0"
+                            className="px-4 py-2 rounded-lg bg-[#facc15] hover:bg-[#eab308] text-white text-xs font-bold font-bangla flex items-center gap-1.5 shadow-2xs transition-colors shrink-0"
                           >
                             <FaCheck className="w-3 h-3" />
                             <span>Select</span>
@@ -2062,7 +2167,9 @@ export default function SmartboardPage() {
                       </div>
 
                       <button
-                        onClick={() => handleLoadPaper("মডেল টেস্ট", DEFAULT_QUESTIONS)}
+                        onClick={() =>
+                          handleLoadPaper("মডেল টেস্ট", DEFAULT_QUESTIONS)
+                        }
                         className="px-4 py-2 rounded-lg bg-[#0F2442] hover:bg-slate-800 text-white text-xs font-bold font-bangla flex items-center gap-1.5 shadow-2xs transition-colors shrink-0"
                       >
                         <FaCheck className="w-3 h-3" />
@@ -2095,15 +2202,16 @@ export default function SmartboardPage() {
                               বহুনির্বাচনী
                             </span>
                             <span className="text-[10px] text-slate-400 flex items-center gap-1 font-sans">
-                              <FaClock className="w-2.5 h-2.5" />
-                              2 days ago
+                              <FaClock className="w-2.5 h-2.5" />2 days ago
                             </span>
                           </div>
                         </div>
                       </div>
 
                       <button
-                        onClick={() => handleLoadPaper("পদার্থবিজ্ঞান চূড়ান্ত মডেল টেস্ট")}
+                        onClick={() =>
+                          handleLoadPaper("পদার্থবিজ্ঞান চূড়ান্ত মডেল টেস্ট")
+                        }
                         className="px-4 py-2 rounded-lg bg-[#0F2442] hover:bg-slate-800 text-white text-xs font-bold font-bangla flex items-center gap-1.5 shadow-2xs transition-colors shrink-0"
                       >
                         <FaCheck className="w-3 h-3" />
@@ -2121,12 +2229,14 @@ export default function SmartboardPage() {
                 {toBnNum(
                   searchPaperQuery.trim()
                     ? searchedQuestions.length
-                    : 3 + (currentStudioPaper ? 1 : 0)
+                    : 3 + (currentStudioPaper ? 1 : 0),
                 )}
                 টি অপশন উপলব্ধ
               </span>
               <button
-                onClick={() => toast.success("প্রশ্নপত্রের তালিকা আপডেট করা হয়েছে")}
+                onClick={() =>
+                  toast.success("প্রশ্নপত্রের তালিকা আপডেট করা হয়েছে")
+                }
                 className="text-blue-600 hover:underline font-medium"
               >
                 রিফ্রেশ

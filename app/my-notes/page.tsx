@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import React, { useEffect, useState } from 'react';
-import { useSession } from 'next-auth/react';
-import { useRouter } from 'next/navigation';
-import Link from 'next/link';
+import React, { useEffect, useState } from "react";
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
 import {
   FaFilePdf,
   FaDownload,
@@ -12,15 +12,15 @@ import {
   FaArrowRight,
   FaPlus,
   FaShieldHalved,
-} from 'react-icons/fa6';
-import { HiSparkles } from 'react-icons/hi2';
+} from "react-icons/fa6";
+import { HiSparkles } from "react-icons/hi2";
 
 interface StudentPurchase {
   id: string;
   amount: number;
   paymentMethod: string;
   trxId: string;
-  status: 'PENDING' | 'APPROVED' | 'REJECTED';
+  status: "PENDING" | "APPROVED" | "REJECTED";
   createdAt: string;
   pdf: {
     id: string;
@@ -38,8 +38,8 @@ export default function MyNotesPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (status === 'unauthenticated') {
-      router.push('/login');
+    if (status === "unauthenticated") {
+      router.push("/login");
     }
   }, [status, router]);
 
@@ -51,15 +51,19 @@ export default function MyNotesPage() {
 
   const fetchUserPurchases = async () => {
     try {
-      let savedTrxParam = '';
+      let savedTrxParam = "";
       try {
-        const savedTrx = JSON.parse(localStorage.getItem('sn_my_trx_ids') || '[]');
+        const savedTrx = JSON.parse(
+          localStorage.getItem("sn_my_trx_ids") || "[]",
+        );
         if (Array.isArray(savedTrx) && savedTrx.length > 0) {
-          savedTrxParam = `?trxIds=${encodeURIComponent(savedTrx.join(','))}`;
+          savedTrxParam = `?trxIds=${encodeURIComponent(savedTrx.join(","))}`;
         }
       } catch {}
 
-      const res = await fetch(`/api/pdfs${savedTrxParam}`, { cache: 'no-store' });
+      const res = await fetch(`/api/pdfs${savedTrxParam}`, {
+        cache: "no-store",
+      });
       const data = await res.json();
       if (data.pdfs) {
         const userList: StudentPurchase[] = [];
@@ -93,7 +97,7 @@ export default function MyNotesPage() {
     }
   };
 
-  if (status === 'loading') {
+  if (status === "loading") {
     return (
       <div className="py-24 text-center text-slate-500 font-bold space-y-2">
         <FaClock className="w-8 h-8 text-brand-600 animate-spin mx-auto" />
@@ -106,11 +110,11 @@ export default function MyNotesPage() {
 
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
-      
       {/* Top Banner */}
       <div
         style={{
-          background: 'linear-gradient(135deg, #07459bff 0%, #093575ff 55%, #07459bff 100%)',
+          background:
+            "linear-gradient(135deg, #07459bff 0%, #093575ff 55%, #07459bff 100%)",
         }}
         className="text-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 shadow-premium border-b-4 border-[#07459b] relative overflow-hidden"
       >
@@ -125,7 +129,8 @@ export default function MyNotesPage() {
               সংগৃহীত পিডিএফ হ্যান্ডনোট ও শিট
             </h1>
             <p className="text-xs text-blue-100 max-w-lg">
-              বিকাশ ও নগদ পেমেন্টে সংগৃহীত আপনার সকল হ্যান্ডনোট, লেকচার শিট ও অনুমোদিত ডাউনলোডের তালিকা।
+              বিকাশ ও নগদ পেমেন্টে সংগৃহীত আপনার সকল হ্যান্ডনোট, লেকচার শিট ও
+              অনুমোদিত ডাউনলোডের তালিকা।
             </p>
           </div>
 
@@ -141,7 +146,6 @@ export default function MyNotesPage() {
 
       {/* Main Content Area */}
       <div className="space-y-4">
-        
         <div className="flex items-center justify-between">
           <h2 className="text-base sm:text-lg font-black text-slate-800 flex items-center gap-2">
             <span>সংগৃহীত শিটের তালিকা</span>
@@ -173,7 +177,9 @@ export default function MyNotesPage() {
                 আপনি এখনও কোনো পিডিএফ শিট ক্রয় করেননি
               </h3>
               <p className="text-xs text-slate-500 max-w-md mx-auto">
-                ৫ম থেকে ১০ম শ্রেণির গণিত, বিজ্ঞান, ইংরেজি ও অন্যান্য বিষয়ের ১০০% কমন উপযোগী এক্সক্লুসিভ হ্যান্ডনোট পেতে আমাদের পিডিএফ শপ ভিজিট করুন।
+                ৫ম থেকে ১০ম শ্রেণির গণিত, বিজ্ঞান, ইংরেজি ও অন্যান্য বিষয়ের ১০০%
+                কমন উপযোগী এক্সক্লুসিভ হ্যান্ডনোট পেতে আমাদের পিডিএফ শপ ভিজিট
+                করুন।
               </p>
             </div>
             <div>
@@ -200,18 +206,18 @@ export default function MyNotesPage() {
                     </span>
                     <span
                       className={`text-[9px] sm:text-[10px] font-black px-2 sm:px-2.5 py-0.5 rounded-full shrink-0 ${
-                        pur.status === 'APPROVED'
-                          ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
-                          : pur.status === 'REJECTED'
-                          ? 'bg-rose-100 text-rose-800 border border-rose-200'
-                          : 'bg-amber-100 text-amber-800 border border-amber-200'
+                        pur.status === "APPROVED"
+                          ? "bg-emerald-100 text-emerald-800 border border-emerald-200"
+                          : pur.status === "REJECTED"
+                            ? "bg-rose-100 text-rose-800 border border-rose-200"
+                            : "bg-amber-100 text-amber-800 border border-amber-200"
                       }`}
                     >
-                      {pur.status === 'APPROVED'
-                        ? 'অনুমোদিত'
-                        : pur.status === 'REJECTED'
-                        ? 'বাতিল'
-                        : 'যাচাই চলছে'}
+                      {pur.status === "APPROVED"
+                        ? "অনুমোদিত"
+                        : pur.status === "REJECTED"
+                          ? "বাতিল"
+                          : "যাচাই চলছে"}
                     </span>
                   </div>
 
@@ -221,26 +227,36 @@ export default function MyNotesPage() {
 
                   <div className="text-[11px] sm:text-xs text-slate-500 space-y-0.5 sm:space-y-1 font-mono pt-0.5 sm:pt-1">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="text-[10px] sm:text-[11px] font-sans text-slate-500">পেমেন্ট:</span>
+                      <span className="text-[10px] sm:text-[11px] font-sans text-slate-500">
+                        পেমেন্ট:
+                      </span>
                       <div className="bg-white px-1.5 sm:px-2 py-0.5 rounded border border-slate-200 inline-flex items-center shadow-xs">
                         <img
-                          src={pur.paymentMethod === 'BKASH' ? '/assets/images/bkash.png' : '/assets/images/nagad.png'}
+                          src={
+                            pur.paymentMethod === "BKASH"
+                              ? "/assets/images/bkash.png"
+                              : "/assets/images/nagad.png"
+                          }
                           alt={pur.paymentMethod}
                           className="h-3 sm:h-3.5 w-auto object-contain"
                         />
                       </div>
-                      <span className="font-bold text-slate-800 text-xs sm:text-sm">৳{pur.amount}</span>
+                      <span className="font-bold text-slate-800 text-xs sm:text-sm">
+                        ৳{pur.amount}
+                      </span>
                     </div>
-                    <div className="text-[10px] sm:text-[11px] text-slate-400 truncate">TrxID: {pur.trxId}</div>
+                    <div className="text-[10px] sm:text-[11px] text-slate-400 truncate">
+                      TrxID: {pur.trxId}
+                    </div>
                   </div>
                 </div>
 
                 <div className="pt-2 border-t border-slate-100">
-                  {pur.status === 'APPROVED' ? (
+                  {pur.status === "APPROVED" ? (
                     <a
                       href={`/api/pdfs/download?pdfId=${encodeURIComponent(pur.pdf.id)}&trxIds=${encodeURIComponent(pur.trxId)}`}
                       download={`${pur.pdf.title}.pdf`}
-                      className="w-full inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs shadow-sm transition active:scale-98"
+                      className="w-full inline-flex items-center justify-center gap-1.5 bg-[#facc15] hover:bg-[#eab308] text-white font-bold py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs shadow-sm transition active:scale-98"
                     >
                       <FaDownload className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
                       <span>ডাউনলোড (PDF)</span>
@@ -256,8 +272,6 @@ export default function MyNotesPage() {
           </div>
         )}
       </div>
-
     </div>
   );
 }
-

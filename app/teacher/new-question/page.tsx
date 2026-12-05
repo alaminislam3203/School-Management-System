@@ -427,7 +427,9 @@ export default function NewQuestionPage() {
     try {
       const specificChapters = selectedChapters
         .filter((ch) => !ch.includes("সকল অধ্যায়"))
-        .map((ch) => (ch.includes(" — ") ? ch.split(" — ").slice(1).join(" — ") : ch));
+        .map((ch) =>
+          ch.includes(" — ") ? ch.split(" — ").slice(1).join(" — ") : ch,
+        );
 
       const chapterParam =
         specificChapters.length > 0
@@ -515,7 +517,8 @@ export default function NewQuestionPage() {
       const newPaperId = `paper-${Date.now()}`;
       setGeneratedPaperId(newPaperId);
       const typeLabel =
-        QUESTION_TYPES.find((t) => t.id === selectedType)?.label || "বহুনির্বাচনী";
+        QUESTION_TYPES.find((t) => t.id === selectedType)?.label ||
+        "বহুনির্বাচনী";
       const clsObj = NCTB_CLASSES.find((c) => c.grade === selectedClassGrade);
 
       fetch("/api/teacher/my-questions", {
@@ -964,7 +967,7 @@ export default function NewQuestionPage() {
               <button
                 type="button"
                 onClick={handleConfirmSubject}
-                className="px-5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shadow-2xs"
+                className="px-5 py-1.5 rounded-lg bg-[#facc15] hover:bg-[#eab308] text-white text-xs font-bold transition-colors shadow-2xs"
               >
                 নিশ্চিত করুন
               </button>
@@ -1048,7 +1051,7 @@ export default function NewQuestionPage() {
               <button
                 type="button"
                 onClick={handleConfirmChapter}
-                className="px-5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shadow-2xs"
+                className="px-5 py-1.5 rounded-lg bg-[#facc15] hover:bg-[#eab308] text-white text-xs font-bold transition-colors shadow-2xs"
               >
                 নিশ্চিত করুন
               </button>

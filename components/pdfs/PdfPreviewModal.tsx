@@ -37,8 +37,8 @@ export default function PdfPreviewModal({
 
   const isWordDoc = Boolean(
     pdf.fileUrl?.toLowerCase().includes(".docx") ||
-      pdf.fileUrl?.toLowerCase().includes(".doc") ||
-      pdf.title?.toLowerCase().includes(".doc")
+    pdf.fileUrl?.toLowerCase().includes(".doc") ||
+    pdf.title?.toLowerCase().includes(".doc"),
   );
 
   return (
@@ -97,7 +97,7 @@ export default function PdfPreviewModal({
                 <a
                   href={`/api/pdfs/download?pdfId=${encodeURIComponent(pdf.id)}`}
                   download
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#facc15] hover:bg-[#eab308] text-white font-bold text-xs transition"
                 >
                   <FaDownload className="w-3 h-3" />
                   <span>ডাউনলোড করুন</span>
@@ -115,7 +115,8 @@ export default function PdfPreviewModal({
               ) : (
                 <div className="bg-white rounded-2xl border border-slate-200 p-6 text-center space-y-3">
                   <p className="text-sm font-bold text-slate-700">
-                    {pdf.description || "অধ্যায়ভিত্তিক পূর্ণাঙ্গ রঙিন শিট ও সাজেশন।"}
+                    {pdf.description ||
+                      "অধ্যায়ভিত্তিক পূর্ণাঙ্গ রঙিন শিট ও সাজেশন।"}
                   </p>
                   <a
                     href={pdf.fileUrl}
@@ -196,7 +197,8 @@ export default function PdfPreviewModal({
                       নমুনা টপিক ও আলোচ্য বিষয়বস্তু ({pdf.subject}):
                     </p>
                     <p className="text-slate-600 mt-1 leading-relaxed">
-                      • অধ্যায়ের মূল ধারণা, সূত্রাবলি এবং পরীক্ষায় বারবার আসা বোর্ড প্রশ্নের সহজ বিশ্লেষণ।
+                      • অধ্যায়ের মূল ধারণা, সূত্রাবলি এবং পরীক্ষায় বারবার আসা
+                      বোর্ড প্রশ্নের সহজ বিশ্লেষণ।
                     </p>
                   </div>
 
@@ -204,13 +206,16 @@ export default function PdfPreviewModal({
                   <div className="relative">
                     <div className="space-y-2.5 blur-[4px] opacity-60 pointer-events-none py-2">
                       <p className="font-bold">
-                        ১. গুরুত্বপূর্ণ বহুনির্বাচনি প্রশ্ন ও ব্যাখ্যাসহ সমাধান সেট (ক, খ, গ, ঘ)...
+                        ১. গুরুত্বপূর্ণ বহুনির্বাচনি প্রশ্ন ও ব্যাখ্যাসহ সমাধান
+                        সেট (ক, খ, গ, ঘ)...
                       </p>
                       <p>
-                        ২. সৃজনশীল (CQ) ক-জ্ঞানমূলক, খ-অনুধাবন, গ-প্রয়োগ এবং ঘ-উচ্চতর দক্ষতা অংশের আদর্শ উত্তর...
+                        ২. সৃজনশীল (CQ) ক-জ্ঞানমূলক, খ-অনুধাবন, গ-প্রয়োগ এবং
+                        ঘ-উচ্চতর দক্ষতা অংশের আদর্শ উত্তর...
                       </p>
                       <p>
-                        ৩. সংক্ষিপ্ত শর্টকাট টিপস, বোর্ড বিশ্লেষণ ও পূর্ণাঙ্গ মডেল প্র্যাকটিস শিট...
+                        ৩. সংক্ষিপ্ত শর্টকাট টিপস, বোর্ড বিশ্লেষণ ও পূর্ণাঙ্গ
+                        মডেল প্র্যাকটিস শিট...
                       </p>
                     </div>
 
@@ -223,7 +228,10 @@ export default function PdfPreviewModal({
                       </p>
                       <p className="text-[11px] text-slate-500 mt-0.5 flex items-center gap-1">
                         <FaShieldHalved className="w-3 h-3 text-emerald-600" />
-                        <span>বিকাশ / নগদ / রকেট পেমেন্ট যাচাই হওয়া মাত্রই ফুল PDF খুলবে</span>
+                        <span>
+                          বিকাশ / নগদ / রকেট পেমেন্ট যাচাই হওয়া মাত্রই ফুল PDF
+                          খুলবে
+                        </span>
                       </p>
                     </div>
                   </div>

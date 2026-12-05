@@ -475,7 +475,7 @@ export default function PdfsPage() {
             <button
               type="submit"
               disabled={checkingTrx || !quickTrxInput.trim()}
-              className="bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-bold px-4 py-2 rounded-xl text-xs shadow-sm transition whitespace-nowrap"
+              className="bg-[#facc15] hover:bg-[#eab308] disabled:opacity-60 text-white font-bold px-4 py-2 rounded-xl text-xs shadow-sm transition whitespace-nowrap"
             >
               {checkingTrx ? "চেক হচ্ছে..." : "ডাউনলোড আনলক"}
             </button>

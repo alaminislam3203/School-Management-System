@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from "react";
 import {
   FaCheck,
   FaXmark,
@@ -11,9 +11,9 @@ import {
   FaBolt,
   FaCopy,
   FaPhone,
-} from 'react-icons/fa6';
-import { PurchaseRecord } from '@/types';
-import toast from 'react-hot-toast';
+} from "react-icons/fa6";
+import { PurchaseRecord } from "@/types";
+import toast from "react-hot-toast";
 
 interface PurchasesTableProps {
   purchases: PurchaseRecord[];
@@ -29,12 +29,17 @@ export default function PurchasesTable({
   loading,
   onUpdateStatus,
 }: PurchasesTableProps) {
-  const [trxSearch, setTrxSearch] = useState<string>('');
-  const [statusFilter, setStatusFilter] = useState<'ALL' | 'PENDING' | 'APPROVED' | 'REJECTED'>('ALL');
-  const lastPromptedTrxRef = useRef<string>('');
+  const [trxSearch, setTrxSearch] = useState<string>("");
+  const [statusFilter, setStatusFilter] = useState<
+    "ALL" | "PENDING" | "APPROVED" | "REJECTED"
+  >("ALL");
+  const lastPromptedTrxRef = useRef<string>("");
 
   // Reusable react-hot-toast Confirmation Popup before Auto Payment Success
-  const triggerPaymentSuccessConfirmation = (pur: PurchaseRecord, isAutoMatch = false) => {
+  const triggerPaymentSuccessConfirmation = (
+    pur: PurchaseRecord,
+    isAutoMatch = false,
+  ) => {
     const toastId = `confirm-trx-${pur.id}`;
 
     toast.custom(
@@ -72,25 +77,33 @@ export default function PurchasesTable({
 
           <div className="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/90 space-y-1.5 text-xs">
             <div className="flex items-center justify-between">
-              <span className="text-slate-500 font-semibold">ট্রানজ্যাকশন আইডি (TrxID):</span>
+              <span className="text-slate-500 font-semibold">
+                ট্রানজ্যাকশন আইডি (TrxID):
+              </span>
               <span className="font-mono font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                 {pur.trxId}
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-slate-500 font-semibold">শিক্ষার্থীর নাম:</span>
+              <span className="text-slate-500 font-semibold">
+                শিক্ষার্থীর নাম:
+              </span>
               <span className="font-bold text-slate-800">
-                {pur.student?.name} (শ্রেণি {pur.student?.classGrade || 'N/A'})
+                {pur.student?.name} (শ্রেণি {pur.student?.classGrade || "N/A"})
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-slate-500 font-semibold">প্রেরকের নম্বর ও মাধ্যম:</span>
+              <span className="text-slate-500 font-semibold">
+                প্রেরকের নম্বর ও মাধ্যম:
+              </span>
               <span className="font-mono font-bold text-slate-800">
                 {pur.senderPhone} ({pur.paymentMethod})
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-slate-500 font-semibold">নির্ধারিত ফি ও শিট:</span>
+              <span className="text-slate-500 font-semibold">
+                নির্ধারিত ফি ও শিট:
+              </span>
               <span className="font-black text-brand-700 truncate max-w-[180px]">
                 ৳{pur.amount} • {pur.pdf?.title}
               </span>
@@ -98,7 +111,8 @@ export default function PurchasesTable({
           </div>
 
           <p className="text-[11px] text-slate-500 leading-relaxed">
-            অনুমোদন করলে পেমেন্টটি <strong>Payment Success (Approved)</strong> হয়ে যাবে এবং শিক্ষার্থী সাথে সাথে পিডিএফ শিটটি ডাউনলোড করতে পারবে।
+            অনুমোদন করলে পেমেন্টটি <strong>Payment Success (Approved)</strong>{" "}
+            হয়ে যাবে এবং শিক্ষার্থী সাথে সাথে পিডিএফ শিটটি ডাউনলোড করতে পারবে।
           </p>
 
           <div className="flex items-center gap-2.5 pt-1">
@@ -106,13 +120,13 @@ export default function PurchasesTable({
               type="button"
               onClick={async () => {
                 toast.dismiss(t.id);
-                await onUpdateStatus(pur.id, 'APPROVED');
+                await onUpdateStatus(pur.id, "APPROVED");
                 toast.success(
                   `পেমেন্ট সফল (TrxID: ${pur.trxId})! "${pur.student?.name}" এখন পিডিএফ ডাউনলোড করতে পারবে।`,
-                  { duration: 5000 }
+                  { duration: 5000 },
                 );
               }}
-              className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs shadow-md transition flex items-center justify-center gap-1.5 active:scale-95"
+              className="flex-1 bg-[#facc15] hover:bg-[#eab308] text-white font-bold py-2.5 px-4 rounded-xl text-xs shadow-md transition flex items-center justify-center gap-1.5 active:scale-95"
             >
               <FaCheck className="w-3.5 h-3.5" />
               <span>হ্যাঁ, পেমেন্ট সফল করুন</span>
@@ -128,7 +142,7 @@ export default function PurchasesTable({
           </div>
         </div>
       ),
-      { id: toastId, duration: Infinity }
+      { id: toastId, duration: Infinity },
     );
   };
 
@@ -136,22 +150,22 @@ export default function PurchasesTable({
   useEffect(() => {
     const cleanQuery = trxSearch.trim().toUpperCase();
     if (!cleanQuery) {
-      lastPromptedTrxRef.current = '';
+      lastPromptedTrxRef.current = "";
       return;
     }
 
     const exactMatch = purchases.find(
-      (p) => p.trxId.trim().toUpperCase() === cleanQuery
+      (p) => p.trxId.trim().toUpperCase() === cleanQuery,
     );
 
     if (exactMatch && lastPromptedTrxRef.current !== cleanQuery) {
       lastPromptedTrxRef.current = cleanQuery;
-      if (exactMatch.status !== 'APPROVED') {
+      if (exactMatch.status !== "APPROVED") {
         triggerPaymentSuccessConfirmation(exactMatch, true);
       } else {
         toast.success(
           `TrxID "${exactMatch.trxId}" মিলেছে! এই পেমেন্টটি ইতোমধ্যে অনুমোদিত (Payment Success) রয়েছে।`,
-          { id: `already-${exactMatch.id}` }
+          { id: `already-${exactMatch.id}` },
         );
       }
     }
@@ -163,23 +177,27 @@ export default function PurchasesTable({
     if (!cleanQuery) return;
 
     const exactMatch = purchases.find(
-      (p) => p.trxId.trim().toUpperCase() === cleanQuery
+      (p) => p.trxId.trim().toUpperCase() === cleanQuery,
     );
 
     if (!exactMatch) {
-      toast.error(`"${cleanQuery}" TrxID দিয়ে কোনো পেমেন্ট রিকোয়েস্ট খুঁজে পাওয়া যায়নি।`);
+      toast.error(
+        `"${cleanQuery}" TrxID দিয়ে কোনো পেমেন্ট রিকোয়েস্ট খুঁজে পাওয়া যায়নি।`,
+      );
       return;
     }
 
-    if (exactMatch.status === 'APPROVED') {
-      toast.success(`TrxID "${exactMatch.trxId}" ইতোমধ্যে অনুমোদিত (Payment Success) রয়েছে!`);
+    if (exactMatch.status === "APPROVED") {
+      toast.success(
+        `TrxID "${exactMatch.trxId}" ইতোমধ্যে অনুমোদিত (Payment Success) রয়েছে!`,
+      );
     } else {
       triggerPaymentSuccessConfirmation(exactMatch, true);
     }
   };
 
   const filteredPurchases = purchases.filter((pur) => {
-    const matchesStatus = statusFilter === 'ALL' || pur.status === statusFilter;
+    const matchesStatus = statusFilter === "ALL" || pur.status === statusFilter;
     const q = trxSearch.trim().toLowerCase();
     const matchesSearch =
       !q ||
@@ -195,7 +213,9 @@ export default function PurchasesTable({
     return (
       <div className="bg-white rounded-3xl p-12 text-center border border-slate-200">
         <FaClock className="w-8 h-8 text-brand-600 animate-spin mx-auto mb-3" />
-        <p className="text-sm font-bold text-slate-600">পেমেন্ট রিকোয়েস্ট লোড হচ্ছে...</p>
+        <p className="text-sm font-bold text-slate-600">
+          পেমেন্ট রিকোয়েস্ট লোড হচ্ছে...
+        </p>
       </div>
     );
   }
@@ -206,7 +226,10 @@ export default function PurchasesTable({
       <div className="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-3.5">
         <div className="flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-3">
           {/* TrxID Search Form */}
-          <form onSubmit={handleManualTrxVerifySubmit} className="flex-1 flex flex-col sm:flex-row gap-2">
+          <form
+            onSubmit={handleManualTrxVerifySubmit}
+            className="flex-1 flex flex-col sm:flex-row gap-2"
+          >
             <div className="relative flex-1">
               <FaMagnifyingGlass className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 w-3.5 h-3.5" />
               <input
@@ -220,8 +243,8 @@ export default function PurchasesTable({
                 <button
                   type="button"
                   onClick={() => {
-                    setTrxSearch('');
-                    lastPromptedTrxRef.current = '';
+                    setTrxSearch("");
+                    lastPromptedTrxRef.current = "";
                   }}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold"
                 >
@@ -242,18 +265,18 @@ export default function PurchasesTable({
           {/* Status Filter Pills */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
             {[
-              { id: 'ALL', label: `সকল (${purchases.length})` },
+              { id: "ALL", label: `সকল (${purchases.length})` },
               {
-                id: 'PENDING',
-                label: `অপেক্ষমাণ (${purchases.filter((p) => p.status === 'PENDING').length})`,
+                id: "PENDING",
+                label: `অপেক্ষমাণ (${purchases.filter((p) => p.status === "PENDING").length})`,
               },
               {
-                id: 'APPROVED',
-                label: `অনুমোদিত (${purchases.filter((p) => p.status === 'APPROVED').length})`,
+                id: "APPROVED",
+                label: `অনুমোদিত (${purchases.filter((p) => p.status === "APPROVED").length})`,
               },
               {
-                id: 'REJECTED',
-                label: `বাতিল (${purchases.filter((p) => p.status === 'REJECTED').length})`,
+                id: "REJECTED",
+                label: `বাতিল (${purchases.filter((p) => p.status === "REJECTED").length})`,
               },
             ].map((tab) => (
               <button
@@ -262,8 +285,8 @@ export default function PurchasesTable({
                 onClick={() => setStatusFilter(tab.id as any)}
                 className={`px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${
                   statusFilter === tab.id
-                    ? 'bg-brand-700 text-white shadow-sm'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    ? "bg-brand-700 text-white shadow-sm"
+                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                 }`}
               >
                 {tab.label}
@@ -277,7 +300,7 @@ export default function PurchasesTable({
         <div className="bg-white rounded-3xl p-12 text-center border border-slate-200 text-slate-500 text-xs sm:text-sm font-semibold">
           {trxSearch
             ? `"${trxSearch}" এর সাথে কোনো পেমেন্ট রিকোয়েস্ট মিলেনি।`
-            : 'কোনো পেমেন্ট রিকোয়েস্ট পাওয়া যায়নি।'}
+            : "কোনো পেমেন্ট রিকোয়েস্ট পাওয়া যায়নি।"}
         </div>
       ) : (
         <>
@@ -298,28 +321,36 @@ export default function PurchasesTable({
                 <tbody className="divide-y divide-slate-100 text-sm">
                   {filteredPurchases.map((pur) => {
                     const isExactTrxMatch =
-                      trxSearch.trim() !== '' &&
-                      pur.trxId.trim().toUpperCase() === trxSearch.trim().toUpperCase();
+                      trxSearch.trim() !== "" &&
+                      pur.trxId.trim().toUpperCase() ===
+                        trxSearch.trim().toUpperCase();
 
                     return (
                       <tr
                         key={pur.id}
                         className={`transition ${
                           isExactTrxMatch
-                            ? 'bg-emerald-50/90 ring-2 ring-inset ring-emerald-500'
-                            : 'hover:bg-slate-50/80'
+                            ? "bg-emerald-50/90 ring-2 ring-inset ring-emerald-500"
+                            : "hover:bg-slate-50/80"
                         }`}
                       >
                         <td className="py-4 px-6">
-                          <div className="font-bold text-slate-800">{pur.student.name}</div>
-                          <div className="text-xs text-slate-500">
-                            শ্রেণি {pur.student.classGrade || 'N/A'} • রোল {pur.student.rollNumber || 'N/A'}
+                          <div className="font-bold text-slate-800">
+                            {pur.student.name}
                           </div>
-                          <div className="text-[11px] text-slate-400 font-mono">{pur.student.email}</div>
+                          <div className="text-xs text-slate-500">
+                            শ্রেণি {pur.student.classGrade || "N/A"} • রোল{" "}
+                            {pur.student.rollNumber || "N/A"}
+                          </div>
+                          <div className="text-[11px] text-slate-400 font-mono">
+                            {pur.student.email}
+                          </div>
                         </td>
 
                         <td className="py-4 px-6">
-                          <div className="font-medium text-slate-800 line-clamp-1">{pur.pdf.title}</div>
+                          <div className="font-medium text-slate-800 line-clamp-1">
+                            {pur.pdf.title}
+                          </div>
                           <div className="text-xs text-brand-600 font-bold">
                             Class {pur.pdf.classGrade} • {pur.pdf.subject}
                           </div>
@@ -330,13 +361,13 @@ export default function PurchasesTable({
                             <div className="bg-white px-1.5 py-0.5 rounded-md border border-slate-200 shadow-xs flex items-center">
                               <img
                                 src={
-                                  pur.paymentMethod === 'BKASH'
-                                    ? '/assets/images/bkash.png'
-                                    : pur.paymentMethod === 'NAGAD'
-                                    ? '/assets/images/nagad.png'
-                                    : pur.paymentMethod === 'ROCKET'
-                                    ? '/assets/images/rocket.png'
-                                    : '/assets/images/upay.png'
+                                  pur.paymentMethod === "BKASH"
+                                    ? "/assets/images/bkash.png"
+                                    : pur.paymentMethod === "NAGAD"
+                                      ? "/assets/images/nagad.png"
+                                      : pur.paymentMethod === "ROCKET"
+                                        ? "/assets/images/rocket.png"
+                                        : "/assets/images/upay.png"
                                 }
                                 alt={pur.paymentMethod}
                                 className="h-3.5 w-auto object-contain"
@@ -347,7 +378,9 @@ export default function PurchasesTable({
                             </span>
                           </div>
                           <div className="text-[11px] text-slate-400 mt-0.5">
-                            {new Date(pur.createdAt).toLocaleDateString('bn-BD')}
+                            {new Date(pur.createdAt).toLocaleDateString(
+                              "bn-BD",
+                            )}
                           </div>
                         </td>
 
@@ -356,8 +389,8 @@ export default function PurchasesTable({
                             <span
                               className={`font-mono font-black px-2 py-1 rounded inline-block text-xs border ${
                                 isExactTrxMatch
-                                  ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
-                                  : 'bg-slate-100 text-slate-900 border-slate-200'
+                                  ? "bg-emerald-600 text-white border-emerald-700 shadow-sm"
+                                  : "bg-slate-100 text-slate-900 border-slate-200"
                               }`}
                             >
                               {pur.trxId}
@@ -368,15 +401,17 @@ export default function PurchasesTable({
                               </span>
                             )}
                           </div>
-                          <div className="text-xs font-bold text-nova-600 mt-1">৳{pur.amount}</div>
+                          <div className="text-xs font-bold text-nova-600 mt-1">
+                            ৳{pur.amount}
+                          </div>
                         </td>
 
                         <td className="py-4 px-6 text-center">
-                          {pur.status === 'APPROVED' ? (
+                          {pur.status === "APPROVED" ? (
                             <span className="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full">
                               <FaCircleCheck /> অনুমোদিত
                             </span>
-                          ) : pur.status === 'REJECTED' ? (
+                          ) : pur.status === "REJECTED" ? (
                             <span className="inline-flex items-center gap-1 bg-rose-100 text-rose-800 text-xs font-bold px-2.5 py-1 rounded-full">
                               <FaCircleExclamation /> বাতিল
                             </span>
@@ -449,16 +484,17 @@ export default function PurchasesTable({
           <div className="block md:hidden space-y-3">
             {filteredPurchases.map((pur) => {
               const isExactTrxMatch =
-                trxSearch.trim() !== '' &&
-                pur.trxId.trim().toUpperCase() === trxSearch.trim().toUpperCase();
+                trxSearch.trim() !== "" &&
+                pur.trxId.trim().toUpperCase() ===
+                  trxSearch.trim().toUpperCase();
 
               return (
                 <div
                   key={pur.id}
                   className={`bg-white rounded-2xl p-4 border transition shadow-xs space-y-3 ${
                     isExactTrxMatch
-                      ? 'border-emerald-500 ring-2 ring-emerald-500/30 bg-emerald-50/30'
-                      : 'border-slate-200 hover:border-slate-300'
+                      ? "border-emerald-500 ring-2 ring-emerald-500/30 bg-emerald-50/30"
+                      : "border-slate-200 hover:border-slate-300"
                   }`}
                 >
                   {/* Top Bar: Student info + Status */}
@@ -468,22 +504,26 @@ export default function PurchasesTable({
                         {pur.student.name}
                       </h4>
                       <p className="text-[11px] text-slate-500 font-semibold mt-0.5">
-                        শ্রেণি {pur.student.classGrade || 'N/A'} • রোল {pur.student.rollNumber || 'N/A'}
+                        শ্রেণি {pur.student.classGrade || "N/A"} • রোল{" "}
+                        {pur.student.rollNumber || "N/A"}
                       </p>
                     </div>
 
                     <div>
-                      {pur.status === 'APPROVED' ? (
+                      {pur.status === "APPROVED" ? (
                         <span className="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 text-[10px] font-black px-2.5 py-1 rounded-full">
-                          <FaCircleCheck className="w-3 h-3 text-emerald-600" /> অনুমোদিত
+                          <FaCircleCheck className="w-3 h-3 text-emerald-600" />{" "}
+                          অনুমোদিত
                         </span>
-                      ) : pur.status === 'REJECTED' ? (
+                      ) : pur.status === "REJECTED" ? (
                         <span className="inline-flex items-center gap-1 bg-rose-100 text-rose-800 text-[10px] font-black px-2.5 py-1 rounded-full">
-                          <FaCircleExclamation className="w-3 h-3 text-rose-600" /> বাতিল
+                          <FaCircleExclamation className="w-3 h-3 text-rose-600" />{" "}
+                          বাতিল
                         </span>
                       ) : (
                         <span className="inline-flex items-center gap-1 bg-amber-100 text-amber-800 text-[10px] font-black px-2.5 py-1 rounded-full">
-                          <FaClock className="w-3 h-3 text-amber-600 animate-spin" /> অপেক্ষমাণ
+                          <FaClock className="w-3 h-3 text-amber-600 animate-spin" />{" "}
+                          অপেক্ষমাণ
                         </span>
                       )}
                     </div>
@@ -507,7 +547,9 @@ export default function PurchasesTable({
                   {/* TrxID + Sender Details with 1-Tap Copy & Call */}
                   <div className="space-y-2 text-xs">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-bold text-slate-500">TrxID:</span>
+                      <span className="text-[11px] font-bold text-slate-500">
+                        TrxID:
+                      </span>
                       <div className="flex items-center gap-1.5">
                         <span className="font-mono font-black text-slate-900 bg-slate-100 px-2 py-0.5 rounded border border-slate-200 text-xs">
                           {pur.trxId}
@@ -530,18 +572,20 @@ export default function PurchasesTable({
                       <div className="flex items-center gap-1.5">
                         <img
                           src={
-                            pur.paymentMethod === 'BKASH'
-                              ? '/assets/images/bkash.png'
-                              : pur.paymentMethod === 'NAGAD'
-                              ? '/assets/images/nagad.png'
-                              : pur.paymentMethod === 'ROCKET'
-                              ? '/assets/images/rocket.png'
-                              : '/assets/images/upay.png'
+                            pur.paymentMethod === "BKASH"
+                              ? "/assets/images/bkash.png"
+                              : pur.paymentMethod === "NAGAD"
+                                ? "/assets/images/nagad.png"
+                                : pur.paymentMethod === "ROCKET"
+                                  ? "/assets/images/rocket.png"
+                                  : "/assets/images/upay.png"
                           }
                           alt={pur.paymentMethod}
                           className="h-3.5 w-auto object-contain"
                         />
-                        <span className="text-[11px] font-bold text-slate-500">নম্বর:</span>
+                        <span className="text-[11px] font-bold text-slate-500">
+                          নম্বর:
+                        </span>
                       </div>
                       <a
                         href={`tel:${pur.senderPhone}`}
@@ -555,7 +599,13 @@ export default function PurchasesTable({
 
                     <div className="flex items-center justify-between text-[10px] text-slate-400 pt-0.5">
                       <span>জমার তারিখ:</span>
-                      <span>{new Date(pur.createdAt).toLocaleDateString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                      <span>
+                        {new Date(pur.createdAt).toLocaleDateString("bn-BD", {
+                          day: "numeric",
+                          month: "short",
+                          year: "numeric",
+                        })}
+                      </span>
                     </div>
                   </div>
 
@@ -564,8 +614,10 @@ export default function PurchasesTable({
                     {pur.status !== "APPROVED" && (
                       <button
                         type="button"
-                        onClick={() => triggerPaymentSuccessConfirmation(pur, false)}
-                        className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-sm transition"
+                        onClick={() =>
+                          triggerPaymentSuccessConfirmation(pur, false)
+                        }
+                        className="w-full py-2.5 rounded-xl bg-[#facc15] hover:bg-[#eab308] active:scale-98 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-sm transition"
                       >
                         <FaCheck className="w-3.5 h-3.5" />
                         <span>Approve</span>
@@ -577,7 +629,9 @@ export default function PurchasesTable({
                         type="button"
                         onClick={async () => {
                           await onUpdateStatus(pur.id, "PENDING");
-                          toast.success(`TrxID "${pur.trxId}" আবার অপেক্ষমাণ করা হয়েছে।`);
+                          toast.success(
+                            `TrxID "${pur.trxId}" আবার অপেক্ষমাণ করা হয়েছে।`,
+                          );
                         }}
                         className="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-98 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-sm transition"
                       >

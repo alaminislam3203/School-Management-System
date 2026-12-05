@@ -52,11 +52,15 @@ export default function PdfCard({
     try {
       toast.success(`"${pdf.title}" ডাউনলোড শুরু হচ্ছে...`);
       const isWord = Boolean(
-        pdf.fileUrl?.toLowerCase().includes('.docx') ||
-        pdf.fileUrl?.toLowerCase().includes('.doc') ||
-        pdf.title?.toLowerCase().includes('.doc')
+        pdf.fileUrl?.toLowerCase().includes(".docx") ||
+        pdf.fileUrl?.toLowerCase().includes(".doc") ||
+        pdf.title?.toLowerCase().includes(".doc"),
       );
-      const ext = isWord ? (pdf.fileUrl?.toLowerCase().includes('.docx') ? '.docx' : '.doc') : '.pdf';
+      const ext = isWord
+        ? pdf.fileUrl?.toLowerCase().includes(".docx")
+          ? ".docx"
+          : ".doc"
+        : ".pdf";
 
       const link = document.createElement("a");
       link.href = downloadUrl;
@@ -124,9 +128,9 @@ export default function PdfCard({
   const isFreePdf = Boolean(pdf.isFree) || Number(pdf.price) <= 0;
   const regularPrice = isFreePdf ? 50 : Math.round(pdf.price * 1.5);
   const isWordDoc = Boolean(
-    pdf.fileUrl?.toLowerCase().includes('.docx') ||
-    pdf.fileUrl?.toLowerCase().includes('.doc') ||
-    pdf.title?.toLowerCase().includes('.doc')
+    pdf.fileUrl?.toLowerCase().includes(".docx") ||
+    pdf.fileUrl?.toLowerCase().includes(".doc") ||
+    pdf.title?.toLowerCase().includes(".doc"),
   );
 
   return (
@@ -297,7 +301,7 @@ export default function PdfCard({
               type="button"
               onClick={handleDynamicDownload}
               disabled={downloading}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 sm:py-3 rounded-xl sm:rounded-2xl text-[11px] sm:text-sm shadow-md transition transform active:scale-95 disabled:opacity-75"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-[#facc15] hover:bg-[#eab308] text-white font-bold py-2 sm:py-3 rounded-xl sm:rounded-2xl text-[11px] sm:text-sm shadow-md transition transform active:scale-95 disabled:opacity-75"
             >
               <FaDownload
                 className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${downloading ? "animate-bounce" : ""}`}
@@ -320,7 +324,7 @@ export default function PdfCard({
                 type="button"
                 onClick={handleDynamicDownload}
                 disabled={downloading}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 sm:py-3 rounded-xl sm:rounded-2xl text-[11px] sm:text-sm shadow-md transition transform active:scale-95 disabled:opacity-75"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-[#facc15] hover:bg-[#eab308] text-white font-bold py-2 sm:py-3 rounded-xl sm:rounded-2xl text-[11px] sm:text-sm shadow-md transition transform active:scale-95 disabled:opacity-75"
               >
                 <FaDownload
                   className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${downloading ? "animate-bounce" : ""}`}

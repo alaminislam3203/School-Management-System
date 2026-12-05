@@ -25,7 +25,9 @@ export default function CourseEnrollModal({
   const [studentName, setStudentName] = useState("");
   const [studentPhone, setStudentPhone] = useState("");
   const [institution, setInstitution] = useState("");
-  const [paymentMethod, setPaymentMethod] = useState<"bkash" | "nagad" | "helpline">("bkash");
+  const [paymentMethod, setPaymentMethod] = useState<
+    "bkash" | "nagad" | "helpline"
+  >("bkash");
   const [trxId, setTrxId] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
@@ -43,7 +45,7 @@ export default function CourseEnrollModal({
 
   const handleWhatsAppEnroll = () => {
     const text = encodeURIComponent(
-      `আসসালামু আলাইকুম, আমি শিক্ষা নোভার "${course.title}" কোর্সে ভর্তি হতে আগ্রহী।\nকোর্স ফি: ৳${course.price}\nআমার নাম: ${studentName || "শিক্ষার্থী"}\nমোবাইল: ${studentPhone || ""}`
+      `আসসালামু আলাইকুম, আমি শিক্ষা নোভার "${course.title}" কোর্সে ভর্তি হতে আগ্রহী।\nকোর্স ফি: ৳${course.price}\nআমার নাম: ${studentName || "শিক্ষার্থী"}\nমোবাইল: ${studentPhone || ""}`,
     );
     window.open(`https://wa.me/8801712592519?text=${text}`, "_blank");
   };
@@ -55,7 +57,9 @@ export default function CourseEnrollModal({
       return;
     }
     setSubmitted(true);
-    toast.success("ভর্তি রিকোয়েস্ট গ্রহণ করা হয়েছে! আমাদের টিম দ্রুত যোগাযোগ করবে।");
+    toast.success(
+      "ভর্তি রিকোয়েস্ট গ্রহণ করা হয়েছে! আমাদের টিম দ্রুত যোগাযোগ করবে।",
+    );
   };
 
   return (
@@ -98,13 +102,15 @@ export default function CourseEnrollModal({
                 ভর্তি আবেদন সফলভাবে গৃহীত হয়েছে!
               </h4>
               <p className="text-xs sm:text-sm text-slate-600 max-w-sm mx-auto leading-relaxed">
-                ধন্যবাদ, <strong>{studentName}</strong>। আমাদের ভর্তি বিভাগ আপনার দেওয়া নম্বর ({studentPhone})-এ দ্রুত যোগাযোগ করে কনফার্মেশন ও ক্লাস লিংক বুঝিয়ে দেবে।
+                ধন্যবাদ, <strong>{studentName}</strong>। আমাদের ভর্তি বিভাগ
+                আপনার দেওয়া নম্বর ({studentPhone})-এ দ্রুত যোগাযোগ করে
+                কনফার্মেশন ও ক্লাস লিংক বুঝিয়ে দেবে।
               </p>
               <div className="pt-2 flex flex-col sm:flex-row gap-2 justify-center">
                 <button
                   type="button"
                   onClick={handleWhatsAppEnroll}
-                  className="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 bg-[#facc15] hover:bg-[#eab308] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition cursor-pointer"
                 >
                   <FaWhatsapp className="w-4 h-4" />
                   <span>হোয়াটসঅ্যাপে দ্রুত মেসেজ দিন</span>
@@ -123,7 +129,9 @@ export default function CourseEnrollModal({
               {/* Price & Discount Bar */}
               <div className="bg-slate-50 rounded-xl p-3 border border-slate-200/90 flex items-center justify-between">
                 <div>
-                  <div className="text-[11px] text-slate-500 font-medium">কোর্স ফি</div>
+                  <div className="text-[11px] text-slate-500 font-medium">
+                    কোর্স ফি
+                  </div>
                   <div className="flex items-baseline gap-2">
                     <span className="text-2xl font-black text-emerald-600">
                       ৳{course.price}
@@ -149,7 +157,8 @@ export default function CourseEnrollModal({
                   <span>বিকাশ / নগদ পেমেন্ট নির্দেশিকা (Send Money)</span>
                 </div>
                 <p className="text-xs leading-relaxed text-slate-600">
-                  নিচের বিকাশ বা নগদ পার্সোনাল নম্বরে কোর্স ফি Send Money করে TrxID দিন অথবা সরাসরি হোয়াটসঅ্যাপে মেসেজ দিন:
+                  নিচের বিকাশ বা নগদ পার্সোনাল নম্বরে কোর্স ফি Send Money করে
+                  TrxID দিন অথবা সরাসরি হোয়াটসঅ্যাপে মেসেজ দিন:
                 </p>
                 <div className="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-blue-200 font-mono font-bold text-[#0A1E3C] text-sm">
                   <span>{bKashNumber} (পার্সোনাল)</span>
@@ -169,7 +178,7 @@ export default function CourseEnrollModal({
                 <button
                   type="button"
                   onClick={handleWhatsAppEnroll}
-                  className="flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-3 rounded-xl text-xs transition cursor-pointer"
+                  className="flex items-center justify-center gap-1.5 bg-[#facc15] hover:bg-[#eab308] text-white font-bold py-2.5 px-3 rounded-xl text-xs transition cursor-pointer"
                 >
                   <FaWhatsapp className="w-4 h-4" />
                   <span>WhatsApp ভর্তি</span>

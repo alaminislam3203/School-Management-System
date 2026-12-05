@@ -59,7 +59,9 @@ export default function TeacherStudentsPage() {
   const [students, setStudents] = useState<TeacherStudentRecord[]>([]);
   const [teacherId, setTeacherId] = useState<string>("preview");
   const [institutionName, setInstitutionName] = useState<string>("");
-  const [activeTab, setActiveTab] = useState<"approved" | "pending">("approved");
+  const [activeTab, setActiveTab] = useState<"approved" | "pending">(
+    "approved",
+  );
   const [searchQuery, setSearchQuery] = useState("");
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -112,12 +114,12 @@ export default function TeacherStudentsPage() {
 
   const approvedStudents = useMemo(
     () => students.filter((s) => s.status === "APPROVED"),
-    [students]
+    [students],
   );
 
   const pendingStudents = useMemo(
     () => students.filter((s) => s.status === "PENDING"),
-    [students]
+    [students],
   );
 
   const activeList =
@@ -132,7 +134,7 @@ export default function TeacherStudentsPage() {
         s.email.toLowerCase().includes(q) ||
         s.phone.toLowerCase().includes(q) ||
         s.className.toLowerCase().includes(q) ||
-        s.rollNumber.toLowerCase().includes(q)
+        s.rollNumber.toLowerCase().includes(q),
     );
   }, [activeList, searchQuery]);
 
@@ -155,7 +157,10 @@ export default function TeacherStudentsPage() {
       institutionName ? `"${institutionName}"` : "আমাদের প্রতিষ্ঠানে"
     } যুক্ত হতে নিচের লিংকে ক্লিক করে আবেদন করুন:`;
 
-    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+    if (
+      typeof navigator !== "undefined" &&
+      typeof navigator.share === "function"
+    ) {
       try {
         await navigator.share({
           title: shareTitle,
@@ -174,7 +179,7 @@ export default function TeacherStudentsPage() {
 
   const handleDownloadQR = () => {
     const svgEl = document.getElementById(
-      "teacher-invite-qr-svg"
+      "teacher-invite-qr-svg",
     ) as unknown as SVGSVGElement | null;
     if (!svgEl) {
       showToast("error", "QR Code ডাউনলোড করা সম্ভব হয়নি।");
@@ -190,11 +195,11 @@ export default function TeacherStudentsPage() {
 
   const handleStudentAction = async (
     studentId: string,
-    action: "approve" | "reject" | "remove"
+    action: "approve" | "reject" | "remove",
   ) => {
     if (action === "remove") {
       const ok = window.confirm(
-        "আপনি কি নিশ্চিত যে এই শিক্ষার্থীকে তালিকা থেকে সরাতে চান?"
+        "আপনি কি নিশ্চিত যে এই শিক্ষার্থীকে তালিকা থেকে সরাতে চান?",
       );
       if (!ok) return;
     }
@@ -585,7 +590,7 @@ export default function TeacherStudentsPage() {
                         <span className="text-slate-400">
                           {student.status === "APPROVED"
                             ? `যুক্ত: ${formatBanglaDate(
-                                student.approvedAt || student.appliedAt
+                                student.approvedAt || student.appliedAt,
                               )}`
                             : `আবেদন: ${formatBanglaDate(student.appliedAt)}`}
                         </span>
@@ -603,7 +608,7 @@ export default function TeacherStudentsPage() {
                           onClick={() =>
                             handleStudentAction(student.id, "approve")
                           }
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer disabled:opacity-60"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#facc15] hover:bg-[#eab308] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer disabled:opacity-60"
                         >
                           {isBusy ? (
                             <FaSpinner className="w-3.5 h-3.5 animate-spin" />

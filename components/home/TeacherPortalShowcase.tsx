@@ -276,7 +276,7 @@ export default function TeacherPortalShowcase() {
             ) : (
               <Link
                 href="/teacher/register"
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-slate-950 text-xs sm:text-sm font-black shadow-xs transition active:scale-95 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#facc15] hover:bg-[#eab308] text-slate-950 text-xs sm:text-sm font-black shadow-xs transition active:scale-95 cursor-pointer"
               >
                 <span>ফ্রি শুরু করুন</span>
                 <FaArrowRight className="w-3 h-3" />
@@ -352,7 +352,7 @@ export default function TeacherPortalShowcase() {
             <div className="pt-6">
               <Link
                 href="/teacher/register"
-                className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5 shadow-xs"
+                className="w-full py-2.5 rounded-xl bg-[#facc15] hover:bg-[#eab308] text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5 shadow-xs"
               >
                 <span>ফ্রি ট্রায়াল শুরু করুন</span>
                 <FaArrowRight className="w-3 h-3" />

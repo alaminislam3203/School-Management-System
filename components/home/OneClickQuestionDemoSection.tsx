@@ -354,7 +354,7 @@ export default function OneClickQuestionDemoSection() {
           আপনি কেন পিছিয়ে থাকবেন?{" "}
           <Link
             href="/teacher/register"
-            className="text-[#16a34a] font-bold hover:underline"
+            className="text-[#facc15] font-bold hover:underline"
           >
             ৩ মাসের ফ্রি ট্রায়াল শুরু করুন →
           </Link>

@@ -20,6 +20,8 @@ import {
 import { playVisitorMessageSound, unlockChatAudio } from "@/lib/chatSound";
 
 const SESSION_KEY = "shikkhanova_chat_session_id";
+const SESSION_CREATED_KEY = "shikkhanova_chat_session_created_at";
+const CHAT_ONE_DAY_MS = 24 * 60 * 60 * 1000;
 const SOUND_KEY = "shikkhanova_chat_sound";
 
 interface ActionChip {
@@ -123,13 +125,22 @@ export default function AIChatbot() {
     if (savedSound === "false") setSoundEnabled(false);
 
     let savedSession = localStorage.getItem(SESSION_KEY);
-    if (!savedSession) {
+    const savedCreatedAt = Number(
+      localStorage.getItem(SESSION_CREATED_KEY) || "0"
+    );
+    const isSessionExpired =
+      !savedSession ||
+      !savedCreatedAt ||
+      Date.now() - savedCreatedAt >= CHAT_ONE_DAY_MS;
+
+    if (isSessionExpired) {
       savedSession =
         "sn_" +
         Date.now().toString(36) +
         "_" +
         Math.random().toString(36).slice(2, 9);
       localStorage.setItem(SESSION_KEY, savedSession);
+      localStorage.setItem(SESSION_CREATED_KEY, String(Date.now()));
     }
     setSessionId(savedSession);
 

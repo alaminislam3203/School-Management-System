@@ -48,8 +48,8 @@ const memorySessions = new Map<string, ChatSessionRecord>();
 const memoryMessages = new Map<string, ChatMessageRecord[]>();
 let tablesReady = false;
 
-const CHAT_TTL_ANON_MS = 6 * 60 * 60 * 1000;
-const CHAT_TTL_NAMED_MS = 3 * 24 * 60 * 60 * 1000;
+const CHAT_RETENTION_MS = 24 * 60 * 60 * 1000; // Auto-delete AI & chat history after 1 day (24 hours)
+const CLEANUP_THROTTLE_MS = 5 * 60 * 1000;
 let lastCleanupAt = 0;
 
 export async function ensureChatTables(): Promise<void> {
@@ -119,15 +119,22 @@ export async function ensureChatTables(): Promise<void> {
 
 export async function cleanupExpiredChatSessions(): Promise<void> {
   const now = Date.now();
-  if (now - lastCleanupAt < 10 * 60 * 1000) return;
+  if (now - lastCleanupAt < CLEANUP_THROTTLE_MS) return;
   lastCleanupAt = now;
 
-  const anonCutoff = new Date(now - CHAT_TTL_ANON_MS);
-  const namedCutoff = new Date(now - CHAT_TTL_NAMED_MS);
+  const cutoff = new Date(now - CHAT_RETENTION_MS);
+
+  // Clean in-memory fallback sessions & messages older than 1 day
+  for (const [id, msgs] of Array.from(memoryMessages.entries())) {
+    const freshMsgs = msgs.filter((m) => new Date(m.createdAt) >= cutoff);
+    if (freshMsgs.length === 0) {
+      memoryMessages.delete(id);
+    } else {
+      memoryMessages.set(id, freshMsgs);
+    }
+  }
 
   for (const [id, s] of Array.from(memorySessions.entries())) {
-    const hasContact = !!(s.visitorName || s.visitorEmail || s.visitorPhone);
-    const cutoff = hasContact ? namedCutoff : anonCutoff;
     if (new Date(s.lastMessageAt) < cutoff) {
       memorySessions.delete(id);
       memoryMessages.delete(id);
@@ -137,17 +144,12 @@ export async function cleanupExpiredChatSessions(): Promise<void> {
   try {
     await ensureChatTables();
     await prisma.$executeRaw`
+      DELETE FROM "ChatMessage"
+      WHERE "createdAt" < ${cutoff}
+    `;
+    await prisma.$executeRaw`
       DELETE FROM "ChatSession"
-      WHERE (
-        ("visitorName" IS NULL OR "visitorName" = '')
-        AND ("visitorEmail" IS NULL OR "visitorEmail" = '')
-        AND ("visitorPhone" IS NULL OR "visitorPhone" = '')
-        AND "lastMessageAt" < ${anonCutoff}
-      )
-      OR (
-        ("visitorName" IS NOT NULL OR "visitorEmail" IS NOT NULL OR "visitorPhone" IS NOT NULL)
-        AND "lastMessageAt" < ${namedCutoff}
-      )
+      WHERE "lastMessageAt" < ${cutoff}
     `;
   } catch {
     // Non-fatal
@@ -234,7 +236,7 @@ export async function getOrCreateSession(
   } = {}
 ): Promise<ChatSessionRecord> {
   await ensureChatTables();
-  cleanupExpiredChatSessions().catch(() => {});
+  await cleanupExpiredChatSessions();
 
   const id =
     sessionId && sessionId.length > 5 ? sessionId : `sn_${randomUUID()}`;
@@ -435,10 +437,12 @@ export async function getSessionMessages(
   sessionId: string
 ): Promise<ChatMessageRecord[]> {
   await ensureChatTables();
+  const cutoff = new Date(Date.now() - CHAT_RETENTION_MS);
   try {
     const msgs = await prisma.$queryRaw<ChatMessageRecord[]>`
       SELECT * FROM "ChatMessage"
       WHERE "sessionId" = ${sessionId}
+        AND "createdAt" >= ${cutoff}
       ORDER BY "createdAt" ASC
       LIMIT 120
     `;
@@ -446,12 +450,14 @@ export async function getSessionMessages(
   } catch (err) {
     console.warn("[ChatStore] getSessionMessages fallback:", err);
   }
-  return memoryMessages.get(sessionId) || [];
+  return (memoryMessages.get(sessionId) || []).filter(
+    (m) => new Date(m.createdAt) >= cutoff
+  );
 }
 
 export async function listAllChatSessions(): Promise<ChatSessionRecord[]> {
   await ensureChatTables();
-  cleanupExpiredChatSessions().catch(() => {});
+  await cleanupExpiredChatSessions();
   try {
     const sessions = await prisma.$queryRaw<ChatSessionRecord[]>`
       SELECT * FROM "ChatSession"

@@ -331,6 +331,7 @@ export default function Navbar() {
 
   // Instant 0ms Global Website Search State
   const [searchQuery, setSearchQuery] = useState("");
+  const [animatedPlaceholder, setAnimatedPlaceholder] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [dbSearchItems, setDbSearchItems] = useState<any[]>([]);
@@ -342,6 +343,82 @@ export default function Navbar() {
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  // Typewriter loop animation for Navbar search placeholders (cycles current site features)
+  useEffect(() => {
+    if (searchQuery.length > 0) {
+      setAnimatedPlaceholder("");
+      return;
+    }
+
+    const prompts = [
+      "কোর্স, পিডিএফ শিট, কুইজ খুঁজুন...",
+      "OMR মেকার, প্রশ্ন স্টুডিও খুঁজুন...",
+      "ক্লাস ৪–১২, রেজাল্ট, নোটিশ খুঁজুন...",
+      "মডেল টেস্ট, কোচিং ফি খুঁজুন...",
+    ];
+
+    const splitGraphemes = (str: string): string[] => {
+      const intlObj = Intl as unknown as {
+        Segmenter?: new (
+          locale: string,
+          opts: { granularity: "grapheme" }
+        ) => { segment: (s: string) => Iterable<{ segment: string }> };
+      };
+      if (typeof Intl !== "undefined" && intlObj.Segmenter) {
+        const seg = new intlObj.Segmenter("bn", { granularity: "grapheme" });
+        return Array.from(seg.segment(str), (x) => x.segment);
+      }
+      return Array.from(str);
+    };
+
+    let promptIdx = 0;
+    let graphemes = splitGraphemes(prompts[0]);
+    let charIdx = 0;
+    let phase: "typing" | "hold" | "erasing" | "wait" = "typing";
+    let timer: ReturnType<typeof setTimeout>;
+    let cancelled = false;
+
+    const tick = () => {
+      if (cancelled) return;
+      if (phase === "typing") {
+        charIdx += 1;
+        setAnimatedPlaceholder(graphemes.slice(0, charIdx).join("") + "|");
+        if (charIdx >= graphemes.length) {
+          phase = "hold";
+          timer = setTimeout(tick, 1300);
+        } else {
+          timer = setTimeout(tick, 62);
+        }
+      } else if (phase === "hold") {
+        setAnimatedPlaceholder(prompts[promptIdx]);
+        phase = "erasing";
+        timer = setTimeout(tick, 420);
+      } else if (phase === "erasing") {
+        charIdx -= 1;
+        if (charIdx <= 0) {
+          charIdx = 0;
+          setAnimatedPlaceholder("");
+          phase = "wait";
+          timer = setTimeout(tick, 320);
+        } else {
+          setAnimatedPlaceholder(graphemes.slice(0, charIdx).join("") + "|");
+          timer = setTimeout(tick, 26);
+        }
+      } else {
+        promptIdx = (promptIdx + 1) % prompts.length;
+        graphemes = splitGraphemes(prompts[promptIdx]);
+        phase = "typing";
+        timer = setTimeout(tick, 120);
+      }
+    };
+
+    timer = setTimeout(tick, 200);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [searchQuery]);
 
   // Sync user avatar, name & role live from DB profile (/api/user/profile) and upload events
   useEffect(() => {
@@ -766,7 +843,7 @@ export default function Navbar() {
                     <CiSearch className="text-slate-400 group-focus-within:text-[#0F2C59] text-base pointer-events-none transition-colors shrink-0" />
                     <input
                       type="text"
-                      aria-label="নোট, রেজাল্ট, ক্লাস খুঁজুন"
+                      aria-label="কোর্স, পিডিএফ শিট, কুইজ, OMR ও রেজাল্ট খুঁজুন"
                       value={searchQuery}
                       onFocus={() => {
                         setSearchOpen(true);
@@ -777,7 +854,7 @@ export default function Navbar() {
                         setSearchOpen(true);
                         ensureDbIndexLoaded();
                       }}
-                      placeholder="নোট, রেজাল্ট, ক্লাস খুঁজুন..."
+                      placeholder={animatedPlaceholder}
                       className="w-full h-full bg-transparent pl-2 pr-1 text-xs font-medium text-slate-800 placeholder:text-slate-400 placeholder:font-normal focus:outline-none"
                     />
                     {searchQuery && (
@@ -1239,10 +1316,10 @@ export default function Navbar() {
                     <input
                       ref={mobileSearchInputRef}
                       type="search"
-                      aria-label="মোবাইল সার্চ: ক্লাস, বিষয়, শিট, রেজাল্ট খুঁজুন"
+                      aria-label="মোবাইল সার্চ: কোর্স, পিডিএফ শিট, কুইজ, OMR ও রেজাল্ট খুঁজুন"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="ক্লাস, বিষয়, শিট, রেজাল্ট খুঁজুন..."
+                      placeholder={animatedPlaceholder}
                       className="w-full h-full bg-transparent pl-2.5 pr-1 text-slate-900 placeholder:text-slate-400 text-xs font-semibold focus:outline-none"
                     />
                     {searchQuery ? (

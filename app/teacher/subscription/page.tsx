@@ -144,7 +144,7 @@ export default function TeacherSubscriptionPage() {
           </div>
         </div>
 
-        {/* Plan 2: Monthly Plan (৳২৯৯) */}
+        {/* Plan 2: Monthly Plan (৳৪৯) */}
         <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-[#C8102E]/60 transition-all flex flex-col justify-between">
           <div>
             <h3 className="text-base font-black text-slate-800">
@@ -155,7 +155,7 @@ export default function TeacherSubscriptionPage() {
             </p>
 
             <div className="my-5 pb-5 border-b border-slate-100">
-              <span className="text-3xl font-black text-slate-800">৳২৯৯</span>
+              <span className="text-3xl font-black text-slate-800">৳৪৯</span>
               <span className="text-xs font-bold text-slate-400 ml-1.5">
                 / প্রতি মাসে
               </span>
@@ -208,7 +208,7 @@ export default function TeacherSubscriptionPage() {
             </p>
 
             <div className="my-5 pb-5 border-b border-slate-100">
-              <span className="text-3xl font-black text-slate-800">৳১,৪৯৯</span>
+              <span className="text-3xl font-black text-slate-800">৳৪৯</span>
               <span className="text-xs font-bold text-slate-400 ml-1.5">
                 / পুরো বছর
               </span>
@@ -245,7 +245,7 @@ export default function TeacherSubscriptionPage() {
               }
               className="w-full py-2.5 rounded-xl bg-[#0d6efd] hover:bg-slate-800 text-white font-black text-xs transition-colors shadow-md"
             >
-              বার্ষিক প্ল্যান নিন (৳১,৪৯৯)
+              বার্ষিক প্ল্যান নিন (৳২৯৯)
             </button>
           </div>
         </div>

@@ -35,11 +35,11 @@ const PLAN_LABELS: Record<string, { label: string; cls: string }> = {
     cls: "bg-amber-50 text-amber-800 border-amber-200",
   },
   MONTHLY: {
-    label: "মাসিক প্রো (৳২৯৯)",
+    label: "মাসিক প্রো (৳৪৯)",
     cls: "bg-blue-50 text-blue-700 border-blue-200",
   },
   YEARLY: {
-    label: "বাৎসরিক প্রো (৳১,৪৯৯)",
+    label: "বাৎসরিক প্রো (৳২৯৯)",
     cls: "bg-emerald-50 text-emerald-700 border-emerald-200",
   },
   EXPIRED: {
@@ -81,7 +81,7 @@ export default function AdminTeachersManager() {
   const handleAction = async (
     userId: string,
     action: "approve" | "suspend" | "set_plan" | "extend_trial",
-    extra?: { subscriptionPlan?: string; extraDays?: number }
+    extra?: { subscriptionPlan?: string; extraDays?: number },
   ) => {
     setBusyId(userId);
     try {
@@ -100,8 +100,8 @@ export default function AdminTeachersManager() {
       if (data.institution) {
         setInstitutions((prev) =>
           prev.map((item) =>
-            item.userId === userId ? { ...item, ...data.institution } : item
-          )
+            item.userId === userId ? { ...item, ...data.institution } : item,
+          ),
         );
       } else {
         fetchInstitutions();
@@ -129,11 +129,11 @@ export default function AdminTeachersManager() {
     const approved = institutions.filter((i) => i.isApproved).length;
     const suspended = total - approved;
     const trial = institutions.filter(
-      (i) => i.subscriptionPlan === "FREE_TRIAL"
+      (i) => i.subscriptionPlan === "FREE_TRIAL",
     ).length;
     const paid = institutions.filter(
       (i) =>
-        i.subscriptionPlan === "MONTHLY" || i.subscriptionPlan === "YEARLY"
+        i.subscriptionPlan === "MONTHLY" || i.subscriptionPlan === "YEARLY",
     ).length;
     return { total, approved, suspended, trial, paid };
   }, [institutions]);
@@ -186,11 +186,17 @@ export default function AdminTeachersManager() {
           </p>
         </div>
         <div className="bg-white rounded-2xl border border-blue-200/80 p-4 shadow-2xs">
-          <p className="text-[11px] font-bold text-[#0d6efd]">পেইড সাবস্ক্রাইবার</p>
-          <p className="text-2xl font-black text-[#0d6efd] mt-1">{stats.paid}</p>
+          <p className="text-[11px] font-bold text-[#0d6efd]">
+            পেইড সাবস্ক্রাইবার
+          </p>
+          <p className="text-2xl font-black text-[#0d6efd] mt-1">
+            {stats.paid}
+          </p>
         </div>
         <div className="bg-white rounded-2xl border border-rose-200/80 p-4 shadow-2xs col-span-2 sm:col-span-1">
-          <p className="text-[11px] font-bold text-rose-700">স্থগিত / পেন্ডিং</p>
+          <p className="text-[11px] font-bold text-rose-700">
+            স্থগিত / পেন্ডিং
+          </p>
           <p className="text-2xl font-black text-rose-700 mt-1">
             {stats.suspended}
           </p>
@@ -261,7 +267,8 @@ export default function AdminTeachersManager() {
             কোনো শিক্ষক বা প্রতিষ্ঠান পাওয়া যায়নি
           </p>
           <p className="text-xs text-slate-500">
-            নতুন শিক্ষক `/teacher/register` থেকে রেজিস্ট্রেশন করলে এখানে দেখা যাবে।
+            নতুন শিক্ষক `/teacher/register` থেকে রেজিস্ট্রেশন করলে এখানে দেখা
+            যাবে।
           </p>
         </div>
       ) : (
@@ -396,8 +403,8 @@ export default function AdminTeachersManager() {
                         className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800 focus:outline-none focus:border-[#0d6efd] cursor-pointer"
                       >
                         <option value="FREE_TRIAL">ফ্রি ট্রায়াল</option>
-                        <option value="MONTHLY">মাসিক প্ল্যান (৳২৯৯)</option>
-                        <option value="YEARLY">বাৎসরিক প্ল্যান (৳১,৪৯৯)</option>
+                        <option value="MONTHLY">মাসিক প্ল্যান (৳৪৯)</option>
+                        <option value="YEARLY">বাৎসরিক প্ল্যান (৳২৯৯)</option>
                         <option value="EXPIRED">মেয়াদোত্তীর্ণ</option>
                       </select>
 
@@ -485,7 +492,8 @@ export default function AdminTeachersManager() {
             </div>
 
             <p className="text-xs text-slate-600 leading-relaxed">
-              স্থগিত করলে সংশ্লিষ্ট শিক্ষক পুনরায় অনুমোদন না পাওয়া পর্যন্ত পোর্টাল ব্যবহারে সীমাবদ্ধতা পেতে পারেন।
+              স্থগিত করলে সংশ্লিষ্ট শিক্ষক পুনরায় অনুমোদন না পাওয়া পর্যন্ত
+              পোর্টাল ব্যবহারে সীমাবদ্ধতা পেতে পারেন।
             </p>
 
             <div className="flex items-center justify-end gap-2 pt-2">

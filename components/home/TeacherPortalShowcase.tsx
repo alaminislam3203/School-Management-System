@@ -260,7 +260,7 @@ export default function TeacherPortalShowcase() {
                 <span className="text-[11px] font-bold text-slate-500">নমনীয়</span>
               </div>
               <div className="flex items-baseline gap-1.5 pt-1">
-                <span className="text-2xl font-black text-[#0A1E3C]">৳২৯৯</span>
+                <span className="text-2xl font-black text-[#0A1E3C]">৳৪৯</span>
                 <span className="text-xs font-bold text-slate-500">/ প্রতি মাস</span>
               </div>
               <p className="text-[11px] text-slate-600 leading-relaxed">

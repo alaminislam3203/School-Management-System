@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
 import { addContactInquiry } from "@/lib/inquiryStore";
-import { sendBrandEmail } from "@/lib/templates/brandEmailLayout";
+import {
+  sendBrandEmail,
+  renderBrandCardEmail,
+  getBrandImageUrls,
+} from "@/lib/templates/brandEmailLayout";
 import { adminActivityAlertTemplate } from "@/lib/templates/shikkhaEmailTemplates";
-import { renderBrandCardEmail, getBrandImageUrls } from "@/lib/templates/brandEmailLayout";
 
 export const dynamic = "force-dynamic";
 
@@ -132,8 +135,10 @@ export async function POST(req: Request) {
               জরুরি প্রয়োজনে প্রতিদিন সকাল ৮টা – রাত ৯টার মধ্যে কল বা হোয়াটসঅ্যাপ করুন: <strong>০১৭১২৫৯২৫১৯</strong>
             </p>
           `,
-          ctaText: "শিক্ষানোভা হোমপেজ দেখুন",
-          ctaUrl: `${siteUrl}/`,
+          ctaPrimary: {
+            label: "শিক্ষানোভা হোমপেজ দেখুন",
+            url: `${siteUrl}/`,
+          },
         });
       },
     }).catch(() => {});

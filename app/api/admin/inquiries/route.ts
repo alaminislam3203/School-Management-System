@@ -113,8 +113,10 @@ export async function PATCH(req: Request) {
                 <strong>আপনার মূল বার্তা:</strong> ${escapeHtml(target.message)}
               </div>
             `,
-            ctaText: "ওয়েবসাইটে ফিরে যান",
-            ctaUrl: `${siteUrl}/contact-us`,
+            ctaPrimary: {
+              label: "ওয়েবসাইটে ফিরে যান",
+              url: `${siteUrl}/contact-us`,
+            },
           });
         },
       }).catch(() => {});

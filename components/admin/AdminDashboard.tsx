@@ -144,7 +144,7 @@ export default function AdminDashboard({
         <div className="bg-white rounded-3xl shadow-2xl border-2 border-emerald-500/80 p-5 max-w-md w-full space-y-3.5 text-slate-800">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 shadow-inner">
+              <div className="w-10 h-10 rounded-2xl bg-emerald-100 text-yellow-700 flex items-center justify-center shrink-0 shadow-inner">
                 <FaBolt className="w-5 h-5" />
               </div>
               <div>
@@ -448,7 +448,7 @@ export default function AdminDashboard({
               <h2 className="text-sm sm:text-xl font-black text-slate-900 truncate">
                 শিক্ষানোভা কন্ট্রোল সেন্টার ও ড্যাশবোর্ড
               </h2>
-              <span className="inline-flex items-center gap-1.5 text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+              <span className="inline-flex items-center gap-1.5 text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-yellow-700 border border-emerald-200 shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 সিস্টেম লাইভ
               </span>
@@ -587,7 +587,7 @@ export default function AdminDashboard({
             </h3>
           </div>
           <div className="pt-1.5 sm:pt-2 border-t border-slate-100 text-[10px] sm:text-[11px] flex justify-between font-bold">
-            <span className="text-emerald-700 flex items-center gap-1">
+            <span className="text-yellow-700 flex items-center gap-1">
               <FaGraduationCap className="w-3 h-3 text-emerald-600" /> কোচিং:{" "}
               {toBn(coachingCount)}
             </span>
@@ -669,7 +669,7 @@ export default function AdminDashboard({
             </h3>
           </div>
           <div className="pt-1.5 sm:pt-2 border-t border-slate-100 text-[10px] sm:text-[11px] flex justify-between font-medium">
-            <span className="text-emerald-700 font-bold">
+            <span className="text-yellow-700 font-bold">
               ফ্রি: {toBn(kpis.freePdfs)}
             </span>
             <span className="text-slate-600 font-bold">
@@ -859,7 +859,7 @@ export default function AdminDashboard({
                     {toBn(coachingPercent)}%
                   </strong>
                 </div>
-                <p className="text-[11px] text-emerald-700 font-semibold pl-5">
+                <p className="text-[11px] text-yellow-700 font-semibold pl-5">
                   {toBn(coachingCount)} জন (বাল্ক এসএমএস যাবে)
                 </p>
               </div>
@@ -913,7 +913,7 @@ export default function AdminDashboard({
               </p>
             </div>
             <div className="flex items-center gap-3 text-xs font-bold">
-              <span className="inline-flex items-center gap-1.5 text-emerald-700">
+              <span className="inline-flex items-center gap-1.5 text-yellow-700">
                 <span className="w-2.5 h-2.5 rounded-md bg-emerald-500" />{" "}
                 সংগৃহীত ফি
               </span>
@@ -940,7 +940,7 @@ export default function AdminDashboard({
                       {item.month}
                     </span>
                     <div className="flex items-center gap-3 text-[11px]">
-                      <span className="text-emerald-700">
+                      <span className="text-yellow-700">
                         আদায়: ৳{toBn(item.collected)} ({toBn(item.rate)}%)
                       </span>
                       <span className="text-slate-300">•</span>
@@ -958,7 +958,7 @@ export default function AdminDashboard({
                   <div className="h-3.5 w-full bg-slate-100 rounded-full overflow-hidden flex shadow-inner">
                     <div
                       style={{ width: `${collectedPercent}%` }}
-                      className="bg-emerald-500 hover:bg-emerald-600 transition"
+                      className="bg-yellow-500 hover:bg-yellow-600 transition"
                       title={`আদায়: ৳${item.collected} (${collectedPercent}%)`}
                     />
                     <div
@@ -1100,7 +1100,7 @@ export default function AdminDashboard({
 
           <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
             <span>ইনস্ট্যান্ট এসএমএস ও মেমো ট্র্যাকিং</span>
-            <span className="font-bold text-emerald-700">১০০% ভেরিফাইড</span>
+            <span className="font-bold text-yellow-700">১০০% ভেরিফাইড</span>
           </div>
         </div>
       </div>
@@ -1213,7 +1213,7 @@ export default function AdminDashboard({
               </p>
             </div>
             <div className="flex items-center gap-3 text-xs font-bold">
-              <span className="inline-flex items-center gap-1.5 text-emerald-700">
+              <span className="inline-flex items-center gap-1.5 text-yellow-700">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />{" "}
                 কোচিং
               </span>
@@ -1252,7 +1252,7 @@ export default function AdminDashboard({
                         </strong>
                       </span>
                       <span className="text-slate-400">•</span>
-                      <span className="text-emerald-700 font-bold">
+                      <span className="text-yellow-700 font-bold">
                         কোচিং: {toBn(cCoaching)}
                       </span>
                       <span className="text-blue-700 font-bold">
@@ -1265,7 +1265,7 @@ export default function AdminDashboard({
                   <div className="h-3 w-full bg-slate-100 rounded-full overflow-hidden flex shadow-inner">
                     <div
                       style={{ width: `${coachingBarPercent}%` }}
-                      className="bg-emerald-500 hover:bg-emerald-600 transition"
+                      className="bg-yellow-500 hover:bg-yellow-600 transition"
                       title={`কোচিং: ${cCoaching} জন (${coachingBarPercent}%)`}
                     />
                     <div
@@ -1548,7 +1548,7 @@ export default function AdminDashboard({
                     </div>
 
                     <div className="text-right shrink-0">
-                      <span className="inline-block font-black text-xs px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-800">
+                      <span className="inline-block font-black text-xs px-2.5 py-1 rounded-xl bg-yellow-100 text-yellow-800">
                         {toBn(achiever.obtainedMarks)} /{" "}
                         {toBn(achiever.totalMarks)}
                       </span>
@@ -1589,7 +1589,7 @@ export default function AdminDashboard({
               {activities.map((act: any) => {
                 const iconColor =
                   act.type === "purchase"
-                    ? "bg-emerald-100 text-emerald-700"
+                    ? "bg-yellow-100 text-yellow-700"
                     : act.type === "student"
                       ? "bg-blue-100 text-blue-700"
                       : "bg-purple-100 text-purple-700";
@@ -1657,8 +1657,8 @@ export default function AdminDashboard({
                 স্ট্যাটাস
               </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-xl">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-yellow-700 bg-yellow-50 border border-yellow-200 px-2.5 py-1 rounded-xl">
+              <span className="w-2 h-2 rounded-full bg-yellow-500 animate-ping" />
               {systemHealth.serverStatus}
             </span>
           </div>
@@ -1720,7 +1720,9 @@ export default function AdminDashboard({
                 <p className="font-mono font-black text-slate-900 text-sm">
                   {systemHealth.lastSynced}
                 </p>
-                <p className="text-[9px] text-teal-600 font-bold">লাইভ ডাটা</p>
+                <p className="text-[9px] text-yellow-600 font-bold">
+                  লাইভ ডাটা
+                </p>
               </div>
             </div>
           </div>

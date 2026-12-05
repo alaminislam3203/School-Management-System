@@ -286,8 +286,8 @@ export default function OmrEvaluatorShowcaseSection() {
 
       {/* Main Content: 6 Feature Cards + Interactive Animated OMR Scan Preview */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-        {/* Left: 6 Feature Cards (2x3 Grid) */}
-        <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
+        {/* Left on desktop, second on mobile: 6 Feature Cards (2x3 Grid) */}
+        <div className="order-2 lg:order-1 lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
           {OMR_FEATURES.map((feat, idx) => (
             <div
               key={idx}
@@ -301,8 +301,8 @@ export default function OmrEvaluatorShowcaseSection() {
           ))}
         </div>
 
-        {/* Right: Animated 3-Step OMR Scan & Evaluation Visual */}
-        <div className="lg:col-span-4 flex flex-col items-center justify-center gap-2.5">
+        {/* Right on desktop, top/first on mobile: Animated 3-Step OMR Scan & Evaluation Visual */}
+        <div className="order-1 lg:order-2 lg:col-span-4 flex flex-col items-center justify-center gap-2.5">
           <Link
             href="/teacher/omr/evaluate"
             title="ক্যামেরা বা ছবি দিয়ে OMR খাতা মূল্যায়ন করুন"

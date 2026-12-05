@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import {
   FaPlus,
@@ -8,6 +8,7 @@ import {
   FaTv,
   FaFileShield,
   FaArrowRight,
+  FaArrowLeft,
   FaChalkboardUser,
   FaCirclePlay,
   FaDatabase,
@@ -73,6 +74,10 @@ const THREE_STEPS = [
 ];
 
 export default function TeacherPortalShowcase() {
+  const [currentStep, setCurrentStep] = useState<number>(0);
+  const stepData = THREE_STEPS[currentStep];
+  const StepIcon = stepData.icon;
+  const isLastStep = currentStep === THREE_STEPS.length - 1;
   return (
     <section
       suppressHydrationWarning
@@ -164,44 +169,120 @@ export default function TeacherPortalShowcase() {
         })}
       </div>
 
-      {/* 3-Step Workflow Strip */}
-      <div className="relative z-10 rounded-2xl bg-slate-50 border border-slate-200/80 p-5 sm:p-6 space-y-4">
+      {/* 3-Step Interactive Workflow Wizard (Step-by-Step Next -> Next -> Start Free) */}
+      <div className="relative z-10 rounded-2xl bg-slate-50 border border-slate-200/80 p-5 sm:p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <h3 className="text-sm sm:text-base font-black text-[#0A1E3C]">
             মাত্র ৩টি সহজ ধাপে আপনার প্রতিষ্ঠানের ডিজিটাল যাত্রা শুরু করুন
           </h3>
           <Link
             href="/teacher/omr/tutorial"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0d6efd] hover:underline transition"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0d6efd] hover:underline transition shrink-0"
           >
             <FaCirclePlay className="w-3.5 h-3.5" />
             <span>OMR ব্যবহারের টিউটোরিয়াল দেখুন</span>
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-          {THREE_STEPS.map((st) => {
-            const StepIcon = st.icon;
+        {/* Clickable Step Progress Bar */}
+        <div className="grid grid-cols-3 gap-2 sm:gap-3">
+          {THREE_STEPS.map((st, idx) => {
+            const isActive = idx === currentStep;
+            const isCompleted = idx < currentStep;
             return (
-              <div
+              <button
                 key={st.step}
-                className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200/80 shadow-2xs"
+                type="button"
+                onClick={() => setCurrentStep(idx)}
+                className={`flex items-center gap-2 p-2.5 sm:p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                  isActive
+                    ? "bg-white border-[#0d6efd] shadow-xs ring-2 ring-[#0d6efd]/15"
+                    : isCompleted
+                      ? "bg-emerald-50/70 border-emerald-300 text-emerald-800"
+                      : "bg-white/60 border-slate-200 text-slate-500 hover:bg-white"
+                }`}
               >
-                <div className="w-9 h-9 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 font-black text-xs flex items-center justify-center shrink-0">
-                  {st.step}
-                </div>
-                <div className="space-y-1">
-                  <h4 className="text-xs sm:text-sm font-bold text-[#0A1E3C] flex items-center gap-1.5">
-                    <StepIcon className="w-3.5 h-3.5 text-[#0d6efd] shrink-0" />
-                    <span>{st.title}</span>
-                  </h4>
-                  <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed">
-                    {st.desc}
-                  </p>
-                </div>
-              </div>
+                <span
+                  className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg font-black text-[11px] sm:text-xs flex items-center justify-center shrink-0 transition ${
+                    isActive
+                      ? "bg-[#0d6efd] text-white"
+                      : isCompleted
+                        ? "bg-emerald-600 text-white"
+                        : "bg-slate-100 text-slate-600"
+                  }`}
+                >
+                  {isCompleted ? <FaCheck className="w-3 h-3" /> : st.step}
+                </span>
+                <span
+                  className={`text-[11px] sm:text-xs font-bold leading-tight line-clamp-2 ${
+                    isActive
+                      ? "text-[#0A1E3C]"
+                      : isCompleted
+                        ? "text-emerald-800"
+                        : "text-slate-600"
+                  }`}
+                >
+                  {st.title}
+                </span>
+              </button>
             );
           })}
+        </div>
+
+        {/* Active Step Card + Next / Start Free Action Controls */}
+        <div className="rounded-xl bg-white border border-slate-200 p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-start gap-3.5">
+            <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+              <StepIcon className="w-5 h-5" />
+            </div>
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-blue-50 text-[#0d6efd] border border-blue-200">
+                  ধাপ {stepData.step} / ০৩
+                </span>
+              </div>
+              <h4 className="text-sm sm:text-base font-black text-[#0A1E3C]">
+                {stepData.title}
+              </h4>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl">
+                {stepData.desc}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
+            {currentStep > 0 && (
+              <button
+                type="button"
+                onClick={() => setCurrentStep((s) => Math.max(0, s - 1))}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer"
+              >
+                <FaArrowLeft className="w-3 h-3" />
+                <span>পূর্ববর্তী</span>
+              </button>
+            )}
+
+            {!isLastStep ? (
+              <button
+                type="button"
+                onClick={() =>
+                  setCurrentStep((s) => Math.min(THREE_STEPS.length - 1, s + 1))
+                }
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-[#0b5ed7] text-white text-xs sm:text-sm font-black shadow-xs transition active:scale-95 cursor-pointer"
+              >
+                <span>পরবর্তী</span>
+                <FaArrowRight className="w-3 h-3" />
+              </button>
+            ) : (
+              <Link
+                href="/teacher/register"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#facc15] hover:bg-[#eab308] text-slate-950 text-xs sm:text-sm font-black shadow-xs transition active:scale-95 cursor-pointer"
+              >
+                <span>ফ্রি শুরু করুন</span>
+                <FaArrowRight className="w-3 h-3" />
+              </Link>
+            )}
+          </div>
         </div>
       </div>
 

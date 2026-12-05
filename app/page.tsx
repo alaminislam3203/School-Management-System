@@ -1,7 +1,6 @@
 import React from "react";
 import dynamic from "next/dynamic";
 import HeroSection from "@/components/home/HeroSection";
-import DualAudienceStrip from "@/components/home/DualAudienceStrip";
 import AboutPreviewSection from "@/components/home/AboutPreviewSection";
 import ClassSelector from "@/components/home/ClassSelector";
 import ModelTestShowcaseSection from "@/components/home/ModelTestShowcaseSection";
@@ -71,9 +70,6 @@ export default function HomePage() {
 
       {/* 3. Live Impact Stats Counter (Dynamic Social Proof) */}
       <StatsCounterSection />
-
-      {/* 1.5. Dual Audience Entry (Coaching Students vs Teacher Portal) */}
-      <DualAudienceStrip />
 
       {/* 4. Class 4 to 12 Academic Section Selector */}
       <ClassSelector />

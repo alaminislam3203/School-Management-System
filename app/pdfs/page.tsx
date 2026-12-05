@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import PdfCard from "@/components/pdfs/PdfCard";
 import PdfPurchaseModal from "@/components/pdfs/PdfPurchaseModal";
+import PdfPreviewModal from "@/components/pdfs/PdfPreviewModal";
 import { PdfItem } from "@/types";
 import toast from "react-hot-toast";
 import { toBengaliClass } from "@/lib/defaultQuizData";
@@ -27,6 +28,7 @@ export default function PdfsPage() {
   const [loading, setLoading] = useState<boolean>(true);
   const [modalOpen, setModalOpen] = useState<boolean>(false);
   const [activePdf, setActivePdf] = useState<PdfItem | null>(null);
+  const [previewPdf, setPreviewPdf] = useState<PdfItem | null>(null);
   const [quickTrxInput, setQuickTrxInput] = useState<string>("");
   const [checkingTrx, setCheckingTrx] = useState<boolean>(false);
   const prevStatusMapRef = useRef<Record<string, string>>({});
@@ -521,6 +523,7 @@ export default function PdfsPage() {
               key={pdf.id}
               pdf={pdf}
               onBuyClick={openPurchaseModal}
+              onPreviewClick={(p) => setPreviewPdf(p)}
               onRefreshStatus={() => {
                 fetchPdfs();
                 toast.success("পেমেন্ট স্ট্যাটাস আপডেট করা হয়েছে!");
@@ -542,6 +545,14 @@ export default function PdfsPage() {
           userEmail={session?.user?.email || ""}
         />
       )}
+
+      {/* Sample Preview Modal */}
+      <PdfPreviewModal
+        pdf={previewPdf}
+        isOpen={Boolean(previewPdf)}
+        onClose={() => setPreviewPdf(null)}
+        onProceedToBuy={openPurchaseModal}
+      />
     </div>
   );
 }

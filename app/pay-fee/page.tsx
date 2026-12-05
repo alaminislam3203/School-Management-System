@@ -5,6 +5,7 @@ import { useSession } from "next-auth/react";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import { toBengaliClass } from "@/lib/defaultQuizData";
+import DynamicQRCode from "@/components/common/DynamicQRCode";
 import { CoachingFeeRecord, FeePaymentMethod } from "@/lib/coachingFeeStorage";
 import {
   FaCopy,
@@ -939,6 +940,27 @@ export default function PayFeePage() {
                           ? "অপেক্ষমান (PENDING)"
                           : "বাতিল (REJECTED)"}
                     </span>
+                  </div>
+                </div>
+
+                {/* Official QR Verification Strip */}
+                <div className="pt-3 mt-1 border-t border-dashed border-slate-300 flex items-center justify-between gap-3">
+                  <div className="space-y-0.5 text-left">
+                    <p className="text-[11px] font-black text-[#0A1E3C]">
+                      ডিজিটাল ভেরিফিকেশন QR
+                    </p>
+                    <p className="text-[10px] text-slate-500 leading-snug">
+                      রসিদ নম্বর #{submittedReceipt.id} ও TrxID যাচাই করতে স্ক্যান করুন।
+                    </p>
+                  </div>
+                  <div className="p-1 bg-white rounded-lg border border-slate-200 shrink-0 shadow-2xs">
+                    <DynamicQRCode
+                      value={`https://shikkhanova.com/pay-fee?trx=${encodeURIComponent(submittedReceipt.trxId)}&id=${encodeURIComponent(submittedReceipt.id)}`}
+                      size={56}
+                      level="M"
+                      fgColor="#0A1E3C"
+                      bgColor="#FFFFFF"
+                    />
                   </div>
                 </div>
               </div>

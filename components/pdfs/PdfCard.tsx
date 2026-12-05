@@ -11,6 +11,7 @@ import {
   FaCheck,
   FaLayerGroup,
   FaArrowUpRightFromSquare,
+  FaEye,
 } from "react-icons/fa6";
 import { HiSparkles } from "react-icons/hi2";
 import { PdfItem } from "@/types";
@@ -20,12 +21,14 @@ import { toBengaliClass } from "@/lib/defaultQuizData";
 interface PdfCardProps {
   pdf: PdfItem;
   onBuyClick: (pdf: PdfItem) => void;
+  onPreviewClick?: (pdf: PdfItem) => void;
   onRefreshStatus?: () => void;
 }
 
 export default function PdfCard({
   pdf,
   onBuyClick,
+  onPreviewClick,
   onRefreshStatus,
 }: PdfCardProps) {
   const { data: session } = useSession();
@@ -351,18 +354,31 @@ export default function PdfCard({
             )}
           </div>
         ) : (
-          <button
-            type="button"
-            onClick={handlePurchaseClick}
-            className="w-full inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-gradient-to-r from-brand-700 via-brand-800 to-indigo-900 hover:from-brand-800 hover:to-indigo-950 text-white font-bold py-2 sm:py-3 rounded-xl sm:rounded-2xl text-[11px] sm:text-sm shadow-brand hover:shadow-xl transition-all duration-300 transform active:scale-95 group-hover:from-nova-600 group-hover:to-brand-800 cursor-pointer"
-          >
-            {isWordDoc ? (
-              <FaFileWord className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-sky-200" />
-            ) : (
-              <FaFilePdf className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-nova-300" />
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            {onPreviewClick && (
+              <button
+                type="button"
+                onClick={() => onPreviewClick(pdf)}
+                title="স্যাম্পল নমুনা প্রিভিউ দেখুন"
+                className="inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 py-2 sm:py-3 rounded-xl sm:rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-[11px] sm:text-xs transition shrink-0 cursor-pointer"
+              >
+                <FaEye className="w-3.5 h-3.5 text-[#0d6efd]" />
+                <span className="hidden sm:inline">নমুনা</span>
+              </button>
             )}
-            <span>সংগ্রহ করুন</span>
-          </button>
+            <button
+              type="button"
+              onClick={handlePurchaseClick}
+              className="flex-1 inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-gradient-to-r from-brand-700 via-brand-800 to-indigo-900 hover:from-brand-800 hover:to-indigo-950 text-white font-bold py-2 sm:py-3 rounded-xl sm:rounded-2xl text-[11px] sm:text-sm shadow-brand hover:shadow-xl transition-all duration-300 transform active:scale-95 group-hover:from-nova-600 group-hover:to-brand-800 cursor-pointer"
+            >
+              {isWordDoc ? (
+                <FaFileWord className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-sky-200" />
+              ) : (
+                <FaFilePdf className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-nova-300" />
+              )}
+              <span>সংগ্রহ করুন</span>
+            </button>
+          </div>
         )}
       </div>
     </div>

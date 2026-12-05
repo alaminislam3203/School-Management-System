@@ -42,6 +42,7 @@ import {
 import { TbCashBanknote } from "react-icons/tb";
 import { HiSparkles } from "react-icons/hi2";
 import TwoFactorSettingsCard from "@/components/common/TwoFactorSettingsCard";
+import StudentInstitutionsCard from "@/components/account/StudentInstitutionsCard";
 
 export default function AccountPage() {
   const { data: session, status, update } = useSession();
@@ -1223,6 +1224,9 @@ export default function AccountPage() {
               </div>
             </form>
           </div>
+
+          {/* Student Connected Institutions & Exam Results Panel */}
+          {!isTeacher && !isAdmin && <StudentInstitutionsCard />}
 
           {/* Two-Factor Authentication (2FA) Security Toggle */}
           <TwoFactorSettingsCard compact />

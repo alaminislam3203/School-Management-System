@@ -235,8 +235,44 @@ export default function Footer() {
                   href="/account"
                   className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                 >
-                  <span>শিক্ষার্থী ও শিক্ষক ড্যাশবোর্ড</span>
+                  <span>শিক্ষার্থী ড্যাশবোর্ড</span>
                 </Link>
+              </li>
+              <li className="pt-2 border-t border-slate-200/70">
+                <p className="text-[11px] font-black uppercase tracking-wider text-emerald-700 mb-2">
+                  টিচার ও প্রতিষ্ঠান পোর্টাল
+                </p>
+                <div className="space-y-2.5 text-sm">
+                  <Link
+                    href="/teacher"
+                    className="hover:text-[#0d6efd] transition-colors flex items-center gap-2"
+                  >
+                    <span className="font-bold text-[#0A1E3C] hover:text-[#0d6efd]">
+                      টিচার ড্যাশবোর্ড ও প্রশ্ন স্টুডিও
+                    </span>
+                  </Link>
+                  <Link
+                    href="/teacher/register"
+                    className="hover:text-[#0d6efd] transition-colors flex items-center gap-2"
+                  >
+                    <span>টিচার ফ্রি রেজিস্ট্রেশন</span>
+                    <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      ৩ মাস ফ্রি
+                    </span>
+                  </Link>
+                  <Link
+                    href="/teacher/omr"
+                    className="hover:text-[#0d6efd] transition-colors block"
+                  >
+                    OMR শীট মেকার ও স্ক্যানার
+                  </Link>
+                  <Link
+                    href="/teacher/pdf-tools"
+                    className="hover:text-[#0d6efd] transition-colors block"
+                  >
+                    প্রাতিষ্ঠানিক PDF ও Booklet টুলস
+                  </Link>
+                </div>
               </li>
             </ul>
           </div>

@@ -8,6 +8,7 @@ import {
   FaFileLines,
 } from "react-icons/fa6";
 import Logo from "@/components/common/Logo";
+import DynamicQRCode from "@/components/common/DynamicQRCode";
 import { MarksheetData } from "@/types";
 import { getSubjectCqMcq } from "@/lib/gradingUtils";
 
@@ -353,8 +354,21 @@ export default function MarksheetView({ result }: MarksheetViewProps) {
           {/* 3-Column Grid guarantees Center Alignment & Zero Overlap     */}
           {/* ============================================================ */}
           <div className="grid grid-cols-[140px_1fr_140px] items-center gap-2 border-b-2 border-[#C8102E] pb-3 relative z-10">
-            {/* Left Column: Equal-width spacer to ensure Center column is 100% mathematically centered */}
-            <div className="w-[140px]"></div>
+            {/* Left Column: Verification QR Code (Equal-width keeps Center column mathematically centered) */}
+            <div className="w-[140px] flex flex-col items-start justify-center">
+              <div className="p-1.5 rounded-lg border border-slate-200 bg-white shadow-2xs inline-flex flex-col items-center gap-0.5">
+                <DynamicQRCode
+                  value={`https://shikkhanova.com/results?class=${result.classGrade}&roll=${result.rollNumber}&exam=${encodeURIComponent(result.examTitle || "")}`}
+                  size={64}
+                  level="M"
+                  fgColor="#0A1E3C"
+                  bgColor="#FFFFFF"
+                />
+                <span className="text-[8px] font-black text-slate-600 tracking-tight leading-none">
+                  VERIFY MARKSHEET
+                </span>
+              </div>
+            </div>
 
             {/* Center Column: Logo, Location, Helpline, Exam Title (Exactly Center) */}
             <div className="text-center space-y-1">

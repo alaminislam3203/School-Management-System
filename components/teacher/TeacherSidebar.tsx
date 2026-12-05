@@ -43,7 +43,7 @@ export default function TeacherSidebar({
   interface TeacherMenuItem {
     name: string;
     href: string;
-    icon: IconType;
+    icon: React.ComponentType<{ className?: string }>;
     exact?: boolean;
     isSpecialGreen?: boolean;
     badge?: string;

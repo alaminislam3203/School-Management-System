@@ -274,7 +274,7 @@ function SubjectDetailsContent() {
 
       if (storedRoll) setStudentRoll(storedRoll);
       else if ((session?.user as any)?.rollNumber) {
-        setStudentRoll((session.user as any).rollNumber);
+        setStudentRoll(String((session?.user as any)?.rollNumber || ""));
       }
     } catch {}
   }, [session]);

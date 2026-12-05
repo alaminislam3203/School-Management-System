@@ -29,6 +29,7 @@ import AdminCoachingFeesManager from "@/components/admin/AdminCoachingFeesManage
 import AdminVisitorsManager from "@/components/admin/AdminVisitorsManager";
 import AdminLiveChatManager from "@/components/admin/AdminLiveChatManager";
 import AdminUsersManager from "@/components/admin/AdminUsersManager";
+import AdminTeachersManager from "@/components/admin/AdminTeachersManager";
 import TwoFactorSettingsCard from "@/components/common/TwoFactorSettingsCard";
 import { playAdminAlertSound, playUrgentAdminRing } from "@/lib/chatSound";
 import { PurchaseRecord } from "@/types";
@@ -739,6 +740,7 @@ export default function AdminPage() {
                   {activeTab === "notices" && "নোটিশ বোর্ড"}
                   {activeTab === "students" && "শিক্ষার্থী তালিকা"}
                   {activeTab === "users" && "ইউজার ও ২FA"}
+                  {activeTab === "teachers" && "শিক্ষক ও প্রতিষ্ঠান"}
                   {activeTab === "subjects" && "বিষয় ও পাঠ্যবই"}
                   {activeTab === "attendance" && "উপস্থিতি"}
                   {activeTab === "sms" && "এসএমএস সেন্টার"}
@@ -761,6 +763,7 @@ export default function AdminPage() {
                 {activeTab === "notices" && "ডায়নামিক নোটিশ প্রকাশ ও সম্পাদন"}
                 {activeTab === "students" && "শিক্ষার্থী ভর্তি ও ডাটাবেজ ব্যবস্থাপনা"}
                 {activeTab === "users" && "ইউজার ম্যানেজমেন্ট ও ২FA নিরাপত্তা"}
+                {activeTab === "teachers" && "টিচার প্যানেল, প্রতিষ্ঠান ও সাবস্ক্রিপশন ম্যানেজমেন্ট"}
                 {activeTab === "subjects" && "শ্রেণিভিত্তিক বিষয় ও NCTB পাঠ্যবই"}
                 {activeTab === "attendance" && "রোল উপস্থিতি ও ক্লাসের ডিজিটাল হাজিরা"}
                 {activeTab === "sms" && "বাল্ক এসএমএস সেন্টার (BulkSMSBD)"}
@@ -782,6 +785,7 @@ export default function AdminPage() {
                 {activeTab === "notices" && "জরুরি বিজ্ঞপ্তি তৈরি করুন যা শিক্ষার্থী ও অভিভাবকদের ড্যাশবোর্ডে ভাসবে।"}
                 {activeTab === "students" && "নতুন শিক্ষার্থী নিবন্ধন, রোল নম্বর প্রদান ও তথ্য হালনাগাদ করুন।"}
                 {activeTab === "users" && "অ্যাডমিন, শিক্ষক ও শিক্ষার্থীদের রোল, পাসওয়ার্ড, সাসপেনশন এবং ২FA নিয়ন্ত্রণ করুন।"}
+                {activeTab === "teachers" && "নিবন্ধিত শিক্ষক, শিক্ষাপ্রতিষ্ঠান অনুমোদন, ফ্রি ট্রায়াল ও প্রো সাবস্ক্রিপশন নিয়ন্ত্রণ করুন।"}
                 {activeTab === "subjects" && "শ্রেণি ৪-১২ এর পাঠ্যবই ও বিষয়ভিত্তিক কভার ছবি পরিচালনা করুন।"}
                 {activeTab === "attendance" && "প্রতিদিনের ক্লাসের রোলভিত্তিক উপস্থিতি শিট গ্রহণ করুন।"}
                 {activeTab === "sms" && "অভিভাবকদের কাছে ফি রিমাইন্ডার ও ফলাফল এসএমএস পাঠান।"}
@@ -934,6 +938,9 @@ export default function AdminPage() {
 
         {/* TAB 4.1: Admin User Management & 2FA Controls */}
         {activeTab === "users" && <AdminUsersManager />}
+
+        {/* TAB 4.2: Teacher Institutions Approval & Subscriptions */}
+        {activeTab === "teachers" && <AdminTeachersManager />}
 
         {/* TAB 4.5: Manage Class-wise Subjects & NCTB Books */}
         {activeTab === "subjects" && <AdminSubjectsManager />}

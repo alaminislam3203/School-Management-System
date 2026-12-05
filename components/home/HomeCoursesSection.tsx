@@ -133,10 +133,7 @@ export default function HomeCoursesSection() {
             key={course.id}
             className="w-[280px] sm:w-auto shrink-0 snap-start"
           >
-            <CourseCard
-              course={course}
-              onEnroll={(c) => setEnrollingCourse(c)}
-            />
+            <CourseCard course={course} />
           </div>
         ))}
       </div>

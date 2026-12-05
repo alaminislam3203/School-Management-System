@@ -318,7 +318,9 @@ export default function TeacherPortalShowcase() {
 
             <div className="pt-6">
               <Link
-                href="/teacher/subscription"
+                href={`/payment?scope=teacher_subscription&plan=MONTHLY&packageName=${encodeURIComponent(
+                  "টিচার পোর্টাল — মাসিক সাবস্ক্রিপশন প্ল্যান (MONTHLY)"
+                )}&amount=49&returnUrl=${encodeURIComponent("/")}`}
                 className="w-full py-2.5 rounded-xl bg-[#0a192f] hover:bg-slate-800 text-white font-bold text-xs transition-colors shadow-xs flex items-center justify-center gap-1.5"
               >
                 <span>মাসিক প্ল্যান বেছে নিন</span>
@@ -374,7 +376,9 @@ export default function TeacherPortalShowcase() {
 
             <div className="pt-6">
               <Link
-                href="/teacher/subscription"
+                href={`/payment?scope=teacher_subscription&plan=YEARLY&packageName=${encodeURIComponent(
+                  "টিচার পোর্টাল — বাৎসরিক প্রো প্ল্যান (YEARLY)"
+                )}&amount=299&returnUrl=${encodeURIComponent("/")}`}
                 className="w-full py-2.5 rounded-xl bg-[#0d6efd] hover:bg-slate-800 text-white font-black text-xs transition-colors shadow-md flex items-center justify-center gap-1.5"
               >
                 <span>বার্ষিক প্ল্যান নিন (৳২৯৯)</span>

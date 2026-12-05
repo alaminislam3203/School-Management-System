@@ -231,11 +231,7 @@ export default function CoursesPage() {
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
                 {filteredCourses.map((course) => (
-                  <CourseCard
-                    key={course.id}
-                    course={course}
-                    onEnroll={(c) => setEnrollingCourse(c)}
-                  />
+                  <CourseCard key={course.id} course={course} />
                 ))}
               </div>
             )}
@@ -370,7 +366,7 @@ function CategorySliderSection({
             key={course.id}
             className="w-[280px] sm:w-auto shrink-0 snap-start"
           >
-            <CourseCard course={course} onEnroll={onEnroll} />
+            <CourseCard course={course} />
           </div>
         ))}
       </div>

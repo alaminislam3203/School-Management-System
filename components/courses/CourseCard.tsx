@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 import { CourseItem } from "@/lib/defaultCourses";
 import { FaXmark, FaCheck } from "react-icons/fa6";
 import CourseEnrollModal from "./CourseEnrollModal";
@@ -11,6 +12,7 @@ interface CourseCardProps {
 }
 
 export default function CourseCard({ course, onEnroll }: CourseCardProps) {
+  const router = useRouter();
   const [modalOpen, setModalOpen] = useState(false);
 
   const handleEnrollClick = () => {
@@ -24,7 +26,14 @@ export default function CourseCard({ course, onEnroll }: CourseCardProps) {
     if (onEnroll) {
       onEnroll(course);
     } else {
-      setModalOpen(true);
+      const currentReturn =
+        typeof window !== "undefined" ? window.location.pathname : "/courses";
+      const payUrl = `/payment?scope=course&courseId=${encodeURIComponent(
+        course.id
+      )}&packageName=${encodeURIComponent(course.title)}&amount=${
+        course.price || 0
+      }&returnUrl=${encodeURIComponent(currentReturn)}`;
+      router.push(payUrl);
     }
   };
 

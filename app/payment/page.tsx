@@ -115,6 +115,8 @@ function PaymentContent() {
   const rawSubject = searchParams.get("subject") || "";
   const rawPackageName = searchParams.get("packageName") || "";
   const rawAmount = parseInt(searchParams.get("amount") || "50", 10);
+  const rawPlan = searchParams.get("plan") || "";
+  const rawCourseId = searchParams.get("courseId") || "";
   const returnUrl = searchParams.get("returnUrl") || "/quiz";
 
   // Form & Selection States
@@ -126,8 +128,13 @@ function PaymentContent() {
   const [targetSubject, setTargetSubject] = useState<string>(
     rawSubject || "বাংলা",
   );
-  const [packageScope, setPackageScope] = useState<PackageUnlockScope>(
-    rawScope === "all_classes" || rawScope === "single_subject"
+  const [packageScope, setPackageScope] = useState<
+    PackageUnlockScope | "teacher_subscription" | "course"
+  >(
+    rawScope === "all_classes" ||
+      rawScope === "single_subject" ||
+      rawScope === "teacher_subscription" ||
+      rawScope === "course"
       ? rawScope
       : "single_class",
   );
@@ -259,6 +266,8 @@ function PaymentContent() {
           packageName:
             packageName || `${toBengaliClass(targetClass)} শ্রেণির মডেল টেস্ট`,
           scope: packageScope,
+          plan: rawPlan || undefined,
+          courseId: rawCourseId || undefined,
           targetClass: targetClass,
           targetSubject:
             packageScope === "single_subject" ? targetSubject : null,
@@ -272,11 +281,17 @@ function PaymentContent() {
       }
 
       setSuccessMsg(
-        `পেমেন্ট রিকোয়েস্ট সফলভাবে অ্যাডমিন প্যানেলে পাঠানো হয়েছে! (TrxID: ${code}) — অ্যাডমিন স্টেটমেন্ট যাচাই করে অনুমোদন করার সাথে সাথেই টেস্টটি স্বয়ংক্রিয়ভাবে আনলক হয়ে যাবে।`,
+        `পেমেন্ট রিকোয়েস্ট সফলভাবে অ্যাডমিন প্যানেলে পাঠানো হয়েছে! (TrxID: ${code}) — অ্যাডমিন স্টেটমেন্ট যাচাই করে অনুমোদন করার সাথে সাথেই আপনার ${
+          packageScope === "teacher_subscription"
+            ? "টিচার সাবস্ক্রিপশন"
+            : packageScope === "course"
+              ? "কোর্স ভর্তি"
+              : "টেস্ট"
+        } স্বয়ংক্রিয়ভাবে সক্রিয় হয়ে যাবে।`,
       );
 
       toast.success(
-        `পেমেন্ট রিকোয়েস্ট জমা হয়েছে! অ্যাডমিন যাচাই করার পর টেস্ট আনলক হবে।`,
+        `পেমেন্ট রিকোয়েস্ট জমা হয়েছে! অ্যাডমিন যাচাই করার পর সক্রিয় হবে।`,
         { duration: 6000 },
       );
 
@@ -339,8 +354,11 @@ function PaymentContent() {
                 পেমেন্ট ও আনলক সেন্টার
               </h1>
               <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
-                বিকাশ, নগদ, রকেট বা উপায়ের মাধ্যমে সহজে পেমেন্ট করে
-                তাৎক্ষণিকভাবে আপনার কাঙ্ক্ষিত মডেল টেস্ট ও অধ্যায়সমূহ আনলক করুন।
+                {packageScope === "teacher_subscription"
+                  ? "বিকাশ, নগদ, রকেট বা উপায়ের মাধ্যমে সহজে পেমেন্ট করে আপনার টিচার পোর্টাল সাবস্ক্রিপশন সক্রিয় করুন।"
+                  : packageScope === "course"
+                    ? "বিকাশ, নগদ, রকেট বা উপায়ের মাধ্যমে পেমেন্ট করে কাঙ্ক্ষিত কোর্সে আপনার ভর্তি সম্পন্ন করুন।"
+                    : "বিকাশ, নগদ, রকেট বা উপায়ের মাধ্যমে সহজে পেমেন্ট করে তাৎক্ষণিকভাবে আপনার কাঙ্ক্ষিত মডেল টেস্ট ও অধ্যায়সমূহ আনলক করুন।"}
               </p>
             </div>
 
@@ -378,16 +396,24 @@ function PaymentContent() {
                 </div>
 
                 <span className="text-xs font-black text-[#C8102E] bg-red-50 px-2.5 py-1 rounded-lg border border-red-100">
-                  {packageScope === "all_classes"
-                    ? "সকল শ্রেণি (VIP)"
-                    : packageScope === "single_subject"
-                      ? `${toBengaliClass(targetClass)} শ্রেণি • ${targetSubject}`
-                      : `${toBengaliClass(targetClass)} শ্রেণি`}
+                  {packageScope === "teacher_subscription"
+                    ? rawPlan === "YEARLY"
+                      ? "বাৎসরিক প্রো (YEARLY)"
+                      : "মাসিক প্রো (MONTHLY)"
+                    : packageScope === "course"
+                      ? "অফিশিয়াল কোর্স ভর্তি"
+                      : packageScope === "all_classes"
+                        ? "সকল শ্রেণি (VIP)"
+                        : packageScope === "single_subject"
+                          ? `${toBengaliClass(targetClass)} শ্রেণি • ${targetSubject}`
+                          : `${toBengaliClass(targetClass)} শ্রেণি`}
                 </span>
               </div>
 
-              {/* Class & Subject Selector if applicable */}
-              {packageScope !== "all_classes" && (
+              {/* Class & Subject Selector if applicable (only for quiz packages) */}
+              {packageScope !== "all_classes" &&
+                packageScope !== "teacher_subscription" &&
+                packageScope !== "course" && (
                 <div className="space-y-3 pt-1">
                   <div>
                     <label className="text-xs font-bold text-slate-700 block mb-1.5">

@@ -182,16 +182,15 @@ export default function TeacherSubscriptionPage() {
           </div>
 
           <div className="pt-6">
-            <button
-              onClick={() =>
-                toast.success(
-                  "বিকাশ/নগদের মাধ্যমে পেমেন্ট করে প্যাকেজ চালু করতে পারবেন। আপনার বর্তমানে ফ্রি ট্রায়াল সক্রিয় রয়েছে।",
-                )
-              }
-              className="w-full py-2.5 rounded-xl bg-[#0a192f] hover:bg-slate-800 text-white font-bold text-xs transition-colors shadow-xs"
+            <Link
+              href={`/payment?scope=teacher_subscription&plan=MONTHLY&packageName=${encodeURIComponent(
+                "টিচার পোর্টাল — মাসিক সাবস্ক্রিপশন প্ল্যান (MONTHLY)",
+              )}&amount=49&returnUrl=${encodeURIComponent("/teacher/subscription")}`}
+              className="w-full py-2.5 rounded-xl bg-[#0a192f] hover:bg-slate-800 text-white font-bold text-xs transition-colors shadow-xs flex items-center justify-center gap-1.5"
             >
-              মাসিক প্ল্যান বেছে নিন
-            </button>
+              <span>মাসিক প্ল্যান বেছে নিন</span>
+              <FaArrowRight className="w-3 h-3" />
+            </Link>
           </div>
         </div>
 
@@ -237,16 +236,15 @@ export default function TeacherSubscriptionPage() {
           </div>
 
           <div className="pt-6">
-            <button
-              onClick={() =>
-                toast.success(
-                  "বিকাশ/নগদের মাধ্যমে পেমেন্ট করে প্যাকেজ চালু করতে পারবেন। আপনার বর্তমানে ফ্রি ট্রায়াল সক্রিয় রয়েছে।",
-                )
-              }
-              className="w-full py-2.5 rounded-xl bg-[#0d6efd] hover:bg-slate-800 text-white font-black text-xs transition-colors shadow-md"
+            <Link
+              href={`/payment?scope=teacher_subscription&plan=YEARLY&packageName=${encodeURIComponent(
+                "টিচার পোর্টাল — বাৎসরিক প্রো প্ল্যান (YEARLY)",
+              )}&amount=299&returnUrl=${encodeURIComponent("/teacher/subscription")}`}
+              className="w-full py-2.5 rounded-xl bg-[#0d6efd] hover:bg-slate-800 text-white font-black text-xs transition-colors shadow-md flex items-center justify-center gap-1.5"
             >
-              বার্ষিক প্ল্যান নিন (৳২৯৯)
-            </button>
+              <span>বার্ষিক প্ল্যান নিন (৳২৯৯)</span>
+              <FaArrowRight className="w-3 h-3" />
+            </Link>
           </div>
         </div>
       </div>

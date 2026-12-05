@@ -37,7 +37,11 @@ export async function GET(req: Request) {
         OR: [
           { pdf: { subject: 'কুইজ ও মডেল টেস্ট' } },
           { note: { contains: 'QUIZ_PACKAGE' } },
+          { note: { contains: 'TEACHER_SUBSCRIPTION' } },
+          { note: { contains: 'COURSE_ENROLL' } },
           { pdfId: { startsWith: 'quiz_' } },
+          { pdfId: { startsWith: 'teacher_sub_' } },
+          { pdfId: { startsWith: 'course_' } },
         ],
       },
       include: {
@@ -156,6 +160,8 @@ export async function POST(req: Request) {
       scope,
       targetClass,
       targetSubject,
+      plan,
+      courseId,
     } = body;
 
     if (!senderPhone || !trxId) {
@@ -215,31 +221,86 @@ export async function POST(req: Request) {
 
     const methodStr = String(paymentMethod || 'BKASH').toUpperCase();
     const isNagad = methodStr === 'NAGAD';
-    const isRocket = methodStr === 'ROCKET';
-    const isUpay = methodStr === 'UPAY';
+
+    const isTeacherSubscription = scope === 'teacher_subscription';
+    const isCourseEnroll = scope === 'course';
 
     const isAllScope =
-      scope === 'all_classes' ||
-      String(packageName || '').toLowerCase().includes('vip');
+      !isTeacherSubscription &&
+      !isCourseEnroll &&
+      (scope === 'all_classes' ||
+        String(packageName || '').toLowerCase().includes('vip'));
 
-    const safeScope = isAllScope
+    const safeScope = isTeacherSubscription
+      ? 'teacher_subscription'
+      : isCourseEnroll
+      ? 'course'
+      : isAllScope
       ? 'all_classes'
       : scope === 'single_subject'
       ? 'single_subject'
       : 'single_class';
 
-    const safeTargetClass = isAllScope ? 0 : Number(targetClass) || 7;
-    const safeSubject = safeScope === 'single_subject' && targetSubject ? String(targetSubject).trim() : null;
-    const safeAmount = parseFloat(amount || (isAllScope ? '200' : '150'));
+    const normalizedPlan = String(plan || '').toUpperCase() === 'YEARLY' ? 'YEARLY' : 'MONTHLY';
+    const safeCourseId =
+      String(courseId || 'general')
+        .replace(/[^a-zA-Z0-9_-]/g, '')
+        .slice(0, 40) || 'general';
 
-    // Create unique material identifier for this quiz package
-    const materialId = isAllScope
+    const safeTargetClass =
+      isTeacherSubscription || isCourseEnroll || isAllScope
+        ? 0
+        : Number(targetClass) || 7;
+    const safeSubject =
+      safeScope === 'single_subject' && targetSubject
+        ? String(targetSubject).trim()
+        : null;
+    const safeAmount = parseFloat(
+      amount ||
+        (isTeacherSubscription
+          ? normalizedPlan === 'YEARLY'
+            ? '299'
+            : '49'
+          : isAllScope
+          ? '200'
+          : '150')
+    );
+
+    const materialId = isTeacherSubscription
+      ? `teacher_sub_${normalizedPlan.toLowerCase()}`
+      : isCourseEnroll
+      ? `course_${safeCourseId}`.slice(0, 60)
+      : isAllScope
       ? 'quiz_pkg_all_classes_vip'
       : `quiz_pkg_${safeScope}_${safeTargetClass}_${safeSubject ? encodeURIComponent(safeSubject) : 'all'}`.slice(0, 60);
 
-    const itemTitle = isAllScope
+    const itemTitle = isTeacherSubscription
+      ? `[টিচার সাবস্ক্রিপশন] ${packageName || (normalizedPlan === 'YEARLY' ? 'YEARLY PLAN' : 'MONTHLY PLAN')}`
+      : isCourseEnroll
+      ? `[কোর্স ভর্তি] ${packageName || 'শিক্ষানোভা কোর্স'}`
+      : isAllScope
       ? '[অনলাইন কুইজ] Full VIP Package'
       : `[অনলাইন কুইজ] ${packageName || `${safeTargetClass}ম শ্রেণি মডেল টেস্ট`}`;
+
+    const itemDescription = isTeacherSubscription
+      ? `টিচার পোর্টাল ${normalizedPlan === 'YEARLY' ? 'বাৎসরিক প্রো (৳২৯৯)' : 'মাসিক (৳৪৯)'} সাবস্ক্রিপশন`
+      : isCourseEnroll
+      ? `${packageName || 'শিক্ষানোভা কোর্স'} — কোর্স এনরোলমেন্ট ও ভর্তি`
+      : isAllScope
+      ? 'Full VIP Package — সকল শ্রেণির সকল বিষয়ের কুইজ ও মডেল টেস্ট আনলক'
+      : `${packageName} — অনলাইন কুইজ ও মডেল টেস্ট প্যাকেজ`;
+
+    const itemSubject = isTeacherSubscription
+      ? 'টিচার সাবস্ক্রিপশন'
+      : isCourseEnroll
+      ? 'কোর্স ভর্তি'
+      : 'কুইজ ও মডেল টেস্ট';
+
+    const itemUrl = isTeacherSubscription
+      ? '/teacher/subscription'
+      : isCourseEnroll
+      ? '/courses'
+      : '/quiz';
 
     // Upsert virtual material entry so admin purchases table can link and display title cleanly
     const material = await prisma.pdfMaterial.upsert({
@@ -248,22 +309,25 @@ export async function POST(req: Request) {
         title: itemTitle,
         price: safeAmount,
         classGrade: safeTargetClass,
+        subject: itemSubject,
       },
       create: {
         id: materialId,
         title: itemTitle,
-        description: isAllScope
-          ? 'Full VIP Package — সকল শ্রেণির সকল বিষয়ের কুইজ ও মডেল টেস্ট আনলক'
-          : `${packageName} — অনলাইন কুইজ ও মডেল টেস্ট প্যাকেজ`,
+        description: itemDescription,
         classGrade: safeTargetClass,
-        subject: 'কুইজ ও মডেল টেস্ট',
+        subject: itemSubject,
         price: safeAmount,
-        fileUrl: '/quiz',
+        fileUrl: itemUrl,
         isFree: false,
       },
     });
 
-    const noteStr = `QUIZ_PACKAGE | Scope: ${safeScope} | Class: ${isAllScope ? 'ALL' : safeTargetClass} | Subject: ${safeSubject || 'ALL'} | Method: ${methodStr}`;
+    const noteStr = isTeacherSubscription
+      ? `TEACHER_SUBSCRIPTION | Plan: ${normalizedPlan} | UserId: ${studentId} | Method: ${methodStr}`
+      : isCourseEnroll
+      ? `COURSE_ENROLL | CourseId: ${safeCourseId} | Course: ${packageName || 'Course'} | Method: ${methodStr}`
+      : `QUIZ_PACKAGE | Scope: ${safeScope} | Class: ${isAllScope ? 'ALL' : safeTargetClass} | Subject: ${safeSubject || 'ALL'} | Method: ${methodStr}`;
 
     const purchase = await prisma.pdfPurchase.create({
       data: {
@@ -291,12 +355,23 @@ export async function POST(req: Request) {
       },
     });
 
+    const actionUrl = isTeacherSubscription
+      ? '/teacher/subscription'
+      : isCourseEnroll
+      ? '/courses'
+      : '/quiz';
+    const actionLabel = isTeacherSubscription
+      ? 'টিচার সাবস্ক্রিপশনে যান'
+      : isCourseEnroll
+      ? 'কোর্স পেজে যান'
+      : 'কুইজ পেজে যান';
+
     // Notify student & admin via email (non-blocking)
     const studentNotifyEmail = purchase.student?.email || session.user.email;
     if (studentNotifyEmail) {
       sendBrandEmail({
         to: studentNotifyEmail,
-        subject: `কুইজ প্যাকেজ পেমেন্ট রিকোয়েস্ট জমা হয়েছে (TrxID: ${purchase.trxId})`,
+        subject: `পেমেন্ট রিকোয়েস্ট জমা হয়েছে: ${itemTitle} (TrxID: ${purchase.trxId})`,
         text: `আপনার ${itemTitle} পেমেন্ট রিকোয়েস্ট (TrxID: ${purchase.trxId}) জমা হয়েছে।`,
         buildHtml: (useCid) =>
           paymentStatusUpdateTemplate({
@@ -306,8 +381,8 @@ export async function POST(req: Request) {
             trxId: purchase.trxId,
             paymentMethod: methodStr,
             status: 'PENDING',
-            actionUrl: '/quiz',
-            actionLabel: 'কুইজ পেজে যান',
+            actionUrl,
+            actionLabel,
             useCid,
           }),
       }).catch(() => {});
@@ -317,14 +392,18 @@ export async function POST(req: Request) {
     if (adminEmail) {
       sendBrandEmail({
         to: adminEmail,
-        subject: `নতুন কুইজ প্যাকেজ পেমেন্ট (৳${purchase.amount}) — ${cleanTrx}`,
-        text: `নতুন কুইজ পেমেন্ট রিকোয়েস্ট জমা হয়েছে। TrxID: ${cleanTrx}`,
+        subject: `নতুন পেমেন্ট রিকোয়েস্ট (৳${purchase.amount}) — ${cleanTrx}`,
+        text: `নতুন পেমেন্ট রিকোয়েস্ট জমা হয়েছে (${itemTitle})। TrxID: ${cleanTrx}`,
         buildHtml: (useCid) =>
           adminActivityAlertTemplate({
-            subjectTitle: 'নতুন কুইজ প্যাকেজ পেমেন্ট রিকোয়েস্ট',
+            subjectTitle: isTeacherSubscription
+              ? 'নতুন টিচার সাবস্ক্রিপশন পেমেন্ট রিকোয়েস্ট'
+              : isCourseEnroll
+              ? 'নতুন কোর্স ভর্তি পেমেন্ট রিকোয়েস্ট'
+              : 'নতুন কুইজ প্যাকেজ পেমেন্ট রিকোয়েস্ট',
             summaryLines: [
-              { label: 'শিক্ষার্থী', value: purchase.student?.name || session.user.name || 'শিক্ষার্থী' },
-              { label: 'প্যাকেজ', value: itemTitle },
+              { label: 'ব্যবহারকারী', value: purchase.student?.name || session.user.name || 'ব্যবহারকারী' },
+              { label: 'বিবরণ', value: itemTitle },
               { label: 'পরিমাণ', value: `৳${purchase.amount}` },
               { label: 'মাধ্যম ও TrxID', value: `${methodStr} (${cleanTrx})` },
             ],
@@ -337,7 +416,8 @@ export async function POST(req: Request) {
     return NextResponse.json({
       success: true,
       status: 'PENDING',
-      message: 'পেমেন্ট রিকোয়েস্ট সফলভাবে অ্যাডমিন প্যানেলে পাঠানো হয়েছে! অ্যাডমিন স্টেটমেন্ট যাচাই করে অনুমোদন করার পর টেস্টটি স্বয়ংক্রিয়ভাবে আনলক হয়ে যাবে।',
+      message:
+        'পেমেন্ট রিকোয়েস্ট সফলভাবে অ্যাডমিন প্যানেলে পাঠানো হয়েছে! অ্যাডমিন স্টেটমেন্ট যাচাই করে অনুমোদন করার পর এটি স্বয়ংক্রিয়ভাবে সক্রিয় হয়ে যাবে।',
       purchase: {
         id: purchase.id,
         trxId: purchase.trxId,

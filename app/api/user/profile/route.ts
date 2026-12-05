@@ -135,7 +135,7 @@ export async function PATCH(req: Request) {
     const clsNum = classGrade ? parseInt(classGrade) : (session.user as any)?.classGrade || 7;
     const rollNum = rollNumber ? parseInt(rollNumber) : (session.user as any)?.rollNumber || 1;
     if (fatherName !== undefined || motherName !== undefined || schoolName !== undefined || dateOfBirth !== undefined || religion !== undefined || fourthSubject !== undefined) {
-      saveStudentProfile(clsNum, rollNum, { fatherName, motherName, schoolName, dateOfBirth, religion, fourthSubject }, session.user.email);
+      saveStudentProfile(clsNum, rollNum, { fatherName, motherName, schoolName, dateOfBirth, religion, fourthSubject }, session.user.email || undefined);
     }
 
     // Handle Password Change if requested

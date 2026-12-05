@@ -315,7 +315,7 @@ export async function GET() {
       const dayIndex = d.getDay();
       const dateStr = d.toISOString().split('T')[0];
 
-      const dayRecords = attendances.filter((a) => {
+      const dayRecords = todayAttendances.filter((a: any) => {
         try {
           return new Date(a.date).toISOString().split('T')[0] === dateStr;
         } catch {
@@ -323,7 +323,7 @@ export async function GET() {
         }
       });
 
-      const pres = dayRecords.filter((a) => a.status === 'PRESENT').length;
+      const pres = dayRecords.filter((a: any) => a.status === 'PRESENT').length;
       const total = dayRecords.length;
       const calculatedRate = total > 0 ? Math.round((pres / total) * 100) : (i === 6 ? (todayAttendances.length > 0 ? Math.round((todayPresent / todayAttendances.length) * 100) : 92) : 86 + (i * 2) % 10);
 

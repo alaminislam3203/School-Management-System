@@ -30,6 +30,7 @@ export interface ToastOptions {
   position?: ToastPosition;
   style?: React.CSSProperties;
   className?: string;
+  icon?: React.ReactNode;
 }
 
 type Listener = (toasts: Toast[]) => void;

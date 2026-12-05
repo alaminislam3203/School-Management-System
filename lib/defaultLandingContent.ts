@@ -1,7 +1,9 @@
 export interface LandingStatItem {
   id: string;
-  value: string;
+  value: string | number;
+  suffix?: string;
   label: string;
+  description?: string;
   icon?: string;
 }
 

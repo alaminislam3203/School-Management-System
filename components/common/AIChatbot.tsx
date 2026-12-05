@@ -427,6 +427,7 @@ export default function AIChatbot() {
       "_" +
       Math.random().toString(36).slice(2, 9);
     localStorage.setItem(SESSION_KEY, freshId);
+    localStorage.setItem(SESSION_CREATED_KEY, String(Date.now()));
     setSessionId(freshId);
     setMode("ai");
     setNeedsHuman(false);

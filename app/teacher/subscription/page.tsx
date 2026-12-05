@@ -195,7 +195,7 @@ export default function TeacherSubscriptionPage() {
           </div>
         </div>
 
-        {/* Plan 3: Yearly Plan (৳১,৪৯৯) - Best Value */}
+        {/* Plan 3: Yearly Plan (৳) ২৯৯- Best Value */}
         <div className="bg-white rounded-2xl p-6 border-2 border-[#C8102E] shadow-md flex flex-col justify-between relative overflow-hidden">
           <div className="absolute top-0 right-0 bg-[#C8102E] text-white text-[10px] font-black px-3 py-1 rounded-bl-xl uppercase tracking-wider">
             সেরা অফার • ৫৮% সাশ্রয়

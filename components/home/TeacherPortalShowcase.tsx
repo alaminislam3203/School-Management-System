@@ -90,7 +90,8 @@ export default function TeacherPortalShowcase() {
               <span>শিক্ষক ও কোচিং পরিচালকদের স্মার্ট পোর্টাল</span>
             </span>
             <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200 text-xs font-black">
-              <HiSparkles className="w-3.5 h-3.5 text-amber-600" /> ৩ মাস (৯০ দিন) ফ্রি ট্রায়াল
+              <HiSparkles className="w-3.5 h-3.5 text-amber-600" /> ৩ মাস (৯০
+              দিন) ফ্রি ট্রায়াল
             </span>
           </div>
 
@@ -101,8 +102,8 @@ export default function TeacherPortalShowcase() {
 
           <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
             শিক্ষানোভা শুধু শিক্ষার্থীদের কোচিং নয়—বাংলাদেশের সকল শিক্ষক ও
-            শিক্ষাপ্রতিষ্ঠানের জন্য প্রশ্ন তৈরি, OMR খাতা মূল্যায়ন, স্মার্টবোর্ড ও
-            অনলাইন পরীক্ষার একটি পূর্ণাঙ্গ ডিজিটাল সমাধান।
+            শিক্ষাপ্রতিষ্ঠানের জন্য প্রশ্ন তৈরি, OMR খাতা মূল্যায়ন, স্মার্টবোর্ড
+            ও অনলাইন পরীক্ষার একটি পূর্ণাঙ্গ ডিজিটাল সমাধান।
           </p>
         </div>
 
@@ -211,7 +212,8 @@ export default function TeacherPortalShowcase() {
               শিক্ষক ও প্রতিষ্ঠানের সাশ্রয়ী সাবস্ক্রিপশন প্ল্যান
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
-              কোনো কার্ড ছাড়াই ফ্রি ট্রায়ালে সব টুলস ব্যবহার করে দেখুন — পছন্দ হলে তবেই প্ল্যান নিন।
+              কোনো কার্ড ছাড়াই ফ্রি ট্রায়ালে সব টুলস ব্যবহার করে দেখুন — পছন্দ
+              হলে তবেই প্ল্যান নিন।
             </p>
           </div>
           <Link
@@ -231,14 +233,19 @@ export default function TeacherPortalShowcase() {
                 <span className="text-xs font-black text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
                   ফ্রি ট্রায়াল
                 </span>
-                <span className="text-[11px] font-bold text-slate-500">৯০ দিন</span>
+                <span className="text-[11px] font-bold text-slate-500">
+                  ৯০ দিন
+                </span>
               </div>
               <div className="flex items-baseline gap-1.5 pt-1">
                 <span className="text-2xl font-black text-[#0A1E3C]">৳০</span>
-                <span className="text-xs font-bold text-slate-500">/ প্রথম ৩ মাস</span>
+                <span className="text-xs font-bold text-slate-500">
+                  / প্রথম ৩ মাস
+                </span>
               </div>
               <p className="text-[11px] text-slate-600 leading-relaxed">
-                অ্যাপ্রুভাল পেলেই প্রশ্ন স্টুডিও, স্মার্টবোর্ড, OMR ও PDF টুলস সম্পূর্ণ ফ্রি।
+                অ্যাপ্রুভাল পেলেই প্রশ্ন স্টুডিও, স্মার্টবোর্ড, OMR ও PDF টুলস
+                সম্পূর্ণ ফ্রি।
               </p>
             </div>
             <Link
@@ -257,14 +264,19 @@ export default function TeacherPortalShowcase() {
                 <span className="text-xs font-black text-[#0d6efd] bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
                   মাসিক প্ল্যান
                 </span>
-                <span className="text-[11px] font-bold text-slate-500">নমনীয়</span>
+                <span className="text-[11px] font-bold text-slate-500">
+                  নমনীয়
+                </span>
               </div>
               <div className="flex items-baseline gap-1.5 pt-1">
                 <span className="text-2xl font-black text-[#0A1E3C]">৳৪৯</span>
-                <span className="text-xs font-bold text-slate-500">/ প্রতি মাস</span>
+                <span className="text-xs font-bold text-slate-500">
+                  / প্রতি মাস
+                </span>
               </div>
               <p className="text-[11px] text-slate-600 leading-relaxed">
-                আনলিমিটেড প্রশ্ন তৈরি, ক্যামেরা OMR চেকিং ও প্রতিষ্ঠানের নিজস্ব প্রশ্নব্যাংক।
+                আনলিমিটেড প্রশ্ন তৈরি, ক্যামেরা OMR চেকিং ও প্রতিষ্ঠানের নিজস্ব
+                প্রশ্নব্যাংক।
               </p>
             </div>
             <Link
@@ -288,11 +300,14 @@ export default function TeacherPortalShowcase() {
                 </span>
               </div>
               <div className="flex items-baseline gap-1.5 pt-1">
-                <span className="text-2xl font-black text-[#0A1E3C]">৳১,৪৯৯</span>
-                <span className="text-xs font-bold text-slate-500">/ পুরো বছর</span>
+                <span className="text-2xl font-black text-[#0A1E3C]">৳২৯৯</span>
+                <span className="text-xs font-bold text-slate-500">
+                  / পুরো বছর
+                </span>
               </div>
               <p className="text-[11px] text-slate-600 leading-relaxed">
-                মাত্র ৳১২৫/মাস হারে সব প্রিমিয়াম টুলস, অনলাইন পরীক্ষা ও অগ্রাধিকার সাপোর্ট।
+                মাত্র ৳১২৫/মাস হারে সব প্রিমিয়াম টুলস, অনলাইন পরীক্ষা ও
+                অগ্রাধিকার সাপোর্ট।
               </p>
             </div>
             <Link

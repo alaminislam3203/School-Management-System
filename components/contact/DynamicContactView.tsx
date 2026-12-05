@@ -50,7 +50,7 @@ export default function DynamicContactView({
 }: DynamicContactViewProps) {
   const { data: session } = useSession();
   const [contact, setContact] = useState<LandingContactInfo>(
-    DEFAULT_LANDING_CONTENT.contact
+    DEFAULT_LANDING_CONTENT.contact,
   );
   const [formData, setFormData] = useState({
     name: "",
@@ -91,9 +91,7 @@ export default function DynamicContactView({
       name: prev.name || session.user.name || "",
       email: prev.email || session.user.email || "",
       userType:
-        session.user.role === "TEACHER"
-          ? "teacher_institute"
-          : prev.userType,
+        session.user.role === "TEACHER" ? "teacher_institute" : prev.userType,
       reason:
         session.user.role === "TEACHER" && prev.reason === "admission"
           ? "teacher_portal"
@@ -145,12 +143,11 @@ export default function DynamicContactView({
   const cleanWhatsapp =
     (contact.whatsapp || contact.helpline || "01712592519").replace(
       /\D/g,
-      ""
+      "",
     ) || "01712592519";
   const displayEmail = contact.email || "shikkhanova@gmail.com";
   const displayAddress = contact.address || "জুম্মাপাড়া, নীলফামারী সদর";
-  const displayHours =
-    contact.hours || "প্রতিদিন সকাল ৮টা – রাত ৯টা";
+  const displayHours = contact.hours || "প্রতিদিন সকাল ৮টা – রাত ৯টা";
   const displayMapUrl =
     contact.mapUrl && contact.mapUrl.startsWith("http")
       ? contact.mapUrl
@@ -188,7 +185,7 @@ export default function DynamicContactView({
   ];
 
   const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -233,7 +230,7 @@ export default function DynamicContactView({
       setSubmittedRefId(data.inquiryId || "SENT");
       toast.success(
         `আপনার বার্তা সফলভাবে পাঠানো হয়েছে! (${data.inquiryId || "সফল"})`,
-        { duration: 5000 }
+        { duration: 5000 },
       );
       setFormData((prev) => ({
         ...prev,
@@ -242,7 +239,8 @@ export default function DynamicContactView({
       }));
     } catch (err: any) {
       toast.error(
-        err?.message || "বার্তা পাঠাতে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
+        err?.message ||
+          "বার্তা পাঠাতে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
       );
     } finally {
       setLoading(false);
@@ -321,7 +319,8 @@ export default function DynamicContactView({
                   ইনকোয়ারি বার্তা পাঠান
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-                  বার্তা পাঠালে সাথে সাথে ইমেইল নিশ্চিতকরণ ও অ্যাডমিন সাপোর্ট পাবেন।
+                  বার্তা পাঠালে সাথে সাথে ইমেইল নিশ্চিতকরণ ও অ্যাডমিন সাপোর্ট
+                  পাবেন।
                 </p>
               </div>
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold">
@@ -624,8 +623,8 @@ export default function DynamicContactView({
                       শিক্ষার্থী ও অভিভাবক সহায়তা
                     </h4>
                     <p className="text-xs text-slate-300 leading-relaxed">
-                      ৪র্থ–১২শ শ্রেণির ব্যাচ ভর্তি, হ্যান্ডনোট, পেমেন্ট ও রেজাল্ট
-                      সংক্রান্ত যেকোনো প্রশ্নের দ্রুত সমাধান।
+                      ৪র্থ–১২শ শ্রেণির ব্যাচ ভর্তি, হ্যান্ডনোট, পেমেন্ট ও
+                      রেজাল্ট সংক্রান্ত যেকোনো প্রশ্নের দ্রুত সমাধান।
                     </p>
                   </div>
                 </div>
@@ -675,7 +674,7 @@ export default function DynamicContactView({
                 </div>
                 <Link
                   href="/teacher/register"
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[11px] shrink-0 transition"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black text-[11px] shrink-0 transition"
                 >
                   <span>রেজিস্ট্রেশন</span>
                   <FaArrowRight className="w-2.5 h-2.5" />

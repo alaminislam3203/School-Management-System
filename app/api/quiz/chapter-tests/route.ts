@@ -208,7 +208,15 @@ export async function GET(req: Request) {
 
       for (const t of allTests) {
         const key = `${t.type}|${t.ch}`;
-        const existing = chapterMap.get(key) || {
+        const existing: {
+          name: string;
+          type: string;
+          author?: string;
+          chNum?: number;
+          testCount: number;
+          totalQuestions: number;
+          tests: { id: string; name: string; min: number; questionCount: number }[];
+        } = chapterMap.get(key) || {
           name: t.ch,
           type: t.type,
           author: (t as any).author,

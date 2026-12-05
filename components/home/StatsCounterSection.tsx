@@ -170,7 +170,7 @@ export default function StatsCounterSection() {
           prev.map((item, idx) => {
             const storedItem = stored.stats[idx];
             if (!storedItem) return item;
-            const parsed = parseStringNumber(storedItem.value, item.targetNumber);
+            const parsed = parseStringNumber(String(storedItem.value), item.targetNumber);
             return {
               ...item,
               targetNumber: parsed.num,
@@ -201,7 +201,7 @@ export default function StatsCounterSection() {
                 prev.map((item, idx) => {
                   const s = liveStats[idx];
                   if (!s) return item;
-                  const parsed = parseStringNumber(s.value, item.targetNumber);
+                  const parsed = parseStringNumber(String(s.value), item.targetNumber);
                   return {
                     ...item,
                     targetNumber: parsed.num,

@@ -170,7 +170,7 @@ export default function AddResultForm({
   useEffect(() => {
     if (editingResultId) return; // Do not overwrite if currently editing an existing record
 
-    const availableNctb = DEFAULT_NCTB_SUBJECTS.filter((s) => {
+    const availableNctb = DEFAULT_NCTB_SUBJECTS.filter((s: NctbSubjectItem) => {
       if (s.classGrade !== classGrade) return false;
       if (classGrade >= 9) {
         if (s.group !== "সকল বিভাগ" && s.group !== group) return false;
@@ -181,7 +181,7 @@ export default function AddResultForm({
       return true;
     });
 
-    const rows: SubjectMarkEntry[] = availableNctb.map((sub) => {
+    const rows: SubjectMarkEntry[] = availableNctb.map((sub: NctbSubjectItem) => {
       const full = sub.fullMarks || 100;
       const initialObtained = 0;
       const { grade, gpa } = calculateSubjectGradeAndGpa(initialObtained, full);

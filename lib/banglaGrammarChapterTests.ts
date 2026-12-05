@@ -122,7 +122,8 @@ export function getAllBanglaGrammarChapterTests(): GrammarChapterTest[] {
 
           if (formattedTests.length > 0) {
             cachedGrammarTests = formattedTests;
-            const dataDir = path.join(process.cwd(), 'data');
+            const cachePath = candidatePaths[0];
+            const dataDir = path.dirname(cachePath);
             if (!fs.existsSync(dataDir)) {
               fs.mkdirSync(dataDir, { recursive: true });
             }

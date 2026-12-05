@@ -769,3 +769,55 @@ export const NCTB_SUBJECT_DATABASE: NCTBSubject[] = [
 export function getSubjectsForGrade(grade: number): NCTBSubject[] {
   return NCTB_SUBJECT_DATABASE.filter((sub) => sub.classGrades.includes(grade));
 }
+
+export interface NctbSubjectItem {
+  id: string;
+  classGrade: number;
+  subjectName: string;
+  bookTitle: string;
+  subjectCode: string;
+  group: string;
+  fullMarks: number;
+  isCompulsory: boolean;
+  religion?: string;
+  nctbBookUrl: string;
+  pdfUrl?: string | null;
+  coverImage?: string | null;
+  displayOrder?: number;
+  isActive?: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+const GROUP_LABEL_MAP: Record<string, string> = {
+  science: 'বিজ্ঞান বিভাগ',
+  humanities: 'মানবিক বিভাগ',
+  commerce: 'ব্যবসায় শিক্ষা',
+  compulsory: 'সকল বিভাগ',
+};
+
+export const DEFAULT_NCTB_SUBJECTS: NctbSubjectItem[] = NCTB_SUBJECT_DATABASE.flatMap((sub) => {
+  const grades = sub.classGrades.includes(10)
+    ? Array.from(new Set([...sub.classGrades, 9]))
+    : sub.classGrades.includes(12)
+      ? Array.from(new Set([...sub.classGrades, 11]))
+      : sub.classGrades;
+
+  const isIslamic = sub.name.includes('ইসলাম');
+  const isHindu = sub.name.includes('হিন্দু');
+
+  return grades.map((grade) => ({
+    id: `${sub.id}_c${grade}`,
+    classGrade: grade,
+    subjectName: sub.name,
+    bookTitle: `${sub.name} (NCTB)`,
+    subjectCode: sub.code || '',
+    group: GROUP_LABEL_MAP[sub.group || 'compulsory'] || 'সকল বিভাগ',
+    fullMarks: 100,
+    isCompulsory: !sub.group || sub.group === 'compulsory',
+    ...(isIslamic ? { religion: 'ইসলাম' } : isHindu ? { religion: 'হিন্দু' } : {}),
+    nctbBookUrl: 'https://nctb.gov.bd',
+    coverImage: null,
+    isActive: true,
+  }));
+});

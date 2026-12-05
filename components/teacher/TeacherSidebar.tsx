@@ -40,7 +40,16 @@ export default function TeacherSidebar({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [showBottomBar, setShowBottomBar] = useState(false);
 
-  const menuSections = [
+  interface TeacherMenuItem {
+    name: string;
+    href: string;
+    icon: IconType;
+    exact?: boolean;
+    isSpecialGreen?: boolean;
+    badge?: string;
+  }
+
+  const menuSections: { groupTitle: string; items: TeacherMenuItem[] }[] = [
     {
       groupTitle: "সার্বিক চিত্র",
       items: [

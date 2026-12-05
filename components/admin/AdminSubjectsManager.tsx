@@ -884,9 +884,13 @@ export default function AdminSubjectsManager() {
                 <label className="block font-black text-slate-800 text-xs flex items-center gap-1.5 flex-wrap">
                   <FaImage className="text-[#C8102E]" />
                   <span>বইয়ের কভার ফটো (NCTB Book Cover)</span>
-                  {[9, 10, 11, 12].includes(formData.classGrade) && (
+                  {([9, 10, 11, 12].includes(Number(formData.classGrade)) ||
+                    formData.classGrade === "9-10" ||
+                    formData.classGrade === "11-12") && (
                     <span className="text-[10px] font-bold text-indigo-700 bg-indigo-100/80 px-2 py-0.5 rounded-full">
-                      {formData.classGrade === 9 || formData.classGrade === 10
+                      {formData.classGrade === 9 ||
+                      formData.classGrade === 10 ||
+                      formData.classGrade === "9-10"
                         ? "৯ম ও ১০ম অটো-সিঙ্ক"
                         : "একাদশ ও দ্বাদশ অটো-সিঙ্ক"}
                     </span>

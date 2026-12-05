@@ -288,12 +288,12 @@ TEACHER PORTAL & TOOLS:
     quizPrices,
     customExams,
     faqs,
-    stats,
+    stats: stats.map((s) => ({ label: s.label, value: String(s.value) })),
     promptSummary,
     fetchedAt: Date.now(),
   };
 
-  return cachedKnowledge;
+  return cachedKnowledge!;
 }
 
 export function detectLanguage(text = ""): "bn" | "banglish" | "en" {

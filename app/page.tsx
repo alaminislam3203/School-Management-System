@@ -1,9 +1,11 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
 import HeroSection from '@/components/home/HeroSection';
+import DualAudienceStrip from '@/components/home/DualAudienceStrip';
 import AboutPreviewSection from '@/components/home/AboutPreviewSection';
 import ClassSelector from '@/components/home/ClassSelector';
 import ModelTestShowcaseSection from '@/components/home/ModelTestShowcaseSection';
+import TeacherPortalShowcase from '@/components/home/TeacherPortalShowcase';
 import SuccessStoriesSection from '@/components/home/SuccessStoriesSection';
 import WhyChooseUsSection from '@/components/home/WhyChooseUsSection';
 import FeaturesGrid from '@/components/home/FeaturesGrid';
@@ -65,6 +67,9 @@ export default function HomePage() {
       {/* 1. Hero Dynamic Banners & Notice Board */}
       <HeroSection />
 
+      {/* 1.5. Dual Audience Entry (Coaching Students vs Teacher Portal) */}
+      <DualAudienceStrip />
+
       {/* 2. Institutional About Showcase */}
       <AboutPreviewSection />
 
@@ -79,6 +84,9 @@ export default function HomePage() {
 
       {/* 5.5. Popular Skills & Academic Courses Showcase */}
       <HomeCoursesSection />
+
+      {/* 5.8. Dedicated Teacher & Institution Smart Portal Showcase */}
+      <TeacherPortalShowcase />
 
       {/* 6. Success Stories & Achievers Showcase */}
       <SuccessStoriesSection />

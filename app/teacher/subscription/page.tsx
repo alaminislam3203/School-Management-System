@@ -208,7 +208,7 @@ export default function TeacherSubscriptionPage() {
             </p>
 
             <div className="my-5 pb-5 border-b border-slate-100">
-              <span className="text-3xl font-black text-slate-800">৳৪৯</span>
+              <span className="text-3xl font-black text-slate-800">৳২৯৯</span>
               <span className="text-xs font-bold text-slate-400 ml-1.5">
                 / পুরো বছর
               </span>

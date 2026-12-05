@@ -12,6 +12,7 @@ import {
   FaCirclePlay,
   FaDatabase,
   FaUserGroup,
+  FaCheck,
 } from "react-icons/fa6";
 import { HiSparkles } from "react-icons/hi2";
 
@@ -225,98 +226,161 @@ export default function TeacherPortalShowcase() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-          {/* Free Trial */}
-          <div className="rounded-xl bg-slate-50/70 border border-slate-200/80 p-4 flex flex-col justify-between gap-3">
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-black text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-                  ফ্রি ট্রায়াল
-                </span>
-                <span className="text-[11px] font-bold text-slate-500">
-                  ৯০ দিন
-                </span>
-              </div>
-              <div className="flex items-baseline gap-1.5 pt-1">
-                <span className="text-2xl font-black text-[#0A1E3C]">৳০</span>
-                <span className="text-xs font-bold text-slate-500">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+          {/* Plan 1: Free Trial (৩ মাস) */}
+          <div className="bg-white rounded-2xl p-6 border-2 border-emerald-500 shadow-sm flex flex-col justify-between relative overflow-hidden">
+            <div className="absolute top-0 right-0 bg-emerald-600 text-white text-[10px] font-black px-3 py-1 rounded-bl-xl uppercase tracking-wider">
+              ৯০ দিন ফ্রি
+            </div>
+
+            <div>
+              <h3 className="text-base font-black text-slate-800">
+                FREE TRIAL (৩ মাস)
+              </h3>
+              <p className="text-xs text-slate-500 mt-1 font-medium">
+                নতুন শিক্ষকদের জন্য সম্পূর্ণ ফ্রি
+              </p>
+
+              <div className="my-5 pb-5 border-b border-slate-100">
+                <span className="text-3xl font-black text-slate-800">৳০</span>
+                <span className="text-xs font-bold text-slate-400 ml-1.5">
                   / প্রথম ৩ মাস
                 </span>
               </div>
-              <p className="text-[11px] text-slate-600 leading-relaxed">
-                অ্যাপ্রুভাল পেলেই প্রশ্ন স্টুডিও, স্মার্টবোর্ড, OMR ও PDF টুলস
-                সম্পূর্ণ ফ্রি।
-              </p>
+
+              <ul className="space-y-2.5 text-xs text-slate-600 font-medium">
+                <li className="flex items-center gap-2">
+                  <FaCheck className="text-emerald-600 w-3.5 h-3.5 shrink-0" />
+                  <span>সকল শ্রেণির প্রশ্নপত্র তৈরি</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <FaCheck className="text-emerald-600 w-3.5 h-3.5 shrink-0" />
+                  <span>কাস্টম OMR শিট মেকার ও প্রিন্ট</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <FaCheck className="text-emerald-600 w-3.5 h-3.5 shrink-0" />
+                  <span>স্মার্টবোর্ড প্রেজেন্টেশন অ্যাক্সেস</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <FaCheck className="text-emerald-600 w-3.5 h-3.5 shrink-0" />
+                  <span>প্রতিষ্ঠানের নিজস্ব ব্র্যান্ডিং</span>
+                </li>
+              </ul>
             </div>
-            <Link
-              href="/teacher/register"
-              className="inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition"
-            >
-              <span>ফ্রি শুরু করুন</span>
-              <FaArrowRight className="w-3 h-3" />
-            </Link>
+
+            <div className="pt-6">
+              <Link
+                href="/teacher/register"
+                className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5 shadow-xs"
+              >
+                <span>ফ্রি ট্রায়াল শুরু করুন</span>
+                <FaArrowRight className="w-3 h-3" />
+              </Link>
+            </div>
           </div>
 
-          {/* Monthly */}
-          <div className="rounded-xl bg-white border border-slate-200 p-4 flex flex-col justify-between gap-3 shadow-2xs">
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-black text-[#0d6efd] bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
-                  মাসিক প্ল্যান
-                </span>
-                <span className="text-[11px] font-bold text-slate-500">
-                  নমনীয়
-                </span>
-              </div>
-              <div className="flex items-baseline gap-1.5 pt-1">
-                <span className="text-2xl font-black text-[#0A1E3C]">৳৪৯</span>
-                <span className="text-xs font-bold text-slate-500">
-                  / প্রতি মাস
-                </span>
-              </div>
-              <p className="text-[11px] text-slate-600 leading-relaxed">
-                আনলিমিটেড প্রশ্ন তৈরি, ক্যামেরা OMR চেকিং ও প্রতিষ্ঠানের নিজস্ব
-                প্রশ্নব্যাংক।
+          {/* Plan 2: Monthly Plan (৳৪৯) */}
+          <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-[#C8102E]/60 transition-all flex flex-col justify-between">
+            <div>
+              <h3 className="text-base font-black text-slate-800">
+                MONTHLY PLAN
+              </h3>
+              <p className="text-xs text-slate-500 mt-1 font-medium">
+                মাসিক সাবস্ক্রিপশন প্যাকেজ
               </p>
+
+              <div className="my-5 pb-5 border-b border-slate-100">
+                <span className="text-3xl font-black text-slate-800">৳৪৯</span>
+                <span className="text-xs font-bold text-slate-400 ml-1.5">
+                  / প্রতি মাসে
+                </span>
+              </div>
+
+              <ul className="space-y-2.5 text-xs text-slate-600 font-medium">
+                <li className="flex items-center gap-2">
+                  <FaCheck className="text-emerald-600 w-3.5 h-3.5 shrink-0" />
+                  <span>আনলিমিটেড প্রশ্নপত্র তৈরি ও ডাউনলোড</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <FaCheck className="text-emerald-600 w-3.5 h-3.5 shrink-0" />
+                  <span>আনলিমিটেড OMR শিট তৈরি</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <FaCheck className="text-emerald-600 w-3.5 h-3.5 shrink-0" />
+                  <span>পার্সোনাল ক্লাউড প্রশ্নব্যাংক</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <FaCheck className="text-emerald-600 w-3.5 h-3.5 shrink-0" />
+                  <span>PDF Protect ও ওয়াটারমার্কিং</span>
+                </li>
+              </ul>
             </div>
-            <Link
-              href="/teacher/subscription"
-              className="inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-lg bg-slate-100 hover:bg-[#0d6efd] text-[#0A1E3C] hover:text-white border border-slate-200 text-xs font-bold transition"
-            >
-              <span>প্ল্যান দেখুন</span>
-              <FaArrowRight className="w-3 h-3" />
-            </Link>
+
+            <div className="pt-6">
+              <Link
+                href="/teacher/subscription"
+                className="w-full py-2.5 rounded-xl bg-[#0a192f] hover:bg-slate-800 text-white font-bold text-xs transition-colors shadow-xs flex items-center justify-center gap-1.5"
+              >
+                <span>মাসিক প্ল্যান বেছে নিন</span>
+                <FaArrowRight className="w-3 h-3" />
+              </Link>
+            </div>
           </div>
 
-          {/* Yearly */}
-          <div className="rounded-xl bg-white border-2 border-[#C8102E]/30 p-4 flex flex-col justify-between gap-3 shadow-xs">
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-black text-[#C8102E] bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-full">
-                  বাৎসরিক প্রো
+          {/* Plan 3: Yearly Plan (৳২৯৯ - Best Value) */}
+          <div className="bg-white rounded-2xl p-6 border-2 border-[#C8102E] shadow-md flex flex-col justify-between relative overflow-hidden">
+            <div className="absolute top-0 right-0 bg-[#C8102E] text-white text-[10px] font-black px-3 py-1 rounded-bl-xl uppercase tracking-wider">
+              সেরা অফার • ৪৯% সাশ্রয়
+            </div>
+
+            <div>
+              <h3 className="text-base font-black text-slate-800">
+                YEARLY PLAN
+              </h3>
+              <p className="text-xs text-slate-500 mt-1 font-medium">
+                ১ বছরের জন্য ফুল অ্যাক্সেস
+              </p>
+
+              <div className="my-5 pb-5 border-b border-slate-100">
+                <span className="text-3xl font-black text-slate-800">
+                  ৳২৯৯
                 </span>
-                <span className="text-[10px] font-black text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">
-                  ৫৮% সাশ্রয়
-                </span>
-              </div>
-              <div className="flex items-baseline gap-1.5 pt-1">
-                <span className="text-2xl font-black text-[#0A1E3C]">৳২৯৯</span>
-                <span className="text-xs font-bold text-slate-500">
+                <span className="text-xs font-bold text-slate-400 ml-1.5">
                   / পুরো বছর
                 </span>
               </div>
-              <p className="text-[11px] text-slate-600 leading-relaxed">
-                মাত্র ৳১২৫/মাস হারে সব প্রিমিয়াম টুলস, অনলাইন পরীক্ষা ও
-                অগ্রাধিকার সাপোর্ট।
-              </p>
+
+              <ul className="space-y-2.5 text-xs text-slate-600 font-medium">
+                <li className="flex items-center gap-2">
+                  <FaCheck className="text-emerald-600 w-3.5 h-3.5 shrink-0" />
+                  <span className="font-bold text-slate-800">
+                    সকল প্রিমিয়াম টুলের ফুল অ্যাক্সেস
+                  </span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <FaCheck className="text-emerald-600 w-3.5 h-3.5 shrink-0" />
+                  <span>আনলিমিটেড OMR ও প্রশ্নপত্র জেনারেট</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <FaCheck className="text-emerald-600 w-3.5 h-3.5 shrink-0" />
+                  <span>অনলাইন পরীক্ষা ও অটো মার্কশিট</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <FaCheck className="text-emerald-600 w-3.5 h-3.5 shrink-0" />
+                  <span>২৪/৭ প্রিমিয়াম ভিআইপি হেল্পলাইন সাপোর্ট</span>
+                </li>
+              </ul>
             </div>
-            <Link
-              href="/teacher/subscription"
-              className="inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-lg bg-[#0A1E3C] hover:bg-[#C8102E] text-white text-xs font-bold transition"
-            >
-              <span>বাৎসরিক প্ল্যান নিন</span>
-              <FaArrowRight className="w-3 h-3" />
-            </Link>
+
+            <div className="pt-6">
+              <Link
+                href="/teacher/subscription"
+                className="w-full py-2.5 rounded-xl bg-[#0d6efd] hover:bg-slate-800 text-white font-black text-xs transition-colors shadow-md flex items-center justify-center gap-1.5"
+              >
+                <span>বার্ষিক প্ল্যান নিন (৳২৯৯)</span>
+                <FaArrowRight className="w-3 h-3" />
+              </Link>
+            </div>
           </div>
         </div>
       </div>

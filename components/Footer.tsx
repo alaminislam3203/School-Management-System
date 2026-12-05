@@ -437,22 +437,8 @@ export default function Footer() {
               </strong>{" "}
               একাডেমি — সর্বস্বত্ব সংরক্ষিত।
             </div>
-            <div className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-600">
-              <Link
-                href="/privacy-policy"
-                aria-label="প্রাইভেসি পলিসি পেইজ"
-                className="hover:text-[#C8102E] transition-colors"
-              >
-                প্রাইভেসি পলিসি
-              </Link>
-              <span>•</span>
-              <Link
-                href="/terms-and-conditions"
-                aria-label="শর্তাবলী ও নিয়মাবলী পেইজ"
-                className="hover:text-[#C8102E] transition-colors"
-              >
-                শর্তাবলী ও নিয়মাবলী
-              </Link>
+            <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0A1E3C] bg-slate-100 border border-slate-200 px-3 py-1 rounded-full">
+              <span>ট্রেড লাইসেন্সঃ ০৬৮৯১</span>
             </div>
           </div>
 

@@ -178,7 +178,7 @@ export default function OneClickQuestionDemoSection() {
       </div>
 
       {/* Main 2-Column Split Interactive Demo Box */}
-      <div className="rounded-xl sm:rounded-2xl border border-slate-200 overflow-hidden grid grid-cols-1 lg:grid-cols-2 bg-white shadow-xs">
+      <div className="rounded-xl sm:rounded-2xl border border-slate-200 overflow-hidden grid grid-cols-1 lg:grid-cols-2 lg:items-stretch bg-white shadow-xs">
         {/* Left Panel: Question Selector */}
         <div className="p-4 sm:p-6 lg:p-7 bg-white border-b lg:border-b-0 lg:border-r border-slate-200 flex flex-col justify-between gap-4">
           <div className="space-y-4">
@@ -267,17 +267,17 @@ export default function OneClickQuestionDemoSection() {
           </div>
         </div>
 
-        {/* Right Panel: Live Generated A4 Question Paper Preview */}
+        {/* Right Panel: Live Generated A4 Question Paper Preview (Matched width & height to Left Panel) */}
         <div
           ref={previewRef}
-          className="bg-[#f1f3f5] p-4 sm:p-7 flex flex-col items-center justify-center"
+          className="bg-[#f1f3f5] p-4 sm:p-6 lg:p-7 flex flex-col h-full"
         >
           <div
-            className={`w-full max-w-[440px] min-h-[430px] sm:min-h-[490px] bg-white border border-slate-200/90 shadow-[0_8px_28px_rgba(15,23,42,0.08)] p-5 sm:p-8 flex flex-col justify-between transition-all duration-300 ${
+            className={`w-full flex-1 h-full bg-white rounded-lg border border-slate-200/90 shadow-[0_8px_28px_rgba(15,23,42,0.08)] p-5 sm:p-7 flex flex-col justify-between transition-all duration-300 ${
               justGenerated ? "ring-2 ring-[#16a34a]" : ""
             }`}
           >
-            <div>
+            <div className="flex-1 flex flex-col min-h-0">
               {/* Question Paper Header */}
               <div className="text-center space-y-0.5 mb-3">
                 <h4 className="text-sm sm:text-base font-black text-slate-900">
@@ -304,7 +304,7 @@ export default function OneClickQuestionDemoSection() {
                   বাটনে ক্লিক করুন...
                 </div>
               ) : (
-                <div className="space-y-3 text-slate-800">
+                <div className="space-y-3 text-slate-800 max-h-[430px] overflow-y-auto pr-1">
                   {generatedQuestions.map((qItem, idx) => (
                     <div key={qItem.id} className="space-y-1">
                       <p className="text-[11px] sm:text-xs font-bold leading-snug">

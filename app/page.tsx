@@ -7,6 +7,7 @@ import ClassSelector from "@/components/home/ClassSelector";
 import ModelTestShowcaseSection from "@/components/home/ModelTestShowcaseSection";
 import TeacherPortalShowcase from "@/components/home/TeacherPortalShowcase";
 import OneClickQuestionDemoSection from "@/components/home/OneClickQuestionDemoSection";
+import OmrEvaluatorShowcaseSection from "@/components/home/OmrEvaluatorShowcaseSection";
 import SuccessStoriesSection from "@/components/home/SuccessStoriesSection";
 import WhyChooseUsSection from "@/components/home/WhyChooseUsSection";
 import FeaturesGrid from "@/components/home/FeaturesGrid";
@@ -88,6 +89,9 @@ export default function HomePage() {
 
       {/* 5.9. Interactive 1-Click Question Builder Live Demo */}
       <OneClickQuestionDemoSection />
+
+      {/* 5.10. OMR Evaluator Showcase Section */}
+      <OmrEvaluatorShowcaseSection />
 
       {/* 6. Success Stories & Achievers Showcase */}
       <SuccessStoriesSection />

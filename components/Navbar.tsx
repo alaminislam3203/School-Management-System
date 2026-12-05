@@ -362,7 +362,7 @@ export default function Navbar() {
       const intlObj = Intl as unknown as {
         Segmenter?: new (
           locale: string,
-          opts: { granularity: "grapheme" }
+          opts: { granularity: "grapheme" },
         ) => { segment: (s: string) => Iterable<{ segment: string }> };
       };
       if (typeof Intl !== "undefined" && intlObj.Segmenter) {
@@ -431,7 +431,8 @@ export default function Navbar() {
         .then((data) => {
           if (data?.user) {
             if (data.user.image) setLiveAvatar(data.user.image);
-            if (data.user.role) setLiveRole(String(data.user.role).toUpperCase().trim());
+            if (data.user.role)
+              setLiveRole(String(data.user.role).toUpperCase().trim());
             if (data.user.name) setLiveName(data.user.name);
           }
         })
@@ -1024,7 +1025,7 @@ export default function Navbar() {
                   </Link>
                   <Link
                     href="/teacher/register"
-                    className="inline-flex items-center justify-center rounded-full bg-[#facc15] hover:bg-[#eab308] text-slate-950 font-black px-4 xl:px-5 py-2 text-xs xl:text-sm shadow-xs hover:shadow-sm transition-all duration-200 active:scale-95 whitespace-nowrap"
+                    className="inline-flex items-center justify-center rounded-full bg-emerald-600 hover:bg-emerald-700 text-slate-950 font-black px-4 xl:px-5 py-2 text-xs xl:text-sm shadow-xs hover:shadow-sm transition-all duration-200 active:scale-95 whitespace-nowrap"
                   >
                     ফ্রি শুরু করুন
                   </Link>
@@ -1306,7 +1307,7 @@ export default function Navbar() {
                     <Link
                       href="/teacher/register"
                       onClick={() => setMobileOpen(false)}
-                      className="flex-1 flex items-center justify-center px-4 py-2.5 rounded-full text-sm font-black text-slate-950 bg-[#facc15] hover:bg-[#eab308] transition-colors shadow-xs"
+                      className="flex-1 flex items-center justify-center px-4 py-2.5 rounded-full text-sm font-black text-slate-950 bg-emerald-600 hover:bg-emerald-700 transition-colors shadow-xs"
                     >
                       ফ্রি শুরু করুন
                     </Link>

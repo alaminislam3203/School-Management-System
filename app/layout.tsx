@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Hind_Siliguri, Exo_2 } from "next/font/google";
 import "./globals.css";
 import AuthProvider from "@/components/AuthProvider";
@@ -26,6 +26,12 @@ const exo2 = Exo_2({
   display: "swap",
   preload: false,
 });
+
+export const viewport: Viewport = {
+  themeColor: "#0d6efd",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://shikkhanova.com"),
@@ -353,6 +359,8 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <meta name="msapplication-TileColor" content="#0d6efd" />
+        <meta name="msapplication-navbutton-color" content="#0d6efd" />
         {/* Preload critical mobile & desktop hero banner for immediate LCP */}
         <link
           rel="preload"

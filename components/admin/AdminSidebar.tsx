@@ -1231,6 +1231,37 @@ export default function AdminSidebar({
     stopVoiceNav,
   ]);
 
+  // Global keyboard shortcut to toggle Admin Voice Mic: Alt+M (or Ctrl+. / Cmd+.) & Esc to stop
+  useEffect(() => {
+    const handleVoiceShortcut = (e: KeyboardEvent) => {
+      if (e.repeat) return;
+      const isAltM =
+        e.altKey &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        (e.code === "KeyM" || e.key.toLowerCase() === "m");
+      const isCtrlPeriod =
+        (e.ctrlKey || e.metaKey) &&
+        !e.altKey &&
+        (e.code === "Period" || e.key === ".");
+
+      if (isAltM || isCtrlPeriod) {
+        e.preventDefault();
+        void toggleVoiceNavigation();
+        return;
+      }
+
+      if (e.key === "Escape" && voiceActiveRef.current) {
+        e.preventDefault();
+        stopVoiceNav();
+        setVoiceFeedback(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleVoiceShortcut);
+    return () => window.removeEventListener("keydown", handleVoiceShortcut);
+  }, [stopVoiceNav, toggleVoiceNavigation]);
+
   useEffect(() => {
     return () => {
       stopVoiceNav();
@@ -1344,7 +1375,7 @@ export default function AdminSidebar({
               <button
                 type="button"
                 onClick={toggleVoiceNavigation}
-                title="ভয়েস দিয়ে ট্যাবে যান"
+                title="ভয়েস দিয়ে ট্যাবে যান (Alt + M)"
                 aria-label="Voice navigate admin tabs"
                 className={`w-8 h-8 rounded-lg border flex items-center justify-center transition cursor-pointer ${
                   isVoiceListening
@@ -1366,10 +1397,10 @@ export default function AdminSidebar({
                   placeholder={
                     isVoiceListening ? "শুনছি... ট্যাবের নাম বলুন" : "মেন্যু খুঁজুন বা বলুন..."
                   }
-                  className="w-full bg-white/10 hover:bg-white/15 focus:bg-white/15 text-white placeholder:text-slate-400 text-[12px] pl-8 pr-14 py-1.5 rounded-lg border border-white/10 focus:border-blue-400/60 outline-none transition"
+                  className="w-full bg-white/10 hover:bg-white/15 focus:bg-white/15 text-white placeholder:text-slate-400 text-[12px] pl-8 pr-[74px] py-1.5 rounded-lg border border-white/10 focus:border-blue-400/60 outline-none transition"
                 />
                 <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
-                  {menuQuery && (
+                  {menuQuery ? (
                     <button
                       type="button"
                       onClick={() => setMenuQuery("")}
@@ -1379,6 +1410,12 @@ export default function AdminSidebar({
                     >
                       <FiX size={13} />
                     </button>
+                  ) : (
+                    !isVoiceListening && (
+                      <kbd className="hidden sm:inline-block px-1 py-0.5 rounded bg-white/10 border border-white/10 text-[9px] font-mono text-slate-300 pointer-events-none leading-none">
+                        Alt+M
+                      </kbd>
+                    )
                   )}
                   <button
                     type="button"
@@ -1390,8 +1427,8 @@ export default function AdminSidebar({
                     }
                     title={
                       isVoiceListening
-                        ? "শোনা থামান"
-                        : "মুখে বলে যেকোনো ট্যাবে যান (যেমন: রেজাল্ট আপলোড)"
+                        ? "শোনা থামান (Alt + M / Esc)"
+                        : "মুখে বলে যেকোনো ট্যাবে যান — শর্টকাট: Alt + M"
                     }
                     className={`w-6 h-6 rounded-md flex items-center justify-center transition cursor-pointer ${
                       isVoiceListening

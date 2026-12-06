@@ -282,7 +282,6 @@ export default function AdminSidebar({
       label: "থিম ও ফন্ট স্টুডিও",
       shortLabel: "থিম ও ফন্ট",
       icon: FaPalette,
-      badge: "NEW",
     },
     {
       id: "settings",

@@ -159,13 +159,8 @@ export default function MobileBottomNav() {
     return null;
   }
 
-  const handleOpenSearch = (e: React.MouseEvent) => {
-    e.preventDefault();
-    window.dispatchEvent(new CustomEvent("open-mobile-search"));
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   const isHomeActive = pathname === "/";
+  const isTeacherActive = pathname.startsWith("/teacher");
   const isResultActive = pathname.startsWith("/results");
   const isQuizActive = pathname.startsWith("/quiz");
   const isProfileActive =
@@ -241,21 +236,39 @@ export default function MobileBottomNav() {
                 </span>
               </Link>
 
-              {/* 2. সার্চ (Search) Slot */}
-              <button
-                type="button"
-                data-mobile-search-btn="true"
-                onClick={handleOpenSearch}
-                className="flex flex-col items-center justify-center py-1 group transition-all duration-150 text-slate-500 hover:text-[#C8102E]"
-                aria-label="সার্চ বক্স খুলুন"
+              {/* 2. টিচার (Teacher Portal) Slot */}
+              <Link
+                href="/teacher"
+                aria-label="শিক্ষক প্যানেল"
+                className={`flex flex-col items-center justify-center py-1 group transition-all duration-150 ${
+                  isTeacherActive
+                    ? "text-[#C8102E]"
+                    : "text-slate-600 hover:text-[#C8102E]"
+                }`}
               >
-                <div className="w-9 h-7 flex items-center justify-center transition-transform group-hover:scale-110 active:scale-95">
-                  <FaMagnifyingGlass className="w-5 h-5 text-slate-500 group-hover:text-[#C8102E] transition-colors" />
+                <div
+                  className={`w-9 h-7 flex items-center justify-center transition-transform ${
+                    isTeacherActive ? "scale-110" : "group-hover:scale-105"
+                  }`}
+                >
+                  <FaChalkboardUser
+                    className={`w-5 h-5 transition-colors ${
+                      isTeacherActive
+                        ? "text-[#C8102E]"
+                        : "text-slate-600 group-hover:text-[#C8102E]"
+                    }`}
+                  />
                 </div>
-                <span className="text-[11px] font-medium tracking-tight mt-0.5 leading-tight text-slate-500 group-hover:text-[#C8102E]">
-                  সার্চ
+                <span
+                  className={`text-[11px] tracking-tight mt-0.5 leading-tight ${
+                    isTeacherActive
+                      ? "font-black text-[#C8102E]"
+                      : "font-semibold text-slate-600 group-hover:text-[#C8102E]"
+                  }`}
+                >
+                  টিচার
                 </span>
-              </button>
+              </Link>
 
               {/* 3. রেজাল্ট (Results) Slot - Elevated in Center */}
               <Link

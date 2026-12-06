@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Hind_Siliguri, Exo_2 } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import AuthProvider from "@/components/AuthProvider";
@@ -26,18 +25,35 @@ try {
   migrateExistingQuestionsDir();
 } catch {}
 
-const hindSiliguri = Hind_Siliguri({
-  weight: ["400", "600", "700"],
-  subsets: ["bengali"],
+const hindSiliguri = localFont({
+  src: [
+    {
+      path: "./fonts/Hind_Siliguri/HindSiliguri-Light.ttf",
+      weight: "300",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Hind_Siliguri/HindSiliguri-Regular.ttf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Hind_Siliguri/HindSiliguri-Medium.ttf",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Hind_Siliguri/HindSiliguri-SemiBold.ttf",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Hind_Siliguri/HindSiliguri-Bold.ttf",
+      weight: "700",
+      style: "normal",
+    },
+  ],
   variable: "--font-hind-siliguri",
-  display: "swap",
-  preload: false,
-});
-
-const exo2 = Exo_2({
-  weight: ["400", "600", "700"],
-  subsets: ["latin"],
-  variable: "--font-exo2",
   display: "swap",
   preload: false,
 });
@@ -538,10 +554,20 @@ export default async function RootLayout({
   return (
     <html
       lang="bn"
-      className={`scroll-smooth ${exo2.variable} ${hindSiliguri.variable} ${liAdorNoirrit.variable}`}
+      className={`scroll-smooth ${hindSiliguri.variable} ${liAdorNoirrit.variable}`}
       suppressHydrationWarning
     >
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&display=swap"
+        />
         <meta name="msapplication-TileColor" content={appearance.accentColor} />
         <meta
           name="msapplication-navbutton-color"

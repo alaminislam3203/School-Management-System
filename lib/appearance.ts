@@ -158,17 +158,17 @@ export const BUILTIN_ENGLISH_FONTS = [
   {
     id: "exo2",
     label: "Exo 2 (ডিফল্ট ইংরেজি ফন্ট)",
-    cssValue: "var(--font-exo2)",
+    cssValue: "'Exo 2', var(--font-exo2)",
   },
   {
     id: "poppins",
     label: "Poppins (মডার্ন জ্যামিতিক)",
-    cssValue: "'Poppins', var(--font-exo2)",
+    cssValue: "'Poppins', 'Exo 2'",
   },
   {
     id: "jakarta",
     label: "Plus Jakarta Sans (প্রিমিয়াম UI)",
-    cssValue: "'Plus Jakarta Sans', var(--font-exo2)",
+    cssValue: "'Plus Jakarta Sans', 'Exo 2'",
   },
 ];
 

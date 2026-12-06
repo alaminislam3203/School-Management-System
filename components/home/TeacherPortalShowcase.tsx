@@ -1,7 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import {
+  DEFAULT_LANDING_CONTENT,
+  getStoredLandingContent,
+  LandingTeacherShowcase,
+} from "@/lib/defaultLandingContent";
 import {
   FaPlus,
   FaSquareCheck,
@@ -75,6 +80,31 @@ const THREE_STEPS = [
 
 export default function TeacherPortalShowcase() {
   const [currentStep, setCurrentStep] = useState<number>(0);
+  const [showcase, setShowcase] = useState<LandingTeacherShowcase>(
+    DEFAULT_LANDING_CONTENT.teacherShowcase,
+  );
+
+  useEffect(() => {
+    try {
+      const stored = getStoredLandingContent();
+      if (stored?.teacherShowcase) {
+        setShowcase(stored.teacherShowcase);
+      }
+    } catch {}
+
+    fetch("/api/landing", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.content?.teacherShowcase) {
+          setShowcase({
+            ...DEFAULT_LANDING_CONTENT.teacherShowcase,
+            ...data.content.teacherShowcase,
+          });
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   const stepData = THREE_STEPS[currentStep];
   const StepIcon = stepData.icon;
   const isLastStep = currentStep === THREE_STEPS.length - 1;
@@ -93,23 +123,21 @@ export default function TeacherPortalShowcase() {
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-yellow-50 border border-yellow-200 text-yellow-700 text-xs font-black">
               <FaChalkboardUser className="w-3.5 h-3.5" />
-              <span>শিক্ষক ও কোচিং পরিচালকদের স্মার্ট পোর্টাল</span>
+              <span>{showcase.badge}</span>
             </span>
             <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200 text-xs font-black">
-              <HiSparkles className="w-3.5 h-3.5 text-amber-600" /> ৩ মাস (৯০
-              দিন) ফ্রি ট্রায়াল
+              <HiSparkles className="w-3.5 h-3.5 text-amber-600" />{" "}
+              {showcase.trialBadge}
             </span>
           </div>
 
           <h2 className="text-xl sm:text-3xl font-black text-[#0A1E3C] tracking-tight leading-tight">
-            আপনার স্কুল বা কোচিংয়ের জন্য{" "}
-            <span className="text-[#C8102E]">ডিজিটাল টিচার প্যানেল</span>
+            {showcase.headingPrefix}{" "}
+            <span className="text-[#C8102E]">{showcase.headingHighlight}</span>
           </h2>
 
           <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
-            শিক্ষানোভা শুধু শিক্ষার্থীদের কোচিং নয়—বাংলাদেশের সকল শিক্ষক ও
-            শিক্ষাপ্রতিষ্ঠানের জন্য প্রশ্ন তৈরি, OMR খাতা মূল্যায়ন, স্মার্টবোর্ড
-            ও অনলাইন পরীক্ষার একটি পূর্ণাঙ্গ ডিজিটাল সমাধান।
+            {showcase.description}
           </p>
         </div>
 
@@ -173,7 +201,7 @@ export default function TeacherPortalShowcase() {
       <div className="relative z-10 rounded-2xl bg-slate-50 border border-slate-200/80 p-5 sm:p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <h3 className="text-sm sm:text-base font-black text-[#0A1E3C]">
-            মাত্র ৩টি সহজ ধাপে আপনার প্রতিষ্ঠানের ডিজিটাল যাত্রা শুরু করুন
+            {showcase.stepsHeading}
           </h3>
           <Link
             href="/teacher/omr/tutorial"
@@ -291,11 +319,10 @@ export default function TeacherPortalShowcase() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
           <div>
             <h3 className="text-sm sm:text-base font-black text-[#0A1E3C]">
-              শিক্ষক ও প্রতিষ্ঠানের সাশ্রয়ী সাবস্ক্রিপশন প্ল্যান
+              {showcase.plansHeading}
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
-              কোনো কার্ড ছাড়াই ফ্রি ট্রায়ালে সব টুলস ব্যবহার করে দেখুন — পছন্দ
-              হলে তবেই প্ল্যান নিন।
+              {showcase.plansSubheading}
             </p>
           </div>
           <Link

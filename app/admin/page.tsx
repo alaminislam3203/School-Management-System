@@ -36,6 +36,11 @@ import TwoFactorSettingsCard from "@/components/common/TwoFactorSettingsCard";
 import { playAdminAlertSound, playUrgentAdminRing } from "@/lib/chatSound";
 import { PurchaseRecord } from "@/types";
 import {
+  DEFAULT_LANDING_CONTENT,
+  LandingContent,
+  normalizeLandingContent,
+} from "@/lib/defaultLandingContent";
+import {
   FaBars,
   FaFilePdf,
   FaClock,
@@ -392,6 +397,9 @@ export default function AdminPage() {
     image: "",
     phone: "01712592519",
   });
+  const [academyLanding, setAcademyLanding] = useState<LandingContent>(
+    DEFAULT_LANDING_CONTENT,
+  );
 
   // Add Result State
   const [resultForm, setResultForm] = useState({
@@ -453,7 +461,27 @@ export default function AdminPage() {
     fetchPdfCount();
     fetchFeeCount();
 
-    return () => window.removeEventListener("popstate", syncTabFromUrl);
+    fetch("/api/landing", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.content) {
+          setAcademyLanding(normalizeLandingContent(data.content));
+        }
+      })
+      .catch(() => {});
+
+    const onLandingUpdated = (e: Event) => {
+      const detail = (e as CustomEvent<LandingContent>)?.detail;
+      if (detail) {
+        setAcademyLanding(normalizeLandingContent(detail));
+      }
+    };
+    window.addEventListener("sn-landing-updated", onLandingUpdated);
+
+    return () => {
+      window.removeEventListener("popstate", syncTabFromUrl);
+      window.removeEventListener("sn-landing-updated", onLandingUpdated);
+    };
   }, []);
 
   // Sync session user image if loaded
@@ -1273,25 +1301,28 @@ export default function AdminPage() {
                         অফিসের ঠিকানা
                       </span>
                       <p className="font-bold text-slate-800">
-                        জুম্মাপাড়া, নীলফামারী সদর, নীলফামারী
+                        {academyLanding.contact.address}
+                      </p>
+                      <p className="text-[11px] font-bold text-slate-500">
+                        {academyLanding.contact.tradeLicense || "Trade License : 06891"}
                       </p>
                     </div>
 
                     <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
                       <span className="text-slate-400 text-xs font-bold">
-                        বিকাশ ও নগদ পার্সোনাল নম্বর
+                        বিকাশ, নগদ ও হেল্পলাইন নম্বর
                       </span>
                       <p className="font-black font-bn-normal text-brand-700 text-base">
-                        ০১৭১২৫৯২৫১৯
+                        {academyLanding.contact.helpline}
                       </p>
                     </div>
 
                     <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
                       <span className="text-slate-400 text-xs font-bold">
-                        লগইন ইমেইল
+                        অফিশিয়াল ও লগইন ইমেইল
                       </span>
                       <p className="font-mono font-bold text-slate-800">
-                        {adminProfile.email}
+                        {academyLanding.contact.email || adminProfile.email}
                       </p>
                     </div>
 

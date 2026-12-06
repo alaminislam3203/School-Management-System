@@ -1,9 +1,38 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { FaFacebookF, FaInstagram, FaYoutube } from "react-icons/fa6";
+import {
+  DEFAULT_LANDING_CONTENT,
+  getStoredLandingContent,
+  LandingDirectorInfo,
+} from "@/lib/defaultLandingContent";
 
 export default function ChairmanMessagePage() {
+  const [director, setDirector] = useState<LandingDirectorInfo>(
+    DEFAULT_LANDING_CONTENT.director,
+  );
+
+  useEffect(() => {
+    try {
+      const stored = getStoredLandingContent();
+      if (stored?.director) {
+        setDirector(stored.director);
+      }
+    } catch {}
+
+    fetch("/api/landing", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.content?.director) {
+          setDirector({
+            ...DEFAULT_LANDING_CONTENT.director,
+            ...data.content.director,
+          });
+        }
+      })
+      .catch(() => {});
+  }, []);
   return (
     <div
       suppressHydrationWarning
@@ -27,8 +56,8 @@ export default function ChairmanMessagePage() {
             {/* Circular Headshot Photo */}
             <div className="relative z-10 w-48 h-48 sm:w-56 sm:h-56 rounded-full overflow-hidden bg-slate-100 shadow-md border-4 border-white">
               <img
-                src="/chairman.webp"
-                alt="মোঃ রবিউল ইসলাম"
+                src={director.image || "/chairman.webp"}
+                alt={director.name || "মোঃ রবিউল ইসলাম"}
                 className="w-full h-full object-cover object-top"
                 onError={(e) => {
                   (e.target as HTMLElement).style.display = "none";
@@ -40,30 +69,30 @@ export default function ChairmanMessagePage() {
           {/* Right: Info, Socials, Salutation & First Paragraph */}
           <div className="flex-1 min-w-0 space-y-3 pt-1 text-center md:text-left">
             <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111827] tracking-tight">
-              মোঃ রবিউল ইসলাম
+              {director.name || "মোঃ রবিউল ইসলাম"}
             </h1>
 
             <p className="text-sm sm:text-[15px] font-semibold text-slate-700">
-              প্রতিষ্ঠাতা ও পরিচালক - শিক্ষানোভা একাডেমি
+              {director.designation || "প্রতিষ্ঠাতা ও পরিচালক - শিক্ষানোভা একাডেমি"}
             </p>
 
             <div className="pt-0.5 space-y-1 text-xs sm:text-sm text-slate-600 font-medium">
               <p>
                 <strong className="text-slate-800">Email :</strong>{" "}
                 <a
-                  href="mailto:robiulnil101@gmail.com"
+                  href={`mailto:${director.email || "robiulnil101@gmail.com"}`}
                   className="hover:underline text-slate-700"
                 >
-                  robiulnil101@gmail.com
+                  {director.email || "robiulnil101@gmail.com"}
                 </a>
               </p>
               <p>
                 <strong className="text-slate-800">Phone :</strong>{" "}
                 <a
-                  href="tel:01712592519"
+                  href={`tel:${director.phone || "01712592519"}`}
                   className="hover:underline text-slate-700 font-mono"
                 >
-                  01712592519
+                  {director.phone || "01712592519"}
                 </a>
               </p>
             </div>
@@ -174,7 +203,7 @@ export default function ChairmanMessagePage() {
         ───────────────────────────────────────────────────────────── */}
         <div className="pt-4 space-y-4">
           <h3 className="text-lg sm:text-xl font-bold text-slate-900">
-            মোঃ রবিউল ইসলাম
+            {director.name || "মোঃ রবিউল ইসলাম"}
           </h3>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-20 gap-y-2 text-xs sm:text-[13px] text-slate-800 leading-relaxed">

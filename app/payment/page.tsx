@@ -41,6 +41,7 @@ interface PaymentGatewayItem {
   name: string;
   type: string;
   number: string;
+  logo: string;
   badge: string;
   color: string;
   bgColor: string;
@@ -55,6 +56,7 @@ const PAYMENT_GATEWAYS: PaymentGatewayItem[] = [
     name: "bKash (বিকাশ)",
     type: "Personal (Send Money)",
     number: "01712592519",
+    logo: "/assets/images/bkash.png",
     badge: "সবচেয়ে জনপ্রিয়",
     color: "#E2136E",
     bgColor: "bg-pink-50",
@@ -68,6 +70,7 @@ const PAYMENT_GATEWAYS: PaymentGatewayItem[] = [
     name: "Nagad (নগদ)",
     type: "Personal (Send Money)",
     number: "01712592519",
+    logo: "/assets/images/nagad.png",
     badge: "দ্রুততম",
     color: "#F7941D",
     bgColor: "bg-amber-50",
@@ -81,6 +84,7 @@ const PAYMENT_GATEWAYS: PaymentGatewayItem[] = [
     name: "Rocket (রকেট)",
     type: "Personal (Send Money)",
     number: "01712592519",
+    logo: "/assets/images/rocket.png",
     badge: "সহজ পেমেন্ট",
     color: "#8C3494",
     bgColor: "bg-purple-50",
@@ -94,6 +98,7 @@ const PAYMENT_GATEWAYS: PaymentGatewayItem[] = [
     name: "Upay (উপায়)",
     type: "Personal (Send Money)",
     number: "01712592519",
+    logo: "/assets/images/upay.png",
     badge: "ইউসিবি উপায়",
     color: "#00AEEF",
     bgColor: "bg-sky-50",
@@ -574,23 +579,32 @@ function PaymentContent() {
                       key={gateway.id}
                       type="button"
                       onClick={() => setSelectedGateway(gateway.id)}
-                      className={`p-3 rounded-2xl border text-center transition cursor-pointer relative overflow-hidden flex flex-col items-center justify-between ${
+                      className={`p-3 rounded-2xl border text-center transition cursor-pointer relative overflow-hidden flex flex-col items-center justify-between gap-2 ${
                         isSelected
-                          ? `${gateway.bgColor} ${gateway.borderColor} border-2 shadow-sm scale-102`
-                          : "bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700"
+                          ? `${gateway.bgColor} ${gateway.borderColor} border-2 shadow-sm scale-[1.02]`
+                          : "bg-slate-50 hover:bg-white border-slate-200 text-slate-700"
                       }`}
                     >
-                      <span
-                        className="text-xs font-black block"
-                        style={{ color: gateway.color }}
-                      >
-                        {gateway.name.split(" ")[0]}
-                      </span>
-                      <span className="text-[10px] text-slate-500 font-bold block mt-1">
-                        {gateway.type.split(" ")[0]}
-                      </span>
+                      <div className="w-full h-10 bg-white rounded-xl border border-slate-200/80 flex items-center justify-center p-1.5 shadow-2xs">
+                        <img
+                          src={gateway.logo}
+                          alt={gateway.name}
+                          className="h-6 sm:h-7 w-auto object-contain"
+                        />
+                      </div>
+                      <div>
+                        <span
+                          className="text-xs font-black block leading-tight"
+                          style={{ color: gateway.color }}
+                        >
+                          {gateway.name.split(" ")[0]}
+                        </span>
+                        <span className="text-[10px] text-slate-500 font-bold block mt-0.5">
+                          {gateway.type.split(" ")[0]}
+                        </span>
+                      </div>
                       {isSelected && (
-                        <span className="absolute top-1.5 right-1.5 text-xs text-emerald-600">
+                        <span className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-emerald-500 text-white text-[9px] flex items-center justify-center shadow-2xs">
                           <FaCheck />
                         </span>
                       )}
@@ -604,17 +618,26 @@ function PaymentContent() {
                 className={`p-4 rounded-2xl border ${activeGateway.bgColor} ${activeGateway.borderColor} space-y-3`}
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div>
-                    <span className="text-[10px] font-black uppercase text-slate-500">
-                      অফিশিয়াল বিকাশ / নগদ / রকেট নম্বর:
-                    </span>
-                    <div className="flex items-center gap-2 mt-0.5">
-                      <span className="text-lg sm:text-xl font-mono font-black text-slate-900 tracking-wider">
-                        {activeGateway.number}
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-10 bg-white rounded-xl border border-slate-200/80 flex items-center justify-center p-1.5 shrink-0 shadow-2xs">
+                      <img
+                        src={activeGateway.logo}
+                        alt={activeGateway.name}
+                        className="h-6 w-auto object-contain"
+                      />
+                    </div>
+                    <div>
+                      <span className="text-[10px] font-black uppercase text-slate-500">
+                        অফিশিয়াল {activeGateway.name} নম্বর:
                       </span>
-                      <span className="text-[10px] font-bold bg-white text-slate-700 px-2 py-0.5 rounded-md border border-slate-200">
-                        Personal
-                      </span>
+                      <div className="flex items-center gap-2 mt-0.5">
+                        <span className="text-lg sm:text-xl font-mono font-black text-slate-900 tracking-wider">
+                          {activeGateway.number}
+                        </span>
+                        <span className="text-[10px] font-bold bg-white text-slate-700 px-2 py-0.5 rounded-md border border-slate-200">
+                          Personal
+                        </span>
+                      </div>
                     </div>
                   </div>
 

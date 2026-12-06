@@ -1,9 +1,14 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import Logo from "@/components/common/Logo";
+import {
+  DEFAULT_LANDING_CONTENT,
+  getStoredLandingContent,
+  LandingContactInfo,
+} from "@/lib/defaultLandingContent";
 import {
   FaFacebook,
   FaYoutube,
@@ -18,7 +23,55 @@ import {
   FaInstagram,
 } from "react-icons/fa6";
 
+function toBnDigits(numStr: string): string {
+  const bn = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+  return numStr.replace(/\d/g, (d) => bn[parseInt(d, 10)] || d);
+}
+
 export default function Footer() {
+  const [contact, setContact] = useState<LandingContactInfo>(
+    DEFAULT_LANDING_CONTENT.contact,
+  );
+
+  useEffect(() => {
+    try {
+      const stored = getStoredLandingContent();
+      if (stored?.contact) {
+        setContact(stored.contact);
+      }
+    } catch {}
+
+    fetch("/api/landing", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.content?.contact) {
+          setContact({
+            ...DEFAULT_LANDING_CONTENT.contact,
+            ...data.content.contact,
+          });
+        }
+      })
+      .catch(() => {});
+
+    const onLandingUpdated = (e: Event) => {
+      const detail = (e as CustomEvent<any>)?.detail;
+      if (detail?.contact) {
+        setContact({
+          ...DEFAULT_LANDING_CONTENT.contact,
+          ...detail.contact,
+        });
+      }
+    };
+    window.addEventListener("sn-landing-updated", onLandingUpdated);
+    return () => window.removeEventListener("sn-landing-updated", onLandingUpdated);
+  }, []);
+
+  const phoneClean =
+    (contact.helpline || "01712592519").replace(/\D/g, "") || "01712592519";
+  const whatsappClean =
+    (contact.whatsapp || contact.helpline || "01712592519").replace(/\D/g, "") ||
+    "01712592519";
+
   return (
     <footer className="bg-gradient-to-b from-slate-50 via-white to-slate-50 text-slate-700 pt-14 pb-28 lg:pb-12 border-t border-slate-200 relative overflow-hidden mt-auto">
       {/* Subtle Background Pattern */}
@@ -28,12 +81,12 @@ export default function Footer() {
         {/* Pre-Footer Action Banner Image */}
         <div className="rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border border-slate-200/80 bg-white">
           <a
-            href="tel:01712592519"
+            href={`tel:${phoneClean}`}
             onClick={() => {
-              navigator.clipboard?.writeText("01712592519");
-              toast.success("হেল্পলাইন নম্বর (01712592519) কপি হয়েছে!");
+              navigator.clipboard?.writeText(phoneClean);
+              toast.success(`হেল্পলাইন নম্বর (${phoneClean}) কপি হয়েছে!`);
             }}
-            aria-label="ভর্তি ও তথ্যের জন্য কল করুন ০১৭১২৫৯২৫১৯"
+            aria-label={`ভর্তি ও তথ্যের জন্য কল করুন ${toBnDigits(phoneClean)}`}
             className="block w-full group cursor-pointer"
             title="কল করতে ও নম্বর কপি করতে ক্লিক করুন"
           >
@@ -56,9 +109,8 @@ export default function Footer() {
             </div>
 
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-              ৪র্থ থেকে দ্বাদশ শ্রেণির শিক্ষার্থীদের জন্য নীলফামারীর নির্ভরযোগ্য
-              ডিজিটাল শিক্ষা একাডেমি। আধুনিক ডিজিটাল রেজাল্ট অনুসন্ধান,
-              অধ্যায়ভিত্তিক প্রিমিয়াম শিট ও গুণগত পাঠদান।
+              {contact.academyBio ||
+                DEFAULT_LANDING_CONTENT.contact.academyBio}
             </p>
 
             {/* Location & Time info under Logo */}
@@ -72,7 +124,7 @@ export default function Footer() {
                     ঠিকানা / অবস্থান:
                   </div>
                   <span className="text-slate-600 leading-snug">
-                    জুম্মাপাড়া, নীলফামারী সদর, নীলফামারী।
+                    {contact.address || DEFAULT_LANDING_CONTENT.contact.address}
                   </span>
                 </div>
               </div>
@@ -86,7 +138,7 @@ export default function Footer() {
                     কার্যক্রম ও সময়সূচী:
                   </div>
                   <span className="text-slate-600 leading-snug">
-                    শনিবার – বৃহস্পতিবার: সকাল ৮:০০ – রাত ১০:০০
+                    {contact.hours || DEFAULT_LANDING_CONTENT.contact.hours}
                   </span>
                 </div>
               </div>
@@ -292,13 +344,13 @@ export default function Footer() {
                 <button
                   type="button"
                   onClick={() => {
-                    navigator.clipboard?.writeText("01712592519");
-                    toast.success("ফি পাঠানোর নম্বর (01712592519) কপি হয়েছে!");
+                    navigator.clipboard?.writeText(phoneClean);
+                    toast.success(`ফি পাঠানোর নম্বর (${phoneClean}) কপি হয়েছে!`);
                   }}
                   className="font-bn-normal font-black text-[#C8102E] text-sm tracking-wider hover:underline flex items-center gap-1 cursor-pointer"
                   title="ক্লিক করে নম্বর কপি করুন"
                 >
-                  <span>০১৭১২৫৯২৫১৯</span>
+                  <span>{toBnDigits(phoneClean)}</span>
                   <FaCopy className="w-3 h-3 text-slate-400" />
                 </button>
               </div>
@@ -381,7 +433,7 @@ export default function Footer() {
                   <FaYoutube className="w-5 h-5" />
                 </a>
                 <a
-                  href="https://wa.me/8801712592519"
+                  href={`https://wa.me/88${whatsappClean}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp"
@@ -391,13 +443,13 @@ export default function Footer() {
                   <FaWhatsapp className="w-5 h-5" />
                 </a>
                 <a
-                  href="tel:01712592519"
+                  href={`tel:${phoneClean}`}
                   onClick={() => {
-                    navigator.clipboard?.writeText("01712592519");
-                    toast.success("হেল্পলাইন নম্বর (01712592519) কপি হয়েছে!");
+                    navigator.clipboard?.writeText(phoneClean);
+                    toast.success(`হেল্পলাইন নম্বর (${phoneClean}) কপি হয়েছে!`);
                   }}
                   aria-label="Helpline Call"
-                  title="কল করুন (০১৭১২৫৯২৫১৯)"
+                  title={`কল করুন (${toBnDigits(phoneClean)})`}
                   className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-rose-50 text-[#C8102E] hover:bg-[#0d6efd] hover:text-white flex items-center justify-center transition-all duration-200 border border-rose-100 shadow-2xs cursor-pointer hover:scale-105 hover:shadow-md"
                 >
                   <FaPhone className="w-4 h-4" />
@@ -438,7 +490,7 @@ export default function Footer() {
               একাডেমি — সর্বস্বত্ব সংরক্ষিত।
             </div>
             <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0A1E3C] bg-slate-100 border border-slate-200 px-3 py-1 rounded-full">
-              <span>Trade License : 06891</span>
+              <span>{contact.tradeLicense || "Trade License : 06891"}</span>
             </div>
           </div>
 

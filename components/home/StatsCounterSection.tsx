@@ -173,9 +173,13 @@ export default function StatsCounterSection() {
             const parsed = parseStringNumber(String(storedItem.value), item.targetNumber);
             return {
               ...item,
-              targetNumber: parsed.num,
-              suffix: parsed.suffix,
+              targetNumber:
+                typeof storedItem.value === 'number' && !Number.isNaN(storedItem.value)
+                  ? storedItem.value
+                  : parsed.num,
+              suffix: storedItem.suffix || parsed.suffix || item.suffix,
               label: storedItem.label || item.label,
+              description: storedItem.description || item.description,
             };
           })
         );
@@ -204,9 +208,13 @@ export default function StatsCounterSection() {
                   const parsed = parseStringNumber(String(s.value), item.targetNumber);
                   return {
                     ...item,
-                    targetNumber: parsed.num,
-                    suffix: parsed.suffix,
+                    targetNumber:
+                      typeof s.value === 'number' && !Number.isNaN(s.value)
+                        ? s.value
+                        : parsed.num,
+                    suffix: s.suffix || parsed.suffix || item.suffix,
                     label: s.label || item.label,
+                    description: s.description || item.description,
                   };
                 })
               );

@@ -1,10 +1,40 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { FaArrowRight } from "react-icons/fa6";
+import {
+  DEFAULT_LANDING_CONTENT,
+  getStoredLandingContent,
+  LandingAboutPreview,
+} from "@/lib/defaultLandingContent";
 
 export default function AboutPreviewSection() {
+  const [about, setAbout] = useState<LandingAboutPreview>(
+    DEFAULT_LANDING_CONTENT.aboutPreview,
+  );
+
+  useEffect(() => {
+    try {
+      const stored = getStoredLandingContent();
+      if (stored?.aboutPreview) {
+        setAbout(stored.aboutPreview);
+      }
+    } catch {}
+
+    fetch("/api/landing", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.content?.aboutPreview) {
+          setAbout({
+            ...DEFAULT_LANDING_CONTENT.aboutPreview,
+            ...data.content.aboutPreview,
+          });
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   return (
     <section
       suppressHydrationWarning
@@ -23,22 +53,15 @@ export default function AboutPreviewSection() {
 
           {/* Impactful Title */}
           <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-slate-900 tracking-tight leading-snug sm:leading-tight">
-            মানসম্মত শিক্ষা ও সাফল্যের অঙ্গীকার নিয়ে এগিয়ে চলেছে{" "}
+            {about.titlePrefix}{" "}
             <span className="text-[#C8102E] font-black inline-block">
-              শিক্ষানোভা পরিবার !!!
+              {about.titleHighlight}
             </span>
           </h2>
 
           {/* Narrative Paragraph */}
           <p className="text-xs sm:text-sm md:text-[15px] text-slate-600 leading-relaxed sm:leading-loose text-justify font-normal">
-            শিক্ষার মূল উদ্দেশ্য হলো একজন শিক্ষার্থীর সুপ্ত মেধা ও প্রতিভাকে
-            বিকশিত করা, তার চিন্তা শক্তিকে ত্বরান্বিত করা এবং তাকে ধৈর্যশীল,
-            আত্মবিশ্বাসী, নীতিবান ও দায়িত্ববান মানুষ হিসেবে গড়ে তোলা—এই নীতিকে
-            সামনে নিয়ে শুরু থেকেই শিক্ষানোভা পরিবারের পথচলা। সততা, নিষ্ঠা, গভীর
-            যত্ন ও পরিবর্তনের মানসিকতা নিয়ে আমরা প্রতিটি শিক্ষার্থীর মেধা বিকাশ
-            ও বোর্ড পরীক্ষায় শ্রেষ্ঠত্ব অর্জনে অঙ্গীকারবদ্ধ। এগিয়ে চলেছে
-            পরিবর্তনের প্রত্যয় নিয়ে, এগিয়ে চলেছে প্রতিটি শিক্ষার্থীর স্বপ্ন
-            পূরণের এক উজ্জ্বল পথচলা।
+            {about.description}
           </p>
 
           {/* Action Button: আরও পড়ুন -> /about */}
@@ -48,7 +71,7 @@ export default function AboutPreviewSection() {
               aria-label="শিক্ষা নোভা পরিবার সম্পর্কে আরও বিস্তারিত পড়ুন"
               className="inline-flex items-center gap-2 bg-[#0d6efd] hover:bg-[#A50D26] text-white font-bold text-xs sm:text-sm px-6 py-2.5 rounded-lg shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 active:translate-y-0"
             >
-              <span>আরও পড়ুন</span>
+              <span>{about.ctaLabel || "আরও পড়ুন"}</span>
               <FaArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>

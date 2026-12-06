@@ -5,6 +5,7 @@ import {
   LandingContent,
   DEFAULT_LANDING_CONTENT,
   getStoredLandingContent,
+  normalizeLandingContent,
   saveStoredLandingContent,
 } from '@/lib/defaultLandingContent';
 import {
@@ -17,11 +18,15 @@ import {
   FaCircleQuestion,
   FaPhoneVolume,
   FaRotateLeft,
+  FaChalkboardUser,
+  FaLightbulb,
 } from 'react-icons/fa6';
+
+type LandingSubTab = 'stats' | 'about_director' | 'teacher_why' | 'contact' | 'faqs';
 
 export default function AdminLandingManager() {
   const [content, setContent] = useState<LandingContent>(DEFAULT_LANDING_CONTENT);
-  const [activeSubTab, setActiveSubTab] = useState<'stats' | 'director' | 'contact' | 'faqs'>('stats');
+  const [activeSubTab, setActiveSubTab] = useState<LandingSubTab>('stats');
   const [saving, setSaving] = useState(false);
   const [statusMsg, setStatusMsg] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
 
@@ -29,8 +34,11 @@ export default function AdminLandingManager() {
   const [newQuestion, setNewQuestion] = useState('');
   const [newAnswer, setNewAnswer] = useState('');
 
+  // New WhyUs inputs
+  const [newWhyTitle, setNewWhyTitle] = useState('');
+  const [newWhyDesc, setNewWhyDesc] = useState('');
+
   useEffect(() => {
-    // Load local storage first
     try {
       const stored = getStoredLandingContent();
       if (stored) {
@@ -38,16 +46,23 @@ export default function AdminLandingManager() {
       }
     } catch {}
 
-    // Load from server API
     fetch('/api/landing', { cache: 'no-store' })
       .then((res) => res.json())
       .then((data) => {
         if (data?.content) {
-          setContent(data.content);
+          setContent(normalizeLandingContent(data.content));
         }
       })
       .catch(() => {});
   }, []);
+
+  const broadcastUpdate = (nextContent: LandingContent) => {
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(
+        new CustomEvent('sn-landing-updated', { detail: nextContent })
+      );
+    }
+  };
 
   const handleSave = async (updatedContent?: LandingContent | any) => {
     const isRealLandingContent =
@@ -57,38 +72,66 @@ export default function AdminLandingManager() {
       !('target' in updatedContent) &&
       'stats' in updatedContent;
 
-    const payload: LandingContent = isRealLandingContent ? updatedContent : content;
+    const payload: LandingContent = normalizeLandingContent(
+      isRealLandingContent ? updatedContent : content
+    );
     setSaving(true);
     setStatusMsg(null);
 
     try {
-      // Save locally
       saveStoredLandingContent(payload);
 
-      // Save to server
       const res = await fetch('/api/landing', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
 
-      if (res.ok) {
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data?.content) {
+        const synced = normalizeLandingContent(data.content);
+        setContent(synced);
+        saveStoredLandingContent(synced);
+        broadcastUpdate(synced);
         setStatusMsg({ text: 'ল্যান্ডিং পেজ কন্টেন্ট সফলভাবে আপডেট হয়েছে!', type: 'success' });
       } else {
-        setStatusMsg({ text: 'সার্ভারে সংরক্ষণ ব্যর্থ, তবে ব্রাউজারে সংরক্ষিত হয়েছে।', type: 'error' });
+        broadcastUpdate(payload);
+        setStatusMsg({
+          text: data?.error || 'সার্ভারে সংরক্ষণ ব্যর্থ, তবে ব্রাউজারে সংরক্ষিত হয়েছে।',
+          type: 'error',
+        });
       }
     } catch {
-      setStatusMsg({ text: 'নেটওয়ার্ক সমস্যা, কন্টেন্ট লোকাল স্টোরেজে সংরক্ষিত হয়েছে।', type: 'success' });
+      broadcastUpdate(payload);
+      setStatusMsg({ text: 'নেটওয়ার্ক সমস্যা, কন্টেন্ট লোকাল স্টোরেজে সংরক্ষিত হয়েছে।', type: 'error' });
     } finally {
       setSaving(false);
-      setTimeout(() => setStatusMsg(null), 4000);
+      setTimeout(() => setStatusMsg(null), 4500);
     }
   };
 
-  const handleResetDefaults = () => {
-    if (confirm('আপনি কি ডিফল্ট কন্টেন্টে রিসেট করতে চান?')) {
+  const handleResetDefaults = async () => {
+    if (!confirm('আপনি কি বর্তমান ওয়েবসাইটের ডিফল্ট কন্টেন্টে রিসেট করতে চান?')) return;
+    setSaving(true);
+    try {
+      const res = await fetch('/api/landing', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ reset: true }),
+      });
+      const data = await res.json().catch(() => ({}));
+      const next = normalizeLandingContent(data?.content || DEFAULT_LANDING_CONTENT);
+      setContent(next);
+      saveStoredLandingContent(next);
+      broadcastUpdate(next);
+      setStatusMsg({ text: 'বর্তমান ওয়েবসাইটের ডিফল্ট তথ্য ফিরিয়ে আনা হয়েছে!', type: 'success' });
+    } catch {
       setContent(DEFAULT_LANDING_CONTENT);
-      handleSave(DEFAULT_LANDING_CONTENT);
+      saveStoredLandingContent(DEFAULT_LANDING_CONTENT);
+      broadcastUpdate(DEFAULT_LANDING_CONTENT);
+    } finally {
+      setSaving(false);
+      setTimeout(() => setStatusMsg(null), 4000);
     }
   };
 
@@ -121,28 +164,70 @@ export default function AdminLandingManager() {
     handleSave(updated);
   };
 
+  // Add WhyUs Item
+  const handleAddWhyUs = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newWhyTitle.trim() || !newWhyDesc.trim()) return;
+    const updated = {
+      ...content,
+      whyUs: [
+        ...content.whyUs,
+        {
+          id: 'why_' + Date.now(),
+          title: newWhyTitle.trim(),
+          description: newWhyDesc.trim(),
+          icon: 'award',
+        },
+      ],
+    };
+    setContent(updated);
+    setNewWhyTitle('');
+    setNewWhyDesc('');
+    handleSave(updated);
+  };
+
+  const handleDeleteWhyUs = (id: string) => {
+    if (content.whyUs.length <= 1) return;
+    const updated = {
+      ...content,
+      whyUs: content.whyUs.filter((w) => w.id !== id),
+    };
+    setContent(updated);
+    handleSave(updated);
+  };
+
   return (
     <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
         <div>
           <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-full mb-1">
-            <FaSliders /> ল্যান্ডিং পেজ ডায়নামিক কন্ট্রোল
+            <FaSliders /> ল্যান্ডিং পেজ ডায়নামিক কন্ট্রোল (বর্তমান সংস্করণ)
           </span>
           <h2 className="text-xl font-black text-slate-800">
             ল্যান্ডিং পেজ কন্টেন্ট ও তথ্য ব্যবস্থাপনা
           </h2>
           <p className="text-xs text-slate-500">
-            হোমপেজের ইমপ্যাক্ট পরিসংখ্যান, পরিচালকের বাণী, ব্রাঞ্চের হেল্পলাইন ও FAQ কন্টেন্ট এখান থেকে পরিবর্তন করুন।
+            হোমপেজের পরিসংখ্যান, পরিচিতি, চেয়ারম্যানের বাণী, টিচার পোর্টাল, ফুটার ও FAQ—সবকিছু এখান থেকেই ডায়নামিকভাবে নিয়ন্ত্রণ করুন।
           </p>
+          {content.updatedAt && (
+            <p className="text-[10px] font-bold text-emerald-700 mt-1">
+              সর্বশেষ আপডেট:{' '}
+              {new Date(content.updatedAt).toLocaleString('bn-BD', {
+                dateStyle: 'medium',
+                timeStyle: 'short',
+              })}
+            </p>
+          )}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={handleResetDefaults}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition"
-            title="ডিফল্ট মান ফিরিয়ে আনুন"
+            disabled={saving}
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer disabled:opacity-50"
+            title="বর্তমান ডিফল্ট মান ফিরিয়ে আনুন"
           >
             <FaRotateLeft className="w-3 h-3" />
             <span>রিসেট</span>
@@ -152,7 +237,7 @@ export default function AdminLandingManager() {
             type="button"
             onClick={() => handleSave()}
             disabled={saving}
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-white bg-brand-700 hover:bg-brand-800 rounded-xl shadow-brand transition disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-white bg-[#0d6efd] hover:bg-[#0A1E3C] rounded-xl shadow-xs transition disabled:opacity-50 cursor-pointer"
           >
             <FaCheck className="w-3.5 h-3.5" />
             <span>{saving ? 'সংরক্ষণ হচ্ছে...' : 'সব পরিবর্তন সেভ করুন'}</span>
@@ -160,7 +245,7 @@ export default function AdminLandingManager() {
         </div>
       </div>
 
-      {/* Notification Toast */}
+      {/* Notification Banner */}
       {statusMsg && (
         <div
           className={`p-3.5 rounded-2xl text-xs font-bold flex items-center gap-2 ${
@@ -178,9 +263,9 @@ export default function AdminLandingManager() {
         <button
           type="button"
           onClick={() => setActiveSubTab('stats')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black transition ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer ${
             activeSubTab === 'stats'
-              ? 'bg-white text-brand-700 shadow-sm'
+              ? 'bg-white text-[#0d6efd] shadow-sm'
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
@@ -190,36 +275,49 @@ export default function AdminLandingManager() {
 
         <button
           type="button"
-          onClick={() => setActiveSubTab('director')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black transition ${
-            activeSubTab === 'director'
-              ? 'bg-white text-brand-700 shadow-sm'
+          onClick={() => setActiveSubTab('about_director')}
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer ${
+            activeSubTab === 'about_director'
+              ? 'bg-white text-[#0d6efd] shadow-sm'
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
           <FaUserTie className="w-3.5 h-3.5" />
-          <span>পরিচালকের বাণী</span>
+          <span>পরিচিতি ও পরিচালকের বাণী</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveSubTab('teacher_why')}
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer ${
+            activeSubTab === 'teacher_why'
+              ? 'bg-white text-[#0d6efd] shadow-sm'
+              : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          <FaChalkboardUser className="w-3.5 h-3.5" />
+          <span>টিচার পোর্টাল ও বিশেষত্ব</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveSubTab('contact')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black transition ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer ${
             activeSubTab === 'contact'
-              ? 'bg-white text-brand-700 shadow-sm'
+              ? 'bg-white text-[#0d6efd] shadow-sm'
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
           <FaPhoneVolume className="w-3.5 h-3.5" />
-          <span>ব্রাঞ্চ ও হেল্পলাইন</span>
+          <span>ব্রাঞ্চ, ফুটার ও হেল্পলাইন</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveSubTab('faqs')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black transition ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer ${
             activeSubTab === 'faqs'
-              ? 'bg-white text-brand-700 shadow-sm'
+              ? 'bg-white text-[#0d6efd] shadow-sm'
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
@@ -235,13 +333,13 @@ export default function AdminLandingManager() {
       {activeSubTab === 'stats' && (
         <div className="space-y-4">
           <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs text-slate-600">
-            এখানে যে সংখ্যাগুলো লিখবেন, হোমপেজে সুন্দর কাউন্টার এনিমেশনসহ শিক্ষার্থী ও অভিভাবকদের দেখানো হবে।
+            হোমপেজের ৪টি পরিসংখ্যান কার্ডের সংখ্যা, সাফিক্স (+ / %), শিরোনাম এবং নিচের সংক্ষিপ্ত বর্ণনা সরাসরি এখান থেকে সেট করুন।
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {content.stats.map((st, idx) => (
               <div
-                key={idx}
+                key={st.id || idx}
                 className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-3"
               >
                 <div className="flex items-center justify-between">
@@ -249,7 +347,7 @@ export default function AdminLandingManager() {
                     স্ট্যাটাস কার্ড #{idx + 1}
                   </span>
                   <span className="text-[10px] font-mono bg-blue-50 text-blue-700 px-2 py-0.5 rounded-md font-bold">
-                    কাউন্টার ভ্যালু
+                    লাইভ কাউন্টার
                   </span>
                 </div>
 
@@ -265,7 +363,7 @@ export default function AdminLandingManager() {
                       copy[idx] = { ...copy[idx], label: e.target.value };
                       setContent({ ...content, stats: copy });
                     }}
-                    className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white"
+                    className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
                   />
                 </div>
 
@@ -276,13 +374,14 @@ export default function AdminLandingManager() {
                     </label>
                     <input
                       type="number"
-                      value={st.value}
+                      min={0}
+                      value={Number(st.value) || 0}
                       onChange={(e) => {
                         const copy = [...content.stats];
                         copy[idx] = { ...copy[idx], value: Number(e.target.value) || 0 };
                         setContent({ ...content, stats: copy });
                       }}
-                      className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-800 font-mono focus:outline-none focus:border-brand-500 focus:bg-white"
+                      className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-800 font-mono focus:outline-none focus:border-[#0d6efd] focus:bg-white"
                     />
                   </div>
 
@@ -292,13 +391,13 @@ export default function AdminLandingManager() {
                     </label>
                     <input
                       type="text"
-                      value={st.suffix}
+                      value={st.suffix || '+'}
                       onChange={(e) => {
                         const copy = [...content.stats];
                         copy[idx] = { ...copy[idx], suffix: e.target.value };
                         setContent({ ...content, stats: copy });
                       }}
-                      className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white"
+                      className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
                     />
                   </div>
                 </div>
@@ -309,13 +408,13 @@ export default function AdminLandingManager() {
                   </label>
                   <input
                     type="text"
-                    value={st.description}
+                    value={st.description || ''}
                     onChange={(e) => {
                       const copy = [...content.stats];
                       copy[idx] = { ...copy[idx], description: e.target.value };
                       setContent({ ...content, stats: copy });
                     }}
-                    className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white"
+                    className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
                   />
                 </div>
               </div>
@@ -324,113 +423,494 @@ export default function AdminLandingManager() {
         </div>
       )}
 
-      {/* SubTab 2: Director's Speech */}
-      {activeSubTab === 'director' && (
-        <div className="space-y-4 max-w-3xl">
-          <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs text-slate-600">
-            পরিচালক মহোদয়ের ছবি প্রোফাইল ট্যাব থেকে ক্লাউডিনারি আপলোড করা ছবির সাথে স্বয়ংক্রিয়ভাবে সিঙ্ক থাকবে, অথবা আপনি কাস্টম ইমেজ লিঙ্কও দিতে পারেন।
-          </div>
+      {/* SubTab 2: Homepage About Preview & Chairman / Director Info */}
+      {activeSubTab === 'about_director' && (
+        <div className="space-y-6">
+          {/* Homepage AboutPreviewSection */}
+          <div className="p-5 rounded-2xl bg-slate-50/70 border border-slate-200 space-y-4">
+            <div>
+              <h3 className="text-sm font-black text-[#0A1E3C]">
+                হোমপেজ পরিচিতি সেকশন (About Preview)
+              </h3>
+              <p className="text-xs text-slate-500">
+                হোমপেজের ব্যানারের নিচের পরিচিতি অংশের শিরোনাম ও লেখা পরিবর্তন করুন।
+              </p>
+            </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  শিরোনামের প্রথম অংশ
+                </label>
+                <input
+                  type="text"
+                  value={content.aboutPreview.titlePrefix}
+                  onChange={(e) =>
+                    setContent({
+                      ...content,
+                      aboutPreview: { ...content.aboutPreview, titlePrefix: e.target.value },
+                    })
+                  }
+                  className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  হাইলাইট অংশ (লাল রঙ)
+                </label>
+                <input
+                  type="text"
+                  value={content.aboutPreview.titleHighlight}
+                  onChange={(e) =>
+                    setContent({
+                      ...content,
+                      aboutPreview: { ...content.aboutPreview, titleHighlight: e.target.value },
+                    })
+                  }
+                  className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-[#C8102E] focus:outline-none focus:border-[#0d6efd]"
+                />
+              </div>
+            </div>
+
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1">
-                পরিচালকের নাম
+                বিস্তারিত পরিচিতি প্যারাগ্রাফ
               </label>
-              <input
-                type="text"
-                value={content.director.name}
+              <textarea
+                rows={4}
+                value={content.aboutPreview.description}
                 onChange={(e) =>
                   setContent({
                     ...content,
-                    director: { ...content.director, name: e.target.value },
+                    aboutPreview: { ...content.aboutPreview, description: e.target.value },
                   })
                 }
-                className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white"
+                className="w-full text-xs leading-relaxed bg-white border border-slate-300 rounded-xl p-3.5 text-slate-800 focus:outline-none focus:border-[#0d6efd]"
+              />
+            </div>
+
+            <div className="max-w-xs">
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                বাটনের টেক্সট
+              </label>
+              <input
+                type="text"
+                value={content.aboutPreview.ctaLabel}
+                onChange={(e) =>
+                  setContent({
+                    ...content,
+                    aboutPreview: { ...content.aboutPreview, ctaLabel: e.target.value },
+                  })
+                }
+                className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-slate-800 focus:outline-none focus:border-[#0d6efd]"
+              />
+            </div>
+          </div>
+
+          {/* Chairman / Director Info (/chairman-message) */}
+          <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-4">
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <h3 className="text-sm font-black text-[#0A1E3C]">
+                  চেয়ারম্যান ও পরিচালকের তথ্য (/chairman-message)
+                </h3>
+                <p className="text-xs text-slate-500">
+                  চেয়ারম্যানের বার্তা পেজের নাম, পদবি, যোগাযোগ ও বার্তা সিঙ্ক করুন।
+                </p>
+              </div>
+              {content.director.image && (
+                <img
+                  src={content.director.image}
+                  alt={content.director.name}
+                  className="w-12 h-12 rounded-full object-cover border-2 border-amber-300 shrink-0"
+                />
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  পরিচালকের নাম
+                </label>
+                <input
+                  type="text"
+                  value={content.director.name}
+                  onChange={(e) =>
+                    setContent({
+                      ...content,
+                      director: { ...content.director, name: e.target.value },
+                    })
+                  }
+                  className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  পদবি ও একাডেমি
+                </label>
+                <input
+                  type="text"
+                  value={content.director.designation}
+                  onChange={(e) =>
+                    setContent({
+                      ...content,
+                      director: { ...content.director, designation: e.target.value },
+                    })
+                  }
+                  className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  ফোন নম্বর
+                </label>
+                <input
+                  type="text"
+                  value={content.director.phone}
+                  onChange={(e) =>
+                    setContent({
+                      ...content,
+                      director: { ...content.director, phone: e.target.value },
+                    })
+                  }
+                  className="w-full text-xs font-mono font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  ইমেইল
+                </label>
+                <input
+                  type="email"
+                  value={content.director.email}
+                  onChange={(e) =>
+                    setContent({
+                      ...content,
+                      director: { ...content.director, email: e.target.value },
+                    })
+                  }
+                  className="w-full text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                প্রধান বাণী / উক্তি (Quotation)
+              </label>
+              <input
+                type="text"
+                value={content.director.quote}
+                onChange={(e) =>
+                  setContent({
+                    ...content,
+                    director: { ...content.director, quote: e.target.value },
+                  })
+                }
+                className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
               />
             </div>
 
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1">
-                পদবি ও একাডেমি
+                বিস্তারিত বার্তা (Full Message)
               </label>
-              <input
-                type="text"
-                value={content.director.designation}
+              <textarea
+                rows={4}
+                value={content.director.message}
                 onChange={(e) =>
                   setContent({
                     ...content,
-                    director: { ...content.director, designation: e.target.value },
+                    director: { ...content.director, message: e.target.value },
                   })
                 }
-                className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white"
+                className="w-full text-xs leading-relaxed bg-slate-50 border border-slate-300 rounded-xl p-3.5 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
               />
             </div>
-          </div>
 
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              প্রধান বাণী / উক্তি (Quotation)
-            </label>
-            <input
-              type="text"
-              value={content.director.quote}
-              onChange={(e) =>
-                setContent({
-                  ...content,
-                  director: { ...content.director, quote: e.target.value },
-                })
-              }
-              className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              বিস্তারিত বার্তা (Full Message)
-            </label>
-            <textarea
-              rows={5}
-              value={content.director.message}
-              onChange={(e) =>
-                setContent({
-                  ...content,
-                  director: { ...content.director, message: e.target.value },
-                })
-              }
-              className="w-full text-xs leading-relaxed bg-slate-50 border border-slate-300 rounded-xl p-3.5 text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              কাস্টম ইমেজ ইউআরএল (ঐচ্ছিক)
-            </label>
-            <input
-              type="text"
-              placeholder="https://..."
-              value={content.director.image || ''}
-              onChange={(e) =>
-                setContent({
-                  ...content,
-                  director: { ...content.director, image: e.target.value },
-                })
-              }
-              className="w-full text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white"
-            />
-            <p className="text-[10px] text-slate-400 mt-1">
-              ফাঁকা রাখলে মাস্টার অ্যাডমিনের আসল প্রোফাইল ছবি স্বয়ংক্রিয়ভাবে দেখাবে।
-            </p>
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                ছবির পাথ / ইউআরএল (ডিফল্ট: /chairman.webp)
+              </label>
+              <input
+                type="text"
+                placeholder="/chairman.webp"
+                value={content.director.image || ''}
+                onChange={(e) =>
+                  setContent({
+                    ...content,
+                    director: { ...content.director, image: e.target.value },
+                  })
+                }
+                className="w-full text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+              />
+            </div>
           </div>
         </div>
       )}
 
-      {/* SubTab 3: Contact & Branch Info */}
+      {/* SubTab 3: Teacher Portal Showcase & Why Choose Us */}
+      {activeSubTab === 'teacher_why' && (
+        <div className="space-y-6">
+          {/* Teacher Portal Showcase Copy */}
+          <div className="p-5 rounded-2xl bg-slate-50/70 border border-slate-200 space-y-4">
+            <div className="flex items-center gap-2">
+              <FaChalkboardUser className="w-4 h-4 text-[#0d6efd]" />
+              <div>
+                <h3 className="text-sm font-black text-[#0A1E3C]">
+                  হোমপেজ টিচার পোর্টাল ও প্ল্যান সেকশন (TeacherPortalShowcase)
+                </h3>
+                <p className="text-xs text-slate-500">
+                  টিচার পোর্টাল সেকশনের ব্যাজ, ফ্রি ট্রায়াল হাইলাইট, শিরোনাম ও ধাপের হেডিং নিয়ন্ত্রণ করুন।
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  টপ ব্যাজ টেক্সট
+                </label>
+                <input
+                  type="text"
+                  value={content.teacherShowcase.badge}
+                  onChange={(e) =>
+                    setContent({
+                      ...content,
+                      teacherShowcase: { ...content.teacherShowcase, badge: e.target.value },
+                    })
+                  }
+                  className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  ফ্রি ট্রায়াল ব্যাজ
+                </label>
+                <input
+                  type="text"
+                  value={content.teacherShowcase.trialBadge}
+                  onChange={(e) =>
+                    setContent({
+                      ...content,
+                      teacherShowcase: { ...content.teacherShowcase, trialBadge: e.target.value },
+                    })
+                  }
+                  className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-amber-800 focus:outline-none focus:border-[#0d6efd]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  শিরোনামের প্রথম অংশ
+                </label>
+                <input
+                  type="text"
+                  value={content.teacherShowcase.headingPrefix}
+                  onChange={(e) =>
+                    setContent({
+                      ...content,
+                      teacherShowcase: { ...content.teacherShowcase, headingPrefix: e.target.value },
+                    })
+                  }
+                  className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  শিরোনামের হাইলাইট অংশ
+                </label>
+                <input
+                  type="text"
+                  value={content.teacherShowcase.headingHighlight}
+                  onChange={(e) =>
+                    setContent({
+                      ...content,
+                      teacherShowcase: {
+                        ...content.teacherShowcase,
+                        headingHighlight: e.target.value,
+                      },
+                    })
+                  }
+                  className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-[#C8102E] focus:outline-none focus:border-[#0d6efd]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                টিচার পোর্টাল বিবরণ
+              </label>
+              <textarea
+                rows={2}
+                value={content.teacherShowcase.description}
+                onChange={(e) =>
+                  setContent({
+                    ...content,
+                    teacherShowcase: { ...content.teacherShowcase, description: e.target.value },
+                  })
+                }
+                className="w-full text-xs bg-white border border-slate-300 rounded-xl p-3 text-slate-800 focus:outline-none focus:border-[#0d6efd]"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  ৩ ধাপ উইজার্ড শিরোনাম
+                </label>
+                <input
+                  type="text"
+                  value={content.teacherShowcase.stepsHeading}
+                  onChange={(e) =>
+                    setContent({
+                      ...content,
+                      teacherShowcase: { ...content.teacherShowcase, stepsHeading: e.target.value },
+                    })
+                  }
+                  className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-slate-800 focus:outline-none focus:border-[#0d6efd]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  সাবস্ক্রিপশন প্ল্যান শিরোনাম
+                </label>
+                <input
+                  type="text"
+                  value={content.teacherShowcase.plansHeading}
+                  onChange={(e) =>
+                    setContent({
+                      ...content,
+                      teacherShowcase: { ...content.teacherShowcase, plansHeading: e.target.value },
+                    })
+                  }
+                  className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-slate-800 focus:outline-none focus:border-[#0d6efd]"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Why Choose Us Editor */}
+          <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-4">
+            <div className="flex items-center gap-2">
+              <FaLightbulb className="w-4 h-4 text-amber-500" />
+              <div>
+                <h3 className="text-sm font-black text-[#0A1E3C]">
+                  কেন শিক্ষানোভা (Why Choose Us কার্ডসমূহ)
+                </h3>
+                <p className="text-xs text-slate-500">
+                  হোমপেজের বিশেষত্ব কার্ডগুলো সরাসরি এডিট বা নতুন কার্ড যুক্ত করুন।
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              {content.whyUs.map((item, idx) => (
+                <div
+                  key={item.id || idx}
+                  className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-black text-slate-500">
+                      বৈশিষ্ট্য #{idx + 1}
+                    </span>
+                    {content.whyUs.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteWhyUs(item.id)}
+                        className="text-rose-500 hover:bg-rose-50 p-1.5 rounded-lg transition cursor-pointer"
+                        title="মুছে ফেলুন"
+                      >
+                        <FaTrashCan className="w-3 h-3" />
+                      </button>
+                    )}
+                  </div>
+                  <input
+                    type="text"
+                    value={item.title}
+                    onChange={(e) => {
+                      const copy = [...content.whyUs];
+                      copy[idx] = { ...copy[idx], title: e.target.value };
+                      setContent({ ...content, whyUs: copy });
+                    }}
+                    className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:border-[#0d6efd]"
+                  />
+                  <textarea
+                    rows={2}
+                    value={item.description}
+                    onChange={(e) => {
+                      const copy = [...content.whyUs];
+                      copy[idx] = { ...copy[idx], description: e.target.value };
+                      setContent({ ...content, whyUs: copy });
+                    }}
+                    className="w-full text-xs bg-white border border-slate-300 rounded-xl p-2.5 text-slate-700 focus:outline-none focus:border-[#0d6efd]"
+                  />
+                </div>
+              ))}
+            </div>
+
+            <form
+              onSubmit={handleAddWhyUs}
+              className="p-4 rounded-2xl bg-blue-50/40 border border-blue-200/70 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end"
+            >
+              <div className="sm:col-span-4">
+                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  নতুন বৈশিষ্ট্য শিরোনাম
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={newWhyTitle}
+                  onChange={(e) => setNewWhyTitle(e.target.value)}
+                  placeholder="যেমন: লাইভ মনিটরিং ও রিপোর্ট"
+                  className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3 py-2"
+                />
+              </div>
+              <div className="sm:col-span-6">
+                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  বিবরণ
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={newWhyDesc}
+                  onChange={(e) => setNewWhyDesc(e.target.value)}
+                  placeholder="সংক্ষিপ্ত বিবরণ লিখুন..."
+                  className="w-full text-xs bg-white border border-slate-300 rounded-xl px-3 py-2"
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <button
+                  type="submit"
+                  className="w-full inline-flex items-center justify-center gap-1.5 bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer"
+                >
+                  <FaPlus className="w-3 h-3" />
+                  <span>যোগ</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* SubTab 4: Contact, Footer & Branch Info */}
       {activeSubTab === 'contact' && (
         <div className="space-y-4 max-w-3xl">
+          <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs text-slate-600">
+            এখানকার হেল্পলাইন, হোয়াটসঅ্যাপ, ঠিকানা, সময়সূচী ও ট্রেড লাইসেন্স পরিবর্তন করলে ওয়েবসাইটের **Footer** ও **যোগাযোগ পেজ (/contact-us)**—সব জায়গায় সাথে সাথে আপডেট হবে।
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1">
-                প্রধান হেল্পলাইন নম্বর
+                প্রধান হেল্পলাইন ও পেমেন্ট নম্বর
               </label>
               <input
                 type="text"
@@ -441,7 +921,7 @@ export default function AdminLandingManager() {
                     contact: { ...content.contact, helpline: e.target.value },
                   })
                 }
-                className="w-full text-xs font-mono font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white"
+                className="w-full text-xs font-mono font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
               />
             </div>
 
@@ -458,7 +938,7 @@ export default function AdminLandingManager() {
                     contact: { ...content.contact, whatsapp: e.target.value },
                   })
                 }
-                className="w-full text-xs font-mono font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white"
+                className="w-full text-xs font-mono font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
               />
             </div>
           </div>
@@ -477,7 +957,7 @@ export default function AdminLandingManager() {
                     contact: { ...content.contact, email: e.target.value },
                   })
                 }
-                className="w-full text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white"
+                className="w-full text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
               />
             </div>
 
@@ -494,31 +974,84 @@ export default function AdminLandingManager() {
                     contact: { ...content.contact, hours: e.target.value },
                   })
                 }
-                className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white"
+                className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                শাখার পূর্ণাঙ্গ ঠিকানা
+              </label>
+              <input
+                type="text"
+                value={content.contact.address}
+                onChange={(e) =>
+                  setContent({
+                    ...content,
+                    contact: { ...content.contact, address: e.target.value },
+                  })
+                }
+                className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                ট্রেড লাইসেন্স (Footer ব্যাজ)
+              </label>
+              <input
+                type="text"
+                value={content.contact.tradeLicense || 'Trade License : 06891'}
+                onChange={(e) =>
+                  setContent({
+                    ...content,
+                    contact: { ...content.contact, tradeLicense: e.target.value },
+                  })
+                }
+                className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
               />
             </div>
           </div>
 
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">
-              শাখার পূর্ণাঙ্গ ঠিকানা
+              Google Maps লোকেশন লিংক
             </label>
             <input
-              type="text"
-              value={content.contact.address}
+              type="url"
+              value={content.contact.mapUrl || ''}
               onChange={(e) =>
                 setContent({
                   ...content,
-                  contact: { ...content.contact, address: e.target.value },
+                  contact: { ...content.contact, mapUrl: e.target.value },
                 })
               }
-              className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white"
+              className="w-full text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1">
+              ফুটার একাডেমি সংক্ষিপ্ত বিবরণ (Footer Bio)
+            </label>
+            <textarea
+              rows={2}
+              value={content.contact.academyBio || ''}
+              onChange={(e) =>
+                setContent({
+                  ...content,
+                  contact: { ...content.contact, academyBio: e.target.value },
+                })
+              }
+              className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl p-3 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
             />
           </div>
         </div>
       )}
 
-      {/* SubTab 4: Interactive FAQs */}
+      {/* SubTab 5: Interactive FAQs */}
       {activeSubTab === 'faqs' && (
         <div className="space-y-6">
           {/* Add new FAQ Form */}
@@ -527,7 +1060,7 @@ export default function AdminLandingManager() {
             className="p-5 bg-gradient-to-r from-slate-50 to-blue-50/30 rounded-2xl border border-slate-200 space-y-3"
           >
             <h4 className="text-xs font-black uppercase text-slate-700 tracking-wider flex items-center gap-1.5">
-              <FaPlus className="w-3 h-3 text-brand-600" /> নতুন সাধারণ প্রশ্ন ও উত্তর যোগ করুন
+              <FaPlus className="w-3 h-3 text-[#0d6efd]" /> নতুন সাধারণ প্রশ্ন ও উত্তর যোগ করুন
             </h4>
 
             <div>
@@ -537,7 +1070,7 @@ export default function AdminLandingManager() {
                 placeholder="প্রশ্ন (যেমন: মডেল টেস্টের ফলাফল কীভাবে দেখতে পাব?)"
                 value={newQuestion}
                 onChange={(e) => setNewQuestion(e.target.value)}
-                className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-brand-500"
+                className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd]"
               />
             </div>
 
@@ -548,58 +1081,87 @@ export default function AdminLandingManager() {
                 placeholder="উত্তর লিখুন..."
                 value={newAnswer}
                 onChange={(e) => setNewAnswer(e.target.value)}
-                className="w-full text-xs bg-white border border-slate-300 rounded-xl p-3 text-slate-800 focus:outline-none focus:border-brand-500"
+                className="w-full text-xs bg-white border border-slate-300 rounded-xl p-3 text-slate-800 focus:outline-none focus:border-[#0d6efd]"
               />
             </div>
 
             <button
               type="submit"
-              className="inline-flex items-center gap-2 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-brand transition"
+              className="inline-flex items-center gap-2 bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xs transition cursor-pointer"
             >
               <FaPlus className="w-3 h-3" />
               <span>প্রশ্ন যোগ করুন</span>
             </button>
           </form>
 
-          {/* Current FAQ List */}
+          {/* Current FAQ List (Editable Inline) */}
           <div className="space-y-3">
             <h4 className="text-xs font-bold text-slate-500">
               বর্তমান প্রশ্নাবলী ({content.faqs?.length || 0})
             </h4>
 
-            {content.faqs.map((faq, index) => (
-              <div
-                key={faq.id || index}
-                className="bg-slate-50/70 p-4 rounded-2xl border border-slate-200/90 flex items-start justify-between gap-4"
-              >
-                <div className="space-y-1.5 flex-1">
-                  <div className="flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-full bg-brand-100 text-brand-700 text-[10px] font-black flex items-center justify-center shrink-0">
-                      {index + 1}
-                    </span>
-                    <h5 className="text-xs sm:text-sm font-black text-slate-800">
-                      {faq.question}
-                    </h5>
-                  </div>
-                  <p className="text-xs text-slate-600 pl-7 leading-relaxed">
-                    {faq.answer}
-                  </p>
-                </div>
+            {content.faqs.map((faq, index) => {
+              const isTeacherFaq =
+                faq.id?.startsWith('faq-t') ||
+                /শিক্ষক|omr|ট্রায়াল|প্রতিষ্ঠান|ওয়াটারমার্ক/i.test(faq.question);
 
-                <button
-                  type="button"
-                  onClick={() => handleDeleteFaq(faq.id)}
-                  className="p-2 text-rose-500 hover:bg-rose-50 rounded-xl transition shrink-0"
-                  title="মুছে ফেলুন"
+              return (
+                <div
+                  key={faq.id || index}
+                  className="bg-slate-50/70 p-4 rounded-2xl border border-slate-200/90 flex items-start justify-between gap-4"
                 >
-                  <FaTrashCan className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            ))}
+                  <div className="space-y-2 flex-1">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="w-5 h-5 rounded-full bg-blue-100 text-[#0d6efd] text-[10px] font-black flex items-center justify-center shrink-0">
+                        {index + 1}
+                      </span>
+                      <span
+                        className={`text-[10px] font-black px-2 py-0.5 rounded-full ${
+                          isTeacherFaq
+                            ? 'bg-amber-100 text-amber-800'
+                            : 'bg-blue-50 text-blue-700'
+                        }`}
+                      >
+                        {isTeacherFaq ? 'টিচার ও OMR' : 'শিক্ষার্থী ও কোচিং'}
+                      </span>
+                    </div>
+
+                    <input
+                      type="text"
+                      value={faq.question}
+                      onChange={(e) => {
+                        const copy = [...content.faqs];
+                        copy[index] = { ...copy[index], question: e.target.value };
+                        setContent({ ...content, faqs: copy });
+                      }}
+                      className="w-full text-xs sm:text-sm font-black bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:border-[#0d6efd]"
+                    />
+                    <textarea
+                      rows={2}
+                      value={faq.answer}
+                      onChange={(e) => {
+                        const copy = [...content.faqs];
+                        copy[index] = { ...copy[index], answer: e.target.value };
+                        setContent({ ...content, faqs: copy });
+                      }}
+                      className="w-full text-xs bg-white border border-slate-200 rounded-xl p-2.5 text-slate-600 leading-relaxed focus:outline-none focus:border-[#0d6efd]"
+                    />
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteFaq(faq.id)}
+                    className="p-2 text-rose-500 hover:bg-rose-50 rounded-xl transition shrink-0 cursor-pointer"
+                    title="মুছে ফেলুন"
+                  >
+                    <FaTrashCan className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              );
+            })}
           </div>
         </div>
       )}
     </div>
   );
 }
-

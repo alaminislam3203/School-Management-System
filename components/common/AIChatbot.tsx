@@ -60,6 +60,20 @@ const DEFAULT_SUGGESTIONS = [
   "শিক্ষক পোর্টাল ও OMR টুলস",
 ];
 
+const THINKING_PHRASES: Record<
+  "bn" | "en",
+  { immediate: string; delays: string[] }
+> = {
+  bn: {
+    immediate: "একটু অপেক্ষা করো, বলছি...",
+    delays: ["উম... উম...", "হুম... একটু দেখছি..."],
+  },
+  en: {
+    immediate: "One moment, let me tell you...",
+    delays: ["Umm... hmm...", "Hmm... just checking..."],
+  },
+};
+
 function splitSpeechChunks(text: string, maxLen = 140): string[] {
   const parts = String(text || "")
     .split(/(?<=[।!?.\n])\s*/)
@@ -124,11 +138,11 @@ function pcm16Base64ToPlayableUrl(
   base64Data: string,
   mimeType = "audio/L16;rate=24000"
 ): { url: string; revoke: boolean } {
-  if (/mp3|mpeg|wav|ogg|webm|aac|mp4/i.test(mimeType) && !/L16|pcm/i.test(mimeType)) {
-    return { url: `data:${mimeType};base64,${base64Data}`, revoke: false };
-  }
-  const { buffer } = pcm16Base64ToArrayBuffer(base64Data, mimeType);
-  const blob = new Blob([buffer], { type: "audio/wav" });
+  const { buffer, isWav } = pcm16Base64ToArrayBuffer(base64Data, mimeType);
+  const cleanMime = isWav
+    ? "audio/wav"
+    : mimeType.split(";")[0].trim() || "audio/mpeg";
+  const blob = new Blob([buffer], { type: cleanMime });
   return { url: URL.createObjectURL(blob), revoke: true };
 }
 
@@ -293,6 +307,18 @@ export default function AIChatbot() {
   const speechTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const silenceDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const speechKeepAliveRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const thinkingTurnIdRef = useRef(0);
+  const thinkingDelayTimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const thinkingActivePlayRef = useRef<{
+    stop: () => void;
+    finished: Promise<void>;
+  } | null>(null);
+  const thinkingClipCacheRef = useRef<
+    Map<string, { audioBase64: string; mimeType?: string }>
+  >(new Map());
+  const thinkingClipPendingRef = useRef<
+    Map<string, Promise<{ audioBase64: string; mimeType?: string } | null>>
+  >(new Map());
 
   useEffect(() => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
@@ -656,7 +682,22 @@ export default function AIChatbot() {
     return () => clearInterval(timer);
   }, [inCall]);
 
+  const stopThinkingPlayback = useCallback(() => {
+    thinkingTurnIdRef.current += 1;
+    for (const t of thinkingDelayTimersRef.current) {
+      clearTimeout(t);
+    }
+    thinkingDelayTimersRef.current = [];
+    if (thinkingActivePlayRef.current) {
+      try {
+        thinkingActivePlayRef.current.stop();
+      } catch {}
+      thinkingActivePlayRef.current = null;
+    }
+  }, []);
+
   const stopAiAudioPlayback = useCallback(() => {
+    stopThinkingPlayback();
     if (speechTimerRef.current) {
       clearTimeout(speechTimerRef.current);
       speechTimerRef.current = null;
@@ -684,7 +725,219 @@ export default function AIChatbot() {
     }
     activePlaySourcesRef.current = [];
     nextPlayTimeRef.current = 0;
-  }, []);
+  }, [stopThinkingPlayback]);
+
+  const fetchCachedThinkingClip = useCallback(
+    async (
+      text: string,
+      lang: "bn" | "en",
+      gender: "female" | "male"
+    ): Promise<{ audioBase64: string; mimeType?: string } | null> => {
+      const key = `${lang}:${gender}:${text}`;
+      const hit = thinkingClipCacheRef.current.get(key);
+      if (hit) return hit;
+
+      const existing = thinkingClipPendingRef.current.get(key);
+      if (existing) return existing;
+
+      const reqPromise = (async () => {
+        try {
+          const res = await fetch("/api/chat/voice", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "tts",
+              text,
+              language: lang,
+              voiceGender: gender,
+            }),
+          });
+          const data = (await res.json()) as {
+            success?: boolean;
+            audioBase64?: string;
+            mimeType?: string;
+          };
+          if (data.success && data.audioBase64) {
+            const clip = {
+              audioBase64: data.audioBase64,
+              mimeType: data.mimeType,
+            };
+            thinkingClipCacheRef.current.set(key, clip);
+            return clip;
+          }
+        } catch {
+          // Ignore transient filler cache error
+        } finally {
+          thinkingClipPendingRef.current.delete(key);
+        }
+        return null;
+      })();
+
+      thinkingClipPendingRef.current.set(key, reqPromise);
+      return reqPromise;
+    },
+    []
+  );
+
+  const prefetchThinkingClips = useCallback(
+    (lang: "bn" | "en", gender: "female" | "male") => {
+      const phrases = THINKING_PHRASES[lang];
+      void Promise.allSettled(
+        [phrases.immediate, ...phrases.delays].map((txt) =>
+          fetchCachedThinkingClip(txt, lang, gender)
+        )
+      );
+    },
+    [fetchCachedThinkingClip]
+  );
+
+  const playThinkingClipForTurn = useCallback(
+    async (
+      text: string,
+      lang: "bn" | "en",
+      gender: "female" | "male",
+      turnId: number
+    ) => {
+      const clip = await fetchCachedThinkingClip(text, lang, gender);
+      if (
+        !clip ||
+        !callActiveRef.current ||
+        callMutedRef.current ||
+        thinkingTurnIdRef.current !== turnId ||
+        callStageRef.current !== "thinking"
+      ) {
+        return;
+      }
+
+      if (thinkingActivePlayRef.current) {
+        try {
+          thinkingActivePlayRef.current.stop();
+        } catch {}
+        thinkingActivePlayRef.current = null;
+      }
+
+      // 1. Try pre-unlocked AudioContext when running cleanly
+      try {
+        const AudioCtxCtor =
+          window.AudioContext ||
+          (window as unknown as { webkitAudioContext: typeof AudioContext })
+            .webkitAudioContext;
+        if (AudioCtxCtor) {
+          if (
+            !voicePlaybackCtxRef.current ||
+            voicePlaybackCtxRef.current.state === "closed"
+          ) {
+            voicePlaybackCtxRef.current = new AudioCtxCtor();
+          }
+          const ctx = voicePlaybackCtxRef.current;
+          if (ctx.state === "suspended") {
+            await Promise.race([
+              ctx.resume(),
+              new Promise<void>((r) => setTimeout(r, 350)),
+            ]);
+          }
+          if ((ctx.state as string) === "running") {
+            const { buffer } = pcm16Base64ToArrayBuffer(
+              clip.audioBase64,
+              clip.mimeType
+            );
+            const decoded = await ctx.decodeAudioData(buffer.slice(0));
+            if (
+              !callActiveRef.current ||
+              thinkingTurnIdRef.current !== turnId ||
+              callStageRef.current !== "thinking"
+            ) {
+              return;
+            }
+            const src = ctx.createBufferSource();
+            src.buffer = decoded;
+            src.connect(ctx.destination);
+
+            let done = false;
+            let resolveFinished!: () => void;
+            const finished = new Promise<void>((res) => {
+              resolveFinished = res;
+            });
+            let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
+            const cleanup = () => {
+              if (done) return;
+              done = true;
+              if (fallbackTimer) clearTimeout(fallbackTimer);
+              if (thinkingActivePlayRef.current?.finished === finished) {
+                thinkingActivePlayRef.current = null;
+              }
+              resolveFinished();
+            };
+
+            thinkingActivePlayRef.current = {
+              finished,
+              stop: () => {
+                try {
+                  src.onended = null;
+                  src.stop();
+                } catch {}
+                cleanup();
+              },
+            };
+            src.onended = cleanup;
+            fallbackTimer = setTimeout(
+              cleanup,
+              Math.ceil(decoded.duration * 1000) + 500
+            );
+            src.start(0);
+            return;
+          }
+        }
+      } catch {
+        // Fall through to HTMLAudioElement
+      }
+
+      // 2. HTMLAudioElement fallback (reliable on desktop media pipeline)
+      try {
+        const { url, revoke } = pcm16Base64ToPlayableUrl(
+          clip.audioBase64,
+          clip.mimeType
+        );
+        const audio = new Audio(url);
+        audio.volume = 0.96;
+
+        let done = false;
+        let resolveFinished!: () => void;
+        const finished = new Promise<void>((res) => {
+          resolveFinished = res;
+        });
+        let safetyTimer: ReturnType<typeof setTimeout> | null = null;
+        const cleanup = () => {
+          if (done) return;
+          done = true;
+          if (safetyTimer) clearTimeout(safetyTimer);
+          audio.onended = null;
+          audio.onerror = null;
+          try {
+            audio.pause();
+            audio.src = "";
+          } catch {}
+          if (revoke) URL.revokeObjectURL(url);
+          if (thinkingActivePlayRef.current?.finished === finished) {
+            thinkingActivePlayRef.current = null;
+          }
+          resolveFinished();
+        };
+
+        thinkingActivePlayRef.current = {
+          finished,
+          stop: cleanup,
+        };
+        audio.onended = cleanup;
+        audio.onerror = cleanup;
+        safetyTimer = setTimeout(cleanup, 4500);
+        await audio.play();
+      } catch {
+        // Ignore if playback failed
+      }
+    },
+    [fetchCachedThinkingClip]
+  );
 
   const stopListeningInputs = useCallback(() => {
     if (silenceDebounceRef.current) {
@@ -809,6 +1062,7 @@ export default function AIChatbot() {
     }
 
     setCallError("");
+    callStageRef.current = "listening";
     setCallStage("listening");
 
     try {
@@ -931,6 +1185,7 @@ export default function AIChatbot() {
       if (callActiveRef.current && !callMutedRef.current) {
         setTimeout(() => startSpeechRecognitionLoop(), 140);
       } else if (callActiveRef.current) {
+        callStageRef.current = "muted";
         setCallStage("muted");
       }
     };
@@ -939,7 +1194,7 @@ export default function AIChatbot() {
       audioBase64: string,
       mimeType?: string
     ): Promise<boolean> => {
-      // 1. Prefer pre-unlocked AudioContext (bypasses Chrome/Safari async autoplay block)
+      // 1. Prefer pre-unlocked AudioContext when running cleanly
       try {
         const AudioCtxCtor =
           window.AudioContext ||
@@ -953,15 +1208,34 @@ export default function AIChatbot() {
             voicePlaybackCtxRef.current = new AudioCtxCtor();
           }
           const ctx = voicePlaybackCtxRef.current;
-          if (ctx.state === "suspended") await ctx.resume();
+          if (ctx.state === "suspended") {
+            await Promise.race([
+              ctx.resume(),
+              new Promise<void>((r) => setTimeout(r, 450)),
+            ]);
+          }
+          if ((ctx.state as string) !== "running") {
+            throw new Error("AudioContext not running");
+          }
           const { buffer } = pcm16Base64ToArrayBuffer(audioBase64, mimeType);
           const decoded = await ctx.decodeAudioData(buffer.slice(0));
+          if (!decoded || decoded.duration < 0.03) {
+            throw new Error("Empty decoded buffer");
+          }
           if (!callActiveRef.current) return true;
           const src = ctx.createBufferSource();
           src.buffer = decoded;
           src.connect(ctx.destination);
           activePlaySourcesRef.current.push(src);
-          src.onended = () => {
+
+          let ended = false;
+          const finishSource = () => {
+            if (ended) return;
+            ended = true;
+            if (speechTimerRef.current) {
+              clearTimeout(speechTimerRef.current);
+              speechTimerRef.current = null;
+            }
             activePlaySourcesRef.current = activePlaySourcesRef.current.filter(
               (s) => s !== src
             );
@@ -969,6 +1243,12 @@ export default function AIChatbot() {
               resumeListening();
             }
           };
+
+          src.onended = finishSource;
+          speechTimerRef.current = setTimeout(
+            finishSource,
+            Math.ceil(decoded.duration * 1000) + 1400
+          );
           src.start(0);
           return true;
         }
@@ -976,24 +1256,67 @@ export default function AIChatbot() {
         // Fall through to HTMLAudioElement fallback
       }
 
-      // 2. HTMLAudioElement fallback
+      // 2. HTMLAudioElement fallback (Desktop Chrome/Edge/Firefox reliable media path)
+      let url = "";
+      let revoke = false;
+      let audio: HTMLAudioElement | null = null;
       try {
-        const { url, revoke } = pcm16Base64ToPlayableUrl(audioBase64, mimeType);
-        const audio = new Audio(url);
+        const resUrl = pcm16Base64ToPlayableUrl(audioBase64, mimeType);
+        url = resUrl.url;
+        revoke = resUrl.revoke;
+        audio = new Audio(url);
+        audio.volume = 1;
+        audio.preload = "auto";
         ttsAudioRef.current = audio;
-        audio.onended = () => {
-          if (revoke) URL.revokeObjectURL(url);
-          ttsAudioRef.current = null;
+
+        let settled = false;
+        const finishAudio = () => {
+          if (settled) return;
+          settled = true;
+          if (speechTimerRef.current) {
+            clearTimeout(speechTimerRef.current);
+            speechTimerRef.current = null;
+          }
+          if (audio) {
+            audio.onended = null;
+            audio.onerror = null;
+            audio.onloadedmetadata = null;
+          }
+          if (revoke && url) URL.revokeObjectURL(url);
+          if (ttsAudioRef.current === audio) {
+            ttsAudioRef.current = null;
+          }
           resumeListening();
         };
-        audio.onerror = () => {
-          if (revoke) URL.revokeObjectURL(url);
-          ttsAudioRef.current = null;
-          resumeListening();
+
+        audio.onended = finishAudio;
+        audio.onerror = finishAudio;
+        audio.onloadedmetadata = () => {
+          if (!settled && audio && Number.isFinite(audio.duration) && audio.duration > 0) {
+            if (speechTimerRef.current) clearTimeout(speechTimerRef.current);
+            speechTimerRef.current = setTimeout(
+              finishAudio,
+              Math.ceil(audio.duration * 1000) + 1800
+            );
+          }
         };
+        speechTimerRef.current = setTimeout(finishAudio, 35000);
         await audio.play();
         return true;
       } catch {
+        if (speechTimerRef.current) {
+          clearTimeout(speechTimerRef.current);
+          speechTimerRef.current = null;
+        }
+        if (audio) {
+          audio.onended = null;
+          audio.onerror = null;
+          audio.onloadedmetadata = null;
+          if (ttsAudioRef.current === audio) {
+            ttsAudioRef.current = null;
+          }
+        }
+        if (revoke && url) URL.revokeObjectURL(url);
         return false;
       }
     };
@@ -1044,6 +1367,7 @@ export default function AIChatbot() {
         return;
       }
       setCallAiCaption(clean);
+      callStageRef.current = "speaking";
       setCallStage("speaking");
 
       const hasBn = /[\u0980-\u09FF]/.test(clean);
@@ -1055,10 +1379,10 @@ export default function AIChatbot() {
           return;
         }
 
+        const liveVoices = window.speechSynthesis.getVoices() || [];
+        if (liveVoices.length > 0) voicesRef.current = liveVoices;
         const voices =
-          voicesRef.current.length > 0
-            ? voicesRef.current
-            : window.speechSynthesis.getVoices() || [];
+          liveVoices.length > 0 ? liveVoices : voicesRef.current;
 
         const bnVoice =
           voices.find((v) => /bn-BD|bn_BD/i.test(v.lang)) ||
@@ -1067,15 +1391,10 @@ export default function AIChatbot() {
           voices.find((v) => /^en-(US|GB)/i.test(v.lang)) ||
           voices.find((v) => /^en/i.test(v.lang));
 
-        if (hasBn && !bnVoice) {
-          resumeListening();
-          return;
-        }
-
         const startBrowserSpeak = () => {
           if (!callActiveRef.current) return;
           try {
-            const chunks = splitSpeechChunks(clean);
+            const chunks = splitSpeechChunks(clean, 120);
             let chunkIdx = 0;
             let startedAny = false;
             let settled = false;
@@ -1097,7 +1416,7 @@ export default function AIChatbot() {
               const chosen = hasBn ? bnVoice : enVoice;
               if (chosen) utter.voice = chosen;
               utter.lang = chosen?.lang || (hasBn ? "bn-BD" : "en-US");
-              utter.rate = 1.05;
+              utter.rate = 1.04;
 
               utter.onstart = () => {
                 startedAny = true;
@@ -1115,12 +1434,15 @@ export default function AIChatbot() {
               window.speechSynthesis.resume();
             };
 
-            // Watchdog: avoid hanging forever if browser speechSynthesis silently stalls
+            // Remote voices like Desktop Chrome Google বাংলা need up to ~2.5s to fire onstart
+            const chosenVoice = hasBn ? bnVoice : enVoice;
+            const watchdogMs =
+              chosenVoice && chosenVoice.localService ? 1400 : 2600;
             speechTimerRef.current = setTimeout(() => {
               if (!startedAny && !settled && callActiveRef.current) {
                 finishOnce();
               }
-            }, 1200);
+            }, watchdogMs);
 
             speechKeepAliveRef.current = setInterval(() => {
               try {
@@ -1128,7 +1450,7 @@ export default function AIChatbot() {
                   window.speechSynthesis.resume();
                 }
               } catch {}
-            }, 7000);
+            }, 6000);
 
             speakNextChunk();
           } catch {
@@ -1136,13 +1458,13 @@ export default function AIChatbot() {
           }
         };
 
-        // Chrome requires short delay after cancel() before speak()
+        // Desktop Chrome drops speak() if called <120ms after cancel()
         if (
           window.speechSynthesis.speaking ||
           window.speechSynthesis.pending
         ) {
           window.speechSynthesis.cancel();
-          speechTimerRef.current = setTimeout(startBrowserSpeak, 45);
+          speechTimerRef.current = setTimeout(startBrowserSpeak, 130);
         } else {
           startBrowserSpeak();
         }
@@ -1155,22 +1477,19 @@ export default function AIChatbot() {
             preloadedTts.audioBase64,
             preloadedTts.mimeType
           );
-          if (!ok) triggerBrowserBackup();
+          if (!ok) {
+            const rescued = await playServerTtsAudio(clean, hasBn ? "bn" : "en");
+            if (!rescued) triggerBrowserBackup();
+          }
         })();
         return;
       }
 
-      // If caller didn't bundle TTS (e.g., initial greeting), fetch server human voice first
-      if (preloadedTts === undefined) {
-        void (async () => {
-          const ok = await playServerTtsAudio(clean, hasBn ? "bn" : "en");
-          if (!ok) triggerBrowserBackup();
-        })();
-        return;
-      }
-
-      // Tier 3 (Backup): preloadedTts === null -> server TTS unavailable, use Browser speechSynthesis
-      triggerBrowserBackup();
+      // Rescue / direct server TTS first so desktop without Bengali OS voice still gets neural audio
+      void (async () => {
+        const ok = await playServerTtsAudio(clean, hasBn ? "bn" : "en");
+        if (!ok) triggerBrowserBackup();
+      })();
     };
   }, [startSpeechRecognitionLoop, stopAiAudioPlayback]);
 
@@ -1178,8 +1497,71 @@ export default function AIChatbot() {
     processVoiceTurnRef.current = async (spokenText: string) => {
       if (!callActiveRef.current || !spokenText.trim() || !sessionId) return;
       stopAiAudioPlayback();
+      const myTurnId = ++thinkingTurnIdRef.current;
+      const activeLang = callLangRef.current;
+      const activeGender = callVoiceGenderRef.current;
+      callStageRef.current = "thinking";
       setCallStage("thinking");
       setCallUserCaption(spokenText.trim());
+
+      const phrases = THINKING_PHRASES[activeLang];
+      void playThinkingClipForTurn(
+        phrases.immediate,
+        activeLang,
+        activeGender,
+        myTurnId
+      );
+
+      const delayTimer1 = setTimeout(() => {
+        if (
+          thinkingTurnIdRef.current === myTurnId &&
+          callActiveRef.current &&
+          callStageRef.current === "thinking" &&
+          !thinkingActivePlayRef.current
+        ) {
+          void playThinkingClipForTurn(
+            phrases.delays[0],
+            activeLang,
+            activeGender,
+            myTurnId
+          );
+        }
+      }, 2350);
+
+      const delayTimer2 = setTimeout(() => {
+        if (
+          thinkingTurnIdRef.current === myTurnId &&
+          callActiveRef.current &&
+          callStageRef.current === "thinking" &&
+          !thinkingActivePlayRef.current
+        ) {
+          void playThinkingClipForTurn(
+            phrases.delays[1],
+            activeLang,
+            activeGender,
+            myTurnId
+          );
+        }
+      }, 4800);
+
+      thinkingDelayTimersRef.current = [delayTimer1, delayTimer2];
+
+      const waitAndClearThinkingAudio = async () => {
+        for (const t of thinkingDelayTimersRef.current) clearTimeout(t);
+        thinkingDelayTimersRef.current = [];
+        if (thinkingActivePlayRef.current) {
+          await Promise.race([
+            thinkingActivePlayRef.current.finished,
+            new Promise<void>((r) => setTimeout(r, 1250)),
+          ]);
+          if (thinkingActivePlayRef.current) {
+            try {
+              thinkingActivePlayRef.current.stop();
+            } catch {}
+            thinkingActivePlayRef.current = null;
+          }
+        }
+      };
 
       try {
         const res = await fetch("/api/chat", {
@@ -1191,7 +1573,7 @@ export default function AIChatbot() {
             pageUrl: pathname,
             voiceMode: true,
             includeTts: true,
-            voiceGender: callVoiceGenderRef.current,
+            voiceGender: activeGender,
             visitorName: authSession?.user?.name || undefined,
             visitorEmail: authSession?.user?.email || undefined,
             visitorImage: authSession?.user?.image || undefined,
@@ -1205,7 +1587,10 @@ export default function AIChatbot() {
           error?: string;
         };
 
-        if (!callActiveRef.current) return;
+        await waitAndClearThinkingAudio();
+        if (!callActiveRef.current || thinkingTurnIdRef.current !== myTurnId) {
+          return;
+        }
 
         if (!res.ok || !data.replyMessage) {
           speakAndContinueRef.current(
@@ -1230,7 +1615,8 @@ export default function AIChatbot() {
           data.ttsAudio || null
         );
       } catch {
-        if (callActiveRef.current) {
+        await waitAndClearThinkingAudio();
+        if (callActiveRef.current && thinkingTurnIdRef.current === myTurnId) {
           speakAndContinueRef.current("নেটওয়ার্ক সমস্যা হয়েছে, অনুগ্রহ করে আবার বলুন।");
         }
       }
@@ -1240,6 +1626,7 @@ export default function AIChatbot() {
     authSession?.user?.image,
     authSession?.user?.name,
     pathname,
+    playThinkingClipForTurn,
     sessionId,
     stopAiAudioPlayback,
   ]);
@@ -1345,9 +1732,6 @@ export default function AIChatbot() {
       }
       if ("speechSynthesis" in window) {
         voicesRef.current = window.speechSynthesis.getVoices() || [];
-        const silent = new SpeechSynthesisUtterance(" ");
-        silent.volume = 0;
-        window.speechSynthesis.speak(silent);
       }
     } catch {}
 
@@ -1359,6 +1743,7 @@ export default function AIChatbot() {
     setCallUserCaption("");
     setCallAiCaption("");
     setCallError("");
+    void prefetchThinkingClips(callLangRef.current, callVoiceGenderRef.current);
 
     // Request Mic upfront so both engines work cleanly
     const { stream: micStream, errorMsg } = await requestMicAccess();
@@ -1593,6 +1978,7 @@ export default function AIChatbot() {
   }, [
     inCall,
     pathname,
+    prefetchThinkingClips,
     requestMicAccess,
     soundEnabled,
     startVoiceLoopEngine,
@@ -1727,6 +2113,7 @@ export default function AIChatbot() {
     const nextLang = callLang === "bn" ? "en" : "bn";
     setCallLang(nextLang);
     callLangRef.current = nextLang;
+    void prefetchThinkingClips(nextLang, callVoiceGenderRef.current);
     if (callEngine === "voice-loop" && !callMutedRef.current) {
       stopAiAudioPlayback();
       startSpeechRecognitionLoop();
@@ -1737,6 +2124,7 @@ export default function AIChatbot() {
     const nextGender = callVoiceGender === "female" ? "male" : "female";
     setCallVoiceGender(nextGender);
     callVoiceGenderRef.current = nextGender;
+    void prefetchThinkingClips(callLangRef.current, nextGender);
   };
 
   useEffect(() => {

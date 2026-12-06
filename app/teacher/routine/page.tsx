@@ -341,6 +341,12 @@ function buildPrintableHtml(routine: TeacherRoutine, siteOrigin: string): string
       </div>`
       : "";
 
+  const baseOrigin = siteOrigin ? siteOrigin.replace(/\/$/, "") : "";
+  const adorFontUrl = (fileName: string) =>
+    `${baseOrigin}/api/appearance/font-file?root=app_fonts&file=${encodeURIComponent(
+      `Li Ador Noirrit/${fileName}`
+    )}`;
+
   return `<!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -350,10 +356,40 @@ function buildPrintableHtml(routine: TeacherRoutine, siteOrigin: string): string
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    @font-face {
+      font-family: 'Li Ador Noirrit';
+      src: url('${adorFontUrl("Li Ador Noirrit Light.ttf")}') format('truetype');
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Li Ador Noirrit';
+      src: url('${adorFontUrl("Li Ador Noirrit Regular.ttf")}') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Li Ador Noirrit';
+      src: url('${adorFontUrl("Li Ador Noirrit SemiBold.ttf")}') format('truetype');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Li Ador Noirrit';
+      src: url('${adorFontUrl("Li Ador Noirrit Bold.ttf")}') format('truetype');
+      font-weight: 700 900;
+      font-style: normal;
+      font-display: swap;
+    }
     @page { size: A4 ${isLandscape ? "landscape" : "portrait"}; margin: 10mm; }
     * { box-sizing: border-box; }
+    body, h1, h2, h3, p, table, th, td, div, span, li {
+      font-family: 'Li Ador Noirrit', 'Hind Siliguri', 'Noto Sans Bengali', 'SolaimanLipi', sans-serif;
+    }
     body {
-      font-family: 'Hind Siliguri', 'Noto Sans Bengali', 'SolaimanLipi', sans-serif;
       margin: 0;
       padding: 0;
       color: #0f172a;
@@ -921,9 +957,21 @@ export default function TeacherRoutineMakerPage() {
   };
 
   return (
-    <div className="space-y-6 pb-20 animate-fadeIn">
-      {/* Dynamic Print CSS respecting Portrait / Landscape orientation */}
+    <div
+      className="space-y-6 pb-20 animate-fadeIn routine-ador-font"
+      style={{
+        fontFamily:
+          "var(--font-li-ador-noirrit), 'Li Ador Noirrit', var(--font-hind-siliguri), sans-serif",
+      }}
+    >
+      {/* Dynamic Print & Font CSS: Li Ador Noirrit for preview, print & Portrait/Landscape A4 */}
       <style jsx global>{`
+        .routine-ador-font,
+        .routine-ador-font *,
+        #printable-routine-sheet,
+        #printable-routine-sheet * {
+          font-family: var(--font-li-ador-noirrit), 'Li Ador Noirrit', var(--font-hind-siliguri), sans-serif !important;
+        }
         @media print {
           body * {
             visibility: hidden;
@@ -931,6 +979,7 @@ export default function TeacherRoutineMakerPage() {
           #printable-routine-sheet,
           #printable-routine-sheet * {
             visibility: visible;
+            font-family: var(--font-li-ador-noirrit), 'Li Ador Noirrit', var(--font-hind-siliguri), sans-serif !important;
           }
           #printable-routine-sheet {
             position: absolute;

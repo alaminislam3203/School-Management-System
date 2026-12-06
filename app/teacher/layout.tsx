@@ -1,5 +1,7 @@
 import React from "react";
-import TeacherSidebar from "@/components/teacher/TeacherSidebar";
+import TeacherSidebar, {
+  TeacherMobileMenuButton,
+} from "@/components/teacher/TeacherSidebar";
 import TeacherActionGuard from "@/components/teacher/TeacherActionGuard";
 import Link from "next/link";
 import { getServerSession } from "next-auth";
@@ -110,7 +112,8 @@ export default async function TeacherLayout({
         {/* Top Header Bar */}
         <header className="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-slate-200/90 px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-3 shadow-2xs">
           {/* Left Title / Institution Status */}
-          <div className="flex items-center gap-2.5 pl-10 lg:pl-0">
+          <div className="flex items-center gap-2.5">
+            <TeacherMobileMenuButton />
             {institution?.institutionName ? (
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-lg bg-yellow-50 border border-yellow-200 text-yellow-700 flex items-center justify-center">

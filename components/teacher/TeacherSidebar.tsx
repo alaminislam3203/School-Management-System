@@ -590,6 +590,12 @@ export default function TeacherSidebar({
   }, [stopVoiceNav, toggleVoiceNavigation]);
 
   useEffect(() => {
+    const handleOpen = () => setMobileOpen(true);
+    window.addEventListener("open-teacher-sidebar", handleOpen);
+    return () => window.removeEventListener("open-teacher-sidebar", handleOpen);
+  }, []);
+
+  useEffect(() => {
     return () => {
       stopVoiceNav();
       if (voiceClearTimerRef.current) clearTimeout(voiceClearTimerRef.current);
@@ -930,34 +936,46 @@ export default function TeacherSidebar({
 
   return (
     <>
-      {/* Mobile Top Toggle Button */}
-      <div className="lg:hidden fixed top-3 left-3 z-40">
-        <button
-          onClick={() => setMobileOpen(true)}
-          className="p-2.5 rounded-xl bg-[#051e36] text-white shadow-lg border border-slate-700"
-          title="মেনু খুলুন"
+      {/* Mobile Animated Backdrop & Slide-in Drawer */}
+      <div
+        className={`lg:hidden fixed inset-0 z-50 flex transition-visibility duration-300 ${
+          mobileOpen ? "visible pointer-events-auto" : "invisible pointer-events-none"
+        }`}
+        aria-hidden={!mobileOpen}
+      >
+        <div
+          className={`fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity duration-300 ease-out ${
+            mobileOpen ? "opacity-100" : "opacity-0"
+          }`}
+          onClick={() => setMobileOpen(false)}
+        />
+        <div
+          className={`relative w-64 max-w-[80vw] h-full shadow-2xl z-10 transform transition-transform duration-300 ease-out ${
+            mobileOpen ? "translate-x-0" : "-translate-x-full"
+          }`}
         >
-          <FaBars className="w-4 h-4" />
-        </button>
-      </div>
-
-      {/* Mobile Backdrop & Drawer */}
-      {mobileOpen && (
-        <div className="lg:hidden fixed inset-0 z-50 flex">
-          <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-xs"
-            onClick={() => setMobileOpen(false)}
-          />
-          <div className="relative w-64 max-w-[80vw] h-full shadow-2xl z-10 animate-slideRight">
-            {sidebarContent}
-          </div>
+          {sidebarContent}
         </div>
-      )}
+      </div>
 
       {/* Desktop Persistent Sidebar */}
       <aside className="hidden lg:block w-64 shrink-0 h-screen sticky top-0 border-r border-[#08223d] shadow-xl z-20">
         {sidebarContent}
       </aside>
     </>
+  );
+}
+
+export function TeacherMobileMenuButton() {
+  return (
+    <button
+      type="button"
+      onClick={() => window.dispatchEvent(new CustomEvent("open-teacher-sidebar"))}
+      className="lg:hidden p-2 rounded-xl bg-[#051e36] hover:bg-[#0f2c59] text-white shadow-xs border border-slate-700/80 transition active:scale-95 shrink-0 cursor-pointer"
+      aria-label="মেনু খুলুন"
+      title="মেনু খুলুন"
+    >
+      <FaBars className="w-4 h-4" />
+    </button>
   );
 }

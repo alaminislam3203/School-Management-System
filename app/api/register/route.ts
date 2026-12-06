@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import prisma from '@/lib/prisma';
 import { Role } from '@prisma/client';
 import { saveStudentProfile } from '@/lib/studentProfiles';
+import { upsertTeacherApprovalRequest } from '@/lib/teacherRequests';
 import { sendBrandEmail } from '@/lib/templates/brandEmailLayout';
 import {
   welcomeUserTemplate,
@@ -66,7 +67,9 @@ export async function POST(req: Request) {
     const numClass = classGrade ? parseInt(classGrade.toString()) : 7;
     const numRoll = rollNumber ? parseInt(rollNumber.toString()) : 1;
 
-    const userRole = (body.role === 'TEACHER' || body.role === 'teacher') ? Role.TEACHER : Role.STUDENT;
+    const wantsTeacher = body.role === 'TEACHER' || body.role === 'teacher';
+    // All self-registered accounts start as STUDENT until Admin approves teacher requests
+    const userRole = Role.STUDENT;
 
     const newUser = await prisma.user.create({
       data: {
@@ -75,10 +78,24 @@ export async function POST(req: Request) {
         password: hashedPassword,
         phone: phone || null,
         role: userRole,
-        classGrade: userRole === Role.TEACHER ? null : numClass,
-        rollNumber: userRole === Role.TEACHER ? null : numRoll,
+        classGrade: wantsTeacher ? null : numClass,
+        rollNumber: wantsTeacher ? null : numRoll,
       },
     });
+
+    if (wantsTeacher) {
+      await upsertTeacherApprovalRequest({
+        userId: newUser.id,
+        name,
+        email: cleanEmail,
+        phone: phone || null,
+        institutionName:
+          (typeof schoolName === 'string' && schoolName.trim()) ||
+          `${name} একাডেমি`,
+        designation:
+          typeof body.designation === 'string' ? body.designation : null,
+      });
+    }
 
     // Save extra profile details (Father, Mother, School, DOB, Religion, Fourth Subject)
     saveStudentProfile(
@@ -113,18 +130,23 @@ export async function POST(req: Request) {
     if (adminNotifyEmail && adminNotifyEmail.toLowerCase() !== newUser.email.toLowerCase()) {
       sendBrandEmail({
         to: adminNotifyEmail,
-        subject: `নতুন ${newUser.role === 'TEACHER' ? 'শিক্ষক' : 'শিক্ষার্থী'} রেজিস্ট্রেশন: ${newUser.name}`,
+        subject: wantsTeacher
+          ? `নতুন শিক্ষক অনুমোদন আবেদন: ${newUser.name}`
+          : `নতুন শিক্ষার্থী রেজিস্ট্রেশন: ${newUser.name}`,
         text: `নতুন অ্যাকাউন্ট তৈরি হয়েছে: ${newUser.name} (${newUser.email})`,
         buildHtml: (useCid) =>
           adminActivityAlertTemplate({
-            subjectTitle: `নতুন ${newUser.role === 'TEACHER' ? 'শিক্ষক' : 'শিক্ষার্থী'} রেজিস্ট্রেশন`,
+            subjectTitle: wantsTeacher
+              ? 'নতুন শিক্ষক অনুমোদন আবেদন'
+              : 'নতুন শিক্ষার্থী রেজিস্ট্রেশন',
             summaryLines: [
               { label: 'নাম', value: newUser.name },
               { label: 'ইমেইল', value: newUser.email },
-              { label: 'ভূমিকা', value: newUser.role },
+              { label: 'ভূমিকা', value: wantsTeacher ? 'TEACHER (PENDING APPROVAL)' : newUser.role },
+              ...(schoolName ? [{ label: 'প্রতিষ্ঠান', value: String(schoolName) }] : []),
               ...(newUser.phone ? [{ label: 'মোবাইল', value: newUser.phone }] : []),
             ],
-            actionUrl: '/admin',
+            actionUrl: wantsTeacher ? '/admin?tab=users' : '/admin',
             useCid,
           }),
       }).catch(() => {});
@@ -132,7 +154,10 @@ export async function POST(req: Request) {
 
     return NextResponse.json(
       {
-        message: 'রেজিস্ট্রেশন সফল হয়েছে!',
+        message: wantsTeacher
+          ? 'রেজিস্ট্রেশন সম্পন্ন হয়েছে! শিক্ষক অনুমোদনের জন্য আপনার আবেদন অ্যাডমিনের কাছে পাঠানো হয়েছে।'
+          : 'রেজিস্ট্রেশন সফল হয়েছে!',
+        pendingTeacherApproval: wantsTeacher,
         user: {
           id: newUser.id,
           name: newUser.name,

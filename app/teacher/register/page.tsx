@@ -20,11 +20,25 @@ import Logo from '@/components/common/Logo';
 export default function TeacherRegisterPage() {
   const router = useRouter();
   const { data: session, status } = useSession();
+  const isLoggedInStudent =
+    status === 'authenticated' &&
+    String((session?.user as { role?: string })?.role || '').toUpperCase() === 'STUDENT';
 
-  // If already logged in as teacher, redirect to teacher portal
+  const [existingRequest, setExistingRequest] = useState<{
+    id: string;
+    institutionName: string;
+    designation?: string | null;
+    status: 'PENDING' | 'APPROVED' | 'REJECTED';
+    note?: string | null;
+    createdAt: string;
+  } | null>(null);
+  const [checkingReq, setCheckingReq] = useState(false);
+
+  // If already logged in as teacher or admin, redirect to teacher portal
   useEffect(() => {
     if (status === 'authenticated') {
-      if ((session?.user as any)?.role === 'TEACHER') {
+      const r = String((session?.user as { role?: string })?.role || '').toUpperCase();
+      if (r === 'TEACHER' || r === 'ADMIN') {
         router.replace('/teacher');
       }
     }
@@ -45,6 +59,25 @@ export default function TeacherRegisterPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
+  // Pre-fill student info and check existing approval request
+  useEffect(() => {
+    if (!isLoggedInStudent || !session?.user) return;
+    setFormData((prev) => ({
+      ...prev,
+      name: prev.name || session.user.name || '',
+      email: session.user.email || prev.email || '',
+      phone: prev.phone || (session.user as { phone?: string }).phone || '',
+    }));
+    setCheckingReq(true);
+    fetch('/api/teacher/request', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((d) => {
+        if (d?.request) setExistingRequest(d.request);
+      })
+      .catch(() => {})
+      .finally(() => setCheckingReq(false));
+  }, [isLoggedInStudent, session]);
+
   // Password strength calculation matching Merxo Hub & /register
   const passScore = useMemo(() => {
     let s = 0;
@@ -60,6 +93,14 @@ export default function TeacherRegisterPage() {
   ] || 'দুর্বল';
 
   const canSubmit = useMemo(() => {
+    if (isLoggedInStudent) {
+      return (
+        !!formData.name.trim() &&
+        !!formData.phone.trim() &&
+        !!formData.institutionName.trim() &&
+        !loading
+      );
+    }
     const validEmail = /\S+@\S+\.\S+/.test(formData.email);
     const strongPass = formData.password.length >= 6;
     const match = formData.password && formData.password === formData.confirmPassword;
@@ -67,11 +108,12 @@ export default function TeacherRegisterPage() {
       !!formData.name.trim() &&
       validEmail &&
       !!formData.phone.trim() &&
+      !!formData.institutionName.trim() &&
       strongPass &&
       match &&
       !loading
     );
-  }, [formData, loading]);
+  }, [formData, loading, isLoggedInStudent]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
@@ -102,6 +144,40 @@ export default function TeacherRegisterPage() {
       return;
     }
 
+    if (!formData.institutionName.trim()) {
+      setError('শিক্ষা প্রতিষ্ঠানের নাম আবশ্যক');
+      toast.error('প্রতিষ্ঠানের নাম আবশ্যক');
+      return;
+    }
+
+    if (isLoggedInStudent) {
+      setLoading(true);
+      try {
+        const res = await fetch('/api/teacher/request', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: formData.name.trim(),
+            phone: formData.phone.trim(),
+            institutionName: formData.institutionName.trim(),
+            designation: formData.designation.trim() || undefined,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || 'আবেদন জমা দেওয়া যায়নি');
+        }
+        if (data.request) setExistingRequest(data.request);
+        toast.success('আবেদন সফলভাবে অ্যাডমিনের কাছে পাঠানো হয়েছে!');
+      } catch (err: any) {
+        setError(err.message || 'সমস্যা হয়েছে');
+        toast.error(err.message || 'সমস্যা হয়েছে');
+      } finally {
+        setLoading(false);
+      }
+      return;
+    }
+
     if (formData.password.length < 6) {
       setError('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে');
       toast.error('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে');
@@ -125,7 +201,8 @@ export default function TeacherRegisterPage() {
           email: formData.email.trim().toLowerCase(),
           password: formData.password,
           phone: formData.phone.trim(),
-          schoolName: formData.institutionName.trim() || undefined,
+          schoolName: formData.institutionName.trim(),
+          designation: formData.designation.trim() || undefined,
           role: 'TEACHER',
         }),
       });
@@ -135,27 +212,14 @@ export default function TeacherRegisterPage() {
         throw new Error(data.error || 'শিক্ষক রেজিস্ট্রেশন ব্যর্থ হয়েছে');
       }
 
-      // Automatically sign in the teacher
+      // Automatically sign in the newly created account (pending admin approval)
       const loginRes = await signIn('credentials', {
         redirect: false,
         email: formData.email.trim().toLowerCase(),
         password: formData.password,
       });
 
-      // Save initial institution name to teacher profile
-      if (formData.institutionName.trim()) {
-        try {
-          await fetch('/api/teacher/institution', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              institutionName: formData.institutionName.trim(),
-            }),
-          });
-        } catch {}
-      }
-
-      toast.success('শিক্ষক একাউন্ট সফলভাবে তৈরি হয়েছে! ৩ মাস ফ্রি ট্রায়াল সক্রিয় হয়েছে।');
+      toast.success('রেজিস্ট্রেশন সম্পন্ন! অ্যাডমিন অনুমোদনের পর শিক্ষক প্যানেল সক্রিয় হবে।');
 
       if (loginRes?.ok) {
         router.push('/teacher');
@@ -206,6 +270,40 @@ export default function TeacherRegisterPage() {
               </div>
             )}
 
+            {checkingReq ? (
+              <div className="py-8 text-center text-xs text-slate-500 font-bangla">
+                আপনার আবেদনের অবস্থা যাচাই করা হচ্ছে...
+              </div>
+            ) : isLoggedInStudent && existingRequest?.status === 'PENDING' ? (
+              <div className="space-y-4 font-bangla text-center py-3">
+                <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 space-y-2">
+                  <p className="text-sm font-black">
+                    ⏳ আপনার শিক্ষক আবেদন অ্যাডমিনের অনুমোদনের অপেক্ষায় রয়েছে
+                  </p>
+                  <p className="text-xs leading-relaxed text-amber-800">
+                    প্রতিষ্ঠান: <strong>{existingRequest.institutionName}</strong>
+                    {existingRequest.designation ? ` (${existingRequest.designation})` : ''}
+                  </p>
+                  <p className="text-xs text-amber-700">
+                    অ্যাডমিন অনুমোদন করলে আপনার অ্যাকাউন্ট রোল স্বয়ংক্রিয়ভাবে{' '}
+                    <strong>Teacher</strong> হয়ে যাবে এবং আপনি সব ফিচার ব্যবহার করতে পারবেন।
+                  </p>
+                </div>
+                <Link
+                  href="/teacher"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#0F2C59] hover:bg-[#0A1E3C] text-white text-xs font-bold transition shadow-xs"
+                >
+                  টিচার পোর্টাল ঘুরে দেখুন (ভিউ-অনলি)
+                </Link>
+              </div>
+            ) : (
+            <>
+            {isLoggedInStudent && existingRequest?.status === 'REJECTED' && (
+              <div className="mb-4 text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg px-3.5 py-2.5 font-bangla">
+                পূর্ববর্তী আবেদনটি বাতিল করা হয়েছিল
+                {existingRequest.note ? ` (${existingRequest.note})` : ''}। সঠিক তথ্য দিয়ে পুনরায় আবেদন করুন।
+              </div>
+            )}
             <form onSubmit={handleSubmit} className="flex flex-col gap-4 font-bangla">
               {/* Section 1: Teacher Contact Info */}
               <div className="space-y-3.5">
@@ -239,10 +337,13 @@ export default function TeacherRegisterPage() {
                     type="email"
                     name="email"
                     required
+                    readOnly={isLoggedInStudent}
                     placeholder="ইমেইল ঠিকানা *"
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full border border-[#ccc] rounded-[5px] p-[10px] text-sm bg-transparent focus:outline-none focus:border-[#0F2C59] transition font-sans"
+                    className={`w-full border border-[#ccc] rounded-[5px] p-[10px] text-sm focus:outline-none focus:border-[#0F2C59] transition font-sans ${
+                      isLoggedInStudent ? 'bg-slate-100 text-slate-600 cursor-not-allowed' : 'bg-transparent'
+                    }`}
                     style={{ paddingLeft: '34px' }}
                   />
                 </div>
@@ -279,7 +380,8 @@ export default function TeacherRegisterPage() {
                   <input
                     type="text"
                     name="institutionName"
-                    placeholder="বিদ্যালয় / কলেজ / কোচিং সেন্টারের নাম"
+                    required
+                    placeholder="বিদ্যালয় / কলেজ / কোচিং সেন্টারের নাম *"
                     value={formData.institutionName}
                     onChange={handleChange}
                     className="w-full border border-[#ccc] rounded-[5px] p-[10px] text-sm bg-transparent focus:outline-none focus:border-[#0F2C59] transition"
@@ -304,7 +406,8 @@ export default function TeacherRegisterPage() {
                 </div>
               </div>
 
-              {/* Section 3: Password & Security */}
+              {/* Section 3: Password & Security (only for new guest registration) */}
+              {!isLoggedInStudent && (
               <div className="space-y-3.5 pt-3 border-t border-slate-100">
                 <span className="text-xs font-bold text-slate-700 uppercase tracking-wider block">
                   ৩. একাউন্ট পাসওয়ার্ড
@@ -374,10 +477,11 @@ export default function TeacherRegisterPage() {
                   </button>
                 </div>
               </div>
+              )}
 
-              {/* Free Trial Banner */}
+              {/* Free Trial / Approval Notice Banner */}
               <div className="p-3 bg-emerald-50/80 border border-emerald-200 rounded-lg text-emerald-900 text-xs leading-relaxed">
-                🎉 <span className="font-bold">৩ মাস ফ্রি ট্রায়াল:</span> শিক্ষক হিসেবে সফলভাবে নিবন্ধন করলেই প্রশ্ন তৈরি, OMR মূল্যায়ন ও স্মার্টবোর্ডের সকল প্রিমিয়াম ফিচার তৎক্ষণাৎ চালু হবে।
+                🎉 <span className="font-bold">অ্যাডমিন অনুমোদন ও ৩ মাস ফ্রি ট্রায়াল:</span> আবেদন করার পর অ্যাডমিন অনুমোদন করলেই আপনার রোল স্বয়ংক্রিয়ভাবে <strong>Teacher</strong> হয়ে যাবে এবং প্রশ্ন তৈরি, OMR মূল্যায়ন ও স্মার্টবোর্ড সক্রিয় হবে।
               </div>
 
               {/* Submit Button */}
@@ -386,9 +490,15 @@ export default function TeacherRegisterPage() {
                 disabled={!canSubmit}
                 className="bg-[#0F2C59] hover:bg-[#0A1E3C] p-3 rounded-[5px] text-white w-full disabled:opacity-50 font-semibold transition cursor-pointer disabled:cursor-not-allowed mt-2 shadow-xs"
               >
-                {loading ? 'নিবন্ধন সম্পন্ন হচ্ছে...' : 'শিক্ষক হিসেবে নিবন্ধন সম্পন্ন করুন'}
+                {loading
+                  ? 'আবেদন জমা হচ্ছে...'
+                  : isLoggedInStudent
+                  ? 'শিক্ষক ও প্রতিষ্ঠান অনুমোদনের আবেদন করুন'
+                  : 'শিক্ষক হিসেবে নিবন্ধন ও অনুমোদন আবেদন করুন'}
               </button>
             </form>
+            </>
+            )}
 
             {/* Divider */}
             <div className="flex items-center gap-3 my-4">

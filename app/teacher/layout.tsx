@@ -198,9 +198,13 @@ export default async function TeacherLayout({
           </div>
         </header>
 
-        {/* Page Content (Viewable by all, interactive actions require login) */}
+        {/* Page Content (Viewable by all, interactive actions require teacher role + institution) */}
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
-          <TeacherActionGuard initialAuthenticated={isLoggedIn}>
+          <TeacherActionGuard
+            initialAuthenticated={isLoggedIn}
+            initialRole={(session?.user as { role?: string } | undefined)?.role || null}
+            initialHasInstitution={Boolean(institution?.institutionName)}
+          >
             {children}
           </TeacherActionGuard>
         </main>

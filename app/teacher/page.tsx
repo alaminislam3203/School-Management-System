@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import {
   FaClock,
@@ -21,6 +22,7 @@ import InstitutionOnboardingModal from "@/components/teacher/InstitutionOnboardi
 import { TeacherInstitution, getRemainingTrialDays } from "@/lib/teacherTypes";
 
 export default function TeacherDashboardPage() {
+  const router = useRouter();
   const { data: session, status } = useSession();
   const [institution, setInstitution] = useState<TeacherInstitution | null>(
     null,
@@ -43,8 +45,11 @@ export default function TeacherDashboardPage() {
         if (data.success && data.institution) {
           setInstitution(data.institution);
         } else {
-          // Only show onboarding modal when user is logged in and has no institution
-          setIsOnboardingOpen(true);
+          // Only show onboarding modal when user is an approved TEACHER or ADMIN without institution
+          const role = String(session?.user?.role || "").toUpperCase();
+          if (role === "TEACHER" || role === "ADMIN") {
+            setIsOnboardingOpen(true);
+          }
         }
       } catch (err) {
         console.error(err);
@@ -66,6 +71,12 @@ export default function TeacherDashboardPage() {
         onComplete={(inst) => {
           setInstitution(inst);
           setIsOnboardingOpen(false);
+          if (typeof window !== "undefined") {
+            window.dispatchEvent(
+              new CustomEvent("teacher-institution-updated", { detail: inst })
+            );
+          }
+          router.refresh();
         }}
         initialData={institution || undefined}
       />
@@ -98,8 +109,10 @@ export default function TeacherDashboardPage() {
             </button>
           ) : (
             <button
+              type="button"
+              data-allow-without-institution="true"
               onClick={() => setIsOnboardingOpen(true)}
-              className="px-4 py-2 rounded-xl bg-[#0d6efd] hover:bg-slate-800 text-xs font-black text-white shadow-xs transition-colors flex items-center gap-1.5"
+              className="px-4 py-2 rounded-xl bg-[#0d6efd] hover:bg-slate-800 text-xs font-black text-white shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <FaBuildingColumns className="w-3.5 h-3.5" />
               <span>প্রতিষ্ঠান রেজিস্ট্রেশন করুন</span>

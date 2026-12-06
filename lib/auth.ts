@@ -143,6 +143,17 @@ export const authOptions: NextAuthOptions = {
         if (session.user.classGrade !== undefined) token.classGrade = session.user.classGrade;
         if (session.user.rollNumber !== undefined) token.rollNumber = session.user.rollNumber;
       }
+      if (!user && token.id && token.id !== 'admin-master-id') {
+        try {
+          const fresh = await prisma.user.findUnique({
+            where: { id: token.id as string },
+            select: { role: true },
+          });
+          if (fresh?.role) {
+            token.role = fresh.role;
+          }
+        } catch {}
+      }
       return token;
     },
     async session({ session, token }) {

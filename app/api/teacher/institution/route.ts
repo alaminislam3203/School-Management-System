@@ -31,6 +31,13 @@ export async function POST(req: Request) {
     if (!session?.user?.id) {
       return NextResponse.json({ error: 'প্রতিষ্ঠান সংরক্ষণ করতে অনুগ্রহ করে আগে লগইন করুন' }, { status: 401 });
     }
+    const role = String(session.user.role || '').toUpperCase();
+    if (role !== 'TEACHER' && role !== 'ADMIN') {
+      return NextResponse.json(
+        { error: 'প্রতিষ্ঠান রেজিস্ট্রেশন করতে আগে শিক্ষক হিসেবে নিবন্ধন ও অনুমোদন নিন' },
+        { status: 403 }
+      );
+    }
     const body = await req.json();
 
     const userId = session.user.id;

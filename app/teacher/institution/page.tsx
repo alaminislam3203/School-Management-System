@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   FaBuildingColumns,
   FaCheck,
@@ -25,6 +26,7 @@ const DIVISIONS = [
 ];
 
 export default function TeacherInstitutionPage() {
+  const router = useRouter();
   const [institution, setInstitution] = useState<TeacherInstitution | null>(
     null,
   );
@@ -93,6 +95,14 @@ export default function TeacherInstitutionPage() {
       if (!res.ok) throw new Error(data.error || "সংরক্ষণ করা যায়নি");
 
       setInstitution(data.institution);
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(
+          new CustomEvent("teacher-institution-updated", {
+            detail: data.institution,
+          })
+        );
+      }
+      router.refresh();
       toast.success("প্রতিষ্ঠানের তথ্য সফলভাবে আপডেট হয়েছে!");
     } catch (err: any) {
       toast.error(err.message || "সংরক্ষণ ব্যর্থ হয়েছে");

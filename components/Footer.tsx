@@ -63,14 +63,17 @@ export default function Footer() {
       }
     };
     window.addEventListener("sn-landing-updated", onLandingUpdated);
-    return () => window.removeEventListener("sn-landing-updated", onLandingUpdated);
+    return () =>
+      window.removeEventListener("sn-landing-updated", onLandingUpdated);
   }, []);
 
   const phoneClean =
     (contact.helpline || "01712592519").replace(/\D/g, "") || "01712592519";
   const whatsappClean =
-    (contact.whatsapp || contact.helpline || "01712592519").replace(/\D/g, "") ||
-    "01712592519";
+    (contact.whatsapp || contact.helpline || "01712592519").replace(
+      /\D/g,
+      "",
+    ) || "01712592519";
 
   return (
     <footer className="bg-gradient-to-b from-slate-50 via-white to-slate-50 text-slate-700 pt-14 pb-28 lg:pb-12 border-t border-slate-200 relative overflow-hidden mt-auto">
@@ -109,8 +112,7 @@ export default function Footer() {
             </div>
 
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-              {contact.academyBio ||
-                DEFAULT_LANDING_CONTENT.contact.academyBio}
+              {contact.academyBio || DEFAULT_LANDING_CONTENT.contact.academyBio}
             </p>
 
             {/* Location & Time info under Logo */}
@@ -345,7 +347,9 @@ export default function Footer() {
                   type="button"
                   onClick={() => {
                     navigator.clipboard?.writeText(phoneClean);
-                    toast.success(`ফি পাঠানোর নম্বর (${phoneClean}) কপি হয়েছে!`);
+                    toast.success(
+                      `ফি পাঠানোর নম্বর (${phoneClean}) কপি হয়েছে!`,
+                    );
                   }}
                   className="font-bn-normal font-black text-[#C8102E] text-sm tracking-wider hover:underline flex items-center gap-1 cursor-pointer"
                   title="ক্লিক করে নম্বর কপি করুন"
@@ -418,7 +422,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label="Facebook"
                   title="Facebook"
-                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-blue-50 text-[#1877F2] hover:bg-[#1877F2] hover:text-white flex items-center justify-center transition-all duration-200 border border-blue-100 shadow-2xs hover:scale-105 hover:shadow-md"
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-blue-50 text-[#1877F2] hover:bg-[#1877F2] hover:text-white flex items-center justify-center transition-all duration-200 border border-blue-100 shadow-2xs hover:scale-105 hover:shadow-md"
                 >
                   <FaFacebook className="w-5 h-5" />
                 </a>
@@ -428,7 +432,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label="YouTube"
                   title="YouTube"
-                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-red-50 text-[#FF0000] hover:bg-[#FF0000] hover:text-white flex items-center justify-center transition-all duration-200 border border-red-100 shadow-2xs hover:scale-105 hover:shadow-md"
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-red-50 text-[#FF0000] hover:bg-[#FF0000] hover:text-white flex items-center justify-center transition-all duration-200 border border-red-100 shadow-2xs hover:scale-105 hover:shadow-md"
                 >
                   <FaYoutube className="w-5 h-5" />
                 </a>
@@ -438,7 +442,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label="WhatsApp"
                   title="WhatsApp"
-                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-emerald-50 text-emerald-600 hover:bg-[#25D366] hover:text-white flex items-center justify-center transition-all duration-200 border border-emerald-100 shadow-2xs hover:scale-105 hover:shadow-md"
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-emerald-50 text-emerald-600 hover:bg-[#25D366] hover:text-white flex items-center justify-center transition-all duration-200 border border-emerald-100 shadow-2xs hover:scale-105 hover:shadow-md"
                 >
                   <FaWhatsapp className="w-5 h-5" />
                 </a>
@@ -450,7 +454,7 @@ export default function Footer() {
                   }}
                   aria-label="Helpline Call"
                   title={`কল করুন (${toBnDigits(phoneClean)})`}
-                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-rose-50 text-[#C8102E] hover:bg-[#0d6efd] hover:text-white flex items-center justify-center transition-all duration-200 border border-rose-100 shadow-2xs cursor-pointer hover:scale-105 hover:shadow-md"
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-rose-50 text-[#C8102E] hover:bg-[#0d6efd] hover:text-white flex items-center justify-center transition-all duration-200 border border-rose-100 shadow-2xs cursor-pointer hover:scale-105 hover:shadow-md"
                 >
                   <FaPhone className="w-4 h-4" />
                 </a>
@@ -460,7 +464,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label="Instagram"
                   title="Instagram"
-                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-pink-50 text-[#E4405F] hover:bg-gradient-to-tr hover:from-amber-500 hover:via-rose-500 hover:to-purple-600 hover:text-white flex items-center justify-center transition-all duration-200 border border-pink-100 shadow-2xs hover:scale-105 hover:shadow-md"
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-pink-50 text-[#E4405F] hover:bg-gradient-to-tr hover:from-amber-500 hover:via-rose-500 hover:to-purple-600 hover:text-white flex items-center justify-center transition-all duration-200 border border-pink-100 shadow-2xs hover:scale-105 hover:shadow-md"
                 >
                   <FaInstagram className="w-5 h-5" />
                 </a>
@@ -470,7 +474,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label="TikTok"
                   title="TikTok"
-                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-slate-100 text-slate-800 hover:bg-black hover:text-white flex items-center justify-center transition-all duration-200 border border-slate-200 shadow-2xs hover:scale-105 hover:shadow-md"
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-100 text-slate-800 hover:bg-black hover:text-white flex items-center justify-center transition-all duration-200 border border-slate-200 shadow-2xs hover:scale-105 hover:shadow-md"
                 >
                   <FaTiktok className="w-4 h-4" />
                 </a>

@@ -14,11 +14,11 @@ import {
   VolumeX,
   RotateCcw,
   Loader2,
-  PhoneCall,
   PhoneOff,
   Mic,
   MicOff,
   ArrowUpRight,
+  Plus,
 } from "lucide-react";
 import { playVisitorMessageSound, unlockChatAudio } from "@/lib/chatSound";
 
@@ -271,6 +271,8 @@ export default function AIChatbot() {
   const [callAiCaption, setCallAiCaption] = useState("");
   const [callError, setCallError] = useState("");
   const [manualRecording, setManualRecording] = useState(false);
+  const [isDictating, setIsDictating] = useState(false);
+  const [dictationError, setDictationError] = useState("");
 
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -319,6 +321,17 @@ export default function AIChatbot() {
   const thinkingClipPendingRef = useRef<
     Map<string, Promise<{ audioBase64: string; mimeType?: string } | null>>
   >(new Map());
+  const dictationActiveRef = useRef(false);
+  const dictationRecRef = useRef<{ stop: () => void; abort: () => void } | null>(
+    null
+  );
+  const dictationRecorderRef = useRef<MediaRecorder | null>(null);
+  const dictationStreamRef = useRef<MediaStream | null>(null);
+  const dictationChunksRef = useRef<Blob[]>([]);
+  const dictationSilenceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const handleSendRef = useRef<(customText?: string) => Promise<void>>(
+    async () => {}
+  );
 
   useEffect(() => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
@@ -602,6 +615,7 @@ export default function AIChatbot() {
       inputRef.current?.focus();
     }
   };
+  handleSendRef.current = handleSend;
 
   const handleRequestHuman = async () => {
     if (!sessionId || isSending) return;
@@ -1706,6 +1720,7 @@ export default function AIChatbot() {
 
   const startVoiceCall = useCallback(async () => {
     if (inCall) return;
+    stopVoiceDictation();
     unlockChatAudio();
     if (soundEnabled) playVisitorMessageSound();
 
@@ -2109,6 +2124,257 @@ export default function AIChatbot() {
     }
   };
 
+  const stopVoiceDictation = useCallback(() => {
+    dictationActiveRef.current = false;
+    setIsDictating(false);
+    if (dictationSilenceRef.current) {
+      clearTimeout(dictationSilenceRef.current);
+      dictationSilenceRef.current = null;
+    }
+    if (dictationRecRef.current) {
+      try {
+        dictationRecRef.current.abort();
+      } catch {}
+      dictationRecRef.current = null;
+    }
+    if (
+      dictationRecorderRef.current &&
+      dictationRecorderRef.current.state !== "inactive"
+    ) {
+      try {
+        dictationRecorderRef.current.stop();
+      } catch {}
+    }
+    dictationRecorderRef.current = null;
+    if (dictationStreamRef.current) {
+      dictationStreamRef.current.getTracks().forEach((t) => t.stop());
+      dictationStreamRef.current = null;
+    }
+  }, []);
+
+  const toggleVoiceDictation = useCallback(async () => {
+    unlockChatAudio();
+    setDictationError("");
+
+    if (dictationActiveRef.current) {
+      // If MediaRecorder is running, stopping triggers mr.onstop -> STT -> handleSend
+      if (
+        dictationRecorderRef.current &&
+        dictationRecorderRef.current.state !== "inactive"
+      ) {
+        dictationActiveRef.current = false;
+        setIsDictating(false);
+        try {
+          dictationRecorderRef.current.stop();
+        } catch {}
+        return;
+      }
+      // If Web Speech API has interim words, submit them cleanly on second tap
+      const pendingTxt = input.trim();
+      stopVoiceDictation();
+      if (pendingTxt) {
+        setInput("");
+        void handleSendRef.current(pendingTxt);
+      }
+      return;
+    }
+
+    if (typeof window === "undefined" || !window.isSecureContext) {
+      setDictationError("নিরাপদ কানেকশন (HTTPS বা localhost) ছাড়া মাইক কাজ করবে না।");
+      return;
+    }
+
+    const win = window as unknown as {
+      SpeechRecognition?: new () => {
+        lang: string;
+        interimResults: boolean;
+        continuous: boolean;
+        maxAlternatives: number;
+        onresult: ((ev: {
+          results: ArrayLike<{
+            isFinal: boolean;
+            0: { transcript: string };
+          }>;
+        }) => void) | null;
+        onerror: ((ev: { error?: string }) => void) | null;
+        onend: (() => void) | null;
+        start: () => void;
+        stop: () => void;
+        abort: () => void;
+      };
+      webkitSpeechRecognition?: new () => {
+        lang: string;
+        interimResults: boolean;
+        continuous: boolean;
+        maxAlternatives: number;
+        onresult: ((ev: {
+          results: ArrayLike<{
+            isFinal: boolean;
+            0: { transcript: string };
+          }>;
+        }) => void) | null;
+        onerror: ((ev: { error?: string }) => void) | null;
+        onend: (() => void) | null;
+        start: () => void;
+        stop: () => void;
+        abort: () => void;
+      };
+    };
+
+    const SpeechCtor = win.SpeechRecognition || win.webkitSpeechRecognition;
+
+    if (SpeechCtor) {
+      dictationActiveRef.current = true;
+      setIsDictating(true);
+      try {
+        const rec = new SpeechCtor();
+        rec.lang = "bn-BD";
+        rec.interimResults = true;
+        rec.continuous = false;
+        rec.maxAlternatives = 1;
+
+        let submitted = false;
+        let captured = "";
+
+        const finalizeSpeech = (textToSubmit: string) => {
+          if (submitted) return;
+          submitted = true;
+          dictationActiveRef.current = false;
+          setIsDictating(false);
+          if (dictationSilenceRef.current) {
+            clearTimeout(dictationSilenceRef.current);
+            dictationSilenceRef.current = null;
+          }
+          try {
+            rec.stop();
+          } catch {}
+          dictationRecRef.current = null;
+          const clean = textToSubmit.trim();
+          if (clean) {
+            setInput("");
+            void handleSendRef.current(clean);
+          }
+        };
+
+        rec.onresult = (ev) => {
+          if (!dictationActiveRef.current || submitted) return;
+          let combined = "";
+          let isFinal = false;
+          for (let i = 0; i < ev.results.length; i++) {
+            combined += ev.results[i][0].transcript;
+            if (ev.results[i].isFinal) isFinal = true;
+          }
+          const trimmed = combined.trim();
+          if (!trimmed) return;
+          captured = trimmed;
+          setInput(trimmed);
+
+          if (isFinal) {
+            finalizeSpeech(trimmed);
+            return;
+          }
+
+          if (dictationSilenceRef.current) {
+            clearTimeout(dictationSilenceRef.current);
+          }
+          dictationSilenceRef.current = setTimeout(() => {
+            if (dictationActiveRef.current && !submitted && captured.trim()) {
+              finalizeSpeech(captured);
+            }
+          }, 700);
+        };
+
+        rec.onerror = (ev) => {
+          if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+            setDictationError(
+              "মাইক্রোফোন অনুমতি দেওয়া হয়নি—অ্যাড্রেস বারের 🔒 আইকন থেকে Mic Allow করুন।"
+            );
+          } else if (ev.error && ev.error !== "aborted" && ev.error !== "no-speech") {
+            setDictationError("কথা শুনতে সমস্যা হয়েছে, আবার চেষ্টা করুন।");
+          }
+          stopVoiceDictation();
+        };
+
+        rec.onend = () => {
+          dictationRecRef.current = null;
+          if (!submitted && captured.trim() && dictationActiveRef.current) {
+            finalizeSpeech(captured);
+          } else {
+            dictationActiveRef.current = false;
+            setIsDictating(false);
+          }
+        };
+
+        dictationRecRef.current = rec;
+        rec.start();
+        return;
+      } catch {
+        stopVoiceDictation();
+        setDictationError("মাইক্রোফোন চালু করা যায়নি।");
+        return;
+      }
+    }
+
+    // Fallback: MediaRecorder -> /api/chat/voice STT for Firefox / Safari
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setDictationError("এই ব্রাউজারে ভয়েস ইনপুট সাপোর্টেড নয়।");
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true },
+      });
+      dictationStreamRef.current = stream;
+      dictationChunksRef.current = [];
+      const mr = new MediaRecorder(stream);
+      dictationRecorderRef.current = mr;
+      dictationActiveRef.current = true;
+      setIsDictating(true);
+
+      mr.ondataavailable = (e) => {
+        if (e.data.size > 0) dictationChunksRef.current.push(e.data);
+      };
+      mr.onstop = async () => {
+        dictationActiveRef.current = false;
+        setIsDictating(false);
+        stream.getTracks().forEach((t) => t.stop());
+        if (dictationStreamRef.current === stream) {
+          dictationStreamRef.current = null;
+        }
+        if (dictationChunksRef.current.length === 0) return;
+        const blob = new Blob(dictationChunksRef.current, {
+          type: mr.mimeType || "audio/webm",
+        });
+        const form = new FormData();
+        form.append("audio", blob, "dictation.webm");
+        form.append("language", "bn");
+        try {
+          const sttRes = await fetch("/api/chat/voice", {
+            method: "POST",
+            body: form,
+          });
+          const sttData = (await sttRes.json()) as {
+            success?: boolean;
+            transcript?: string;
+          };
+          if (sttData.success && sttData.transcript?.trim()) {
+            setInput("");
+            void handleSendRef.current(sttData.transcript.trim());
+          } else {
+            setDictationError("কথা বোঝা যায়নি—আবার চেষ্টা করুন।");
+          }
+        } catch {
+          setDictationError("ভয়েস বুঝতে সমস্যা হয়েছে।");
+        }
+      };
+
+      mr.start();
+    } catch {
+      stopVoiceDictation();
+      setDictationError("মাইক্রোফোন অনুমতি দেওয়া হয়নি।");
+    }
+  }, [input, stopVoiceDictation]);
+
   const toggleCallLanguage = () => {
     const nextLang = callLang === "bn" ? "en" : "bn";
     setCallLang(nextLang);
@@ -2302,23 +2568,6 @@ export default function AIChatbot() {
             </div>
 
             <div className="flex items-center gap-1 shrink-0">
-              {mode === "ai" && (
-                <button
-                  type="button"
-                  onClick={inCall ? endVoiceCall : startVoiceCall}
-                  title={inCall ? "কল কাটুন" : "Nova AI-কে ভয়েস কল করুন"}
-                  aria-label={
-                    inCall ? "End AI Voice Call" : "Start AI Voice Call"
-                  }
-                  className={`p-1.5 rounded-lg transition cursor-pointer ${
-                    inCall
-                      ? "bg-emerald-500 text-white animate-pulse shadow-sm"
-                      : "text-emerald-300 hover:text-white hover:bg-white/15"
-                  }`}
-                >
-                  <PhoneCall size={15} />
-                </button>
-              )}
               <button
                 type="button"
                 onClick={toggleSound}
@@ -2338,6 +2587,7 @@ export default function AIChatbot() {
               <button
                 type="button"
                 onClick={() => {
+                  stopVoiceDictation();
                   if (inCall) endVoiceCall();
                   setIsOpen(false);
                 }}
@@ -2637,34 +2887,109 @@ export default function AIChatbot() {
             </div>
           )}
 
+          {/* Voice Dictation Hint / Error */}
+          {dictationError && (
+            <div className="px-3 py-1.5 bg-amber-50 border-t border-amber-100 text-[11px] font-medium text-amber-800 flex items-center justify-between gap-2 shrink-0">
+              <span className="truncate">{dictationError}</span>
+              <button
+                type="button"
+                onClick={() => setDictationError("")}
+                className="text-amber-600 hover:text-amber-900 shrink-0 cursor-pointer"
+                aria-label="Dismiss error"
+              >
+                <X size={12} />
+              </button>
+            </div>
+          )}
+
           {/* Input Bar */}
           <form
             onSubmit={(e) => {
               e.preventDefault();
+              if (isDictating) stopVoiceDictation();
               handleSend();
             }}
-            className="p-2.5 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0"
+            className="px-2.5 py-2.5 bg-white border-t border-slate-100 flex items-center gap-2 shrink-0"
           >
-            <input
-              ref={inputRef}
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder={animatedPlaceholder}
-              className="flex-1 text-xs sm:text-[13px] px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0F2C59]/25 focus:bg-white text-slate-900 placeholder:text-slate-400"
-            />
             <button
-              type="submit"
-              disabled={!input.trim() || isSending}
-              className="p-2.5 rounded-xl bg-gradient-to-r from-[#C8102E] to-[#9e0b22] text-white shadow-sm hover:opacity-95 disabled:opacity-40 transition shrink-0"
-              aria-label="Send message"
+              type="button"
+              title="অপশন"
+              aria-label="More options"
+              className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200/80 text-slate-700 flex items-center justify-center transition shrink-0 cursor-pointer"
             >
-              {isSending ? (
-                <Loader2 size={16} className="animate-spin" />
-              ) : (
-                <Send size={16} />
-              )}
+              <Plus size={18} strokeWidth={2} />
             </button>
+
+            <div className="flex-1 min-w-0 flex items-center gap-1 rounded-full bg-slate-100 focus-within:bg-white border border-slate-200/80 focus-within:ring-2 focus-within:ring-[#0F2C59]/20 pl-3.5 pr-1.5 py-1 transition-all">
+              <input
+                ref={inputRef}
+                type="text"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder={isDictating ? "শুনছি... কথা বলুন" : animatedPlaceholder}
+                className="flex-1 min-w-0 bg-transparent text-xs sm:text-[13px] py-1.5 text-slate-900 placeholder:text-slate-400 focus:outline-none"
+              />
+
+              {(!input.trim() || isDictating) && (
+                <button
+                  type="button"
+                  onClick={toggleVoiceDictation}
+                  disabled={isSending}
+                  title={
+                    isDictating
+                      ? "কথা বলা থামিয়ে উত্তর নিন"
+                      : "মুখে বলে লিখে উত্তর পান"
+                  }
+                  aria-label={
+                    isDictating ? "Stop voice dictation" : "Voice dictation"
+                  }
+                  className={`w-8 h-8 rounded-full flex items-center justify-center transition shrink-0 cursor-pointer disabled:opacity-40 ${
+                    isDictating
+                      ? "bg-red-500 text-white animate-pulse shadow-sm"
+                      : "text-slate-500 hover:text-slate-800 hover:bg-slate-200/70"
+                  }`}
+                >
+                  <Mic size={16} />
+                </button>
+              )}
+
+              {mode === "ai" && !input.trim() && !isDictating ? (
+                <button
+                  type="button"
+                  onClick={startVoiceCall}
+                  title="Nova AI-কে রিয়েল-টাইম ভয়েস কল করুন"
+                  aria-label="Start Nova AI Voice Call"
+                  className="w-8 h-8 rounded-full bg-slate-950 hover:bg-slate-800 text-white flex items-center justify-center shadow-sm transition hover:scale-[1.03] shrink-0 cursor-pointer"
+                >
+                  <svg
+                    viewBox="0 0 20 20"
+                    className="w-4 h-4"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <rect x="2.2" y="7.5" width="2.2" height="5" rx="1.1" />
+                    <rect x="5.6" y="4.5" width="2.2" height="11" rx="1.1" />
+                    <rect x="9.0" y="2.5" width="2.2" height="15" rx="1.1" />
+                    <rect x="12.4" y="5.5" width="2.2" height="9" rx="1.1" />
+                    <rect x="15.8" y="7.5" width="2.2" height="5" rx="1.1" />
+                  </svg>
+                </button>
+              ) : (
+                <button
+                  type="submit"
+                  disabled={!input.trim() || isSending}
+                  title="পাঠান"
+                  aria-label="Send message"
+                  className="w-8 h-8 rounded-full bg-slate-950 hover:bg-slate-800 text-white flex items-center justify-center shadow-sm disabled:opacity-35 transition shrink-0 cursor-pointer"
+                >
+                  {isSending ? (
+                    <Loader2 size={14} className="animate-spin" />
+                  ) : (
+                    <Send size={14} />
+                  )}
+                </button>
+              )}
+            </div>
           </form>
             </>
           )}

@@ -135,7 +135,7 @@ export const BUILTIN_BANGLA_FONTS = [
   {
     id: "li-ador-noirrit",
     label: "Li Ador Noirrit (লিপিঘর আদর নৈঋত)",
-    cssValue: "'Li Ador Noirrit', var(--font-hind-siliguri)",
+    cssValue: "var(--font-li-ador-noirrit), var(--font-hind-siliguri)",
     previewSample: "শিক্ষানোভা একাডেমি — আদর নৈঋত ফন্ট প্রিভিউ",
   },
   {

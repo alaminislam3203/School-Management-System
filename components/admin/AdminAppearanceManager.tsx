@@ -163,14 +163,6 @@ export default function AdminAppearanceManager() {
     }
   };
 
-  const adorNoirritDetected = useMemo(
-    () =>
-      localFamilies.find((f) =>
-        f.family.toLowerCase().includes("ador")
-      ),
-    [localFamilies]
-  );
-
   const extraDetectedBanglaFonts = useMemo(
     () =>
       localFamilies.filter(
@@ -377,7 +369,7 @@ export default function AdminAppearanceManager() {
                 ৩. বাংলা ও ইংরেজি ফন্ট নির্বাচন
               </h3>
               <p className="text-xs text-slate-500">
-                `app/fonts/` ও `public/fonts/` ফোল্ডারের ফন্ট স্বয়ংক্রিয়ভাবে যুক্ত হয়।
+                বিল্ট-ইন ও লোকাল ফোল্ডারের ফন্ট থেকে সরাসরি পছন্দমতো নির্বাচন করুন।
               </p>
             </div>
           </div>
@@ -412,15 +404,9 @@ export default function AdminAppearanceManager() {
                     </div>
                     {isAdor && (
                       <div>
-                        {adorNoirritDetected ? (
-                          <span className="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-                            লোকাল ফোল্ডারে পাওয়া গেছে ({adorNoirritDetected.filesCount}টি ফাইল)
-                          </span>
-                        ) : (
-                          <span className="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
-                            `app/fonts/`-এ ফাইল রাখলেই লোড হবে
-                          </span>
-                        )}
+                        <span className="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                          সেট করা আছে (app/fonts/Li Ador Noirrit — ১০টি স্টাইল)
+                        </span>
                       </div>
                     )}
                     <p

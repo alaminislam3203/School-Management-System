@@ -7,6 +7,7 @@ import {
   Poppins,
   Plus_Jakarta_Sans,
 } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import AuthProvider from "@/components/AuthProvider";
 import AppLayout from "@/components/common/AppLayout";
@@ -71,6 +72,64 @@ const plusJakarta = Plus_Jakarta_Sans({
   weight: ["400", "600", "700"],
   subsets: ["latin"],
   variable: "--font-jakarta",
+  display: "swap",
+  preload: false,
+});
+
+const liAdorNoirrit = localFont({
+  src: [
+    {
+      path: "./fonts/Li Ador Noirrit/Li Ador Noirrit ExtraLight.ttf",
+      weight: "200",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Li Ador Noirrit/Li Ador Noirrit ExtraLight Italic.ttf",
+      weight: "200",
+      style: "italic",
+    },
+    {
+      path: "./fonts/Li Ador Noirrit/Li Ador Noirrit Light.ttf",
+      weight: "300",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Li Ador Noirrit/Li Ador Noirrit Light Italic.ttf",
+      weight: "300",
+      style: "italic",
+    },
+    {
+      path: "./fonts/Li Ador Noirrit/Li Ador Noirrit Regular.ttf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Li Ador Noirrit/Li Ador Noirrit Italic.ttf",
+      weight: "400",
+      style: "italic",
+    },
+    {
+      path: "./fonts/Li Ador Noirrit/Li Ador Noirrit SemiBold.ttf",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Li Ador Noirrit/Li Ador Noirrit SemiBold Italic.ttf",
+      weight: "600",
+      style: "italic",
+    },
+    {
+      path: "./fonts/Li Ador Noirrit/Li Ador Noirrit Bold.ttf",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Li Ador Noirrit/Li Ador Noirrit Bold Italic.ttf",
+      weight: "700",
+      style: "italic",
+    },
+  ],
+  variable: "--font-li-ador-noirrit",
   display: "swap",
   preload: false,
 });
@@ -424,7 +483,7 @@ export default async function RootLayout({
   return (
     <html
       lang="bn"
-      className={`scroll-smooth ${exo2.variable} ${hindSiliguri.variable} ${notoSansBengali.variable} ${notoSerifBengali.variable} ${poppins.variable} ${plusJakarta.variable}`}
+      className={`scroll-smooth ${exo2.variable} ${hindSiliguri.variable} ${liAdorNoirrit.variable} ${notoSansBengali.variable} ${notoSerifBengali.variable} ${poppins.variable} ${plusJakarta.variable}`}
       suppressHydrationWarning
     >
       <head>

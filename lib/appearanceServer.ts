@@ -89,11 +89,12 @@ export function scanLocalFontFaces(): {
       const rel = path.relative(candidate.root, fullPath).replace(/\\/g, "/");
       const lowerRel = rel.toLowerCase();
 
-      // Skip special '১' glyph-only font & built-in google font folders (already loaded via next/font)
+      // Skip special '১' glyph-only font & built-in app/fonts loaded via next/font
       if (
         lowerRel.includes("clear-bangla-one") ||
         lowerRel.startsWith("exo_2/") ||
-        lowerRel.startsWith("hind_siliguri/")
+        lowerRel.startsWith("hind_siliguri/") ||
+        lowerRel.startsWith("li ador noirrit/")
       ) {
         continue;
       }

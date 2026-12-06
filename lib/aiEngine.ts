@@ -476,6 +476,9 @@ async function callExternalLLM({
   const turns = buildConversationTurns(messages, userMessage);
   const openRouterKey = process.env.OPENROUTER_API_KEY || "";
 
+  const hasAiStudioGemini =
+    Boolean(config.geminiApiKey) && config.geminiApiKey!.startsWith("AIza");
+
   const providers: string[] = [];
   if (config.preferredModel === "gemini" && config.geminiApiKey)
     providers.push("gemini");
@@ -484,12 +487,14 @@ async function callExternalLLM({
   if (config.preferredModel === "openai" && config.openaiApiKey)
     providers.push("openai");
 
-  if (config.geminiApiKey && !providers.includes("gemini"))
+  if (hasAiStudioGemini && !providers.includes("gemini"))
     providers.push("gemini");
   if (config.groqApiKey && !providers.includes("groq"))
     providers.push("groq");
   if (config.openaiApiKey && !providers.includes("openai"))
     providers.push("openai");
+  if (config.geminiApiKey && !providers.includes("gemini"))
+    providers.push("gemini");
   if (openRouterKey && !providers.includes("openrouter"))
     providers.push("openrouter");
 

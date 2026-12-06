@@ -36,6 +36,7 @@ import {
   ArrowRight,
   ArrowLeft,
   ShieldCheck,
+  Download,
 } from "lucide-react";
 import { playVisitorMessageSound, unlockChatAudio } from "@/lib/chatSound";
 
@@ -370,6 +371,10 @@ export default function AIChatbot() {
   const [openMsgMenuId, setOpenMsgMenuId] = useState<string | null>(null);
   const [editingMsgId, setEditingMsgId] = useState<string | null>(null);
   const [editingMsgText, setEditingMsgText] = useState("");
+  const [previewImage, setPreviewImage] = useState<{
+    url: string;
+    name: string;
+  } | null>(null);
   const [showAuthGate, setShowAuthGate] = useState(false);
   const [authStep, setAuthStep] = useState<1 | 2 | 3>(1);
   const [gateName, setGateName] = useState("");
@@ -2381,6 +2386,7 @@ export default function AIChatbot() {
       if (e.key === "Escape") {
         setShowAttachMenu(false);
         setOpenMsgMenuId(null);
+        setPreviewImage(null);
       }
     };
     document.addEventListener("mousedown", onPointerDown);
@@ -2696,7 +2702,7 @@ export default function AIChatbot() {
 
       {/* Expanded Chat Window (Full screen on mobile, compact card on desktop) */}
       {isOpen && (
-        <div className="relative fixed inset-0 w-screen h-[100dvh] rounded-none mb-0 z-50 sm:static sm:mb-3 sm:w-[395px] sm:h-[540px] sm:max-h-[calc(100vh-120px)] sm:rounded-3xl bg-white border-0 sm:border sm:border-slate-200/90 shadow-[0_24px_65px_-12px_rgba(5,30,54,0.35)] flex flex-col overflow-hidden">
+        <div className="fixed inset-0 w-screen h-[100dvh] rounded-none mb-0 z-50 sm:relative sm:mb-3 sm:w-[395px] sm:h-[540px] sm:max-h-[calc(100vh-120px)] sm:rounded-3xl bg-white border-0 sm:border sm:border-slate-200/90 shadow-[0_24px_65px_-12px_rgba(5,30,54,0.35)] flex flex-col overflow-hidden">
           {/* Step-by-step Login/Student Onboarding Overlay inside Chatbox */}
           {showAuthGate && !isChatAuthenticated && (
             <div className="absolute inset-0 z-50 bg-[#F4F6F9] flex flex-col justify-between p-4 sm:p-5 overflow-y-auto animate-in fade-in duration-200">
@@ -3354,20 +3360,28 @@ export default function AIChatbot() {
                             >
                               {validAttachments.map((att) =>
                                 att.kind === "image" ? (
-                                  <a
+                                  <button
                                     key={att.id}
-                                    href={att.dataUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="block rounded-xl overflow-hidden border border-white/20 bg-black/10 group/img animate-in fade-in zoom-in-95 duration-200"
-                                    title={att.name}
+                                    type="button"
+                                    onClick={() =>
+                                      setPreviewImage({
+                                        url: att.dataUrl,
+                                        name: att.name || "image.jpg",
+                                      })
+                                    }
+                                    className={`block rounded-xl overflow-hidden border border-white/25 bg-black/15 group/img animate-in fade-in zoom-in-95 duration-200 cursor-pointer ${
+                                      validAttachments.length === 1
+                                        ? "w-28 h-24 sm:w-32 sm:h-28"
+                                        : "w-24 h-20"
+                                    }`}
+                                    title="বড় করে দেখতে ক্লিক করুন"
                                   >
                                     <img
                                       src={att.dataUrl}
                                       alt={att.name}
-                                      className="w-full max-h-36 object-cover group-hover/img:scale-105 transition-transform duration-300"
+                                      className="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-300"
                                     />
-                                  </a>
+                                  </button>
                                 ) : (
                                   <a
                                     key={att.id}
@@ -3934,6 +3948,48 @@ export default function AIChatbot() {
           </span>
         )}
       </button>
+
+      {/* Fullscreen Image Lightbox Preview Modal (Top-Left Back/Cross + Top-Right Download) */}
+      {previewImage && (
+        <div
+          className="fixed inset-0 z-[100] bg-black/92 flex flex-col items-center justify-center p-4 animate-in fade-in duration-200"
+          onClick={() => setPreviewImage(null)}
+        >
+          {/* Top Action Bar */}
+          <div className="absolute top-0 inset-x-0 px-4 py-3.5 flex items-center justify-between bg-gradient-to-b from-black/70 to-transparent z-10">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setPreviewImage(null);
+              }}
+              aria-label="বন্ধ করুন"
+              title="পিছনে ফিরে যান"
+              className="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center border border-white/20 backdrop-blur-xs transition cursor-pointer"
+            >
+              <X size={20} />
+            </button>
+
+            <a
+              href={previewImage.url}
+              download={previewImage.name || "shikkhanova-image.jpg"}
+              onClick={(e) => e.stopPropagation()}
+              aria-label="ডাউনলোড করুন"
+              title="ছবিটি ডাউনলোড করুন"
+              className="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center border border-white/20 backdrop-blur-xs transition cursor-pointer"
+            >
+              <Download size={19} />
+            </a>
+          </div>
+
+          <img
+            src={previewImage.url}
+            alt={previewImage.name}
+            onClick={(e) => e.stopPropagation()}
+            className="max-w-full max-h-[82dvh] object-contain rounded-xl shadow-2xl animate-in zoom-in-95 duration-200"
+          />
+        </div>
+      )}
     </div>
   );
 }

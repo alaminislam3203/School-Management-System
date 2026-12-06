@@ -12,10 +12,13 @@ import {
   Sparkles,
   Volume2,
   VolumeX,
-  ArrowUpRight,
   RotateCcw,
   Loader2,
   PhoneCall,
+  PhoneOff,
+  Mic,
+  MicOff,
+  ArrowUpRight,
 } from "lucide-react";
 import { playVisitorMessageSound, unlockChatAudio } from "@/lib/chatSound";
 
@@ -56,6 +59,57 @@ const DEFAULT_SUGGESTIONS = [
   "অনলাইন MCQ কুইজ ও রেজাল্ট",
   "শিক্ষক পোর্টাল ও OMR টুলস",
 ];
+
+function formatCallClock(totalSec: number): string {
+  const m = Math.floor(totalSec / 60);
+  const s = totalSec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function stripMarkdownForSpeech(text = ""): string {
+  return String(text || "")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\*([^*]+)\*/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/https?:\/\/[^\s]+/g, "")
+    .replace(/^[•\-*#\d.)]+\s+/gm, "")
+    .replace(/\n{2,}/g, "। ")
+    .replace(/\n/g, " ")
+    .trim();
+}
+
+function downsampleFloat32ToInt16Base64(
+  input: Float32Array,
+  fromRate: number,
+  toRate = 16000
+): string {
+  let samples = input;
+  if (fromRate > toRate) {
+    const ratio = fromRate / toRate;
+    const newLen = Math.floor(input.length / ratio);
+    const resampled = new Float32Array(newLen);
+    for (let i = 0; i < newLen; i++) {
+      const idx = i * ratio;
+      const lo = Math.floor(idx);
+      const hi = Math.min(lo + 1, input.length - 1);
+      const frac = idx - lo;
+      resampled[i] = input[lo] * (1 - frac) + input[hi] * frac;
+    }
+    samples = resampled;
+  }
+  const pcm16 = new Int16Array(samples.length);
+  for (let i = 0; i < samples.length; i++) {
+    const s = Math.max(-1, Math.min(1, samples[i]));
+    pcm16[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
+  }
+  const bytes = new Uint8Array(pcm16.buffer);
+  let binary = "";
+  const chunkSize = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+  }
+  return btoa(binary);
+}
 
 function formatTextClean(text = "") {
   const parts = String(text).split(/(\*\*[^*]+\*\*|https?:\/\/[^\s]+)/g);
@@ -113,11 +167,50 @@ export default function AIChatbot() {
     content?: string;
   } | null>(null);
 
+  // Real-time AI Voice Call States
+  const [inCall, setInCall] = useState(false);
+  const [callEngine, setCallEngine] = useState<"gemini-live" | "voice-loop">(
+    "voice-loop"
+  );
+  const [callStage, setCallStage] = useState<
+    "connecting" | "listening" | "thinking" | "speaking" | "muted"
+  >("connecting");
+  const [callMuted, setCallMuted] = useState(false);
+  const [callLang, setCallLang] = useState<"bn" | "en">("bn");
+  const [callDurationSec, setCallDurationSec] = useState(0);
+  const [callUserCaption, setCallUserCaption] = useState("");
+  const [callAiCaption, setCallAiCaption] = useState("");
+  const [callError, setCallError] = useState("");
+  const [manualRecording, setManualRecording] = useState(false);
+
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const lastMsgIdRef = useRef<string | null>(null);
   const isInitialLoadRef = useRef(true);
   const streamIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  // Voice Call Lifecycle Refs
+  const callActiveRef = useRef(false);
+  const callMutedRef = useRef(false);
+  const callLangRef = useRef<"bn" | "en">("bn");
+  const callStageRef = useRef<
+    "connecting" | "listening" | "thinking" | "speaking" | "muted"
+  >("connecting");
+
+  useEffect(() => {
+    callStageRef.current = callStage;
+  }, [callStage]);
+  const recognitionRef = useRef<{ stop: () => void; abort: () => void } | null>(
+    null
+  );
+  const mediaStreamRef = useRef<MediaStream | null>(null);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const scriptNodeRef = useRef<ScriptProcessorNode | null>(null);
+  const liveWsRef = useRef<WebSocket | null>(null);
+  const activePlaySourcesRef = useRef<AudioBufferSourceNode[]>([]);
+  const nextPlayTimeRef = useRef(0);
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const recordedChunksRef = useRef<Blob[]>([]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -455,6 +548,709 @@ export default function AIChatbot() {
     if (next) unlockChatAudio();
   };
 
+  // Call duration timer
+  useEffect(() => {
+    if (!inCall) {
+      setCallDurationSec(0);
+      return;
+    }
+    const timer = setInterval(() => {
+      setCallDurationSec((s) => s + 1);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [inCall]);
+
+  const stopAiAudioPlayback = useCallback(() => {
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {}
+    }
+    for (const src of activePlaySourcesRef.current) {
+      try {
+        src.stop();
+      } catch {}
+    }
+    activePlaySourcesRef.current = [];
+    nextPlayTimeRef.current = 0;
+  }, []);
+
+  const stopListeningInputs = useCallback(() => {
+    if (recognitionRef.current) {
+      try {
+        recognitionRef.current.abort();
+      } catch {}
+      recognitionRef.current = null;
+    }
+    if (
+      mediaRecorderRef.current &&
+      mediaRecorderRef.current.state !== "inactive"
+    ) {
+      try {
+        mediaRecorderRef.current.stop();
+      } catch {}
+    }
+    mediaRecorderRef.current = null;
+    setManualRecording(false);
+  }, []);
+
+  const endVoiceCall = useCallback(() => {
+    callActiveRef.current = false;
+    callMutedRef.current = false;
+    setInCall(false);
+    setCallMuted(false);
+    setCallStage("connecting");
+    setCallError("");
+    stopAiAudioPlayback();
+    stopListeningInputs();
+
+    if (liveWsRef.current) {
+      try {
+        liveWsRef.current.close();
+      } catch {}
+      liveWsRef.current = null;
+    }
+    if (scriptNodeRef.current) {
+      try {
+        scriptNodeRef.current.disconnect();
+      } catch {}
+      scriptNodeRef.current = null;
+    }
+    if (audioCtxRef.current) {
+      try {
+        audioCtxRef.current.close();
+      } catch {}
+      audioCtxRef.current = null;
+    }
+    if (mediaStreamRef.current) {
+      mediaStreamRef.current.getTracks().forEach((t) => t.stop());
+      mediaStreamRef.current = null;
+    }
+  }, [stopAiAudioPlayback, stopListeningInputs]);
+
+  useEffect(() => {
+    return () => {
+      if (callActiveRef.current) endVoiceCall();
+    };
+  }, [endVoiceCall]);
+
+  const speakAndContinueRef = useRef<(text: string) => void>(() => {});
+
+  const processVoiceTurnRef = useRef<(spokenText: string) => Promise<void>>(
+    async () => {}
+  );
+
+  const startSpeechRecognitionLoop = useCallback(() => {
+    if (!callActiveRef.current || callMutedRef.current) return;
+    stopListeningInputs();
+
+    const win = window as unknown as {
+      SpeechRecognition?: new () => {
+        lang: string;
+        interimResults: boolean;
+        continuous: boolean;
+        maxAlternatives: number;
+        onresult: ((ev: {
+          results: ArrayLike<{
+            isFinal: boolean;
+            0: { transcript: string };
+          }>;
+        }) => void) | null;
+        onerror: ((ev: { error?: string }) => void) | null;
+        onend: (() => void) | null;
+        start: () => void;
+        stop: () => void;
+        abort: () => void;
+      };
+      webkitSpeechRecognition?: new () => {
+        lang: string;
+        interimResults: boolean;
+        continuous: boolean;
+        maxAlternatives: number;
+        onresult: ((ev: {
+          results: ArrayLike<{
+            isFinal: boolean;
+            0: { transcript: string };
+          }>;
+        }) => void) | null;
+        onerror: ((ev: { error?: string }) => void) | null;
+        onend: (() => void) | null;
+        start: () => void;
+        stop: () => void;
+        abort: () => void;
+      };
+    };
+
+    const SpeechCtor = win.SpeechRecognition || win.webkitSpeechRecognition;
+    if (!SpeechCtor) {
+      setCallStage("listening");
+      setCallError("কথা বলতে নিচের মাইক বাটনে ট্যাপ করুন (অটো-স্পিচ এই ব্রাউজারে সাপোর্টেড নয়)।");
+      return;
+    }
+
+    setCallError("");
+    setCallStage("listening");
+
+    try {
+      const rec = new SpeechCtor();
+      rec.lang = callLangRef.current === "en" ? "en-US" : "bn-BD";
+      rec.interimResults = true;
+      rec.continuous = false;
+      rec.maxAlternatives = 1;
+
+      let finalCaptured = "";
+      rec.onresult = (ev) => {
+        if (!callActiveRef.current) return;
+        let combined = "";
+        let isFinal = false;
+        for (let i = 0; i < ev.results.length; i++) {
+          combined += ev.results[i][0].transcript;
+          if (ev.results[i].isFinal) isFinal = true;
+        }
+        const trimmed = combined.trim();
+        if (trimmed) setCallUserCaption(trimmed);
+        if (isFinal && trimmed) {
+          finalCaptured = trimmed;
+          try {
+            rec.stop();
+          } catch {}
+          void processVoiceTurnRef.current(trimmed);
+        }
+      };
+
+      rec.onerror = (ev) => {
+        if (!callActiveRef.current) return;
+        if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+          setCallError("মাইক্রোফোন অনুমতি দেওয়া হয়নি। অনুগ্রহ করে ব্রাউজারে Mic Allow করুন।");
+          setCallMuted(true);
+          callMutedRef.current = true;
+          setCallStage("muted");
+          return;
+        }
+        if (ev.error === "no-speech" || ev.error === "aborted") return;
+      };
+
+      rec.onend = () => {
+        recognitionRef.current = null;
+        if (
+          callActiveRef.current &&
+          !callMutedRef.current &&
+          !finalCaptured &&
+          callStageRef.current !== "speaking" &&
+          callStageRef.current !== "thinking"
+        ) {
+          setTimeout(() => {
+            if (
+              callActiveRef.current &&
+              !callMutedRef.current &&
+              callStageRef.current === "listening"
+            ) {
+              startSpeechRecognitionLoop();
+            }
+          }, 260);
+        }
+      };
+
+      recognitionRef.current = rec;
+      rec.start();
+    } catch {
+      setCallError("মাইক শুরু করতে সমস্যা হয়েছে—নিচের বাটন থেকে বলুন।");
+    }
+  }, [stopListeningInputs]);
+
+  useEffect(() => {
+    speakAndContinueRef.current = (rawText: string) => {
+      if (!callActiveRef.current) return;
+      const clean = stripMarkdownForSpeech(rawText);
+      if (!clean) {
+        if (!callMutedRef.current) startSpeechRecognitionLoop();
+        return;
+      }
+      setCallAiCaption(clean);
+      setCallStage("speaking");
+
+      if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+        setTimeout(() => {
+          if (callActiveRef.current && !callMutedRef.current) {
+            startSpeechRecognitionLoop();
+          }
+        }, 1200);
+        return;
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(clean);
+        const voices = window.speechSynthesis.getVoices() || [];
+        const hasBn = /[\u0980-\u09FF]/.test(clean);
+        const preferredVoice = hasBn
+          ? voices.find((v) => /bn-BD|bn_BD/i.test(v.lang)) ||
+            voices.find((v) => /^bn/i.test(v.lang))
+          : voices.find((v) => /^en-(US|GB)/i.test(v.lang)) ||
+            voices.find((v) => /^en/i.test(v.lang));
+        if (preferredVoice) utter.voice = preferredVoice;
+        utter.lang = hasBn ? "bn-BD" : "en-US";
+        utter.rate = 1.03;
+
+        utter.onend = () => {
+          if (callActiveRef.current && !callMutedRef.current) {
+            setTimeout(() => startSpeechRecognitionLoop(), 220);
+          } else if (callActiveRef.current) {
+            setCallStage("muted");
+          }
+        };
+        utter.onerror = () => {
+          if (callActiveRef.current && !callMutedRef.current) {
+            setTimeout(() => startSpeechRecognitionLoop(), 220);
+          }
+        };
+
+        window.speechSynthesis.speak(utter);
+      } catch {
+        if (callActiveRef.current && !callMutedRef.current) {
+          startSpeechRecognitionLoop();
+        }
+      }
+    };
+  }, [startSpeechRecognitionLoop]);
+
+  useEffect(() => {
+    processVoiceTurnRef.current = async (spokenText: string) => {
+      if (!callActiveRef.current || !spokenText.trim() || !sessionId) return;
+      stopAiAudioPlayback();
+      setCallStage("thinking");
+      setCallUserCaption(spokenText.trim());
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            sessionId,
+            message: spokenText.trim(),
+            pageUrl: pathname,
+            voiceMode: true,
+            visitorName: authSession?.user?.name || undefined,
+            visitorEmail: authSession?.user?.email || undefined,
+            visitorImage: authSession?.user?.image || undefined,
+          }),
+        });
+
+        const data = (await res.json()) as {
+          userMessage?: ChatMsg;
+          replyMessage?: ChatMsg | null;
+          error?: string;
+        };
+
+        if (!callActiveRef.current) return;
+
+        if (!res.ok || !data.replyMessage) {
+          speakAndContinueRef.current(
+            data.error || "দুঃখিত, এই মুহূর্তে উত্তর দিতে সমস্যা হয়েছে। আবার বলুন।"
+          );
+          return;
+        }
+
+        setMessages((prev) => {
+          const cleanPrev = prev.filter((m) => m.id !== "welcome_msg");
+          const nextList = [...cleanPrev];
+          if (data.userMessage) nextList.push(data.userMessage);
+          if (data.replyMessage) {
+            lastMsgIdRef.current = data.replyMessage.id;
+            nextList.push(data.replyMessage);
+          }
+          return nextList;
+        });
+
+        speakAndContinueRef.current(data.replyMessage.content);
+      } catch {
+        if (callActiveRef.current) {
+          speakAndContinueRef.current("নেটওয়ার্ক সমস্যা হয়েছে, অনুগ্রহ করে আবার বলুন।");
+        }
+      }
+    };
+  }, [
+    authSession?.user?.email,
+    authSession?.user?.image,
+    authSession?.user?.name,
+    pathname,
+    sessionId,
+    stopAiAudioPlayback,
+  ]);
+
+  const startVoiceLoopEngine = useCallback(() => {
+    if (!callActiveRef.current) return;
+    setCallEngine("voice-loop");
+    setCallAiCaption(
+      callLangRef.current === "en"
+        ? "Connected! Ask me anything."
+        : "কল সংযুক্ত হয়েছে! যেকোনো প্রশ্ন করতে পারেন।"
+    );
+    speakAndContinueRef.current(
+      callLangRef.current === "en"
+        ? "Hello! I am Nova AI. Ask me anything."
+        : "হ্যালো! আমি নোভা এআই। আপনি এখন যেকোনো প্রশ্ন করতে পারেন।"
+    );
+  }, []);
+
+  const startVoiceCall = useCallback(async () => {
+    if (inCall) return;
+    unlockChatAudio();
+    if (soundEnabled) playVisitorMessageSound();
+
+    callActiveRef.current = true;
+    callMutedRef.current = false;
+    setInCall(true);
+    setCallMuted(false);
+    setCallStage("connecting");
+    setCallUserCaption("");
+    setCallAiCaption("");
+    setCallError("");
+
+    // Request Mic upfront so both engines work cleanly
+    let micStream: MediaStream | null = null;
+    try {
+      if (
+        typeof navigator !== "undefined" &&
+        navigator.mediaDevices?.getUserMedia
+      ) {
+        micStream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            channelCount: 1,
+            echoCancellation: true,
+            noiseSuppression: true,
+          },
+        });
+        if (!callActiveRef.current) {
+          micStream.getTracks().forEach((t) => t.stop());
+          return;
+        }
+        mediaStreamRef.current = micStream;
+      }
+    } catch {
+      setCallError("মাইক্রোফোন অনুমতি পাওয়া যায়নি। ব্রাউজার সেটিংস থেকে Mic Allow করুন।");
+      setCallMuted(true);
+      callMutedRef.current = true;
+      setCallStage("muted");
+      return;
+    }
+
+    // Try Primary Engine: Gemini Live Real-Time Audio WebSocket (Free Tier Ephemeral Token)
+    try {
+      const tokenRes = await fetch("/api/chat/voice", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "live_token",
+          pageUrl: pathname,
+          language: callLangRef.current,
+        }),
+      });
+      const tokenData = (await tokenRes.json().catch(() => null)) as {
+        supported?: boolean;
+        wsUrl?: string;
+        model?: string;
+      } | null;
+
+      if (!callActiveRef.current) return;
+
+      if (tokenData?.supported && tokenData.wsUrl && micStream) {
+        setCallEngine("gemini-live");
+        const ws = new WebSocket(tokenData.wsUrl);
+        liveWsRef.current = ws;
+
+        let gotAudioReply = false;
+        const AudioCtxCtor =
+          window.AudioContext ||
+          (window as unknown as { webkitAudioContext: typeof AudioContext })
+            .webkitAudioContext;
+        const audioCtx = new AudioCtxCtor({ sampleRate: 24000 });
+        audioCtxRef.current = audioCtx;
+        nextPlayTimeRef.current = 0;
+
+        const playPcm24kChunk = (base64: string) => {
+          if (!callActiveRef.current || !audioCtxRef.current) return;
+          gotAudioReply = true;
+          setCallStage("speaking");
+          const binary = atob(base64);
+          const bytes = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i++) {
+            bytes[i] = binary.charCodeAt(i);
+          }
+          const pcm16 = new Int16Array(bytes.buffer);
+          const float32 = new Float32Array(pcm16.length);
+          for (let i = 0; i < pcm16.length; i++) {
+            float32[i] = pcm16[i] / (pcm16[i] < 0 ? 0x8000 : 0x7fff);
+          }
+          const buf = audioCtxRef.current.createBuffer(1, float32.length, 24000);
+          buf.getChannelData(0).set(float32);
+          const src = audioCtxRef.current.createBufferSource();
+          src.buffer = buf;
+          src.connect(audioCtxRef.current.destination);
+          const now = audioCtxRef.current.currentTime;
+          if (nextPlayTimeRef.current < now) nextPlayTimeRef.current = now;
+          src.start(nextPlayTimeRef.current);
+          nextPlayTimeRef.current += buf.duration;
+          activePlaySourcesRef.current.push(src);
+          src.onended = () => {
+            activePlaySourcesRef.current = activePlaySourcesRef.current.filter(
+              (s) => s !== src
+            );
+            if (
+              activePlaySourcesRef.current.length === 0 &&
+              callActiveRef.current &&
+              !callMutedRef.current
+            ) {
+              setCallStage("listening");
+            }
+          };
+        };
+
+        ws.onopen = () => {
+          if (!callActiveRef.current) return;
+          setCallStage("listening");
+          setCallAiCaption(
+            callLangRef.current === "en"
+              ? "Live Voice Connected! Speak naturally."
+              : "লাইভ AI কল চালু হয়েছে! সরাসরি কথা বলুন।"
+          );
+
+          const source = audioCtx.createMediaStreamSource(micStream!);
+          const processor = audioCtx.createScriptProcessor(4096, 1, 1);
+          scriptNodeRef.current = processor;
+
+          processor.onaudioprocess = (ev) => {
+            if (
+              !callActiveRef.current ||
+              callMutedRef.current ||
+              ws.readyState !== WebSocket.OPEN
+            ) {
+              return;
+            }
+            const raw = ev.inputBuffer.getChannelData(0);
+            const base64Pcm = downsampleFloat32ToInt16Base64(
+              raw,
+              audioCtx.sampleRate,
+              16000
+            );
+            ws.send(
+              JSON.stringify({
+                realtimeInput: {
+                  mediaChunks: [
+                    { mimeType: "audio/pcm;rate=16000", data: base64Pcm },
+                  ],
+                },
+              })
+            );
+          };
+
+          source.connect(processor);
+          processor.connect(audioCtx.destination);
+        };
+
+        ws.onmessage = async (event) => {
+          if (!callActiveRef.current) return;
+          try {
+            const rawText =
+              event.data instanceof Blob
+                ? await event.data.text()
+                : String(event.data);
+            const msg = JSON.parse(rawText) as {
+              serverContent?: {
+                interrupted?: boolean;
+                turnComplete?: boolean;
+                inputTranscription?: { text?: string };
+                outputTranscription?: { text?: string };
+                modelTurn?: {
+                  parts?: {
+                    text?: string;
+                    inlineData?: { mimeType?: string; data?: string };
+                  }[];
+                };
+              };
+            };
+
+            if (msg.serverContent?.interrupted) {
+              stopAiAudioPlayback();
+              setCallStage(callMutedRef.current ? "muted" : "listening");
+            }
+            if (msg.serverContent?.inputTranscription?.text) {
+              setCallUserCaption(msg.serverContent.inputTranscription.text);
+            }
+            if (msg.serverContent?.outputTranscription?.text) {
+              setCallAiCaption(msg.serverContent.outputTranscription.text);
+            }
+            if (msg.serverContent?.modelTurn?.parts) {
+              for (const part of msg.serverContent.modelTurn.parts) {
+                if (
+                  part.inlineData?.data &&
+                  part.inlineData.mimeType?.startsWith("audio/pcm")
+                ) {
+                  playPcm24kChunk(part.inlineData.data);
+                } else if (part.text) {
+                  setCallAiCaption(part.text);
+                }
+              }
+            }
+          } catch {}
+        };
+
+        ws.onerror = () => {
+          if (!gotAudioReply && callActiveRef.current) {
+            try {
+              ws.close();
+            } catch {}
+            liveWsRef.current = null;
+            if (scriptNodeRef.current) {
+              try {
+                scriptNodeRef.current.disconnect();
+              } catch {}
+              scriptNodeRef.current = null;
+            }
+            if (audioCtxRef.current) {
+              try {
+                audioCtxRef.current.close();
+              } catch {}
+              audioCtxRef.current = null;
+            }
+            startVoiceLoopEngine();
+          }
+        };
+
+        ws.onclose = () => {
+          if (!gotAudioReply && callActiveRef.current) {
+            liveWsRef.current = null;
+            if (scriptNodeRef.current) {
+              try {
+                scriptNodeRef.current.disconnect();
+              } catch {}
+              scriptNodeRef.current = null;
+            }
+            if (audioCtxRef.current) {
+              try {
+                audioCtxRef.current.close();
+              } catch {}
+              audioCtxRef.current = null;
+            }
+            startVoiceLoopEngine();
+          }
+        };
+
+        return;
+      }
+    } catch {
+      // Fall through cleanly to continuous voice loop
+    }
+
+    // Seamless Free Fallback Engine: Hands-Free Voice Loop
+    startVoiceLoopEngine();
+  }, [
+    inCall,
+    pathname,
+    soundEnabled,
+    startVoiceLoopEngine,
+    stopAiAudioPlayback,
+  ]);
+
+  const toggleCallMute = () => {
+    const nextMuted = !callMuted;
+    setCallMuted(nextMuted);
+    callMutedRef.current = nextMuted;
+    if (nextMuted) {
+      stopListeningInputs();
+      setCallStage("muted");
+    } else {
+      setCallStage("listening");
+      if (callEngine === "voice-loop") {
+        startSpeechRecognitionLoop();
+      }
+    }
+  };
+
+  const handleInterruptOrTapSpeak = async () => {
+    if (!inCall) return;
+    stopAiAudioPlayback();
+
+    const win = window as unknown as {
+      SpeechRecognition?: unknown;
+      webkitSpeechRecognition?: unknown;
+    };
+    const hasWebSpeech = Boolean(
+      win.SpeechRecognition || win.webkitSpeechRecognition
+    );
+
+    if (callEngine === "voice-loop" && !hasWebSpeech && mediaStreamRef.current) {
+      // Push-to-talk MediaRecorder fallback for Firefox / Safari
+      if (!manualRecording) {
+        try {
+          recordedChunksRef.current = [];
+          const mr = new MediaRecorder(mediaStreamRef.current);
+          mr.ondataavailable = (e) => {
+            if (e.data.size > 0) recordedChunksRef.current.push(e.data);
+          };
+          mr.onstop = async () => {
+            setManualRecording(false);
+            if (!callActiveRef.current || recordedChunksRef.current.length === 0)
+              return;
+            setCallStage("thinking");
+            const blob = new Blob(recordedChunksRef.current, {
+              type: mr.mimeType || "audio/webm",
+            });
+            const form = new FormData();
+            form.append("audio", blob, "voice.webm");
+            form.append("language", callLangRef.current);
+            try {
+              const sttRes = await fetch("/api/chat/voice", {
+                method: "POST",
+                body: form,
+              });
+              const sttData = (await sttRes.json()) as {
+                success?: boolean;
+                transcript?: string;
+              };
+              if (sttData.success && sttData.transcript) {
+                void processVoiceTurnRef.current(sttData.transcript);
+              } else {
+                setCallStage("listening");
+                setCallError("কথা বোঝা যায়নি—মাইক বাটনে ট্যাপ করে আবার বলুন।");
+              }
+            } catch {
+              setCallStage("listening");
+            }
+          };
+          mediaRecorderRef.current = mr;
+          mr.start();
+          setManualRecording(true);
+          setCallStage("listening");
+          setCallError("");
+        } catch {
+          setCallError("রেকর্ডিং শুরু করা যায়নি।");
+        }
+      } else {
+        mediaRecorderRef.current?.stop();
+      }
+      return;
+    }
+
+    if (callEngine === "voice-loop") {
+      setCallMuted(false);
+      callMutedRef.current = false;
+      startSpeechRecognitionLoop();
+    } else {
+      setCallStage("listening");
+    }
+  };
+
+  const toggleCallLanguage = () => {
+    const nextLang = callLang === "bn" ? "en" : "bn";
+    setCallLang(nextLang);
+    callLangRef.current = nextLang;
+    if (callEngine === "voice-loop" && !callMutedRef.current) {
+      stopAiAudioPlayback();
+      startSpeechRecognitionLoop();
+    }
+  };
+
   useEffect(() => {
     if (typeof window === "undefined") return;
     const onScroll = () => {
@@ -630,6 +1426,23 @@ export default function AIChatbot() {
             </div>
 
             <div className="flex items-center gap-1 shrink-0">
+              {mode === "ai" && (
+                <button
+                  type="button"
+                  onClick={inCall ? endVoiceCall : startVoiceCall}
+                  title={inCall ? "কল কাটুন" : "Nova AI-কে ভয়েস কল করুন"}
+                  aria-label={
+                    inCall ? "End AI Voice Call" : "Start AI Voice Call"
+                  }
+                  className={`p-1.5 rounded-lg transition cursor-pointer ${
+                    inCall
+                      ? "bg-emerald-500 text-white animate-pulse shadow-sm"
+                      : "text-emerald-300 hover:text-white hover:bg-white/15"
+                  }`}
+                >
+                  <PhoneCall size={15} />
+                </button>
+              )}
               <button
                 type="button"
                 onClick={toggleSound}
@@ -648,7 +1461,10 @@ export default function AIChatbot() {
               </button>
               <button
                 type="button"
-                onClick={() => setIsOpen(false)}
+                onClick={() => {
+                  if (inCall) endVoiceCall();
+                  setIsOpen(false);
+                }}
                 title="বন্ধ করুন"
                 className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition"
               >
@@ -657,6 +1473,151 @@ export default function AIChatbot() {
               </button>
             </div>
           </div>
+
+          {inCall ? (
+            /* Live Real-Time AI Voice Call Screen */
+            <div className="flex-1 flex flex-col justify-between bg-gradient-to-b from-[#051e36] via-[#092344] to-[#041427] text-white p-5 relative overflow-hidden">
+              {/* Top Call Meta Bar */}
+              <div className="flex items-center justify-between gap-2 relative z-10">
+                <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold">
+                  <span
+                    className={`w-2 h-2 rounded-full ${
+                      callStage === "connecting"
+                        ? "bg-amber-400 animate-pulse"
+                        : callStage === "muted"
+                          ? "bg-slate-400"
+                          : "bg-emerald-400 animate-ping"
+                    }`}
+                  />
+                  <span className="font-mono">
+                    {formatCallClock(callDurationSec)}
+                  </span>
+                  <span className="text-slate-300">•</span>
+                  <span className="text-emerald-300">
+                    {callEngine === "gemini-live"
+                      ? "Gemini Live HD"
+                      : "Nova Live Call"}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={toggleCallLanguage}
+                  className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-extrabold text-amber-300 transition cursor-pointer"
+                  title="ভাষা পরিবর্তন করুন"
+                >
+                  {callLang === "bn" ? "বাংলা ⇄ EN" : "EN ⇄ বাংলা"}
+                </button>
+              </div>
+
+              {/* Center Animated Voice Orb & Live Captions */}
+              <div className="flex-1 flex flex-col items-center justify-center text-center gap-5 relative z-10 my-2">
+                <div className="relative flex items-center justify-center">
+                  <span
+                    className={`absolute w-32 h-32 rounded-full blur-xl transition-all duration-500 ${
+                      callStage === "speaking"
+                        ? "bg-[#C8102E]/45 scale-125 animate-pulse"
+                        : callStage === "listening"
+                          ? "bg-emerald-500/35 scale-110 animate-pulse"
+                          : callStage === "thinking"
+                            ? "bg-sky-500/40 scale-105 animate-spin"
+                            : "bg-slate-500/20 scale-95"
+                    }`}
+                  />
+                  <button
+                    type="button"
+                    onClick={handleInterruptOrTapSpeak}
+                    className={`relative w-24 h-24 rounded-full border-2 flex flex-col items-center justify-center shadow-2xl transition-all cursor-pointer ${
+                      callStage === "speaking"
+                        ? "bg-gradient-to-br from-[#C8102E] to-[#7c0a1d] border-red-300/60 scale-105"
+                        : callStage === "listening"
+                          ? "bg-gradient-to-br from-emerald-500 to-teal-700 border-emerald-200/60"
+                          : callStage === "thinking"
+                            ? "bg-gradient-to-br from-sky-500 to-blue-700 border-sky-200/60"
+                            : "bg-slate-800 border-slate-500/50"
+                    }`}
+                    title="কথা বলতে বা থামাতে ট্যাপ করুন"
+                  >
+                    {callStage === "thinking" ? (
+                      <Loader2 size={28} className="animate-spin text-white" />
+                    ) : callStage === "speaking" ? (
+                      <Volume2 size={28} className="text-white animate-pulse" />
+                    ) : callStage === "muted" ? (
+                      <MicOff size={26} className="text-slate-300" />
+                    ) : (
+                      <Mic size={28} className="text-white" />
+                    )}
+                  </button>
+                </div>
+
+                <div className="space-y-1">
+                  <div className="text-sm font-extrabold tracking-tight text-white">
+                    {callStage === "connecting"
+                      ? "সংযুক্ত হচ্ছে..."
+                      : callStage === "muted"
+                        ? "মাইক মিউট করা আছে"
+                        : callStage === "thinking"
+                          ? "Nova AI ভাবছে..."
+                          : callStage === "speaking"
+                            ? "Nova AI বলছে... (থামাতে ট্যাপ করুন)"
+                            : manualRecording
+                              ? "রেকর্ড হচ্ছে... শেষ হলে ট্যাপ করুন"
+                              : "আমি শুনছি — সরাসরি কথা বলুন"}
+                  </div>
+                  {callError && (
+                    <p className="text-[11px] text-amber-300 px-3">
+                      {callError}
+                    </p>
+                  )}
+                </div>
+
+                {(callUserCaption || callAiCaption) && (
+                  <div className="w-full max-h-36 overflow-y-auto bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3 text-left space-y-1.5 text-xs">
+                    {callUserCaption && (
+                      <p className="text-emerald-200 leading-snug">
+                        <span className="font-bold text-white">আপনি: </span>
+                        {callUserCaption}
+                      </p>
+                    )}
+                    {callAiCaption && (
+                      <p className="text-slate-100 leading-snug">
+                        <span className="font-bold text-amber-300">
+                          Nova AI:{" "}
+                        </span>
+                        {callAiCaption}
+                      </p>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {/* Bottom Call Action Buttons */}
+              <div className="flex items-center justify-center gap-5 pt-2 relative z-10">
+                <button
+                  type="button"
+                  onClick={toggleCallMute}
+                  className={`w-12 h-12 rounded-full flex items-center justify-center border transition cursor-pointer ${
+                    callMuted
+                      ? "bg-amber-500 text-slate-950 border-amber-300"
+                      : "bg-white/15 hover:bg-white/25 text-white border-white/20"
+                  }`}
+                  title={callMuted ? "মাইক অন করুন" : "মাইক মিউট করুন"}
+                >
+                  {callMuted ? <MicOff size={20} /> : <Mic size={20} />}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={endVoiceCall}
+                  className="w-14 h-14 rounded-full bg-[#dc2626] hover:bg-[#b91c1c] text-white flex items-center justify-center shadow-lg shadow-red-900/40 transition hover:scale-105 cursor-pointer"
+                  title="কল শেষ করুন"
+                >
+                  <PhoneOff size={22} />
+                </button>
+              </div>
+            </div>
+          ) : (
+            <>
 
           {/* Mode / Action Sub-bar */}
           <div className="bg-slate-50 border-b border-slate-200/80 px-3.5 py-2 flex items-center justify-between gap-2 shrink-0">
@@ -818,6 +1779,8 @@ export default function AIChatbot() {
               )}
             </button>
           </form>
+            </>
+          )}
         </div>
       )}
 

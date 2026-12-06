@@ -1993,6 +1993,7 @@ export default function AIChatbot() {
     inCall,
     prefetchThinkingClips,
     requestMicAccess,
+    requireChatAuthOrRun,
     soundEnabled,
     startVoiceLoopEngine,
     stopVoiceDictation,
@@ -2345,7 +2346,7 @@ export default function AIChatbot() {
       stopVoiceDictation();
       setDictationError("মাইক্রোফোন অনুমতি দেওয়া হয়নি।");
     }
-  }, [input, stopVoiceDictation]);
+  }, [input, requireChatAuthOrRun, stopVoiceDictation]);
 
   const toggleCallLanguage = () => {
     const nextLang = callLang === "bn" ? "en" : "bn";

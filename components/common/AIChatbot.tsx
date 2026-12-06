@@ -1490,14 +1490,6 @@ export default function AIChatbot() {
       return;
     }
 
-    const win = window as unknown as {
-      SpeechRecognition?: unknown;
-      webkitSpeechRecognition?: unknown;
-    };
-    const hasWebSpeech = Boolean(
-      win.SpeechRecognition || win.webkitSpeechRecognition
-    );
-
     if (callEngine === "voice-loop" && !hasWebSpeech && mediaStreamRef.current) {
       // Push-to-talk MediaRecorder fallback for Firefox / Safari
       if (!manualRecording) {

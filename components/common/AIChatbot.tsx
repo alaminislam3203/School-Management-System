@@ -280,7 +280,7 @@ export default function AIChatbot() {
   const animateStreamReply = (msg: ChatMsg) => {
     if (streamIntervalRef.current) clearInterval(streamIntervalRef.current);
     const full = msg.content || "";
-    if (!full || full.length < 18) {
+    if (!full || full.length < 36) {
       setStreamingMsgId(null);
       setStreamedText("");
       return;
@@ -289,7 +289,7 @@ export default function AIChatbot() {
     setStreamingMsgId(msg.id);
     setStreamedText("");
     let idx = 0;
-    const step = Math.max(3, Math.ceil(full.length / 28));
+    const step = Math.max(16, Math.ceil(full.length / 8));
     streamIntervalRef.current = setInterval(() => {
       idx += step;
       if (idx >= full.length) {
@@ -299,7 +299,7 @@ export default function AIChatbot() {
       } else {
         setStreamedText(full.slice(0, idx));
       }
-    }, 18);
+    }, 10);
   };
 
   const handleSend = async (customText?: string) => {

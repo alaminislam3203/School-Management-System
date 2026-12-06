@@ -148,11 +148,7 @@ async function getLiveKnowledge(): Promise<LiveKnowledgeSnapshot> {
         `SELECT "title", "categoryLabel", "date", "summary", "content", "targetClass" FROM "Notice" ORDER BY "isPinned" DESC, "createdAt" DESC LIMIT 8`
       )
       .catch(() => [] as NoticeRow[]),
-    prisma
-      .$queryRawUnsafe<AchieverRow[]>(
-        `SELECT "name", "classLabel", "achievement", "institution", "year" FROM "SuccessStory" ORDER BY "createdAt" DESC LIMIT 8`
-      )
-      .catch(() => [] as AchieverRow[]),
+    Promise.resolve([] as AchieverRow[]),
   ]);
 
   const settingsMap = new Map<string, string>();
@@ -456,16 +452,35 @@ function buildConversationTurns(
 }
 
 const discoveredModelsCache = new Map<string, { models: string[]; ts: number }>();
+const blockedProviderCache = new Map<string, number>();
+let lastWorkingRoute: {
+  provider: "gemini" | "groq" | "openai";
+  model: string;
+  keyTail: string;
+  ts: number;
+} | null = null;
+
+const ROUTE_CACHE_TTL_MS = 15 * 60_000;
+const BLOCKED_PROVIDER_TTL_MS = 3 * 60_000;
+
+function isProviderTemporarilyBlocked(provider: string, key: string): boolean {
+  const until = blockedProviderCache.get(`${provider}:${key.slice(-6)}`);
+  return Boolean(until && Date.now() < until);
+}
+
+function markProviderBlocked(provider: string, key: string): void {
+  blockedProviderCache.set(
+    `${provider}:${key.slice(-6)}`,
+    Date.now() + BLOCKED_PROVIDER_TTL_MS
+  );
+}
 
 async function resolveGeminiModels(apiKey: string): Promise<string[]> {
   const defaults = [
-    "gemini-3.8-flash",
     "gemini-3.5-flash-lite",
+    "gemini-3.8-flash",
     "gemini-3.5-flash",
-    "gemini-3.0-flash",
     "gemini-2.5-flash",
-    "gemini-2.5-flash-lite",
-    "gemini-2.0-flash",
   ];
   const cacheKey = `gemini:${apiKey.slice(-6)}`;
   const cached = discoveredModelsCache.get(cacheKey);
@@ -478,7 +493,7 @@ async function resolveGeminiModels(apiKey: string): Promise<string[]> {
       `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(
         apiKey
       )}`,
-      { signal: AbortSignal.timeout(4000) }
+      { signal: AbortSignal.timeout(2500) }
     );
     if (res.ok) {
       const data = (await res.json()) as {
@@ -499,7 +514,7 @@ async function resolveGeminiModels(apiKey: string): Promise<string[]> {
           ...live
             .filter((id) => !defaults.includes(id) && /flash|pro|gemma/i.test(id))
             .sort((a, b) => (/flash/i.test(a) ? -1 : 1) - (/flash/i.test(b) ? -1 : 1)),
-        ].slice(0, 6);
+        ].slice(0, 3);
         if (prioritized.length > 0) {
           discoveredModelsCache.set(cacheKey, { models: prioritized, ts: Date.now() });
           return prioritized;
@@ -509,15 +524,14 @@ async function resolveGeminiModels(apiKey: string): Promise<string[]> {
   } catch {
     // Use defaults if discovery fails
   }
-  return defaults;
+  return defaults.slice(0, 3);
 }
 
 async function resolveGroqModels(apiKey: string): Promise<string[]> {
   const defaults = [
-    "llama-3.3-70b-versatile",
     "llama-3.1-8b-instant",
+    "llama-3.3-70b-versatile",
     "openai/gpt-oss-120b",
-    "meta-llama/llama-4-scout-17b-16e-instruct",
   ];
   const cacheKey = `groq:${apiKey.slice(-6)}`;
   const cached = discoveredModelsCache.get(cacheKey);
@@ -528,7 +542,7 @@ async function resolveGroqModels(apiKey: string): Promise<string[]> {
   try {
     const res = await fetch("https://api.groq.com/openai/v1/models", {
       headers: { Authorization: `Bearer ${apiKey}` },
-      signal: AbortSignal.timeout(4000),
+      signal: AbortSignal.timeout(2500),
     });
     if (res.ok) {
       const data = (await res.json()) as { data?: { id?: string }[] };
@@ -541,13 +555,13 @@ async function resolveGroqModels(apiKey: string): Promise<string[]> {
         );
       if (live.length > 0) {
         const score = (id: string) => {
-          if (/llama-3\.3|llama-4/i.test(id)) return 1;
+          if (/llama-3\.1-8b|llama-3\.3|llama-4/i.test(id)) return 1;
           if (/gpt-oss|qwen/i.test(id)) return 2;
-          if (/llama-3\.1|llama3/i.test(id)) return 3;
+          if (/llama/i.test(id)) return 3;
           if (/deepseek|gemma|mixtral|kimi/i.test(id)) return 4;
           return 5;
         };
-        const sorted = [...live].sort((a, b) => score(a) - score(b)).slice(0, 5);
+        const sorted = [...live].sort((a, b) => score(a) - score(b)).slice(0, 3);
         discoveredModelsCache.set(cacheKey, { models: sorted, ts: Date.now() });
         return sorted;
       }
@@ -556,6 +570,73 @@ async function resolveGroqModels(apiKey: string): Promise<string[]> {
     // Use defaults if discovery fails
   }
   return defaults;
+}
+
+async function invokeGeminiSingle(
+  apiKey: string,
+  model: string,
+  systemPrompt: string,
+  contents: { role: string; parts: { text: string }[] }[],
+  maxTokens: number
+): Promise<{ text?: string; status: number }> {
+  const res = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
+      apiKey
+    )}`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(8000),
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents,
+        generationConfig: { temperature: 0.75, maxOutputTokens: maxTokens },
+      }),
+    }
+  );
+  if (res.ok) {
+    const data = (await res.json()) as {
+      candidates?: { content?: { parts?: { text?: string }[] } }[];
+    };
+    return { text: data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim(), status: res.status };
+  }
+  const errTxt = await res.text().catch(() => "");
+  console.warn(`[NovaAI] Gemini ${model} HTTP ${res.status}:`, errTxt.slice(0, 180));
+  return { status: res.status };
+}
+
+async function invokeOpenAiCompatible(
+  url: string,
+  apiKey: string,
+  model: string,
+  systemPrompt: string,
+  turns: Array<{ role: "user" | "assistant"; content: string }>,
+  maxTokens: number,
+  label: string
+): Promise<{ text?: string; status: number }> {
+  const res = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${apiKey}`,
+    },
+    signal: AbortSignal.timeout(8000),
+    body: JSON.stringify({
+      model,
+      messages: [{ role: "system", content: systemPrompt }, ...turns],
+      temperature: 0.75,
+      max_tokens: maxTokens,
+    }),
+  });
+  if (res.ok) {
+    const data = (await res.json()) as {
+      choices?: { message?: { content?: string } }[];
+    };
+    return { text: data?.choices?.[0]?.message?.content?.trim(), status: res.status };
+  }
+  const errTxt = await res.text().catch(() => "");
+  console.warn(`[NovaAI] ${label} ${model} HTTP ${res.status}:`, errTxt.slice(0, 180));
+  return { status: res.status };
 }
 
 async function callExternalLLM({
@@ -584,8 +665,91 @@ async function callExternalLLM({
   );
 
   const turns = buildConversationTurns(messages, userMessage);
+  const maxTokens = /বিস্তারিত|রচনা|essay|story|গল্প|code|program|কবিতা|লিখে দাও/i.test(
+    userMessage
+  )
+    ? 1600
+    : 1024;
   const openRouterKey = getOpenRouterApiKey();
   const providerErrors: string[] = [];
+
+  const geminiContents = turns.map((h) => ({
+    role: h.role === "assistant" ? "model" : "user",
+    parts: [{ text: h.content }],
+  }));
+
+  // 0. Superfast 1-hop cache: hit the last proven-working provider + model directly
+  if (
+    lastWorkingRoute &&
+    Date.now() - lastWorkingRoute.ts < ROUTE_CACHE_TTL_MS &&
+    (config.preferredModel === "auto" ||
+      config.preferredModel === lastWorkingRoute.provider)
+  ) {
+    try {
+      if (
+        lastWorkingRoute.provider === "gemini" &&
+        config.geminiApiKey &&
+        config.geminiApiKey.slice(-6) === lastWorkingRoute.keyTail
+      ) {
+        const hit = await invokeGeminiSingle(
+          config.geminiApiKey,
+          lastWorkingRoute.model,
+          systemPrompt,
+          geminiContents,
+          maxTokens
+        );
+        if (hit.text) {
+          return {
+            result: { text: hit.text, provider: lastWorkingRoute.model },
+            providerErrors,
+          };
+        }
+      } else if (
+        lastWorkingRoute.provider === "groq" &&
+        config.groqApiKey &&
+        config.groqApiKey.slice(-6) === lastWorkingRoute.keyTail
+      ) {
+        const hit = await invokeOpenAiCompatible(
+          "https://api.groq.com/openai/v1/chat/completions",
+          config.groqApiKey,
+          lastWorkingRoute.model,
+          systemPrompt,
+          turns,
+          maxTokens,
+          "Groq"
+        );
+        if (hit.text) {
+          return {
+            result: { text: hit.text, provider: `groq-${lastWorkingRoute.model}` },
+            providerErrors,
+          };
+        }
+      } else if (
+        lastWorkingRoute.provider === "openai" &&
+        config.openaiApiKey &&
+        config.openaiApiKey.slice(-6) === lastWorkingRoute.keyTail
+      ) {
+        const hit = await invokeOpenAiCompatible(
+          "https://api.openai.com/v1/chat/completions",
+          config.openaiApiKey,
+          lastWorkingRoute.model,
+          systemPrompt,
+          turns,
+          maxTokens,
+          "OpenAI"
+        );
+        if (hit.text) {
+          return {
+            result: { text: hit.text, provider: `openai-${lastWorkingRoute.model}` },
+            providerErrors,
+          };
+        }
+      }
+    } catch {
+      // Fall back to provider loop
+    }
+    lastWorkingRoute = null;
+  }
 
   const hasValidGeminiKey =
     Boolean(config.geminiApiKey) &&
@@ -599,10 +763,10 @@ async function callExternalLLM({
   if (config.preferredModel === "openai" && config.openaiApiKey)
     providers.push("openai");
 
-  if (hasValidGeminiKey && !providers.includes("gemini"))
-    providers.push("gemini");
   if (config.groqApiKey && !providers.includes("groq"))
     providers.push("groq");
+  if (hasValidGeminiKey && !providers.includes("gemini"))
+    providers.push("gemini");
   if (config.openaiApiKey && !providers.includes("openai"))
     providers.push("openai");
   if (config.geminiApiKey && !providers.includes("gemini"))
@@ -612,181 +776,162 @@ async function callExternalLLM({
 
   for (const provider of providers) {
     try {
-      if (provider === "gemini" && config.geminiApiKey) {
-        const geminiModels = await resolveGeminiModels(config.geminiApiKey);
-        const contents = turns.map((h) => ({
-          role: h.role === "assistant" ? "model" : "user",
-          parts: [{ text: h.content }],
-        }));
-        const isAqKey = config.geminiApiKey.startsWith("AQ.");
-        let lastGeminiErr = "";
-
-        for (const model of geminiModels) {
-          const glEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
-            config.geminiApiKey
-          )}`;
-          const res = await fetch(glEndpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              systemInstruction: { parts: [{ text: systemPrompt }] },
-              contents,
-              generationConfig: { temperature: 0.75, maxOutputTokens: 1800 },
-            }),
-          });
-          if (res.ok) {
-            const data = (await res.json()) as {
-              candidates?: { content?: { parts?: { text?: string }[] } }[];
-            };
-            const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (reply) {
-              return { result: { text: reply.trim(), provider: model }, providerErrors };
-            }
-          } else {
-            const errTxt = await res.text().catch(() => "");
-            lastGeminiErr = `Gemini ${model} (HTTP ${res.status})`;
-            console.warn(`[NovaAI] Gemini ${model} HTTP ${res.status}:`, errTxt.slice(0, 180));
-
-            // Only try Vertex Express endpoint if generativelanguage rejected auth for an AQ. key
-            if (isAqKey && (res.status === 401 || res.status === 403)) {
-              const vertexEndpoint = `https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent?key=${encodeURIComponent(
-                config.geminiApiKey
-              )}`;
-              const vRes = await fetch(vertexEndpoint, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  systemInstruction: { parts: [{ text: systemPrompt }] },
-                  contents,
-                  generationConfig: { temperature: 0.75, maxOutputTokens: 1800 },
-                }),
-              });
-              if (vRes.ok) {
-                const vData = (await vRes.json()) as {
-                  candidates?: { content?: { parts?: { text?: string }[] } }[];
-                };
-                const vReply = vData?.candidates?.[0]?.content?.parts?.[0]?.text;
-                if (vReply) {
-                  return { result: { text: vReply.trim(), provider: model }, providerErrors };
-                }
-              }
-            }
-
-            if (res.status === 401 || res.status === 403 || res.status === 429) break;
-          }
-        }
-        if (lastGeminiErr) providerErrors.push(lastGeminiErr);
-      }
-
       if (provider === "groq" && config.groqApiKey) {
+        if (isProviderTemporarilyBlocked("groq", config.groqApiKey)) {
+          providerErrors.push("Groq (cooldown)");
+          continue;
+        }
         const groqModels = await resolveGroqModels(config.groqApiKey);
         let lastGroqErr = "";
         for (const model of groqModels) {
-          const res = await fetch(
+          const hit = await invokeOpenAiCompatible(
             "https://api.groq.com/openai/v1/chat/completions",
-            {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${config.groqApiKey}`,
-              },
-              body: JSON.stringify({
-                model,
-                messages: [{ role: "system", content: systemPrompt }, ...turns],
-                temperature: 0.75,
-                max_tokens: 1800,
-              }),
-            }
+            config.groqApiKey,
+            model,
+            systemPrompt,
+            turns,
+            maxTokens,
+            "Groq"
           );
-          if (res.ok) {
-            const data = (await res.json()) as {
-              choices?: { message?: { content?: string } }[];
+          if (hit.text) {
+            lastWorkingRoute = {
+              provider: "groq",
+              model,
+              keyTail: config.groqApiKey.slice(-6),
+              ts: Date.now(),
             };
-            const reply = data?.choices?.[0]?.message?.content;
-            if (reply) {
-              return {
-                result: { text: reply.trim(), provider: `groq-${model}` },
-                providerErrors,
-              };
-            }
-          } else {
-            const errTxt = await res.text().catch(() => "");
-            lastGroqErr = `Groq ${model} (HTTP ${res.status})`;
-            console.warn(`[NovaAI] Groq ${model} HTTP ${res.status}:`, errTxt.slice(0, 180));
-            if (res.status === 401 || res.status === 403 || res.status === 429) break;
+            return {
+              result: { text: hit.text, provider: `groq-${model}` },
+              providerErrors,
+            };
+          }
+          lastGroqErr = `Groq ${model} (HTTP ${hit.status})`;
+          if (hit.status === 401 || hit.status === 403 || hit.status === 429) {
+            markProviderBlocked("groq", config.groqApiKey);
+            break;
           }
         }
         if (lastGroqErr) providerErrors.push(lastGroqErr);
       }
 
+      if (provider === "gemini" && config.geminiApiKey) {
+        if (isProviderTemporarilyBlocked("gemini", config.geminiApiKey)) {
+          providerErrors.push("Gemini (cooldown)");
+          continue;
+        }
+        const geminiModels = await resolveGeminiModels(config.geminiApiKey);
+        const isAqKey = config.geminiApiKey.startsWith("AQ.");
+        let lastGeminiErr = "";
+
+        for (const model of geminiModels) {
+          const hit = await invokeGeminiSingle(
+            config.geminiApiKey,
+            model,
+            systemPrompt,
+            geminiContents,
+            maxTokens
+          );
+          if (hit.text) {
+            lastWorkingRoute = {
+              provider: "gemini",
+              model,
+              keyTail: config.geminiApiKey.slice(-6),
+              ts: Date.now(),
+            };
+            return { result: { text: hit.text, provider: model }, providerErrors };
+          }
+          lastGeminiErr = `Gemini ${model} (HTTP ${hit.status})`;
+
+          if (isAqKey && (hit.status === 401 || hit.status === 403)) {
+            const vRes = await fetch(
+              `https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent?key=${encodeURIComponent(
+                config.geminiApiKey
+              )}`,
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                signal: AbortSignal.timeout(8000),
+                body: JSON.stringify({
+                  systemInstruction: { parts: [{ text: systemPrompt }] },
+                  contents: geminiContents,
+                  generationConfig: { temperature: 0.75, maxOutputTokens: maxTokens },
+                }),
+              }
+            );
+            if (vRes.ok) {
+              const vData = (await vRes.json()) as {
+                candidates?: { content?: { parts?: { text?: string }[] } }[];
+              };
+              const vReply = vData?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+              if (vReply) {
+                return { result: { text: vReply, provider: model }, providerErrors };
+              }
+            }
+          }
+
+          if (hit.status === 401 || hit.status === 403 || hit.status === 429) {
+            markProviderBlocked("gemini", config.geminiApiKey);
+            break;
+          }
+        }
+        if (lastGeminiErr) providerErrors.push(lastGeminiErr);
+      }
+
       if (provider === "openai" && config.openaiApiKey) {
+        if (isProviderTemporarilyBlocked("openai", config.openaiApiKey)) {
+          providerErrors.push("OpenAI (cooldown)");
+          continue;
+        }
         const openaiModels = ["gpt-4o-mini", "gpt-4o"];
         let lastOpenAiErr = "";
         for (const model of openaiModels) {
-          const res = await fetch("https://api.openai.com/v1/chat/completions", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${config.openaiApiKey}`,
-            },
-            body: JSON.stringify({
+          const hit = await invokeOpenAiCompatible(
+            "https://api.openai.com/v1/chat/completions",
+            config.openaiApiKey,
+            model,
+            systemPrompt,
+            turns,
+            maxTokens,
+            "OpenAI"
+          );
+          if (hit.text) {
+            lastWorkingRoute = {
+              provider: "openai",
               model,
-              messages: [{ role: "system", content: systemPrompt }, ...turns],
-              temperature: 0.75,
-              max_tokens: 1800,
-            }),
-          });
-          if (res.ok) {
-            const data = (await res.json()) as {
-              choices?: { message?: { content?: string } }[];
+              keyTail: config.openaiApiKey.slice(-6),
+              ts: Date.now(),
             };
-            const reply = data?.choices?.[0]?.message?.content;
-            if (reply) {
-              return {
-                result: { text: reply.trim(), provider: `openai-${model}` },
-                providerErrors,
-              };
-            }
-          } else {
-            const errTxt = await res.text().catch(() => "");
-            lastOpenAiErr = `OpenAI ${model} (HTTP ${res.status})`;
-            console.warn(`[NovaAI] OpenAI ${model} HTTP ${res.status}:`, errTxt.slice(0, 180));
-            if (res.status === 401 || res.status === 403 || res.status === 429) break;
+            return {
+              result: { text: hit.text, provider: `openai-${model}` },
+              providerErrors,
+            };
+          }
+          lastOpenAiErr = `OpenAI ${model} (HTTP ${hit.status})`;
+          if (hit.status === 401 || hit.status === 403 || hit.status === 429) {
+            markProviderBlocked("openai", config.openaiApiKey);
+            break;
           }
         }
         if (lastOpenAiErr) providerErrors.push(lastOpenAiErr);
       }
 
       if (provider === "openrouter" && openRouterKey) {
-        const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${openRouterKey}`,
-          },
-          body: JSON.stringify({
-            model: "meta-llama/llama-3.3-70b-instruct:free",
-            messages: [{ role: "system", content: systemPrompt }, ...turns],
-            temperature: 0.75,
-            max_tokens: 1600,
-          }),
-        });
-        if (res.ok) {
-          const data = (await res.json()) as {
-            choices?: { message?: { content?: string } }[];
+        const hit = await invokeOpenAiCompatible(
+          "https://openrouter.ai/api/v1/chat/completions",
+          openRouterKey,
+          "meta-llama/llama-3.3-70b-instruct:free",
+          systemPrompt,
+          turns,
+          maxTokens,
+          "OpenRouter"
+        );
+        if (hit.text) {
+          return {
+            result: { text: hit.text, provider: "openrouter-llama-3.3" },
+            providerErrors,
           };
-          const reply = data?.choices?.[0]?.message?.content;
-          if (reply) {
-            return {
-              result: { text: reply.trim(), provider: "openrouter-llama-3.3" },
-              providerErrors,
-            };
-          }
-        } else {
-          const errTxt = await res.text().catch(() => "");
-          providerErrors.push(`OpenRouter (HTTP ${res.status})`);
-          console.warn(`[NovaAI] OpenRouter HTTP ${res.status}:`, errTxt.slice(0, 180));
         }
+        providerErrors.push(`OpenRouter (HTTP ${hit.status})`);
       }
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Network error";
@@ -1281,8 +1426,10 @@ export async function generateAiResponse({
   pageUrl?: string;
 }): Promise<AiEngineResponse> {
   const lang = detectLanguage(userMessage);
-  const config = await getAiConfig();
-  const knowledge = await getLiveKnowledge();
+  const [config, knowledge] = await Promise.all([
+    getAiConfig(),
+    getLiveKnowledge(),
+  ]);
   const hasExternalKeys = Boolean(
     config.geminiApiKey ||
       config.groqApiKey ||

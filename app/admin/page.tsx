@@ -64,7 +64,6 @@ import {
   FaBuildingColumns,
   FaInbox,
   FaPalette,
-  FaBell,
   FaImages,
   FaBookOpen,
   FaAward,

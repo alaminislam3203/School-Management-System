@@ -377,7 +377,7 @@ export default function AdminAppearanceManager() {
                 ৩. বাংলা ও ইংরেজি ফন্ট নির্বাচন
               </h3>
               <p className="text-xs text-slate-500">
-                `font/` ও `public/fonts/` ফোল্ডারের ফন্ট স্বয়ংক্রিয়ভাবে যুক্ত হয়।
+                `app/fonts/` ও `public/fonts/` ফোল্ডারের ফন্ট স্বয়ংক্রিয়ভাবে যুক্ত হয়।
               </p>
             </div>
           </div>
@@ -418,7 +418,7 @@ export default function AdminAppearanceManager() {
                           </span>
                         ) : (
                           <span className="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
-                            `font/` বা `public/fonts/`-এ ফাইল রাখলেই লোড হবে
+                            `app/fonts/`-এ ফাইল রাখলেই লোড হবে
                           </span>
                         )}
                       </div>

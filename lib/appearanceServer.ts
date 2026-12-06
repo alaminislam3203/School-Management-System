@@ -12,6 +12,7 @@ import {
 const APPEARANCE_KEY = "site_appearance_v1";
 
 const FONT_ROOT_CANDIDATES = [
+  { root: path.join(process.cwd(), "app", "fonts"), id: "app_fonts" },
   { root: path.join(process.cwd(), "public", "fonts"), id: "public_fonts" },
   { root: path.join(process.cwd(), "font"), id: "root_font" },
   { root: path.join(process.cwd(), "fonts"), id: "root_fonts" },
@@ -88,8 +89,14 @@ export function scanLocalFontFaces(): {
       const rel = path.relative(candidate.root, fullPath).replace(/\\/g, "/");
       const lowerRel = rel.toLowerCase();
 
-      // Skip special '১' glyph-only font (handled separately in globals.css)
-      if (lowerRel.includes("clear-bangla-one")) continue;
+      // Skip special '১' glyph-only font & built-in google font folders (already loaded via next/font)
+      if (
+        lowerRel.includes("clear-bangla-one") ||
+        lowerRel.startsWith("exo_2/") ||
+        lowerRel.startsWith("hind_siliguri/")
+      ) {
+        continue;
+      }
       // Skip legacy non-Unicode ANSI font variants when Unicode/normal exist
       if (lowerRel.includes("/ansi") || lowerRel.includes("ansi v")) continue;
 

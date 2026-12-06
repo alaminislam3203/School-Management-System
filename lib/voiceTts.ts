@@ -157,14 +157,14 @@ function buildHumanConversationalSSML(
   // Ellipses ("..." -> natural thinking pause)
   escaped = escaped.replace(/\.{2,}/g, ' <break time="280ms"/> ');
 
-  // Sentence endings: dari, period (not decimal digits), question, exclamation -> natural breath
+  // Sentence endings: dari, period (followed by space, so decimals like 5.0 stay intact), question, exclamation
   escaped = escaped
     .replace(/([।?!])\s+/g, '$1 <break time="340ms"/> ')
-    .replace(/(?<![\d০-৯])\.(\s+)/g, '. <break time="330ms"/> ');
+    .replace(/\.(\s+)/g, '. <break time="330ms"/> ');
 
-  // Clause pauses: comma (not inside thousand-grouped digits like 1,200), semicolon, colon
+  // Clause pauses: comma (followed by space, so thousand-grouped numbers like 1,200 stay intact), semicolon, colon
   escaped = escaped
-    .replace(/(?<![\d০-৯]),(\s+)/g, ', <break time="180ms"/> ')
+    .replace(/,(\s+)/g, ', <break time="180ms"/> ')
     .replace(/([;:])(\s+)/g, '$1 <break time="210ms"/> ');
 
   return `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="bn-BD"><voice name="${voiceName}"><prosody rate="-2%" pitch="+0Hz">${escaped}</prosody></voice></speak>`;

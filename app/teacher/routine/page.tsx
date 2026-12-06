@@ -384,34 +384,36 @@ function buildPrintableHtml(routine: TeacherRoutine, siteOrigin: string): string
       font-style: normal;
       font-display: swap;
     }
-    @page { size: A4 ${isLandscape ? "landscape" : "portrait"}; margin: 10mm; }
+    @page { size: A4 ${isLandscape ? "landscape" : "portrait"}; margin: 7mm; }
     * { box-sizing: border-box; }
-    body, h1, h2, h3, p, table, th, td, div, span, li {
-      font-family: 'Li Ador Noirrit', 'Hind Siliguri', 'Noto Sans Bengali', 'SolaimanLipi', sans-serif;
-    }
-    body {
+    html, body {
       margin: 0;
       padding: 0;
       color: #0f172a;
       background: #ffffff;
     }
+    body, h1, h2, h3, p, table, th, td, div, span, li {
+      font-family: 'Li Ador Noirrit', 'Hind Siliguri', 'Noto Sans Bengali', 'SolaimanLipi', sans-serif;
+    }
     .sheet {
       position: relative;
       border: 2px solid ${routine.themeColor};
       border-radius: 10px;
-      padding: 18px 20px;
-      min-height: ${isLandscape ? "180mm" : "265mm"};
+      padding: 14px 16px;
+      min-height: ${isLandscape ? "174mm" : "256mm"};
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
+      page-break-inside: avoid;
+      break-inside: avoid;
     }
     .watermark {
-      position: fixed;
+      position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%) rotate(-28deg);
-      font-size: 48px;
+      font-size: 46px;
       font-weight: 800;
       color: ${routine.themeColor};
       opacity: 0.06;
@@ -424,60 +426,60 @@ function buildPrintableHtml(routine: TeacherRoutine, siteOrigin: string): string
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
       border-bottom: 2px solid ${routine.themeColor};
-      padding-bottom: 12px;
-      margin-bottom: 14px;
+      padding-bottom: 9px;
+      margin-bottom: 10px;
       text-align: center;
     }
     .header img {
-      width: 54px;
-      height: 54px;
+      width: 48px;
+      height: 48px;
       object-fit: contain;
       border-radius: 8px;
       border: 1px solid #e2e8f0;
       padding: 3px;
     }
     .inst-name {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 800;
       color: ${routine.themeColor};
       margin: 0;
       line-height: 1.25;
     }
     .inst-addr {
-      font-size: 12px;
+      font-size: 11.5px;
       color: #475569;
       margin: 2px 0 0;
     }
     .title-box {
       text-align: center;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     .title-pill {
       display: inline-block;
       background: ${routine.themeColor};
       color: #ffffff;
-      padding: 5px 18px;
+      padding: 4px 16px;
       border-radius: 999px;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
     }
     .sub-line {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       color: #334155;
-      margin-top: 6px;
+      margin-top: 4px;
     }
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 6px;
-      font-size: 12px;
+      margin-top: 4px;
+      font-size: 11.5px;
     }
     th, td {
       border: 1px solid #cbd5e1;
-      padding: 7px 8px;
+      padding: 5.5px 7px;
       vertical-align: middle;
     }
     thead th {
@@ -490,24 +492,24 @@ function buildPrintableHtml(routine: TeacherRoutine, siteOrigin: string): string
       background: #f8fafc;
     }
     .notes {
-      margin-top: 14px;
-      padding: 10px 12px;
+      margin-top: 10px;
+      padding: 8px 11px;
       border: 1px dashed #cbd5e1;
       border-radius: 8px;
       background: #f8fafc;
     }
     .notes-title {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: ${routine.themeColor};
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
     .notes ul {
       margin: 0;
-      padding-left: 18px;
-      font-size: 11px;
+      padding-left: 16px;
+      font-size: 10.5px;
       color: #334155;
-      line-height: 1.6;
+      line-height: 1.5;
     }
     .signatures {
       position: relative;
@@ -515,8 +517,8 @@ function buildPrintableHtml(routine: TeacherRoutine, siteOrigin: string): string
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      margin-top: 28px;
-      padding-top: 10px;
+      margin-top: 18px;
+      padding-top: 8px;
     }
     .sig-box {
       text-align: center;
@@ -911,7 +913,54 @@ export default function TeacherRoutineMakerPage() {
   };
 
   const handlePrint = () => {
-    window.print();
+    if (typeof window === "undefined") return;
+    const origin = window.location.origin;
+    const html = buildPrintableHtml(routine, origin);
+
+    const iframe = document.createElement("iframe");
+    iframe.setAttribute("aria-hidden", "true");
+    iframe.style.position = "fixed";
+    iframe.style.right = "0";
+    iframe.style.bottom = "0";
+    iframe.style.width = "0";
+    iframe.style.height = "0";
+    iframe.style.border = "0";
+    iframe.style.opacity = "0";
+    document.body.appendChild(iframe);
+
+    const doc = iframe.contentWindow?.document;
+    if (!doc || !iframe.contentWindow) {
+      iframe.remove();
+      window.print();
+      return;
+    }
+
+    doc.open();
+    doc.write(html);
+    doc.close();
+
+    let printed = false;
+    const triggerPrint = () => {
+      if (printed) return;
+      printed = true;
+      try {
+        iframe.contentWindow?.focus();
+        iframe.contentWindow?.print();
+      } catch {
+        window.print();
+      }
+      setTimeout(() => {
+        iframe.remove();
+      }, 1500);
+    };
+
+    const fontsReady = (doc as Document & { fonts?: { ready: Promise<unknown> } })
+      .fonts?.ready;
+    if (fontsReady) {
+      void fontsReady.then(() => setTimeout(triggerPrint, 180));
+    }
+    iframe.onload = () => setTimeout(triggerPrint, 250);
+    setTimeout(triggerPrint, 900);
   };
 
   const handleDownloadPdf = async () => {
@@ -934,7 +983,7 @@ export default function TeacherRoutineMakerPage() {
         toast("সরাসরি প্রিন্ট / Save as PDF ডায়ালগ খোলা হচ্ছে...", {
           icon: "🖨️",
         });
-        window.print();
+        handlePrint();
         return;
       }
 
@@ -950,7 +999,7 @@ export default function TeacherRoutineMakerPage() {
       toast.success("HD PDF ডাউনলোড সম্পন্ন হয়েছে!");
     } catch {
       toast("প্রিন্ট ডায়ালগ থেকে Save as PDF নির্বাচন করুন।", { icon: "🖨️" });
-      window.print();
+      handlePrint();
     } finally {
       setExportingPdf(false);
     }
@@ -982,14 +1031,15 @@ export default function TeacherRoutineMakerPage() {
             font-family: var(--font-li-ador-noirrit), 'Li Ador Noirrit', var(--font-hind-siliguri), sans-serif !important;
           }
           #printable-routine-sheet {
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 100%;
+            position: fixed !important;
+            left: 0 !important;
+            top: 0 !important;
+            width: 100% !important;
             max-width: none !important;
             margin: 0 !important;
             box-shadow: none !important;
             border-radius: 6px !important;
+            z-index: 99999 !important;
           }
           @page {
             size: A4 ${routine.orientation === "LANDSCAPE" ? "landscape" : "portrait"};

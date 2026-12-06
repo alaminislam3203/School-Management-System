@@ -4,6 +4,7 @@ import {
   addChatMessage,
   getSessionMessages,
   updateSessionState,
+  updateVisitorChatMessage,
   getAiConfig,
 } from "@/lib/chatStore";
 import {
@@ -333,6 +334,54 @@ export async function POST(req: Request) {
     console.error("[/api/chat POST] error:", err);
     return NextResponse.json(
       { error: "Failed to process message" },
+      { status: 500 }
+    );
+  }
+}
+
+export async function PATCH(req: Request) {
+  try {
+    const body = (await req.json()) as {
+      sessionId?: string;
+      messageId?: string;
+      action?: "edit" | "remove_for_me" | "unsend";
+      content?: string;
+    };
+
+    const { sessionId, messageId, action, content } = body;
+    if (
+      !sessionId ||
+      !messageId ||
+      (action !== "edit" && action !== "remove_for_me" && action !== "unsend")
+    ) {
+      return NextResponse.json(
+        { error: "Invalid chat message update request" },
+        { status: 400 }
+      );
+    }
+
+    if (action === "edit" && !(content || "").trim()) {
+      return NextResponse.json(
+        { error: "মেসেজ খালি রাখা যাবে না" },
+        { status: 400 }
+      );
+    }
+
+    const updated = await updateVisitorChatMessage({
+      sessionId,
+      messageId,
+      action,
+      content,
+    });
+
+    return NextResponse.json({
+      success: true,
+      message: updated,
+    });
+  } catch (err) {
+    console.error("[/api/chat PATCH] error:", err);
+    return NextResponse.json(
+      { error: "Failed to update message" },
       { status: 500 }
     );
   }

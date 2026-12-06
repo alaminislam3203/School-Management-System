@@ -474,6 +474,106 @@ export async function addChatMessage({
   }
 }
 
+export async function updateVisitorChatMessage({
+  sessionId,
+  messageId,
+  action,
+  content,
+}: {
+  sessionId: string;
+  messageId: string;
+  action: "edit" | "remove_for_me" | "unsend";
+  content?: string;
+}): Promise<ChatMessageRecord | null> {
+  await ensureChatTables();
+  const cleanContent = (content || "").trim();
+
+  // Update in-memory fallback if present
+  const memList = memoryMessages.get(sessionId);
+  if (memList) {
+    const idx = memList.findIndex(
+      (m) => m.id === messageId && m.sender === "visitor"
+    );
+    if (idx >= 0) {
+      const cur = memList[idx];
+      const curMeta =
+        cur.metadata && typeof cur.metadata === "object"
+          ? (cur.metadata as Record<string, unknown>)
+          : {};
+      if (action === "edit" && cleanContent) {
+        memList[idx] = {
+          ...cur,
+          content: cleanContent,
+          metadata: { ...curMeta, edited: true },
+        };
+      } else if (action === "remove_for_me") {
+        memList[idx] = {
+          ...cur,
+          metadata: { ...curMeta, hiddenForVisitor: true },
+        };
+      } else if (action === "unsend") {
+        const nextMeta = { ...curMeta, unsent: true };
+        delete nextMeta.attachments;
+        memList[idx] = {
+          ...cur,
+          content: "আপনি একটি মেসেজ আনসেন্ড করেছেন",
+          metadata: nextMeta,
+        };
+      }
+    }
+  }
+
+  try {
+    if (action === "edit") {
+      if (!cleanContent) return null;
+      const rows = await prisma.$queryRaw<ChatMessageRecord[]>`
+        UPDATE "ChatMessage"
+        SET
+          "content" = ${cleanContent},
+          "metadata" = COALESCE("metadata", '{}'::jsonb) || '{"edited":true}'::jsonb
+        WHERE "id" = ${messageId}
+          AND "sessionId" = ${sessionId}
+          AND "sender" = 'visitor'
+        RETURNING *
+      `;
+      return rows[0] || null;
+    }
+
+    if (action === "remove_for_me") {
+      const rows = await prisma.$queryRaw<ChatMessageRecord[]>`
+        UPDATE "ChatMessage"
+        SET
+          "metadata" = COALESCE("metadata", '{}'::jsonb) || '{"hiddenForVisitor":true}'::jsonb
+        WHERE "id" = ${messageId}
+          AND "sessionId" = ${sessionId}
+          AND "sender" = 'visitor'
+        RETURNING *
+      `;
+      return rows[0] || null;
+    }
+
+    if (action === "unsend") {
+      const unsentText = "আপনি একটি মেসেজ আনসেন্ড করেছেন";
+      const rows = await prisma.$queryRaw<ChatMessageRecord[]>`
+        UPDATE "ChatMessage"
+        SET
+          "content" = ${unsentText},
+          "metadata" = (COALESCE("metadata", '{}'::jsonb) - 'attachments') || '{"unsent":true}'::jsonb
+        WHERE "id" = ${messageId}
+          AND "sessionId" = ${sessionId}
+          AND "sender" = 'visitor'
+        RETURNING *
+      `;
+      return rows[0] || null;
+    }
+
+    return null;
+  } catch (err) {
+    console.warn("[ChatStore] updateVisitorChatMessage fallback:", err);
+    return null;
+  }
+}
+
 export async function getSessionMessages(
   sessionId: string
 ): Promise<ChatMessageRecord[]> {

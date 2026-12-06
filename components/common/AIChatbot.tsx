@@ -24,6 +24,11 @@ import {
   Image as ImageIcon,
   FileText,
   Clock,
+  MoreVertical,
+  Pencil,
+  Trash2,
+  Undo2,
+  Check,
 } from "lucide-react";
 import { playVisitorMessageSound, unlockChatAudio } from "@/lib/chatSound";
 
@@ -62,6 +67,9 @@ interface ChatMsg {
     actions?: ActionChip[];
     attachments?: ChatAttachment[];
     attachmentsExpired?: boolean;
+    edited?: boolean;
+    hiddenForVisitor?: boolean;
+    unsent?: boolean;
   } | null;
   createdAt?: string | Date;
 }
@@ -352,6 +360,9 @@ export default function AIChatbot() {
   const lastMsgIdRef = useRef<string | null>(null);
   const isInitialLoadRef = useRef(true);
   const streamIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const [openMsgMenuId, setOpenMsgMenuId] = useState<string | null>(null);
+  const [editingMsgId, setEditingMsgId] = useState<string | null>(null);
+  const [editingMsgText, setEditingMsgText] = useState("");
 
   // Voice Call Lifecycle Refs
   const callActiveRef = useRef(false);
@@ -2317,7 +2328,10 @@ export default function AIChatbot() {
       }
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setShowAttachMenu(false);
+      if (e.key === "Escape") {
+        setShowAttachMenu(false);
+        setOpenMsgMenuId(null);
+      }
     };
     document.addEventListener("mousedown", onPointerDown);
     window.addEventListener("keydown", onKey);
@@ -2326,6 +2340,107 @@ export default function AIChatbot() {
       window.removeEventListener("keydown", onKey);
     };
   }, [showAttachMenu]);
+
+  useEffect(() => {
+    if (!openMsgMenuId) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (
+        e.target instanceof Element &&
+        !e.target.closest('[data-msg-menu="true"]')
+      ) {
+        setOpenMsgMenuId(null);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenMsgMenuId(null);
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [openMsgMenuId]);
+
+  const handleEditMessageSave = async (msg: ChatMsg) => {
+    const clean = editingMsgText.trim();
+    if (!clean || !sessionId) return;
+    setEditingMsgId(null);
+    setEditingMsgText("");
+    setMessages((prev) =>
+      prev.map((m) =>
+        m.id === msg.id
+          ? { ...m, content: clean, metadata: { ...m.metadata, edited: true } }
+          : m
+      )
+    );
+    try {
+      await fetch("/api/chat", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sessionId,
+          messageId: msg.id,
+          action: "edit",
+          content: clean,
+        }),
+      });
+    } catch {}
+  };
+
+  const handleRemoveForMe = async (msg: ChatMsg) => {
+    setOpenMsgMenuId(null);
+    if (!sessionId) return;
+    setMessages((prev) =>
+      prev.map((m) =>
+        m.id === msg.id
+          ? { ...m, metadata: { ...m.metadata, hiddenForVisitor: true } }
+          : m
+      )
+    );
+    try {
+      await fetch("/api/chat", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sessionId,
+          messageId: msg.id,
+          action: "remove_for_me",
+        }),
+      });
+    } catch {}
+  };
+
+  const handleUnsendMessage = async (msg: ChatMsg) => {
+    setOpenMsgMenuId(null);
+    if (!sessionId) return;
+    setMessages((prev) =>
+      prev.map((m) =>
+        m.id === msg.id
+          ? {
+              ...m,
+              content: "আপনি একটি মেসেজ আনসেন্ড করেছেন",
+              metadata: {
+                ...m.metadata,
+                attachments: [],
+                unsent: true,
+              },
+            }
+          : m
+      )
+    );
+    try {
+      await fetch("/api/chat", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sessionId,
+          messageId: msg.id,
+          action: "unsend",
+        }),
+      });
+    } catch {}
+  };
 
   const handleAttachmentFilesSelected = async (
     e: React.ChangeEvent<HTMLInputElement>,
@@ -2785,8 +2900,10 @@ export default function AIChatbot() {
           {/* Messages Body */}
           <div className="flex-1 overflow-y-auto px-3.5 py-3.5 space-y-3 bg-slate-50/70">
             {messages.map((msg) => {
+              if (msg.metadata?.hiddenForVisitor) return null;
               const isVisitor = msg.sender === "visitor";
               const isSystem = msg.sender === "system";
+              const isUnsent = Boolean(msg.metadata?.unsent);
               const displayText =
                 streamingMsgId === msg.id ? streamedText : msg.content;
 
@@ -2800,39 +2917,60 @@ export default function AIChatbot() {
                 );
               }
 
-              return (
+              const bubbleNode = (
                 <div
-                  key={msg.id}
-                  className={`flex flex-col ${
-                    isVisitor ? "items-end" : "items-start"
+                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed whitespace-pre-wrap shadow-xs ${
+                    isVisitor
+                      ? isUnsent
+                        ? "bg-slate-100 border border-slate-200 text-slate-500 italic rounded-br-sm"
+                        : "bg-gradient-to-br from-[#051e36] to-[#0F2C59] text-white rounded-br-sm"
+                      : msg.sender === "admin"
+                        ? "bg-emerald-50 border border-emerald-200 text-slate-800 rounded-bl-sm"
+                        : "bg-white border border-slate-200/90 text-slate-800 rounded-bl-sm"
                   }`}
                 >
-                  {!isVisitor && (
-                    <span className="text-[10px] font-bold text-slate-500 mb-1 px-1 flex items-center gap-1">
-                      {msg.sender === "admin" ? (
-                        <>
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                          {msg.senderName || "Support Team"}
-                        </>
-                      ) : (
-                        <>
-                          <Sparkles size={10} className="text-[#C8102E]" />
-                          Nova AI
-                        </>
-                      )}
+                  {isUnsent ? (
+                    <span className="inline-flex items-center gap-1.5 text-[12px]">
+                      <Undo2 size={12} className="shrink-0" />
+                      <span>আপনি একটি মেসেজ আনসেন্ড করেছেন</span>
                     </span>
-                  )}
-
-                  <div
-                    className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed whitespace-pre-wrap shadow-xs ${
-                      isVisitor
-                        ? "bg-gradient-to-br from-[#051e36] to-[#0F2C59] text-white rounded-br-sm"
-                        : msg.sender === "admin"
-                          ? "bg-emerald-50 border border-emerald-200 text-slate-800 rounded-bl-sm"
-                          : "bg-white border border-slate-200/90 text-slate-800 rounded-bl-sm"
-                    }`}
-                  >
-                    {(() => {
+                  ) : editingMsgId === msg.id ? (
+                    <div className="space-y-2 min-w-[180px]">
+                      <input
+                        type="text"
+                        value={editingMsgText}
+                        onChange={(e) => setEditingMsgText(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            e.preventDefault();
+                            void handleEditMessageSave(msg);
+                          } else if (e.key === "Escape") {
+                            setEditingMsgId(null);
+                          }
+                        }}
+                        autoFocus
+                        className="w-full rounded-lg bg-white text-slate-900 px-2.5 py-1.5 text-xs focus:outline-none"
+                      />
+                      <div className="flex items-center justify-end gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => setEditingMsgId(null)}
+                          className="px-2 py-1 rounded-md bg-white/15 hover:bg-white/25 text-white text-[10.5px] font-semibold cursor-pointer"
+                        >
+                          বাতিল
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void handleEditMessageSave(msg)}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-500 hover:bg-emerald-600 text-white text-[10.5px] font-bold cursor-pointer"
+                        >
+                          <Check size={11} />
+                          <span>সেভ</span>
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    (() => {
                       const msgCreatedMs = msg.createdAt
                         ? new Date(msg.createdAt).getTime()
                         : Date.now();
@@ -2906,11 +3044,106 @@ export default function AIChatbot() {
 
                           <div>
                             {isVisitor ? displayText : formatTextClean(displayText)}
+                            {msg.metadata?.edited && (
+                              <span className="ml-1.5 text-[9.5px] opacity-70">
+                                (edited)
+                              </span>
+                            )}
                           </div>
                         </>
                       );
-                    })()}
-                  </div>
+                    })()
+                  )}
+                </div>
+              );
+
+              return (
+                <div
+                  key={msg.id}
+                  className={`flex flex-col ${
+                    isVisitor ? "items-end" : "items-start"
+                  }`}
+                >
+                  {!isVisitor && (
+                    <span className="text-[10px] font-bold text-slate-500 mb-1 px-1 flex items-center gap-1">
+                      {msg.sender === "admin" ? (
+                        <>
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                          {msg.senderName || "Support Team"}
+                        </>
+                      ) : (
+                        <>
+                          <Sparkles size={10} className="text-[#C8102E]" />
+                          Nova AI
+                        </>
+                      )}
+                    </span>
+                  )}
+
+                  {isVisitor ? (
+                    <div className="w-full flex items-center justify-end gap-1.5 group/msg">
+                      {/* 3-dot Menu on the LEFT side of visitor message/image */}
+                      <div className="relative shrink-0" data-msg-menu="true">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setOpenMsgMenuId((prev) =>
+                              prev === msg.id ? null : msg.id
+                            )
+                          }
+                          aria-label="Message options"
+                          className={`w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-200/80 transition cursor-pointer ${
+                            openMsgMenuId === msg.id
+                              ? "opacity-100 bg-slate-200/80 text-slate-700"
+                              : "opacity-80 sm:opacity-0 sm:group-hover/msg:opacity-100"
+                          }`}
+                        >
+                          <MoreVertical size={14} />
+                        </button>
+
+                        {openMsgMenuId === msg.id && (
+                          <div className="absolute right-0 bottom-8 w-40 bg-white rounded-xl shadow-[0_12px_32px_-6px_rgba(15,44,89,0.28)] border border-slate-200 p-1 z-40 animate-in fade-in zoom-in-95 duration-150 origin-bottom-right">
+                            {!isUnsent && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setOpenMsgMenuId(null);
+                                  setEditingMsgId(msg.id);
+                                  setEditingMsgText(msg.content || "");
+                                }}
+                                className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 text-slate-700 text-xs font-semibold text-left transition cursor-pointer"
+                              >
+                                <Pencil size={12} className="text-[#0F2C59]" />
+                                <span>Edit</span>
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => void handleRemoveForMe(msg)}
+                              className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 text-slate-700 text-xs font-semibold text-left transition cursor-pointer"
+                            >
+                              <Trash2 size={12} className="text-amber-600" />
+                              <span>Remove for me</span>
+                            </button>
+                            {!isUnsent && (
+                              <button
+                                type="button"
+                                onClick={() => void handleUnsendMessage(msg)}
+                                className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-red-50 text-red-600 text-xs font-semibold text-left transition cursor-pointer"
+                              >
+                                <Undo2 size={12} />
+                                <span>Unsend</span>
+                              </button>
+                            )}
+                          </div>
+                        )}
+                      </div>
+
+                      {bubbleNode}
+                    </div>
+                  ) : (
+                    bubbleNode
+                  )}
 
                   {/* Per-Message Interactive Navigation Buttons (instead of raw /path text) */}
                   {!isVisitor &&
@@ -3093,7 +3326,7 @@ export default function AIChatbot() {
             {/* + Attachment Button + Animated Popup (Camera, Photos, Files) */}
             <div className="relative shrink-0" ref={attachMenuRef}>
               <div
-                className={`absolute bottom-12 left-0 w-52 bg-white/98 backdrop-blur-md rounded-2xl shadow-[0_14px_40px_-8px_rgba(15,44,89,0.28)] border border-slate-200/90 p-1.5 z-40 origin-bottom-left transition-all duration-200 ease-out ${
+                className={`absolute bottom-12 left-0 w-52 bg-white rounded-2xl shadow-[0_14px_40px_-8px_rgba(15,44,89,0.28)] border border-slate-200 p-1.5 z-40 origin-bottom-left transition-all duration-200 ease-out ${
                   showAttachMenu
                     ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
                     : "opacity-0 scale-90 translate-y-2 pointer-events-none"

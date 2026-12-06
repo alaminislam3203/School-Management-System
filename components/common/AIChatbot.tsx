@@ -249,6 +249,9 @@ export default function AIChatbot() {
   >("connecting");
   const [callMuted, setCallMuted] = useState(false);
   const [callLang, setCallLang] = useState<"bn" | "en">("bn");
+  const [callVoiceGender, setCallVoiceGender] = useState<"female" | "male">(
+    "female"
+  );
   const [callDurationSec, setCallDurationSec] = useState(0);
   const [callUserCaption, setCallUserCaption] = useState("");
   const [callAiCaption, setCallAiCaption] = useState("");
@@ -265,6 +268,7 @@ export default function AIChatbot() {
   const callActiveRef = useRef(false);
   const callMutedRef = useRef(false);
   const callLangRef = useRef<"bn" | "en">("bn");
+  const callVoiceGenderRef = useRef<"female" | "male">("female");
   const callStageRef = useRef<
     "connecting" | "listening" | "thinking" | "speaking" | "muted"
   >("connecting");
@@ -994,7 +998,10 @@ export default function AIChatbot() {
       }
     };
 
-    const playServerTtsAudio = async (clean: string, lang: "bn" | "en") => {
+    const playServerTtsAudio = async (
+      clean: string,
+      lang: "bn" | "en"
+    ): Promise<boolean> => {
       try {
         const res = await fetch("/api/chat/voice", {
           method: "POST",
@@ -1003,6 +1010,7 @@ export default function AIChatbot() {
             action: "tts",
             text: clean,
             language: lang,
+            voiceGender: callVoiceGenderRef.current,
           }),
         });
         const data = (await res.json()) as {
@@ -1010,18 +1018,18 @@ export default function AIChatbot() {
           audioBase64?: string;
           mimeType?: string;
         };
-        if (!callActiveRef.current) return;
+        if (!callActiveRef.current) return false;
         if (data.success && data.audioBase64) {
           const played = await playDecodedAudioBuffer(
             data.audioBase64,
             data.mimeType
           );
-          if (played) return;
+          if (played) return true;
         }
       } catch {
-        // Fallback to listening cleanly
+        // Fall through cleanly to browser speechSynthesis backup
       }
-      resumeListening();
+      return false;
     };
 
     speakAndContinueRef.current = (
@@ -1038,137 +1046,131 @@ export default function AIChatbot() {
       setCallAiCaption(clean);
       setCallStage("speaking");
 
+      const hasBn = /[\u0980-\u09FF]/.test(clean);
+
+      const triggerBrowserBackup = () => {
+        if (!callActiveRef.current) return;
+        if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+          resumeListening();
+          return;
+        }
+
+        const voices =
+          voicesRef.current.length > 0
+            ? voicesRef.current
+            : window.speechSynthesis.getVoices() || [];
+
+        const bnVoice =
+          voices.find((v) => /bn-BD|bn_BD/i.test(v.lang)) ||
+          voices.find((v) => /^bn/i.test(v.lang));
+        const enVoice =
+          voices.find((v) => /^en-(US|GB)/i.test(v.lang)) ||
+          voices.find((v) => /^en/i.test(v.lang));
+
+        if (hasBn && !bnVoice) {
+          resumeListening();
+          return;
+        }
+
+        const startBrowserSpeak = () => {
+          if (!callActiveRef.current) return;
+          try {
+            const chunks = splitSpeechChunks(clean);
+            let chunkIdx = 0;
+            let startedAny = false;
+            let settled = false;
+
+            const finishOnce = () => {
+              if (settled) return;
+              settled = true;
+              resumeListening();
+            };
+
+            const speakNextChunk = () => {
+              if (settled || !callActiveRef.current) return;
+              if (chunkIdx >= chunks.length) {
+                finishOnce();
+                return;
+              }
+              const chunkText = chunks[chunkIdx++];
+              const utter = new SpeechSynthesisUtterance(chunkText);
+              const chosen = hasBn ? bnVoice : enVoice;
+              if (chosen) utter.voice = chosen;
+              utter.lang = chosen?.lang || (hasBn ? "bn-BD" : "en-US");
+              utter.rate = 1.05;
+
+              utter.onstart = () => {
+                startedAny = true;
+              };
+              utter.onend = () => {
+                if (!settled && callActiveRef.current) {
+                  speakNextChunk();
+                }
+              };
+              utter.onerror = () => {
+                finishOnce();
+              };
+
+              window.speechSynthesis.speak(utter);
+              window.speechSynthesis.resume();
+            };
+
+            // Watchdog: avoid hanging forever if browser speechSynthesis silently stalls
+            speechTimerRef.current = setTimeout(() => {
+              if (!startedAny && !settled && callActiveRef.current) {
+                finishOnce();
+              }
+            }, 1200);
+
+            speechKeepAliveRef.current = setInterval(() => {
+              try {
+                if (window.speechSynthesis.speaking) {
+                  window.speechSynthesis.resume();
+                }
+              } catch {}
+            }, 7000);
+
+            speakNextChunk();
+          } catch {
+            resumeListening();
+          }
+        };
+
+        // Chrome requires short delay after cancel() before speak()
+        if (
+          window.speechSynthesis.speaking ||
+          window.speechSynthesis.pending
+        ) {
+          window.speechSynthesis.cancel();
+          speechTimerRef.current = setTimeout(startBrowserSpeak, 45);
+        } else {
+          startBrowserSpeak();
+        }
+      };
+
+      // Tier 1 & 2 (Preloaded): Edge Neural (Nabanita/Pradeep) or Gemini TTS from /api/chat
       if (preloadedTts?.audioBase64) {
         void (async () => {
           const ok = await playDecodedAudioBuffer(
             preloadedTts.audioBase64,
             preloadedTts.mimeType
           );
-          if (!ok) resumeListening();
+          if (!ok) triggerBrowserBackup();
         })();
         return;
       }
 
-      const hasBn = /[\u0980-\u09FF]/.test(clean);
-      const voices =
-        voicesRef.current.length > 0
-          ? voicesRef.current
-          : typeof window !== "undefined" && "speechSynthesis" in window
-            ? window.speechSynthesis.getVoices() || []
-            : [];
-
-      const bnVoice =
-        voices.find((v) => /bn-BD|bn_BD/i.test(v.lang)) ||
-        voices.find((v) => /^bn/i.test(v.lang));
-      const enVoice =
-        voices.find((v) => /^en-(US|GB)/i.test(v.lang)) ||
-        voices.find((v) => /^en/i.test(v.lang));
-
-      // If browser has NO Bengali TTS voice installed, immediately play Gemini neural audio
-      if (
-        typeof window === "undefined" ||
-        !("speechSynthesis" in window) ||
-        (hasBn && !bnVoice)
-      ) {
-        void playServerTtsAudio(clean, hasBn ? "bn" : "en");
+      // If caller didn't bundle TTS (e.g., initial greeting), fetch server human voice first
+      if (preloadedTts === undefined) {
+        void (async () => {
+          const ok = await playServerTtsAudio(clean, hasBn ? "bn" : "en");
+          if (!ok) triggerBrowserBackup();
+        })();
         return;
       }
 
-      const startBrowserSpeak = () => {
-        if (!callActiveRef.current) return;
-        try {
-          const chunks = splitSpeechChunks(clean);
-          let chunkIdx = 0;
-          let startedAny = false;
-          let settled = false;
-
-          const finishOnce = () => {
-            if (settled) return;
-            settled = true;
-            resumeListening();
-          };
-
-          const fallbackToNeural = () => {
-            if (settled) return;
-            settled = true;
-            try {
-              window.speechSynthesis.cancel();
-            } catch {}
-            if (speechTimerRef.current) {
-              clearTimeout(speechTimerRef.current);
-              speechTimerRef.current = null;
-            }
-            if (speechKeepAliveRef.current) {
-              clearInterval(speechKeepAliveRef.current);
-              speechKeepAliveRef.current = null;
-            }
-            void playServerTtsAudio(clean, hasBn ? "bn" : "en");
-          };
-
-          const speakNextChunk = () => {
-            if (settled || !callActiveRef.current) return;
-            if (chunkIdx >= chunks.length) {
-              finishOnce();
-              return;
-            }
-            const chunkText = chunks[chunkIdx++];
-            const utter = new SpeechSynthesisUtterance(chunkText);
-            const chosen = hasBn ? bnVoice : enVoice;
-            if (chosen) utter.voice = chosen;
-            utter.lang = chosen?.lang || (hasBn ? "bn-BD" : "en-US");
-            utter.rate = 1.05;
-
-            utter.onstart = () => {
-              startedAny = true;
-            };
-            utter.onend = () => {
-              if (!settled && callActiveRef.current) {
-                speakNextChunk();
-              }
-            };
-            utter.onerror = () => {
-              if (!startedAny) {
-                fallbackToNeural();
-              } else {
-                finishOnce();
-              }
-            };
-
-            window.speechSynthesis.speak(utter);
-            window.speechSynthesis.resume();
-          };
-
-          // Watchdog: if browser TTS does not emit onstart within 900ms, switch to server audio
-          speechTimerRef.current = setTimeout(() => {
-            if (!startedAny && !settled && callActiveRef.current) {
-              fallbackToNeural();
-            }
-          }, 900);
-
-          speechKeepAliveRef.current = setInterval(() => {
-            try {
-              if (window.speechSynthesis.speaking) {
-                window.speechSynthesis.resume();
-              }
-            } catch {}
-          }, 7000);
-
-          speakNextChunk();
-        } catch {
-          void playServerTtsAudio(clean, hasBn ? "bn" : "en");
-        }
-      };
-
-      // Chrome requires short delay after cancel() before speak()
-      if (
-        window.speechSynthesis.speaking ||
-        window.speechSynthesis.pending
-      ) {
-        window.speechSynthesis.cancel();
-        speechTimerRef.current = setTimeout(startBrowserSpeak, 45);
-      } else {
-        startBrowserSpeak();
-      }
+      // Tier 3 (Backup): preloadedTts === null -> server TTS unavailable, use Browser speechSynthesis
+      triggerBrowserBackup();
     };
   }, [startSpeechRecognitionLoop, stopAiAudioPlayback]);
 
@@ -1179,15 +1181,6 @@ export default function AIChatbot() {
       setCallStage("thinking");
       setCallUserCaption(spokenText.trim());
 
-      const voices =
-        voicesRef.current.length > 0
-          ? voicesRef.current
-          : typeof window !== "undefined" && "speechSynthesis" in window
-            ? window.speechSynthesis.getVoices() || []
-            : [];
-      const hasBnVoice = voices.some((v) => /^bn/i.test(v.lang));
-      const needsServerTts = callLangRef.current === "bn" && !hasBnVoice;
-
       try {
         const res = await fetch("/api/chat", {
           method: "POST",
@@ -1197,7 +1190,8 @@ export default function AIChatbot() {
             message: spokenText.trim(),
             pageUrl: pathname,
             voiceMode: true,
-            includeTts: needsServerTts,
+            includeTts: true,
+            voiceGender: callVoiceGenderRef.current,
             visitorName: authSession?.user?.name || undefined,
             visitorEmail: authSession?.user?.email || undefined,
             visitorImage: authSession?.user?.image || undefined,
@@ -1739,6 +1733,12 @@ export default function AIChatbot() {
     }
   };
 
+  const toggleCallVoiceGender = () => {
+    const nextGender = callVoiceGender === "female" ? "male" : "female";
+    setCallVoiceGender(nextGender);
+    callVoiceGenderRef.current = nextGender;
+  };
+
   useEffect(() => {
     if (typeof window === "undefined") return;
     const onScroll = () => {
@@ -1988,14 +1988,25 @@ export default function AIChatbot() {
                   </span>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={toggleCallLanguage}
-                  className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-extrabold text-amber-300 transition cursor-pointer"
-                  title="ভাষা পরিবর্তন করুন"
-                >
-                  {callLang === "bn" ? "বাংলা ⇄ EN" : "EN ⇄ বাংলা"}
-                </button>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={toggleCallVoiceGender}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-extrabold text-emerald-300 transition cursor-pointer"
+                    title="কণ্ঠ পরিবর্তন করুন (নবনীতা / প্রদীপ)"
+                  >
+                    <Volume2 size={11} />
+                    <span>{callVoiceGender === "female" ? "নবনীতা" : "প্রদীপ"}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={toggleCallLanguage}
+                    className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-extrabold text-amber-300 transition cursor-pointer"
+                    title="ভাষা পরিবর্তন করুন"
+                  >
+                    {callLang === "bn" ? "বাংলা ⇄ EN" : "EN ⇄ বাংলা"}
+                  </button>
+                </div>
               </div>
 
               {/* Center Animated Voice Orb & Live Captions */}

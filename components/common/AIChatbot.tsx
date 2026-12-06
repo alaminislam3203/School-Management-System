@@ -893,6 +893,56 @@ export default function AIChatbot() {
     );
   }, []);
 
+  const requestMicAccess = useCallback(async (): Promise<{
+    stream: MediaStream | null;
+    errorMsg: string;
+  }> => {
+    if (typeof window === "undefined") {
+      return { stream: null, errorMsg: "ব্রাউজার পাওয়া যায়নি।" };
+    }
+    if (!window.isSecureContext) {
+      return {
+        stream: null,
+        errorMsg:
+          "নিরাপদ কানেকশন (HTTPS বা localhost) ছাড়া ব্রাউজার মাইক্রোফোন চালু করতে দেয় না।",
+      };
+    }
+    if (!navigator.mediaDevices?.getUserMedia) {
+      return { stream: null, errorMsg: "" };
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          channelCount: 1,
+          echoCancellation: true,
+          noiseSuppression: true,
+        },
+      });
+      return { stream, errorMsg: "" };
+    } catch (err) {
+      const errName =
+        err instanceof Error ? err.name : String(err || "");
+      if (/NotFound|DevicesNotFound/i.test(errName)) {
+        return {
+          stream: null,
+          errorMsg: "ডিভাইসে কোনো মাইক্রোফোন পাওয়া যায়নি।",
+        };
+      }
+      if (/NotReadable|TrackStart/i.test(errName)) {
+        return {
+          stream: null,
+          errorMsg:
+            "অন্য কোনো অ্যাপ মাইক্রোফোন ব্যবহার করছে। সেটি বন্ধ করে আবার চেষ্টা করুন।",
+        };
+      }
+      return {
+        stream: null,
+        errorMsg:
+          "মাইক্রোফোন অনুমতি দেওয়া হয়নি। অ্যাড্রেস বারের 🔒 আইকন থেকে Microphone → Allow করে 'মাইক অন করুন' চাপুন।",
+      };
+    }
+  }, []);
+
   const startVoiceCall = useCallback(async () => {
     if (inCall) return;
     unlockChatAudio();
@@ -908,31 +958,20 @@ export default function AIChatbot() {
     setCallError("");
 
     // Request Mic upfront so both engines work cleanly
-    let micStream: MediaStream | null = null;
-    try {
-      if (
-        typeof navigator !== "undefined" &&
-        navigator.mediaDevices?.getUserMedia
-      ) {
-        micStream = await navigator.mediaDevices.getUserMedia({
-          audio: {
-            channelCount: 1,
-            echoCancellation: true,
-            noiseSuppression: true,
-          },
-        });
-        if (!callActiveRef.current) {
-          micStream.getTracks().forEach((t) => t.stop());
-          return;
-        }
-        mediaStreamRef.current = micStream;
-      }
-    } catch {
-      setCallError("মাইক্রোফোন অনুমতি পাওয়া যায়নি। ব্রাউজার সেটিংস থেকে Mic Allow করুন।");
+    const { stream: micStream, errorMsg } = await requestMicAccess();
+    if (!callActiveRef.current) {
+      micStream?.getTracks().forEach((t) => t.stop());
+      return;
+    }
+    if (errorMsg) {
+      setCallError(errorMsg);
       setCallMuted(true);
       callMutedRef.current = true;
       setCallStage("muted");
       return;
+    }
+    if (micStream) {
+      mediaStreamRef.current = micStream;
     }
 
     // Try Primary Engine: Gemini Live Real-Time Audio WebSocket (Free Tier Ephemeral Token)
@@ -1147,29 +1186,57 @@ export default function AIChatbot() {
   }, [
     inCall,
     pathname,
+    requestMicAccess,
     soundEnabled,
     startVoiceLoopEngine,
     stopAiAudioPlayback,
   ]);
 
-  const toggleCallMute = () => {
+  const toggleCallMute = async () => {
     const nextMuted = !callMuted;
-    setCallMuted(nextMuted);
-    callMutedRef.current = nextMuted;
     if (nextMuted) {
+      setCallMuted(true);
+      callMutedRef.current = true;
       stopListeningInputs();
       setCallStage("muted");
-    } else {
-      setCallStage("listening");
-      if (callEngine === "voice-loop") {
-        startSpeechRecognitionLoop();
+      return;
+    }
+
+    setCallError("");
+    if (!mediaStreamRef.current) {
+      const { stream, errorMsg } = await requestMicAccess();
+      if (!callActiveRef.current) {
+        stream?.getTracks().forEach((t) => t.stop());
+        return;
       }
+      if (errorMsg) {
+        setCallError(errorMsg);
+        setCallMuted(true);
+        callMutedRef.current = true;
+        setCallStage("muted");
+        return;
+      }
+      if (stream) {
+        mediaStreamRef.current = stream;
+      }
+    }
+
+    setCallMuted(false);
+    callMutedRef.current = false;
+    setCallStage("listening");
+    if (callEngine === "voice-loop") {
+      startSpeechRecognitionLoop();
     }
   };
 
   const handleInterruptOrTapSpeak = async () => {
     if (!inCall) return;
     stopAiAudioPlayback();
+
+    if (callMutedRef.current || !mediaStreamRef.current) {
+      await toggleCallMute();
+      return;
+    }
 
     const win = window as unknown as {
       SpeechRecognition?: unknown;

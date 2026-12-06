@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useSession } from "next-auth/react";
+import { signIn, useSession } from "next-auth/react";
 import {
   Send,
   X,
@@ -29,6 +29,13 @@ import {
   Trash2,
   Undo2,
   Check,
+  User,
+  Phone,
+  Mail,
+  Lock,
+  ArrowRight,
+  ArrowLeft,
+  ShieldCheck,
 } from "lucide-react";
 import { playVisitorMessageSound, unlockChatAudio } from "@/lib/chatSound";
 
@@ -305,7 +312,7 @@ function formatTextClean(text = "") {
 
 export default function AIChatbot() {
   const pathname = usePathname() || "/";
-  const { data: authSession } = useSession();
+  const { data: authSession, status: authStatus } = useSession();
   const isAdminRoute = pathname.startsWith("/admin");
 
   const [isOpen, setIsOpen] = useState(false);
@@ -363,6 +370,44 @@ export default function AIChatbot() {
   const [openMsgMenuId, setOpenMsgMenuId] = useState<string | null>(null);
   const [editingMsgId, setEditingMsgId] = useState<string | null>(null);
   const [editingMsgText, setEditingMsgText] = useState("");
+  const [showAuthGate, setShowAuthGate] = useState(false);
+  const [authStep, setAuthStep] = useState<1 | 2 | 3>(1);
+  const [gateName, setGateName] = useState("");
+  const [gatePhone, setGatePhone] = useState("");
+  const [gateEmail, setGateEmail] = useState("");
+  const [gatePassword, setGatePassword] = useState("");
+  const [gateNeedsPassword, setGateNeedsPassword] = useState(false);
+  const [gateError, setGateError] = useState("");
+  const [gateSubmitting, setGateSubmitting] = useState(false);
+  const [pendingGateAction, setPendingGateAction] = useState<
+    | { type: "send"; customText?: string }
+    | { type: "attach" }
+    | { type: "voice_call" }
+    | { type: "dictation" }
+    | null
+  >(null);
+  const authJustCompletedRef = useRef(false);
+
+  const isChatAuthenticated =
+    authJustCompletedRef.current ||
+    (authStatus === "authenticated" && Boolean(authSession?.user?.email));
+
+  const requireChatAuthOrRun = useCallback(
+    (
+      action:
+        | { type: "send"; customText?: string }
+        | { type: "attach" }
+        | { type: "voice_call" }
+        | { type: "dictation" }
+    ): boolean => {
+      if (isChatAuthenticated) return true;
+      setPendingGateAction(action);
+      setGateError("");
+      setShowAuthGate(true);
+      return false;
+    },
+    [isChatAuthenticated]
+  );
 
   // Voice Call Lifecycle Refs
   const callActiveRef = useRef(false);
@@ -627,6 +672,7 @@ export default function AIChatbot() {
         ? "সংযুক্ত ছবি/ফাইল বিশ্লেষণ করে বুঝিয়ে বলুন।"
         : "");
     if (!text || isSending || !sessionId) return;
+    if (!requireChatAuthOrRun({ type: "send", customText })) return;
 
     unlockChatAudio();
     setShowAttachMenu(false);
@@ -1863,6 +1909,7 @@ export default function AIChatbot() {
 
   const startVoiceCall = useCallback(async () => {
     if (inCall) return;
+    if (!requireChatAuthOrRun({ type: "voice_call" })) return;
     stopVoiceDictation();
     unlockChatAudio();
     if (soundEnabled) playVisitorMessageSound();
@@ -2101,6 +2148,8 @@ export default function AIChatbot() {
       }
       return;
     }
+
+    if (!requireChatAuthOrRun({ type: "dictation" })) return;
 
     if (typeof window === "undefined" || !window.isSecureContext) {
       setDictationError("নিরাপদ কানেকশন (HTTPS বা localhost) ছাড়া মাইক কাজ করবে না।");
@@ -2646,7 +2695,315 @@ export default function AIChatbot() {
 
       {/* Expanded Chat Window (Full screen on mobile, compact card on desktop) */}
       {isOpen && (
-        <div className="fixed inset-0 w-screen h-[100dvh] rounded-none mb-0 z-50 sm:static sm:mb-3 sm:w-[395px] sm:h-[540px] sm:max-h-[calc(100vh-120px)] sm:rounded-3xl bg-white border-0 sm:border sm:border-slate-200/90 shadow-[0_24px_65px_-12px_rgba(5,30,54,0.35)] flex flex-col overflow-hidden">
+        <div className="relative fixed inset-0 w-screen h-[100dvh] rounded-none mb-0 z-50 sm:static sm:mb-3 sm:w-[395px] sm:h-[540px] sm:max-h-[calc(100vh-120px)] sm:rounded-3xl bg-white border-0 sm:border sm:border-slate-200/90 shadow-[0_24px_65px_-12px_rgba(5,30,54,0.35)] flex flex-col overflow-hidden">
+          {/* Step-by-step Login/Student Onboarding Overlay inside Chatbox */}
+          {showAuthGate && !isChatAuthenticated && (
+            <div className="absolute inset-0 z-50 bg-[#F4F6F9] flex flex-col justify-between p-4 sm:p-5 overflow-y-auto animate-in fade-in duration-200">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0F2C59] text-white text-[10.5px] font-bold">
+                  <ShieldCheck size={12} />
+                  <span>শিক্ষানোভা AI অ্যাকাউন্ট</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowAuthGate(false);
+                    setGateError("");
+                  }}
+                  className="w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-600 hover:text-slate-900 flex items-center justify-center shadow-2xs cursor-pointer"
+                  aria-label="Close login prompt"
+                >
+                  <X size={15} />
+                </button>
+              </div>
+
+              <div className="my-auto py-3">
+                <div className="bg-white rounded-2xl shadow-lg border border-slate-200/90 p-5 space-y-4">
+                  {/* Step Progress Bar */}
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between text-[11px] font-bold text-slate-500">
+                      <span className="text-[#0F2C59]">
+                        ধাপ {authStep === 1 ? "১" : authStep === 2 ? "২" : "৩"}/৩
+                      </span>
+                      <span>
+                        {authStep === 1
+                          ? "আপনার নাম"
+                          : authStep === 2
+                            ? "মোবাইল নম্বর"
+                            : "জিমেইল / ইমেইল"}
+                      </span>
+                    </div>
+                    <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-gradient-to-r from-[#0F2C59] to-[#C8102E] transition-all duration-300"
+                        style={{ width: `${(authStep / 3) * 100}%` }}
+                      />
+                    </div>
+                  </div>
+
+                  {gateError && (
+                    <div className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                      {gateError}
+                    </div>
+                  )}
+
+                  <form
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      setGateError("");
+
+                      if (authStep === 1) {
+                        if (gateName.trim().length < 2) {
+                          setGateError("অনুগ্রহ করে আপনার পূর্ণ নাম লিখুন।");
+                          return;
+                        }
+                        setAuthStep(2);
+                        return;
+                      }
+
+                      if (authStep === 2) {
+                        if (gatePhone.replace(/\D/g, "").length < 10) {
+                          setGateError("সঠিক মোবাইল নম্বর দিন (কমপক্ষে ১০ সংখ্যা)।");
+                          return;
+                        }
+                        setAuthStep(3);
+                        return;
+                      }
+
+                      const cleanEmail = gateEmail.trim().toLowerCase();
+                      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+                        setGateError("সঠিক জিমেইল/ইমেইল ঠিকানা লিখুন।");
+                        return;
+                      }
+
+                      setGateSubmitting(true);
+                      try {
+                        if (gateNeedsPassword) {
+                          if (!gatePassword) {
+                            setGateError("অনুগ্রহ করে আপনার পাসওয়ার্ড দিন।");
+                            setGateSubmitting(false);
+                            return;
+                          }
+                          const loginRes = await signIn("credentials", {
+                            redirect: false,
+                            email: cleanEmail,
+                            password: gatePassword,
+                          });
+                          if (!loginRes?.ok) {
+                            setGateError("পাসওয়ার্ড সঠিক নয়! আবার চেষ্টা করুন।");
+                            setGateSubmitting(false);
+                            return;
+                          }
+                        } else {
+                          const regRes = await fetch("/api/chat/quick-register", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({
+                              name: gateName.trim(),
+                              phone: gatePhone.trim(),
+                              email: cleanEmail,
+                            }),
+                          });
+                          const regData = await regRes.json();
+                          if (regRes.status === 409 && regData.exists) {
+                            setGateNeedsPassword(true);
+                            setGateError(
+                              regData.error ||
+                                "এই ইমেইলে অ্যাকাউন্ট আছে—পাসওয়ার্ড দিয়ে লগইন করুন।"
+                            );
+                            setGateSubmitting(false);
+                            return;
+                          }
+                          if (!regRes.ok) {
+                            setGateError(
+                              regData.error || "অ্যাকাউন্ট তৈরি করা যায়নি।"
+                            );
+                            setGateSubmitting(false);
+                            return;
+                          }
+
+                          const loginRes = await signIn("credentials", {
+                            redirect: false,
+                            email: regData.email,
+                            password: regData.tempPassword,
+                          });
+                          if (!loginRes?.ok) {
+                            setGateError("অটো লগইন সম্পন্ন হয়নি, আবার চেষ্টা করুন।");
+                            setGateSubmitting(false);
+                            return;
+                          }
+                        }
+
+                        authJustCompletedRef.current = true;
+                        setShowAuthGate(false);
+                        const pending = pendingGateAction;
+                        setPendingGateAction(null);
+
+                        if (pending) {
+                          setTimeout(() => {
+                            if (pending.type === "send") {
+                              void handleSendRef.current(pending.customText);
+                            } else if (pending.type === "attach") {
+                              setShowAttachMenu(true);
+                            } else if (pending.type === "voice_call") {
+                              void startVoiceCall();
+                            } else if (pending.type === "dictation") {
+                              void toggleVoiceDictation();
+                            }
+                          }, 80);
+                        }
+                      } catch {
+                        setGateError("নেটওয়ার্ক সমস্যা হয়েছে, আবার চেষ্টা করুন।");
+                      } finally {
+                        setGateSubmitting(false);
+                      }
+                    }}
+                    className="space-y-4"
+                  >
+                    {authStep === 1 && (
+                      <div className="space-y-2.5 animate-in fade-in slide-in-from-right-2 duration-200">
+                        <h4 className="text-base font-black text-[#0F2C59]">
+                          আপনার নাম কী?
+                        </h4>
+                        <p className="text-xs text-slate-500">
+                          AI চ্যাট ও ভয়েস কল শুরু করতে আপনার নাম লিখুন।
+                        </p>
+                        <div className="relative">
+                          <User
+                            size={15}
+                            className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                          />
+                          <input
+                            type="text"
+                            autoFocus
+                            value={gateName}
+                            onChange={(e) => setGateName(e.target.value)}
+                            placeholder="আপনার পূর্ণ নাম লিখুন"
+                            className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#0F2C59]"
+                          />
+                        </div>
+                      </div>
+                    )}
+
+                    {authStep === 2 && (
+                      <div className="space-y-2.5 animate-in fade-in slide-in-from-right-2 duration-200">
+                        <h4 className="text-base font-black text-[#0F2C59]">
+                          আপনার মোবাইল নম্বর দিন
+                        </h4>
+                        <p className="text-xs text-slate-500">
+                          ধন্যবাদ {gateName.trim()}! এবার আপনার মোবাইল নম্বর লিখুন।
+                        </p>
+                        <div className="relative">
+                          <Phone
+                            size={15}
+                            className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                          />
+                          <input
+                            type="tel"
+                            autoFocus
+                            value={gatePhone}
+                            onChange={(e) => setGatePhone(e.target.value)}
+                            placeholder="017XXXXXXXX"
+                            className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:border-[#0F2C59]"
+                          />
+                        </div>
+                      </div>
+                    )}
+
+                    {authStep === 3 && (
+                      <div className="space-y-2.5 animate-in fade-in slide-in-from-right-2 duration-200">
+                        <h4 className="text-base font-black text-[#0F2C59]">
+                          আপনার জিমেইল / ইমেইল দিন
+                        </h4>
+                        <p className="text-xs text-slate-500">
+                          এই ইমেইলে একটি স্টুডেন্ট অ্যাকাউন্ট তৈরি হবে (পরে প্রোফাইল থেকে আপডেট করতে পারবেন)।
+                        </p>
+                        <div className="relative">
+                          <Mail
+                            size={15}
+                            className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                          />
+                          <input
+                            type="email"
+                            autoFocus
+                            value={gateEmail}
+                            onChange={(e) => {
+                              setGateEmail(e.target.value);
+                              if (gateNeedsPassword) setGateNeedsPassword(false);
+                            }}
+                            placeholder="example@gmail.com"
+                            className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#0F2C59]"
+                          />
+                        </div>
+
+                        {gateNeedsPassword && (
+                          <div className="relative pt-1">
+                            <Lock
+                              size={15}
+                              className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                            />
+                            <input
+                              type="password"
+                              autoFocus
+                              value={gatePassword}
+                              onChange={(e) => setGatePassword(e.target.value)}
+                              placeholder="আপনার অ্যাকাউন্ট পাসওয়ার্ড"
+                              className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#0F2C59]"
+                            />
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    <div className="flex items-center gap-2 pt-1">
+                      {authStep > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setGateError("");
+                            setAuthStep((s) => (s === 3 ? 2 : 1));
+                          }}
+                          className="inline-flex items-center justify-center gap-1 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer"
+                        >
+                          <ArrowLeft size={13} />
+                          <span>পেছনে</span>
+                        </button>
+                      )}
+                      <button
+                        type="submit"
+                        disabled={gateSubmitting}
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0F2C59] hover:bg-[#0A1E3C] text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer disabled:opacity-50"
+                      >
+                        {gateSubmitting ? (
+                          <span>অপেক্ষা করুন...</span>
+                        ) : authStep < 3 ? (
+                          <>
+                            <span>পরবর্তী ধাপ</span>
+                            <ArrowRight size={14} />
+                          </>
+                        ) : gateNeedsPassword ? (
+                          <span>লগইন করে চ্যাট করুন</span>
+                        ) : (
+                          <span>শুরু করুন ও চ্যাট করুন</span>
+                        )}
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <div className="text-center text-[11px] text-slate-500">
+                আগে থেকেই অ্যাকাউন্ট আছে?{" "}
+                <Link
+                  href="/login"
+                  onClick={() => setIsOpen(false)}
+                  className="text-[#C8102E] font-bold hover:underline"
+                >
+                  লগইন পেজে যান
+                </Link>
+              </div>
+            </div>
+          )}
           {/* Header — Shikkha Nova Deep Navy + Signature Crimson */}
           <div className="bg-gradient-to-r from-[#051e36] via-[#0A1E3C] to-[#0F2C59] text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-2.5 min-w-0">
@@ -3395,7 +3752,10 @@ export default function AIChatbot() {
 
               <button
                 type="button"
-                onClick={() => setShowAttachMenu((v) => !v)}
+                onClick={() => {
+                  if (!requireChatAuthOrRun({ type: "attach" })) return;
+                  setShowAttachMenu((v) => !v);
+                }}
                 title="ছবি বা ফাইল যুক্ত করুন"
                 aria-label="Add camera, photos, or files"
                 aria-expanded={showAttachMenu}

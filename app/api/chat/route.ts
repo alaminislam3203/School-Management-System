@@ -112,25 +112,29 @@ export async function POST(req: Request) {
       visitorImage,
     } = body;
 
-    const session = await getOrCreateSession(sessionId, {
-      pageUrl,
-      visitorName,
-      visitorEmail,
-      visitorPhone,
-      visitorImage,
-      visitorIp: ip,
-    });
+    const [session, prefetchedHistory] = await Promise.all([
+      getOrCreateSession(sessionId, {
+        pageUrl,
+        visitorName,
+        visitorEmail,
+        visitorPhone,
+        visitorImage,
+        visitorIp: ip,
+      }),
+      sessionId && !action ? getSessionMessages(sessionId) : Promise.resolve(null),
+    ]);
 
-    if (visitorName || visitorEmail || visitorPhone) {
+    const visitorChanged = Boolean(
+      (visitorName && visitorName !== session.visitorName) ||
+        (visitorEmail && visitorEmail !== session.visitorEmail) ||
+        (visitorPhone && visitorPhone !== session.visitorPhone)
+    );
+
+    if (action === "request_human") {
       await updateSessionState(session.id, {
         ...(visitorName ? { visitorName } : {}),
         ...(visitorEmail ? { visitorEmail } : {}),
         ...(visitorPhone ? { visitorPhone } : {}),
-      });
-    }
-
-    if (action === "request_human") {
-      await updateSessionState(session.id, {
         mode: "live",
         needsHuman: true,
         unreadAdmin: (session.unreadAdmin || 0) + 1,
@@ -189,8 +193,11 @@ export async function POST(req: Request) {
           content: cleanMessage,
           incrementAdminUnread: true,
         }),
-        needsLangUpdate
+        needsLangUpdate || visitorChanged
           ? updateSessionState(session.id, {
+              ...(visitorName ? { visitorName } : {}),
+              ...(visitorEmail ? { visitorEmail } : {}),
+              ...(visitorPhone ? { visitorPhone } : {}),
               language: detectedLang,
               needsHuman: true,
             })
@@ -208,8 +215,13 @@ export async function POST(req: Request) {
       });
     }
 
-    // Fetch history & save visitor message concurrently so AI generation starts immediately
-    const [userMsg, history] = await Promise.all([
+    const history =
+      prefetchedHistory !== null && session.id === sessionId
+        ? prefetchedHistory
+        : await getSessionMessages(session.id);
+
+    // Run visitor message insert + session state update CONCURRENTLY with AI generation!
+    const [userMsg, aiResult] = await Promise.all([
       addChatMessage({
         sessionId: session.id,
         sender: "visitor",
@@ -217,18 +229,21 @@ export async function POST(req: Request) {
         content: cleanMessage,
         incrementAdminUnread: true,
       }),
-      getSessionMessages(session.id),
-      needsLangUpdate
-        ? updateSessionState(session.id, { language: detectedLang })
+      generateAiResponse({
+        messages: history,
+        userMessage: cleanMessage,
+        pageUrl,
+        voiceMode: Boolean(voiceMode),
+      }),
+      needsLangUpdate || visitorChanged
+        ? updateSessionState(session.id, {
+            ...(visitorName ? { visitorName } : {}),
+            ...(visitorEmail ? { visitorEmail } : {}),
+            ...(visitorPhone ? { visitorPhone } : {}),
+            ...(needsLangUpdate ? { language: detectedLang } : {}),
+          })
         : Promise.resolve(null),
     ]);
-
-    const aiResult = await generateAiResponse({
-      messages: history,
-      userMessage: cleanMessage,
-      pageUrl,
-      voiceMode: Boolean(voiceMode),
-    });
 
     const ttsLang: "bn" | "en" = /[\u0980-\u09FF]/.test(aiResult.reply)
       ? "bn"
@@ -248,21 +263,16 @@ export async function POST(req: Request) {
         incrementAdminUnread: false,
       }),
       voiceMode && includeTts
-        ? getAiConfig().then((cfg) => {
-            const spokenText = aiResult.reply
-              .replace(/\*\*|__/g, "")
-              .replace(/[*`#]/g, "")
-              .replace(/https?:\/\/\S+/g, "")
-              .trim();
-            return spokenText
+        ? getAiConfig().then((cfg) =>
+            aiResult.reply.trim()
               ? synthesizeBestSpeech(
-                  spokenText,
+                  aiResult.reply,
                   ttsLang,
                   cfg.geminiApiKey,
                   voiceGender === "male" ? "male" : "female"
                 )
-              : null;
-          })
+              : null
+          )
         : Promise.resolve(null),
     ]);
 

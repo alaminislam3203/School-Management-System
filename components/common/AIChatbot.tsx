@@ -1121,7 +1121,7 @@ export default function AIChatbot() {
           return;
         }
 
-        // Fast silence submit (~500ms after last spoken word) for instant response
+        // Superfast silence submit (~380ms after last spoken word)
         if (silenceDebounceRef.current) clearTimeout(silenceDebounceRef.current);
         silenceDebounceRef.current = setTimeout(() => {
           if (
@@ -1131,7 +1131,7 @@ export default function AIChatbot() {
           ) {
             submitTurnOnce(latestTranscript);
           }
-        }, 500);
+        }, 380);
       };
 
       rec.onerror = (ev) => {
@@ -1520,12 +1520,22 @@ export default function AIChatbot() {
       setCallUserCaption(spokenText.trim());
 
       const phrases = THINKING_PHRASES[activeLang];
-      void playThinkingClipForTurn(
-        phrases.immediate,
-        activeLang,
-        activeGender,
-        myTurnId
-      );
+      // Start immediate cue at 180ms so ultra-fast cached/Groq replies aren't held back unnecessarily
+      const immediateTimer = setTimeout(() => {
+        if (
+          thinkingTurnIdRef.current === myTurnId &&
+          callActiveRef.current &&
+          callStageRef.current === "thinking" &&
+          !thinkingActivePlayRef.current
+        ) {
+          void playThinkingClipForTurn(
+            phrases.immediate,
+            activeLang,
+            activeGender,
+            myTurnId
+          );
+        }
+      }, 180);
 
       const delayTimer1 = setTimeout(() => {
         if (
@@ -1541,7 +1551,7 @@ export default function AIChatbot() {
             myTurnId
           );
         }
-      }, 2350);
+      }, 2400);
 
       const delayTimer2 = setTimeout(() => {
         if (
@@ -1559,7 +1569,7 @@ export default function AIChatbot() {
         }
       }, 4800);
 
-      thinkingDelayTimersRef.current = [delayTimer1, delayTimer2];
+      thinkingDelayTimersRef.current = [immediateTimer, delayTimer1, delayTimer2];
 
       const waitAndClearThinkingAudio = async () => {
         for (const t of thinkingDelayTimersRef.current) clearTimeout(t);
@@ -1567,7 +1577,7 @@ export default function AIChatbot() {
         if (thinkingActivePlayRef.current) {
           await Promise.race([
             thinkingActivePlayRef.current.finished,
-            new Promise<void>((r) => setTimeout(r, 1250)),
+            new Promise<void>((r) => setTimeout(r, 380)),
           ]);
           if (thinkingActivePlayRef.current) {
             try {
@@ -1761,244 +1771,52 @@ export default function AIChatbot() {
     setCallError("");
     void prefetchThinkingClips(callLangRef.current, callVoiceGenderRef.current);
 
-    // Request Mic upfront so both engines work cleanly
-    const { stream: micStream, errorMsg } = await requestMicAccess();
-    if (!callActiveRef.current) {
-      micStream?.getTracks().forEach((t) => t.stop());
-      return;
-    }
-    if (errorMsg) {
-      setCallError(errorMsg);
+    const win = window as unknown as {
+      SpeechRecognition?: unknown;
+      webkitSpeechRecognition?: unknown;
+    };
+    const hasWebSpeech = Boolean(
+      win.SpeechRecognition || win.webkitSpeechRecognition
+    );
+
+    // Only open raw getUserMedia stream if browser lacks Web Speech API (saves ~400ms mic open/close lag & prevents voice mismatch)
+    if (!hasWebSpeech) {
+      const { stream: micStream, errorMsg } = await requestMicAccess();
+      if (!callActiveRef.current) {
+        micStream?.getTracks().forEach((t) => t.stop());
+        return;
+      }
+      if (errorMsg) {
+        setCallError(errorMsg);
+        setCallMuted(true);
+        callMutedRef.current = true;
+        callStageRef.current = "muted";
+        setCallStage("muted");
+        return;
+      }
+      if (micStream) {
+        mediaStreamRef.current = micStream;
+      }
+    } else if (!window.isSecureContext) {
+      setCallError(
+        "নিরাপদ কানেকশন (HTTPS বা localhost) ছাড়া ব্রাউজার মাইক্রোফোন চালু করতে দেয় না।"
+      );
       setCallMuted(true);
       callMutedRef.current = true;
+      callStageRef.current = "muted";
       setCallStage("muted");
       return;
     }
-    if (micStream) {
-      mediaStreamRef.current = micStream;
-    }
 
-    // Try Primary Engine: Gemini Live Real-Time Audio WebSocket (short 1.8s timeout so call starts instantly)
-    try {
-      const tokenRes = await fetch("/api/chat/voice", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        signal: AbortSignal.timeout(1800),
-        body: JSON.stringify({
-          action: "live_token",
-          pageUrl: pathname,
-          language: callLangRef.current,
-        }),
-      });
-      const tokenData = (await tokenRes.json().catch(() => null)) as {
-        supported?: boolean;
-        wsUrl?: string;
-        model?: string;
-      } | null;
-
-      if (!callActiveRef.current) return;
-
-      if (tokenData?.supported && tokenData.wsUrl && micStream) {
-        setCallEngine("gemini-live");
-        const ws = new WebSocket(tokenData.wsUrl);
-        liveWsRef.current = ws;
-
-        let gotAudioReply = false;
-        const AudioCtxCtor =
-          window.AudioContext ||
-          (window as unknown as { webkitAudioContext: typeof AudioContext })
-            .webkitAudioContext;
-        const audioCtx = new AudioCtxCtor({ sampleRate: 24000 });
-        audioCtxRef.current = audioCtx;
-        nextPlayTimeRef.current = 0;
-
-        const playPcm24kChunk = (base64: string) => {
-          if (!callActiveRef.current || !audioCtxRef.current) return;
-          gotAudioReply = true;
-          setCallStage("speaking");
-          const binary = atob(base64);
-          const bytes = new Uint8Array(binary.length);
-          for (let i = 0; i < binary.length; i++) {
-            bytes[i] = binary.charCodeAt(i);
-          }
-          const pcm16 = new Int16Array(bytes.buffer);
-          const float32 = new Float32Array(pcm16.length);
-          for (let i = 0; i < pcm16.length; i++) {
-            float32[i] = pcm16[i] / (pcm16[i] < 0 ? 0x8000 : 0x7fff);
-          }
-          const buf = audioCtxRef.current.createBuffer(1, float32.length, 24000);
-          buf.getChannelData(0).set(float32);
-          const src = audioCtxRef.current.createBufferSource();
-          src.buffer = buf;
-          src.connect(audioCtxRef.current.destination);
-          const now = audioCtxRef.current.currentTime;
-          if (nextPlayTimeRef.current < now) nextPlayTimeRef.current = now;
-          src.start(nextPlayTimeRef.current);
-          nextPlayTimeRef.current += buf.duration;
-          activePlaySourcesRef.current.push(src);
-          src.onended = () => {
-            activePlaySourcesRef.current = activePlaySourcesRef.current.filter(
-              (s) => s !== src
-            );
-            if (
-              activePlaySourcesRef.current.length === 0 &&
-              callActiveRef.current &&
-              !callMutedRef.current
-            ) {
-              setCallStage("listening");
-            }
-          };
-        };
-
-        ws.onopen = () => {
-          if (!callActiveRef.current) return;
-          setCallStage("listening");
-          setCallAiCaption(
-            callLangRef.current === "en"
-              ? "Live Voice Connected! Speak naturally."
-              : "লাইভ AI কল চালু হয়েছে! সরাসরি কথা বলুন।"
-          );
-
-          const source = audioCtx.createMediaStreamSource(micStream!);
-          const processor = audioCtx.createScriptProcessor(4096, 1, 1);
-          const silentGain = audioCtx.createGain();
-          silentGain.gain.value = 0;
-          scriptNodeRef.current = processor;
-
-          processor.onaudioprocess = (ev) => {
-            if (
-              !callActiveRef.current ||
-              callMutedRef.current ||
-              ws.readyState !== WebSocket.OPEN
-            ) {
-              return;
-            }
-            const raw = ev.inputBuffer.getChannelData(0);
-            const base64Pcm = downsampleFloat32ToInt16Base64(
-              raw,
-              audioCtx.sampleRate,
-              16000
-            );
-            ws.send(
-              JSON.stringify({
-                realtimeInput: {
-                  mediaChunks: [
-                    { mimeType: "audio/pcm;rate=16000", data: base64Pcm },
-                  ],
-                },
-              })
-            );
-          };
-
-          source.connect(processor);
-          processor.connect(silentGain);
-          silentGain.connect(audioCtx.destination);
-        };
-
-        ws.onmessage = async (event) => {
-          if (!callActiveRef.current) return;
-          try {
-            const rawText =
-              event.data instanceof Blob
-                ? await event.data.text()
-                : String(event.data);
-            const msg = JSON.parse(rawText) as {
-              serverContent?: {
-                interrupted?: boolean;
-                turnComplete?: boolean;
-                inputTranscription?: { text?: string };
-                outputTranscription?: { text?: string };
-                modelTurn?: {
-                  parts?: {
-                    text?: string;
-                    inlineData?: { mimeType?: string; data?: string };
-                  }[];
-                };
-              };
-            };
-
-            if (msg.serverContent?.interrupted) {
-              stopAiAudioPlayback();
-              setCallStage(callMutedRef.current ? "muted" : "listening");
-            }
-            if (msg.serverContent?.inputTranscription?.text) {
-              setCallUserCaption(msg.serverContent.inputTranscription.text);
-            }
-            if (msg.serverContent?.outputTranscription?.text) {
-              setCallAiCaption(msg.serverContent.outputTranscription.text);
-            }
-            if (msg.serverContent?.modelTurn?.parts) {
-              for (const part of msg.serverContent.modelTurn.parts) {
-                if (
-                  part.inlineData?.data &&
-                  part.inlineData.mimeType?.startsWith("audio/pcm")
-                ) {
-                  playPcm24kChunk(part.inlineData.data);
-                } else if (part.text) {
-                  setCallAiCaption(part.text);
-                }
-              }
-            }
-          } catch {}
-        };
-
-        ws.onerror = () => {
-          if (!gotAudioReply && callActiveRef.current) {
-            try {
-              ws.close();
-            } catch {}
-            liveWsRef.current = null;
-            if (scriptNodeRef.current) {
-              try {
-                scriptNodeRef.current.disconnect();
-              } catch {}
-              scriptNodeRef.current = null;
-            }
-            if (audioCtxRef.current) {
-              try {
-                audioCtxRef.current.close();
-              } catch {}
-              audioCtxRef.current = null;
-            }
-            startVoiceLoopEngine();
-          }
-        };
-
-        ws.onclose = () => {
-          if (!gotAudioReply && callActiveRef.current) {
-            liveWsRef.current = null;
-            if (scriptNodeRef.current) {
-              try {
-                scriptNodeRef.current.disconnect();
-              } catch {}
-              scriptNodeRef.current = null;
-            }
-            if (audioCtxRef.current) {
-              try {
-                audioCtxRef.current.close();
-              } catch {}
-              audioCtxRef.current = null;
-            }
-            startVoiceLoopEngine();
-          }
-        };
-
-        return;
-      }
-    } catch {
-      // Fall through cleanly to continuous voice loop
-    }
-
-    // Seamless Free Fallback Engine: Hands-Free Voice Loop
+    // Start Nova Bangladeshi Neural Voice Loop immediately (0ms server wait, 100% consistent Nabanita/Pradeep voice)
     startVoiceLoopEngine();
   }, [
     inCall,
-    pathname,
     prefetchThinkingClips,
     requestMicAccess,
     soundEnabled,
     startVoiceLoopEngine,
-    stopAiAudioPlayback,
+    stopVoiceDictation,
   ]);
 
   const toggleCallMute = async () => {

@@ -1,34 +1,173 @@
 const ttsModelCache = new Map<string, { models: string[]; ts: number }>();
+const ttsAudioCache = new Map<
+  string,
+  { audioBase64: string; mimeType: string; model: string; ts: number }
+>();
+
 let lastWorkingTtsModel: { model: string; keyTail: string; ts: number } | null =
   null;
-let edgeTtsBlockedUntil = 0;
+let edgeModuleMissingUntil = 0;
 
 export type VoiceGender = "female" | "male";
 
-const runtimeImport = new Function("pkg", "return import(pkg)") as (
-  pkg: string
-) => Promise<any>;
+const EN_TO_BN_DIGITS: Record<string, string> = {
+  "0": "০",
+  "1": "১",
+  "2": "২",
+  "3": "৩",
+  "4": "৪",
+  "5": "৫",
+  "6": "৬",
+  "7": "৭",
+  "8": "৮",
+  "9": "৯",
+};
 
-function normalizeTtsText(text: string, maxLen = 620): string {
-  const cleaned = String(text || "")
-    .replace(/\*\*|__/g, "")
-    .replace(/[*`#]/g, "")
+function toBnDigits(s: string): string {
+  return s.replace(/[0-9]/g, (d) => EN_TO_BN_DIGITS[d] || d);
+}
+
+function spacePhoneDigits(rawDigits: string, useBn: boolean): string {
+  const d = rawDigits.replace(/\D/g, "").slice(-11);
+  if (d.length !== 11) return rawDigits;
+  const formatted = `${d.slice(0, 3)}, ${d.slice(3, 6)}, ${d.slice(6, 9)}, ${d.slice(9)}`;
+  return useBn ? toBnDigits(formatted) : formatted.replace(/,/g, " ");
+}
+
+/**
+ * Normalizes AI output into clean, natural spoken text so TTS never misreads
+ * symbols, phone numbers, currency, class ranges, acronyms, or bullet lists.
+ */
+export function formatForHumanSpeech(
+  rawText: string,
+  lang: "bn" | "en" = "bn",
+  maxLen = 650
+): string {
+  let s = String(rawText || "")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
     .replace(/https?:\/\/\S+/g, "")
-    .replace(/[—–]/g, ", ")
-    // Keep Bengali block (incl. ZWJ/ZWNJ), ASCII printable, and dari punctuation; strip emojis/symbols
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\*([^*]+)\*/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/[_#*~>|]/g, " ");
+
+  const hasBn = lang === "bn" || /[\u0980-\u09FF]/.test(s);
+  const sentenceStop = hasBn ? "। " : ". ";
+
+  // Convert line breaks and list bullets into real spoken sentence pauses
+  s = s
+    .replace(/\r\n/g, "\n")
+    .replace(/^\s*(?:[•\-–—]|\d+[.)]|[০-৯]+[.)])\s*/gm, "")
+    .replace(/\n+/g, sentenceStop)
+    .replace(/\s*[—–]\s*/g, ", ");
+
+  // Format Bangladeshi 11-digit phone numbers so TTS reads digits naturally instead of "171 crore"
+  s = s.replace(/(?:\+?88)?01[3-9]\d[\d\s-]{6,9}/g, (match) => {
+    const onlyDigits = match.replace(/\D/g, "");
+    if (onlyDigits.length >= 11) {
+      return spacePhoneDigits(onlyDigits, hasBn);
+    }
+    return match;
+  });
+  s = s.replace(/০১[৩-৯][০-৯][০-৯\s-]{6,9}/g, (match) => {
+    const ascii = match.replace(/[০-৯]/g, (c) =>
+      String("০১২৩৪৫৬৭৮৯".indexOf(c))
+    );
+    const onlyDigits = ascii.replace(/\D/g, "");
+    if (onlyDigits.length >= 11) {
+      return spacePhoneDigits(onlyDigits, true);
+    }
+    return match;
+  });
+
+  if (hasBn) {
+    // Currency & common ranges in natural spoken Bengali
+    s = s
+      .replace(/৳\s*([\d০-৯,]+(?:\.[\d০-৯]+)?)/g, "$1 টাকা")
+      .replace(/\b(?:BDT|Tk\.?|TK)\s*([\d০-৯,]+)/gi, "$1 টাকা")
+      .replace(/([\d০-৯,]+)\s*\/-/g, "$1 টাকা")
+      .replace(/৪র্থ\s*[-–—থেকে]+\s*১২শ/g, "চতুর্থ থেকে দ্বাদশ")
+      .replace(/৪র্থ\s*[-–—থেকে]+\s*৮ম/g, "চতুর্থ থেকে অষ্টম")
+      .replace(/৯ম\s*[-–—/]\s*১০ম/g, "নবম ও দশম")
+      .replace(/১১শ\s*[-–—/]\s*১২শ/g, "একাদশ ও দ্বাদশ")
+      .replace(/\b24\/7\b/g, "চব্বিশ ঘণ্টা")
+      // Phonetic Bengali acronyms so TTS never stumbles or spells oddly
+      .replace(/\bGPA[\s-]*5\b/gi, "জি পি এ ফাইভ")
+      .replace(/\bSSC\b/g, "এস এস সি")
+      .replace(/\bHSC\b/g, "এইচ এস সি")
+      .replace(/\bJSC\b/g, "জে এস সি")
+      .replace(/\bMCQ\b/gi, "এম সি কিউ")
+      .replace(/\bCQ\b/g, "সি কিউ")
+      .replace(/\bOMR\b/gi, "ও এম আর")
+      .replace(/\bPDF\b/gi, "পি ডি এফ")
+      .replace(/\bNCTB\b/gi, "এন সি টি বি")
+      .replace(/\bICT\b/g, "আই সি টি")
+      .replace(/\bGPA\b/gi, "জি পি এ")
+      .replace(/\bOTP\b/g, "ও টি পি")
+      .replace(/\bSMS\b/g, "এস এম এস")
+      .replace(/\bAI\b/g, "এ আই")
+      .replace(/\bbKash\b/gi, "বিকাশ")
+      .replace(/\bNagad\b/gi, "নগদ")
+      .replace(/\bRocket\b/gi, "রকেট");
+  } else {
+    s = s
+      .replace(/৳\s*([\d,]+(?:\.\d+)?)/g, "$1 Taka")
+      .replace(/\b24\/7\b/g, "twenty four seven");
+  }
+
+  // Remove stray emojis/non-speech symbols while keeping Bengali + ASCII + punctuation
+  s = s
     .replace(/[^\u0980-\u09FF\u0020-\u007E\u0964\u0965\u200C\u200D]/g, " ")
+    .replace(/([।.?!])\s*\1+/g, "$1 ")
+    .replace(/,\s*,+/g, ", ")
     .replace(/\s+/g, " ")
     .trim();
-  if (cleaned.length <= maxLen) return cleaned;
-  const cut = cleaned.slice(0, maxLen);
+
+  if (s.length <= maxLen) return s;
+  const cut = s.slice(0, maxLen);
   const lastStop = Math.max(
     cut.lastIndexOf("।"),
     cut.lastIndexOf("."),
     cut.lastIndexOf("?"),
     cut.lastIndexOf("!"),
+    cut.lastIndexOf(","),
     cut.lastIndexOf(" ")
   );
   return (lastStop > maxLen * 0.55 ? cut.slice(0, lastStop + 1) : cut).trim();
+}
+
+function escapeXml(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+/**
+ * Builds SSML with realistic human breathing & thinking pauses between clauses and sentences.
+ */
+function buildHumanConversationalSSML(
+  cleanText: string,
+  voiceName: string
+): string {
+  let escaped = escapeXml(cleanText);
+
+  // Ellipses ("..." -> natural thinking pause)
+  escaped = escaped.replace(/\.{2,}/g, ' <break time="280ms"/> ');
+
+  // Sentence endings: dari, period (not decimal digits), question, exclamation -> natural breath
+  escaped = escaped
+    .replace(/([।?!])\s+/g, '$1 <break time="340ms"/> ')
+    .replace(/(?<![\d০-৯])\.(\s+)/g, '. <break time="330ms"/> ');
+
+  // Clause pauses: comma (not inside thousand-grouped digits like 1,200), semicolon, colon
+  escaped = escaped
+    .replace(/(?<![\d০-৯]),(\s+)/g, ', <break time="180ms"/> ')
+    .replace(/([;:])(\s+)/g, '$1 <break time="210ms"/> ');
+
+  return `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="bn-BD"><voice name="${voiceName}"><prosody rate="-2%" pitch="+0Hz">${escaped}</prosody></voice></speak>`;
 }
 
 export async function synthesizeEdgeTts(
@@ -36,25 +175,36 @@ export async function synthesizeEdgeTts(
   lang: "bn" | "en",
   gender: VoiceGender = "female"
 ): Promise<{ audioBase64: string; mimeType: string; model: string } | null> {
-  const cleanText = normalizeTtsText(text, 620);
-  if (!cleanText || Date.now() < edgeTtsBlockedUntil) return null;
+  if (Date.now() < edgeModuleMissingUntil) return null;
 
+  const cleanText = formatForHumanSpeech(text, lang, 650);
+  if (!cleanText) return null;
+
+  // Always lock to the exact Bangladeshi Neural persona so the voice NEVER changes mid-call!
+  // Both bn-BD-NabanitaNeural & bn-BD-PradeepNeural speak Bengali AND English smoothly.
   const voiceName =
-    lang === "en"
-      ? gender === "male"
-        ? "en-US-AndrewNeural"
-        : "en-US-AriaNeural"
-      : gender === "male"
-        ? "bn-BD-PradeepNeural"
-        : "bn-BD-NabanitaNeural";
+    gender === "male" ? "bn-BD-PradeepNeural" : "bn-BD-NabanitaNeural";
+
+  const cacheKey = `${voiceName}:${cleanText}`;
+  const cached = ttsAudioCache.get(cacheKey);
+  if (cached && Date.now() - cached.ts < 30 * 60_000) {
+    return {
+      audioBase64: cached.audioBase64,
+      mimeType: cached.mimeType,
+      model: cached.model,
+    };
+  }
 
   for (let attempt = 0; attempt < 2; attempt++) {
     let tts: any = null;
     try {
-      const mod = await runtimeImport("msedge-tts");
+      // Direct import() ensures Next.js / Vercel @vercel/nft bundles msedge-tts in serverless functions
+      // @ts-ignore - handled dynamically if local npm install hasn't run yet
+      const mod = await import("msedge-tts");
       const MsEdgeTTS = mod.MsEdgeTTS || mod.default?.MsEdgeTTS || mod.default;
-      const OUTPUT_FORMAT = mod.OUTPUT_FORMAT || mod.default?.OUTPUT_FORMAT;
-      if (!MsEdgeTTS || !OUTPUT_FORMAT) return null;
+      const OUTPUT_FORMAT =
+        mod.OUTPUT_FORMAT || mod.default?.OUTPUT_FORMAT || {};
+      if (!MsEdgeTTS) return null;
 
       tts = new MsEdgeTTS();
       const mp3Format =
@@ -65,20 +215,27 @@ export async function synthesizeEdgeTts(
       await Promise.race([
         tts.setMetadata(voiceName, mp3Format),
         new Promise((_, reject) =>
-          setTimeout(() => reject(new Error("edge-tts metadata timeout")), 3800)
+          setTimeout(() => reject(new Error("edge-tts metadata timeout")), 3200)
         ),
       ]);
 
-      const { audioStream } = tts.toStream(cleanText);
-      const chunks: Buffer[] = [];
+      const ssml = buildHumanConversationalSSML(cleanText, voiceName);
+      const streamObj =
+        typeof tts.rawToStream === "function"
+          ? await Promise.resolve(tts.rawToStream(ssml))
+          : await Promise.resolve(tts.toStream(cleanText, { rate: 0.98 }));
 
+      const audioStream = streamObj?.audioStream;
+      if (!audioStream) throw new Error("No audioStream returned");
+
+      const chunks: Buffer[] = [];
       const audioBuffer = await new Promise<Buffer>((resolve, reject) => {
         const timer = setTimeout(() => {
           try {
             tts?.close?.();
           } catch {}
           reject(new Error("edge-tts stream timeout"));
-        }, 6200);
+        }, 5500);
 
         audioStream.on("data", (chunk: Buffer | Uint8Array) => {
           chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
@@ -97,21 +254,31 @@ export async function synthesizeEdgeTts(
         });
       });
 
+      try {
+        tts?.close?.();
+      } catch {}
+
       if (audioBuffer && audioBuffer.length >= 200) {
-        return {
+        const result = {
           audioBase64: audioBuffer.toString("base64"),
           mimeType: "audio/mpeg",
           model: voiceName,
         };
+        if (ttsAudioCache.size >= 80) {
+          const oldestKey = ttsAudioCache.keys().next().value;
+          if (oldestKey) ttsAudioCache.delete(oldestKey);
+        }
+        ttsAudioCache.set(cacheKey, { ...result, ts: Date.now() });
+        return result;
       }
     } catch (err) {
       try {
         tts?.close?.();
       } catch {}
       const msg = err instanceof Error ? err.message : String(err || "");
-      if (/403|429|Cannot find module/i.test(msg)) {
-        edgeTtsBlockedUntil = Date.now() + 2 * 60_000;
-        console.warn(`[NovaVoice] Edge TTS (${voiceName}) blocked:`, msg.slice(0, 140));
+      if (/Cannot find module|MODULE_NOT_FOUND/i.test(msg)) {
+        edgeModuleMissingUntil = Date.now() + 20_000;
+        console.warn("[NovaVoice] msedge-tts not installed locally yet:", msg.slice(0, 120));
         return null;
       }
       if (attempt === 1) {
@@ -124,11 +291,11 @@ export async function synthesizeEdgeTts(
 
 export async function resolveGeminiTtsModels(apiKey: string): Promise<string[]> {
   const defaults = [
-    "gemini-3.1-flash-tts",
-    "gemini-3.1-flash-tts-preview",
-    "gemini-2.5-flash-tts",
     "gemini-2.5-flash-preview-tts",
-    "gemini-2.5-pro-tts",
+    "gemini-2.5-flash-tts",
+    "gemini-3.1-flash-tts-preview",
+    "gemini-3.1-flash-tts",
+    "gemini-2.5-pro-preview-tts",
   ];
   const keyTail = apiKey.slice(-6);
   const cached = ttsModelCache.get(keyTail);
@@ -141,7 +308,7 @@ export async function resolveGeminiTtsModels(apiKey: string): Promise<string[]> 
       `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(
         apiKey
       )}`,
-      { signal: AbortSignal.timeout(2500) }
+      { signal: AbortSignal.timeout(2200) }
     );
     if (res.ok) {
       const data = (await res.json()) as {
@@ -177,7 +344,7 @@ export async function synthesizeGeminiTts(
   apiKey: string,
   gender: VoiceGender = "female"
 ): Promise<{ audioBase64: string; mimeType: string; model: string } | null> {
-  const cleanText = String(text || "").trim().slice(0, 650);
+  const cleanText = formatForHumanSpeech(text, lang, 600);
   if (!cleanText || !apiKey) return null;
 
   const keyTail = apiKey.slice(-6);
@@ -203,7 +370,7 @@ export async function synthesizeGeminiTts(
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          signal: AbortSignal.timeout(6500),
+          signal: AbortSignal.timeout(5500),
           body: JSON.stringify({
             contents: [
               {
@@ -212,8 +379,8 @@ export async function synthesizeGeminiTts(
                   {
                     text:
                       lang === "en"
-                        ? `Speak clearly and naturally: ${cleanText}`
-                        : `স্বাভাবিক ও স্পষ্ট কণ্ঠে পড়ুন: ${cleanText}`,
+                        ? `Speak warmly and naturally with gentle human pauses: ${cleanText}`
+                        : `বাস্তব মানুষের মতো আন্তরিক স্বরে, যতিচিহ্নে স্বাভাবিক বিরতি দিয়ে স্পষ্টভাবে বলুন: ${cleanText}`,
                   },
                 ],
               },
@@ -263,8 +430,8 @@ export async function synthesizeGeminiTts(
 }
 
 /**
- * 1) Primary: Free Bangladeshi Neural Voice (bn-BD-NabanitaNeural / bn-BD-PradeepNeural)
- * 2) Backup: Gemini Neural TTS (gemini-3.1-flash-tts / gemini-2.5-flash-tts)
+ * 1) Primary: Free Bangladeshi Neural Voice (bn-BD-NabanitaNeural / bn-BD-PradeepNeural) with human SSML pauses
+ * 2) Backup: Gemini Neural TTS
  * 3) Client Backup: Browser speechSynthesis
  */
 export async function synthesizeBestSpeech(

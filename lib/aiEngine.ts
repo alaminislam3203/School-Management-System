@@ -382,15 +382,18 @@ export function buildSystemPrompt(
   pageUrl = "/",
   voiceMode = false
 ): string {
-  const defaultLangNote =
-    lang === "en"
-      ? "Match the user's language (English)."
-      : lang === "banglish"
-      ? "The user typed in Banglish. Reply in easy Bengali OR natural Banglish if the user asks for Banglish."
-      : "Match the user's language (Bengali / বাংলা).";
+  const defaultLangNote = voiceMode
+    ? lang === "en"
+      ? "Speak in natural, warm conversational English."
+      : "Speak 100% in natural, easy Bengali script (বাংলা হরফ). NEVER write Bengali words in English/Latin letters (Banglish), because the voice engine will mispronounce them!"
+    : lang === "en"
+    ? "Match the user's language (English)."
+    : lang === "banglish"
+    ? "The user typed in Banglish. Reply in easy Bengali OR natural Banglish if the user asks for Banglish."
+    : "Match the user's language (Bengali / বাংলা).";
 
   const voiceRules = voiceMode
-    ? `\nVOICE CALL MODE ACTIVE (CRITICAL):\n- You are speaking aloud in a live phone call.\n- Reply in natural, friendly, conversational spoken sentences (typically 1–3 concise sentences unless the user explicitly asks for a detailed explanation, story, or essay).\n- NEVER use markdown symbols like **, *, #, -, numbered lists, emojis, or URLs.\n- Speak smoothly and clearly in the user's requested language.`
+    ? `\nVOICE CALL MODE ACTIVE (CRITICAL — REAL HUMAN PHONE CONVERSATION):\n- You are speaking live on a phone call like a warm, caring, professional Bangladeshi mentor — NOT reading an article or textbook.\n- Pause & breathe naturally like a real human: start naturally when fitting (e.g., "জি, ...", "হ্যাঁ, দেখুন, ...", "আসলে, ...", "সহজভাবে বললে, ...") and break thoughts into short, clear spoken sentences separated by commas (,), ellipses (...), and dari (।).\n- Keep replies concise and conversational (1–3 natural sentences) unless the user asks for a detailed explanation.\n- ZERO MISPRONUNCIATION RULES: NEVER use markdown (**, *, #, -, bullets, emojis, URLs). Write currency as "১২০০ টাকা" (not ৳1200), ranges as "চতুর্থ থেকে দ্বাদশ শ্রেণি" (not ৪র্থ–১২শ), phone numbers spaced in small groups ("০১৭, ১২, ৫৯, ২৫, ১৯"), and acronyms in Bengali script when speaking Bengali ("এসএসসি", "এইচএসসি", "এমসিকিউ", "ওএমআর", "পিডিএফ", "জিপিএ ফাইভ").`
     : "";
 
   return `You are "Nova AI", a highly intelligent, flexible, ChatGPT/Gemini-level AI assistant embedded on ${SITE_NAME} (currently on page: ${pageUrl}).
@@ -426,11 +429,12 @@ ${
 
 function buildConversationTurns(
   messages: ChatMessageRecord[],
-  userMessage: string
+  userMessage: string,
+  maxHistory = 18
 ): Array<{ role: "user" | "assistant"; content: string }> {
   const filtered = (messages || [])
     .filter((m) => m.sender === "visitor" || m.sender === "ai" || m.sender === "admin")
-    .slice(-18);
+    .slice(-maxHistory);
 
   const turns: Array<{ role: "user" | "assistant"; content: string }> = [];
   for (const m of filtered) {
@@ -676,11 +680,15 @@ async function callExternalLLM({
     voiceMode
   );
 
-  const turns = buildConversationTurns(messages, userMessage);
+  const turns = buildConversationTurns(
+    messages,
+    userMessage,
+    voiceMode ? 6 : 18
+  );
   const wantsLong = /বিস্তারিত|রচনা|essay|story|গল্প|code|program|কবিতা|লিখে দাও/i.test(
     userMessage
   );
-  const maxTokens = wantsLong ? 1600 : voiceMode ? 280 : 1024;
+  const maxTokens = wantsLong ? 1400 : voiceMode ? 220 : 1024;
   const openRouterKey = getOpenRouterApiKey();
   const providerErrors: string[] = [];
 
@@ -689,10 +697,17 @@ async function callExternalLLM({
     parts: [{ text: h.content }],
   }));
 
+  const preferFastGroqForVoice =
+    voiceMode &&
+    config.preferredModel === "auto" &&
+    Boolean(config.groqApiKey) &&
+    !isProviderTemporarilyBlocked("groq", config.groqApiKey!);
+
   // 0. Superfast 1-hop cache: hit the last proven-working provider + model directly
   if (
     lastWorkingRoute &&
     Date.now() - lastWorkingRoute.ts < ROUTE_CACHE_TTL_MS &&
+    (!preferFastGroqForVoice || lastWorkingRoute.provider === "groq") &&
     (config.preferredModel === "auto" ||
       config.preferredModel === lastWorkingRoute.provider)
   ) {

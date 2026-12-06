@@ -199,16 +199,12 @@ export async function POST(req: Request) {
 
     // 2A. Fast Neural TTS (Bangladeshi Edge Neural primary -> Gemini TTS fallback)
     if (body.action === "tts") {
-      const cleanText = (body.text || "")
-        .replace(/\*\*|__/g, "")
-        .replace(/[*`#]/g, "")
-        .replace(/https?:\/\/\S+/g, "")
-        .trim();
-      if (!cleanText) {
+      const rawText = (body.text || "").trim();
+      if (!rawText) {
         return NextResponse.json({ success: false }, { status: 400 });
       }
       const tts = await synthesizeBestSpeech(
-        cleanText,
+        rawText,
         lang,
         config.geminiApiKey,
         voiceGender

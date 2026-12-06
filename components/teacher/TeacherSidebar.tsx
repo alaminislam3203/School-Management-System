@@ -1,8 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import toast from "react-hot-toast";
+import {
+  TEACHER_NAV_TARGETS,
+  matchVoiceTarget,
+} from "@/lib/voiceNavigation";
 import {
   FaTableCellsLarge,
   FaPlus,
@@ -25,7 +30,14 @@ import {
   FaBars,
   FaXmark,
 } from "react-icons/fa6";
-import { FiExternalLink, FiLogOut, FiLogIn } from "react-icons/fi";
+import {
+  FiExternalLink,
+  FiLogOut,
+  FiLogIn,
+  FiSearch,
+  FiMic,
+  FiX,
+} from "react-icons/fi";
 import { signOut, useSession } from "next-auth/react";
 
 interface TeacherSidebarProps {
@@ -36,9 +48,27 @@ export default function TeacherSidebar({
   institutionName,
 }: TeacherSidebarProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const { status } = useSession();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [showBottomBar, setShowBottomBar] = useState(false);
+  const [menuQuery, setMenuQuery] = useState("");
+  const [isVoiceListening, setIsVoiceListening] = useState(false);
+  const [voiceFeedback, setVoiceFeedback] = useState<{
+    type: "listening" | "success" | "warn" | "error";
+    text: string;
+    suggestedHref?: string;
+    suggestedLabel?: string;
+  } | null>(null);
+
+  const voiceActiveRef = useRef(false);
+  const voiceRecRef = useRef<{ stop: () => void; abort: () => void } | null>(
+    null
+  );
+  const voiceRecorderRef = useRef<MediaRecorder | null>(null);
+  const voiceStreamRef = useRef<MediaStream | null>(null);
+  const voiceSilenceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const voiceClearTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   interface TeacherMenuItem {
     name: string;
@@ -187,6 +217,407 @@ export default function TeacherSidebar({
     },
   ];
 
+  const stopVoiceNav = useCallback(() => {
+    voiceActiveRef.current = false;
+    setIsVoiceListening(false);
+    if (voiceSilenceRef.current) {
+      clearTimeout(voiceSilenceRef.current);
+      voiceSilenceRef.current = null;
+    }
+    if (voiceRecRef.current) {
+      try {
+        voiceRecRef.current.abort();
+      } catch {}
+      voiceRecRef.current = null;
+    }
+    if (
+      voiceRecorderRef.current &&
+      voiceRecorderRef.current.state !== "inactive"
+    ) {
+      try {
+        voiceRecorderRef.current.stop();
+      } catch {}
+    }
+    voiceRecorderRef.current = null;
+    if (voiceStreamRef.current) {
+      voiceStreamRef.current.getTracks().forEach((t) => t.stop());
+      voiceStreamRef.current = null;
+    }
+  }, []);
+
+  const scheduleFeedbackClear = useCallback((ms = 5500) => {
+    if (voiceClearTimerRef.current) clearTimeout(voiceClearTimerRef.current);
+    voiceClearTimerRef.current = setTimeout(() => {
+      setVoiceFeedback(null);
+    }, ms);
+  }, []);
+
+  const handleVoiceCommandText = useCallback(
+    (spokenText: string) => {
+      const trimmed = spokenText.trim();
+      if (!trimmed) {
+        setVoiceFeedback({
+          type: "warn",
+          text: "ঠিকমতো শুনতে পাইনি, অনুগ্রহ করে আবার বলুন।",
+        });
+        scheduleFeedbackClear(6000);
+        return;
+      }
+
+      const teacherTargets = [
+        ...TEACHER_NAV_TARGETS,
+        {
+          id: "tch-contact",
+          title: "যোগাযোগ ও হেল্পলাইন",
+          shortLabel: "যোগাযোগ",
+          subtitle: "হেল্পলাইন",
+          categoryLabel: "হেল্প লাইন",
+          href: "/contact-us",
+          scope: "TEACHER" as const,
+          aliases: ["যোগাযোগ", "হেল্পলাইন", "কন্টাক্ট", "contact", "helpline"],
+        },
+      ];
+
+      const { best, bestScore } = matchVoiceTarget(
+        trimmed,
+        teacherTargets,
+        "TEACHER"
+      );
+
+      if (best && bestScore >= 46) {
+        setMenuQuery("");
+        setMobileOpen(false);
+        router.push(best.href);
+        setVoiceFeedback({
+          type: "success",
+          text: `✓ "${trimmed}" → ${best.shortLabel}`,
+        });
+        scheduleFeedbackClear(3000);
+        toast.success(`🎙️ ${best.title} ওপেন করা হয়েছে`);
+        return;
+      }
+
+      if (best && bestScore >= 26) {
+        setVoiceFeedback({
+          type: "warn",
+          text: `"${trimmed}" স্পষ্ট বোঝা যায়নি—আপনি কি "${best.shortLabel}" যেতে চান? আবার বলুন বা নিচে ক্লিক করুন।`,
+          suggestedHref: best.href,
+          suggestedLabel: best.shortLabel,
+        });
+        scheduleFeedbackClear(9000);
+        return;
+      }
+
+      setVoiceFeedback({
+        type: "error",
+        text: `"${trimmed}" নামে বা সম্পর্কিত কোনো মেন্যু পাওয়া যায়নি। আবার বলুন।`,
+      });
+      scheduleFeedbackClear(7000);
+    },
+    [router, scheduleFeedbackClear]
+  );
+
+  const toggleVoiceNavigation = useCallback(async () => {
+    if (voiceClearTimerRef.current) {
+      clearTimeout(voiceClearTimerRef.current);
+      voiceClearTimerRef.current = null;
+    }
+
+    if (voiceActiveRef.current) {
+      if (
+        voiceRecorderRef.current &&
+        voiceRecorderRef.current.state !== "inactive"
+      ) {
+        voiceActiveRef.current = false;
+        setIsVoiceListening(false);
+        try {
+          voiceRecorderRef.current.stop();
+        } catch {}
+        return;
+      }
+      stopVoiceNav();
+      setVoiceFeedback(null);
+      return;
+    }
+
+    if (typeof window === "undefined" || !window.isSecureContext) {
+      setVoiceFeedback({
+        type: "error",
+        text: "HTTPS বা localhost ছাড়া মাইক কাজ করবে না।",
+      });
+      scheduleFeedbackClear(5000);
+      return;
+    }
+
+    const win = window as unknown as {
+      SpeechRecognition?: new () => {
+        lang: string;
+        interimResults: boolean;
+        continuous: boolean;
+        maxAlternatives: number;
+        onresult: ((ev: {
+          results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }>;
+        }) => void) | null;
+        onerror: ((ev: { error?: string }) => void) | null;
+        onend: (() => void) | null;
+        start: () => void;
+        stop: () => void;
+        abort: () => void;
+      };
+      webkitSpeechRecognition?: new () => {
+        lang: string;
+        interimResults: boolean;
+        continuous: boolean;
+        maxAlternatives: number;
+        onresult: ((ev: {
+          results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }>;
+        }) => void) | null;
+        onerror: ((ev: { error?: string }) => void) | null;
+        onend: (() => void) | null;
+        start: () => void;
+        stop: () => void;
+        abort: () => void;
+      };
+    };
+
+    const SpeechCtor = win.SpeechRecognition || win.webkitSpeechRecognition;
+
+    if (SpeechCtor) {
+      voiceActiveRef.current = true;
+      setIsVoiceListening(true);
+      setVoiceFeedback({
+        type: "listening",
+        text: "শুনছি... মেন্যুর নাম বলুন (যেমন: রুটিন মেকার, নতুন প্রশ্ন, OMR মূল্যায়ন)",
+      });
+
+      try {
+        const rec = new SpeechCtor();
+        rec.lang = "bn-BD";
+        rec.interimResults = true;
+        rec.continuous = false;
+        rec.maxAlternatives = 1;
+
+        let finalized = false;
+        let captured = "";
+
+        const finishCapture = (txt: string) => {
+          if (finalized) return;
+          finalized = true;
+          voiceActiveRef.current = false;
+          setIsVoiceListening(false);
+          if (voiceSilenceRef.current) {
+            clearTimeout(voiceSilenceRef.current);
+            voiceSilenceRef.current = null;
+          }
+          try {
+            rec.stop();
+          } catch {}
+          voiceRecRef.current = null;
+          handleVoiceCommandText(txt);
+        };
+
+        rec.onresult = (ev) => {
+          if (!voiceActiveRef.current || finalized) return;
+          let combined = "";
+          let isFinal = false;
+          for (let i = 0; i < ev.results.length; i++) {
+            combined += ev.results[i][0].transcript;
+            if (ev.results[i].isFinal) isFinal = true;
+          }
+          const trimmed = combined.trim();
+          if (!trimmed) return;
+          captured = trimmed;
+          setVoiceFeedback({
+            type: "listening",
+            text: `শুনছি: "${trimmed}"`,
+          });
+
+          if (isFinal) {
+            finishCapture(trimmed);
+            return;
+          }
+
+          if (voiceSilenceRef.current) clearTimeout(voiceSilenceRef.current);
+          voiceSilenceRef.current = setTimeout(() => {
+            if (voiceActiveRef.current && !finalized && captured.trim()) {
+              finishCapture(captured);
+            }
+          }, 480);
+        };
+
+        rec.onerror = (ev) => {
+          finalized = true;
+          stopVoiceNav();
+          if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+            setVoiceFeedback({
+              type: "error",
+              text: "মাইক্রোফোন অনুমতি দেওয়া হয়নি—ব্রাউজারে Mic Allow করুন।",
+            });
+            scheduleFeedbackClear(6500);
+            return;
+          }
+          if (ev.error === "no-speech") {
+            setVoiceFeedback({
+              type: "warn",
+              text: "কিছু শোনা যায়নি, অনুগ্রহ করে আবার বলুন।",
+            });
+            scheduleFeedbackClear(6000);
+            return;
+          }
+          if (ev.error !== "aborted") {
+            setVoiceFeedback({
+              type: "warn",
+              text: "শুনতে সমস্যা হয়েছে, অনুগ্রহ করে আবার বলুন।",
+            });
+            scheduleFeedbackClear(6000);
+          }
+        };
+
+        rec.onend = () => {
+          voiceRecRef.current = null;
+          if (!finalized && voiceActiveRef.current) {
+            finalized = true;
+            voiceActiveRef.current = false;
+            setIsVoiceListening(false);
+            handleVoiceCommandText(captured);
+          }
+        };
+
+        voiceRecRef.current = rec;
+        rec.start();
+        return;
+      } catch {
+        stopVoiceNav();
+      }
+    }
+
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setVoiceFeedback({
+        type: "error",
+        text: "এই ব্রাউজারে ভয়েস সার্চ সাপোর্টেড নয়।",
+      });
+      scheduleFeedbackClear(5000);
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true },
+      });
+      voiceStreamRef.current = stream;
+      const chunks: Blob[] = [];
+      const mr = new MediaRecorder(stream);
+      voiceRecorderRef.current = mr;
+      voiceActiveRef.current = true;
+      setIsVoiceListening(true);
+      setVoiceFeedback({
+        type: "listening",
+        text: "রেকর্ড হচ্ছে... মেন্যুর নাম বলে মাইকে ট্যাপ করুন",
+      });
+
+      mr.ondataavailable = (e) => {
+        if (e.data.size > 0) chunks.push(e.data);
+      };
+      mr.onstop = async () => {
+        voiceActiveRef.current = false;
+        setIsVoiceListening(false);
+        stream.getTracks().forEach((t) => t.stop());
+        if (voiceStreamRef.current === stream) voiceStreamRef.current = null;
+        if (chunks.length === 0) {
+          handleVoiceCommandText("");
+          return;
+        }
+        setVoiceFeedback({ type: "listening", text: "কথা বোঝা হচ্ছে..." });
+        const blob = new Blob(chunks, { type: mr.mimeType || "audio/webm" });
+        const form = new FormData();
+        form.append("audio", blob, "teacher_nav.webm");
+        form.append("language", "bn");
+        try {
+          const sttRes = await fetch("/api/chat/voice", {
+            method: "POST",
+            body: form,
+          });
+          const sttData = (await sttRes.json()) as {
+            success?: boolean;
+            transcript?: string;
+          };
+          handleVoiceCommandText(sttData.transcript || "");
+        } catch {
+          handleVoiceCommandText("");
+        }
+      };
+
+      mr.start();
+    } catch {
+      stopVoiceNav();
+      setVoiceFeedback({
+        type: "error",
+        text: "মাইক্রোফোন অনুমতি দেওয়া হয়নি।",
+      });
+      scheduleFeedbackClear(5000);
+    }
+  }, [handleVoiceCommandText, scheduleFeedbackClear, stopVoiceNav]);
+
+  // Global keyboard shortcut to toggle Teacher Voice Mic: Alt+M (or Ctrl+. / Cmd+.) & Esc
+  useEffect(() => {
+    const handleVoiceShortcut = (e: KeyboardEvent) => {
+      if (e.repeat) return;
+      const isAltM =
+        e.altKey &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        (e.code === "KeyM" || e.key.toLowerCase() === "m");
+      const isCtrlPeriod =
+        (e.ctrlKey || e.metaKey) &&
+        !e.altKey &&
+        (e.code === "Period" || e.key === ".");
+
+      if (isAltM || isCtrlPeriod) {
+        e.preventDefault();
+        void toggleVoiceNavigation();
+        return;
+      }
+
+      if (e.key === "Escape" && voiceActiveRef.current) {
+        e.preventDefault();
+        stopVoiceNav();
+        setVoiceFeedback(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleVoiceShortcut);
+    return () => window.removeEventListener("keydown", handleVoiceShortcut);
+  }, [stopVoiceNav, toggleVoiceNavigation]);
+
+  useEffect(() => {
+    return () => {
+      stopVoiceNav();
+      if (voiceClearTimerRef.current) clearTimeout(voiceClearTimerRef.current);
+    };
+  }, [stopVoiceNav]);
+
+  const normalizedQuery = menuQuery.trim().toLowerCase();
+  const filteredSections = menuSections
+    .map((sec) => ({
+      ...sec,
+      items: sec.items.filter((item) => {
+        if (!normalizedQuery) return true;
+        if (item.name.toLowerCase().includes(normalizedQuery)) return true;
+        const navMeta = TEACHER_NAV_TARGETS.find((t) => t.href === item.href);
+        if (
+          navMeta &&
+          (navMeta.title.toLowerCase().includes(normalizedQuery) ||
+            navMeta.aliases.some((a) =>
+              a.toLowerCase().includes(normalizedQuery)
+            ))
+        ) {
+          return true;
+        }
+        return false;
+      }),
+    }))
+    .filter((sec) => sec.items.length > 0);
+
   const sidebarContent = (
     <div className="flex flex-col h-full bg-[#051e36] text-white select-none font-sans group/sidebar">
       {/* Brand Header matching Admin Sidebar Logo Style */}
@@ -234,7 +665,126 @@ export default function TeacherSidebar({
           setShowBottomBar((prev) => (st > 30 ? true : st < 10 ? false : prev));
         }}
       >
-        {menuSections.map((sec, sIdx) => (
+        {/* Teacher Sidebar Search + Voice Navigation (Matching Admin Sidebar) */}
+        <div className="space-y-1.5">
+          <div className="relative">
+            <FiSearch className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={menuQuery}
+              onChange={(e) => setMenuQuery(e.target.value)}
+              placeholder={
+                isVoiceListening
+                  ? "শুনছি... মেন্যুর নাম বলুন"
+                  : "মেন্যু খুঁজুন বা বলুন..."
+              }
+              className="w-full bg-white/10 hover:bg-white/15 focus:bg-white/15 text-white placeholder:text-slate-400 text-[12px] pl-8 pr-[74px] py-1.5 rounded-lg border border-white/10 focus:border-blue-400/60 outline-none transition"
+            />
+            <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
+              {menuQuery ? (
+                <button
+                  type="button"
+                  onClick={() => setMenuQuery("")}
+                  aria-label="Clear menu filter"
+                  title="মুছুন"
+                  className="p-1 rounded text-slate-300 hover:text-white cursor-pointer"
+                >
+                  <FiX size={13} />
+                </button>
+              ) : (
+                !isVoiceListening && (
+                  <kbd className="hidden sm:inline-block px-1 py-0.5 rounded bg-white/10 border border-white/10 text-[9px] font-mono text-slate-300 pointer-events-none leading-none">
+                    Alt+M
+                  </kbd>
+                )
+              )}
+              <button
+                type="button"
+                onClick={toggleVoiceNavigation}
+                aria-label={
+                  isVoiceListening
+                    ? "Stop voice navigation"
+                    : "Voice search teacher menu"
+                }
+                title={
+                  isVoiceListening
+                    ? "শোনা থামান (Alt + M / Esc)"
+                    : "মুখে বলে যেকোনো মেন্যুতে যান — শর্টকাট: Alt + M"
+                }
+                className={`w-6 h-6 rounded-md flex items-center justify-center transition cursor-pointer ${
+                  isVoiceListening
+                    ? "bg-red-500 text-white animate-pulse shadow-sm"
+                    : "text-slate-300 hover:text-white hover:bg-white/15"
+                }`}
+              >
+                <FiMic size={13} />
+              </button>
+            </div>
+          </div>
+
+          {voiceFeedback && (
+            <div
+              className={`rounded-lg px-2.5 py-2 text-[11px] leading-snug border transition-all ${
+                voiceFeedback.type === "listening"
+                  ? "bg-blue-500/20 border-blue-400/40 text-blue-100"
+                  : voiceFeedback.type === "success"
+                    ? "bg-emerald-500/20 border-emerald-400/40 text-emerald-100"
+                    : voiceFeedback.type === "warn"
+                      ? "bg-amber-500/20 border-amber-400/40 text-amber-100"
+                      : "bg-red-500/20 border-red-400/40 text-red-100"
+              }`}
+            >
+              <div className="flex items-start justify-between gap-1.5">
+                <span className="font-semibold">{voiceFeedback.text}</span>
+                <button
+                  type="button"
+                  onClick={() => setVoiceFeedback(null)}
+                  className="opacity-70 hover:opacity-100 shrink-0 mt-0.5 cursor-pointer"
+                  aria-label="Close voice feedback"
+                >
+                  <FiX size={12} />
+                </button>
+              </div>
+
+              {(voiceFeedback.type === "warn" ||
+                voiceFeedback.type === "error") && (
+                <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                  {voiceFeedback.suggestedHref && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const href = voiceFeedback.suggestedHref!;
+                        const label = voiceFeedback.suggestedLabel || "পেইজ";
+                        setVoiceFeedback(null);
+                        setMenuQuery("");
+                        setMobileOpen(false);
+                        router.push(href);
+                        toast.success(`🎙️ ${label} ওপেন করা হয়েছে`);
+                      }}
+                      className="px-2 py-0.5 rounded bg-emerald-500/30 hover:bg-emerald-500/45 border border-emerald-300/40 text-white font-bold text-[10.5px] cursor-pointer transition"
+                    >
+                      → {voiceFeedback.suggestedLabel} যান
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={toggleVoiceNavigation}
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 text-white font-bold text-[10.5px] cursor-pointer transition"
+                  >
+                    <FiMic size={10} /> আবার বলুন
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
+        {filteredSections.length === 0 ? (
+          <p className="text-[11px] text-slate-400 text-center py-6 px-2">
+            কোনো মেন্যু পাওয়া যায়নি
+          </p>
+        ) : (
+          filteredSections.map((sec, sIdx) => (
           <div key={sIdx} className="space-y-1.5">
             {/* Category Title: Bold white Bengali text matching screenshot */}
             <h3 className="px-2 text-[13px] font-bold text-white tracking-wide">
@@ -328,7 +878,8 @@ export default function TeacherSidebar({
               })}
             </div>
           </div>
-        ))}
+        ))
+        )}
       </div>
 
       {/* Footer / Switch View - 2 Column Layout & Animated Scroll Reveal */}

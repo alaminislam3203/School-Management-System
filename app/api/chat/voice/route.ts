@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getAiConfig } from "@/lib/chatStore";
 import { buildSystemPrompt, getLiveKnowledge } from "@/lib/aiEngine";
-import { synthesizeGeminiTts } from "@/lib/voiceTts";
+import { synthesizeBestSpeech, type VoiceGender } from "@/lib/voiceTts";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 
 export const dynamic = "force-dynamic";
@@ -190,17 +190,29 @@ export async function POST(req: Request) {
       pageUrl?: string;
       language?: "bn" | "en";
       text?: string;
+      voiceGender?: VoiceGender;
     };
 
     const lang = body.language === "en" ? "en" : "bn";
+    const voiceGender: VoiceGender = body.voiceGender === "male" ? "male" : "female";
     const config = await getAiConfig();
 
-    // 2A. Fast Neural TTS Fallback (for browsers without Bengali voice installed)
+    // 2A. Fast Neural TTS (Bangladeshi Edge Neural primary -> Gemini TTS fallback)
     if (body.action === "tts") {
-      if (!body.text?.trim() || !config.geminiApiKey) {
+      const cleanText = (body.text || "")
+        .replace(/\*\*|__/g, "")
+        .replace(/[*`#]/g, "")
+        .replace(/https?:\/\/\S+/g, "")
+        .trim();
+      if (!cleanText) {
         return NextResponse.json({ success: false }, { status: 400 });
       }
-      const tts = await synthesizeGeminiTts(body.text, lang, config.geminiApiKey);
+      const tts = await synthesizeBestSpeech(
+        cleanText,
+        lang,
+        config.geminiApiKey,
+        voiceGender
+      );
       if (tts) {
         return NextResponse.json({
           success: true,

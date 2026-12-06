@@ -9,8 +9,8 @@ const nextConfig = {
     ignoreDuringBuilds: true,
   },
   experimental: {
-    // Headless Chrome for true vector (copyable text) PDF generation must stay external
-    serverComponentsExternalPackages: ['puppeteer-core', '@sparticuz/chromium'],
+    // Headless Chrome & Edge Neural TTS WebSocket stay external on server
+    serverComponentsExternalPackages: ['puppeteer-core', '@sparticuz/chromium', 'msedge-tts'],
     outputFileTracingIncludes: {
       '/api/q/[id]': [
         './node_modules/@sparticuz/chromium/**/*',

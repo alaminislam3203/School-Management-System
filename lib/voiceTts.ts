@@ -1,6 +1,94 @@
 const ttsModelCache = new Map<string, { models: string[]; ts: number }>();
 let lastWorkingTtsModel: { model: string; keyTail: string; ts: number } | null =
   null;
+let edgeTtsBlockedUntil = 0;
+
+export type VoiceGender = "female" | "male";
+
+const runtimeImport = new Function("pkg", "return import(pkg)") as (
+  pkg: string
+) => Promise<any>;
+
+export async function synthesizeEdgeTts(
+  text: string,
+  lang: "bn" | "en",
+  gender: VoiceGender = "female"
+): Promise<{ audioBase64: string; mimeType: string; model: string } | null> {
+  const cleanText = String(text || "").trim().slice(0, 750);
+  if (!cleanText || Date.now() < edgeTtsBlockedUntil) return null;
+
+  const voiceName =
+    lang === "en"
+      ? gender === "male"
+        ? "en-US-AndrewNeural"
+        : "en-US-AriaNeural"
+      : gender === "male"
+        ? "bn-BD-PradeepNeural"
+        : "bn-BD-NabanitaNeural";
+
+  try {
+    const mod = await runtimeImport("msedge-tts");
+    const MsEdgeTTS = mod.MsEdgeTTS || mod.default?.MsEdgeTTS || mod.default;
+    const OUTPUT_FORMAT = mod.OUTPUT_FORMAT || mod.default?.OUTPUT_FORMAT;
+    if (!MsEdgeTTS || !OUTPUT_FORMAT) return null;
+
+    const tts = new MsEdgeTTS();
+    const mp3Format =
+      OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3 ||
+      OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3 ||
+      "audio-24khz-96kbitrate-mono-mp3";
+
+    await Promise.race([
+      tts.setMetadata(voiceName, mp3Format),
+      new Promise((_, reject) =>
+        setTimeout(() => reject(new Error("edge-tts metadata timeout")), 3500)
+      ),
+    ]);
+
+    const { audioStream } = tts.toStream(cleanText);
+    const chunks: Buffer[] = [];
+
+    const audioBuffer = await new Promise<Buffer>((resolve, reject) => {
+      const timer = setTimeout(() => {
+        try {
+          tts.close?.();
+        } catch {}
+        reject(new Error("edge-tts stream timeout"));
+      }, 5500);
+
+      audioStream.on("data", (chunk: Buffer | Uint8Array) => {
+        chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+      });
+      audioStream.on("end", () => {
+        clearTimeout(timer);
+        resolve(Buffer.concat(chunks));
+      });
+      audioStream.on("close", () => {
+        clearTimeout(timer);
+        resolve(Buffer.concat(chunks));
+      });
+      audioStream.on("error", (err: Error) => {
+        clearTimeout(timer);
+        reject(err);
+      });
+    });
+
+    if (!audioBuffer || audioBuffer.length < 200) return null;
+
+    return {
+      audioBase64: audioBuffer.toString("base64"),
+      mimeType: "audio/mpeg",
+      model: voiceName,
+    };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err || "");
+    if (/403|429|Cannot find module/i.test(msg)) {
+      edgeTtsBlockedUntil = Date.now() + 2 * 60_000;
+    }
+    console.warn(`[NovaVoice] Edge TTS (${voiceName}) fallback:`, msg.slice(0, 140));
+    return null;
+  }
+}
 
 export async function resolveGeminiTtsModels(apiKey: string): Promise<string[]> {
   const defaults = [
@@ -54,7 +142,8 @@ export async function resolveGeminiTtsModels(apiKey: string): Promise<string[]> 
 export async function synthesizeGeminiTts(
   text: string,
   lang: "bn" | "en",
-  apiKey: string
+  apiKey: string,
+  gender: VoiceGender = "female"
 ): Promise<{ audioBase64: string; mimeType: string; model: string } | null> {
   const cleanText = String(text || "").trim().slice(0, 650);
   if (!cleanText || !apiKey) return null;
@@ -70,6 +159,8 @@ export async function synthesizeGeminiTts(
           ...discovered.filter((m) => m !== lastWorkingTtsModel!.model),
         ]
       : discovered;
+
+  const voiceName = gender === "male" ? "Puck" : "Aoede";
 
   for (const model of candidates) {
     try {
@@ -99,7 +190,7 @@ export async function synthesizeGeminiTts(
               responseModalities: ["AUDIO"],
               speechConfig: {
                 voiceConfig: {
-                  prebuiltVoiceConfig: { voiceName: "Aoede" },
+                  prebuiltVoiceConfig: { voiceName },
                 },
               },
             },
@@ -135,6 +226,27 @@ export async function synthesizeGeminiTts(
     } catch {
       // Try next TTS candidate
     }
+  }
+  return null;
+}
+
+/**
+ * 1) Primary: Free Bangladeshi Neural Voice (bn-BD-NabanitaNeural / bn-BD-PradeepNeural)
+ * 2) Backup: Gemini Neural TTS (gemini-3.1-flash-tts / gemini-2.5-flash-tts)
+ * 3) Client Backup: Browser speechSynthesis
+ */
+export async function synthesizeBestSpeech(
+  text: string,
+  lang: "bn" | "en",
+  geminiApiKey?: string,
+  gender: VoiceGender = "female"
+): Promise<{ audioBase64: string; mimeType: string; model: string } | null> {
+  const edge = await synthesizeEdgeTts(text, lang, gender);
+  if (edge) return edge;
+
+  if (geminiApiKey) {
+    const gemini = await synthesizeGeminiTts(text, lang, geminiApiKey, gender);
+    if (gemini) return gemini;
   }
   return null;
 }

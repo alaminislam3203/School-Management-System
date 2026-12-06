@@ -11,7 +11,7 @@ import {
   detectLanguage,
   type ChatActionButton,
 } from "@/lib/aiEngine";
-import { synthesizeGeminiTts } from "@/lib/voiceTts";
+import { synthesizeBestSpeech, type VoiceGender } from "@/lib/voiceTts";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 
 export const dynamic = "force-dynamic";
@@ -91,6 +91,7 @@ export async function POST(req: Request) {
       action?: string;
       voiceMode?: boolean;
       includeTts?: boolean;
+      voiceGender?: VoiceGender;
       visitorName?: string;
       visitorEmail?: string;
       visitorPhone?: string;
@@ -104,6 +105,7 @@ export async function POST(req: Request) {
       action,
       voiceMode = false,
       includeTts = false,
+      voiceGender = "female",
       visitorName,
       visitorEmail,
       visitorPhone,
@@ -246,11 +248,21 @@ export async function POST(req: Request) {
         incrementAdminUnread: false,
       }),
       voiceMode && includeTts
-        ? getAiConfig().then((cfg) =>
-            cfg.geminiApiKey
-              ? synthesizeGeminiTts(aiResult.reply, ttsLang, cfg.geminiApiKey)
-              : null
-          )
+        ? getAiConfig().then((cfg) => {
+            const spokenText = aiResult.reply
+              .replace(/\*\*|__/g, "")
+              .replace(/[*`#]/g, "")
+              .replace(/https?:\/\/\S+/g, "")
+              .trim();
+            return spokenText
+              ? synthesizeBestSpeech(
+                  spokenText,
+                  ttsLang,
+                  cfg.geminiApiKey,
+                  voiceGender === "male" ? "male" : "female"
+                )
+              : null;
+          })
         : Promise.resolve(null),
     ]);
 

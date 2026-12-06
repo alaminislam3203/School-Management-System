@@ -1049,25 +1049,18 @@ export default function MobileBottomNav() {
                   href="https://merxodevsolutions.pro.bd/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-bold tracking-wide text-[#0F2C59] hover:text-[#C8102E] transition-colors"
+                  className="inline-flex items-center font-bold tracking-wide text-[#0F2C59] hover:text-[#C8102E] transition-colors"
                   title="Visit Merxo Dev Solutions"
                 >
-                  <span>
-                    {"Merxo Dev Solutions".split("").map((char, index) => (
-                      <span
-                        key={index}
-                        className="animate-ocean-wave inline-block"
-                        style={{ animationDelay: `${index * 0.05}s` }}
-                      >
-                        {char === " " ? "\u00A0" : char}
-                      </span>
-                    ))}
-                  </span>
-                  <img
-                    src="/assets/developer.gif"
-                    alt="Developer"
-                    className="w-5 h-5 rounded-md object-contain shrink-0"
-                  />
+                  {"Merxo Dev Solutions".split("").map((char, index) => (
+                    <span
+                      key={index}
+                      className="animate-ocean-wave inline-block"
+                      style={{ animationDelay: `${index * 0.05}s` }}
+                    >
+                      {char === " " ? "\u00A0" : char}
+                    </span>
+                  ))}
                 </a>
               </div>
             </div>

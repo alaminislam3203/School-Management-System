@@ -167,21 +167,28 @@ export async function POST(req: Request) {
     }
 
     const detectedLang = detectLanguage(cleanMessage);
-    await updateSessionState(session.id, {
-      language: detectedLang,
-      needsHuman: session.mode === "live" ? true : session.needsHuman,
-    });
+    const needsLangUpdate =
+      session.language !== detectedLang ||
+      (session.mode === "live" && !session.needsHuman);
 
-    const userMsg = await addChatMessage({
-      sessionId: session.id,
-      sender: "visitor",
-      senderName: visitorName || session.visitorName || "Visitor",
-      content: cleanMessage,
-      incrementAdminUnread: true,
-    });
-
-    // Respect Live Human mode
+    // Respect Live Human mode fast-path
     if (session.mode === "live") {
+      const [userMsg] = await Promise.all([
+        addChatMessage({
+          sessionId: session.id,
+          sender: "visitor",
+          senderName: visitorName || session.visitorName || "Visitor",
+          content: cleanMessage,
+          incrementAdminUnread: true,
+        }),
+        needsLangUpdate
+          ? updateSessionState(session.id, {
+              language: detectedLang,
+              needsHuman: true,
+            })
+          : Promise.resolve(null),
+      ]);
+
       return NextResponse.json({
         sessionId: session.id,
         mode: "live",
@@ -193,7 +200,21 @@ export async function POST(req: Request) {
       });
     }
 
-    const history = await getSessionMessages(session.id);
+    // Fetch history & save visitor message concurrently so AI generation starts immediately
+    const [userMsg, history] = await Promise.all([
+      addChatMessage({
+        sessionId: session.id,
+        sender: "visitor",
+        senderName: visitorName || session.visitorName || "Visitor",
+        content: cleanMessage,
+        incrementAdminUnread: true,
+      }),
+      getSessionMessages(session.id),
+      needsLangUpdate
+        ? updateSessionState(session.id, { language: detectedLang })
+        : Promise.resolve(null),
+    ]);
+
     const aiResult = await generateAiResponse({
       messages: history,
       userMessage: cleanMessage,

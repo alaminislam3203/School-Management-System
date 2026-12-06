@@ -49,6 +49,8 @@ export interface AiChatConfig {
 const memorySessions = new Map<string, ChatSessionRecord>();
 const memoryMessages = new Map<string, ChatMessageRecord[]>();
 let tablesReady = false;
+let cachedAiConfig: { data: AiChatConfig; ts: number } | null = null;
+const AI_CONFIG_TTL_MS = 60_000;
 
 const CHAT_RETENTION_MS = 24 * 60 * 60 * 1000; // Auto-delete AI & chat history after 1 day (24 hours)
 const CLEANUP_THROTTLE_MS = 5 * 60 * 1000;
@@ -56,6 +58,16 @@ let lastCleanupAt = 0;
 
 export async function ensureChatTables(): Promise<void> {
   if (tablesReady) return;
+  try {
+    await Promise.all([
+      prisma.$queryRawUnsafe(`SELECT "id", "visitorImage", "visitorIp" FROM "ChatSession" LIMIT 1`),
+      prisma.$queryRawUnsafe(`SELECT "id", "senderImage", "senderRole" FROM "ChatMessage" LIMIT 1`),
+    ]);
+    tablesReady = true;
+    return;
+  } catch {
+    // Missing table or column — run idempotent schema sync below
+  }
   try {
     await prisma.$executeRawUnsafe(`
       CREATE TABLE IF NOT EXISTS "ChatSession" (
@@ -238,7 +250,7 @@ export async function getOrCreateSession(
   } = {}
 ): Promise<ChatSessionRecord> {
   await ensureChatTables();
-  await cleanupExpiredChatSessions();
+  void cleanupExpiredChatSessions().catch(() => {});
 
   const id =
     sessionId && sessionId.length > 5 ? sessionId : `sn_${randomUUID()}`;
@@ -375,44 +387,36 @@ export async function addChatMessage({
   };
 
   try {
-    const inserted = await prisma.$queryRaw<ChatMessageRecord[]>`
-      INSERT INTO "ChatMessage" (
-        "id", "sessionId", "sender", "senderName", "senderImage", "senderRole", "content", "metadata", "createdAt"
-      ) VALUES (
-        ${msgId}, ${sessionId}, ${sender}, ${senderName}, ${senderImage}, ${senderRole}, ${content}, ${metaJson}::jsonb, ${now}
-      )
-      RETURNING *
-    `;
-
     const adminInc = incrementAdminUnread ? 1 : 0;
     const visitorInc = incrementVisitorUnread ? 1 : 0;
     const truncated = content.slice(0, 140);
+    const lead: ReturnType<typeof extractLeadInfo> =
+      sender === "visitor" ? extractLeadInfo(content) : {};
 
-    await prisma.$executeRaw`
-      UPDATE "ChatSession"
-      SET
-        "lastMessage" = ${truncated},
-        "lastMessageAt" = ${now},
-        "updatedAt" = ${now},
-        "unreadAdmin" = "unreadAdmin" + ${adminInc},
-        "unreadVisitor" = "unreadVisitor" + ${visitorInc}
-      WHERE "id" = ${sessionId}
-    `;
-
-    if (sender === "visitor") {
-      const lead = extractLeadInfo(content);
-      if (lead.name || lead.email || lead.phone || lead.detectedInterest) {
-        await prisma.$executeRaw`
-          UPDATE "ChatSession"
-          SET
-            "visitorName" = COALESCE(NULLIF(${lead.name || ""}, ''), "visitorName"),
-            "visitorEmail" = COALESCE(NULLIF(${lead.email || ""}, ''), "visitorEmail"),
-            "visitorPhone" = COALESCE(NULLIF(${lead.phone || ""}, ''), "visitorPhone"),
-            "detectedInterest" = COALESCE(NULLIF(${lead.detectedInterest || ""}, ''), "detectedInterest")
-          WHERE "id" = ${sessionId}
-        `;
-      }
-    }
+    const [inserted] = await Promise.all([
+      prisma.$queryRaw<ChatMessageRecord[]>`
+        INSERT INTO "ChatMessage" (
+          "id", "sessionId", "sender", "senderName", "senderImage", "senderRole", "content", "metadata", "createdAt"
+        ) VALUES (
+          ${msgId}, ${sessionId}, ${sender}, ${senderName}, ${senderImage}, ${senderRole}, ${content}, ${metaJson}::jsonb, ${now}
+        )
+        RETURNING *
+      `,
+      prisma.$executeRaw`
+        UPDATE "ChatSession"
+        SET
+          "lastMessage" = ${truncated},
+          "lastMessageAt" = ${now},
+          "updatedAt" = ${now},
+          "unreadAdmin" = "unreadAdmin" + ${adminInc},
+          "unreadVisitor" = "unreadVisitor" + ${visitorInc},
+          "visitorName" = COALESCE(NULLIF(${lead.name || ""}, ''), "visitorName"),
+          "visitorEmail" = COALESCE(NULLIF(${lead.email || ""}, ''), "visitorEmail"),
+          "visitorPhone" = COALESCE(NULLIF(${lead.phone || ""}, ''), "visitorPhone"),
+          "detectedInterest" = COALESCE(NULLIF(${lead.detectedInterest || ""}, ''), "detectedInterest")
+        WHERE "id" = ${sessionId}
+      `,
+    ]);
 
     const arr = memoryMessages.get(sessionId) || [];
     arr.push(inserted[0] || fallbackMsg);
@@ -459,7 +463,7 @@ export async function getSessionMessages(
 
 export async function listAllChatSessions(): Promise<ChatSessionRecord[]> {
   await ensureChatTables();
-  await cleanupExpiredChatSessions();
+  void cleanupExpiredChatSessions().catch(() => {});
   try {
     const sessions = await prisma.$queryRaw<ChatSessionRecord[]>`
       SELECT * FROM "ChatSession"
@@ -599,6 +603,10 @@ export function getOpenRouterApiKey(): string {
 }
 
 export async function getAiConfig(): Promise<AiChatConfig> {
+  if (cachedAiConfig && Date.now() - cachedAiConfig.ts < AI_CONFIG_TTL_MS) {
+    return cachedAiConfig.data;
+  }
+
   const diskEnv = readAiEnvFromDisk();
   const defaults: AiChatConfig = {
     geminiApiKey: (
@@ -623,7 +631,7 @@ export async function getAiConfig(): Promise<AiChatConfig> {
     });
     if (row?.value) {
       const parsed = JSON.parse(row.value) as Partial<AiChatConfig>;
-      return {
+      const resolved: AiChatConfig = {
         geminiApiKey: parsed.geminiApiKey?.trim() || defaults.geminiApiKey,
         groqApiKey: parsed.groqApiKey?.trim() || defaults.groqApiKey,
         openaiApiKey: parsed.openaiApiKey?.trim() || defaults.openaiApiKey,
@@ -631,10 +639,13 @@ export async function getAiConfig(): Promise<AiChatConfig> {
         customInstructions: parsed.customInstructions || "",
         autoReplyEnabled: parsed.autoReplyEnabled !== false,
       };
+      cachedAiConfig = { data: resolved, ts: Date.now() };
+      return resolved;
     }
   } catch {
     // Fallback to env defaults
   }
+  cachedAiConfig = { data: defaults, ts: Date.now() };
   return defaults;
 }
 
@@ -672,6 +683,7 @@ export async function saveAiConfig(
       update: { value: JSON.stringify(nextConfig) },
       create: { key: "ai_chat_config", value: JSON.stringify(nextConfig) },
     });
+    cachedAiConfig = { data: nextConfig, ts: Date.now() };
   } catch (err) {
     console.warn("[ChatStore] saveAiConfig DB warning:", err);
   }

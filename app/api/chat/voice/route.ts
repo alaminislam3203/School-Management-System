@@ -7,6 +7,7 @@ export const dynamic = "force-dynamic";
 
 let cachedLiveModels: { models: string[]; keyTail: string; ts: number } | null =
   null;
+let liveAuthBlockedUntil = 0;
 
 async function resolveLiveAudioModels(apiKey: string): Promise<string[]> {
   const defaults = [
@@ -182,26 +183,102 @@ export async function POST(req: Request) {
       });
     }
 
-    // 2. Mint short-lived Ephemeral Token for Gemini Live real-time WebSocket audio
+    // 2. Mint short-lived Ephemeral Token OR Generate Fast TTS Audio
     const body = (await req.json().catch(() => ({}))) as {
       action?: string;
       pageUrl?: string;
       language?: "bn" | "en";
+      text?: string;
     };
 
-    const pageUrl = body.pageUrl || "/";
     const lang = body.language === "en" ? "en" : "bn";
-    const [config, knowledge] = await Promise.all([
-      getAiConfig(),
-      getLiveKnowledge(),
-    ]);
+    const config = await getAiConfig();
 
-    if (!config.geminiApiKey) {
+    // 2A. Fast Neural TTS Fallback (for browsers without Bengali voice installed)
+    if (body.action === "tts") {
+      const cleanText = String(body.text || "").trim().slice(0, 700);
+      if (!cleanText || !config.geminiApiKey) {
+        return NextResponse.json({ success: false }, { status: 400 });
+      }
+      const ttsModels = [
+        "gemini-2.5-flash-preview-tts",
+        "gemini-3.5-flash-lite",
+        "gemini-2.0-flash",
+      ];
+      for (const model of ttsModels) {
+        try {
+          const ttsRes = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
+              config.geminiApiKey
+            )}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              signal: AbortSignal.timeout(6000),
+              body: JSON.stringify({
+                contents: [
+                  {
+                    role: "user",
+                    parts: [
+                      {
+                        text:
+                          lang === "en"
+                            ? `Read aloud naturally without adding anything: ${cleanText}`
+                            : `স্বাভাবিক ও স্পষ্ট কণ্ঠে হুবহু নিচের লেখাটি পড়ে শোনাও (অতিরিক্ত কিছু বলবে না): ${cleanText}`,
+                      },
+                    ],
+                  },
+                ],
+                generationConfig: {
+                  responseModalities: ["AUDIO"],
+                  speechConfig: {
+                    voiceConfig: {
+                      prebuiltVoiceConfig: { voiceName: "Aoede" },
+                    },
+                  },
+                },
+              }),
+            }
+          );
+          if (ttsRes.ok) {
+            const ttsData = (await ttsRes.json()) as {
+              candidates?: {
+                content?: {
+                  parts?: {
+                    inlineData?: { mimeType?: string; data?: string };
+                  }[];
+                };
+              }[];
+            };
+            const audioPart = ttsData?.candidates?.[0]?.content?.parts?.find(
+              (p) => p.inlineData?.data
+            )?.inlineData;
+            if (audioPart?.data) {
+              return NextResponse.json({
+                success: true,
+                audioBase64: audioPart.data,
+                mimeType: audioPart.mimeType || "audio/L16;rate=24000",
+                model,
+              });
+            }
+          }
+        } catch {
+          // Try next model
+        }
+      }
+      return NextResponse.json({ success: false });
+    }
+
+    // 2B. Fast skip if auth_tokens is temporarily known unavailable
+    if (!config.geminiApiKey || Date.now() < liveAuthBlockedUntil) {
       return NextResponse.json({
         supported: false,
-        reason: "no_gemini_key",
+        reason: config.geminiApiKey ? "cached_fallback" : "no_gemini_key",
       });
     }
+
+    const pageUrl = body.pageUrl || "/";
+    const knowledge = await getLiveKnowledge();
 
     const systemPrompt = buildSystemPrompt(
       lang,
@@ -270,6 +347,7 @@ export async function POST(req: Request) {
       }
     }
 
+    liveAuthBlockedUntil = Date.now() + 10 * 60_000;
     return NextResponse.json({
       supported: false,
       reason: "live_token_unavailable",

@@ -650,7 +650,36 @@ export default function AIChatbot() {
     }
   };
 
+  const stopVoiceDictation = useCallback(() => {
+    dictationActiveRef.current = false;
+    setIsDictating(false);
+    if (dictationSilenceRef.current) {
+      clearTimeout(dictationSilenceRef.current);
+      dictationSilenceRef.current = null;
+    }
+    if (dictationRecRef.current) {
+      try {
+        dictationRecRef.current.abort();
+      } catch {}
+      dictationRecRef.current = null;
+    }
+    if (
+      dictationRecorderRef.current &&
+      dictationRecorderRef.current.state !== "inactive"
+    ) {
+      try {
+        dictationRecorderRef.current.stop();
+      } catch {}
+    }
+    dictationRecorderRef.current = null;
+    if (dictationStreamRef.current) {
+      dictationStreamRef.current.getTracks().forEach((t) => t.stop());
+      dictationStreamRef.current = null;
+    }
+  }, []);
+
   const handleResetChat = () => {
+    stopVoiceDictation();
     const freshId =
       "sn_" +
       Date.now().toString(36) +
@@ -1942,34 +1971,6 @@ export default function AIChatbot() {
       setCallStage("listening");
     }
   };
-
-  const stopVoiceDictation = useCallback(() => {
-    dictationActiveRef.current = false;
-    setIsDictating(false);
-    if (dictationSilenceRef.current) {
-      clearTimeout(dictationSilenceRef.current);
-      dictationSilenceRef.current = null;
-    }
-    if (dictationRecRef.current) {
-      try {
-        dictationRecRef.current.abort();
-      } catch {}
-      dictationRecRef.current = null;
-    }
-    if (
-      dictationRecorderRef.current &&
-      dictationRecorderRef.current.state !== "inactive"
-    ) {
-      try {
-        dictationRecorderRef.current.stop();
-      } catch {}
-    }
-    dictationRecorderRef.current = null;
-    if (dictationStreamRef.current) {
-      dictationStreamRef.current.getTracks().forEach((t) => t.stop());
-      dictationStreamRef.current = null;
-    }
-  }, []);
 
   const toggleVoiceDictation = useCallback(async () => {
     unlockChatAudio();

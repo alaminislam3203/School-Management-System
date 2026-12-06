@@ -1,5 +1,9 @@
 import { prisma } from "@/lib/prisma";
-import { getAiConfig, type ChatMessageRecord } from "@/lib/chatStore";
+import {
+  getAiConfig,
+  getOpenRouterApiKey,
+  type ChatMessageRecord,
+} from "@/lib/chatStore";
 import { DEFAULT_COURSES, type CourseItem } from "@/lib/defaultCourses";
 import { DEFAULT_LANDING_CONTENT } from "@/lib/defaultLandingContent";
 import {
@@ -465,7 +469,10 @@ async function callExternalLLM({
   config: Awaited<ReturnType<typeof getAiConfig>>;
   liveSummary: string;
   pageUrl?: string;
-}): Promise<{ text: string; provider: string } | null> {
+}): Promise<{
+  result: { text: string; provider: string } | null;
+  providerErrors: string[];
+}> {
   const systemPrompt = buildSystemPrompt(
     lang,
     config.customInstructions || "",
@@ -474,10 +481,12 @@ async function callExternalLLM({
   );
 
   const turns = buildConversationTurns(messages, userMessage);
-  const openRouterKey = process.env.OPENROUTER_API_KEY || "";
+  const openRouterKey = getOpenRouterApiKey();
+  const providerErrors: string[] = [];
 
-  const hasAiStudioGemini =
-    Boolean(config.geminiApiKey) && config.geminiApiKey!.startsWith("AIza");
+  const hasValidGeminiKey =
+    Boolean(config.geminiApiKey) &&
+    (config.geminiApiKey!.startsWith("AIza") || config.geminiApiKey!.startsWith("AQ."));
 
   const providers: string[] = [];
   if (config.preferredModel === "gemini" && config.geminiApiKey)
@@ -487,7 +496,7 @@ async function callExternalLLM({
   if (config.preferredModel === "openai" && config.openaiApiKey)
     providers.push("openai");
 
-  if (hasAiStudioGemini && !providers.includes("gemini"))
+  if (hasValidGeminiKey && !providers.includes("gemini"))
     providers.push("gemini");
   if (config.groqApiKey && !providers.includes("groq"))
     providers.push("groq");
@@ -511,13 +520,28 @@ async function callExternalLLM({
           role: h.role === "assistant" ? "model" : "user",
           parts: [{ text: h.content }],
         }));
+        const isAqKey = config.geminiApiKey.startsWith("AQ.");
+        let lastGeminiErr = "";
 
         for (const model of geminiModels) {
-          const res = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
-              config.geminiApiKey
-            )}`,
-            {
+          const endpoints = isAqKey
+            ? [
+                `https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent?key=${encodeURIComponent(
+                  config.geminiApiKey
+                )}`,
+                `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
+                  config.geminiApiKey
+                )}`,
+              ]
+            : [
+                `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
+                  config.geminiApiKey
+                )}`,
+              ];
+
+          let authFailedAllEndpoints = false;
+          for (const endpoint of endpoints) {
+            const res = await fetch(endpoint, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
@@ -525,23 +549,32 @@ async function callExternalLLM({
                 contents,
                 generationConfig: { temperature: 0.75, maxOutputTokens: 1800 },
               }),
+            });
+            if (res.ok) {
+              const data = (await res.json()) as {
+                candidates?: { content?: { parts?: { text?: string }[] } }[];
+              };
+              const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+              if (reply) {
+                return { result: { text: reply.trim(), provider: model }, providerErrors };
+              }
+            } else {
+              const errTxt = await res.text().catch(() => "");
+              lastGeminiErr = `Gemini ${model} (HTTP ${res.status})`;
+              console.warn(`[NovaAI] Gemini ${model} HTTP ${res.status}:`, errTxt.slice(0, 180));
+              if (res.status === 401 || res.status === 403 || res.status === 429) {
+                authFailedAllEndpoints = endpoint === endpoints[endpoints.length - 1];
+              }
             }
-          );
-          if (res.ok) {
-            const data = (await res.json()) as {
-              candidates?: { content?: { parts?: { text?: string }[] } }[];
-            };
-            const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (reply) return { text: reply.trim(), provider: model };
-          } else {
-            const errTxt = await res.text().catch(() => "");
-            console.warn(`[NovaAI] Gemini ${model} HTTP ${res.status}:`, errTxt.slice(0, 180));
           }
+          if (authFailedAllEndpoints) break;
         }
+        if (lastGeminiErr) providerErrors.push(lastGeminiErr);
       }
 
       if (provider === "groq" && config.groqApiKey) {
         const groqModels = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"];
+        let lastGroqErr = "";
         for (const model of groqModels) {
           const res = await fetch(
             "https://api.groq.com/openai/v1/chat/completions",
@@ -564,13 +597,25 @@ async function callExternalLLM({
               choices?: { message?: { content?: string } }[];
             };
             const reply = data?.choices?.[0]?.message?.content;
-            if (reply) return { text: reply.trim(), provider: `groq-${model}` };
+            if (reply) {
+              return {
+                result: { text: reply.trim(), provider: `groq-${model}` },
+                providerErrors,
+              };
+            }
+          } else {
+            const errTxt = await res.text().catch(() => "");
+            lastGroqErr = `Groq ${model} (HTTP ${res.status})`;
+            console.warn(`[NovaAI] Groq ${model} HTTP ${res.status}:`, errTxt.slice(0, 180));
+            if (res.status === 401 || res.status === 403 || res.status === 429) break;
           }
         }
+        if (lastGroqErr) providerErrors.push(lastGroqErr);
       }
 
       if (provider === "openai" && config.openaiApiKey) {
         const openaiModels = ["gpt-4o-mini", "gpt-4o"];
+        let lastOpenAiErr = "";
         for (const model of openaiModels) {
           const res = await fetch("https://api.openai.com/v1/chat/completions", {
             method: "POST",
@@ -590,9 +635,20 @@ async function callExternalLLM({
               choices?: { message?: { content?: string } }[];
             };
             const reply = data?.choices?.[0]?.message?.content;
-            if (reply) return { text: reply.trim(), provider: `openai-${model}` };
+            if (reply) {
+              return {
+                result: { text: reply.trim(), provider: `openai-${model}` },
+                providerErrors,
+              };
+            }
+          } else {
+            const errTxt = await res.text().catch(() => "");
+            lastOpenAiErr = `OpenAI ${model} (HTTP ${res.status})`;
+            console.warn(`[NovaAI] OpenAI ${model} HTTP ${res.status}:`, errTxt.slice(0, 180));
+            if (res.status === 401 || res.status === 403 || res.status === 429) break;
           }
         }
+        if (lastOpenAiErr) providerErrors.push(lastOpenAiErr);
       }
 
       if (provider === "openrouter" && openRouterKey) {
@@ -614,14 +670,25 @@ async function callExternalLLM({
             choices?: { message?: { content?: string } }[];
           };
           const reply = data?.choices?.[0]?.message?.content;
-          if (reply) return { text: reply.trim(), provider: "openrouter-llama-3.3" };
+          if (reply) {
+            return {
+              result: { text: reply.trim(), provider: "openrouter-llama-3.3" },
+              providerErrors,
+            };
+          }
+        } else {
+          const errTxt = await res.text().catch(() => "");
+          providerErrors.push(`OpenRouter (HTTP ${res.status})`);
+          console.warn(`[NovaAI] OpenRouter HTTP ${res.status}:`, errTxt.slice(0, 180));
         }
       }
     } catch (err) {
+      const msg = err instanceof Error ? err.message : "Network error";
+      providerErrors.push(`${provider} (${msg.slice(0, 60)})`);
       console.warn(`[NovaAI] Provider ${provider} failed:`, err);
     }
   }
-  return null;
+  return { result: null, providerErrors };
 }
 
 function tryEvaluateMathExpression(raw: string): string | null {
@@ -770,7 +837,8 @@ function buildContextualActionsAndSuggestions(
 function generateFullKnowledgeBuiltInReply(
   userMessage: string,
   lang: "bn" | "banglish" | "en",
-  knowledge: LiveKnowledgeSnapshot
+  knowledge: LiveKnowledgeSnapshot,
+  llmFailureContext?: { hasExternalKeys: boolean; providerErrors: string[] }
 ): string {
   const m = userMessage.toLowerCase();
   const isBn = lang === "bn" || lang === "banglish";
@@ -1081,7 +1149,17 @@ function generateFullKnowledgeBuiltInReply(
     return `${parts.join("\n\n")}\n\nনিচের বাটনে ক্লিক করে সরাসরি বিস্তারিত দেখতে পারবেন।`;
   }
 
-  // Comprehensive honest fallback for general-AI prompts when no external API key is connected yet
+  // Comprehensive honest fallback for general-AI prompts
+  if (llmFailureContext?.hasExternalKeys) {
+    const errList =
+      llmFailureContext.providerErrors.length > 0
+        ? llmFailureContext.providerErrors.join(", ")
+        : "Provider unreachable or quota exhausted";
+    return isBn
+      ? `আমি আপনার প্রশ্নটি পেয়েছি: **"${userMessage.trim()}"**।\n\nসার্ভারে AI API Key যুক্ত আছে, কিন্তু এক্সটার্নাল AI প্রোভাইডার থেকে এখন রেসপন্স পাওয়া যায়নি (**কারণ:** ${errList})।\n\nদয়া করে **Admin → Live Chat & AI → Nova AI Brain** অথবা **.env** ফাইলে দেওয়া **Gemini / Groq / OpenAI API Key**-এর মেয়াদ বা ফ্রি কোটা (Quota/Billing) চেক করে নিন। এই মুহূর্তে শিক্ষানোভার কোর্স, শ্রেণি ৪–১২ NCTB, PDF, কুইজ, টিচার পোর্টাল ও অঙ্ক সংক্রান্ত যেকোনো প্রশ্নের উত্তর আমি সাথে সাথে দিতে পারছি!`
+      : `I received your question: **"${userMessage.trim()}"**. External AI API keys are configured on the server, but the AI provider request failed (**Reason:** ${errList}). Please verify the API key validity or quota/billing in **.env** or **Admin → Live Chat & AI → Nova AI Brain**. Meanwhile, I can directly answer all Shikkha Nova academy, Class 4–12 NCTB, Teacher Portal, and math queries!`;
+  }
+
   return isBn
     ? `আমি আপনার প্রশ্নটি পেয়েছি: **"${userMessage.trim()}"**।\n\nবর্তমানে সার্ভারের **Nova AI Brain**-এ কোনো এক্সটার্নাল AI কী (**Gemini / Groq / OpenAI API Key**) যুক্ত না থাকায় আমি শুধু **শিক্ষানোভার কোর্স, শ্রেণি ৪–১২ NCTB বিষয়/অধ্যায়, PDF শিট, কুইজ, রেজাল্ট, ফি, টিচার OMR পোর্টাল এবং গাণিতিক হিসাব** সম্পর্কে উত্তর দিতে পারছি।\n\nযেকোনো ধরনের সাধারণ প্রশ্ন, রচনা, অনুবাদ, কোডিং বা যেকোনো স্টাইলে ChatGPT/Gemini-এর মতো উত্তর পেতে **Admin → Live Chat & AI → Nova AI Brain সেটিংস** থেকে ফ্রি **Google Gemini** বা **Groq API Key** সেট করে দিন।`
     : `I received your question: **"${userMessage.trim()}"**. Right now no external LLM key (**Gemini / Groq / OpenAI**) is configured in **Admin → Live Chat & AI → Nova AI Brain**, so I can only answer Shikkha Nova academy, Class 4–12 NCTB, Teacher Portal, and math queries. Connect a free Gemini or Groq API key to unlock full unrestricted AI answers!`;
@@ -1099,12 +1177,19 @@ export async function generateAiResponse({
   const lang = detectLanguage(userMessage);
   const config = await getAiConfig();
   const knowledge = await getLiveKnowledge();
+  const hasExternalKeys = Boolean(
+    config.geminiApiKey ||
+      config.groqApiKey ||
+      config.openaiApiKey ||
+      getOpenRouterApiKey()
+  );
 
   let rawReply: string | null = null;
   let provider = "shikkhanova-built-in-ai";
+  let providerErrors: string[] = [];
 
-  if (config.geminiApiKey || config.groqApiKey || config.openaiApiKey || process.env.OPENROUTER_API_KEY) {
-    const llmResult = await callExternalLLM({
+  if (hasExternalKeys) {
+    const llmOutcome = await callExternalLLM({
       messages,
       userMessage,
       lang,
@@ -1112,14 +1197,18 @@ export async function generateAiResponse({
       liveSummary: knowledge.promptSummary,
       pageUrl,
     });
-    if (llmResult?.text) {
-      rawReply = llmResult.text;
-      provider = llmResult.provider;
+    providerErrors = llmOutcome.providerErrors;
+    if (llmOutcome.result?.text) {
+      rawReply = llmOutcome.result.text;
+      provider = llmOutcome.result.provider;
     }
   }
 
   if (!rawReply) {
-    rawReply = generateFullKnowledgeBuiltInReply(userMessage, lang, knowledge);
+    rawReply = generateFullKnowledgeBuiltInReply(userMessage, lang, knowledge, {
+      hasExternalKeys,
+      providerErrors,
+    });
   }
 
   const reply = sanitizeNoRawPaths(rawReply);

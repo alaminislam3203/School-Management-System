@@ -1,5 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { randomUUID } from "crypto";
+import fs from "fs";
+import path from "path";
 
 export interface ChatSessionRecord {
   id: string;
@@ -547,15 +549,69 @@ export async function deleteChatSession(sessionId: string): Promise<boolean> {
   }
 }
 
+const AI_ENV_KEYS = new Set([
+  "GEMINI_API_KEY",
+  "GOOGLE_GENERATIVE_AI_API_KEY",
+  "GOOGLE_API_KEY",
+  "GROQ_API_KEY",
+  "OPENAI_API_KEY",
+  "OPENROUTER_API_KEY",
+]);
+
+function readAiEnvFromDisk(): Record<string, string> {
+  const result: Record<string, string> = {};
+  try {
+    const cwd = process.cwd();
+    const files = [".env", ".env.production", ".env.local", ".env.production.local"];
+    for (const file of files) {
+      const fullPath = path.join(cwd, file);
+      if (!fs.existsSync(fullPath)) continue;
+      const content = fs.readFileSync(fullPath, "utf8");
+      for (const rawLine of content.split(/\r?\n/)) {
+        const line = rawLine.trim();
+        if (!line || line.startsWith("#")) continue;
+        const eqIdx = line.indexOf("=");
+        if (eqIdx <= 0) continue;
+        const key = line.slice(0, eqIdx).trim();
+        if (!AI_ENV_KEYS.has(key)) continue;
+        let val = line.slice(eqIdx + 1).trim();
+        if (
+          (val.startsWith('"') && val.endsWith('"')) ||
+          (val.startsWith("'") && val.endsWith("'"))
+        ) {
+          val = val.slice(1, -1).trim();
+        }
+        if (val) {
+          result[key] = val;
+        }
+      }
+    }
+  } catch {
+    // Ignore disk read errors on edge/serverless runtimes
+  }
+  return result;
+}
+
+export function getOpenRouterApiKey(): string {
+  const fromProcess = (process.env.OPENROUTER_API_KEY || "").trim();
+  if (fromProcess) return fromProcess;
+  return (readAiEnvFromDisk().OPENROUTER_API_KEY || "").trim();
+}
+
 export async function getAiConfig(): Promise<AiChatConfig> {
+  const diskEnv = readAiEnvFromDisk();
   const defaults: AiChatConfig = {
-    geminiApiKey:
+    geminiApiKey: (
       process.env.GEMINI_API_KEY ||
       process.env.GOOGLE_GENERATIVE_AI_API_KEY ||
       process.env.GOOGLE_API_KEY ||
-      "",
-    groqApiKey: process.env.GROQ_API_KEY || "",
-    openaiApiKey: process.env.OPENAI_API_KEY || "",
+      diskEnv.GEMINI_API_KEY ||
+      diskEnv.GOOGLE_GENERATIVE_AI_API_KEY ||
+      diskEnv.GOOGLE_API_KEY ||
+      ""
+    ).trim(),
+    groqApiKey: (process.env.GROQ_API_KEY || diskEnv.GROQ_API_KEY || "").trim(),
+    openaiApiKey: (process.env.OPENAI_API_KEY || diskEnv.OPENAI_API_KEY || "").trim(),
     preferredModel: "auto",
     customInstructions: "",
     autoReplyEnabled: true,
@@ -568,9 +624,9 @@ export async function getAiConfig(): Promise<AiChatConfig> {
     if (row?.value) {
       const parsed = JSON.parse(row.value) as Partial<AiChatConfig>;
       return {
-        geminiApiKey: parsed.geminiApiKey || defaults.geminiApiKey,
-        groqApiKey: parsed.groqApiKey || defaults.groqApiKey,
-        openaiApiKey: parsed.openaiApiKey || defaults.openaiApiKey,
+        geminiApiKey: parsed.geminiApiKey?.trim() || defaults.geminiApiKey,
+        groqApiKey: parsed.groqApiKey?.trim() || defaults.groqApiKey,
+        openaiApiKey: parsed.openaiApiKey?.trim() || defaults.openaiApiKey,
         preferredModel: parsed.preferredModel || "auto",
         customInstructions: parsed.customInstructions || "",
         autoReplyEnabled: parsed.autoReplyEnabled !== false,

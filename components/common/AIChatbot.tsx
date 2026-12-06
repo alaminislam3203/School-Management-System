@@ -20,17 +20,34 @@ import {
   MicOff,
   ArrowUpRight,
   Plus,
+  Camera,
+  Image as ImageIcon,
+  FileText,
+  Clock,
 } from "lucide-react";
 import { playVisitorMessageSound, unlockChatAudio } from "@/lib/chatSound";
 
 const SESSION_KEY = "shikkhanova_chat_session_id";
 const SESSION_CREATED_KEY = "shikkhanova_chat_session_created_at";
 const CHAT_ONE_DAY_MS = 24 * 60 * 60 * 1000;
+const CHAT_ATTACHMENT_TTL_MS = 12 * 60 * 60 * 1000;
+const MAX_CHAT_ATTACHMENTS = 3;
 const SOUND_KEY = "shikkhanova_chat_sound";
 
 interface ActionChip {
   label: string;
   href: string;
+}
+
+interface ChatAttachment {
+  id: string;
+  kind: "image" | "file";
+  name: string;
+  mimeType: string;
+  dataUrl: string;
+  sizeLabel?: string;
+  textPreview?: string;
+  expiresAt?: number;
 }
 
 interface ChatMsg {
@@ -43,8 +60,58 @@ interface ChatMsg {
   metadata?: {
     suggestions?: string[];
     actions?: ActionChip[];
+    attachments?: ChatAttachment[];
+    attachmentsExpired?: boolean;
   } | null;
   createdAt?: string | Date;
+}
+
+function formatBytesLabel(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+async function compressImageFileToDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("read failed"));
+    reader.onload = () => {
+      const rawUrl = String(reader.result || "");
+      const img = new window.Image();
+      img.onerror = () => resolve(rawUrl);
+      img.onload = () => {
+        const maxDim = 1080;
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          const ratio = Math.min(maxDim / width, maxDim / height);
+          width = Math.round(width * ratio);
+          height = Math.round(height * ratio);
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          resolve(rawUrl);
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL("image/jpeg", 0.78));
+      };
+      img.src = rawUrl;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function readFileToDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("file read failed"));
+    reader.onload = () => resolve(String(reader.result || ""));
+    reader.readAsDataURL(file);
+  });
 }
 
 const WELCOME_ACTIONS: ActionChip[] = [
@@ -274,6 +341,11 @@ export default function AIChatbot() {
   const [manualRecording, setManualRecording] = useState(false);
   const [isDictating, setIsDictating] = useState(false);
   const [dictationError, setDictationError] = useState("");
+  const [showAttachMenu, setShowAttachMenu] = useState(false);
+  const [pendingAttachments, setPendingAttachments] = useState<
+    ChatAttachment[]
+  >([]);
+  const [attachNotice, setAttachNotice] = useState("");
 
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -333,6 +405,10 @@ export default function AIChatbot() {
   const handleSendRef = useRef<(customText?: string) => Promise<void>>(
     async () => {}
   );
+  const attachMenuRef = useRef<HTMLDivElement | null>(null);
+  const cameraInputRef = useRef<HTMLInputElement | null>(null);
+  const photosInputRef = useRef<HTMLInputElement | null>(null);
+  const filesInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
@@ -347,6 +423,95 @@ export default function AIChatbot() {
       window.speechSynthesis.removeEventListener?.("voiceschanged", syncVoices);
     };
   }, []);
+
+  // Close attach menu on outside click or Escape
+  useEffect(() => {
+    if (!showAttachMenu) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (
+        attachMenuRef.current &&
+        !attachMenuRef.current.contains(e.target as Node)
+      ) {
+        setShowAttachMenu(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShowAttachMenu(false);
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [showAttachMenu]);
+
+  const handleAttachmentFilesSelected = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+    forceKind?: "image" | "file"
+  ) => {
+    const fileList = e.target.files;
+    setShowAttachMenu(false);
+    if (!fileList || fileList.length === 0) return;
+
+    const files = Array.from(fileList);
+    e.target.value = "";
+
+    const remaining = MAX_CHAT_ATTACHMENTS - pendingAttachments.length;
+    if (remaining <= 0) {
+      setAttachNotice("সর্বোচ্চ ৩টি ছবি বা ফাইল একসাথে পাঠানো যাবে।");
+      return;
+    }
+
+    if (files.length > remaining) {
+      setAttachNotice(`সর্বোচ্চ ৩টি নেওয়া হয়েছে (আরও ${files.length - remaining}টি বাদ দেওয়া হয়েছে)।`);
+    } else {
+      setAttachNotice("");
+    }
+
+    const picked = files.slice(0, remaining);
+    const nextItems: ChatAttachment[] = [];
+
+    for (const file of picked) {
+      if (file.size > 5 * 1024 * 1024) {
+        setAttachNotice(`"${file.name}" ৫ MB-এর বেশি হওয়ায় যুক্ত করা যায়নি।`);
+        continue;
+      }
+      const isImg =
+        forceKind === "image" || file.type.startsWith("image/");
+      try {
+        const dataUrl = isImg
+          ? await compressImageFileToDataUrl(file)
+          : await readFileToDataUrl(file);
+        let textPreview: string | undefined;
+        if (
+          !isImg &&
+          (file.type.startsWith("text/") ||
+            /\.(txt|csv|md|json)$/i.test(file.name))
+        ) {
+          textPreview = (await file.text()).slice(0, 4000);
+        }
+        nextItems.push({
+          id: `att_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          kind: isImg ? "image" : "file",
+          name: file.name || (isImg ? "photo.jpg" : "document"),
+          mimeType: isImg ? "image/jpeg" : file.type || "application/octet-stream",
+          dataUrl,
+          sizeLabel: formatBytesLabel(file.size),
+          textPreview,
+          expiresAt: Date.now() + CHAT_ATTACHMENT_TTL_MS,
+        });
+      } catch {
+        setAttachNotice(`"${file.name}" লোড করতে সমস্যা হয়েছে।`);
+      }
+    }
+
+    if (nextItems.length > 0) {
+      setPendingAttachments((prev) =>
+        [...prev, ...nextItems].slice(0, MAX_CHAT_ATTACHMENTS)
+      );
+    }
+  };
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -532,11 +697,22 @@ export default function AIChatbot() {
   };
 
   const handleSend = async (customText?: string) => {
-    const text = (customText ?? input).trim();
+    const rawText = (customText ?? input).trim();
+    const attachmentsToSend = customText ? [] : pendingAttachments;
+    const text =
+      rawText ||
+      (attachmentsToSend.length > 0
+        ? "সংযুক্ত ছবি/ফাইল বিশ্লেষণ করে বুঝিয়ে বলুন।"
+        : "");
     if (!text || isSending || !sessionId) return;
 
     unlockChatAudio();
-    if (!customText) setInput("");
+    setShowAttachMenu(false);
+    setAttachNotice("");
+    if (!customText) {
+      setInput("");
+      setPendingAttachments([]);
+    }
     setIsSending(true);
     setIsTyping(mode === "ai");
 
@@ -546,6 +722,10 @@ export default function AIChatbot() {
       sender: "visitor",
       senderName: "You",
       content: text,
+      metadata:
+        attachmentsToSend.length > 0
+          ? { attachments: attachmentsToSend }
+          : null,
       createdAt: new Date().toISOString(),
     };
     setMessages((prev) => [
@@ -561,6 +741,7 @@ export default function AIChatbot() {
           sessionId,
           message: text,
           pageUrl: pathname,
+          attachments: attachmentsToSend,
           visitorName: authSession?.user?.name || undefined,
           visitorEmail: authSession?.user?.email || undefined,
           visitorImage: authSession?.user?.image || undefined,
@@ -2213,6 +2394,95 @@ export default function AIChatbot() {
     void prefetchThinkingClips(callLangRef.current, nextGender);
   };
 
+  // Close attach menu on outside click or Escape
+  useEffect(() => {
+    if (!showAttachMenu) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (
+        attachMenuRef.current &&
+        !attachMenuRef.current.contains(e.target as Node)
+      ) {
+        setShowAttachMenu(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShowAttachMenu(false);
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [showAttachMenu]);
+
+  const handleAttachmentFilesSelected = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+    forceKind?: "image" | "file"
+  ) => {
+    const fileList = e.target.files;
+    setShowAttachMenu(false);
+    if (!fileList || fileList.length === 0) return;
+
+    const files = Array.from(fileList);
+    e.target.value = "";
+
+    const remaining = MAX_CHAT_ATTACHMENTS - pendingAttachments.length;
+    if (remaining <= 0) {
+      setAttachNotice("সর্বোচ্চ ৩টি ছবি বা ফাইল একসাথে পাঠানো যাবে।");
+      return;
+    }
+
+    if (files.length > remaining) {
+      setAttachNotice(`সর্বোচ্চ ৩টি নেওয়া হয়েছে (আরও ${files.length - remaining}টি বাদ দেওয়া হয়েছে)।`);
+    } else {
+      setAttachNotice("");
+    }
+
+    const picked = files.slice(0, remaining);
+    const nextItems: ChatAttachment[] = [];
+
+    for (const file of picked) {
+      if (file.size > 5 * 1024 * 1024) {
+        setAttachNotice(`"${file.name}" ৫ MB-এর বেশি হওয়ায় যুক্ত করা যায়নি।`);
+        continue;
+      }
+      const isImg =
+        forceKind === "image" || file.type.startsWith("image/");
+      try {
+        const dataUrl = isImg
+          ? await compressImageFileToDataUrl(file)
+          : await readFileToDataUrl(file);
+        let textPreview: string | undefined;
+        if (
+          !isImg &&
+          (file.type.startsWith("text/") ||
+            /\.(txt|csv|md|json)$/i.test(file.name))
+        ) {
+          textPreview = (await file.text()).slice(0, 4000);
+        }
+        nextItems.push({
+          id: `att_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          kind: isImg ? "image" : "file",
+          name: file.name || (isImg ? "photo.jpg" : "document"),
+          mimeType: isImg ? "image/jpeg" : file.type || "application/octet-stream",
+          dataUrl,
+          sizeLabel: formatBytesLabel(file.size),
+          textPreview,
+          expiresAt: Date.now() + CHAT_ATTACHMENT_TTL_MS,
+        });
+      } catch {
+        setAttachNotice(`"${file.name}" লোড করতে সমস্যা হয়েছে।`);
+      }
+    }
+
+    if (nextItems.length > 0) {
+      setPendingAttachments((prev) =>
+        [...prev, ...nextItems].slice(0, MAX_CHAT_ATTACHMENTS)
+      );
+    }
+  };
+
   useEffect(() => {
     if (typeof window === "undefined") return;
     const onScroll = () => {
@@ -2224,6 +2494,95 @@ export default function AIChatbot() {
   }, []);
 
   // Mobile full-screen body scroll lock when chat is open
+  // Close attach menu on outside click or Escape
+  useEffect(() => {
+    if (!showAttachMenu) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (
+        attachMenuRef.current &&
+        !attachMenuRef.current.contains(e.target as Node)
+      ) {
+        setShowAttachMenu(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShowAttachMenu(false);
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [showAttachMenu]);
+
+  const handleAttachmentFilesSelected = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+    forceKind?: "image" | "file"
+  ) => {
+    const fileList = e.target.files;
+    setShowAttachMenu(false);
+    if (!fileList || fileList.length === 0) return;
+
+    const files = Array.from(fileList);
+    e.target.value = "";
+
+    const remaining = MAX_CHAT_ATTACHMENTS - pendingAttachments.length;
+    if (remaining <= 0) {
+      setAttachNotice("সর্বোচ্চ ৩টি ছবি বা ফাইল একসাথে পাঠানো যাবে।");
+      return;
+    }
+
+    if (files.length > remaining) {
+      setAttachNotice(`সর্বোচ্চ ৩টি নেওয়া হয়েছে (আরও ${files.length - remaining}টি বাদ দেওয়া হয়েছে)।`);
+    } else {
+      setAttachNotice("");
+    }
+
+    const picked = files.slice(0, remaining);
+    const nextItems: ChatAttachment[] = [];
+
+    for (const file of picked) {
+      if (file.size > 5 * 1024 * 1024) {
+        setAttachNotice(`"${file.name}" ৫ MB-এর বেশি হওয়ায় যুক্ত করা যায়নি।`);
+        continue;
+      }
+      const isImg =
+        forceKind === "image" || file.type.startsWith("image/");
+      try {
+        const dataUrl = isImg
+          ? await compressImageFileToDataUrl(file)
+          : await readFileToDataUrl(file);
+        let textPreview: string | undefined;
+        if (
+          !isImg &&
+          (file.type.startsWith("text/") ||
+            /\.(txt|csv|md|json)$/i.test(file.name))
+        ) {
+          textPreview = (await file.text()).slice(0, 4000);
+        }
+        nextItems.push({
+          id: `att_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          kind: isImg ? "image" : "file",
+          name: file.name || (isImg ? "photo.jpg" : "document"),
+          mimeType: isImg ? "image/jpeg" : file.type || "application/octet-stream",
+          dataUrl,
+          sizeLabel: formatBytesLabel(file.size),
+          textPreview,
+          expiresAt: Date.now() + CHAT_ATTACHMENT_TTL_MS,
+        });
+      } catch {
+        setAttachNotice(`"${file.name}" লোড করতে সমস্যা হয়েছে।`);
+      }
+    }
+
+    if (nextItems.length > 0) {
+      setPendingAttachments((prev) =>
+        [...prev, ...nextItems].slice(0, MAX_CHAT_ATTACHMENTS)
+      );
+    }
+  };
+
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (isOpen && window.innerWidth < 640) {
@@ -2651,7 +3010,84 @@ export default function AIChatbot() {
                           : "bg-white border border-slate-200/90 text-slate-800 rounded-bl-sm"
                     }`}
                   >
-                    {isVisitor ? displayText : formatTextClean(displayText)}
+                    {(() => {
+                      const msgCreatedMs = msg.createdAt
+                        ? new Date(msg.createdAt).getTime()
+                        : Date.now();
+                      const isMsgExpired =
+                        Boolean(msg.metadata?.attachmentsExpired) ||
+                        (Number.isFinite(msgCreatedMs) &&
+                          Date.now() - msgCreatedMs >= CHAT_ATTACHMENT_TTL_MS);
+                      const validAttachments = isMsgExpired
+                        ? []
+                        : (msg.metadata?.attachments || []).filter(
+                            (a) => !a.expiresAt || a.expiresAt > Date.now()
+                          );
+
+                      return (
+                        <>
+                          {validAttachments.length > 0 && (
+                            <div
+                              className={`mb-2 grid gap-1.5 ${
+                                validAttachments.length === 1
+                                  ? "grid-cols-1"
+                                  : "grid-cols-2"
+                              }`}
+                            >
+                              {validAttachments.map((att) =>
+                                att.kind === "image" ? (
+                                  <a
+                                    key={att.id}
+                                    href={att.dataUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="block rounded-xl overflow-hidden border border-white/20 bg-black/10 group/img animate-in fade-in zoom-in-95 duration-200"
+                                    title={att.name}
+                                  >
+                                    <img
+                                      src={att.dataUrl}
+                                      alt={att.name}
+                                      className="w-full max-h-36 object-cover group-hover/img:scale-105 transition-transform duration-300"
+                                    />
+                                  </a>
+                                ) : (
+                                  <a
+                                    key={att.id}
+                                    href={att.dataUrl}
+                                    download={att.name}
+                                    className={`flex items-center gap-2 px-2.5 py-2 rounded-xl border text-[11px] font-semibold transition ${
+                                      isVisitor
+                                        ? "bg-white/10 border-white/20 text-white hover:bg-white/20"
+                                        : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
+                                    }`}
+                                  >
+                                    <FileText size={14} className="shrink-0" />
+                                    <span className="truncate">{att.name}</span>
+                                  </a>
+                                )
+                              )}
+                            </div>
+                          )}
+
+                          {isMsgExpired && (
+                            <div
+                              className={`mb-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-medium ${
+                                isVisitor
+                                  ? "bg-white/10 text-slate-200"
+                                  : "bg-slate-100 text-slate-500"
+                              }`}
+                            >
+                              <Clock size={10} />
+                              <span>১২ ঘণ্টা পর ছবি/ফাইল অটো-ডিলিট হয়েছে</span>
+                            </div>
+                          )}
+
+                          <div>
+                            {isVisitor ? displayText : formatTextClean(displayText)}
+                          </div>
+                        </>
+                      );
+                    })()}
                   </div>
 
                   {/* Per-Message Interactive Navigation Buttons (instead of raw /path text) */}
@@ -2722,6 +3158,107 @@ export default function AIChatbot() {
             </div>
           )}
 
+          {/* Attachment Notice (Max 3 / Size Error) */}
+          {attachNotice && (
+            <div className="px-3 py-1.5 bg-amber-50 border-t border-amber-100 text-[11px] font-medium text-amber-800 flex items-center justify-between gap-2 shrink-0 animate-in fade-in slide-in-from-bottom-1 duration-200">
+              <span className="truncate">{attachNotice}</span>
+              <button
+                type="button"
+                onClick={() => setAttachNotice("")}
+                className="text-amber-600 hover:text-amber-900 shrink-0 cursor-pointer"
+                aria-label="Dismiss attachment notice"
+              >
+                <X size={12} />
+              </button>
+            </div>
+          )}
+
+          {/* Animated Pending Attachments Preview Strip (Max 3, 12h auto-delete) */}
+          {pendingAttachments.length > 0 && (
+            <div className="px-3 py-2 bg-slate-50/90 border-t border-slate-100 shrink-0 animate-in fade-in slide-in-from-bottom-2 duration-200">
+              <div className="flex items-center justify-between mb-1.5">
+                <span className="text-[10.5px] font-bold text-[#0F2C59] flex items-center gap-1">
+                  <span>সংযুক্ত ফাইল ({pendingAttachments.length}/৩)</span>
+                </span>
+                <span className="text-[10px] text-slate-500 inline-flex items-center gap-1">
+                  <Clock size={10} /> ১২ ঘণ্টা পর অটো-ডিলিট
+                </span>
+              </div>
+              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                {pendingAttachments.map((att) => (
+                  <div
+                    key={att.id}
+                    className="relative shrink-0 group animate-in fade-in zoom-in-95 duration-200"
+                  >
+                    {att.kind === "image" ? (
+                      <div className="w-14 h-14 rounded-xl overflow-hidden border border-slate-200 bg-white shadow-2xs">
+                        <img
+                          src={att.dataUrl}
+                          alt={att.name}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <div className="h-14 max-w-[135px] px-2.5 rounded-xl border border-slate-200 bg-white shadow-2xs flex items-center gap-2">
+                        <div className="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                          <FileText size={14} />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-[10.5px] font-bold text-slate-800 truncate">
+                            {att.name}
+                          </p>
+                          {att.sizeLabel && (
+                            <p className="text-[9.5px] text-slate-400">
+                              {att.sizeLabel}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setPendingAttachments((prev) =>
+                          prev.filter((item) => item.id !== att.id)
+                        )
+                      }
+                      aria-label={`Remove ${att.name}`}
+                      className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-slate-900 hover:bg-red-600 text-white flex items-center justify-center shadow-sm transition-colors cursor-pointer"
+                    >
+                      <X size={11} />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Hidden File Inputs for Camera, Photos, and Files */}
+          <input
+            ref={cameraInputRef}
+            type="file"
+            accept="image/*"
+            capture="environment"
+            className="hidden"
+            onChange={(e) => void handleAttachmentFilesSelected(e, "image")}
+          />
+          <input
+            ref={photosInputRef}
+            type="file"
+            accept="image/*"
+            multiple
+            className="hidden"
+            onChange={(e) => void handleAttachmentFilesSelected(e, "image")}
+          />
+          <input
+            ref={filesInputRef}
+            type="file"
+            accept=".pdf,.txt,.csv,.md,.doc,.docx,.json,image/*"
+            multiple
+            className="hidden"
+            onChange={(e) => void handleAttachmentFilesSelected(e)}
+          />
+
           {/* Input Bar */}
           <form
             onSubmit={(e) => {
@@ -2729,16 +3266,99 @@ export default function AIChatbot() {
               if (isDictating) stopVoiceDictation();
               handleSend();
             }}
-            className="px-2.5 py-2.5 bg-white border-t border-slate-100 flex items-center gap-2 shrink-0"
+            className="relative px-2.5 py-2.5 bg-white border-t border-slate-100 flex items-center gap-2 shrink-0"
           >
-            <button
-              type="button"
-              title="অপশন"
-              aria-label="More options"
-              className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200/80 text-slate-700 flex items-center justify-center transition shrink-0 cursor-pointer"
-            >
-              <Plus size={18} strokeWidth={2} />
-            </button>
+            {/* + Attachment Button + Animated Popup (Camera, Photos, Files) */}
+            <div className="relative shrink-0" ref={attachMenuRef}>
+              <div
+                className={`absolute bottom-12 left-0 w-52 bg-white/98 backdrop-blur-md rounded-2xl shadow-[0_14px_40px_-8px_rgba(15,44,89,0.28)] border border-slate-200/90 p-1.5 z-40 origin-bottom-left transition-all duration-200 ease-out ${
+                  showAttachMenu
+                    ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
+                    : "opacity-0 scale-90 translate-y-2 pointer-events-none"
+                }`}
+                aria-hidden={!showAttachMenu}
+              >
+                <div className="px-2.5 py-1 flex items-center justify-between text-[10px] font-bold text-slate-400 border-b border-slate-100 mb-1">
+                  <span>যুক্ত করুন (সর্বোচ্চ ৩টি)</span>
+                  <span className="text-[9.5px] text-emerald-600">১২ঘণ্টা মেয়াদ</span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => cameraInputRef.current?.click()}
+                  className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-sky-50/90 text-left transition-all group/item cursor-pointer"
+                >
+                  <span className="w-8 h-8 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
+                    <Camera size={16} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-slate-800 leading-tight">
+                      Camera
+                    </p>
+                    <p className="text-[10px] text-slate-500">
+                      সরাসরি ছবি তুলুন
+                    </p>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => photosInputRef.current?.click()}
+                  className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-emerald-50/90 text-left transition-all group/item cursor-pointer"
+                >
+                  <span className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
+                    <ImageIcon size={16} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-slate-800 leading-tight">
+                      Photos
+                    </p>
+                    <p className="text-[10px] text-slate-500">
+                      গ্যালারি থেকে ছবি
+                    </p>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => filesInputRef.current?.click()}
+                  className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-amber-50/90 text-left transition-all group/item cursor-pointer"
+                >
+                  <span className="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
+                    <FileText size={16} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-slate-800 leading-tight">
+                      Files
+                    </p>
+                    <p className="text-[10px] text-slate-500">
+                      PDF বা ডকুমেন্ট ফাইল
+                    </p>
+                  </div>
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowAttachMenu((v) => !v)}
+                title="ছবি বা ফাইল যুক্ত করুন"
+                aria-label="Add camera, photos, or files"
+                aria-expanded={showAttachMenu}
+                className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer ${
+                  showAttachMenu
+                    ? "bg-[#0F2C59] text-white shadow-sm"
+                    : "bg-slate-100 hover:bg-slate-200/80 text-slate-700"
+                }`}
+              >
+                <Plus
+                  size={18}
+                  strokeWidth={2}
+                  className={`transition-transform duration-200 ${
+                    showAttachMenu ? "rotate-45" : "rotate-0"
+                  }`}
+                />
+              </button>
+            </div>
 
             <div className="flex-1 min-w-0 flex items-center gap-1 rounded-full bg-slate-100 focus-within:bg-white border border-slate-200/80 focus-within:ring-2 focus-within:ring-[#0F2C59]/20 pl-3.5 pr-1.5 py-1 transition-all">
               <input
@@ -2750,7 +3370,7 @@ export default function AIChatbot() {
                 className="flex-1 min-w-0 bg-transparent text-xs sm:text-[13px] py-1.5 text-slate-900 placeholder:text-slate-400 focus:outline-none"
               />
 
-              {(!input.trim() || isDictating) && (
+              {((!input.trim() && pendingAttachments.length === 0) || isDictating) && (
                 <button
                   type="button"
                   onClick={toggleVoiceDictation}
@@ -2773,7 +3393,10 @@ export default function AIChatbot() {
                 </button>
               )}
 
-              {mode === "ai" && !input.trim() && !isDictating ? (
+              {mode === "ai" &&
+              !input.trim() &&
+              pendingAttachments.length === 0 &&
+              !isDictating ? (
                 <button
                   type="button"
                   onClick={startVoiceCall}
@@ -2797,7 +3420,10 @@ export default function AIChatbot() {
               ) : (
                 <button
                   type="submit"
-                  disabled={!input.trim() || isSending}
+                  disabled={
+                    (!input.trim() && pendingAttachments.length === 0) ||
+                    isSending
+                  }
                   title="পাঠান"
                   aria-label="Send message"
                   className="w-8 h-8 rounded-full bg-slate-950 hover:bg-slate-800 text-white flex items-center justify-center shadow-sm disabled:opacity-35 transition shrink-0 cursor-pointer"

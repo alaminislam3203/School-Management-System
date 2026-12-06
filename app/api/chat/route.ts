@@ -10,6 +10,7 @@ import {
   generateAiResponse,
   detectLanguage,
   type ChatActionButton,
+  type ChatAttachmentInput,
 } from "@/lib/aiEngine";
 import { synthesizeBestSpeech, type VoiceGender } from "@/lib/voiceTts";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
@@ -92,6 +93,7 @@ export async function POST(req: Request) {
       voiceMode?: boolean;
       includeTts?: boolean;
       voiceGender?: VoiceGender;
+      attachments?: Array<ChatAttachmentInput & { sizeLabel?: string }>;
       visitorName?: string;
       visitorEmail?: string;
       visitorPhone?: string;
@@ -106,6 +108,7 @@ export async function POST(req: Request) {
       voiceMode = false,
       includeTts = false,
       voiceGender = "female",
+      attachments = [],
       visitorName,
       visitorEmail,
       visitorPhone,
@@ -170,13 +173,45 @@ export async function POST(req: Request) {
       });
     }
 
-    const cleanMessage = String(message || "").trim();
+    const safeAttachments = Array.isArray(attachments)
+      ? attachments
+          .slice(0, 3)
+          .filter(
+            (a) =>
+              a &&
+              typeof a.dataUrl === "string" &&
+              a.dataUrl.length <= 2_800_000
+          )
+      : [];
+
+    const rawTextMsg = String(message || "").trim();
+    const cleanMessage =
+      rawTextMsg ||
+      (safeAttachments.length > 0
+        ? "সংযুক্ত ছবি/ফাইল বিশ্লেষণ করে উত্তর দিন।"
+        : "");
     if (!cleanMessage) {
       return NextResponse.json(
         { error: "Message is required" },
         { status: 400 }
       );
     }
+
+    const attachmentExpiresAt = Date.now() + 12 * 60 * 60 * 1000;
+    const storedAttachmentMeta =
+      safeAttachments.length > 0
+        ? {
+            attachments: safeAttachments.map((a) => ({
+              id: a.id || `att_${Date.now()}`,
+              kind: a.kind === "file" ? "file" : "image",
+              name: String(a.name || "attachment").slice(0, 120),
+              mimeType: String(a.mimeType || "image/jpeg").slice(0, 80),
+              dataUrl: a.dataUrl,
+              sizeLabel: a.sizeLabel,
+              expiresAt: attachmentExpiresAt,
+            })),
+          }
+        : null;
 
     const detectedLang = detectLanguage(cleanMessage);
     const needsLangUpdate =
@@ -191,6 +226,7 @@ export async function POST(req: Request) {
           sender: "visitor",
           senderName: visitorName || session.visitorName || "Visitor",
           content: cleanMessage,
+          metadata: storedAttachmentMeta,
           incrementAdminUnread: true,
         }),
         needsLangUpdate || visitorChanged
@@ -227,6 +263,7 @@ export async function POST(req: Request) {
         sender: "visitor",
         senderName: visitorName || session.visitorName || "Visitor",
         content: cleanMessage,
+        metadata: storedAttachmentMeta,
         incrementAdminUnread: true,
       }),
       generateAiResponse({
@@ -234,6 +271,7 @@ export async function POST(req: Request) {
         userMessage: cleanMessage,
         pageUrl,
         voiceMode: Boolean(voiceMode),
+        attachments: safeAttachments,
       }),
       needsLangUpdate || visitorChanged
         ? updateSessionState(session.id, {

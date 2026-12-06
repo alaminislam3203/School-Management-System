@@ -53,8 +53,33 @@ let cachedAiConfig: { data: AiChatConfig; ts: number } | null = null;
 const AI_CONFIG_TTL_MS = 60_000;
 
 const CHAT_RETENTION_MS = 24 * 60 * 60 * 1000; // Auto-delete AI & chat history after 1 day (24 hours)
+const CHAT_ATTACHMENT_RETENTION_MS = 12 * 60 * 60 * 1000; // Auto-delete uploaded chat images/files after 12 hours
 const CLEANUP_THROTTLE_MS = 5 * 60 * 1000;
 let lastCleanupAt = 0;
+
+function stripExpiredAttachmentsFromMsgs(
+  msgs: ChatMessageRecord[]
+): ChatMessageRecord[] {
+  const cutoffMs = Date.now() - CHAT_ATTACHMENT_RETENTION_MS;
+  return msgs.map((m) => {
+    const meta =
+      m.metadata && typeof m.metadata === "object"
+        ? (m.metadata as Record<string, unknown>)
+        : null;
+    if (!meta || !Array.isArray(meta.attachments) || meta.attachments.length === 0) {
+      return m;
+    }
+    const createdMs = new Date(m.createdAt).getTime();
+    if (Number.isFinite(createdMs) && createdMs < cutoffMs) {
+      const { attachments: _removed, ...restMeta } = meta;
+      return {
+        ...m,
+        metadata: { ...restMeta, attachmentsExpired: true },
+      };
+    }
+    return m;
+  });
+}
 
 export async function ensureChatTables(): Promise<void> {
   if (tablesReady) return;
@@ -137,10 +162,13 @@ export async function cleanupExpiredChatSessions(): Promise<void> {
   lastCleanupAt = now;
 
   const cutoff = new Date(now - CHAT_RETENTION_MS);
+  const attachmentCutoff = new Date(now - CHAT_ATTACHMENT_RETENTION_MS);
 
-  // Clean in-memory fallback sessions & messages older than 1 day
+  // Clean in-memory fallback sessions, 12h expired attachments, & messages older than 1 day
   for (const [id, msgs] of Array.from(memoryMessages.entries())) {
-    const freshMsgs = msgs.filter((m) => new Date(m.createdAt) >= cutoff);
+    const freshMsgs = stripExpiredAttachmentsFromMsgs(
+      msgs.filter((m) => new Date(m.createdAt) >= cutoff)
+    );
     if (freshMsgs.length === 0) {
       memoryMessages.delete(id);
     } else {
@@ -157,6 +185,13 @@ export async function cleanupExpiredChatSessions(): Promise<void> {
 
   try {
     await ensureChatTables();
+    await prisma.$executeRaw`
+      UPDATE "ChatMessage"
+      SET "metadata" = ("metadata"::jsonb - 'attachments') || '{"attachmentsExpired":true}'::jsonb
+      WHERE "createdAt" < ${attachmentCutoff}
+        AND "metadata" IS NOT NULL
+        AND ("metadata"::jsonb ? 'attachments')
+    `;
     await prisma.$executeRaw`
       DELETE FROM "ChatMessage"
       WHERE "createdAt" < ${cutoff}
@@ -443,6 +478,7 @@ export async function getSessionMessages(
   sessionId: string
 ): Promise<ChatMessageRecord[]> {
   await ensureChatTables();
+  void cleanupExpiredChatSessions().catch(() => {});
   const cutoff = new Date(Date.now() - CHAT_RETENTION_MS);
   try {
     const msgs = await prisma.$queryRaw<ChatMessageRecord[]>`
@@ -452,12 +488,14 @@ export async function getSessionMessages(
       ORDER BY "createdAt" ASC
       LIMIT 120
     `;
-    if (msgs.length > 0) return msgs;
+    if (msgs.length > 0) return stripExpiredAttachmentsFromMsgs(msgs);
   } catch (err) {
     console.warn("[ChatStore] getSessionMessages fallback:", err);
   }
-  return (memoryMessages.get(sessionId) || []).filter(
-    (m) => new Date(m.createdAt) >= cutoff
+  return stripExpiredAttachmentsFromMsgs(
+    (memoryMessages.get(sessionId) || []).filter(
+      (m) => new Date(m.createdAt) >= cutoff
+    )
   );
 }
 

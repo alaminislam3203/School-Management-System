@@ -26,6 +26,15 @@ export interface ChatActionButton {
   href: string;
 }
 
+export interface ChatAttachmentInput {
+  id?: string;
+  kind: "image" | "file";
+  name: string;
+  mimeType: string;
+  dataUrl: string;
+  textPreview?: string;
+}
+
 export interface AiEngineResponse {
   reply: string;
   provider: string;
@@ -581,11 +590,15 @@ async function resolveGroqModels(apiKey: string): Promise<string[]> {
   return defaults;
 }
 
+type GeminiContentPart =
+  | { text: string }
+  | { inlineData: { mimeType: string; data: string } };
+
 async function invokeGeminiSingle(
   apiKey: string,
   model: string,
   systemPrompt: string,
-  contents: { role: string; parts: { text: string }[] }[],
+  contents: { role: string; parts: GeminiContentPart[] }[],
   maxTokens: number
 ): Promise<{ text?: string; status: number }> {
   const res = await fetch(
@@ -621,8 +634,30 @@ async function invokeOpenAiCompatible(
   systemPrompt: string,
   turns: Array<{ role: "user" | "assistant"; content: string }>,
   maxTokens: number,
-  label: string
+  label: string,
+  imageAttachments: ChatAttachmentInput[] = []
 ): Promise<{ text?: string; status: number }> {
+  const formattedTurns = turns.map((t, idx) => {
+    if (
+      idx === turns.length - 1 &&
+      t.role === "user" &&
+      imageAttachments.length > 0 &&
+      label === "OpenAI"
+    ) {
+      return {
+        role: "user",
+        content: [
+          { type: "text", text: t.content },
+          ...imageAttachments.map((img) => ({
+            type: "image_url",
+            image_url: { url: img.dataUrl },
+          })),
+        ],
+      };
+    }
+    return t;
+  });
+
   const res = await fetch(url, {
     method: "POST",
     headers: {
@@ -632,7 +667,7 @@ async function invokeOpenAiCompatible(
     signal: AbortSignal.timeout(8000),
     body: JSON.stringify({
       model,
-      messages: [{ role: "system", content: systemPrompt }, ...turns],
+      messages: [{ role: "system", content: systemPrompt }, ...formattedTurns],
       temperature: 0.75,
       max_tokens: maxTokens,
     }),
@@ -656,6 +691,7 @@ async function callExternalLLM({
   liveSummary,
   pageUrl,
   voiceMode = false,
+  attachments = [],
 }: {
   messages: ChatMessageRecord[];
   userMessage: string;
@@ -664,6 +700,7 @@ async function callExternalLLM({
   liveSummary: string;
   pageUrl?: string;
   voiceMode?: boolean;
+  attachments?: ChatAttachmentInput[];
 }): Promise<{
   result: { text: string; provider: string } | null;
   providerErrors: string[];
@@ -680,9 +717,26 @@ async function callExternalLLM({
     voiceMode
   );
 
+  const fileContextNotes = (attachments || [])
+    .map((a) => {
+      if (a.textPreview?.trim()) {
+        return `[সংযুক্ত ফাইল: ${a.name}]\n${a.textPreview.slice(0, 3500)}`;
+      }
+      if (a.kind === "file") {
+        return `[সংযুক্ত ফাইল: ${a.name} (${a.mimeType})]`;
+      }
+      return "";
+    })
+    .filter(Boolean)
+    .join("\n\n");
+
+  const effectiveUserMessage = fileContextNotes
+    ? `${userMessage}\n\n${fileContextNotes}`
+    : userMessage;
+
   const turns = buildConversationTurns(
     messages,
-    userMessage,
+    effectiveUserMessage,
     voiceMode ? 6 : 18
   );
   const wantsLong = /বিস্তারিত|রচনা|essay|story|গল্প|code|program|কবিতা|লিখে দাও/i.test(
@@ -692,22 +746,54 @@ async function callExternalLLM({
   const openRouterKey = getOpenRouterApiKey();
   const providerErrors: string[] = [];
 
-  const geminiContents = turns.map((h) => ({
-    role: h.role === "assistant" ? "model" : "user",
-    parts: [{ text: h.content }],
-  }));
+  const binaryAttachments = (attachments || []).filter((a) => {
+    const isImage = a.kind === "image" || /^image\//i.test(a.mimeType);
+    const isPdf = /pdf/i.test(a.mimeType);
+    return (isImage || isPdf) && /^data:[^;]+;base64,/i.test(a.dataUrl);
+  });
+  const imageOnlyAttachments = binaryAttachments.filter(
+    (a) => a.kind === "image" || /^image\//i.test(a.mimeType)
+  );
+
+  const geminiContents: { role: string; parts: GeminiContentPart[] }[] = turns.map(
+    (h, idx) => {
+      const parts: GeminiContentPart[] = [{ text: h.content }];
+      if (idx === turns.length - 1 && h.role === "user" && binaryAttachments.length > 0) {
+        for (const att of binaryAttachments.slice(0, 3)) {
+          const match = att.dataUrl.match(/^data:([^;]+);base64,(.+)$/i);
+          if (match) {
+            parts.push({
+              inlineData: {
+                mimeType: match[1] || att.mimeType || "image/jpeg",
+                data: match[2],
+              },
+            });
+          }
+        }
+      }
+      return {
+        role: h.role === "assistant" ? "model" : "user",
+        parts,
+      };
+    }
+  );
 
   const preferFastGroqForVoice =
     voiceMode &&
+    binaryAttachments.length === 0 &&
     config.preferredModel === "auto" &&
     Boolean(config.groqApiKey) &&
     !isProviderTemporarilyBlocked("groq", config.groqApiKey!);
+
+  const preferGeminiForVision =
+    binaryAttachments.length > 0 && Boolean(config.geminiApiKey);
 
   // 0. Superfast 1-hop cache: hit the last proven-working provider + model directly
   if (
     lastWorkingRoute &&
     Date.now() - lastWorkingRoute.ts < ROUTE_CACHE_TTL_MS &&
     (!preferFastGroqForVoice || lastWorkingRoute.provider === "groq") &&
+    (!preferGeminiForVision || lastWorkingRoute.provider === "gemini") &&
     (config.preferredModel === "auto" ||
       config.preferredModel === lastWorkingRoute.provider)
   ) {
@@ -782,11 +868,12 @@ async function callExternalLLM({
     (config.geminiApiKey!.startsWith("AIza") || config.geminiApiKey!.startsWith("AQ."));
 
   const providers: string[] = [];
-  if (config.preferredModel === "gemini" && config.geminiApiKey)
+  if (preferGeminiForVision) providers.push("gemini");
+  if (config.preferredModel === "gemini" && config.geminiApiKey && !providers.includes("gemini"))
     providers.push("gemini");
   if (config.preferredModel === "groq" && config.groqApiKey)
     providers.push("groq");
-  if (config.preferredModel === "openai" && config.openaiApiKey)
+  if (config.preferredModel === "openai" && config.openaiApiKey && !providers.includes("openai"))
     providers.push("openai");
 
   if (config.groqApiKey && !providers.includes("groq"))
@@ -1447,11 +1534,13 @@ export async function generateAiResponse({
   userMessage = "",
   pageUrl = "/",
   voiceMode = false,
+  attachments = [],
 }: {
   messages?: ChatMessageRecord[];
   userMessage: string;
   pageUrl?: string;
   voiceMode?: boolean;
+  attachments?: ChatAttachmentInput[];
 }): Promise<AiEngineResponse> {
   const lang = detectLanguage(userMessage);
   const [config, knowledge] = await Promise.all([
@@ -1478,6 +1567,7 @@ export async function generateAiResponse({
       liveSummary: knowledge.promptSummary,
       pageUrl,
       voiceMode,
+      attachments,
     });
     providerErrors = llmOutcome.providerErrors;
     if (llmOutcome.result?.text) {

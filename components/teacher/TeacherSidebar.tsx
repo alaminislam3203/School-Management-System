@@ -4,10 +4,7 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import toast from "react-hot-toast";
-import {
-  TEACHER_NAV_TARGETS,
-  matchVoiceTarget,
-} from "@/lib/voiceNavigation";
+import { TEACHER_NAV_TARGETS, matchVoiceTarget } from "@/lib/voiceNavigation";
 import {
   FaTableCellsLarge,
   FaPlus,
@@ -63,7 +60,7 @@ export default function TeacherSidebar({
 
   const voiceActiveRef = useRef(false);
   const voiceRecRef = useRef<{ stop: () => void; abort: () => void } | null>(
-    null
+    null,
   );
   const voiceRecorderRef = useRef<MediaRecorder | null>(null);
   const voiceStreamRef = useRef<MediaStream | null>(null);
@@ -281,7 +278,7 @@ export default function TeacherSidebar({
       const { best, bestScore } = matchVoiceTarget(
         trimmed,
         teacherTargets,
-        "TEACHER"
+        "TEACHER",
       );
 
       if (best && bestScore >= 46) {
@@ -314,7 +311,7 @@ export default function TeacherSidebar({
       });
       scheduleFeedbackClear(7000);
     },
-    [router, scheduleFeedbackClear]
+    [router, scheduleFeedbackClear],
   );
 
   const toggleVoiceNavigation = useCallback(async () => {
@@ -355,9 +352,14 @@ export default function TeacherSidebar({
         interimResults: boolean;
         continuous: boolean;
         maxAlternatives: number;
-        onresult: ((ev: {
-          results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }>;
-        }) => void) | null;
+        onresult:
+          | ((ev: {
+              results: ArrayLike<{
+                isFinal: boolean;
+                0: { transcript: string };
+              }>;
+            }) => void)
+          | null;
         onerror: ((ev: { error?: string }) => void) | null;
         onend: (() => void) | null;
         start: () => void;
@@ -369,9 +371,14 @@ export default function TeacherSidebar({
         interimResults: boolean;
         continuous: boolean;
         maxAlternatives: number;
-        onresult: ((ev: {
-          results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }>;
-        }) => void) | null;
+        onresult:
+          | ((ev: {
+              results: ArrayLike<{
+                isFinal: boolean;
+                0: { transcript: string };
+              }>;
+            }) => void)
+          | null;
         onerror: ((ev: { error?: string }) => void) | null;
         onend: (() => void) | null;
         start: () => void;
@@ -448,7 +455,10 @@ export default function TeacherSidebar({
         rec.onerror = (ev) => {
           finalized = true;
           stopVoiceNav();
-          if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+          if (
+            ev.error === "not-allowed" ||
+            ev.error === "service-not-allowed"
+          ) {
             setVoiceFeedback({
               type: "error",
               text: "মাইক্রোফোন অনুমতি দেওয়া হয়নি—ব্রাউজারে Mic Allow করুন।",
@@ -502,7 +512,11 @@ export default function TeacherSidebar({
 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
-        audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true },
+        audio: {
+          channelCount: 1,
+          echoCancellation: true,
+          noiseSuppression: true,
+        },
       });
       voiceStreamRef.current = stream;
       const chunks: Blob[] = [];
@@ -614,7 +628,7 @@ export default function TeacherSidebar({
           navMeta &&
           (navMeta.title.toLowerCase().includes(normalizedQuery) ||
             navMeta.aliases.some((a) =>
-              a.toLowerCase().includes(normalizedQuery)
+              a.toLowerCase().includes(normalizedQuery),
             ))
         ) {
           return true;
@@ -791,100 +805,100 @@ export default function TeacherSidebar({
           </p>
         ) : (
           filteredSections.map((sec, sIdx) => (
-          <div key={sIdx} className="space-y-1.5">
-            {/* Category Title: Bold white Bengali text matching screenshot */}
-            <h3 className="px-2 text-[13px] font-bold text-white tracking-wide">
-              {sec.groupTitle}
-            </h3>
+            <div key={sIdx} className="space-y-1.5">
+              {/* Category Title: Bold white Bengali text matching screenshot */}
+              <h3 className="px-2 text-[13px] font-bold text-white tracking-wide">
+                {sec.groupTitle}
+              </h3>
 
-            <div className="space-y-1">
-              {sec.items.map((item, iIdx) => {
-                const Icon = item.icon;
-                const isActive = item.exact
-                  ? pathname === item.href
-                  : pathname === item.href ||
-                    (item.href !== "/teacher" &&
-                      pathname.startsWith(item.href));
+              <div className="space-y-1">
+                {sec.items.map((item, iIdx) => {
+                  const Icon = item.icon;
+                  const isActive = item.exact
+                    ? pathname === item.href
+                    : pathname === item.href ||
+                      (item.href !== "/teacher" &&
+                        pathname.startsWith(item.href));
 
-                const handleItemClick = () => setMobileOpen(false);
+                  const handleItemClick = () => setMobileOpen(false);
 
-                // Special Green style for 'পার্সোনাল ডেটাবেজ'
-                if (item.isSpecialGreen) {
-                  return (
-                    <Link
-                      key={iIdx}
-                      href={item.href}
-                      onClick={handleItemClick}
-                      className={`flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] font-bold border transition-all ${
-                        isActive
-                          ? "bg-[#cbd5e1] text-[#0f172a] border-white"
-                          : "border-[#154673] bg-[#072545]/70 text-white hover:bg-[#0a2e54]"
-                      }`}
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-7 h-7 rounded-md bg-[#facc15] text-white flex items-center justify-center shadow-xs shrink-0">
-                          <Icon className="w-3.5 h-3.5" />
+                  // Special Green style for 'পার্সোনাল ডেটাবেজ'
+                  if (item.isSpecialGreen) {
+                    return (
+                      <Link
+                        key={iIdx}
+                        href={item.href}
+                        onClick={handleItemClick}
+                        className={`flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] font-bold border transition-all ${
+                          isActive
+                            ? "bg-[#cbd5e1] text-[#0f172a] border-white"
+                            : "border-[#154673] bg-[#072545]/70 text-white hover:bg-[#0a2e54]"
+                        }`}
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-7 h-7 rounded-md bg-[#facc15] text-white flex items-center justify-center shadow-xs shrink-0">
+                            <Icon className="w-3.5 h-3.5" />
+                          </div>
+                          <span className="line-clamp-1">{item.name}</span>
                         </div>
-                        <span className="line-clamp-1">{item.name}</span>
-                      </div>
-                      <span className="text-[10px] font-black bg-[#eab308] text-slate-950 px-2 py-0.5 rounded-md shadow-2xs">
-                        NEW
-                      </span>
-                    </Link>
-                  );
-                }
+                        <span className="text-[10px] font-black bg-[#eab308] text-slate-950 px-2 py-0.5 rounded-md shadow-2xs">
+                          NEW
+                        </span>
+                      </Link>
+                    );
+                  }
 
-                // Active Item style matching Screenshot:
-                // Soft light grayish/blue container with dark text
-                if (isActive) {
+                  // Active Item style matching Screenshot:
+                  // Soft light grayish/blue container with dark text
+                  if (isActive) {
+                    return (
+                      <Link
+                        key={iIdx}
+                        href={item.href}
+                        onClick={handleItemClick}
+                        className="flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] font-bold bg-[#cbd5e1] text-[#0f172a] shadow-xs transition-all"
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-7 h-7 rounded-md border border-slate-700/60 bg-[#1e293b] text-white flex items-center justify-center shrink-0">
+                            <Icon className="w-3.5 h-3.5" />
+                          </div>
+                          <span className="line-clamp-1">{item.name}</span>
+                        </div>
+                        {item.badge && (
+                          <span className="text-[9px] font-black bg-emerald-500 text-white px-1.5 py-0.5 rounded">
+                            {item.badge}
+                          </span>
+                        )}
+                      </Link>
+                    );
+                  }
+
+                  // Inactive Items matching Screenshot:
+                  // White text with thin outline square boxes for icons
                   return (
                     <Link
                       key={iIdx}
                       href={item.href}
                       onClick={handleItemClick}
-                      className="flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] font-bold bg-[#cbd5e1] text-[#0f172a] shadow-xs transition-all"
+                      className="flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] font-medium text-white hover:bg-white/10 transition-colors"
                     >
                       <div className="flex items-center gap-2.5">
-                        <div className="w-7 h-7 rounded-md border border-slate-700/60 bg-[#1e293b] text-white flex items-center justify-center shrink-0">
+                        <div className="w-7 h-7 rounded-md border border-[#3b6088] flex items-center justify-center text-white shrink-0">
                           <Icon className="w-3.5 h-3.5" />
                         </div>
                         <span className="line-clamp-1">{item.name}</span>
                       </div>
                       {item.badge && (
-                        <span className="text-[9px] font-black bg-emerald-500 text-white px-1.5 py-0.5 rounded">
+                        <span className="text-[9px] font-black bg-emerald-500/90 text-white px-1.5 py-0.5 rounded">
                           {item.badge}
                         </span>
                       )}
                     </Link>
                   );
-                }
-
-                // Inactive Items matching Screenshot:
-                // White text with thin outline square boxes for icons
-                return (
-                  <Link
-                    key={iIdx}
-                    href={item.href}
-                    onClick={handleItemClick}
-                    className="flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] font-medium text-white hover:bg-white/10 transition-colors"
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-7 h-7 rounded-md border border-[#3b6088] flex items-center justify-center text-white shrink-0">
-                        <Icon className="w-3.5 h-3.5" />
-                      </div>
-                      <span className="line-clamp-1">{item.name}</span>
-                    </div>
-                    {item.badge && (
-                      <span className="text-[9px] font-black bg-emerald-500/90 text-white px-1.5 py-0.5 rounded">
-                        {item.badge}
-                      </span>
-                    )}
-                  </Link>
-                );
-              })}
+                })}
+              </div>
             </div>
-          </div>
-        ))
+          ))
         )}
       </div>
 
@@ -939,7 +953,9 @@ export default function TeacherSidebar({
       {/* Mobile Animated Backdrop & Slide-in Drawer */}
       <div
         className={`lg:hidden fixed inset-0 z-50 flex transition-visibility duration-300 ${
-          mobileOpen ? "visible pointer-events-auto" : "invisible pointer-events-none"
+          mobileOpen
+            ? "visible pointer-events-auto"
+            : "invisible pointer-events-none"
         }`}
         aria-hidden={!mobileOpen}
       >
@@ -970,8 +986,10 @@ export function TeacherMobileMenuButton() {
   return (
     <button
       type="button"
-      onClick={() => window.dispatchEvent(new CustomEvent("open-teacher-sidebar"))}
-      className="lg:hidden p-2 rounded-xl bg-[#051e36] hover:bg-[#0f2c59] text-white shadow-xs border border-slate-700/80 transition active:scale-95 shrink-0 cursor-pointer"
+      onClick={() =>
+        window.dispatchEvent(new CustomEvent("open-teacher-sidebar"))
+      }
+      className="lg:hidden p-2 text-slate-950 shadow-xs transition active:scale-95 shrink-0 cursor-pointer"
       aria-label="মেনু খুলুন"
       title="মেনু খুলুন"
     >

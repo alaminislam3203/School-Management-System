@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import type { Metadata } from "next";
 import {
   FaScaleBalanced,
   FaFileContract,
@@ -15,12 +14,6 @@ import {
   FaArrowLeft,
   FaTriangleExclamation,
 } from "react-icons/fa6";
-
-export const metadata: Metadata = {
-  title: "শর্তাবলী ও নিয়মাবলী (Terms and Conditions) — শিক্ষানোভা একাডেমি",
-  description:
-    "শিক্ষানোভা একাডেমির অফিশিয়াল ব্যবহারের শর্তাবলী ও নিয়মাবলী। প্ল্যাটফর্ম, কুইজ ও শিট পারচেজের যাবতীয় আইনি দিক ও নির্দেশিকা।",
-};
 
 export default function TermsAndConditionsPage() {
   return (

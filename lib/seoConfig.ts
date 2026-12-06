@@ -18,6 +18,8 @@ export const BRAND_KEYWORDS: string[] = [
   "shikkha nova online coaching",
   "shikkhanova portal",
   "shikkhanova login",
+  "shikkhanova register",
+  "shikkhanova contact",
   "shikkhanova result",
   "শিক্ষানোভা",
   "শিক্ষা নোভা",
@@ -54,7 +56,6 @@ export const STUDENT_COACHING_KEYWORDS: string[] = [
 ];
 
 export const TEACHER_GLOBAL_KEYWORDS: string[] = [
-  // Bangla Teacher & Coaching Keywords
   "প্রশ্ন তৈরির সফটওয়্যার",
   "১ ক্লিকে প্রশ্ন তৈরি",
   "অনলাইন প্রশ্ন তৈরির সফটওয়্যার",
@@ -74,7 +75,6 @@ export const TEACHER_GLOBAL_KEYWORDS: string[] = [
   "কোচিং ম্যানেজমেন্ট সফটওয়্যার",
   "বিনা মূল্যে প্রশ্ন ব্যাংক সফটওয়্যার",
   "শিক্ষকদের জন্য ৩ মাস ফ্রি ট্রায়াল",
-  // Banglish Search Keywords
   "proshno toiri software",
   "proshno toirir apps",
   "ek click e proshno toiri",
@@ -91,7 +91,6 @@ export const TEACHER_GLOBAL_KEYWORDS: string[] = [
   "coaching management software bd",
   "shikkhanova teacher portal",
   "shikkhanova omr scanner",
-  // High-Intent English Keywords
   "online question maker bangladesh",
   "1 click question paper generator bd",
   "mcq question bank software in bangladesh",
@@ -135,13 +134,17 @@ export function buildRouteMetadata({
   const cleanPath = path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
   const canonicalUrl = `${SITE_URL}${cleanPath}`;
   const mergedKeywords = Array.from(
-    new Set([...keywords, ...TEACHER_GLOBAL_KEYWORDS.slice(0, 12), ...BRAND_KEYWORDS.slice(0, 8)])
+    new Set([
+      ...keywords,
+      ...BRAND_KEYWORDS.slice(0, 10),
+      ...TEACHER_GLOBAL_KEYWORDS.slice(0, 8),
+    ])
   );
 
   return {
     title,
     description,
-    keywords: mergedKeywords,
+    keywords: noIndex ? undefined : mergedKeywords,
     alternates: {
       canonical: canonicalUrl,
     },
@@ -168,7 +171,11 @@ export function buildRouteMetadata({
       images: [DEFAULT_OG_IMAGE],
     },
     robots: noIndex
-      ? { index: false, follow: false }
+      ? {
+          index: false,
+          follow: false,
+          googleBot: { index: false, follow: false },
+        }
       : {
           index: true,
           follow: true,
@@ -180,5 +187,64 @@ export function buildRouteMetadata({
             "max-video-preview": -1,
           },
         },
+  };
+}
+
+export interface RouteJsonLdInput {
+  title: string;
+  description: string;
+  path: string;
+  breadcrumbName: string;
+  pageType?:
+    | "WebPage"
+    | "AboutPage"
+    | "ContactPage"
+    | "CollectionPage"
+    | "FAQPage"
+    | "ProfilePage";
+}
+
+export function buildRouteBreadcrumbJsonLd({
+  title,
+  description,
+  path,
+  breadcrumbName,
+  pageType = "WebPage",
+}: RouteJsonLdInput) {
+  const cleanPath = path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
+  const url = `${SITE_URL}${cleanPath}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": pageType,
+        "@id": `${url}#webpage`,
+        url,
+        name: title,
+        description,
+        inLanguage: "bn-BD",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/#organization` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "হোম (Shikkha Nova)",
+            item: SITE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: breadcrumbName,
+            item: url,
+          },
+        ],
+      },
+    ],
   };
 }

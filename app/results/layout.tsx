@@ -1,31 +1,37 @@
-import type { Metadata } from "next";
+import RouteJsonLd from "@/components/common/RouteJsonLd";
+import { buildRouteMetadata } from "@/lib/seoConfig";
 
-export const metadata: Metadata = {
-  title: "কোচিং পরীক্ষার ফলাফল ও মেরিট লিস্ট ২০২৬",
-  description:
-    "শিক্ষানোভা একাডেমি কোচিংয়ের মাসিক মূল্যায়ন ও সাময়িক পরীক্ষার ফলাফল অনুসন্ধান করুন। শ্রেণি ও রোল নম্বর দিয়ে তাৎক্ষণিক প্রাপ্ত নম্বর, গ্রেড, জিপিএ ও মেধাতালিকা দেখুন।",
+const TITLE = "পরীক্ষার ফলাফল ও মার্কশিট (Shikkha Nova Results ২০২৬)";
+const DESCRIPTION =
+  "শিক্ষানোভা একাডেমি কোচিংয়ের মাসিক মূল্যায়ন ও সাময়িক পরীক্ষার ফলাফল অনুসন্ধান করুন। শ্রেণি ও রোল নম্বর দিয়ে তাৎক্ষণিক প্রাপ্ত নম্বর, গ্রেড, জিপিএ ও ডিজিটাল মার্কশিট দেখুন।";
+
+export const metadata = buildRouteMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: "/results",
   keywords: [
-    "কোচিং পরীক্ষার রেজাল্ট",
+    "shikkhanova result",
     "shikkha nova result",
+    "shikkhanova marksheet",
+    "কোচিং পরীক্ষার রেজাল্ট",
     "শিক্ষানোভা রেজাল্ট",
     "রোল নম্বর রেজাল্ট",
     "নীলফামারী কোচিং রেজাল্ট",
-    "পরীক্ষার ফলাফল ২০২৬",
-    "coaching merit list",
   ],
-  alternates: {
-    canonical: "https://shikkhanova.com/results",
-  },
-  openGraph: {
-    title: "কোচিং পরীক্ষার ফলাফল ও মেরিট লিস্ট — শিক্ষানোভা",
-    description:
-      "শিক্ষার্থীর শ্রেণি ও রোল নম্বর দিয়ে দ্রুত কোচিং পরীক্ষার ফলাফল ও নম্বরপত্র দেখুন।",
-    url: "https://shikkhanova.com/results",
-    siteName: "শিক্ষানোভা (Shikkha Nova)",
-    images: [{ url: "/logo.svg", width: 1200, height: 630, alt: "শিক্ষানোভা রেজাল্ট" }],
-  },
-};
+  ogAlt: "শিক্ষানোভা পরীক্ষার ফলাফল ও মার্কশিট",
+});
 
 export default function ResultsLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return (
+    <>
+      <RouteJsonLd
+        title={TITLE}
+        description={DESCRIPTION}
+        path="/results"
+        breadcrumbName="পরীক্ষার ফলাফল (Results)"
+        pageType="WebPage"
+      />
+      {children}
+    </>
+  );
 }

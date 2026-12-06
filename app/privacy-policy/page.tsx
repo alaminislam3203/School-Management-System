@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import type { Metadata } from "next";
 import {
   FaShieldHalved,
   FaLock,
@@ -14,12 +13,6 @@ import {
   FaChevronRight,
   FaArrowLeft,
 } from "react-icons/fa6";
-
-export const metadata: Metadata = {
-  title: "গোপনীয়তা নীতিমালা (Privacy Policy) — শিক্ষানোভা একাডেমি",
-  description:
-    "শিক্ষানোভা একাডেমির অফিশিয়াল গোপনীয়তা ও সুরক্ষা নীতিমালা। শিক্ষার্থী ও অভিভাবকদের তথ্যের সর্বোচ্চ গোপনীয়তা এবং নিরাপত্তা নিশ্চিতকরণ।",
-};
 
 export default function PrivacyPolicyPage() {
   return (

@@ -156,6 +156,7 @@ export async function generateViewport(): Promise<Viewport> {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://shikkhanova.com"),
+  applicationName: "শিক্ষানোভা (Shikkha Nova)",
   alternates: {
     canonical: "https://shikkhanova.com",
     languages: {
@@ -479,6 +480,77 @@ const organizationJsonLd = {
           price: "299",
           priceCurrency: "BDT",
           url: "https://shikkhanova.com/teacher/subscription",
+        },
+      ],
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://shikkhanova.com/#sitelinks",
+      name: "শিক্ষানোভা প্রধান সেবাসমূহ ও পোর্টাল (Sitelinks)",
+      itemListElement: [
+        {
+          "@type": "SiteNavigationElement",
+          position: 1,
+          name: "টিচার পোর্টাল ও ১-ক্লিক প্রশ্ন তৈরি (Teacher Portal)",
+          description:
+            "১ ক্লিকে NCTB প্রশ্নপত্র তৈরি, স্মার্ট OMR মেকার ও ক্যামেরা স্ক্যানার — ৩ মাস ফ্রি ট্রায়াল",
+          url: "https://shikkhanova.com/teacher",
+        },
+        {
+          "@type": "SiteNavigationElement",
+          position: 2,
+          name: "টিচার ফ্রি রেজিস্ট্রেশন (Teacher Register)",
+          description:
+            "স্কুল, কলেজ বা কোচিংয়ের জন্য ফ্রি টিচার অ্যাকাউন্ট তৈরি ও ৯০ দিন ফ্রি ট্রায়াল",
+          url: "https://shikkhanova.com/teacher/register",
+        },
+        {
+          "@type": "SiteNavigationElement",
+          position: 3,
+          name: "OMR শিট মেকার ও ক্যামেরা স্ক্যানার (OMR Evaluator)",
+          description:
+            "A4 OMR শিট তৈরি করুন এবং মোবাইল ক্যামেরায় স্বয়ংক্রিয় খাতা চেক ও মেধাতালিকা পান",
+          url: "https://shikkhanova.com/teacher/omr",
+        },
+        {
+          "@type": "SiteNavigationElement",
+          position: 4,
+          name: "অনলাইন কুইজ ও মডেল টেস্ট (Online Quiz)",
+          description:
+            "৪র্থ থেকে ১২শ শ্রেণি এবং SSC/HSC বিষয়ভিত্তিক ফ্রি ও প্রিমিয়াম MCQ পরীক্ষা",
+          url: "https://shikkhanova.com/quiz",
+        },
+        {
+          "@type": "SiteNavigationElement",
+          position: 5,
+          name: "কোর্স ও অনলাইন ব্যাচ (Courses)",
+          description:
+            "SSC, HSC, অ্যাডমিশন ও স্কিলস/আইটি কোর্সে সহজেই অনলাইন ভর্তি হোন",
+          url: "https://shikkhanova.com/courses",
+        },
+        {
+          "@type": "SiteNavigationElement",
+          position: 6,
+          name: "পরীক্ষার ফলাফল ও মার্কশিট (Results)",
+          description:
+            "শ্রেণি ও রোল নম্বর দিয়ে কোচিং পরীক্ষার ফলাফল, জিপিএ ও মেধাতালিকা অনুসন্ধান",
+          url: "https://shikkhanova.com/results",
+        },
+        {
+          "@type": "SiteNavigationElement",
+          position: 7,
+          name: "পিডিএফ হ্যান্ডনোট ও শিট (PDF Handnotes)",
+          description:
+            "অধ্যায়ভিত্তিক রঙিন লেকচার শিট, নোট ও ফাইনাল সাজেশন ডাউনলোড",
+          url: "https://shikkhanova.com/pdfs",
+        },
+        {
+          "@type": "SiteNavigationElement",
+          position: 8,
+          name: "যোগাযোগ করুন (Contact Shikkha Nova)",
+          description:
+            "ঠিকানা: জুম্মাপাড়া, নীলফামারী সদর — হেল্পলাইন ০১৭১২৫৯২৫১৯, হোয়াটসঅ্যাপ ও সরাসরি বার্তা",
+          url: "https://shikkhanova.com/contact-us",
         },
       ],
     },

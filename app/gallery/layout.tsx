@@ -1,28 +1,35 @@
-import type { Metadata } from "next";
+import RouteJsonLd from "@/components/common/RouteJsonLd";
+import { buildRouteMetadata } from "@/lib/seoConfig";
 
-export const metadata: Metadata = {
-  title: "ফটো গ্যালারি ও ক্যাম্পাস ইভেন্টস — Shikkha Nova",
-  description:
-    "শিক্ষানোভা একাডেমি ক্যাম্পাস গ্যালারি। আধুনিক ক্লাসরুম, বার্ষিক ক্রীড়া ও সাংস্কৃতিক অনুষ্ঠান, মেধা পুরস্কার বিতরণী এবং কৃতি শিক্ষার্থীদের স্মরণীয় মুহূর্তসমূহের ফটো সংগ্রহ।",
+const TITLE = "ফটো গ্যালারি ও ক্যাম্পাস ইভেন্টস (Shikkha Nova Photo Gallery)";
+const DESCRIPTION =
+  "শিক্ষানোভা একাডেমি ক্যাম্পাস গ্যালারি। আধুনিক ক্লাসরুম, বার্ষিক ক্রীড়া ও সাংস্কৃতিক অনুষ্ঠান, মেধা পুরস্কার বিতরণী এবং কৃতি শিক্ষার্থীদের স্মরণীয় মুহূর্তসমূহের ফটো সংগ্রহ।";
+
+export const metadata = buildRouteMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: "/gallery",
   keywords: [
+    "shikkhanova gallery",
     "ফটো গ্যালারি",
-    "photo gallery",
-    "shikkha nova campus",
+    "photo gallery shikkha nova",
     "ক্যাম্পাস ছবি",
     "শিক্ষানোভা গ্যালারি",
   ],
-  alternates: {
-    canonical: "https://shikkhanova.com/gallery",
-  },
-  openGraph: {
-    title: "ফটো গ্যালারি — শিক্ষানোভা একাডেমি",
-    description: "ক্লাসরুম ও একাডেমিক ইভেন্টসের স্মরণীয় মুহূর্তসমূহের ফটো অ্যালবাম।",
-    url: "https://shikkhanova.com/gallery",
-    siteName: "শিক্ষানোভা (Shikkha Nova)",
-    images: [{ url: "/logo.svg", width: 1200, height: 630, alt: "ফটো গ্যালারি" }],
-  },
-};
+  ogAlt: "শিক্ষানোভা ক্যাম্পাস ফটো গ্যালারি",
+});
 
 export default function GalleryLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return (
+    <>
+      <RouteJsonLd
+        title={TITLE}
+        description={DESCRIPTION}
+        path="/gallery"
+        breadcrumbName="ফটো গ্যালারি (Gallery)"
+        pageType="CollectionPage"
+      />
+      {children}
+    </>
+  );
 }

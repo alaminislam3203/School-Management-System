@@ -1,9 +1,13 @@
+import RouteJsonLd from "@/components/common/RouteJsonLd";
 import { buildRouteMetadata } from "@/lib/seoConfig";
 
+const TITLE = "টিচার পোর্টাল সাবস্ক্রিপশন প্ল্যান — ৩ মাস ফ্রি ট্রায়াল, মাসিক ৳৪৯ ও বার্ষিক ৳২৯৯";
+const DESCRIPTION =
+  "শিক্ষক ও প্রতিষ্ঠানের জন্য সাশ্রয়ী সাবস্ক্রিপশন প্যাকেজ। প্রথম ৯০ দিন ফ্রি ট্রায়াল (৳০), এরপর মাসিক ৳৪৯ অথবা বাৎসরিক ৳২৯৯-এ আনলিমিটেড প্রশ্ন তৈরি, OMR ও স্মার্টবোর্ড।";
+
 export const metadata = buildRouteMetadata({
-  title: "টিচার পোর্টাল সাবস্ক্রিপশন প্ল্যান — ৩ মাস ফ্রি ট্রায়াল, মাসিক ৳৪৯ ও বার্ষিক ৳২৯৯",
-  description:
-    "শিক্ষক ও প্রতিষ্ঠানের জন্য সাশ্রয়ী সাবস্ক্রিপশন প্যাকেজ। প্রথম ৯০ দিন ফ্রি ট্রায়াল (৳০), এরপর মাসিক ৳৪৯ অথবা বাৎসরিক ৳২৯৯-এ আনলিমিটেড প্রশ্ন তৈরি, OMR ও স্মার্টবোর্ড।",
+  title: TITLE,
+  description: DESCRIPTION,
   path: "/teacher/subscription",
   keywords: [
     "টিচার পোর্টাল প্রাইসিং",
@@ -19,5 +23,16 @@ export default function TeacherSubscriptionLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <>
+      <RouteJsonLd
+        title={TITLE}
+        description={DESCRIPTION}
+        path="/teacher/subscription"
+        breadcrumbName="সাবস্ক্রিপশন ও প্রাইসিং (Pricing)"
+        pageType="WebPage"
+      />
+      {children}
+    </>
+  );
 }

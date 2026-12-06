@@ -20,12 +20,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/notices', changeFrequency: 'weekly', priority: 0.85 },
     { path: '/videos', changeFrequency: 'weekly', priority: 0.80 },
     { path: '/gallery', changeFrequency: 'weekly', priority: 0.75 },
-    { path: '/contact-us', changeFrequency: 'monthly', priority: 0.82 },
+    { path: '/contact-us', changeFrequency: 'monthly', priority: 0.88 },
     { path: '/pay-fee', changeFrequency: 'monthly', priority: 0.80 },
+    { path: '/join-institute', changeFrequency: 'monthly', priority: 0.72 },
     { path: '/privacy-policy', changeFrequency: 'yearly', priority: 0.50 },
     { path: '/terms-and-conditions', changeFrequency: 'yearly', priority: 0.50 },
-    { path: '/login', changeFrequency: 'monthly', priority: 0.45 },
-    { path: '/register', changeFrequency: 'monthly', priority: 0.45 },
+    { path: '/login', changeFrequency: 'monthly', priority: 0.60 },
+    { path: '/register', changeFrequency: 'monthly', priority: 0.65 },
 
     // Smart Teacher Portal & Institution SaaS Tools (High SEO Priority)
     { path: '/teacher', changeFrequency: 'daily', priority: 0.96 },

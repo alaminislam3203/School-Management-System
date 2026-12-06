@@ -1,29 +1,36 @@
-import type { Metadata } from "next";
+import RouteJsonLd from "@/components/common/RouteJsonLd";
+import { buildRouteMetadata } from "@/lib/seoConfig";
 
-export const metadata: Metadata = {
-  title: "ইউটিউব ভিডিও ক্লাস ও অনলাইন লেকচার — Shikkha Nova",
-  description:
-    "শিক্ষানোভা অনলাইন ভিডিও ক্লাস পোর্টাল। ৪র্থ থেকে দ্বাদশ শ্রেণির গণিত, বিজ্ঞান, ইংরেজি, পদার্থ, রসায়ন ও জীববিজ্ঞানের জটিল টপিকের সহজ অনলাইন ভিডিও লেকচার দেখে ঘরে বসেই প্রস্তুতি নিন।",
+const TITLE = "ভিডিও ক্লাস ও অনলাইন লেকচার (Shikkha Nova Video Classes)";
+const DESCRIPTION =
+  "শিক্ষানোভা অনলাইন ভিডিও ক্লাস পোর্টাল। ৪র্থ থেকে দ্বাদশ শ্রেণির গণিত, বিজ্ঞান, ইংরেজি, পদার্থ, রসায়ন ও জীববিজ্ঞানের জটিল টপিকের সহজ অনলাইন ভিডিও লেকচার দেখুন।";
+
+export const metadata = buildRouteMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: "/videos",
   keywords: [
-    "ভিডিও ক্লাস",
-    "video lessons",
+    "shikkhanova videos",
     "shikkha nova youtube",
-    "অনলাইন ক্লাস",
+    "ভিডিও ক্লাস",
+    "video lessons bangla",
     "class 9 10 math video",
     "hsc physics lecture bangla",
   ],
-  alternates: {
-    canonical: "https://shikkhanova.com/videos",
-  },
-  openGraph: {
-    title: "ভিডিও ক্লাস ও অনলাইন লেকচার — শিক্ষানোভা",
-    description: "৪র্থ থেকে দ্বাদশ শ্রেণির বিষয়ভিত্তিক অনলাইন ভিডিও ক্লাস ও ইউটিউব লেকচার।",
-    url: "https://shikkhanova.com/videos",
-    siteName: "শিক্ষানোভা (Shikkha Nova)",
-    images: [{ url: "/logo.svg", width: 1200, height: 630, alt: "ভিডিও ক্লাস" }],
-  },
-};
+  ogAlt: "শিক্ষানোভা ভিডিও ক্লাস ও লেকচার",
+});
 
 export default function VideosLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return (
+    <>
+      <RouteJsonLd
+        title={TITLE}
+        description={DESCRIPTION}
+        path="/videos"
+        breadcrumbName="ভিডিও ক্লাস (Video Classes)"
+        pageType="CollectionPage"
+      />
+      {children}
+    </>
+  );
 }

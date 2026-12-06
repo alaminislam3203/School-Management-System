@@ -126,7 +126,7 @@ export default function AIChatbot() {
 
     let savedSession = localStorage.getItem(SESSION_KEY);
     const savedCreatedAt = Number(
-      localStorage.getItem(SESSION_CREATED_KEY) || "0"
+      localStorage.getItem(SESSION_CREATED_KEY) || "0",
     );
     const isSessionExpired =
       !savedSession ||
@@ -624,7 +624,7 @@ export default function AIChatbot() {
                     ? needsHuman
                       ? "টিমের জন্য অপেক্ষমান..."
                       : "সরাসরি সাপোর্ট চালু আছে"
-                    : "তাৎক্ষণিক বাংলা ও ইংরেজি উত্তর"}
+                    : "যেকোনো প্রশ্ন করতে পারেন"}
                 </p>
               </div>
             </div>

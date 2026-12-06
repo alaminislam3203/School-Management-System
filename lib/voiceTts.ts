@@ -9,12 +9,34 @@ const runtimeImport = new Function("pkg", "return import(pkg)") as (
   pkg: string
 ) => Promise<any>;
 
+function normalizeTtsText(text: string, maxLen = 620): string {
+  const cleaned = String(text || "")
+    .replace(/\*\*|__/g, "")
+    .replace(/[*`#]/g, "")
+    .replace(/https?:\/\/\S+/g, "")
+    .replace(/[—–]/g, ", ")
+    // Keep Bengali block (incl. ZWJ/ZWNJ), ASCII printable, and dari punctuation; strip emojis/symbols
+    .replace(/[^\u0980-\u09FF\u0020-\u007E\u0964\u0965\u200C\u200D]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (cleaned.length <= maxLen) return cleaned;
+  const cut = cleaned.slice(0, maxLen);
+  const lastStop = Math.max(
+    cut.lastIndexOf("।"),
+    cut.lastIndexOf("."),
+    cut.lastIndexOf("?"),
+    cut.lastIndexOf("!"),
+    cut.lastIndexOf(" ")
+  );
+  return (lastStop > maxLen * 0.55 ? cut.slice(0, lastStop + 1) : cut).trim();
+}
+
 export async function synthesizeEdgeTts(
   text: string,
   lang: "bn" | "en",
   gender: VoiceGender = "female"
 ): Promise<{ audioBase64: string; mimeType: string; model: string } | null> {
-  const cleanText = String(text || "").trim().slice(0, 750);
+  const cleanText = normalizeTtsText(text, 620);
   if (!cleanText || Date.now() < edgeTtsBlockedUntil) return null;
 
   const voiceName =
@@ -26,68 +48,78 @@ export async function synthesizeEdgeTts(
         ? "bn-BD-PradeepNeural"
         : "bn-BD-NabanitaNeural";
 
-  try {
-    const mod = await runtimeImport("msedge-tts");
-    const MsEdgeTTS = mod.MsEdgeTTS || mod.default?.MsEdgeTTS || mod.default;
-    const OUTPUT_FORMAT = mod.OUTPUT_FORMAT || mod.default?.OUTPUT_FORMAT;
-    if (!MsEdgeTTS || !OUTPUT_FORMAT) return null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    let tts: any = null;
+    try {
+      const mod = await runtimeImport("msedge-tts");
+      const MsEdgeTTS = mod.MsEdgeTTS || mod.default?.MsEdgeTTS || mod.default;
+      const OUTPUT_FORMAT = mod.OUTPUT_FORMAT || mod.default?.OUTPUT_FORMAT;
+      if (!MsEdgeTTS || !OUTPUT_FORMAT) return null;
 
-    const tts = new MsEdgeTTS();
-    const mp3Format =
-      OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3 ||
-      OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3 ||
-      "audio-24khz-96kbitrate-mono-mp3";
+      tts = new MsEdgeTTS();
+      const mp3Format =
+        OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3 ||
+        OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3 ||
+        "audio-24khz-96kbitrate-mono-mp3";
 
-    await Promise.race([
-      tts.setMetadata(voiceName, mp3Format),
-      new Promise((_, reject) =>
-        setTimeout(() => reject(new Error("edge-tts metadata timeout")), 3500)
-      ),
-    ]);
+      await Promise.race([
+        tts.setMetadata(voiceName, mp3Format),
+        new Promise((_, reject) =>
+          setTimeout(() => reject(new Error("edge-tts metadata timeout")), 3800)
+        ),
+      ]);
 
-    const { audioStream } = tts.toStream(cleanText);
-    const chunks: Buffer[] = [];
+      const { audioStream } = tts.toStream(cleanText);
+      const chunks: Buffer[] = [];
 
-    const audioBuffer = await new Promise<Buffer>((resolve, reject) => {
-      const timer = setTimeout(() => {
-        try {
-          tts.close?.();
-        } catch {}
-        reject(new Error("edge-tts stream timeout"));
-      }, 5500);
+      const audioBuffer = await new Promise<Buffer>((resolve, reject) => {
+        const timer = setTimeout(() => {
+          try {
+            tts?.close?.();
+          } catch {}
+          reject(new Error("edge-tts stream timeout"));
+        }, 6200);
 
-      audioStream.on("data", (chunk: Buffer | Uint8Array) => {
-        chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+        audioStream.on("data", (chunk: Buffer | Uint8Array) => {
+          chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+        });
+        audioStream.on("end", () => {
+          clearTimeout(timer);
+          resolve(Buffer.concat(chunks));
+        });
+        audioStream.on("close", () => {
+          clearTimeout(timer);
+          resolve(Buffer.concat(chunks));
+        });
+        audioStream.on("error", (err: Error) => {
+          clearTimeout(timer);
+          reject(err);
+        });
       });
-      audioStream.on("end", () => {
-        clearTimeout(timer);
-        resolve(Buffer.concat(chunks));
-      });
-      audioStream.on("close", () => {
-        clearTimeout(timer);
-        resolve(Buffer.concat(chunks));
-      });
-      audioStream.on("error", (err: Error) => {
-        clearTimeout(timer);
-        reject(err);
-      });
-    });
 
-    if (!audioBuffer || audioBuffer.length < 200) return null;
-
-    return {
-      audioBase64: audioBuffer.toString("base64"),
-      mimeType: "audio/mpeg",
-      model: voiceName,
-    };
-  } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err || "");
-    if (/403|429|Cannot find module/i.test(msg)) {
-      edgeTtsBlockedUntil = Date.now() + 2 * 60_000;
+      if (audioBuffer && audioBuffer.length >= 200) {
+        return {
+          audioBase64: audioBuffer.toString("base64"),
+          mimeType: "audio/mpeg",
+          model: voiceName,
+        };
+      }
+    } catch (err) {
+      try {
+        tts?.close?.();
+      } catch {}
+      const msg = err instanceof Error ? err.message : String(err || "");
+      if (/403|429|Cannot find module/i.test(msg)) {
+        edgeTtsBlockedUntil = Date.now() + 2 * 60_000;
+        console.warn(`[NovaVoice] Edge TTS (${voiceName}) blocked:`, msg.slice(0, 140));
+        return null;
+      }
+      if (attempt === 1) {
+        console.warn(`[NovaVoice] Edge TTS (${voiceName}) fallback:`, msg.slice(0, 140));
+      }
     }
-    console.warn(`[NovaVoice] Edge TTS (${voiceName}) fallback:`, msg.slice(0, 140));
-    return null;
   }
+  return null;
 }
 
 export async function resolveGeminiTtsModels(apiKey: string): Promise<string[]> {

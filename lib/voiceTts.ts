@@ -1,3 +1,6 @@
+import crypto from "crypto";
+import tls from "tls";
+
 const ttsModelCache = new Map<string, { models: string[]; ts: number }>();
 const ttsAudioCache = new Map<
   string,
@@ -6,9 +9,15 @@ const ttsAudioCache = new Map<
 
 let lastWorkingTtsModel: { model: string; keyTail: string; ts: number } | null =
   null;
-let edgeModuleMissingUntil = 0;
 
 export type VoiceGender = "female" | "male";
+
+const EDGE_TRUSTED_CLIENT_TOKEN = "6A5AA1D4EAFF4E9FB37E23D68491D6F4";
+const EDGE_CHROMIUM_FULL_VERSION = "131.0.2903.112";
+const EDGE_SEC_MS_GEC_VERSION = `1-${EDGE_CHROMIUM_FULL_VERSION}`;
+const EDGE_WS_HOST = "speech.platform.bing.com";
+const EDGE_WS_PATH = "/consumer/speech/synthesize/readaloud/edge/v1";
+const WIN_EPOCH_OFFSET_SEC = 11644473600;
 
 const EN_TO_BN_DIGITS: Record<string, string> = {
   "0": "০",
@@ -32,6 +41,53 @@ function spacePhoneDigits(rawDigits: string, useBn: boolean): string {
   if (d.length !== 11) return rawDigits;
   const formatted = `${d.slice(0, 3)}, ${d.slice(3, 6)}, ${d.slice(6, 9)}, ${d.slice(9)}`;
   return useBn ? toBnDigits(formatted) : formatted.replace(/,/g, " ");
+}
+
+/**
+ * Generates Microsoft Edge Read-Aloud rolling Sec-MS-GEC SHA-256 token
+ * using exact 64-bit BigInt 100-ns Windows filetime ticks.
+ */
+function generateSecMsGec(): string {
+  let secs = Math.floor(Date.now() / 1000) + WIN_EPOCH_OFFSET_SEC;
+  secs -= secs % 300;
+  const ticks = (BigInt(secs) * BigInt(10_000_000)).toString();
+  return crypto
+    .createHash("sha256")
+    .update(`${ticks}${EDGE_TRUSTED_CLIENT_TOKEN}`, "ascii")
+    .digest("hex")
+    .toUpperCase();
+}
+
+function encodeWsTextFrame(text: string): Buffer {
+  const payload = Buffer.from(text, "utf8");
+  const len = payload.length;
+  const mask = crypto.randomBytes(4);
+  let header: Buffer;
+
+  if (len < 126) {
+    header = Buffer.alloc(6);
+    header[0] = 0x81; // FIN=1, opcode=1 (text)
+    header[1] = 0x80 | len;
+    mask.copy(header, 2);
+  } else if (len < 65536) {
+    header = Buffer.alloc(8);
+    header[0] = 0x81;
+    header[1] = 0x80 | 126;
+    header.writeUInt16BE(len, 2);
+    mask.copy(header, 4);
+  } else {
+    header = Buffer.alloc(14);
+    header[0] = 0x81;
+    header[1] = 0x80 | 127;
+    header.writeBigUInt64BE(BigInt(len), 2);
+    mask.copy(header, 10);
+  }
+
+  const masked = Buffer.alloc(len);
+  for (let i = 0; i < len; i++) {
+    masked[i] = payload[i] ^ mask[i & 3];
+  }
+  return Buffer.concat([header, masked]);
 }
 
 /**
@@ -81,7 +137,6 @@ export function formatForHumanSpeech(
   });
 
   if (hasBn) {
-    // Currency & common ranges in natural spoken Bengali
     s = s
       .replace(/৳\s*([\d০-৯,]+(?:\.[\d০-৯]+)?)/g, "$1 টাকা")
       .replace(/\b(?:BDT|Tk\.?|TK)\s*([\d০-৯,]+)/gi, "$1 টাকা")
@@ -91,7 +146,6 @@ export function formatForHumanSpeech(
       .replace(/৯ম\s*[-–—/]\s*১০ম/g, "নবম ও দশম")
       .replace(/১১শ\s*[-–—/]\s*১২শ/g, "একাদশ ও দ্বাদশ")
       .replace(/\b24\/7\b/g, "চব্বিশ ঘণ্টা")
-      // Phonetic Bengali acronyms so TTS never stumbles or spells oddly
       .replace(/\bGPA[\s-]*5\b/gi, "জি পি এ ফাইভ")
       .replace(/\bSSC\b/g, "এস এস সি")
       .replace(/\bHSC\b/g, "এইচ এস সি")
@@ -115,7 +169,6 @@ export function formatForHumanSpeech(
       .replace(/\b24\/7\b/g, "twenty four seven");
   }
 
-  // Remove stray emojis/non-speech symbols while keeping Bengali + ASCII + punctuation
   s = s
     .replace(/[^\u0980-\u09FF\u0020-\u007E\u0964\u0965\u200C\u200D]/g, " ")
     .replace(/([।.?!])\s*\1+/g, "$1 ")
@@ -145,29 +198,213 @@ function escapeXml(str: string): string {
     .replace(/'/g, "&apos;");
 }
 
-/**
- * Builds SSML with realistic human breathing & thinking pauses between clauses and sentences.
- */
 function buildHumanConversationalSSML(
   cleanText: string,
   voiceName: string
 ): string {
   let escaped = escapeXml(cleanText);
 
-  // Ellipses ("..." -> natural thinking pause)
   escaped = escaped.replace(/\.{2,}/g, ' <break time="280ms"/> ');
 
-  // Sentence endings: dari, period (followed by space, so decimals like 5.0 stay intact), question, exclamation
   escaped = escaped
     .replace(/([।?!])\s+/g, '$1 <break time="340ms"/> ')
     .replace(/\.(\s+)/g, '. <break time="330ms"/> ');
 
-  // Clause pauses: comma (followed by space, so thousand-grouped numbers like 1,200 stay intact), semicolon, colon
   escaped = escaped
     .replace(/,(\s+)/g, ', <break time="180ms"/> ')
     .replace(/([;:])(\s+)/g, '$1 <break time="210ms"/> ');
 
-  return `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="bn-BD"><voice name="${voiceName}"><prosody rate="-2%" pitch="+0Hz">${escaped}</prosody></voice></speak>`;
+  return `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='bn-BD'><voice name='${voiceName}'><prosody rate='-2%' pitch='+0Hz'>${escaped}</prosody></voice></speak>`;
+}
+
+/**
+ * Zero-dependency Native Node.js TLS + WebSocket client for Microsoft Edge Neural TTS.
+ * Works out-of-the-box locally and on Vercel Serverless without any external npm package!
+ */
+function streamEdgeTtsOverTls(ssml: string): Promise<Buffer> {
+  return new Promise((resolve, reject) => {
+    const connId = crypto.randomBytes(16).toString("hex");
+    const reqId = crypto.randomBytes(16).toString("hex");
+    const wsKey = crypto.randomBytes(16).toString("base64");
+    const muid = crypto.randomBytes(16).toString("hex").toUpperCase();
+    const secMsGec = generateSecMsGec();
+
+    const query =
+      `TrustedClientToken=${EDGE_TRUSTED_CLIENT_TOKEN}` +
+      `&Sec-MS-GEC=${secMsGec}` +
+      `&Sec-MS-GEC-Version=${EDGE_SEC_MS_GEC_VERSION}` +
+      `&ConnectionId=${connId}`;
+
+    let settled = false;
+    let upgraded = false;
+    let rxBuf = Buffer.alloc(0);
+    let msgOpcode = 0;
+    let msgParts: Buffer[] = [];
+    const audioChunks: Buffer[] = [];
+
+    const socket = tls.connect({
+      host: EDGE_WS_HOST,
+      port: 443,
+      servername: EDGE_WS_HOST,
+    });
+
+    const finish = (err?: Error) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      try {
+        socket.destroy();
+      } catch {}
+      if (err && audioChunks.length === 0) {
+        reject(err);
+      } else {
+        resolve(Buffer.concat(audioChunks));
+      }
+    };
+
+    const timer = setTimeout(() => {
+      finish(new Error("edge-tts socket timeout"));
+    }, 5800);
+
+    socket.on("secureConnect", () => {
+      const handshake =
+        `GET ${EDGE_WS_PATH}?${query} HTTP/1.1\r\n` +
+        `Host: ${EDGE_WS_HOST}\r\n` +
+        `Origin: chrome-extension://jdiccldimpdaibmpdkjnbmckianbfold\r\n` +
+        `User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${EDGE_CHROMIUM_FULL_VERSION} Safari/537.36 Edg/${EDGE_CHROMIUM_FULL_VERSION}\r\n` +
+        `Cookie: muid=${muid};\r\n` +
+        `Pragma: no-cache\r\n` +
+        `Cache-Control: no-cache\r\n` +
+        `Upgrade: websocket\r\n` +
+        `Connection: Upgrade\r\n` +
+        `Sec-WebSocket-Key: ${wsKey}\r\n` +
+        `Sec-WebSocket-Version: 13\r\n\r\n`;
+
+      socket.write(handshake);
+    });
+
+    socket.on("data", (chunk: Buffer) => {
+      if (settled) return;
+      rxBuf = rxBuf.length === 0 ? chunk : Buffer.concat([rxBuf, chunk]);
+
+      if (!upgraded) {
+        const hdrEnd = rxBuf.indexOf("\r\n\r\n");
+        if (hdrEnd === -1) return;
+        const statusHeader = rxBuf.subarray(0, hdrEnd).toString("utf8");
+        const firstLine = statusHeader.split("\r\n")[0] || "";
+        if (!firstLine.includes("101")) {
+          finish(new Error(`Edge WS upgrade failed: ${firstLine}`));
+          return;
+        }
+        upgraded = true;
+        rxBuf = rxBuf.subarray(hdrEnd + 4);
+
+        const ts = new Date().toUTCString();
+        const configPayload =
+          `X-Timestamp:${ts}\r\n` +
+          `Content-Type:application/json; charset=utf-8\r\n` +
+          `Path:speech.config\r\n\r\n` +
+          `{"context":{"synthesis":{"audio":{"metadataoptions":{"sentenceBoundaryEnabled":"false","wordBoundaryEnabled":"false"},"outputFormat":"audio-24khz-96kbitrate-mono-mp3"}}}}`;
+
+        const ssmlPayload =
+          `X-RequestId:${reqId}\r\n` +
+          `Content-Type:application/ssml+xml\r\n` +
+          `X-Timestamp:${ts}Z\r\n` +
+          `Path:ssml\r\n\r\n` +
+          ssml;
+
+        socket.write(
+          Buffer.concat([
+            encodeWsTextFrame(configPayload),
+            encodeWsTextFrame(ssmlPayload),
+          ])
+        );
+      }
+
+      // Parse incoming RFC 6455 WebSocket frames
+      while (rxBuf.length >= 2 && !settled) {
+        const b0 = rxBuf[0];
+        const b1 = rxBuf[1];
+        const fin = (b0 & 0x80) !== 0;
+        const opcode = b0 & 0x0f;
+        const isMasked = (b1 & 0x80) !== 0;
+        let payloadLen = b1 & 0x7f;
+        let offset = 2;
+
+        if (payloadLen === 126) {
+          if (rxBuf.length < 4) break;
+          payloadLen = rxBuf.readUInt16BE(2);
+          offset = 4;
+        } else if (payloadLen === 127) {
+          if (rxBuf.length < 10) break;
+          payloadLen = Number(rxBuf.readBigUInt64BE(2));
+          offset = 10;
+        }
+
+        const maskOffset = offset;
+        if (isMasked) offset += 4;
+        if (rxBuf.length < offset + payloadLen) break;
+
+        let frameData = rxBuf.subarray(offset, offset + payloadLen);
+        if (isMasked) {
+          const unmasked = Buffer.alloc(payloadLen);
+          for (let i = 0; i < payloadLen; i++) {
+            unmasked[i] = frameData[i] ^ rxBuf[maskOffset + (i & 3)];
+          }
+          frameData = unmasked;
+        }
+        rxBuf = rxBuf.subarray(offset + payloadLen);
+
+        if (opcode === 0x8) {
+          finish();
+          return;
+        }
+        if (opcode === 0x9) {
+          // Respond to Ping with masked empty Pong
+          try {
+            socket.write(Buffer.from([0x8a, 0x80, 0, 0, 0, 0]));
+          } catch {}
+          continue;
+        }
+        if (opcode === 0x0a) continue;
+
+        if (opcode === 0x1 || opcode === 0x2) {
+          msgOpcode = opcode;
+          msgParts = [frameData];
+        } else if (opcode === 0x0) {
+          msgParts.push(frameData);
+        }
+
+        if (fin && msgParts.length > 0) {
+          const fullMsg =
+            msgParts.length === 1 ? msgParts[0] : Buffer.concat(msgParts);
+          msgParts = [];
+
+          if (msgOpcode === 0x2) {
+            if (fullMsg.length > 2) {
+              const hdrLen = fullMsg.readUInt16BE(0);
+              if (fullMsg.length > 2 + hdrLen) {
+                const hdr = fullMsg.subarray(2, 2 + hdrLen).toString("utf8");
+                if (hdr.includes("Path:audio")) {
+                  audioChunks.push(fullMsg.subarray(2 + hdrLen));
+                }
+              }
+            }
+          } else if (msgOpcode === 0x1) {
+            const txt = fullMsg.toString("utf8");
+            if (txt.includes("Path:turn.end")) {
+              finish();
+              return;
+            }
+          }
+        }
+      }
+    });
+
+    socket.on("error", (err) => finish(err));
+    socket.on("end", () => finish());
+    socket.on("close", () => finish());
+  });
 }
 
 export async function synthesizeEdgeTts(
@@ -175,13 +412,10 @@ export async function synthesizeEdgeTts(
   lang: "bn" | "en",
   gender: VoiceGender = "female"
 ): Promise<{ audioBase64: string; mimeType: string; model: string } | null> {
-  if (Date.now() < edgeModuleMissingUntil) return null;
-
   const cleanText = formatForHumanSpeech(text, lang, 650);
   if (!cleanText) return null;
 
   // Always lock to the exact Bangladeshi Neural persona so the voice NEVER changes mid-call!
-  // Both bn-BD-NabanitaNeural & bn-BD-PradeepNeural speak Bengali AND English smoothly.
   const voiceName =
     gender === "male" ? "bn-BD-PradeepNeural" : "bn-BD-NabanitaNeural";
 
@@ -195,69 +429,11 @@ export async function synthesizeEdgeTts(
     };
   }
 
+  const ssml = buildHumanConversationalSSML(cleanText, voiceName);
+
   for (let attempt = 0; attempt < 2; attempt++) {
-    let tts: any = null;
     try {
-      // Direct import() ensures Next.js / Vercel @vercel/nft bundles msedge-tts in serverless functions
-      // @ts-ignore - handled dynamically if local npm install hasn't run yet
-      const mod = await import("msedge-tts");
-      const MsEdgeTTS = mod.MsEdgeTTS || mod.default?.MsEdgeTTS || mod.default;
-      const OUTPUT_FORMAT =
-        mod.OUTPUT_FORMAT || mod.default?.OUTPUT_FORMAT || {};
-      if (!MsEdgeTTS) return null;
-
-      tts = new MsEdgeTTS();
-      const mp3Format =
-        OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3 ||
-        OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3 ||
-        "audio-24khz-96kbitrate-mono-mp3";
-
-      await Promise.race([
-        tts.setMetadata(voiceName, mp3Format),
-        new Promise((_, reject) =>
-          setTimeout(() => reject(new Error("edge-tts metadata timeout")), 3200)
-        ),
-      ]);
-
-      const ssml = buildHumanConversationalSSML(cleanText, voiceName);
-      const streamObj =
-        typeof tts.rawToStream === "function"
-          ? await Promise.resolve(tts.rawToStream(ssml))
-          : await Promise.resolve(tts.toStream(cleanText, { rate: 0.98 }));
-
-      const audioStream = streamObj?.audioStream;
-      if (!audioStream) throw new Error("No audioStream returned");
-
-      const chunks: Buffer[] = [];
-      const audioBuffer = await new Promise<Buffer>((resolve, reject) => {
-        const timer = setTimeout(() => {
-          try {
-            tts?.close?.();
-          } catch {}
-          reject(new Error("edge-tts stream timeout"));
-        }, 5500);
-
-        audioStream.on("data", (chunk: Buffer | Uint8Array) => {
-          chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
-        });
-        audioStream.on("end", () => {
-          clearTimeout(timer);
-          resolve(Buffer.concat(chunks));
-        });
-        audioStream.on("close", () => {
-          clearTimeout(timer);
-          resolve(Buffer.concat(chunks));
-        });
-        audioStream.on("error", (err: Error) => {
-          clearTimeout(timer);
-          reject(err);
-        });
-      });
-
-      try {
-        tts?.close?.();
-      } catch {}
-
+      const audioBuffer = await streamEdgeTtsOverTls(ssml);
       if (audioBuffer && audioBuffer.length >= 200) {
         const result = {
           audioBase64: audioBuffer.toString("base64"),
@@ -272,16 +448,8 @@ export async function synthesizeEdgeTts(
         return result;
       }
     } catch (err) {
-      try {
-        tts?.close?.();
-      } catch {}
-      const msg = err instanceof Error ? err.message : String(err || "");
-      if (/Cannot find module|MODULE_NOT_FOUND/i.test(msg)) {
-        edgeModuleMissingUntil = Date.now() + 20_000;
-        console.warn("[NovaVoice] msedge-tts not installed locally yet:", msg.slice(0, 120));
-        return null;
-      }
       if (attempt === 1) {
+        const msg = err instanceof Error ? err.message : String(err || "");
         console.warn(`[NovaVoice] Edge TTS (${voiceName}) fallback:`, msg.slice(0, 140));
       }
     }
@@ -430,7 +598,7 @@ export async function synthesizeGeminiTts(
 }
 
 /**
- * 1) Primary: Free Bangladeshi Neural Voice (bn-BD-NabanitaNeural / bn-BD-PradeepNeural) with human SSML pauses
+ * 1) Primary: Free Bangladeshi Neural Voice (bn-BD-NabanitaNeural / bn-BD-PradeepNeural) via native TLS WebSocket
  * 2) Backup: Gemini Neural TTS
  * 3) Client Backup: Browser speechSynthesis
  */

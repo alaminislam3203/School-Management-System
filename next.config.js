@@ -9,8 +9,8 @@ const nextConfig = {
     ignoreDuringBuilds: true,
   },
   experimental: {
-    // Headless Chrome & Edge Neural TTS WebSocket stay external on server
-    serverComponentsExternalPackages: ['puppeteer-core', '@sparticuz/chromium', 'msedge-tts'],
+    // Headless Chrome stays external on server
+    serverComponentsExternalPackages: ['puppeteer-core', '@sparticuz/chromium'],
     outputFileTracingIncludes: {
       '/api/q/[id]': [
         './node_modules/@sparticuz/chromium/**/*',

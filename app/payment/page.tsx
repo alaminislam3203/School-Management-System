@@ -15,6 +15,7 @@ import {
   PackageUnlockScope,
   UserQuizPurchase,
 } from "@/lib/defaultQuizData";
+import SubjectIconBadge from "@/components/quiz/SubjectIconBadge";
 import {
   FaArrowLeft,
   FaShieldHalved,
@@ -532,24 +533,47 @@ function PaymentContent() {
                         <label className="text-xs font-bold text-slate-700 block mb-1.5">
                           বিষয় নির্বাচন করুন:
                         </label>
-                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-36 overflow-y-auto pr-1">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-52 overflow-y-auto pr-1">
                           {availableSubjects.map((sub) => {
                             const isSel = targetSubject === sub.name;
                             return (
                               <button
-                                key={sub.name}
+                                key={`${sub.name}-${sub.code || ""}`}
                                 type="button"
                                 onClick={() => setTargetSubject(sub.name)}
-                                className={`p-2 rounded-xl text-left text-xs font-bold transition border flex items-center gap-1.5 cursor-pointer ${
+                                className={`p-2 rounded-xl text-left text-xs font-bold transition border flex items-center justify-between gap-2 cursor-pointer ${
                                   isSel
                                     ? "bg-[#0A1E3C] text-white border-[#0A1E3C] shadow-xs"
                                     : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
                                 }`}
                               >
-                                <span className="text-sm shrink-0">
-                                  {sub.icon}
-                                </span>
-                                <span className="truncate">{sub.name}</span>
+                                <div className="flex items-center gap-2.5 min-w-0">
+                                  <SubjectIconBadge
+                                    subjectName={sub.name}
+                                    size="md"
+                                  />
+                                  <div className="min-w-0">
+                                    <span className="truncate block">
+                                      {sub.name}
+                                    </span>
+                                    {sub.code && (
+                                      <span
+                                        className={`text-[10px] font-semibold block ${
+                                          isSel
+                                            ? "text-slate-300"
+                                            : "text-slate-500"
+                                        }`}
+                                      >
+                                        বিষয় কোড: {toBengaliNumber(sub.code)}
+                                      </span>
+                                    )}
+                                  </div>
+                                </div>
+                                {isSel && (
+                                  <span className="w-4 h-4 rounded-md bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                                    <FaCheck className="w-2.5 h-2.5" />
+                                  </span>
+                                )}
                               </button>
                             );
                           })}

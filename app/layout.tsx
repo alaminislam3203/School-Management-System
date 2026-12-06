@@ -1,10 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Hind_Siliguri, Exo_2 } from "next/font/google";
+import {
+  Hind_Siliguri,
+  Exo_2,
+  Noto_Sans_Bengali,
+  Noto_Serif_Bengali,
+  Poppins,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import "./globals.css";
 import AuthProvider from "@/components/AuthProvider";
 import AppLayout from "@/components/common/AppLayout";
+import AppearanceLiveSync from "@/components/common/AppearanceLiveSync";
 import { Toaster } from "react-hot-toast";
 import { migrateExistingQuestionsDir } from "@/lib/quizStorage";
+import {
+  DEFAULT_APPEARANCE,
+  generateAppearanceCss,
+} from "@/lib/appearance";
+import {
+  getSiteAppearance,
+  scanLocalFontFaces,
+} from "@/lib/appearanceServer";
 
 // Automatically run filename migration for quiz files
 try {
@@ -19,6 +35,22 @@ const hindSiliguri = Hind_Siliguri({
   preload: false,
 });
 
+const notoSansBengali = Noto_Sans_Bengali({
+  weight: ["400", "500", "600", "700"],
+  subsets: ["bengali"],
+  variable: "--font-noto-bengali",
+  display: "swap",
+  preload: false,
+});
+
+const notoSerifBengali = Noto_Serif_Bengali({
+  weight: ["400", "600", "700"],
+  subsets: ["bengali"],
+  variable: "--font-noto-serif-bengali",
+  display: "swap",
+  preload: false,
+});
+
 const exo2 = Exo_2({
   weight: ["400", "600", "700"],
   subsets: ["latin"],
@@ -27,11 +59,36 @@ const exo2 = Exo_2({
   preload: false,
 });
 
-export const viewport: Viewport = {
-  themeColor: "#0d6efd",
-  width: "device-width",
-  initialScale: 1,
-};
+const poppins = Poppins({
+  weight: ["400", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-poppins",
+  display: "swap",
+  preload: false,
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  weight: ["400", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  display: "swap",
+  preload: false,
+});
+
+export async function generateViewport(): Promise<Viewport> {
+  let accent = DEFAULT_APPEARANCE.accentColor;
+  try {
+    const appearance = await getSiteAppearance();
+    if (appearance?.accentColor) {
+      accent = appearance.accentColor;
+    }
+  } catch {}
+  return {
+    themeColor: accent,
+    width: "device-width",
+    initialScale: 1,
+  };
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://shikkhanova.com"),
@@ -347,20 +404,39 @@ const organizationJsonLd = {
   ],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  let appearance = DEFAULT_APPEARANCE;
+  try {
+    appearance = await getSiteAppearance();
+  } catch {}
+
+  const localFonts = scanLocalFontFaces();
+  const appearanceCss = generateAppearanceCss(
+    appearance,
+    localFonts.faces,
+    localFonts.families
+  );
+
   return (
     <html
       lang="bn"
-      className={`scroll-smooth ${exo2.variable} ${hindSiliguri.variable}`}
+      className={`scroll-smooth ${exo2.variable} ${hindSiliguri.variable} ${notoSansBengali.variable} ${notoSerifBengali.variable} ${poppins.variable} ${plusJakarta.variable}`}
       suppressHydrationWarning
     >
       <head>
-        <meta name="msapplication-TileColor" content="#0d6efd" />
-        <meta name="msapplication-navbutton-color" content="#0d6efd" />
+        <meta name="msapplication-TileColor" content={appearance.accentColor} />
+        <meta
+          name="msapplication-navbutton-color"
+          content={appearance.accentColor}
+        />
+        <style
+          id="sn-appearance-style"
+          dangerouslySetInnerHTML={{ __html: appearanceCss }}
+        />
         {/* Preload critical mobile & desktop hero banner for immediate LCP */}
         <link
           rel="preload"
@@ -392,6 +468,7 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <AuthProvider>
+          <AppearanceLiveSync />
           <Toaster
             position="top-center"
             containerStyle={{

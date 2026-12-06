@@ -192,7 +192,7 @@ export default function AdminDashboard({
             </div>
             <div className="flex justify-between items-center">
               <span className="text-slate-500">টাকার পরিমাণ:</span>
-              <span className="font-black text-emerald-600 text-sm">
+              <span className="font-black text-yellow-600 text-sm">
                 ৳{pur.amount}
               </span>
             </div>
@@ -478,7 +478,7 @@ export default function AdminDashboard({
             onClick={() => onNavigateTab("coachingFees")}
             className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition cursor-pointer"
           >
-            <TbCash className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-600" />
+            <TbCash className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-yellow-600" />
             <span>কোচিং ফি</span>
           </button>
           <button
@@ -523,7 +523,7 @@ export default function AdminDashboard({
             <span className="text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-wider truncate">
               অনুমোদিত আয়
             </span>
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-50 text-yellow-600 flex items-center justify-center shrink-0">
               <TbCash className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
@@ -562,7 +562,7 @@ export default function AdminDashboard({
           </div>
           <div className="pt-1.5 sm:pt-2 border-t border-slate-100 text-[10px] sm:text-[11px] flex justify-between text-slate-500 font-medium">
             <span>বকেয়া: ৳{toBn(kpis.pendingRevenue)}</span>
-            <span className="text-emerald-600 font-bold hidden xs:inline sm:inline">
+            <span className="text-yellow-600 font-bold hidden xs:inline sm:inline">
               অনুমোদিত: {toBn(kpis.approvedPurchasesCount)}
             </span>
           </div>
@@ -588,7 +588,7 @@ export default function AdminDashboard({
           </div>
           <div className="pt-1.5 sm:pt-2 border-t border-slate-100 text-[10px] sm:text-[11px] flex justify-between font-bold">
             <span className="text-yellow-700 flex items-center gap-1">
-              <FaGraduationCap className="w-3 h-3 text-emerald-600" /> কোচিং:{" "}
+              <FaGraduationCap className="w-3 h-3 text-yellow-600" /> কোচিং:{" "}
               {toBn(coachingCount)}
             </span>
             <span className="text-blue-700 items-center gap-1 hidden xs:flex sm:flex">
@@ -617,7 +617,7 @@ export default function AdminDashboard({
             </h3>
           </div>
           <div className="pt-1.5 sm:pt-2 border-t border-slate-100 text-[10px] sm:text-[11px] flex justify-between text-slate-500 font-medium">
-            <span className="text-emerald-600 font-bold">
+            <span className="text-yellow-600 font-bold">
               উপস্থিত: {toBn(attPresent)}
             </span>
             <span className="hidden xs:inline sm:inline">
@@ -686,7 +686,7 @@ export default function AdminDashboard({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
             <div>
               <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
-                <FaChartSimple className="text-emerald-600" />
+                <FaChartSimple className="text-yellow-600" />
                 <span>সাপ্তাহিক আয় ও ট্রানজাকশন ফ্লো</span>
               </h3>
               <p className="text-xs text-slate-500">
@@ -852,7 +852,7 @@ export default function AdminDashboard({
               <div className="p-2.5 rounded-2xl bg-emerald-50/80 border border-emerald-200/80 space-y-1">
                 <div className="flex items-center justify-between gap-3 text-xs">
                   <span className="font-bold text-emerald-900 flex items-center gap-1.5">
-                    <FaGraduationCap className="w-3.5 h-3.5 text-emerald-600" />
+                    <FaGraduationCap className="w-3.5 h-3.5 text-yellow-600" />
                     কোচিং শিক্ষার্থী
                   </span>
                   <strong className="text-emerald-800 font-black">
@@ -904,7 +904,7 @@ export default function AdminDashboard({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
             <div>
               <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
-                <FaFileInvoiceDollar className="text-emerald-600" />
+                <FaFileInvoiceDollar className="text-yellow-600" />
                 <span>মাসিক কোচিং ফি আদায় বনাম বকেয়া অ্যানালাইসিস</span>
               </h3>
               <p className="text-xs text-slate-500">
@@ -1690,13 +1690,13 @@ export default function AdminDashboard({
             <div className="grid grid-cols-3 gap-2.5 text-center text-xs">
               <div className="p-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-0.5">
                 <p className="text-[10px] text-slate-500 font-bold flex items-center justify-center gap-1">
-                  <FaSignal className="text-emerald-600 w-2.5 h-2.5" /> ডাটাবেজ
+                  <FaSignal className="text-yellow-600 w-2.5 h-2.5" /> ডাটাবেজ
                   স্পিড
                 </p>
                 <p className="font-mono font-black text-slate-900 text-sm">
                   {systemHealth.dbLatency}
                 </p>
-                <p className="text-[9px] text-emerald-600 font-bold">
+                <p className="text-[9px] text-yellow-600 font-bold">
                   সুপার ফাস্ট
                 </p>
               </div>

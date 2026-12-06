@@ -56,6 +56,7 @@ export const ADMIN_TAB_META: Record<AdminTab, RouteMeta> = {
   visitors: { title: "Visitors & IP Track", category: "Security" },
   liveChat: { title: "Live Chat & AI", category: "Support" },
   inquiries: { title: "Contact Inquiries", category: "Support" },
+  appearance: { title: "Theme & Font Studio", category: "Design" },
   settings: { title: "Admin Settings", category: "System" },
 };
 
@@ -173,6 +174,7 @@ export default function AdminTopNav({
           i: "inquiries",
           u: "users",
           t: "teachers",
+          g: "appearance",
           c: "settings",
         };
         if (keyMap[key]) {

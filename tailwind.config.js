@@ -50,9 +50,9 @@ module.exports = {
       },
       fontFamily: {
         sans: [
-          'ClearBanglaOne',
+          'var(--sn-font-bn, ClearBanglaOne)',
           'var(--font-hind-siliguri)',
-          'var(--font-exo2)',
+          'var(--sn-font-en, var(--font-exo2))',
           'system-ui',
           'sans-serif',
         ],

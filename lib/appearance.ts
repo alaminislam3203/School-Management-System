@@ -1,0 +1,330 @@
+export interface SiteAppearanceSettings {
+  themePreset: string;
+  primaryColor: string;
+  secondaryColor: string;
+  accentColor: string;
+  highlightColor: string;
+  backgroundColor: string;
+  sidebarColor: string;
+  banglaFont: string;
+  englishFont: string;
+  useClearBanglaOne: boolean;
+  fontScale: "compact" | "normal" | "large";
+  updatedAt?: string;
+}
+
+export interface LocalFontFaceSpec {
+  id: string;
+  family: string;
+  weight: number;
+  style: "normal" | "italic";
+  url: string;
+  format: "woff2" | "woff" | "truetype" | "opentype";
+  fileName: string;
+}
+
+export interface LocalFontFamilyOption {
+  id: string;
+  label: string;
+  family: string;
+  filesCount: number;
+}
+
+export interface ThemePresetOption {
+  id: string;
+  name: string;
+  subtitle: string;
+  primaryColor: string;
+  secondaryColor: string;
+  accentColor: string;
+  highlightColor: string;
+  backgroundColor: string;
+  sidebarColor: string;
+}
+
+export const DEFAULT_APPEARANCE: SiteAppearanceSettings = {
+  themePreset: "default",
+  primaryColor: "#0A1E3C",
+  secondaryColor: "#0F2C59",
+  accentColor: "#0d6efd",
+  highlightColor: "#C8102E",
+  backgroundColor: "#F4F6F9",
+  sidebarColor: "#051e36",
+  banglaFont: "hind-siliguri",
+  englishFont: "exo2",
+  useClearBanglaOne: true,
+  fontScale: "normal",
+};
+
+export const THEME_PRESETS: ThemePresetOption[] = [
+  {
+    id: "default",
+    name: "শিক্ষানোভা ক্লাসিক (ডিফল্ট)",
+    subtitle: "নেভি ব্লু, ক্রিমসন রেড ও ইলেকট্রিক ব্লু",
+    primaryColor: "#0A1E3C",
+    secondaryColor: "#0F2C59",
+    accentColor: "#0d6efd",
+    highlightColor: "#C8102E",
+    backgroundColor: "#F4F6F9",
+    sidebarColor: "#051e36",
+  },
+  {
+    id: "emerald",
+    name: "এমারেল্ড স্কলার",
+    subtitle: "গাঢ় সবুজ, এমারেল্ড ও স্নিগ্ধ সাদা",
+    primaryColor: "#064E3B",
+    secondaryColor: "#065F46",
+    accentColor: "#059669",
+    highlightColor: "#D97706",
+    backgroundColor: "#F2FBF7",
+    sidebarColor: "#042f2e",
+  },
+  {
+    id: "indigo",
+    name: "রয়্যাল ইনডিগো প্রো",
+    subtitle: "ইনডিগো, ভায়োলেট ও রোজ অ্যাক্সেন্ট",
+    primaryColor: "#1E1B4B",
+    secondaryColor: "#312E81",
+    accentColor: "#4F46E5",
+    highlightColor: "#E11D48",
+    backgroundColor: "#F5F3FF",
+    sidebarColor: "#1e1b4b",
+  },
+  {
+    id: "ocean",
+    name: "ওশান সায়ান",
+    subtitle: "মিডনাইট স্লেট ও স্কাই-ব্লু",
+    primaryColor: "#0F172A",
+    secondaryColor: "#1E293B",
+    accentColor: "#0284C7",
+    highlightColor: "#0EA5E9",
+    backgroundColor: "#F0F9FF",
+    sidebarColor: "#0f172a",
+  },
+  {
+    id: "crimson",
+    name: "ক্রিমসন একাডেমি",
+    subtitle: "রুবী রেড, চেরি ও ওয়ার্ম স্লেট",
+    primaryColor: "#450A0A",
+    secondaryColor: "#7F1D1D",
+    accentColor: "#DC2626",
+    highlightColor: "#B91C1C",
+    backgroundColor: "#FEF6F6",
+    sidebarColor: "#450a0a",
+  },
+  {
+    id: "amber",
+    name: "গোল্ডেন হেরিটেজ",
+    subtitle: "চারকোল ব্ল্যাক ও অ্যাম্বার গোল্ড",
+    primaryColor: "#1C1917",
+    secondaryColor: "#292524",
+    accentColor: "#D97706",
+    highlightColor: "#B45309",
+    backgroundColor: "#FFFDF5",
+    sidebarColor: "#1c1917",
+  },
+];
+
+export const BUILTIN_BANGLA_FONTS = [
+  {
+    id: "hind-siliguri",
+    label: "Hind Siliguri (ডিফল্ট বাংলা ফন্ট)",
+    cssValue: "var(--font-hind-siliguri)",
+    previewSample: "শিক্ষানোভা একাডেমি — আধুনিক ডিজিটাল শিক্ষা",
+  },
+  {
+    id: "li-ador-noirrit",
+    label: "Li Ador Noirrit (লিপিঘর আদর নৈঋত)",
+    cssValue: "'Li Ador Noirrit', var(--font-hind-siliguri)",
+    previewSample: "শিক্ষানোভা একাডেমি — আদর নৈঋত ফন্ট প্রিভিউ",
+  },
+  {
+    id: "noto-sans-bengali",
+    label: "Noto Sans Bengali (গুগল নোটো স্যান্স)",
+    cssValue: "var(--font-noto-bengali)",
+    previewSample: "শিক্ষানোভা একাডেমি — পরিচ্ছন্ন আধুনিক বাংলা",
+  },
+  {
+    id: "noto-serif-bengali",
+    label: "Noto Serif Bengali (ক্লাসিক ছাপা ফন্ট)",
+    cssValue: "var(--font-noto-serif-bengali)",
+    previewSample: "শিক্ষানোভা একাডেমি — বই ও পরীক্ষার আদর্শ ফন্ট",
+  },
+];
+
+export const BUILTIN_ENGLISH_FONTS = [
+  {
+    id: "exo2",
+    label: "Exo 2 (ডিফল্ট ইংরেজি ফন্ট)",
+    cssValue: "var(--font-exo2)",
+  },
+  {
+    id: "poppins",
+    label: "Poppins (মডার্ন জ্যামিতিক)",
+    cssValue: "var(--font-poppins)",
+  },
+  {
+    id: "jakarta",
+    label: "Plus Jakarta Sans (প্রিমিয়াম UI)",
+    cssValue: "var(--font-jakarta)",
+  },
+];
+
+function sanitizeHexColor(value: string | undefined, fallback: string): string {
+  const clean = String(value || "").trim();
+  return /^#[0-9a-fA-F]{3,8}$/.test(clean) ? clean : fallback;
+}
+
+export function sanitizeAppearanceSettings(
+  raw?: Partial<SiteAppearanceSettings> | null
+): SiteAppearanceSettings {
+  return {
+    themePreset: String(raw?.themePreset || DEFAULT_APPEARANCE.themePreset),
+    primaryColor: sanitizeHexColor(
+      raw?.primaryColor,
+      DEFAULT_APPEARANCE.primaryColor
+    ),
+    secondaryColor: sanitizeHexColor(
+      raw?.secondaryColor,
+      DEFAULT_APPEARANCE.secondaryColor
+    ),
+    accentColor: sanitizeHexColor(
+      raw?.accentColor,
+      DEFAULT_APPEARANCE.accentColor
+    ),
+    highlightColor: sanitizeHexColor(
+      raw?.highlightColor,
+      DEFAULT_APPEARANCE.highlightColor
+    ),
+    backgroundColor: sanitizeHexColor(
+      raw?.backgroundColor,
+      DEFAULT_APPEARANCE.backgroundColor
+    ),
+    sidebarColor: sanitizeHexColor(
+      raw?.sidebarColor,
+      DEFAULT_APPEARANCE.sidebarColor
+    ),
+    banglaFont: String(raw?.banglaFont || DEFAULT_APPEARANCE.banglaFont),
+    englishFont: String(raw?.englishFont || DEFAULT_APPEARANCE.englishFont),
+    useClearBanglaOne: raw?.useClearBanglaOne !== false,
+    fontScale:
+      raw?.fontScale === "compact" || raw?.fontScale === "large"
+        ? raw.fontScale
+        : "normal",
+    updatedAt: raw?.updatedAt,
+  };
+}
+
+export function resolveBanglaFontStack(
+  settings: SiteAppearanceSettings,
+  extraLocalFamilies: LocalFontFamilyOption[] = []
+): string {
+  const prefix = settings.useClearBanglaOne ? "'ClearBanglaOne', " : "";
+  const builtin = BUILTIN_BANGLA_FONTS.find(
+    (f) => f.id === settings.banglaFont
+  );
+  if (builtin) {
+    return `${prefix}${builtin.cssValue}, sans-serif`;
+  }
+
+  const localCustom = extraLocalFamilies.find(
+    (f) => f.id === settings.banglaFont || f.family === settings.banglaFont
+  );
+  if (localCustom) {
+    return `${prefix}'${localCustom.family.replace(/'/g, "")}', var(--font-hind-siliguri), sans-serif`;
+  }
+
+  return `${prefix}var(--font-hind-siliguri), sans-serif`;
+}
+
+export function resolveEnglishFontStack(
+  settings: SiteAppearanceSettings
+): string {
+  const builtin = BUILTIN_ENGLISH_FONTS.find(
+    (f) => f.id === settings.englishFont
+  );
+  return builtin ? `${builtin.cssValue}, sans-serif` : "var(--font-exo2), sans-serif";
+}
+
+export function generateAppearanceCss(
+  settings: SiteAppearanceSettings,
+  localFontFaces: LocalFontFaceSpec[] = [],
+  extraLocalFamilies: LocalFontFamilyOption[] = []
+): string {
+  const s = sanitizeAppearanceSettings(settings);
+  const bnStack = resolveBanglaFontStack(s, extraLocalFamilies);
+  const enStack = resolveEnglishFontStack(s);
+  const scaleValue =
+    s.fontScale === "compact" ? "0.94" : s.fontScale === "large" ? "1.06" : "1";
+
+  const fontFaceRules = localFontFaces
+    .map(
+      (face) => `@font-face {
+  font-family: '${face.family.replace(/'/g, "")}';
+  src: url('${face.url}') format('${face.format}');
+  font-weight: ${face.weight};
+  font-style: ${face.style};
+  font-display: swap;
+}`
+    )
+    .join("\n");
+
+  const hasCustomColors =
+    s.themePreset !== "default" ||
+    s.primaryColor.toLowerCase() !== DEFAULT_APPEARANCE.primaryColor.toLowerCase() ||
+    s.secondaryColor.toLowerCase() !== DEFAULT_APPEARANCE.secondaryColor.toLowerCase() ||
+    s.accentColor.toLowerCase() !== DEFAULT_APPEARANCE.accentColor.toLowerCase() ||
+    s.highlightColor.toLowerCase() !== DEFAULT_APPEARANCE.highlightColor.toLowerCase() ||
+    s.backgroundColor.toLowerCase() !== DEFAULT_APPEARANCE.backgroundColor.toLowerCase() ||
+    s.sidebarColor.toLowerCase() !== DEFAULT_APPEARANCE.sidebarColor.toLowerCase();
+
+  const colorOverrides = hasCustomColors
+    ? `
+html, body {
+  background-color: ${s.backgroundColor} !important;
+}
+::selection {
+  background-color: ${s.accentColor} !important;
+  color: #ffffff !important;
+}
+.bg-brand-gradient {
+  background: linear-gradient(135deg, ${s.primaryColor} 0%, ${s.secondaryColor} 55%, ${s.accentColor} 100%) !important;
+}
+.bg-nova-gradient, .bg-slogan-gradient {
+  background: linear-gradient(135deg, ${s.highlightColor} 0%, ${s.primaryColor} 100%) !important;
+}
+[class*="bg-[#0d6efd]"] { background-color: ${s.accentColor} !important; }
+[class*="text-[#0d6efd]"] { color: ${s.accentColor} !important; }
+[class*="border-[#0d6efd]"] { border-color: ${s.accentColor} !important; }
+[class*="hover:bg-[#0d6efd]"]:hover { background-color: ${s.accentColor} !important; }
+[class*="hover:text-[#0d6efd]"]:hover { color: ${s.accentColor} !important; }
+
+[class*="bg-[#0A1E3C]"], [class*="bg-[#0a192f]"] { background-color: ${s.primaryColor} !important; }
+[class*="text-[#0A1E3C]"] { color: ${s.primaryColor} !important; }
+[class*="bg-[#0F2C59]"], [class*="bg-brand-700"] { background-color: ${s.secondaryColor} !important; }
+[class*="text-[#0F2C59]"], [class*="text-brand-700"], [class*="text-brand-800"] { color: ${s.secondaryColor} !important; }
+
+[class*="bg-[#C8102E]"], [class*="bg-nova-600"] { background-color: ${s.highlightColor} !important; }
+[class*="text-[#C8102E]"], [class*="text-nova-600"] { color: ${s.highlightColor} !important; }
+[class*="border-[#C8102E]"] { border-color: ${s.highlightColor} !important; }
+
+[class*="bg-[#051e36]"] { background-color: ${s.sidebarColor} !important; }
+`
+    : "";
+
+  return `${fontFaceRules}
+:root {
+  --sn-primary: ${s.primaryColor};
+  --sn-secondary: ${s.secondaryColor};
+  --sn-accent: ${s.accentColor};
+  --sn-highlight: ${s.highlightColor};
+  --sn-bg: ${s.backgroundColor};
+  --sn-sidebar: ${s.sidebarColor};
+  --sn-font-bn: ${bnStack};
+  --sn-font-en: ${enStack};
+  --sn-font-scale: ${scaleValue};
+}
+${s.fontScale !== "normal" ? `html { font-size: calc(16px * var(--sn-font-scale, 1)); }` : ""}
+${colorOverrides}
+`;
+}

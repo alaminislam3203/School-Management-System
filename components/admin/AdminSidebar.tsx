@@ -29,6 +29,7 @@ import {
   FaUsersGear,
   FaBuildingColumns,
   FaInbox,
+  FaPalette,
 } from "react-icons/fa6";
 import { TbCashBanknote } from "react-icons/tb";
 
@@ -53,6 +54,7 @@ export type AdminTab =
   | "visitors"
   | "liveChat"
   | "inquiries"
+  | "appearance"
   | "settings";
 
 export interface AdminProfileInfo {
@@ -274,6 +276,13 @@ export default function AdminSidebar({
       label: "আমাদের সাফল্য গাঁথা",
       shortLabel: "সাফল্য গাঁথা",
       icon: FaAward,
+    },
+    {
+      id: "appearance",
+      label: "থিম ও ফন্ট স্টুডিও",
+      shortLabel: "থিম ও ফন্ট",
+      icon: FaPalette,
+      badge: "NEW",
     },
     {
       id: "settings",

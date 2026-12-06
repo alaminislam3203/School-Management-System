@@ -41,6 +41,19 @@ interface AdminUserRow {
   createdAt: string;
 }
 
+interface TeacherRequestRow {
+  id: string;
+  userId: string;
+  name: string;
+  email: string;
+  phone?: string | null;
+  institutionName: string;
+  designation?: string | null;
+  status: "PENDING" | "APPROVED" | "REJECTED";
+  note?: string | null;
+  createdAt: string;
+}
+
 interface UserStats {
   total: number;
   admins: number;
@@ -63,6 +76,8 @@ export default function AdminUsersManager() {
     suspendedCount: 0,
   });
   const [loading, setLoading] = useState(true);
+  const [teacherRequests, setTeacherRequests] = useState<TeacherRequestRow[]>([]);
+  const [reviewingReqId, setReviewingReqId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState<
@@ -121,6 +136,19 @@ export default function AdminUsersManager() {
     return () => clearTimeout(t);
   }, [search]);
 
+  const loadTeacherRequests = useCallback(async () => {
+    try {
+      const res = await fetch("/api/admin/teacher-requests", {
+        cache: "no-store",
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      setTeacherRequests(data.requests || []);
+    } catch {
+      // Non-fatal
+    }
+  }, []);
+
   const loadUsers = useCallback(async () => {
     try {
       const res = await fetch(
@@ -142,7 +170,38 @@ export default function AdminUsersManager() {
 
   useEffect(() => {
     loadUsers();
-  }, [loadUsers]);
+    loadTeacherRequests();
+  }, [loadUsers, loadTeacherRequests]);
+
+  const handleReviewTeacherRequest = async (
+    id: string,
+    action: "APPROVE" | "REJECT"
+  ) => {
+    setReviewingReqId(id);
+    try {
+      const res = await fetch("/api/admin/teacher-requests", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, action }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        toast.error(data.error || "আপডেট করা যায়নি");
+        return;
+      }
+      toast.success(
+        data.message ||
+          (action === "APPROVE"
+            ? "শিক্ষক অনুমোদিত হয়েছে এবং রোল Teacher-এ আপডেট হয়েছে!"
+            : "আবেদন বাতিল করা হয়েছে")
+      );
+      await Promise.all([loadTeacherRequests(), loadUsers()]);
+    } catch {
+      toast.error("নেটওয়ার্ক সমস্যা হয়েছে");
+    } finally {
+      setReviewingReqId(null);
+    }
+  };
 
   const handleCopyEmail = (email: string) => {
     navigator.clipboard?.writeText(email);
@@ -407,6 +466,81 @@ export default function AdminUsersManager() {
           </button>
         </div>
       </div>
+
+      {/* Pending Teacher Approval Requests Queue */}
+      {teacherRequests.some((r) => r.status === "PENDING") && (
+        <div className="bg-amber-50/80 border border-amber-200 rounded-2xl p-4 sm:p-5 shadow-xs space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="w-7 h-7 rounded-lg bg-amber-500 text-white flex items-center justify-center text-xs font-black">
+                {teacherRequests.filter((r) => r.status === "PENDING").length}
+              </span>
+              <div>
+                <h3 className="text-sm sm:text-base font-black text-amber-950">
+                  শিক্ষক অনুমোদন আবেদন (Pending Teacher Requests)
+                </h3>
+                <p className="text-[11px] text-amber-800">
+                  অনুমোদন করলে ইউজারের রোল স্বয়ংক্রিয়ভাবে Teacher হয়ে যাবে এবং প্রতিষ্ঠান সক্রিয় হবে।
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {teacherRequests
+              .filter((r) => r.status === "PENDING")
+              .map((reqItem) => (
+                <div
+                  key={reqItem.id}
+                  className="bg-white border border-amber-200/80 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs"
+                >
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <p className="text-xs sm:text-sm font-black text-slate-900 truncate">
+                        {reqItem.name}
+                      </p>
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
+                        PENDING
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-slate-600 truncate">
+                      {reqItem.email} {reqItem.phone ? `• ${reqItem.phone}` : ""}
+                    </p>
+                    <p className="text-[11px] font-bold text-[#0F2C59] truncate">
+                      প্রতিষ্ঠান: {reqItem.institutionName}
+                      {reqItem.designation ? ` (${reqItem.designation})` : ""}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      disabled={reviewingReqId === reqItem.id}
+                      onClick={() =>
+                        handleReviewTeacherRequest(reqItem.id, "APPROVE")
+                      }
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer disabled:opacity-50"
+                    >
+                      <CheckCircle2 size={13} />
+                      <span>অনুমোদন</span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={reviewingReqId === reqItem.id}
+                      onClick={() =>
+                        handleReviewTeacherRequest(reqItem.id, "REJECT")
+                      }
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold transition cursor-pointer disabled:opacity-50"
+                    >
+                      <X size={13} />
+                      <span>বাতিল</span>
+                    </button>
+                  </div>
+                </div>
+              ))}
+          </div>
+        </div>
+      )}
 
       {/* 6 KPI Metric Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">

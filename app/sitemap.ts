@@ -42,6 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/teacher/pdf-tools/booklet', changeFrequency: 'weekly', priority: 0.86 },
     { path: '/teacher/subscription', changeFrequency: 'weekly', priority: 0.90 },
     { path: '/teacher/exams', changeFrequency: 'weekly', priority: 0.82 },
+    { path: '/teacher/routine', changeFrequency: 'weekly', priority: 0.90 },
     { path: '/teacher/my-questions', changeFrequency: 'weekly', priority: 0.75 },
     { path: '/teacher/students', changeFrequency: 'weekly', priority: 0.75 },
     { path: '/teacher/institution', changeFrequency: 'monthly', priority: 0.75 },

@@ -118,7 +118,7 @@ export default function TeacherDashboardPage() {
 
       {/* 1. TOP QUICK ACTION CIRCLES matching Screenshot 4 */}
       <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-2xs">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8 justify-items-center">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5 sm:gap-6 justify-items-center">
           {/* Circle 1: প্রশ্ন তৈরি */}
           <Link
             href="/teacher/new-question"
@@ -425,7 +425,7 @@ export default function TeacherDashboardPage() {
           {/* Circle 5: PDF to Booklet */}
           <Link
             href="/teacher/pdf-tools/booklet"
-            className="flex flex-col items-center group cursor-pointer text-center col-span-2 sm:col-span-1"
+            className="flex flex-col items-center group cursor-pointer text-center"
           >
             <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-slate-50 border-2 border-sky-500/40 group-hover:border-sky-600 shadow-2xs flex items-center justify-center transition-all group-hover:scale-105 group-hover:shadow-md mb-2">
               {/* Custom SVG icon matching Screenshot 4: Open booklet with rotate arrow */}
@@ -454,6 +454,47 @@ export default function TeacherDashboardPage() {
             </div>
             <span className="text-xs sm:text-[13px] font-bold text-slate-800 group-hover:text-sky-700 transition-colors">
               PDF to Booklet
+            </span>
+          </Link>
+
+          {/* Circle 6: রুটিন মেকার */}
+          <Link
+            href="/teacher/routine"
+            className="flex flex-col items-center group cursor-pointer text-center"
+          >
+            <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-emerald-50 border-2 border-emerald-500/40 group-hover:border-emerald-600 shadow-2xs flex items-center justify-center transition-all group-hover:scale-105 group-hover:shadow-md mb-2">
+              <svg viewBox="0 0 48 48" className="w-10 h-10" fill="none">
+                <rect
+                  x="9"
+                  y="11"
+                  width="30"
+                  height="28"
+                  rx="4"
+                  fill="#ffffff"
+                  stroke="#059669"
+                  strokeWidth="1.8"
+                />
+                <path
+                  d="M9 19h30"
+                  stroke="#059669"
+                  strokeWidth="1.8"
+                />
+                <path
+                  d="M17 8v6M31 8v6"
+                  stroke="#059669"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+                <rect x="14" y="23" width="6" height="4" rx="1" fill="#10b981" />
+                <rect x="22" y="23" width="6" height="4" rx="1" fill="#34d399" />
+                <rect x="30" y="23" width="5" height="4" rx="1" fill="#6ee7b7" />
+                <rect x="14" y="30" width="6" height="4" rx="1" fill="#6ee7b7" />
+                <rect x="22" y="30" width="6" height="4" rx="1" fill="#10b981" />
+                <rect x="30" y="30" width="5" height="4" rx="1" fill="#34d399" />
+              </svg>
+            </div>
+            <span className="text-xs sm:text-[13px] font-bold text-slate-800 group-hover:text-emerald-700 transition-colors">
+              রুটিন মেকার
             </span>
           </Link>
         </div>

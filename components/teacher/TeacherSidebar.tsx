@@ -97,6 +97,12 @@ export default function TeacherSidebar({
           icon: FaListUl,
         },
         {
+          name: "রুটিন মেকার",
+          href: "/teacher/routine",
+          icon: FaCalendarDays,
+          badge: "NEW",
+        },
+        {
           name: "অনলাইন পরীক্ষা",
           href: "/teacher/exams",
           icon: FaPenToSquare,
@@ -288,6 +294,11 @@ export default function TeacherSidebar({
                         </div>
                         <span className="line-clamp-1">{item.name}</span>
                       </div>
+                      {item.badge && (
+                        <span className="text-[9px] font-black bg-emerald-500 text-white px-1.5 py-0.5 rounded">
+                          {item.badge}
+                        </span>
+                      )}
                     </Link>
                   );
                 }
@@ -307,6 +318,11 @@ export default function TeacherSidebar({
                       </div>
                       <span className="line-clamp-1">{item.name}</span>
                     </div>
+                    {item.badge && (
+                      <span className="text-[9px] font-black bg-emerald-500/90 text-white px-1.5 py-0.5 rounded">
+                        {item.badge}
+                      </span>
+                    )}
                   </Link>
                 );
               })}

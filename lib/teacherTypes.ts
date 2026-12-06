@@ -80,3 +80,56 @@ export function getRemainingTrialDays(endDateStr?: string): number {
   if (diff <= 0) return 0;
   return Math.ceil(diff / (1000 * 60 * 60 * 24));
 }
+
+export type RoutineType = "EXAM" | "CLASS";
+export type RoutineOrientation = "PORTRAIT" | "LANDSCAPE";
+
+export interface RoutineExamRow {
+  id: string;
+  date: string; // YYYY-MM-DD or custom text
+  dayName: string;
+  timeSlot: string;
+  className: string;
+  subjectName: string;
+  subjectCode?: string;
+  note?: string;
+}
+
+export interface RoutineClassPeriod {
+  id: string;
+  label: string;
+  timeRange: string;
+  isBreak?: boolean;
+}
+
+export interface RoutineClassCell {
+  subject: string;
+  teacher?: string;
+  roomOrClass?: string;
+}
+
+export interface TeacherRoutine {
+  id: string;
+  routineType: RoutineType;
+  title: string;
+  subtitle?: string;
+  classLabel?: string;
+  institutionName: string;
+  institutionAddress: string;
+  institutionLogo?: string;
+  themeColor: string;
+  orientation: RoutineOrientation;
+  watermarkText?: string;
+  showDateColumn?: boolean;
+  showCodeColumn?: boolean;
+  examRows: RoutineExamRow[];
+  classDays: string[];
+  classPeriods: RoutineClassPeriod[];
+  // Key format: `${day}::${periodId}`
+  classGrid: Record<string, RoutineClassCell>;
+  instructions: string[];
+  leftSignatureLabel: string;
+  rightSignatureLabel: string;
+  createdAt: string;
+  updatedAt: string;
+}

@@ -552,6 +552,7 @@ export async function getAiConfig(): Promise<AiChatConfig> {
     geminiApiKey:
       process.env.GEMINI_API_KEY ||
       process.env.GOOGLE_GENERATIVE_AI_API_KEY ||
+      process.env.GOOGLE_API_KEY ||
       "",
     groqApiKey: process.env.GROQ_API_KEY || "",
     openaiApiKey: process.env.OPENAI_API_KEY || "",

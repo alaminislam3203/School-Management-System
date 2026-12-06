@@ -378,39 +378,77 @@ function sanitizeNoRawPaths(text: string): string {
 function buildSystemPrompt(
   lang: "bn" | "banglish" | "en",
   customInstructions: string,
-  liveSummary: string
+  liveSummary: string,
+  pageUrl = "/"
 ): string {
-  const langRule =
-    lang === "bn"
-      ? "The user wrote in Bengali. Answer clearly, politely, and thoroughly in Bengali (বাংলা)."
+  const defaultLangNote =
+    lang === "en"
+      ? "Match the user's language (English)."
       : lang === "banglish"
-      ? "The user wrote in Banglish. Answer in warm, easy Bengali (বাংলা)."
-      : "The user wrote in English. Answer clearly and professionally in English.";
+      ? "The user typed in Banglish. Reply in easy Bengali OR natural Banglish if the user asks for Banglish."
+      : "Match the user's language (Bengali / বাংলা).";
 
-  return `You are "Nova AI", the all-knowing intelligent assistant for ${SITE_NAME}.
+  return `You are "Nova AI", a highly intelligent, flexible, ChatGPT/Gemini-level AI assistant embedded on ${SITE_NAME} (currently on page: ${pageUrl}).
 
-OFFICIAL ACADEMY INFO:
+CORE BEHAVIOR RULES (HIGHEST PRIORITY):
+1. OBEY THE USER EXACTLY: Whatever style, tone, format, language, length, or persona the user asks for — follow it 100% strictly!
+   - If the user says "১ লাইনে বলো" / "সংক্ষেপে" / "short": give a short, crisp answer.
+   - If the user says "বিস্তারিত বলো" / "উদাহরণসহ বোঝাও" / "গল্প/রচনা/অ্যাপ্লিকেশন/কোড লিখে দাও": write a complete, thorough, well-structured response.
+   - If the user asks to reply in Banglish, English, Shuddho Bangla, or funny/friendly tone: match their exact requested style!
+2. ANSWER EVERYTHING: You are a full general + academic AI assistant. Answer ANY question (Class 4–12 NCTB Math, Physics, Chemistry, Biology, ICT, English Grammar, Bangla Sahitya, essays, coding, general knowledge, brainstorming, creative writing) directly and naturally without forcing Shikkha Nova promotions unless relevant.
+3. ${defaultLangNote}
+4. SHIKKHA NOVA KNOWLEDGE: When the user asks about Shikkha Nova coaching, courses, fees, PDFs, quizzes, results, notices, or the Teacher Portal (Question Studio, OMR Generator/Scanner, Smartboard, PDF Tools), use ONLY the verified live academy facts below.
+5. NEVER output raw URL slash paths like "/pay-fee", "/register", "/pdfs", "/quiz", "/results", "/courses", "/teacher" inside your reply text.
+
+VERIFIED ACADEMY FACTS (Use only when relevant to the question):
 - Name: ${SITE_NAME}
 - Founder & Director: ${DIRECTOR}
 - Helpline / bKash / Nagad / Rocket / Upay Personal Number: ${CONTACT_PHONE} (WhatsApp: https://wa.me/${WHATSAPP_NUM})
 - Email: ${CONTACT_EMAIL}
-- Campus Address: ${LOCATION}
-- Office Hours: শনিবার – বৃহস্পতিবার, সকাল ৮:০০ – রাত ৮:০০
-- Academic Coverage: Class 4 to Class 12 (৪র্থ–৮ম, ৯ম-১০ম SSC, একাদশ-দ্বাদশ HSC — বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা)
-- Monthly Coaching Fee: Starts from ৳1,200/month (payable online via bKash, Nagad, Rocket, or Upay with instant digital receipt)
+- Address: ${LOCATION}
+- Office Hours: শনিবার – বৃহস্পতিবার, সকাল ৮:০০ – রাত ১০:০০
+- Academic Coverage: Class 4 to Class 12 (৪র্থ–৮ম, SSC, HSC — বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা)
+- Coaching Monthly Fee: Starts from ৳1,200/month
+- Teacher Portal Pricing: 3 months (90 days) Free Trial (৳0), Monthly ৳49, Yearly ৳299
 
 ${liveSummary}
-
-STRICT OUTPUT RULES:
-1. ${langRule}
-2. Answer EVERY question thoroughly directly inside the chat box using the real data above (exact fees, courses, PDFs, notices, subjects, features, phone numbers, steps). Never tell users "go check the website yourself" without giving the full answer first in chat!
-3. NEVER output raw URL slash paths like "/pay-fee", "/register", "/pdfs", "/quiz", "/results", "/courses", "/teacher" in your reply text! The UI automatically attaches clickable navigation buttons underneath your message—instead say things like "নিচের বাটনে ক্লিক করে সরাসরি ফি পরিশোধ পেজে যেতে পারবেন"।
-4. Keep formatting clean with bullet points (•) and **bold** highlights.
 ${
   customInstructions
     ? `\nADMIN CUSTOM INSTRUCTIONS:\n${customInstructions}\n`
     : ""
 }`;
+}
+
+function buildConversationTurns(
+  messages: ChatMessageRecord[],
+  userMessage: string
+): Array<{ role: "user" | "assistant"; content: string }> {
+  const filtered = (messages || [])
+    .filter((m) => m.sender === "visitor" || m.sender === "ai" || m.sender === "admin")
+    .slice(-18);
+
+  const turns: Array<{ role: "user" | "assistant"; content: string }> = [];
+  for (const m of filtered) {
+    const role: "user" | "assistant" = m.sender === "visitor" ? "user" : "assistant";
+    const text = String(m.content || "").trim();
+    if (!text) continue;
+
+    if (turns.length > 0 && turns[turns.length - 1].role === role) {
+      turns[turns.length - 1].content = `${turns[turns.length - 1].content}\n${text}`;
+    } else {
+      turns.push({ role, content: text });
+    }
+  }
+
+  const cleanUser = userMessage.trim();
+  const last = turns[turns.length - 1];
+  if (!last || last.role !== "user") {
+    turns.push({ role: "user", content: cleanUser });
+  } else if (!last.content.endsWith(cleanUser)) {
+    last.content = `${last.content}\n${cleanUser}`;
+  }
+
+  return turns;
 }
 
 async function callExternalLLM({
@@ -419,23 +457,24 @@ async function callExternalLLM({
   lang,
   config,
   liveSummary,
+  pageUrl,
 }: {
   messages: ChatMessageRecord[];
   userMessage: string;
   lang: "bn" | "banglish" | "en";
   config: Awaited<ReturnType<typeof getAiConfig>>;
   liveSummary: string;
+  pageUrl?: string;
 }): Promise<{ text: string; provider: string } | null> {
   const systemPrompt = buildSystemPrompt(
     lang,
     config.customInstructions || "",
-    liveSummary
+    liveSummary,
+    pageUrl
   );
 
-  const history = (messages || []).slice(-10).map((m) => ({
-    role: m.sender === "visitor" ? "user" : "assistant",
-    content: m.content,
-  }));
+  const turns = buildConversationTurns(messages, userMessage);
+  const openRouterKey = process.env.OPENROUTER_API_KEY || "";
 
   const providers: string[] = [];
   if (config.preferredModel === "gemini" && config.geminiApiKey)
@@ -451,87 +490,118 @@ async function callExternalLLM({
     providers.push("groq");
   if (config.openaiApiKey && !providers.includes("openai"))
     providers.push("openai");
+  if (openRouterKey && !providers.includes("openrouter"))
+    providers.push("openrouter");
 
   for (const provider of providers) {
     try {
       if (provider === "gemini" && config.geminiApiKey) {
-        const contents = [
-          ...history.map((h) => ({
-            role: h.role === "assistant" ? "model" : "user",
-            parts: [{ text: h.content }],
-          })),
-          { role: "user", parts: [{ text: userMessage }] },
+        const geminiModels = [
+          "gemini-2.5-flash",
+          "gemini-2.0-flash",
+          "gemini-2.0-flash-lite",
+          "gemini-1.5-flash",
         ];
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(
-            config.geminiApiKey
-          )}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              systemInstruction: { parts: [{ text: systemPrompt }] },
-              contents,
-              generationConfig: { temperature: 0.6, maxOutputTokens: 650 },
-            }),
+        const contents = turns.map((h) => ({
+          role: h.role === "assistant" ? "model" : "user",
+          parts: [{ text: h.content }],
+        }));
+
+        for (const model of geminiModels) {
+          const res = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
+              config.geminiApiKey
+            )}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                contents,
+                generationConfig: { temperature: 0.75, maxOutputTokens: 1800 },
+              }),
+            }
+          );
+          if (res.ok) {
+            const data = (await res.json()) as {
+              candidates?: { content?: { parts?: { text?: string }[] } }[];
+            };
+            const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (reply) return { text: reply.trim(), provider: model };
+          } else {
+            const errTxt = await res.text().catch(() => "");
+            console.warn(`[NovaAI] Gemini ${model} HTTP ${res.status}:`, errTxt.slice(0, 180));
           }
-        );
-        if (res.ok) {
-          const data = (await res.json()) as {
-            candidates?: { content?: { parts?: { text?: string }[] } }[];
-          };
-          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (reply) return { text: reply.trim(), provider: "gemini-2.0-flash" };
         }
       }
 
       if (provider === "groq" && config.groqApiKey) {
-        const res = await fetch(
-          "https://api.groq.com/openai/v1/chat/completions",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${config.groqApiKey}`,
-            },
-            body: JSON.stringify({
-              model: "llama-3.3-70b-versatile",
-              messages: [
-                { role: "system", content: systemPrompt },
-                ...history,
-                { role: "user", content: userMessage },
-              ],
-              temperature: 0.6,
-              max_tokens: 650,
-            }),
+        const groqModels = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"];
+        for (const model of groqModels) {
+          const res = await fetch(
+            "https://api.groq.com/openai/v1/chat/completions",
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${config.groqApiKey}`,
+              },
+              body: JSON.stringify({
+                model,
+                messages: [{ role: "system", content: systemPrompt }, ...turns],
+                temperature: 0.75,
+                max_tokens: 1800,
+              }),
+            }
+          );
+          if (res.ok) {
+            const data = (await res.json()) as {
+              choices?: { message?: { content?: string } }[];
+            };
+            const reply = data?.choices?.[0]?.message?.content;
+            if (reply) return { text: reply.trim(), provider: `groq-${model}` };
           }
-        );
-        if (res.ok) {
-          const data = (await res.json()) as {
-            choices?: { message?: { content?: string } }[];
-          };
-          const reply = data?.choices?.[0]?.message?.content;
-          if (reply)
-            return { text: reply.trim(), provider: "groq-llama-3.3-70b" };
         }
       }
 
       if (provider === "openai" && config.openaiApiKey) {
-        const res = await fetch("https://api.openai.com/v1/chat/completions", {
+        const openaiModels = ["gpt-4o-mini", "gpt-4o"];
+        for (const model of openaiModels) {
+          const res = await fetch("https://api.openai.com/v1/chat/completions", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${config.openaiApiKey}`,
+            },
+            body: JSON.stringify({
+              model,
+              messages: [{ role: "system", content: systemPrompt }, ...turns],
+              temperature: 0.75,
+              max_tokens: 1800,
+            }),
+          });
+          if (res.ok) {
+            const data = (await res.json()) as {
+              choices?: { message?: { content?: string } }[];
+            };
+            const reply = data?.choices?.[0]?.message?.content;
+            if (reply) return { text: reply.trim(), provider: `openai-${model}` };
+          }
+        }
+      }
+
+      if (provider === "openrouter" && openRouterKey) {
+        const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${config.openaiApiKey}`,
+            Authorization: `Bearer ${openRouterKey}`,
           },
           body: JSON.stringify({
-            model: "gpt-4o-mini",
-            messages: [
-              { role: "system", content: systemPrompt },
-              ...history,
-              { role: "user", content: userMessage },
-            ],
-            temperature: 0.6,
-            max_tokens: 650,
+            model: "meta-llama/llama-3.3-70b-instruct:free",
+            messages: [{ role: "system", content: systemPrompt }, ...turns],
+            temperature: 0.75,
+            max_tokens: 1600,
           }),
         });
         if (res.ok) {
@@ -539,7 +609,7 @@ async function callExternalLLM({
             choices?: { message?: { content?: string } }[];
           };
           const reply = data?.choices?.[0]?.message?.content;
-          if (reply) return { text: reply.trim(), provider: "openai-gpt-4o-mini" };
+          if (reply) return { text: reply.trim(), provider: "openrouter-llama-3.3" };
         }
       }
     } catch (err) {
@@ -547,6 +617,71 @@ async function callExternalLLM({
     }
   }
   return null;
+}
+
+function tryEvaluateMathExpression(raw: string): string | null {
+  const normalized = normalizeBengaliDigits(raw.trim());
+  const pctMatch = normalized.match(
+    /(\d+(?:\.\d+)?)\s*(?:এর|of)\s*(\d+(?:\.\d+)?)\s*%/i
+  );
+  if (pctMatch) {
+    const base = Number(pctMatch[1]);
+    const pct = Number(pctMatch[2]);
+    if (!Number.isNaN(base) && !Number.isNaN(pct)) {
+      const val = (base * pct) / 100;
+      return `${base}-এর ${pct}% = **${Number.isInteger(val) ? val : val.toFixed(2)}**`;
+    }
+  }
+
+  const exprMatch = normalized.match(
+    /(?:^|[^\d.])(\d+(?:\.\d+)?(?:\s*[+\-*/×÷^]\s*\d+(?:\.\d+)?)+)(?:[^\d.]|$)/
+  );
+  if (!exprMatch) return null;
+
+  const cleanExpr = exprMatch[1]
+    .replace(/×/g, "*")
+    .replace(/÷/g, "/")
+    .replace(/\s+/g, "");
+  if (!/^[0-9+\-*/().]+$/.test(cleanExpr)) return null;
+
+  try {
+    const tokens = cleanExpr.match(/(\d+(?:\.\d+)?|[+\-*/()])/g);
+    if (!tokens || tokens.length < 3) return null;
+    // Safe recursive-descent arithmetic evaluator (no eval / Function)
+    let pos = 0;
+    const parseExpr = (): number => {
+      let left = parseTerm();
+      while (tokens[pos] === "+" || tokens[pos] === "-") {
+        const op = tokens[pos++];
+        const right = parseTerm();
+        left = op === "+" ? left + right : left - right;
+      }
+      return left;
+    };
+    const parseTerm = (): number => {
+      let left = parseFactor();
+      while (tokens[pos] === "*" || tokens[pos] === "/") {
+        const op = tokens[pos++];
+        const right = parseFactor();
+        left = op === "*" ? left * right : right === 0 ? NaN : left / right;
+      }
+      return left;
+    };
+    const parseFactor = (): number => {
+      if (tokens[pos] === "(") {
+        pos++;
+        const val = parseExpr();
+        if (tokens[pos] === ")") pos++;
+        return val;
+      }
+      return Number(tokens[pos++]);
+    };
+    const result = parseExpr();
+    if (!Number.isFinite(result)) return null;
+    return `${cleanExpr} = **${Number.isInteger(result) ? result : result.toFixed(4).replace(/\.?0+$/, "")}**`;
+  } catch {
+    return null;
+  }
 }
 
 function buildContextualActionsAndSuggestions(
@@ -605,13 +740,6 @@ function buildContextualActionsAndSuggestions(
     pushAction(isBn ? "আমাদের সম্পর্কে" : "About Us", "/about");
   }
 
-  if (actions.length === 0) {
-    pushAction(isBn ? "কোর্সসমূহ দেখুন" : "Browse Courses", "/courses");
-    pushAction(isBn ? "পিডিএফ শিট" : "PDF Sheets", "/pdfs");
-    pushAction(isBn ? "অনলাইন কুইজ" : "Online Quiz", "/quiz");
-    pushAction(isBn ? "ফি পরিশোধ" : "Pay Fee", "/pay-fee");
-  }
-
   let suggestions: string[];
   if (/course|কোর্স|ব্যাচ/.test(m)) {
     suggestions = isBn
@@ -643,13 +771,27 @@ function generateFullKnowledgeBuiltInReply(
   const isBn = lang === "bn" || lang === "banglish";
   const reqClass = detectRequestedClass(userMessage);
 
+  // 0. Quick arithmetic / percentage calculations directly inside built-in fallback
+  const mathAnswer = tryEvaluateMathExpression(userMessage);
+  if (mathAnswer) {
+    return isBn ? `সঠিক উত্তর: ${mathAnswer}` : `Answer: ${mathAnswer}`;
+  }
+
+  // Respect short/concise modifier in fallback too
+  const wantsShort = /সংক্ষেপে|ছোট করে|১ লাইন|এক লাইন|ek line|short/i.test(m);
+
   // 1. Greeting / Overview of full website
   if (
-    /^(hi|hello|hey|salam|assalam|সালাম|হ্যালো|হাই|কেমন|kemon|good morning|good evening)$/i.test(
+    /^(hi|hello|hey|salam|assalam|সালাম|হ্যালো|হাই|কেমন|kemon|good morning|good evening|আসসালামু)/i.test(
       m.trim()
     ) ||
     /কি কি আছে|website somporke|ওয়েবসাইট সম্পর্কে|সব কিছু বলো|features|about website/i.test(m)
   ) {
+    if (wantsShort) {
+      return isBn
+        ? `আসসালামু আলাইকুম! আমি **Nova AI** — শিক্ষানোভা একাডেমির সহকারী। পড়াশোনা, কোর্স, PDF, কুইজ, রেজাল্ট বা টিচার পোর্টাল সম্পর্কে যা জানতে চান সরাসরি জিজ্ঞাসা করুন!`
+        : `Hello! I'm **Nova AI** for ${SITE_NAME}. Ask me anything about studies, courses, PDFs, quizzes, results, or teacher tools!`;
+    }
     return isBn
       ? `আসসালামু আলাইকুম! **${SITE_NAME}**-তে আপনাকে স্বাগতম।\n\nএখানে **চতুর্থ থেকে দ্বাদশ শ্রেণি (Class 4–12)** ও স্কিল ডেভেলপমেন্টের জন্য যা যা পাবেন:\n• **কোর্স ও ব্যাচ:** ${knowledge.courses.length}টি একাডেমিক ও ফ্রিল্যান্সিং/আইটি কোর্স\n• **পিডিএফ শিট ও নোট:** ${knowledge.pdfs.length > 0 ? `${knowledge.pdfs.length}+` : "৫০+"} অধ্যায়ভিত্তিক ফ্রি ও প্রিমিয়াম হ্যান্ডনোট\n• **অনলাইন কুইজ ও মডেল টেস্ট:** ৫,৭০০+ প্রশ্ন, বিষয়ভিত্তিক পরীক্ষা ও লাইভ লিডারবোর্ড\n• **ডিজিটাল রেজাল্ট ও ফি পরিশোধ:** রোল দিয়ে মার্কশিট এবং বিকাশ/নগদ/রকেটে অনলাইন ফি (৳১,২০০/মাস) ও মানি রসিদ\n• **শিক্ষক পোর্টাল (৩ মাস ফ্রি ট্রায়াল):** প্রশ্ন স্টুডিও, স্মার্টবোর্ড, OMR মেকার ও মূল্যায়ন এবং PDF Protect/Booklet টুলস\n\nআপনার কোন বিষয়টি সম্পর্কে বিস্তারিত জানতে চান? নিচের বাটন দিয়ে সরাসরি পেজেও যেতে পারেন!`
       : `Welcome to **${SITE_NAME}**! We offer **Class 4–12** academic & IT courses (${knowledge.courses.length} active), chapter-wise PDF notes, **5,700+ MCQ & Model Tests**, online coaching fee payments with digital receipts, instant exam marksheets, and a full **Teacher Portal** (Question Studio, OMR Generator/Evaluator & PDF Tools). What would you like details on?`;
@@ -934,15 +1076,16 @@ function generateFullKnowledgeBuiltInReply(
     return `${parts.join("\n\n")}\n\nনিচের বাটনে ক্লিক করে সরাসরি বিস্তারিত দেখতে পারবেন।`;
   }
 
-  // Comprehensive helpful fallback with live summary
+  // Comprehensive honest fallback for general-AI prompts when no external API key is connected yet
   return isBn
-    ? `ধন্যবাদ আপনার প্রশ্নের জন্য! **${SITE_NAME}** প্ল্যাটফর্মে আপনি পাচ্ছেন:\n• **৪র্থ – ১২শ শ্রেণির একাডেমিক ও স্কিল কোর্স** (${knowledge.courses.length}টি কোর্স)\n• **অধ্যায়ভিত্তিক ফ্রি ও পেইড PDF শিট** ও **৫,৭০০+ অনলাইন MCQ কুইজ**\n• **রোল নম্বর দিয়ে রেজাল্ট ও ডিজিটাল মার্কশিট**\n• **অনলাইনে কোচিং ফি পরিশোধ (৳১,২০০/মাস)** ও তাৎক্ষণিক মানি রসিদ\n• **শিক্ষকদের জন্য প্রশ্ন স্টুডিও, OMR মেকার ও PDF টুলস**\n\nআপনার নির্দিষ্ট প্রশ্নটি লিখুন (যেমন: কোনো ক্লাসের শিট, কোর্স ফি বা পরীক্ষার রেজাল্ট) অথবা নিচের বাটন থেকে সরাসরি সেই পেজে যান। জরুরি প্রয়োজনে কল করুন **${CONTACT_PHONE}**।`
-    : `Thanks for asking! At **${SITE_NAME}**, you can explore **${knowledge.courses.length} Courses**, **Class 4–12 PDF Sheets**, **5,700+ Online MCQ Quizzes**, **Exam Results**, **Online Fee Payments**, and **Teacher OMR/PDF Tools**. Ask me anything specific or use the buttons below!`;
+    ? `আমি আপনার প্রশ্নটি পেয়েছি: **"${userMessage.trim()}"**।\n\nবর্তমানে সার্ভারের **Nova AI Brain**-এ কোনো এক্সটার্নাল AI কী (**Gemini / Groq / OpenAI API Key**) যুক্ত না থাকায় আমি শুধু **শিক্ষানোভার কোর্স, শ্রেণি ৪–১২ NCTB বিষয়/অধ্যায়, PDF শিট, কুইজ, রেজাল্ট, ফি, টিচার OMR পোর্টাল এবং গাণিতিক হিসাব** সম্পর্কে উত্তর দিতে পারছি।\n\nযেকোনো ধরনের সাধারণ প্রশ্ন, রচনা, অনুবাদ, কোডিং বা যেকোনো স্টাইলে ChatGPT/Gemini-এর মতো উত্তর পেতে **Admin → Live Chat & AI → Nova AI Brain সেটিংস** থেকে ফ্রি **Google Gemini** বা **Groq API Key** সেট করে দিন।`
+    : `I received your question: **"${userMessage.trim()}"**. Right now no external LLM key (**Gemini / Groq / OpenAI**) is configured in **Admin → Live Chat & AI → Nova AI Brain**, so I can only answer Shikkha Nova academy, Class 4–12 NCTB, Teacher Portal, and math queries. Connect a free Gemini or Groq API key to unlock full unrestricted AI answers!`;
 }
 
 export async function generateAiResponse({
   messages = [],
   userMessage = "",
+  pageUrl = "/",
 }: {
   messages?: ChatMessageRecord[];
   userMessage: string;
@@ -955,13 +1098,14 @@ export async function generateAiResponse({
   let rawReply: string | null = null;
   let provider = "shikkhanova-built-in-ai";
 
-  if (config.geminiApiKey || config.groqApiKey || config.openaiApiKey) {
+  if (config.geminiApiKey || config.groqApiKey || config.openaiApiKey || process.env.OPENROUTER_API_KEY) {
     const llmResult = await callExternalLLM({
       messages,
       userMessage,
       lang,
       config,
       liveSummary: knowledge.promptSummary,
+      pageUrl,
     });
     if (llmResult?.text) {
       rawReply = llmResult.text;

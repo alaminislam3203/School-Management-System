@@ -455,6 +455,109 @@ function buildConversationTurns(
   return turns;
 }
 
+const discoveredModelsCache = new Map<string, { models: string[]; ts: number }>();
+
+async function resolveGeminiModels(apiKey: string): Promise<string[]> {
+  const defaults = [
+    "gemini-3.8-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash",
+    "gemini-3.0-flash",
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+    "gemini-2.0-flash",
+  ];
+  const cacheKey = `gemini:${apiKey.slice(-6)}`;
+  const cached = discoveredModelsCache.get(cacheKey);
+  if (cached && Date.now() - cached.ts < 10 * 60_000) {
+    return cached.models;
+  }
+
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(
+        apiKey
+      )}`,
+      { signal: AbortSignal.timeout(4000) }
+    );
+    if (res.ok) {
+      const data = (await res.json()) as {
+        models?: { name?: string; supportedGenerationMethods?: string[] }[];
+      };
+      const live = (data.models || [])
+        .filter(
+          (m) =>
+            m.name &&
+            m.supportedGenerationMethods?.includes("generateContent") &&
+            !/embedding|imagen|veo|tts|audio|robotics|aqa|computer-use/i.test(m.name)
+        )
+        .map((m) => m.name!.replace(/^models\//, ""));
+
+      if (live.length > 0) {
+        const prioritized = [
+          ...defaults.filter((d) => live.includes(d)),
+          ...live
+            .filter((id) => !defaults.includes(id) && /flash|pro|gemma/i.test(id))
+            .sort((a, b) => (/flash/i.test(a) ? -1 : 1) - (/flash/i.test(b) ? -1 : 1)),
+        ].slice(0, 6);
+        if (prioritized.length > 0) {
+          discoveredModelsCache.set(cacheKey, { models: prioritized, ts: Date.now() });
+          return prioritized;
+        }
+      }
+    }
+  } catch {
+    // Use defaults if discovery fails
+  }
+  return defaults;
+}
+
+async function resolveGroqModels(apiKey: string): Promise<string[]> {
+  const defaults = [
+    "llama-3.3-70b-versatile",
+    "llama-3.1-8b-instant",
+    "openai/gpt-oss-120b",
+    "meta-llama/llama-4-scout-17b-16e-instruct",
+  ];
+  const cacheKey = `groq:${apiKey.slice(-6)}`;
+  const cached = discoveredModelsCache.get(cacheKey);
+  if (cached && Date.now() - cached.ts < 10 * 60_000) {
+    return cached.models;
+  }
+
+  try {
+    const res = await fetch("https://api.groq.com/openai/v1/models", {
+      headers: { Authorization: `Bearer ${apiKey}` },
+      signal: AbortSignal.timeout(4000),
+    });
+    if (res.ok) {
+      const data = (await res.json()) as { data?: { id?: string }[] };
+      const live = (data.data || [])
+        .map((m) => m.id || "")
+        .filter(
+          (id) =>
+            Boolean(id) &&
+            !/whisper|guard|safeguard|tts|orpheus|playai/i.test(id)
+        );
+      if (live.length > 0) {
+        const score = (id: string) => {
+          if (/llama-3\.3|llama-4/i.test(id)) return 1;
+          if (/gpt-oss|qwen/i.test(id)) return 2;
+          if (/llama-3\.1|llama3/i.test(id)) return 3;
+          if (/deepseek|gemma|mixtral|kimi/i.test(id)) return 4;
+          return 5;
+        };
+        const sorted = [...live].sort((a, b) => score(a) - score(b)).slice(0, 5);
+        discoveredModelsCache.set(cacheKey, { models: sorted, ts: Date.now() });
+        return sorted;
+      }
+    }
+  } catch {
+    // Use defaults if discovery fails
+  }
+  return defaults;
+}
+
 async function callExternalLLM({
   messages,
   userMessage,
@@ -510,12 +613,7 @@ async function callExternalLLM({
   for (const provider of providers) {
     try {
       if (provider === "gemini" && config.geminiApiKey) {
-        const geminiModels = [
-          "gemini-2.5-flash",
-          "gemini-2.0-flash",
-          "gemini-2.0-flash-lite",
-          "gemini-1.5-flash",
-        ];
+        const geminiModels = await resolveGeminiModels(config.geminiApiKey);
         const contents = turns.map((h) => ({
           role: h.role === "assistant" ? "model" : "user",
           parts: [{ text: h.content }],
@@ -524,56 +622,64 @@ async function callExternalLLM({
         let lastGeminiErr = "";
 
         for (const model of geminiModels) {
-          const endpoints = isAqKey
-            ? [
-                `https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent?key=${encodeURIComponent(
-                  config.geminiApiKey
-                )}`,
-                `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
-                  config.geminiApiKey
-                )}`,
-              ]
-            : [
-                `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
-                  config.geminiApiKey
-                )}`,
-              ];
+          const glEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
+            config.geminiApiKey
+          )}`;
+          const res = await fetch(glEndpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemPrompt }] },
+              contents,
+              generationConfig: { temperature: 0.75, maxOutputTokens: 1800 },
+            }),
+          });
+          if (res.ok) {
+            const data = (await res.json()) as {
+              candidates?: { content?: { parts?: { text?: string }[] } }[];
+            };
+            const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (reply) {
+              return { result: { text: reply.trim(), provider: model }, providerErrors };
+            }
+          } else {
+            const errTxt = await res.text().catch(() => "");
+            lastGeminiErr = `Gemini ${model} (HTTP ${res.status})`;
+            console.warn(`[NovaAI] Gemini ${model} HTTP ${res.status}:`, errTxt.slice(0, 180));
 
-          let authFailedAllEndpoints = false;
-          for (const endpoint of endpoints) {
-            const res = await fetch(endpoint, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                systemInstruction: { parts: [{ text: systemPrompt }] },
-                contents,
-                generationConfig: { temperature: 0.75, maxOutputTokens: 1800 },
-              }),
-            });
-            if (res.ok) {
-              const data = (await res.json()) as {
-                candidates?: { content?: { parts?: { text?: string }[] } }[];
-              };
-              const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-              if (reply) {
-                return { result: { text: reply.trim(), provider: model }, providerErrors };
-              }
-            } else {
-              const errTxt = await res.text().catch(() => "");
-              lastGeminiErr = `Gemini ${model} (HTTP ${res.status})`;
-              console.warn(`[NovaAI] Gemini ${model} HTTP ${res.status}:`, errTxt.slice(0, 180));
-              if (res.status === 401 || res.status === 403 || res.status === 429) {
-                authFailedAllEndpoints = endpoint === endpoints[endpoints.length - 1];
+            // Only try Vertex Express endpoint if generativelanguage rejected auth for an AQ. key
+            if (isAqKey && (res.status === 401 || res.status === 403)) {
+              const vertexEndpoint = `https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent?key=${encodeURIComponent(
+                config.geminiApiKey
+              )}`;
+              const vRes = await fetch(vertexEndpoint, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  systemInstruction: { parts: [{ text: systemPrompt }] },
+                  contents,
+                  generationConfig: { temperature: 0.75, maxOutputTokens: 1800 },
+                }),
+              });
+              if (vRes.ok) {
+                const vData = (await vRes.json()) as {
+                  candidates?: { content?: { parts?: { text?: string }[] } }[];
+                };
+                const vReply = vData?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (vReply) {
+                  return { result: { text: vReply.trim(), provider: model }, providerErrors };
+                }
               }
             }
+
+            if (res.status === 401 || res.status === 403 || res.status === 429) break;
           }
-          if (authFailedAllEndpoints) break;
         }
         if (lastGeminiErr) providerErrors.push(lastGeminiErr);
       }
 
       if (provider === "groq" && config.groqApiKey) {
-        const groqModels = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"];
+        const groqModels = await resolveGroqModels(config.groqApiKey);
         let lastGroqErr = "";
         for (const model of groqModels) {
           const res = await fetch(

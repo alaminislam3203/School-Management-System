@@ -1041,6 +1041,28 @@ export default function MobileBottomNav() {
                 <FaArrowRightFromBracket className="w-4 h-4" />
                 <span>লগআউট করুন</span>
               </button>
+
+              {/* Develop By Credit */}
+              <div className="pt-1 pb-2 flex items-center justify-center gap-1 text-[11px] text-slate-500">
+                <span>Develop By</span>
+                <a
+                  href="https://merxodevsolutions.pro.bd/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center font-bold tracking-wide text-[#0F2C59] hover:text-[#C8102E] transition-colors"
+                  title="Visit Merxo Dev Solutions"
+                >
+                  {"Merxo Dev Solutions".split("").map((char, index) => (
+                    <span
+                      key={index}
+                      className="animate-ocean-wave inline-block"
+                      style={{ animationDelay: `${index * 0.05}s` }}
+                    >
+                      {char === " " ? "\u00A0" : char}
+                    </span>
+                  ))}
+                </a>
+              </div>
             </div>
           </aside>
         </div>

@@ -21,6 +21,7 @@ import {
   FaCopy,
   FaTiktok,
   FaInstagram,
+  FaEnvelope,
 } from "react-icons/fa6";
 
 function toBnDigits(numStr: string): string {
@@ -74,6 +75,9 @@ export default function Footer() {
       /\D/g,
       "",
     ) || "01712592519";
+  const emailClean =
+    (contact.email || "robiulnil101@gmail.com").trim() ||
+    "robiulnil101@gmail.com";
 
   return (
     <footer className="bg-gradient-to-b from-slate-50 via-white to-slate-50 text-slate-700 pt-14 pb-28 lg:pb-12 border-t border-slate-200 relative overflow-hidden mt-auto">
@@ -411,11 +415,11 @@ export default function Footer() {
             </div>
 
             {/* Social Links Section (Icon Only) */}
-            <div className="space-y-3 pt-1">
+            <div className="space-y-3 pt-1 text-center sm:text-left">
               <h5 className="text-sm sm:text-base font-bold text-slate-900">
                 আমাদের সাথে যুক্ত থাকুন:
               </h5>
-              <div className="flex items-center gap-2.5 flex-wrap">
+              <div className="flex items-center justify-center sm:justify-start gap-2.5 flex-wrap">
                 <a
                   href="https://www.facebook.com/share/1EkYbRrB6A"
                   target="_blank"
@@ -477,6 +481,18 @@ export default function Footer() {
                   className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-100 text-slate-800 hover:bg-black hover:text-white flex items-center justify-center transition-all duration-200 border border-slate-200 shadow-2xs hover:scale-105 hover:shadow-md"
                 >
                   <FaTiktok className="w-4 h-4" />
+                </a>
+                <a
+                  href={`mailto:${emailClean}`}
+                  onClick={() => {
+                    navigator.clipboard?.writeText(emailClean);
+                    toast.success(`জিমেইল (${emailClean}) কপি হয়েছে!`);
+                  }}
+                  aria-label="Gmail"
+                  title={`জিমেইল করুন (${emailClean})`}
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-red-50 text-[#EA4335] hover:bg-[#EA4335] hover:text-white flex items-center justify-center transition-all duration-200 border border-red-100 shadow-2xs cursor-pointer hover:scale-105 hover:shadow-md"
+                >
+                  <FaEnvelope className="w-4 h-4" />
                 </a>
               </div>
             </div>

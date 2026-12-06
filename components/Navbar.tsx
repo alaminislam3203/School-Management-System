@@ -1880,6 +1880,27 @@ export default function Navbar() {
                     >
                       <FaArrowRightFromBracket /> লগআউট করুন
                     </button>
+
+                    <div className="pt-2 flex items-center justify-center gap-1 text-[11px] text-slate-500">
+                      <span>Develop By</span>
+                      <a
+                        href="https://merxodevsolutions.pro.bd/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center font-bold tracking-wide text-[#0F2C59] hover:text-[#C8102E] transition-colors"
+                        title="Visit Merxo Dev Solutions"
+                      >
+                        {"Merxo Dev Solutions".split("").map((char, index) => (
+                          <span
+                            key={index}
+                            className="animate-ocean-wave inline-block"
+                            style={{ animationDelay: `${index * 0.05}s` }}
+                          >
+                            {char === " " ? "\u00A0" : char}
+                          </span>
+                        ))}
+                      </a>
+                    </div>
                   </div>
                 )}
 
@@ -2380,7 +2401,7 @@ export default function Navbar() {
             </nav>
 
             {/* 3. Logout Action (in Red with Hot Toast Confirmation) */}
-            <div className="pt-3 border-t border-slate-100">
+            <div className="pt-3 border-t border-slate-100 space-y-2.5">
               <button
                 type="button"
                 onClick={() => {
@@ -2392,6 +2413,27 @@ export default function Navbar() {
                 <FaArrowRightFromBracket className="w-4 h-4 text-red-500 shrink-0" />
                 <span>লগ আউট</span>
               </button>
+
+              <div className="flex items-center justify-center gap-1 text-[11px] text-slate-500 pt-1">
+                <span>Develop By</span>
+                <a
+                  href="https://merxodevsolutions.pro.bd/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center font-bold tracking-wide text-[#0F2C59] hover:text-[#C8102E] transition-colors"
+                  title="Visit Merxo Dev Solutions"
+                >
+                  {"Merxo Dev Solutions".split("").map((char, index) => (
+                    <span
+                      key={index}
+                      className="animate-ocean-wave inline-block"
+                      style={{ animationDelay: `${index * 0.05}s` }}
+                    >
+                      {char === " " ? "\u00A0" : char}
+                    </span>
+                  ))}
+                </a>
+              </div>
             </div>
           </div>
         </aside>

@@ -3281,123 +3281,148 @@ export default function AIChatbot() {
                 );
               }
 
+              const msgCreatedMs = msg.createdAt
+                ? new Date(msg.createdAt).getTime()
+                : Date.now();
+              const isMsgExpired =
+                Boolean(msg.metadata?.attachmentsExpired) ||
+                (Number.isFinite(msgCreatedMs) &&
+                  Date.now() - msgCreatedMs >= CHAT_ATTACHMENT_TTL_MS);
+              const validAttachments = isMsgExpired
+                ? []
+                : (msg.metadata?.attachments || []).filter(
+                    (a) => !a.expiresAt || a.expiresAt > Date.now()
+                  );
+              const imageAttachments = validAttachments.filter(
+                (a) => a.kind === "image"
+              );
+              const fileAttachments = validAttachments.filter(
+                (a) => a.kind !== "image"
+              );
+              const isAutoAttachmentPrompt =
+                validAttachments.length > 0 &&
+                displayText.trim() ===
+                  "সংযুক্ত ছবি/ফাইল বিশ্লেষণ করে বুঝিয়ে বলুন।";
+              const showTextBubble =
+                isUnsent ||
+                editingMsgId === msg.id ||
+                isMsgExpired ||
+                fileAttachments.length > 0 ||
+                (!isAutoAttachmentPrompt && Boolean(displayText.trim()));
+
               const bubbleNode = (
                 <div
-                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed whitespace-pre-wrap shadow-xs ${
-                    isVisitor
-                      ? isUnsent
-                        ? "bg-slate-100 border border-slate-200 text-slate-500 italic rounded-br-sm"
-                        : "bg-gradient-to-br from-[#051e36] to-[#0F2C59] text-white rounded-br-sm"
-                      : msg.sender === "admin"
-                        ? "bg-emerald-50 border border-emerald-200 text-slate-800 rounded-bl-sm"
-                        : "bg-white border border-slate-200/90 text-slate-800 rounded-bl-sm"
+                  className={`max-w-[85%] flex flex-col gap-1.5 ${
+                    isVisitor ? "items-end" : "items-start"
                   }`}
                 >
-                  {isUnsent ? (
-                    <span className="inline-flex items-center gap-1.5 text-[12px]">
-                      <Undo2 size={12} className="shrink-0" />
-                      <span>আপনি একটি মেসেজ আনসেন্ড করেছেন</span>
-                    </span>
-                  ) : editingMsgId === msg.id ? (
-                    <div className="space-y-2 min-w-[180px]">
-                      <input
-                        type="text"
-                        value={editingMsgText}
-                        onChange={(e) => setEditingMsgText(e.target.value)}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter") {
-                            e.preventDefault();
-                            void handleEditMessageSave(msg);
-                          } else if (e.key === "Escape") {
-                            setEditingMsgId(null);
+                  {/* Sent Images — Zero background behind images */}
+                  {!isUnsent && imageAttachments.length > 0 && (
+                    <div
+                      className={`grid gap-1.5 ${
+                        imageAttachments.length === 1
+                          ? "grid-cols-1"
+                          : "grid-cols-2"
+                      }`}
+                    >
+                      {imageAttachments.map((att) => (
+                        <button
+                          key={att.id}
+                          type="button"
+                          onClick={() =>
+                            setPreviewImage({
+                              url: att.dataUrl,
+                              name: att.name || "image.jpg",
+                            })
                           }
-                        }}
-                        autoFocus
-                        className="w-full rounded-lg bg-white text-slate-900 px-2.5 py-1.5 text-xs focus:outline-none"
-                      />
-                      <div className="flex items-center justify-end gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => setEditingMsgId(null)}
-                          className="px-2 py-1 rounded-md bg-white/15 hover:bg-white/25 text-white text-[10.5px] font-semibold cursor-pointer"
+                          className={`block rounded-2xl overflow-hidden group/img animate-in fade-in zoom-in-95 duration-200 cursor-pointer ${
+                            imageAttachments.length === 1
+                              ? "w-28 h-24 sm:w-32 sm:h-28"
+                              : "w-24 h-20"
+                          }`}
+                          title="বড় করে দেখতে ক্লিক করুন"
                         >
-                          বাতিল
+                          <img
+                            src={att.dataUrl}
+                            alt={att.name}
+                            className="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-300"
+                          />
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => void handleEditMessageSave(msg)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-500 hover:bg-emerald-600 text-white text-[10.5px] font-bold cursor-pointer"
-                        >
-                          <Check size={11} />
-                          <span>সেভ</span>
-                        </button>
-                      </div>
+                      ))}
                     </div>
-                  ) : (
-                    (() => {
-                      const msgCreatedMs = msg.createdAt
-                        ? new Date(msg.createdAt).getTime()
-                        : Date.now();
-                      const isMsgExpired =
-                        Boolean(msg.metadata?.attachmentsExpired) ||
-                        (Number.isFinite(msgCreatedMs) &&
-                          Date.now() - msgCreatedMs >= CHAT_ATTACHMENT_TTL_MS);
-                      const validAttachments = isMsgExpired
-                        ? []
-                        : (msg.metadata?.attachments || []).filter(
-                            (a) => !a.expiresAt || a.expiresAt > Date.now()
-                          );
+                  )}
 
-                      return (
-                        <>
-                          {validAttachments.length > 0 && (
-                            <div
-                              className={`mb-2 grid gap-1.5 ${
-                                validAttachments.length === 1
-                                  ? "grid-cols-1"
-                                  : "grid-cols-2"
-                              }`}
+                  {showTextBubble && (
+                    <div
+                      className={`rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed whitespace-pre-wrap shadow-xs ${
+                        isVisitor
+                          ? isUnsent
+                            ? "bg-slate-100 border border-slate-200 text-slate-500 italic rounded-br-sm"
+                            : "bg-gradient-to-br from-[#051e36] to-[#0F2C59] text-white rounded-br-sm"
+                          : msg.sender === "admin"
+                            ? "bg-emerald-50 border border-emerald-200 text-slate-800 rounded-bl-sm"
+                            : "bg-white border border-slate-200/90 text-slate-800 rounded-bl-sm"
+                      }`}
+                    >
+                      {isUnsent ? (
+                        <span className="inline-flex items-center gap-1.5 text-[12px]">
+                          <Undo2 size={12} className="shrink-0" />
+                          <span>আপনি একটি মেসেজ আনসেন্ড করেছেন</span>
+                        </span>
+                      ) : editingMsgId === msg.id ? (
+                        <div className="space-y-2 min-w-[180px]">
+                          <input
+                            type="text"
+                            value={editingMsgText}
+                            onChange={(e) => setEditingMsgText(e.target.value)}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter") {
+                                e.preventDefault();
+                                void handleEditMessageSave(msg);
+                              } else if (e.key === "Escape") {
+                                setEditingMsgId(null);
+                              }
+                            }}
+                            autoFocus
+                            className="w-full rounded-lg bg-white text-slate-900 px-2.5 py-1.5 text-xs focus:outline-none"
+                          />
+                          <div className="flex items-center justify-end gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => setEditingMsgId(null)}
+                              className="px-2 py-1 rounded-md bg-white/15 hover:bg-white/25 text-white text-[10.5px] font-semibold cursor-pointer"
                             >
-                              {validAttachments.map((att) =>
-                                att.kind === "image" ? (
-                                  <button
-                                    key={att.id}
-                                    type="button"
-                                    onClick={() =>
-                                      setPreviewImage({
-                                        url: att.dataUrl,
-                                        name: att.name || "image.jpg",
-                                      })
-                                    }
-                                    className={`block rounded-xl overflow-hidden border border-white/25 bg-black/15 group/img animate-in fade-in zoom-in-95 duration-200 cursor-pointer ${
-                                      validAttachments.length === 1
-                                        ? "w-28 h-24 sm:w-32 sm:h-28"
-                                        : "w-24 h-20"
-                                    }`}
-                                    title="বড় করে দেখতে ক্লিক করুন"
-                                  >
-                                    <img
-                                      src={att.dataUrl}
-                                      alt={att.name}
-                                      className="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-300"
-                                    />
-                                  </button>
-                                ) : (
-                                  <a
-                                    key={att.id}
-                                    href={att.dataUrl}
-                                    download={att.name}
-                                    className={`flex items-center gap-2 px-2.5 py-2 rounded-xl border text-[11px] font-semibold transition ${
-                                      isVisitor
-                                        ? "bg-white/10 border-white/20 text-white hover:bg-white/20"
-                                        : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
-                                    }`}
-                                  >
-                                    <FileText size={14} className="shrink-0" />
-                                    <span className="truncate">{att.name}</span>
-                                  </a>
-                                )
-                              )}
+                              বাতিল
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => void handleEditMessageSave(msg)}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-500 hover:bg-emerald-600 text-white text-[10.5px] font-bold cursor-pointer"
+                            >
+                              <Check size={11} />
+                              <span>সেভ</span>
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <>
+                          {fileAttachments.length > 0 && (
+                            <div className="mb-2 grid gap-1.5 grid-cols-1">
+                              {fileAttachments.map((att) => (
+                                <a
+                                  key={att.id}
+                                  href={att.dataUrl}
+                                  download={att.name}
+                                  className={`flex items-center gap-2 px-2.5 py-2 rounded-xl border text-[11px] font-semibold transition ${
+                                    isVisitor
+                                      ? "bg-white/10 border-white/20 text-white hover:bg-white/20"
+                                      : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
+                                  }`}
+                                >
+                                  <FileText size={14} className="shrink-0" />
+                                  <span className="truncate">{att.name}</span>
+                                </a>
+                              ))}
                             </div>
                           )}
 
@@ -3414,17 +3439,21 @@ export default function AIChatbot() {
                             </div>
                           )}
 
-                          <div>
-                            {isVisitor ? displayText : formatTextClean(displayText)}
-                            {msg.metadata?.edited && (
-                              <span className="ml-1.5 text-[9.5px] opacity-70">
-                                (edited)
-                              </span>
-                            )}
-                          </div>
+                          {(!isAutoAttachmentPrompt && displayText.trim()) && (
+                            <div>
+                              {isVisitor
+                                ? displayText
+                                : formatTextClean(displayText)}
+                              {msg.metadata?.edited && (
+                                <span className="ml-1.5 text-[9.5px] opacity-70">
+                                  (edited)
+                                </span>
+                              )}
+                            </div>
+                          )}
                         </>
-                      );
-                    })()
+                      )}
+                    </div>
                   )}
                 </div>
               );
@@ -3952,11 +3981,11 @@ export default function AIChatbot() {
       {/* Fullscreen Image Lightbox Preview Modal (Top-Left Back/Cross + Top-Right Download) */}
       {previewImage && (
         <div
-          className="fixed inset-0 z-[100] bg-black/92 flex flex-col items-center justify-center p-4 animate-in fade-in duration-200"
+          className="fixed inset-0 z-[200] w-screen h-[100dvh] bg-black flex items-center justify-center animate-in fade-in duration-200"
           onClick={() => setPreviewImage(null)}
         >
           {/* Top Action Bar */}
-          <div className="absolute top-0 inset-x-0 px-4 py-3.5 flex items-center justify-between bg-gradient-to-b from-black/70 to-transparent z-10">
+          <div className="absolute top-0 inset-x-0 px-4 py-3.5 flex items-center justify-between bg-gradient-to-b from-black/80 to-transparent z-20">
             <button
               type="button"
               onClick={(e) => {
@@ -3965,7 +3994,7 @@ export default function AIChatbot() {
               }}
               aria-label="বন্ধ করুন"
               title="পিছনে ফিরে যান"
-              className="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center border border-white/20 backdrop-blur-xs transition cursor-pointer"
+              className="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center border border-white/25 transition cursor-pointer"
             >
               <X size={20} />
             </button>
@@ -3976,7 +4005,7 @@ export default function AIChatbot() {
               onClick={(e) => e.stopPropagation()}
               aria-label="ডাউনলোড করুন"
               title="ছবিটি ডাউনলোড করুন"
-              className="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center border border-white/20 backdrop-blur-xs transition cursor-pointer"
+              className="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center border border-white/25 transition cursor-pointer"
             >
               <Download size={19} />
             </a>
@@ -3986,7 +4015,7 @@ export default function AIChatbot() {
             src={previewImage.url}
             alt={previewImage.name}
             onClick={(e) => e.stopPropagation()}
-            className="max-w-full max-h-[82dvh] object-contain rounded-xl shadow-2xl animate-in zoom-in-95 duration-200"
+            className="w-full h-[100dvh] object-contain animate-in zoom-in-95 duration-200"
           />
         </div>
       )}

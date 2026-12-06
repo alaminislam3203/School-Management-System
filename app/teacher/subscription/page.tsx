@@ -62,26 +62,26 @@ export default function TeacherSubscriptionPage() {
         </p>
       </div>
 
-      {/* Current Active Trial Status Banner */}
-      <div className="bg-gradient-to-r from-emerald-800 via-teal-800 to-slate-900 rounded-2xl p-5 sm:p-6 text-white shadow-md border border-emerald-700/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      {/* Current Active Trial Status Banner (Matched to TeacherPortalShowcase Navy & Yellow Theme) */}
+      <div className="bg-gradient-to-r from-[#0A1E3C] via-[#0F2C59] to-[#1d4ed8] rounded-2xl p-5 sm:p-6 text-white shadow-md border border-blue-900/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-xs font-black uppercase tracking-wider text-emerald-300">
+            <span className="w-2.5 h-2.5 rounded-full bg-yellow-400 animate-pulse" />
+            <span className="text-xs font-black uppercase tracking-wider text-yellow-300">
               বর্তমান প্যাকেজ: ৩ মাস সম্পূর্ণ ফ্রি ট্রায়াল
             </span>
           </div>
           <h2 className="text-lg sm:text-xl font-black text-white">
             আপনার ফ্রি ট্রায়াল সক্রিয় রয়েছে
           </h2>
-          <p className="text-xs text-slate-300 mt-1">
+          <p className="text-xs text-blue-100/90 mt-1">
             প্রতিষ্ঠান অনবোর্ডিংয়ের মাধ্যমে আপনার একাউন্টে বিনামূল্যে প্রিমিয়াম
             ফিচার আনলক করা হয়েছে।
           </p>
         </div>
 
-        <div className="shrink-0 bg-white/10 backdrop-blur-xs border border-white/20 rounded-xl px-4 py-2.5 text-center">
-          <span className="text-[10px] font-bold text-emerald-300 block uppercase">
+        <div className="shrink-0 bg-white/10 backdrop-blur-xs border border-yellow-400/40 rounded-xl px-4 py-2.5 text-center">
+          <span className="text-[10px] font-bold text-yellow-300 block uppercase">
             বাকি সময়
           </span>
           <span className="text-2xl font-black text-white">
@@ -90,12 +90,12 @@ export default function TeacherSubscriptionPage() {
         </div>
       </div>
 
-      {/* 3 Pricing Plans matching SRS Page 3 */}
+      {/* 3 Pricing Plans matching TeacherPortalShowcase */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
         {/* Plan 1: Free Trial (৩ মাস) */}
-        <div className="bg-white rounded-2xl p-6 border-2 border-emerald-500 shadow-sm flex flex-col justify-between relative overflow-hidden">
-          <div className="absolute top-0 right-0 bg-emerald-600 text-white text-[10px] font-black px-3 py-1 rounded-bl-xl uppercase tracking-wider">
-            সক্রিয়
+        <div className="bg-white rounded-2xl p-6 border-2 border-yellow-400 shadow-sm flex flex-col justify-between relative overflow-hidden">
+          <div className="absolute top-0 right-0 bg-yellow-400 text-slate-950 text-[10px] font-black px-3 py-1 rounded-bl-xl uppercase tracking-wider">
+            ৯০ দিন ফ্রি • সক্রিয়
           </div>
 
           <div>
@@ -136,7 +136,7 @@ export default function TeacherSubscriptionPage() {
           <div className="pt-6">
             <button
               disabled
-              className="w-full py-2.5 rounded-xl bg-emerald-100 text-emerald-800 font-bold text-xs cursor-default flex items-center justify-center gap-1.5"
+              className="w-full py-2.5 rounded-xl bg-[#facc15] text-slate-950 font-black text-xs cursor-default flex items-center justify-center gap-1.5 shadow-xs"
             >
               <FaCheck className="w-3.5 h-3.5" />
               <span>বর্তমানে সক্রিয় রয়েছে</span>
@@ -195,7 +195,7 @@ export default function TeacherSubscriptionPage() {
         {/* Plan 3: Yearly Plan (৳) ২৯৯- Best Value */}
         <div className="bg-white rounded-2xl p-6 border-2 border-[#C8102E] shadow-md flex flex-col justify-between relative overflow-hidden">
           <div className="absolute top-0 right-0 bg-[#C8102E] text-white text-[10px] font-black px-3 py-1 rounded-bl-xl uppercase tracking-wider">
-            সেরা অফার • ৫৮% সাশ্রয়
+            সেরা অফার • ৪৯% সাশ্রয়
           </div>
 
           <div>
@@ -248,7 +248,7 @@ export default function TeacherSubscriptionPage() {
       {/* Subscription Policy matching SRS Page 3 */}
       <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
         <h3 className="text-sm sm:text-base font-black text-slate-800 mb-3 flex items-center gap-2">
-          <FaShieldHalved className="text-emerald-600 w-4 h-4" />
+          <FaShieldHalved className="text-[#0d6efd] w-4 h-4" />
           <span>সাবস্ক্রিপশন নীতিমালা ও নিশ্চয়তা (Subscription Policy)</span>
         </h3>
         <ul className="space-y-2 text-xs text-slate-600 font-medium leading-relaxed list-disc list-inside">

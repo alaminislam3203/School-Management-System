@@ -1881,24 +1881,19 @@ export default function Navbar() {
                       <FaArrowRightFromBracket /> লগআউট করুন
                     </button>
 
-                    <div className="pt-2 flex items-center justify-center gap-1 text-[11px] text-slate-500">
-                      <span>Develop By</span>
+                    <div className="pt-2 flex items-center justify-center">
                       <a
                         href="https://merxodevsolutions.pro.bd/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center font-bold tracking-wide text-[#0F2C59] hover:text-[#C8102E] transition-colors"
                         title="Visit Merxo Dev Solutions"
+                        className="inline-flex items-center"
                       >
-                        {"Merxo Dev Solutions".split("").map((char, index) => (
-                          <span
-                            key={index}
-                            className="animate-ocean-wave inline-block"
-                            style={{ animationDelay: `${index * 0.05}s` }}
-                          >
-                            {char === " " ? "\u00A0" : char}
-                          </span>
-                        ))}
+                        <img
+                          src="/assets/development.gif"
+                          alt="Developed by Merxo Dev Solutions"
+                          className="h-7 w-auto object-contain"
+                        />
                       </a>
                     </div>
                   </div>
@@ -2414,24 +2409,19 @@ export default function Navbar() {
                 <span>লগ আউট</span>
               </button>
 
-              <div className="flex items-center justify-center gap-1 text-[11px] text-slate-500 pt-1">
-                <span>Develop By</span>
+              <div className="flex items-center justify-center pt-1">
                 <a
                   href="https://merxodevsolutions.pro.bd/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center font-bold tracking-wide text-[#0F2C59] hover:text-[#C8102E] transition-colors"
                   title="Visit Merxo Dev Solutions"
+                  className="inline-flex items-center"
                 >
-                  {"Merxo Dev Solutions".split("").map((char, index) => (
-                    <span
-                      key={index}
-                      className="animate-ocean-wave inline-block"
-                      style={{ animationDelay: `${index * 0.05}s` }}
-                    >
-                      {char === " " ? "\u00A0" : char}
-                    </span>
-                  ))}
+                  <img
+                    src="/assets/development.gif"
+                    alt="Developed by Merxo Dev Solutions"
+                    className="h-7 w-auto object-contain"
+                  />
                 </a>
               </div>
             </div>

@@ -514,26 +514,19 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 text-xs sm:text-sm text-slate-500">
-            <span>Develop By</span>
+          <div className="flex items-center justify-center">
             <a
               href="https://merxodevsolutions.pro.bd/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center font-bold tracking-wide py-0.5 text-[#0F2C59] hover:text-[#C8102E] transition-colors"
               title="Visit Merxo Dev Solutions"
+              className="inline-flex items-center"
             >
-              {"Merxo Dev Solutions".split("").map((char, index) => (
-                <span
-                  key={index}
-                  className="animate-ocean-wave inline-block"
-                  style={{
-                    animationDelay: `${index * 0.05}s`,
-                  }}
-                >
-                  {char === " " ? "\u00A0" : char}
-                </span>
-              ))}
+              <img
+                src="/assets/development.gif"
+                alt="Developed by Merxo Dev Solutions"
+                className="h-8 sm:h-9 w-auto object-contain"
+              />
             </a>
           </div>
         </div>

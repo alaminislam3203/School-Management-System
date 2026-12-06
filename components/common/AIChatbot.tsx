@@ -60,6 +60,66 @@ const DEFAULT_SUGGESTIONS = [
   "শিক্ষক পোর্টাল ও OMR টুলস",
 ];
 
+function splitSpeechChunks(text: string, maxLen = 140): string[] {
+  const parts = String(text || "")
+    .split(/(?<=[।!?.\n])\s*/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  const chunks: string[] = [];
+  let buf = "";
+  for (const part of parts) {
+    if (!buf) {
+      buf = part;
+    } else if (buf.length + 1 + part.length <= maxLen) {
+      buf = `${buf} ${part}`;
+    } else {
+      chunks.push(buf);
+      buf = part;
+    }
+  }
+  if (buf) chunks.push(buf);
+  return chunks.length > 0 ? chunks : [text];
+}
+
+function pcm16Base64ToArrayBuffer(
+  base64Data: string,
+  mimeType = "audio/L16;rate=24000"
+): { buffer: ArrayBuffer; isWav: boolean } {
+  const binary = atob(base64Data);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  if (/mp3|mpeg|wav|ogg|webm|aac|mp4/i.test(mimeType) && !/L16|pcm/i.test(mimeType)) {
+    return { buffer: bytes.buffer, isWav: false };
+  }
+  const rateMatch = mimeType.match(/rate=(\d+)/i);
+  const sampleRate = rateMatch ? Number(rateMatch[1]) || 24000 : 24000;
+
+  const wavBuffer = new ArrayBuffer(44 + bytes.length);
+  const view = new DataView(wavBuffer);
+  const writeStr = (offset: number, str: string) => {
+    for (let i = 0; i < str.length; i++) {
+      view.setUint8(offset + i, str.charCodeAt(i));
+    }
+  };
+  writeStr(0, "RIFF");
+  view.setUint32(4, 36 + bytes.length, true);
+  writeStr(8, "WAVE");
+  writeStr(12, "fmt ");
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
+  writeStr(36, "data");
+  view.setUint32(40, bytes.length, true);
+  new Uint8Array(wavBuffer, 44).set(bytes);
+  return { buffer: wavBuffer, isWav: true };
+}
+
 function pcm16Base64ToPlayableUrl(
   base64Data: string,
   mimeType = "audio/L16;rate=24000"
@@ -67,38 +127,8 @@ function pcm16Base64ToPlayableUrl(
   if (/mp3|mpeg|wav|ogg|webm|aac|mp4/i.test(mimeType) && !/L16|pcm/i.test(mimeType)) {
     return { url: `data:${mimeType};base64,${base64Data}`, revoke: false };
   }
-  const rateMatch = mimeType.match(/rate=(\d+)/i);
-  const sampleRate = rateMatch ? Number(rateMatch[1]) || 24000 : 24000;
-
-  const binary = atob(base64Data);
-  const pcmBytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) {
-    pcmBytes[i] = binary.charCodeAt(i);
-  }
-
-  // Prepend standard 44-byte WAV header for raw PCM/L16
-  const wavHeader = new ArrayBuffer(44);
-  const view = new DataView(wavHeader);
-  const writeStr = (offset: number, str: string) => {
-    for (let i = 0; i < str.length; i++) {
-      view.setUint8(offset + i, str.charCodeAt(i));
-    }
-  };
-  writeStr(0, "RIFF");
-  view.setUint32(4, 36 + pcmBytes.length, true);
-  writeStr(8, "WAVE");
-  writeStr(12, "fmt ");
-  view.setUint32(16, 16, true); // PCM chunk size
-  view.setUint16(20, 1, true); // PCM format
-  view.setUint16(22, 1, true); // Mono
-  view.setUint32(24, sampleRate, true);
-  view.setUint32(28, sampleRate * 2, true); // byte rate
-  view.setUint16(32, 2, true); // block align
-  view.setUint16(34, 16, true); // bits per sample
-  writeStr(36, "data");
-  view.setUint32(40, pcmBytes.length, true);
-
-  const blob = new Blob([wavHeader, pcmBytes], { type: "audio/wav" });
+  const { buffer } = pcm16Base64ToArrayBuffer(base64Data, mimeType);
+  const blob = new Blob([buffer], { type: "audio/wav" });
   return { url: URL.createObjectURL(blob), revoke: true };
 }
 
@@ -255,6 +285,7 @@ export default function AIChatbot() {
   const recordedChunksRef = useRef<Blob[]>([]);
   const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
   const ttsAudioRef = useRef<HTMLAudioElement | null>(null);
+  const voicePlaybackCtxRef = useRef<AudioContext | null>(null);
   const speechTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const silenceDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const speechKeepAliveRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -714,7 +745,12 @@ export default function AIChatbot() {
     };
   }, [endVoiceCall]);
 
-  const speakAndContinueRef = useRef<(text: string) => void>(() => {});
+  const speakAndContinueRef = useRef<
+    (
+      text: string,
+      preloadedTts?: { audioBase64: string; mimeType?: string } | null
+    ) => void
+  >(() => {});
 
   const processVoiceTurnRef = useRef<(spokenText: string) => Promise<void>>(
     async () => {}
@@ -812,7 +848,7 @@ export default function AIChatbot() {
           return;
         }
 
-        // Fast silence submit (~750ms after last spoken word) instead of waiting 2s
+        // Fast silence submit (~500ms after last spoken word) for instant response
         if (silenceDebounceRef.current) clearTimeout(silenceDebounceRef.current);
         silenceDebounceRef.current = setTimeout(() => {
           if (
@@ -822,7 +858,7 @@ export default function AIChatbot() {
           ) {
             submitTurnOnce(latestTranscript);
           }
-        }, 750);
+        }, 500);
       };
 
       rec.onerror = (ev) => {
@@ -895,6 +931,69 @@ export default function AIChatbot() {
       }
     };
 
+    const playDecodedAudioBuffer = async (
+      audioBase64: string,
+      mimeType?: string
+    ): Promise<boolean> => {
+      // 1. Prefer pre-unlocked AudioContext (bypasses Chrome/Safari async autoplay block)
+      try {
+        const AudioCtxCtor =
+          window.AudioContext ||
+          (window as unknown as { webkitAudioContext: typeof AudioContext })
+            .webkitAudioContext;
+        if (AudioCtxCtor) {
+          if (
+            !voicePlaybackCtxRef.current ||
+            voicePlaybackCtxRef.current.state === "closed"
+          ) {
+            voicePlaybackCtxRef.current = new AudioCtxCtor();
+          }
+          const ctx = voicePlaybackCtxRef.current;
+          if (ctx.state === "suspended") await ctx.resume();
+          const { buffer } = pcm16Base64ToArrayBuffer(audioBase64, mimeType);
+          const decoded = await ctx.decodeAudioData(buffer.slice(0));
+          if (!callActiveRef.current) return true;
+          const src = ctx.createBufferSource();
+          src.buffer = decoded;
+          src.connect(ctx.destination);
+          activePlaySourcesRef.current.push(src);
+          src.onended = () => {
+            activePlaySourcesRef.current = activePlaySourcesRef.current.filter(
+              (s) => s !== src
+            );
+            if (activePlaySourcesRef.current.length === 0) {
+              resumeListening();
+            }
+          };
+          src.start(0);
+          return true;
+        }
+      } catch {
+        // Fall through to HTMLAudioElement fallback
+      }
+
+      // 2. HTMLAudioElement fallback
+      try {
+        const { url, revoke } = pcm16Base64ToPlayableUrl(audioBase64, mimeType);
+        const audio = new Audio(url);
+        ttsAudioRef.current = audio;
+        audio.onended = () => {
+          if (revoke) URL.revokeObjectURL(url);
+          ttsAudioRef.current = null;
+          resumeListening();
+        };
+        audio.onerror = () => {
+          if (revoke) URL.revokeObjectURL(url);
+          ttsAudioRef.current = null;
+          resumeListening();
+        };
+        await audio.play();
+        return true;
+      } catch {
+        return false;
+      }
+    };
+
     const playServerTtsAudio = async (clean: string, lang: "bn" | "en") => {
       try {
         const res = await fetch("/api/chat/voice", {
@@ -913,24 +1012,11 @@ export default function AIChatbot() {
         };
         if (!callActiveRef.current) return;
         if (data.success && data.audioBase64) {
-          const { url, revoke } = pcm16Base64ToPlayableUrl(
+          const played = await playDecodedAudioBuffer(
             data.audioBase64,
             data.mimeType
           );
-          const audio = new Audio(url);
-          ttsAudioRef.current = audio;
-          audio.onended = () => {
-            if (revoke) URL.revokeObjectURL(url);
-            ttsAudioRef.current = null;
-            resumeListening();
-          };
-          audio.onerror = () => {
-            if (revoke) URL.revokeObjectURL(url);
-            ttsAudioRef.current = null;
-            resumeListening();
-          };
-          await audio.play();
-          return;
+          if (played) return;
         }
       } catch {
         // Fallback to listening cleanly
@@ -938,7 +1024,10 @@ export default function AIChatbot() {
       resumeListening();
     };
 
-    speakAndContinueRef.current = (rawText: string) => {
+    speakAndContinueRef.current = (
+      rawText: string,
+      preloadedTts?: { audioBase64: string; mimeType?: string } | null
+    ) => {
       if (!callActiveRef.current) return;
       stopAiAudioPlayback();
       const clean = stripMarkdownForSpeech(rawText);
@@ -948,6 +1037,17 @@ export default function AIChatbot() {
       }
       setCallAiCaption(clean);
       setCallStage("speaking");
+
+      if (preloadedTts?.audioBase64) {
+        void (async () => {
+          const ok = await playDecodedAudioBuffer(
+            preloadedTts.audioBase64,
+            preloadedTts.mimeType
+          );
+          if (!ok) resumeListening();
+        })();
+        return;
+      }
 
       const hasBn = /[\u0980-\u09FF]/.test(clean);
       const voices =
@@ -968,7 +1068,7 @@ export default function AIChatbot() {
       if (
         typeof window === "undefined" ||
         !("speechSynthesis" in window) ||
-        (hasBn && !bnVoice && voices.length > 0)
+        (hasBn && !bnVoice)
       ) {
         void playServerTtsAudio(clean, hasBn ? "bn" : "en");
         return;
@@ -977,23 +1077,23 @@ export default function AIChatbot() {
       const startBrowserSpeak = () => {
         if (!callActiveRef.current) return;
         try {
-          const utter = new SpeechSynthesisUtterance(clean);
-          const chosen = hasBn ? bnVoice : enVoice;
-          if (chosen) utter.voice = chosen;
-          utter.lang = hasBn ? "bn-BD" : "en-US";
-          utter.rate = 1.04;
-
+          const chunks = splitSpeechChunks(clean);
+          let chunkIdx = 0;
+          let startedAny = false;
           let settled = false;
+
           const finishOnce = () => {
             if (settled) return;
             settled = true;
             resumeListening();
           };
 
-          utter.onend = finishOnce;
-          utter.onerror = () => {
+          const fallbackToNeural = () => {
             if (settled) return;
             settled = true;
+            try {
+              window.speechSynthesis.cancel();
+            } catch {}
             if (speechTimerRef.current) {
               clearTimeout(speechTimerRef.current);
               speechTimerRef.current = null;
@@ -1005,21 +1105,55 @@ export default function AIChatbot() {
             void playServerTtsAudio(clean, hasBn ? "bn" : "en");
           };
 
-          // Keepalive & watchdog so Chrome never hangs mid-utterance
+          const speakNextChunk = () => {
+            if (settled || !callActiveRef.current) return;
+            if (chunkIdx >= chunks.length) {
+              finishOnce();
+              return;
+            }
+            const chunkText = chunks[chunkIdx++];
+            const utter = new SpeechSynthesisUtterance(chunkText);
+            const chosen = hasBn ? bnVoice : enVoice;
+            if (chosen) utter.voice = chosen;
+            utter.lang = chosen?.lang || (hasBn ? "bn-BD" : "en-US");
+            utter.rate = 1.05;
+
+            utter.onstart = () => {
+              startedAny = true;
+            };
+            utter.onend = () => {
+              if (!settled && callActiveRef.current) {
+                speakNextChunk();
+              }
+            };
+            utter.onerror = () => {
+              if (!startedAny) {
+                fallbackToNeural();
+              } else {
+                finishOnce();
+              }
+            };
+
+            window.speechSynthesis.speak(utter);
+            window.speechSynthesis.resume();
+          };
+
+          // Watchdog: if browser TTS does not emit onstart within 900ms, switch to server audio
+          speechTimerRef.current = setTimeout(() => {
+            if (!startedAny && !settled && callActiveRef.current) {
+              fallbackToNeural();
+            }
+          }, 900);
+
           speechKeepAliveRef.current = setInterval(() => {
             try {
               if (window.speechSynthesis.speaking) {
                 window.speechSynthesis.resume();
               }
             } catch {}
-          }, 8000);
-          speechTimerRef.current = setTimeout(
-            finishOnce,
-            Math.max(4000, clean.length * 110)
-          );
+          }, 7000);
 
-          window.speechSynthesis.speak(utter);
-          window.speechSynthesis.resume();
+          speakNextChunk();
         } catch {
           void playServerTtsAudio(clean, hasBn ? "bn" : "en");
         }
@@ -1031,7 +1165,7 @@ export default function AIChatbot() {
         window.speechSynthesis.pending
       ) {
         window.speechSynthesis.cancel();
-        speechTimerRef.current = setTimeout(startBrowserSpeak, 50);
+        speechTimerRef.current = setTimeout(startBrowserSpeak, 45);
       } else {
         startBrowserSpeak();
       }
@@ -1045,6 +1179,15 @@ export default function AIChatbot() {
       setCallStage("thinking");
       setCallUserCaption(spokenText.trim());
 
+      const voices =
+        voicesRef.current.length > 0
+          ? voicesRef.current
+          : typeof window !== "undefined" && "speechSynthesis" in window
+            ? window.speechSynthesis.getVoices() || []
+            : [];
+      const hasBnVoice = voices.some((v) => /^bn/i.test(v.lang));
+      const needsServerTts = callLangRef.current === "bn" && !hasBnVoice;
+
       try {
         const res = await fetch("/api/chat", {
           method: "POST",
@@ -1054,6 +1197,7 @@ export default function AIChatbot() {
             message: spokenText.trim(),
             pageUrl: pathname,
             voiceMode: true,
+            includeTts: needsServerTts,
             visitorName: authSession?.user?.name || undefined,
             visitorEmail: authSession?.user?.email || undefined,
             visitorImage: authSession?.user?.image || undefined,
@@ -1063,6 +1207,7 @@ export default function AIChatbot() {
         const data = (await res.json()) as {
           userMessage?: ChatMsg;
           replyMessage?: ChatMsg | null;
+          ttsAudio?: { audioBase64: string; mimeType?: string } | null;
           error?: string;
         };
 
@@ -1086,7 +1231,10 @@ export default function AIChatbot() {
           return nextList;
         });
 
-        speakAndContinueRef.current(data.replyMessage.content);
+        speakAndContinueRef.current(
+          data.replyMessage.content,
+          data.ttsAudio || null
+        );
       } catch {
         if (callActiveRef.current) {
           speakAndContinueRef.current("নেটওয়ার্ক সমস্যা হয়েছে, অনুগ্রহ করে আবার বলুন।");
@@ -1179,6 +1327,35 @@ export default function AIChatbot() {
     if (inCall) return;
     unlockChatAudio();
     if (soundEnabled) playVisitorMessageSound();
+
+    // Synchronously unlock AudioContext & SpeechSynthesis right on user tap so async speech never gets blocked
+    try {
+      const AudioCtxCtor =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext })
+          .webkitAudioContext;
+      if (AudioCtxCtor) {
+        if (
+          !voicePlaybackCtxRef.current ||
+          voicePlaybackCtxRef.current.state === "closed"
+        ) {
+          voicePlaybackCtxRef.current = new AudioCtxCtor();
+        }
+        const ctx = voicePlaybackCtxRef.current;
+        if (ctx.state === "suspended") void ctx.resume();
+        const emptyBuf = ctx.createBuffer(1, 1, 22050);
+        const s = ctx.createBufferSource();
+        s.buffer = emptyBuf;
+        s.connect(ctx.destination);
+        s.start(0);
+      }
+      if ("speechSynthesis" in window) {
+        voicesRef.current = window.speechSynthesis.getVoices() || [];
+        const silent = new SpeechSynthesisUtterance(" ");
+        silent.volume = 0;
+        window.speechSynthesis.speak(silent);
+      }
+    } catch {}
 
     callActiveRef.current = true;
     callMutedRef.current = false;

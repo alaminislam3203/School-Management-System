@@ -664,10 +664,14 @@ async function callExternalLLM({
   result: { text: string; provider: string } | null;
   providerErrors: string[];
 }> {
+  const isAcademyQuery =
+    /shikkha|শিক্ষানোভা|কোর্স|course|pdf|শিট|quiz|কুইজ|fee|ফি|omr|teacher|টিচার|রুটিন|নোটিশ|notice|ভর্তি|admission|result|রেজাল্ট|রবিউল|যোগাযোগ/i.test(
+      userMessage
+    );
   const systemPrompt = buildSystemPrompt(
     lang,
     config.customInstructions || "",
-    liveSummary,
+    voiceMode && !isAcademyQuery ? "" : liveSummary,
     pageUrl,
     voiceMode
   );
@@ -676,7 +680,7 @@ async function callExternalLLM({
   const wantsLong = /বিস্তারিত|রচনা|essay|story|গল্প|code|program|কবিতা|লিখে দাও/i.test(
     userMessage
   );
-  const maxTokens = wantsLong ? 1600 : voiceMode ? 480 : 1024;
+  const maxTokens = wantsLong ? 1600 : voiceMode ? 280 : 1024;
   const openRouterKey = getOpenRouterApiKey();
   const providerErrors: string[] = [];
 

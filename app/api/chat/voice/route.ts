@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getAiConfig } from "@/lib/chatStore";
 import { buildSystemPrompt, getLiveKnowledge } from "@/lib/aiEngine";
+import { synthesizeGeminiTts } from "@/lib/voiceTts";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 
 export const dynamic = "force-dynamic";
@@ -196,75 +197,17 @@ export async function POST(req: Request) {
 
     // 2A. Fast Neural TTS Fallback (for browsers without Bengali voice installed)
     if (body.action === "tts") {
-      const cleanText = String(body.text || "").trim().slice(0, 700);
-      if (!cleanText || !config.geminiApiKey) {
+      if (!body.text?.trim() || !config.geminiApiKey) {
         return NextResponse.json({ success: false }, { status: 400 });
       }
-      const ttsModels = [
-        "gemini-2.5-flash-preview-tts",
-        "gemini-3.5-flash-lite",
-        "gemini-2.0-flash",
-      ];
-      for (const model of ttsModels) {
-        try {
-          const ttsRes = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
-              config.geminiApiKey
-            )}`,
-            {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              signal: AbortSignal.timeout(6000),
-              body: JSON.stringify({
-                contents: [
-                  {
-                    role: "user",
-                    parts: [
-                      {
-                        text:
-                          lang === "en"
-                            ? `Read aloud naturally without adding anything: ${cleanText}`
-                            : `স্বাভাবিক ও স্পষ্ট কণ্ঠে হুবহু নিচের লেখাটি পড়ে শোনাও (অতিরিক্ত কিছু বলবে না): ${cleanText}`,
-                      },
-                    ],
-                  },
-                ],
-                generationConfig: {
-                  responseModalities: ["AUDIO"],
-                  speechConfig: {
-                    voiceConfig: {
-                      prebuiltVoiceConfig: { voiceName: "Aoede" },
-                    },
-                  },
-                },
-              }),
-            }
-          );
-          if (ttsRes.ok) {
-            const ttsData = (await ttsRes.json()) as {
-              candidates?: {
-                content?: {
-                  parts?: {
-                    inlineData?: { mimeType?: string; data?: string };
-                  }[];
-                };
-              }[];
-            };
-            const audioPart = ttsData?.candidates?.[0]?.content?.parts?.find(
-              (p) => p.inlineData?.data
-            )?.inlineData;
-            if (audioPart?.data) {
-              return NextResponse.json({
-                success: true,
-                audioBase64: audioPart.data,
-                mimeType: audioPart.mimeType || "audio/L16;rate=24000",
-                model,
-              });
-            }
-          }
-        } catch {
-          // Try next model
-        }
+      const tts = await synthesizeGeminiTts(body.text, lang, config.geminiApiKey);
+      if (tts) {
+        return NextResponse.json({
+          success: true,
+          audioBase64: tts.audioBase64,
+          mimeType: tts.mimeType,
+          model: tts.model,
+        });
       }
       return NextResponse.json({ success: false });
     }

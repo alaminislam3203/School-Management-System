@@ -4,12 +4,14 @@ import {
   addChatMessage,
   getSessionMessages,
   updateSessionState,
+  getAiConfig,
 } from "@/lib/chatStore";
 import {
   generateAiResponse,
   detectLanguage,
   type ChatActionButton,
 } from "@/lib/aiEngine";
+import { synthesizeGeminiTts } from "@/lib/voiceTts";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 
 export const dynamic = "force-dynamic";
@@ -88,6 +90,7 @@ export async function POST(req: Request) {
       pageUrl?: string;
       action?: string;
       voiceMode?: boolean;
+      includeTts?: boolean;
       visitorName?: string;
       visitorEmail?: string;
       visitorPhone?: string;
@@ -100,6 +103,7 @@ export async function POST(req: Request) {
       pageUrl = "/",
       action,
       voiceMode = false,
+      includeTts = false,
       visitorName,
       visitorEmail,
       visitorPhone,
@@ -224,19 +228,31 @@ export async function POST(req: Request) {
       voiceMode: Boolean(voiceMode),
     });
 
-    const aiMsg = await addChatMessage({
-      sessionId: session.id,
-      sender: "ai",
-      senderName: "Nova AI",
-      senderRole: "AI Academic Assistant",
-      content: aiResult.reply,
-      metadata: {
-        provider: aiResult.provider,
-        suggestions: aiResult.suggestions,
-        actions: aiResult.actions as ChatActionButton[],
-      },
-      incrementAdminUnread: false,
-    });
+    const ttsLang: "bn" | "en" = /[\u0980-\u09FF]/.test(aiResult.reply)
+      ? "bn"
+      : "en";
+    const [aiMsg, ttsAudio] = await Promise.all([
+      addChatMessage({
+        sessionId: session.id,
+        sender: "ai",
+        senderName: "Nova AI",
+        senderRole: "AI Academic Assistant",
+        content: aiResult.reply,
+        metadata: {
+          provider: aiResult.provider,
+          suggestions: aiResult.suggestions,
+          actions: aiResult.actions as ChatActionButton[],
+        },
+        incrementAdminUnread: false,
+      }),
+      voiceMode && includeTts
+        ? getAiConfig().then((cfg) =>
+            cfg.geminiApiKey
+              ? synthesizeGeminiTts(aiResult.reply, ttsLang, cfg.geminiApiKey)
+              : null
+          )
+        : Promise.resolve(null),
+    ]);
 
     return NextResponse.json({
       sessionId: session.id,
@@ -246,6 +262,12 @@ export async function POST(req: Request) {
       replyMessage: aiMsg,
       suggestions: aiResult.suggestions,
       actions: aiResult.actions,
+      ttsAudio: ttsAudio
+        ? {
+            audioBase64: ttsAudio.audioBase64,
+            mimeType: ttsAudio.mimeType,
+          }
+        : null,
     });
   } catch (err) {
     console.error("[/api/chat POST] error:", err);

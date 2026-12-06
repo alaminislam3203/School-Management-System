@@ -1,12 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Hind_Siliguri,
-  Exo_2,
-  Noto_Sans_Bengali,
-  Noto_Serif_Bengali,
-  Poppins,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
+import { Hind_Siliguri, Exo_2 } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import AuthProvider from "@/components/AuthProvider";
@@ -41,42 +34,10 @@ const hindSiliguri = Hind_Siliguri({
   preload: false,
 });
 
-const notoSansBengali = Noto_Sans_Bengali({
-  weight: ["400", "500", "600", "700"],
-  subsets: ["bengali"],
-  variable: "--font-noto-bengali",
-  display: "swap",
-  preload: false,
-});
-
-const notoSerifBengali = Noto_Serif_Bengali({
-  weight: ["400", "600", "700"],
-  subsets: ["bengali"],
-  variable: "--font-noto-serif-bengali",
-  display: "swap",
-  preload: false,
-});
-
 const exo2 = Exo_2({
   weight: ["400", "600", "700"],
   subsets: ["latin"],
   variable: "--font-exo2",
-  display: "swap",
-  preload: false,
-});
-
-const poppins = Poppins({
-  weight: ["400", "600", "700"],
-  subsets: ["latin"],
-  variable: "--font-poppins",
-  display: "swap",
-  preload: false,
-});
-
-const plusJakarta = Plus_Jakarta_Sans({
-  weight: ["400", "600", "700"],
-  subsets: ["latin"],
-  variable: "--font-jakarta",
   display: "swap",
   preload: false,
 });
@@ -577,7 +538,7 @@ export default async function RootLayout({
   return (
     <html
       lang="bn"
-      className={`scroll-smooth ${exo2.variable} ${hindSiliguri.variable} ${liAdorNoirrit.variable} ${notoSansBengali.variable} ${notoSerifBengali.variable} ${poppins.variable} ${plusJakarta.variable}`}
+      className={`scroll-smooth ${exo2.variable} ${hindSiliguri.variable} ${liAdorNoirrit.variable}`}
       suppressHydrationWarning
     >
       <head>

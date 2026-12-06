@@ -143,13 +143,13 @@ export const BUILTIN_BANGLA_FONTS = [
   {
     id: "noto-sans-bengali",
     label: "Noto Sans Bengali (গুগল নোটো স্যান্স)",
-    cssValue: "var(--font-noto-bengali)",
+    cssValue: "'Noto Sans Bengali', var(--font-hind-siliguri)",
     previewSample: "শিক্ষানোভা একাডেমি — পরিচ্ছন্ন আধুনিক বাংলা",
   },
   {
     id: "noto-serif-bengali",
     label: "Noto Serif Bengali (ক্লাসিক ছাপা ফন্ট)",
-    cssValue: "var(--font-noto-serif-bengali)",
+    cssValue: "'Noto Serif Bengali', var(--font-hind-siliguri)",
     previewSample: "শিক্ষানোভা একাডেমি — বই ও পরীক্ষার আদর্শ ফন্ট",
   },
 ];
@@ -163,12 +163,12 @@ export const BUILTIN_ENGLISH_FONTS = [
   {
     id: "poppins",
     label: "Poppins (মডার্ন জ্যামিতিক)",
-    cssValue: "var(--font-poppins)",
+    cssValue: "'Poppins', var(--font-exo2)",
   },
   {
     id: "jakarta",
     label: "Plus Jakarta Sans (প্রিমিয়াম UI)",
-    cssValue: "var(--font-jakarta)",
+    cssValue: "'Plus Jakarta Sans', var(--font-exo2)",
   },
 ];
 
@@ -263,6 +263,22 @@ export function generateAppearanceCss(
   const scaleValue =
     s.fontScale === "compact" ? "0.94" : s.fontScale === "large" ? "1.06" : "1";
 
+  const googleImports: string[] = [];
+  if (s.banglaFont === "noto-sans-bengali") {
+    googleImports.push("family=Noto+Sans+Bengali:wght@400;500;600;700");
+  } else if (s.banglaFont === "noto-serif-bengali") {
+    googleImports.push("family=Noto+Serif+Bengali:wght@400;600;700");
+  }
+  if (s.englishFont === "poppins") {
+    googleImports.push("family=Poppins:wght@400;600;700");
+  } else if (s.englishFont === "jakarta") {
+    googleImports.push("family=Plus+Jakarta+Sans:wght@400;600;700");
+  }
+  const googleImportRule =
+    googleImports.length > 0
+      ? `@import url('https://fonts.googleapis.com/css2?${googleImports.join("&")}&display=swap');\n`
+      : "";
+
   const fontFaceRules = localFontFaces
     .map(
       (face) => `@font-face {
@@ -333,7 +349,7 @@ html, body {
 `
         : "";
 
-  return `${fontFaceRules}
+  return `${googleImportRule}${fontFaceRules}
 :root {
   --sn-primary: ${s.primaryColor};
   --sn-secondary: ${s.secondaryColor};

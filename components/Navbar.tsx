@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useEffect, useMemo } from "react";
+import React, { useState, useRef, useEffect, useMemo, useCallback } from "react";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import Logo from "@/components/common/Logo";
@@ -9,6 +9,13 @@ import { useSession, signOut } from "next-auth/react";
 import { confirmSignOut } from "@/lib/logout";
 import { IoLogInOutline } from "react-icons/io5";
 import { CiSearch } from "react-icons/ci";
+import { FiMic } from "react-icons/fi";
+import {
+  getNavTargetsForRole,
+  matchVoiceTarget,
+  type NavRoleScope,
+  type VoiceNavTarget,
+} from "@/lib/voiceNavigation";
 import {
   FaYoutube,
   FaFacebook,
@@ -340,6 +347,23 @@ export default function Navbar() {
   const mobileSearchInputRef = useRef<HTMLInputElement>(null);
   const mobileSearchContainerRef = useRef<HTMLDivElement>(null);
 
+  // Role-Aware Voice Search States & Refs
+  const [isVoiceListening, setIsVoiceListening] = useState(false);
+  const [voiceFeedback, setVoiceFeedback] = useState<{
+    type: "listening" | "success" | "warn" | "error";
+    text: string;
+    suggestedHref?: string;
+    suggestedLabel?: string;
+  } | null>(null);
+  const voiceActiveRef = useRef(false);
+  const voiceRecRef = useRef<{ stop: () => void; abort: () => void } | null>(
+    null
+  );
+  const voiceRecorderRef = useRef<MediaRecorder | null>(null);
+  const voiceStreamRef = useRef<MediaStream | null>(null);
+  const voiceSilenceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const voiceClearTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   useEffect(() => {
     setMounted(true);
   }, []);
@@ -463,6 +487,64 @@ export default function Navbar() {
     .trim();
   const displayUserName = liveName || session?.user?.name || "ব্যবহারকারী";
 
+  const preferredRoleScope: NavRoleScope = !session?.user
+    ? "PUBLIC"
+    : effectiveRole === "ADMIN"
+      ? "ADMIN"
+      : effectiveRole === "TEACHER"
+        ? "TEACHER"
+        : "STUDENT";
+
+  const roleNavTargets = useMemo<VoiceNavTarget[]>(
+    () => getNavTargetsForRole(effectiveRole, Boolean(session?.user)),
+    [effectiveRole, session?.user]
+  );
+
+  const roleSearchItems = useMemo(
+    () =>
+      roleNavTargets.map((item) => ({
+        id: item.id,
+        title: item.title,
+        shortLabel: item.shortLabel,
+        subtitle: item.subtitle,
+        categoryLabel: item.categoryLabel,
+        href: item.href,
+        badge: item.badge,
+        scope: item.scope,
+        aliases: item.aliases,
+        keywords: `${item.aliases.join(" ")} ${item.categoryLabel} ${item.shortLabel}`,
+      })),
+    [roleNavTargets]
+  );
+
+  const searchableVoicePoolRef = useRef<
+    Array<{
+      id: string;
+      title: string;
+      shortLabel?: string;
+      href: string;
+      aliases?: string[];
+      keywords?: string;
+      scope?: NavRoleScope;
+    }>
+  >([]);
+  searchableVoicePoolRef.current = [
+    ...roleSearchItems,
+    ...dbSearchItems.map((d) => ({
+      id: String(d.id || d.href),
+      title: String(d.title || ""),
+      shortLabel: String(d.title || ""),
+      href: String(d.href || "/"),
+      keywords: `${d.keywords || ""} ${d.categoryLabel || ""} ${d.subtitle || ""}`,
+      scope: "PUBLIC" as NavRoleScope,
+    })),
+    ...INSTANT_SITE_INDEX.map((p) => ({
+      ...p,
+      shortLabel: p.title,
+      scope: "PUBLIC" as NavRoleScope,
+    })),
+  ];
+
   // Track window scroll to smoothly animate top announcement bar in and out
   useEffect(() => {
     const handleScroll = () => {
@@ -558,7 +640,7 @@ export default function Navbar() {
   }, [pathname]);
 
   // Preload DB search items silently in the background once when search opens
-  const ensureDbIndexLoaded = () => {
+  const ensureDbIndexLoaded = useCallback(() => {
     if (dbFetchedRef.current) return;
     dbFetchedRef.current = true;
 
@@ -583,12 +665,409 @@ export default function Navbar() {
         }
       })
       .catch(() => {});
-  };
+  }, []);
 
-  // 0ms Instant Synchronous Search Filtering (Zero Loading Delay)
+  const stopVoiceNav = useCallback(() => {
+    voiceActiveRef.current = false;
+    setIsVoiceListening(false);
+    if (voiceSilenceRef.current) {
+      clearTimeout(voiceSilenceRef.current);
+      voiceSilenceRef.current = null;
+    }
+    if (voiceRecRef.current) {
+      try {
+        voiceRecRef.current.abort();
+      } catch {}
+      voiceRecRef.current = null;
+    }
+    if (
+      voiceRecorderRef.current &&
+      voiceRecorderRef.current.state !== "inactive"
+    ) {
+      try {
+        voiceRecorderRef.current.stop();
+      } catch {}
+    }
+    voiceRecorderRef.current = null;
+    if (voiceStreamRef.current) {
+      voiceStreamRef.current.getTracks().forEach((t) => t.stop());
+      voiceStreamRef.current = null;
+    }
+  }, []);
+
+  const scheduleFeedbackClear = useCallback((ms = 5500) => {
+    if (voiceClearTimerRef.current) clearTimeout(voiceClearTimerRef.current);
+    voiceClearTimerRef.current = setTimeout(() => {
+      setVoiceFeedback(null);
+    }, ms);
+  }, []);
+
+  const handleVoiceCommandText = useCallback(
+    (spokenText: string) => {
+      const trimmed = spokenText.trim();
+      if (!trimmed) {
+        setVoiceFeedback({
+          type: "warn",
+          text: "ঠিকমতো শুনতে পাইনি, অনুগ্রহ করে আবার বলুন।",
+        });
+        scheduleFeedbackClear(6500);
+        return;
+      }
+
+      const { best, bestScore } = matchVoiceTarget(
+        trimmed,
+        searchableVoicePoolRef.current,
+        preferredRoleScope
+      );
+
+      if (best && bestScore >= 46) {
+        setSearchQuery("");
+        setSearchOpen(false);
+        setMobileSearchOpen(false);
+        const label = best.shortLabel || best.title;
+        setVoiceFeedback({
+          type: "success",
+          text: `✓ "${trimmed}" → ${label}`,
+        });
+        scheduleFeedbackClear(2800);
+        toast.success(`🎙️ ${label} ওপেন করা হয়েছে`);
+        router.push(best.href);
+        return;
+      }
+
+      if (best && bestScore >= 26) {
+        const label = best.shortLabel || best.title;
+        setVoiceFeedback({
+          type: "warn",
+          text: `"${trimmed}" স্পষ্ট বোঝা যায়নি—আপনি কি "${label}" যেতে চান? আবার বলুন বা নিচে ট্যাপ করুন।`,
+          suggestedHref: best.href,
+          suggestedLabel: label,
+        });
+        scheduleFeedbackClear(9000);
+        return;
+      }
+
+      setVoiceFeedback({
+        type: "error",
+        text: `"${trimmed}" নামে বা সম্পর্কিত কোনো পেইজ/ট্যাব পাওয়া যায়নি। আবার বলুন।`,
+      });
+      scheduleFeedbackClear(7000);
+    },
+    [preferredRoleScope, router, scheduleFeedbackClear]
+  );
+
+  const toggleVoiceSearch = useCallback(async () => {
+    ensureDbIndexLoaded();
+    if (voiceClearTimerRef.current) {
+      clearTimeout(voiceClearTimerRef.current);
+      voiceClearTimerRef.current = null;
+    }
+
+    if (voiceActiveRef.current) {
+      if (
+        voiceRecorderRef.current &&
+        voiceRecorderRef.current.state !== "inactive"
+      ) {
+        voiceActiveRef.current = false;
+        setIsVoiceListening(false);
+        try {
+          voiceRecorderRef.current.stop();
+        } catch {}
+        return;
+      }
+      stopVoiceNav();
+      setVoiceFeedback(null);
+      return;
+    }
+
+    if (typeof window !== "undefined") {
+      if (window.innerWidth < 1024) {
+        setMobileOpen(false);
+        setMobileSearchOpen(true);
+      } else {
+        setSearchOpen(true);
+      }
+    }
+
+    if (typeof window === "undefined" || !window.isSecureContext) {
+      setVoiceFeedback({
+        type: "error",
+        text: "HTTPS বা localhost ছাড়া মাইক কাজ করবে না।",
+      });
+      scheduleFeedbackClear(5000);
+      return;
+    }
+
+    const win = window as unknown as {
+      SpeechRecognition?: new () => {
+        lang: string;
+        interimResults: boolean;
+        continuous: boolean;
+        maxAlternatives: number;
+        onresult: ((ev: {
+          results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }>;
+        }) => void) | null;
+        onerror: ((ev: { error?: string }) => void) | null;
+        onend: (() => void) | null;
+        start: () => void;
+        stop: () => void;
+        abort: () => void;
+      };
+      webkitSpeechRecognition?: new () => {
+        lang: string;
+        interimResults: boolean;
+        continuous: boolean;
+        maxAlternatives: number;
+        onresult: ((ev: {
+          results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }>;
+        }) => void) | null;
+        onerror: ((ev: { error?: string }) => void) | null;
+        onend: (() => void) | null;
+        start: () => void;
+        stop: () => void;
+        abort: () => void;
+      };
+    };
+
+    const SpeechCtor = win.SpeechRecognition || win.webkitSpeechRecognition;
+
+    if (SpeechCtor) {
+      voiceActiveRef.current = true;
+      setIsVoiceListening(true);
+      setVoiceFeedback({
+        type: "listening",
+        text:
+          effectiveRole === "ADMIN"
+            ? "শুনছি... কোর্স, শিট বা অ্যাডমিন ট্যাবের নাম বলুন"
+            : effectiveRole === "TEACHER"
+              ? "শুনছি... রুটিন, প্রশ্ন তৈরী, OMR বা পেইজের নাম বলুন"
+              : "শুনছি... কী খুঁজছেন বলুন (যেমন: কুইজ, পিডিএফ, রেজাল্ট)",
+      });
+
+      try {
+        const rec = new SpeechCtor();
+        rec.lang = "bn-BD";
+        rec.interimResults = true;
+        rec.continuous = false;
+        rec.maxAlternatives = 1;
+
+        let finalized = false;
+        let captured = "";
+
+        const finishCapture = (txt: string) => {
+          if (finalized) return;
+          finalized = true;
+          voiceActiveRef.current = false;
+          setIsVoiceListening(false);
+          if (voiceSilenceRef.current) {
+            clearTimeout(voiceSilenceRef.current);
+            voiceSilenceRef.current = null;
+          }
+          try {
+            rec.stop();
+          } catch {}
+          voiceRecRef.current = null;
+          handleVoiceCommandText(txt);
+        };
+
+        rec.onresult = (ev) => {
+          if (!voiceActiveRef.current || finalized) return;
+          let combined = "";
+          let isFinal = false;
+          for (let i = 0; i < ev.results.length; i++) {
+            combined += ev.results[i][0].transcript;
+            if (ev.results[i].isFinal) isFinal = true;
+          }
+          const trimmed = combined.trim();
+          if (!trimmed) return;
+          captured = trimmed;
+          setVoiceFeedback({
+            type: "listening",
+            text: `শুনছি: "${trimmed}"`,
+          });
+
+          if (isFinal) {
+            finishCapture(trimmed);
+            return;
+          }
+
+          if (voiceSilenceRef.current) clearTimeout(voiceSilenceRef.current);
+          voiceSilenceRef.current = setTimeout(() => {
+            if (voiceActiveRef.current && !finalized && captured.trim()) {
+              finishCapture(captured);
+            }
+          }, 480);
+        };
+
+        rec.onerror = (ev) => {
+          finalized = true;
+          stopVoiceNav();
+          if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+            setVoiceFeedback({
+              type: "error",
+              text: "মাইক্রোফোন অনুমতি দেওয়া হয়নি—অ্যাড্রেস বারের 🔒 থেকে Mic Allow করুন।",
+            });
+            scheduleFeedbackClear(6500);
+            return;
+          }
+          if (ev.error === "no-speech") {
+            setVoiceFeedback({
+              type: "warn",
+              text: "কিছু শোনা যায়নি, অনুগ্রহ করে আবার বলুন।",
+            });
+            scheduleFeedbackClear(6000);
+            return;
+          }
+          if (ev.error !== "aborted") {
+            setVoiceFeedback({
+              type: "warn",
+              text: "শুনতে সমস্যা হয়েছে, অনুগ্রহ করে আবার বলুন।",
+            });
+            scheduleFeedbackClear(6000);
+          }
+        };
+
+        rec.onend = () => {
+          voiceRecRef.current = null;
+          if (!finalized && voiceActiveRef.current) {
+            finalized = true;
+            voiceActiveRef.current = false;
+            setIsVoiceListening(false);
+            handleVoiceCommandText(captured);
+          }
+        };
+
+        voiceRecRef.current = rec;
+        rec.start();
+        return;
+      } catch {
+        stopVoiceNav();
+      }
+    }
+
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setVoiceFeedback({
+        type: "error",
+        text: "এই ব্রাউজারে ভয়েস সার্চ সাপোর্টেড নয়।",
+      });
+      scheduleFeedbackClear(5000);
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true },
+      });
+      voiceStreamRef.current = stream;
+      const chunks: Blob[] = [];
+      const mr = new MediaRecorder(stream);
+      voiceRecorderRef.current = mr;
+      voiceActiveRef.current = true;
+      setIsVoiceListening(true);
+      setVoiceFeedback({
+        type: "listening",
+        text: "রেকর্ড হচ্ছে... নাম বলে মাইকে আবার ট্যাপ করুন",
+      });
+
+      mr.ondataavailable = (e) => {
+        if (e.data.size > 0) chunks.push(e.data);
+      };
+      mr.onstop = async () => {
+        voiceActiveRef.current = false;
+        setIsVoiceListening(false);
+        stream.getTracks().forEach((t) => t.stop());
+        if (voiceStreamRef.current === stream) voiceStreamRef.current = null;
+        if (chunks.length === 0) {
+          handleVoiceCommandText("");
+          return;
+        }
+        setVoiceFeedback({ type: "listening", text: "কথা বোঝা হচ্ছে..." });
+        const blob = new Blob(chunks, { type: mr.mimeType || "audio/webm" });
+        const form = new FormData();
+        form.append("audio", blob, "navbar_voice.webm");
+        form.append("language", "bn");
+        try {
+          const sttRes = await fetch("/api/chat/voice", {
+            method: "POST",
+            body: form,
+          });
+          const sttData = (await sttRes.json()) as {
+            success?: boolean;
+            transcript?: string;
+          };
+          handleVoiceCommandText(sttData.transcript || "");
+        } catch {
+          handleVoiceCommandText("");
+        }
+      };
+
+      mr.start();
+    } catch {
+      stopVoiceNav();
+      setVoiceFeedback({
+        type: "error",
+        text: "মাইক্রোফোন অনুমতি দেওয়া হয়নি।",
+      });
+      scheduleFeedbackClear(5000);
+    }
+  }, [
+    effectiveRole,
+    ensureDbIndexLoaded,
+    handleVoiceCommandText,
+    scheduleFeedbackClear,
+    stopVoiceNav,
+  ]);
+
+  // Global keyboard shortcut to toggle Navbar Voice Mic: Alt+M (or Ctrl+. / Cmd+.) & Esc
+  useEffect(() => {
+    const handleVoiceShortcut = (e: KeyboardEvent) => {
+      if (e.repeat) return;
+      const isAltM =
+        e.altKey &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        (e.code === "KeyM" || e.key.toLowerCase() === "m");
+      const isCtrlPeriod =
+        (e.ctrlKey || e.metaKey) &&
+        !e.altKey &&
+        (e.code === "Period" || e.key === ".");
+
+      if (isAltM || isCtrlPeriod) {
+        e.preventDefault();
+        void toggleVoiceSearch();
+        return;
+      }
+
+      if (e.key === "Escape" && voiceActiveRef.current) {
+        e.preventDefault();
+        stopVoiceNav();
+        setVoiceFeedback(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleVoiceShortcut);
+    return () => window.removeEventListener("keydown", handleVoiceShortcut);
+  }, [stopVoiceNav, toggleVoiceSearch]);
+
+  useEffect(() => {
+    return () => {
+      stopVoiceNav();
+      if (voiceClearTimerRef.current) clearTimeout(voiceClearTimerRef.current);
+    };
+  }, [stopVoiceNav]);
+
+  // 0ms Instant Synchronous Search Filtering (Role-aware + DB + Static Site Index)
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    const combined = [...dbSearchItems, ...INSTANT_SITE_INDEX];
+    const seen = new Set<string>();
+    const combined = [...roleSearchItems, ...dbSearchItems, ...INSTANT_SITE_INDEX].filter(
+      (item) => {
+        const key = `${item.href}::${item.title}`;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      }
+    );
 
     if (!q) {
       return combined.slice(0, 6);
@@ -603,7 +1082,7 @@ export default function Navbar() {
           item.keywords?.toLowerCase().includes(q),
       )
       .slice(0, 8);
-  }, [searchQuery, dbSearchItems]);
+  }, [searchQuery, dbSearchItems, roleSearchItems]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -834,13 +1313,13 @@ export default function Navbar() {
                   );
                 })}
 
-              {/* Global Website Search Box (Modern Sleek Pill with Integrated Search Action) */}
+              {/* Global Website Search Box (Modern Sleek Pill with Integrated Voice & Search Actions) */}
               <div className="relative ml-2" ref={searchRef}>
                 <form
                   onSubmit={handleSearchSubmit}
-                  className="group relative flex items-center h-9 w-40 xl:w-56 bg-slate-50/90 hover:bg-white focus-within:bg-white border border-slate-200 hover:border-slate-300 focus-within:border-[#0F2C59] focus-within:ring-2 focus-within:ring-[#0F2C59]/10 rounded-full transition-all duration-200 shadow-2xs overflow-hidden"
+                  className="group relative flex items-center h-9 w-48 xl:w-64 bg-slate-50/90 hover:bg-white focus-within:bg-white border border-slate-200 hover:border-slate-300 focus-within:border-[#0F2C59] focus-within:ring-2 focus-within:ring-[#0F2C59]/10 rounded-full transition-all duration-200 shadow-2xs overflow-hidden"
                 >
-                  <div className="relative flex-1 h-full flex items-center pl-3 pr-1.5">
+                  <div className="relative flex-1 min-w-0 h-full flex items-center pl-3 pr-1">
                     <CiSearch className="text-slate-400 group-focus-within:text-[#0F2C59] text-base pointer-events-none transition-colors shrink-0" />
                     <input
                       type="text"
@@ -855,8 +1334,10 @@ export default function Navbar() {
                         setSearchOpen(true);
                         ensureDbIndexLoaded();
                       }}
-                      placeholder={animatedPlaceholder}
-                      className="w-full h-full bg-transparent pl-2 pr-1 text-xs font-medium text-slate-800 placeholder:text-slate-400 placeholder:font-normal focus:outline-none"
+                      placeholder={
+                        isVoiceListening ? "শুনছি... কথা বলুন" : animatedPlaceholder
+                      }
+                      className="w-full min-w-0 h-full bg-transparent pl-2 pr-1 text-xs font-medium text-slate-800 placeholder:text-slate-400 placeholder:font-normal focus:outline-none"
                     />
                     {searchQuery && (
                       <button
@@ -865,15 +1346,36 @@ export default function Navbar() {
                           setSearchQuery("");
                           setSearchOpen(false);
                         }}
-                        className="text-slate-400 hover:text-slate-600 p-0.5 rounded-full transition-colors shrink-0"
+                        className="text-slate-400 hover:text-slate-600 p-0.5 rounded-full transition-colors shrink-0 cursor-pointer"
                         aria-label="সার্চ টেক্সট ক্লিয়ার করুন"
                       >
                         <FaXmark className="w-3 h-3" />
                       </button>
                     )}
+                    <button
+                      type="button"
+                      onClick={toggleVoiceSearch}
+                      aria-label={
+                        isVoiceListening
+                          ? "ভয়েস সার্চ থামান"
+                          : "ভয়েস দিয়ে সার্চ করুন"
+                      }
+                      title={
+                        isVoiceListening
+                          ? "শোনা থামান (Alt+M / Esc)"
+                          : "ভয়েস দিয়ে পেইজ বা ট্যাবে যান (Alt+M)"
+                      }
+                      className={`w-6 h-6 rounded-full flex items-center justify-center transition-all shrink-0 cursor-pointer ${
+                        isVoiceListening
+                          ? "bg-red-500 text-white animate-pulse shadow-xs"
+                          : "text-slate-400 hover:text-[#0d6efd] hover:bg-blue-50"
+                      }`}
+                    >
+                      <FiMic className="w-3.5 h-3.5" />
+                    </button>
                   </div>
 
-                  {/* Integrated Search Action Button (matching merxo-hub) */}
+                  {/* Integrated Search Action Button */}
                   <button
                     type="submit"
                     className="h-full px-3 bg-[#0d6efd] group-focus-within:bg-[#0d6efd] hover:bg-[#0d6efd] text-white group-focus-within:text-white hover:text-white flex items-center justify-center transition-colors border-l border-slate-200/90 cursor-pointer shrink-0"
@@ -885,8 +1387,65 @@ export default function Navbar() {
                 </form>
 
                 {/* Instant 0ms Global Search Results Dropdown */}
-                {searchOpen && (
+                {(searchOpen || voiceFeedback) && (
                   <div className="absolute right-0 mt-2.5 w-80 sm:w-96 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-slate-200/90 py-2.5 z-50 max-h-96 overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-200">
+                    {voiceFeedback && (
+                      <div
+                        className={`mx-2.5 mb-2 rounded-xl px-3 py-2 text-xs border ${
+                          voiceFeedback.type === "listening"
+                            ? "bg-blue-50 border-blue-200 text-blue-800"
+                            : voiceFeedback.type === "success"
+                              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+                              : voiceFeedback.type === "warn"
+                                ? "bg-amber-50 border-amber-200 text-amber-900"
+                                : "bg-red-50 border-red-200 text-red-800"
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <span className="font-semibold leading-snug">
+                            {voiceFeedback.text}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setVoiceFeedback(null)}
+                            className="opacity-60 hover:opacity-100 shrink-0 mt-0.5 cursor-pointer"
+                            aria-label="Close voice status"
+                          >
+                            <FaXmark className="w-3 h-3" />
+                          </button>
+                        </div>
+                        {(voiceFeedback.type === "warn" ||
+                          voiceFeedback.type === "error") && (
+                          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                            {voiceFeedback.suggestedHref && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const href = voiceFeedback.suggestedHref!;
+                                  const label =
+                                    voiceFeedback.suggestedLabel || "পেইজ";
+                                  setVoiceFeedback(null);
+                                  setSearchOpen(false);
+                                  toast.success(`🎙️ ${label} ওপেন করা হয়েছে`);
+                                  router.push(href);
+                                }}
+                                className="px-2.5 py-1 rounded-lg bg-[#0d6efd] hover:bg-[#0b5ed7] text-white font-bold text-[11px] cursor-pointer transition"
+                              >
+                                → {voiceFeedback.suggestedLabel} যান
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              onClick={toggleVoiceSearch}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-[11px] cursor-pointer transition"
+                            >
+                              <FiMic className="w-3 h-3" /> আবার বলুন
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
                     <div className="px-4 py-2 border-b border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
                       <span className="flex items-center gap-1.5 text-slate-700">
                         <HiSparkles className="text-[#C8102E] text-sm" />
@@ -950,6 +1509,34 @@ export default function Navbar() {
 
             {/* Right Side: Auth / Profile Dropdown & Mobile Icons */}
             <div className="flex items-center gap-1.5 sm:gap-3">
+              {/* Mobile Top Navbar Search Icon (opens mobile search box cleanly) */}
+              <button
+                type="button"
+                data-mobile-search-btn="true"
+                onClick={() => {
+                  ensureDbIndexLoaded();
+                  setMobileOpen(false);
+                  setMobileSearchOpen((prev) => {
+                    const next = !prev;
+                    if (next) {
+                      setTimeout(() => {
+                        mobileSearchInputRef.current?.focus();
+                      }, 150);
+                    }
+                    return next;
+                  });
+                }}
+                className={`lg:hidden p-2 rounded-xl transition flex items-center justify-center cursor-pointer ${
+                  mobileSearchOpen
+                    ? "bg-[#0d6efd] text-white shadow-xs"
+                    : "text-slate-700 hover:text-[#0d6efd] hover:bg-blue-50/70"
+                }`}
+                aria-label="সার্চ বক্স খুলুন"
+                title="খুঁজুন"
+              >
+                <CiSearch className="w-5 h-5 stroke-[0.7]" />
+              </button>
+
               {/* Mobile Notice Bell Icon (Notice replaces user profile on mobile per design) */}
               <Link
                 href="/notices"
@@ -1325,7 +1912,7 @@ export default function Navbar() {
             >
               <form onSubmit={handleMobileSearchSubmit} className="relative">
                 <div className="relative flex items-center h-11 bg-slate-50 hover:bg-white focus-within:bg-white border border-slate-200 focus-within:border-[#0F2C59] focus-within:ring-2 focus-within:ring-[#0F2C59]/10 rounded-full transition-all overflow-hidden shadow-2xs">
-                  <div className="relative flex-1 h-full flex items-center pl-3.5 pr-2">
+                  <div className="relative flex-1 min-w-0 h-full flex items-center pl-3.5 pr-1.5">
                     <CiSearch className="text-slate-400 text-lg pointer-events-none shrink-0" />
                     <input
                       ref={mobileSearchInputRef}
@@ -1333,14 +1920,16 @@ export default function Navbar() {
                       aria-label="মোবাইল সার্চ: কোর্স, পিডিএফ শিট, কুইজ, OMR ও রেজাল্ট খুঁজুন"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder={animatedPlaceholder}
-                      className="w-full h-full bg-transparent pl-2.5 pr-1 text-slate-900 placeholder:text-slate-400 text-xs font-semibold focus:outline-none"
+                      placeholder={
+                        isVoiceListening ? "শুনছি... কথা বলুন" : animatedPlaceholder
+                      }
+                      className="w-full min-w-0 h-full bg-transparent pl-2.5 pr-1 text-slate-900 placeholder:text-slate-400 text-xs font-semibold focus:outline-none"
                     />
                     {searchQuery ? (
                       <button
                         type="button"
                         onClick={() => setSearchQuery("")}
-                        className="p-1 text-slate-400 hover:text-slate-600 rounded-full transition-colors"
+                        className="p-1 text-slate-400 hover:text-slate-600 rounded-full transition-colors cursor-pointer"
                         aria-label="ক্লিয়ার করুন"
                       >
                         <FaXmark className="w-3.5 h-3.5" />
@@ -1350,21 +1939,95 @@ export default function Navbar() {
                         type="button"
                         aria-label="সার্চ বন্ধ করুন"
                         onClick={() => setMobileSearchOpen(false)}
-                        className="p-1 text-slate-400 hover:text-[#C8102E] rounded-full transition-colors"
+                        className="p-1 text-slate-400 hover:text-[#C8102E] rounded-full transition-colors cursor-pointer"
                       >
                         <FaXmark className="w-3.5 h-3.5" />
                       </button>
                     )}
+                    <button
+                      type="button"
+                      onClick={toggleVoiceSearch}
+                      aria-label={
+                        isVoiceListening
+                          ? "ভয়েস সার্চ থামান"
+                          : "ভয়েস দিয়ে সার্চ করুন"
+                      }
+                      title="ভয়েস দিয়ে পেইজ বা ট্যাবে যান"
+                      className={`w-8 h-8 rounded-full flex items-center justify-center transition shrink-0 cursor-pointer ${
+                        isVoiceListening
+                          ? "bg-red-500 text-white animate-pulse shadow-xs"
+                          : "text-slate-500 hover:text-[#0d6efd] hover:bg-blue-50"
+                      }`}
+                    >
+                      <FiMic className="w-4 h-4" />
+                    </button>
                   </div>
                   <button
                     type="submit"
-                    className="h-full px-4 bg-slate-100 hover:bg-[#0F2C59] text-slate-600 hover:text-white flex items-center justify-center border-l border-slate-200 transition-colors shrink-0"
+                    className="h-full px-4 bg-[#0d6efd] hover:bg-[#0b5ed7] text-white flex items-center justify-center border-l border-slate-200 transition-colors shrink-0 cursor-pointer"
                     aria-label="অনুসন্ধান"
                   >
                     <CiSearch className="text-lg font-bold" />
                   </button>
                 </div>
               </form>
+
+              {voiceFeedback && (
+                <div
+                  className={`mt-2 rounded-xl px-3 py-2 text-xs border ${
+                    voiceFeedback.type === "listening"
+                      ? "bg-blue-50 border-blue-200 text-blue-800"
+                      : voiceFeedback.type === "success"
+                        ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+                        : voiceFeedback.type === "warn"
+                          ? "bg-amber-50 border-amber-200 text-amber-900"
+                          : "bg-red-50 border-red-200 text-red-800"
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="font-semibold leading-snug">
+                      {voiceFeedback.text}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setVoiceFeedback(null)}
+                      className="opacity-60 hover:opacity-100 shrink-0 mt-0.5 cursor-pointer"
+                      aria-label="Close voice status"
+                    >
+                      <FaXmark className="w-3 h-3" />
+                    </button>
+                  </div>
+                  {(voiceFeedback.type === "warn" ||
+                    voiceFeedback.type === "error") && (
+                    <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                      {voiceFeedback.suggestedHref && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const href = voiceFeedback.suggestedHref!;
+                            const label =
+                              voiceFeedback.suggestedLabel || "পেইজ";
+                            setVoiceFeedback(null);
+                            setMobileSearchOpen(false);
+                            toast.success(`🎙️ ${label} ওপেন করা হয়েছে`);
+                            router.push(href);
+                          }}
+                          className="px-2.5 py-1 rounded-lg bg-[#0d6efd] hover:bg-[#0b5ed7] text-white font-bold text-[11px] cursor-pointer transition"
+                        >
+                          → {voiceFeedback.suggestedLabel} যান
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={toggleVoiceSearch}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-[11px] cursor-pointer transition"
+                      >
+                        <FiMic className="w-3 h-3" /> আবার বলুন
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Instant Search Results Dropdown */}
               <div className="mt-2.5 max-h-72 overflow-y-auto divide-y divide-slate-100 rounded-2xl bg-white border border-slate-200/90 shadow-md">

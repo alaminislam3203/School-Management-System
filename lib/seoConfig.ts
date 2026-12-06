@@ -1,0 +1,184 @@
+import type { Metadata } from "next";
+
+export const SITE_URL = "https://shikkhanova.com";
+export const SITE_NAME = "শিক্ষানোভা (Shikkha Nova)";
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
+
+export const BRAND_KEYWORDS: string[] = [
+  "shikkhanova",
+  "shikkha nova",
+  "shikha nova",
+  "sikhanova",
+  "sikkhanova",
+  "shikhanova",
+  "shikkhanova.com",
+  "shikkha-nova",
+  "shikkhanova website",
+  "shikkha nova academy",
+  "shikkha nova online coaching",
+  "shikkhanova portal",
+  "shikkhanova login",
+  "shikkhanova result",
+  "শিক্ষানোভা",
+  "শিক্ষা নোভা",
+  "শিক্ষানোভা একাডেমি",
+  "শিক্ষানোভা কোচিং",
+  "শিক্ষানোভা নীলফামারী",
+  "shikkha nova nilphamari",
+  "জুম্মাপাড়া নীলফামারী কোচিং",
+  "মোঃ রবিউল ইসলাম",
+  "Md. Robiul Islam",
+];
+
+export const STUDENT_COACHING_KEYWORDS: string[] = [
+  "অনলাইন কুইজ পরীক্ষা",
+  "নৈর্ব্যক্তিক মডেল টেস্ট",
+  "পিডিএফ শিট ও নোট ডাউনলোড",
+  "কোচিং পরীক্ষার রেজাল্ট",
+  "ডিজিটাল হাজিরা শিট",
+  "NCTB class 4 to 12",
+  "class 4 mcq quiz",
+  "class 5 model test",
+  "class 6 handnotes",
+  "class 7 result",
+  "class 8 suggestion",
+  "class 9 10 ssc preparation",
+  "hsc model test 2026",
+  "hsc ict mcq model test",
+  "hsc bangla model test",
+  "hsc suggestion pdf",
+  "এসএসসি অনলাইন পরীক্ষা",
+  "এইচএসসি অনলাইন পরীক্ষা",
+  "প্রাথমিক বৃত্তি প্রস্তুতি",
+  "বিসিএস প্রস্তুতি কুইজ",
+];
+
+export const TEACHER_GLOBAL_KEYWORDS: string[] = [
+  // Bangla Teacher & Coaching Keywords
+  "প্রশ্ন তৈরির সফটওয়্যার",
+  "১ ক্লিকে প্রশ্ন তৈরি",
+  "অনলাইন প্রশ্ন তৈরির সফটওয়্যার",
+  "বাংলা প্রশ্ন ব্যাংক সফটওয়্যার",
+  "এনসিটিবি প্রশ্ন ব্যাংক ৪র্থ থেকে ১২শ",
+  "সৃজনশীল ও বহুনির্বাচনি প্রশ্ন তৈরি",
+  "প্রশ্নপত্র তৈরি সফটওয়্যার",
+  "শিক্ষক পোর্টাল বাংলাদেশ",
+  "টিচার ড্যাশবোর্ড বাংলাদেশ",
+  "ওএমআর শিট তৈরির সফটওয়্যার",
+  "ওএমআর শিট চেকার সফটওয়্যার",
+  "মোবাইলে ওএমআর খাতা চেক",
+  "ক্যামেরা দিয়ে ওএমআর মূল্যায়ন",
+  "ওএমআর স্ক্যানার অ্যাপ বাংলাদেশ",
+  "ক্লাসরুম স্মার্টবোর্ড সফটওয়্যার",
+  "পিডিএফ ওয়াটারমার্ক ও বুকলেট মেকার",
+  "কোচিং ম্যানেজমেন্ট সফটওয়্যার",
+  "বিনা মূল্যে প্রশ্ন ব্যাংক সফটওয়্যার",
+  "শিক্ষকদের জন্য ৩ মাস ফ্রি ট্রায়াল",
+  // Banglish Search Keywords
+  "proshno toiri software",
+  "proshno toirir apps",
+  "ek click e proshno toiri",
+  "proshno bananor software bangla",
+  "coaching er proshno toiri software",
+  "school er proshno bananor software",
+  "bangla proshno bank",
+  "omr sheet check korar apps",
+  "omr khata dekhar software",
+  "mobile diye omr check",
+  "omr sheet bananor software",
+  "omr software bangladesh price",
+  "teacher portal bd",
+  "coaching management software bd",
+  "shikkhanova teacher portal",
+  "shikkhanova omr scanner",
+  // High-Intent English Keywords
+  "online question maker bangladesh",
+  "1 click question paper generator bd",
+  "mcq question bank software in bangladesh",
+  "question paper generator software for teachers",
+  "nctb curriculum based question maker",
+  "omr sheet scanner software bangladesh",
+  "automatic omr evaluator software",
+  "digital omr sheet checker app",
+  "camera omr scanner online",
+  "negative marking omr software bangladesh",
+  "instant merit list generator software",
+  "classroom smartboard software bangladesh",
+  "pdf question paper maker with watermark",
+  "pdf booklet maker a4",
+  "coaching center management software bangladesh",
+  "online exam and omr system for schools and coaching",
+  "free trial teacher software bangladesh",
+];
+
+export interface RouteSeoInput {
+  title: string;
+  description: string;
+  path: string;
+  keywords?: string[];
+  ogTitle?: string;
+  ogDescription?: string;
+  ogAlt?: string;
+  noIndex?: boolean;
+}
+
+export function buildRouteMetadata({
+  title,
+  description,
+  path,
+  keywords = [],
+  ogTitle,
+  ogDescription,
+  ogAlt,
+  noIndex = false,
+}: RouteSeoInput): Metadata {
+  const cleanPath = path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
+  const canonicalUrl = `${SITE_URL}${cleanPath}`;
+  const mergedKeywords = Array.from(
+    new Set([...keywords, ...TEACHER_GLOBAL_KEYWORDS.slice(0, 12), ...BRAND_KEYWORDS.slice(0, 8)])
+  );
+
+  return {
+    title,
+    description,
+    keywords: mergedKeywords,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      title: ogTitle || `${title} — ${SITE_NAME}`,
+      description: ogDescription || description,
+      url: canonicalUrl,
+      siteName: SITE_NAME,
+      locale: "bn_BD",
+      type: "website",
+      images: [
+        {
+          url: DEFAULT_OG_IMAGE,
+          width: 1200,
+          height: 630,
+          alt: ogAlt || title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: ogTitle || `${title} — ${SITE_NAME}`,
+      description: ogDescription || description,
+      images: [DEFAULT_OG_IMAGE],
+    },
+    robots: noIndex
+      ? { index: false, follow: false }
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+            "max-video-preview": -1,
+          },
+        },
+  };
+}

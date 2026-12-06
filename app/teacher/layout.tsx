@@ -16,11 +16,60 @@ import {
   FaClock,
   FaRightToBracket,
 } from "react-icons/fa6";
+import { buildRouteMetadata, TEACHER_GLOBAL_KEYWORDS } from "@/lib/seoConfig";
 
-export const metadata = {
-  title: "শিক্ষক ড্যাশবোর্ড | Shikkha Nova",
+export const metadata = buildRouteMetadata({
+  title:
+    "টিচার পোর্টাল — ১ ক্লিকে প্রশ্ন তৈরি, OMR স্ক্যানার, স্মার্টবোর্ড ও PDF টুলস (৩ মাস ফ্রি)",
   description:
-    "শিক্ষকদের প্রশ্নপত্র তৈরি, OMR শিট মেকার ও অনলাইন পরীক্ষা পরিচালনা প্ল্যাটফর্ম",
+    "বাংলাদেশের শিক্ষক, স্কুল ও কোচিং সেন্টারের জন্য ১ ক্লিকে NCTB প্রশ্নপত্র তৈরি (Question Studio), A4 OMR শিট মেকার ও মোবাইল ক্যামেরা OMR স্ক্যানার, ক্লাসরুম স্মার্টবোর্ড ও লোগো ওয়াটারমার্ক PDF টুলস। ৩ মাস (৯০ দিন) ফ্রি ট্রায়াল — হেল্পলাইন ০১৭১২৫৯২৫১৯।",
+  path: "/teacher",
+  keywords: TEACHER_GLOBAL_KEYWORDS,
+  ogAlt: "শিক্ষানোভা স্মার্ট টিচার পোর্টাল ও OMR স্ক্যানার",
+});
+
+const teacherPortalJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://shikkhanova.com/teacher#webpage",
+      url: "https://shikkhanova.com/teacher",
+      name: "শিক্ষানোভা স্মার্ট টিচার পোর্টাল ও OMR মূল্যায়ন",
+      inLanguage: "bn-BD",
+      isPartOf: { "@id": "https://shikkhanova.com/#website" },
+      about: { "@id": "https://shikkhanova.com/#teacher-software" },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "শিক্ষানোভা টিচার পোর্টালে ১ ক্লিকে কীভাবে প্রশ্ন তৈরি করা যায়?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "৪র্থ থেকে ১২শ শ্রেণির NCTB অধ্যায়ভিত্তিক প্রশ্নব্যাংক বা নিজস্ব ডেটাবেজ থেকে প্রশ্ন সিলেক্ট করে এক ক্লিকেই প্রিন্ট-রেডি প্রশ্নপত্র, উত্তরপত্র ও QR কোড তৈরি করা যায়।",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "মোবাইল ক্যামেরা দিয়ে কীভাবে OMR খাতা চেক করা যায়?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "OMR তৈরি মেনু থেকে A4 OMR শিট প্রিন্ট করে পরীক্ষা নেওয়ার পর OMR মূল্যায়ন পেজে মোবাইল ক্যামেরা বা ছবি আপলোড করলেই নেগেটিভ মার্কিংসহ স্বয়ংক্রিয়ভাবে সঠিক ও ভুল উত্তর গণনা হয়।",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "টিচার পোর্টালের ফ্রি ট্রায়াল ও মাসিক খরচ কত?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "নতুন শিক্ষক ও প্রতিষ্ঠানের জন্য প্রথম ৩ মাস (৯০ দিন) সম্পূর্ণ ফ্রি ট্রায়াল (৳০)। এরপর মাসিক প্ল্যান মাত্র ৳৪৯ অথবা বাৎসরিক প্রো প্ল্যান ৳২৯৯।",
+          },
+        },
+      ],
+    },
+  ],
 };
 
 export default async function TeacherLayout({
@@ -47,6 +96,12 @@ export default async function TeacherLayout({
 
   return (
     <div className="min-h-screen bg-slate-100/70 flex flex-col lg:flex-row antialiased text-slate-800">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(teacherPortalJsonLd),
+        }}
+      />
       {/* Sidebar matching screenshot */}
       <TeacherSidebar institutionName={institution?.institutionName} />
 

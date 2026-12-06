@@ -1054,7 +1054,7 @@ export default function MobileBottomNav() {
                   <img
                     src="/assets/development.gif"
                     alt="Developed by Merxo Dev Solutions"
-                    className="h-7 w-auto object-contain"
+                    className="h-9 w-auto object-contain"
                   />
                 </a>
               </div>

@@ -87,6 +87,7 @@ export async function POST(req: Request) {
       message?: string;
       pageUrl?: string;
       action?: string;
+      voiceMode?: boolean;
       visitorName?: string;
       visitorEmail?: string;
       visitorPhone?: string;
@@ -98,6 +99,7 @@ export async function POST(req: Request) {
       message,
       pageUrl = "/",
       action,
+      voiceMode = false,
       visitorName,
       visitorEmail,
       visitorPhone,
@@ -219,6 +221,7 @@ export async function POST(req: Request) {
       messages: history,
       userMessage: cleanMessage,
       pageUrl,
+      voiceMode: Boolean(voiceMode),
     });
 
     const aiMsg = await addChatMessage({

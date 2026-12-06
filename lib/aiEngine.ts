@@ -96,7 +96,7 @@ function readCoursesSync(): CourseItem[] {
   return DEFAULT_COURSES;
 }
 
-async function getLiveKnowledge(): Promise<LiveKnowledgeSnapshot> {
+export async function getLiveKnowledge(): Promise<LiveKnowledgeSnapshot> {
   if (
     cachedKnowledge &&
     Date.now() - cachedKnowledge.fetchedAt < KNOWLEDGE_TTL_MS
@@ -375,11 +375,12 @@ function sanitizeNoRawPaths(text: string): string {
   return out.trim();
 }
 
-function buildSystemPrompt(
+export function buildSystemPrompt(
   lang: "bn" | "banglish" | "en",
   customInstructions: string,
   liveSummary: string,
-  pageUrl = "/"
+  pageUrl = "/",
+  voiceMode = false
 ): string {
   const defaultLangNote =
     lang === "en"
@@ -387,6 +388,10 @@ function buildSystemPrompt(
       : lang === "banglish"
       ? "The user typed in Banglish. Reply in easy Bengali OR natural Banglish if the user asks for Banglish."
       : "Match the user's language (Bengali / বাংলা).";
+
+  const voiceRules = voiceMode
+    ? `\nVOICE CALL MODE ACTIVE (CRITICAL):\n- You are speaking aloud in a live phone call.\n- Reply in natural, friendly, conversational spoken sentences (typically 1–3 concise sentences unless the user explicitly asks for a detailed explanation, story, or essay).\n- NEVER use markdown symbols like **, *, #, -, numbered lists, emojis, or URLs.\n- Speak smoothly and clearly in the user's requested language.`
+    : "";
 
   return `You are "Nova AI", a highly intelligent, flexible, ChatGPT/Gemini-level AI assistant embedded on ${SITE_NAME} (currently on page: ${pageUrl}).
 
@@ -398,7 +403,7 @@ CORE BEHAVIOR RULES (HIGHEST PRIORITY):
 2. ANSWER EVERYTHING: You are a full general + academic AI assistant. Answer ANY question (Class 4–12 NCTB Math, Physics, Chemistry, Biology, ICT, English Grammar, Bangla Sahitya, essays, coding, general knowledge, brainstorming, creative writing) directly and naturally without forcing Shikkha Nova promotions unless relevant.
 3. ${defaultLangNote}
 4. SHIKKHA NOVA KNOWLEDGE: When the user asks about Shikkha Nova coaching, courses, fees, PDFs, quizzes, results, notices, or the Teacher Portal (Question Studio, OMR Generator/Scanner, Smartboard, PDF Tools), use ONLY the verified live academy facts below.
-5. NEVER output raw URL slash paths like "/pay-fee", "/register", "/pdfs", "/quiz", "/results", "/courses", "/teacher" inside your reply text.
+5. NEVER output raw URL slash paths like "/pay-fee", "/register", "/pdfs", "/quiz", "/results", "/courses", "/teacher" inside your reply text.${voiceRules}
 
 VERIFIED ACADEMY FACTS (Use only when relevant to the question):
 - Name: ${SITE_NAME}
@@ -646,6 +651,7 @@ async function callExternalLLM({
   config,
   liveSummary,
   pageUrl,
+  voiceMode = false,
 }: {
   messages: ChatMessageRecord[];
   userMessage: string;
@@ -653,6 +659,7 @@ async function callExternalLLM({
   config: Awaited<ReturnType<typeof getAiConfig>>;
   liveSummary: string;
   pageUrl?: string;
+  voiceMode?: boolean;
 }): Promise<{
   result: { text: string; provider: string } | null;
   providerErrors: string[];
@@ -661,15 +668,15 @@ async function callExternalLLM({
     lang,
     config.customInstructions || "",
     liveSummary,
-    pageUrl
+    pageUrl,
+    voiceMode
   );
 
   const turns = buildConversationTurns(messages, userMessage);
-  const maxTokens = /বিস্তারিত|রচনা|essay|story|গল্প|code|program|কবিতা|লিখে দাও/i.test(
+  const wantsLong = /বিস্তারিত|রচনা|essay|story|গল্প|code|program|কবিতা|লিখে দাও/i.test(
     userMessage
-  )
-    ? 1600
-    : 1024;
+  );
+  const maxTokens = wantsLong ? 1600 : voiceMode ? 480 : 1024;
   const openRouterKey = getOpenRouterApiKey();
   const providerErrors: string[] = [];
 
@@ -1420,10 +1427,12 @@ export async function generateAiResponse({
   messages = [],
   userMessage = "",
   pageUrl = "/",
+  voiceMode = false,
 }: {
   messages?: ChatMessageRecord[];
   userMessage: string;
   pageUrl?: string;
+  voiceMode?: boolean;
 }): Promise<AiEngineResponse> {
   const lang = detectLanguage(userMessage);
   const [config, knowledge] = await Promise.all([
@@ -1449,6 +1458,7 @@ export async function generateAiResponse({
       config,
       liveSummary: knowledge.promptSummary,
       pageUrl,
+      voiceMode,
     });
     providerErrors = llmOutcome.providerErrors;
     if (llmOutcome.result?.text) {

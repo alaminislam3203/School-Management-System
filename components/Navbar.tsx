@@ -637,6 +637,7 @@ export default function Navbar() {
     setMobileOpen(false);
     setSearchOpen(false);
     setMobileSearchOpen(false);
+    setVoiceFeedback(null);
   }, [pathname]);
 
   // Preload DB search items silently in the background once when search opens
@@ -724,13 +725,13 @@ export default function Navbar() {
         setSearchQuery("");
         setSearchOpen(false);
         setMobileSearchOpen(false);
+        setVoiceFeedback(null);
+        if (voiceClearTimerRef.current) {
+          clearTimeout(voiceClearTimerRef.current);
+          voiceClearTimerRef.current = null;
+        }
         const label = best.shortLabel || best.title;
-        setVoiceFeedback({
-          type: "success",
-          text: `✓ "${trimmed}" → ${label}`,
-        });
-        scheduleFeedbackClear(2800);
-        toast.success(`🎙️ ${label} ওপেন করা হয়েছে`);
+        toast.success(`🎙️ "${trimmed}" → ${label}`);
         router.push(best.href);
         return;
       }

@@ -14,6 +14,7 @@ import {
   VolumeX,
   RotateCcw,
   Loader2,
+  PhoneCall,
   PhoneOff,
   Mic,
   MicOff,

@@ -657,7 +657,6 @@ export default function AdminSidebar({
   const voiceStreamRef = useRef<MediaStream | null>(null);
   const voiceSilenceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const voiceClearTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const voiceAudioRef = useRef<HTMLAudioElement | null>(null);
 
   // Lock body scroll on mobile drawer open
   useEffect(() => {
@@ -915,67 +914,6 @@ export default function AdminSidebar({
     }
   }, []);
 
-  const speakAdminPrompt = useCallback(async (text: string) => {
-    if (typeof window === "undefined") return;
-    if (voiceAudioRef.current) {
-      try {
-        voiceAudioRef.current.pause();
-        voiceAudioRef.current.src = "";
-      } catch {}
-      voiceAudioRef.current = null;
-    }
-    try {
-      const res = await fetch("/api/chat/voice", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "tts",
-          text,
-          language: "bn",
-          voiceGender: "female",
-        }),
-      });
-      const data = (await res.json()) as {
-        success?: boolean;
-        audioBase64?: string;
-        mimeType?: string;
-      };
-      if (data.success && data.audioBase64) {
-        const binary = atob(data.audioBase64);
-        const bytes = new Uint8Array(binary.length);
-        for (let i = 0; i < binary.length; i++) {
-          bytes[i] = binary.charCodeAt(i);
-        }
-        const blob = new Blob([bytes], {
-          type: (data.mimeType || "audio/mpeg").split(";")[0],
-        });
-        const url = URL.createObjectURL(blob);
-        const audio = new Audio(url);
-        voiceAudioRef.current = audio;
-        audio.onended = () => {
-          URL.revokeObjectURL(url);
-          if (voiceAudioRef.current === audio) voiceAudioRef.current = null;
-        };
-        audio.onerror = () => {
-          URL.revokeObjectURL(url);
-          if (voiceAudioRef.current === audio) voiceAudioRef.current = null;
-        };
-        await audio.play();
-        return;
-      }
-    } catch {
-      // Fallback cleanly to browser speechSynthesis
-    }
-    if ("speechSynthesis" in window) {
-      try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = "bn-BD";
-        window.speechSynthesis.speak(utter);
-      } catch {}
-    }
-  }, []);
-
   const scheduleFeedbackClear = useCallback((ms = 5500) => {
     if (voiceClearTimerRef.current) clearTimeout(voiceClearTimerRef.current);
     voiceClearTimerRef.current = setTimeout(() => {
@@ -987,10 +925,11 @@ export default function AdminSidebar({
     (spokenText: string) => {
       const trimmed = spokenText.trim();
       if (!trimmed) {
-        const msg = "ঠিকমতো শুনতে পাইনি, অনুগ্রহ করে আবার বলুন।";
-        setVoiceFeedback({ type: "warn", text: msg });
+        setVoiceFeedback({
+          type: "warn",
+          text: "ঠিকমতো শুনতে পাইনি, অনুগ্রহ করে আবার বলুন।",
+        });
         scheduleFeedbackClear(6000);
-        void speakAdminPrompt(msg);
         return;
       }
 
@@ -1003,36 +942,32 @@ export default function AdminSidebar({
         setMenuQuery("");
         setActiveTab(best.id);
         if (isOpen) onClose();
-        const okMsg = `${best.label} ওপেন করা হয়েছে`;
-        setVoiceFeedback({ type: "success", text: `✓ "${trimmed}" → ${best.shortLabel}` });
-        scheduleFeedbackClear(3500);
-        toast.success(`🎙️ ${okMsg}`);
-        void speakAdminPrompt(`জি, ${best.label} ওপেন করা হয়েছে।`);
+        setVoiceFeedback({
+          type: "success",
+          text: `✓ "${trimmed}" → ${best.shortLabel}`,
+        });
+        scheduleFeedbackClear(3000);
+        toast.success(`🎙️ ${best.label} ওপেন করা হয়েছে`);
         return;
       }
 
       if (best && bestScore >= 26) {
-        const askMsg = `"${trimmed}" স্পষ্ট বোঝা যায়নি—আপনি কি "${best.shortLabel}" যেতে চান? আবার বলুন বা নিচে ক্লিক করুন।`;
         setVoiceFeedback({
           type: "warn",
-          text: askMsg,
+          text: `"${trimmed}" স্পষ্ট বোঝা যায়নি—আপনি কি "${best.shortLabel}" যেতে চান? আবার বলুন বা নিচে ক্লিক করুন।`,
           suggestedItem: best,
         });
         scheduleFeedbackClear(9000);
-        void speakAdminPrompt(
-          `ঠিকমতো বুঝতে পারিনি, আপনি কি ${best.shortLabel} বোঝাতে চেয়েছেন? অনুগ্রহ করে আবার বলুন।`
-        );
         return;
       }
 
-      const notFoundMsg = `"${trimmed}" নামে বা সম্পর্কিত কোনো ট্যাব পাওয়া যায়নি। আবার বলুন।`;
-      setVoiceFeedback({ type: "error", text: notFoundMsg });
+      setVoiceFeedback({
+        type: "error",
+        text: `"${trimmed}" নামে বা সম্পর্কিত কোনো ট্যাব পাওয়া যায়নি। আবার বলুন।`,
+      });
       scheduleFeedbackClear(7000);
-      void speakAdminPrompt(
-        "দুঃখিত, এই নামে কোনো সেকশন পাওয়া যায়নি। অনুগ্রহ করে আবার বলুন।"
-      );
     },
-    [isOpen, onClose, scheduleFeedbackClear, setActiveTab, speakAdminPrompt]
+    [isOpen, onClose, scheduleFeedbackClear, setActiveTab]
   );
 
   const toggleVoiceNavigation = useCallback(async () => {
@@ -1188,17 +1123,19 @@ export default function AdminSidebar({
             return;
           }
           if (ev.error === "no-speech") {
-            const msg = "কিছু শোনা যায়নি, অনুগ্রহ করে আবার বলুন।";
-            setVoiceFeedback({ type: "warn", text: msg });
+            setVoiceFeedback({
+              type: "warn",
+              text: "কিছু শোনা যায়নি, অনুগ্রহ করে আবার বলুন।",
+            });
             scheduleFeedbackClear(6000);
-            void speakAdminPrompt(msg);
             return;
           }
           if (ev.error !== "aborted") {
-            const msg = "শুনতে সমস্যা হয়েছে, অনুগ্রহ করে আবার বলুন।";
-            setVoiceFeedback({ type: "warn", text: msg });
+            setVoiceFeedback({
+              type: "warn",
+              text: "শুনতে সমস্যা হয়েছে, অনুগ্রহ করে আবার বলুন।",
+            });
             scheduleFeedbackClear(6000);
-            void speakAdminPrompt(msg);
           }
         };
 
@@ -1291,7 +1228,6 @@ export default function AdminSidebar({
     isCollapsed,
     onToggleCollapse,
     scheduleFeedbackClear,
-    speakAdminPrompt,
     stopVoiceNav,
   ]);
 

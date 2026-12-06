@@ -61,6 +61,13 @@ import {
   FaGlobe,
   FaComments,
   FaUsersGear,
+  FaBuildingColumns,
+  FaInbox,
+  FaPalette,
+  FaBell,
+  FaImages,
+  FaBookOpen,
+  FaAward,
 } from "react-icons/fa6";
 
 const VALID_ADMIN_TABS: AdminTab[] = [
@@ -77,11 +84,14 @@ const VALID_ADMIN_TABS: AdminTab[] = [
   "notices",
   "students",
   "users",
+  "teachers",
   "subjects",
   "attendance",
   "sms",
   "visitors",
   "liveChat",
+  "inquiries",
+  "appearance",
   "settings",
 ];
 
@@ -1431,10 +1441,34 @@ export default function AdminPage() {
                       desc: "রোল, সাসপেন্ড, পাসওয়ার্ড ও ২FA",
                     },
                     {
+                      id: "teachers",
+                      label: "শিক্ষক ও প্রতিষ্ঠান প্যানেল",
+                      icon: FaBuildingColumns,
+                      desc: "টিচার প্ল্যান ও প্রতিষ্ঠান অনুমোদন",
+                    },
+                    {
+                      id: "courses",
+                      label: "কোর্স ও অনলাইন ব্যাচ",
+                      icon: FaGraduationCap,
+                      desc: "কোর্স তৈরি ও ব্যাচ ম্যানেজমেন্ট",
+                    },
+                    {
                       id: "attendance",
                       label: "দৈনিক রোল উপস্থিতি",
                       icon: FaUserShield,
                       desc: "উপস্থিতি গ্রহণ ও শিট",
+                    },
+                    {
+                      id: "subjects",
+                      label: "বিষয় ও NCTB বই (৪র্থ-১২শ)",
+                      icon: FaBookOpen,
+                      desc: "বই ও সিলেবাস পরিচালনা",
+                    },
+                    {
+                      id: "addResult",
+                      label: "রেজাল্ট আপলোড ও মার্কশিট",
+                      icon: FaAward,
+                      desc: "পরীক্ষার নম্বর ও গ্রেড প্রকাশ",
                     },
                     {
                       id: "coachingFees",
@@ -1447,6 +1481,12 @@ export default function AdminPage() {
                       label: "বাল্ক ও সিঙ্গেল এসএমএস",
                       icon: FaCommentSms,
                       desc: "অভিভাবকদের নোটিফিকেশন",
+                    },
+                    {
+                      id: "inquiries",
+                      label: "ইনকোয়ারি ও যোগাযোগ বার্তা",
+                      icon: FaInbox,
+                      desc: "ভিজিটরদের মেসেজ ও ফলো-আপ",
                     },
                     {
                       id: "visitors",
@@ -1477,6 +1517,24 @@ export default function AdminPage() {
                       label: "অনলাইন কুইজ ও প্রশ্ন",
                       icon: FaGraduationCap,
                       desc: "ক্লাস ভিত্তিক পরীক্ষা",
+                    },
+                    {
+                      id: "notices",
+                      label: "নোটিশ বোর্ড ও ঘোষণা",
+                      icon: FaBell,
+                      desc: "পাবলিক নোটিশ প্রকাশ ও আপডেট",
+                    },
+                    {
+                      id: "banners",
+                      label: "হিরো ব্যানার ও গ্যালারি",
+                      icon: FaImages,
+                      desc: "হোমপেজ স্লাইডার পরিচালনা",
+                    },
+                    {
+                      id: "appearance",
+                      label: "থিম ও ফন্ট স্টুডিও (Theme & Font)",
+                      icon: FaPalette,
+                      desc: "পুরো সাইটের রঙ, Li Ador Noirrit ও লেআউট",
                     },
                     {
                       id: "settings",

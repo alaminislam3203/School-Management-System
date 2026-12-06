@@ -204,6 +204,15 @@ export default function AdminAppearanceManager() {
             <p className="text-xs text-slate-500">
               পাবলিক ওয়েবসাইট, টিচার প্যানেল ও অ্যাডমিন প্যানেল—সব জায়গায় সাথে সাথে প্রিভিউ দেখুন ও পাবলিশ করুন।
             </p>
+            {settings.updatedAt && (
+              <p className="text-[10px] font-bold text-emerald-700 mt-1">
+                সর্বশেষ পাবলিশ:{" "}
+                {new Date(settings.updatedAt).toLocaleString("bn-BD", {
+                  dateStyle: "medium",
+                  timeStyle: "short",
+                })}
+              </p>
+            )}
           </div>
         </div>
 
@@ -486,31 +495,59 @@ export default function AdminAppearanceManager() {
             </div>
           </div>
 
-          {/* Scale & Clear '১' Toggle */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
-            <div className="space-y-1.5">
-              <span className="text-xs font-bold text-slate-700 block">
-                ফন্টের আকার (Font Scale)
-              </span>
-              <div className="grid grid-cols-3 gap-1.5">
-                {[
-                  { id: "compact" as const, label: "ছোট (৯৪%)" },
-                  { id: "normal" as const, label: "সাধারণ (১০০%)" },
-                  { id: "large" as const, label: "বড় (১০৬%)" },
-                ].map((sc) => (
-                  <button
-                    key={sc.id}
-                    type="button"
-                    onClick={() => handleFontChange({ fontScale: sc.id })}
-                    className={`py-2 px-2 rounded-xl text-[11px] font-bold border transition cursor-pointer ${
-                      settings.fontScale === sc.id
-                        ? "bg-[#0A1E3C] text-white border-[#0A1E3C]"
-                        : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
-                    }`}
-                  >
-                    {sc.label}
-                  </button>
-                ))}
+          {/* Scale, Card Radius & Clear '১' Toggle */}
+          <div className="space-y-3 pt-2 border-t border-slate-100">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="space-y-1.5">
+                <span className="text-xs font-bold text-slate-700 block">
+                  ফন্টের আকার (Font Scale)
+                </span>
+                <div className="grid grid-cols-3 gap-1.5">
+                  {[
+                    { id: "compact" as const, label: "ছোট (৯৪%)" },
+                    { id: "normal" as const, label: "সাধারণ (১০০%)" },
+                    { id: "large" as const, label: "বড় (১০৬%)" },
+                  ].map((sc) => (
+                    <button
+                      key={sc.id}
+                      type="button"
+                      onClick={() => handleFontChange({ fontScale: sc.id })}
+                      className={`py-2 px-2 rounded-xl text-[11px] font-bold border transition cursor-pointer ${
+                        settings.fontScale === sc.id
+                          ? "bg-[#0A1E3C] text-white border-[#0A1E3C]"
+                          : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                      }`}
+                    >
+                      {sc.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <span className="text-xs font-bold text-slate-700 block">
+                  কার্ড ও বাটন স্টাইল (UI Radius)
+                </span>
+                <div className="grid grid-cols-3 gap-1.5">
+                  {[
+                    { id: "rounded" as const, label: "আধুনিক" },
+                    { id: "pill" as const, label: "সফট পিল" },
+                    { id: "sharp" as const, label: "কর্পোরেট" },
+                  ].map((st) => (
+                    <button
+                      key={st.id}
+                      type="button"
+                      onClick={() => handleFontChange({ cardStyle: st.id })}
+                      className={`py-2 px-2 rounded-xl text-[11px] font-bold border transition cursor-pointer ${
+                        (settings.cardStyle || "rounded") === st.id
+                          ? "bg-[#0d6efd] text-white border-[#0d6efd]"
+                          : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                      }`}
+                    >
+                      {st.label}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -598,6 +635,21 @@ export default function AdminAppearanceManager() {
                 >
                   হাইলাইট বাটন
                 </span>
+              </div>
+
+              <div className="pt-2.5 border-t border-slate-100 space-y-1">
+                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                  ফন্ট ওয়েট ও স্টাইল প্রিভিউ
+                </p>
+                <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] text-slate-700">
+                  <span className="font-light">হালকা (300) — শিক্ষানোভা</span>
+                  <span className="font-normal">সাধারণ (400) — শিক্ষানোভা</span>
+                  <span className="font-semibold">সেমি-বোল্ড (600) — শিক্ষানোভা</span>
+                  <span className="font-bold">বোল্ড (700) — শিক্ষানোভা</span>
+                  <span className="italic col-span-2 text-slate-600">
+                    ইটালিক স্টাইল — আধুনিক ডিজিটাল শিক্ষা প্ল্যাটফর্ম
+                  </span>
+                </div>
               </div>
             </div>
           </div>

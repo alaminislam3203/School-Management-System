@@ -11,6 +11,7 @@ import {
   FiExternalLink,
   FiLogOut,
   FiCamera,
+  FiSearch,
 } from "react-icons/fi";
 import {
   FaAward,
@@ -88,6 +89,12 @@ interface MenuItem {
   icon: any;
   badge?: string | number;
   isAlertBadge?: boolean;
+  keywords?: string;
+}
+
+interface MenuGroup {
+  title: string;
+  items: MenuItem[];
 }
 
 export default function AdminSidebar({
@@ -109,6 +116,7 @@ export default function AdminSidebar({
   const { data: session } = useSession();
   const [internalCollapsed, setInternalCollapsed] = useState(false);
   const [showBottomBar, setShowBottomBar] = useState(false);
+  const [menuQuery, setMenuQuery] = useState("");
 
   // Lock body scroll on mobile drawer open
   useEffect(() => {
@@ -139,157 +147,213 @@ export default function AdminSidebar({
     adminProfile?.email || session?.user?.email || "robiulnil101@gmail.com";
   const displayImage = adminProfile?.image || session?.user?.image || "";
 
-  const menuItems: MenuItem[] = [
+  const menuGroups: MenuGroup[] = [
     {
-      id: "dashboard",
-      label: "ড্যাশবোর্ড ওভারভিউ",
-      shortLabel: "ড্যাশবোর্ড",
-      icon: FaTableCellsLarge,
+      title: "ওভারভিউ ও অ্যাকাউন্ট",
+      items: [
+        {
+          id: "dashboard",
+          label: "ড্যাশবোর্ড ওভারভিউ",
+          shortLabel: "ড্যাশবোর্ড",
+          icon: FaTableCellsLarge,
+          keywords: "dashboard overview analytics",
+        },
+        {
+          id: "users",
+          label: "ইউজার ও ২FA ম্যানেজমেন্ট",
+          shortLabel: "Users & 2FA",
+          icon: FaUsersGear,
+          keywords: "users roles security 2fa",
+        },
+        {
+          id: "teachers",
+          label: "শিক্ষক ও প্রতিষ্ঠান প্যানেল",
+          shortLabel: "শিক্ষক প্যানেল",
+          icon: FaBuildingColumns,
+          keywords: "teachers portal institution plan",
+        },
+      ],
     },
     {
-      id: "courses",
-      label: "কোর্স ও অনলাইন ব্যাচ",
-      shortLabel: "কোর্সসমূহ",
-      icon: FaGraduationCap,
+      title: "একাডেমিক ও মূল্যায়ন",
+      items: [
+        {
+          id: "courses",
+          label: "কোর্স ও অনলাইন ব্যাচ",
+          shortLabel: "কোর্সসমূহ",
+          icon: FaGraduationCap,
+          keywords: "courses batch online",
+        },
+        {
+          id: "students",
+          label: "শিক্ষার্থী তালিকা ও ভর্তি",
+          shortLabel: "শিক্ষার্থী",
+          icon: FaUserGroup,
+          keywords: "students admission roll",
+        },
+        {
+          id: "attendance",
+          label: "দৈনিক হাজিরা শিট",
+          shortLabel: "হাজিরা",
+          icon: FaSquareCheck,
+          keywords: "attendance present absent",
+        },
+        {
+          id: "subjects",
+          label: "বিষয় ও NCTB বই (৪র্থ-১২শ)",
+          shortLabel: "বই ও বিষয়",
+          icon: FaBookOpen,
+          badge: "NCTB",
+          keywords: "subjects nctb books",
+        },
+        {
+          id: "addResult",
+          label: "রেজাল্ট আপলোড",
+          shortLabel: "রেজাল্ট",
+          icon: FaAward,
+          keywords: "result marksheet gpa",
+        },
+        {
+          id: "mcqQuiz",
+          label: "অনলাইন কুইজ টেস্ট",
+          shortLabel: "কুইজ ও MCQ",
+          icon: FaBookOpen,
+          badge: "MCQ",
+          keywords: "quiz mcq exam",
+        },
+        {
+          id: "addPdf",
+          label: "পিডিএফ শিট ও কার্ড",
+          shortLabel: "PDF শিট",
+          icon: FaFilePdf,
+          badge: pdfCount && pdfCount > 0 ? pdfCount : undefined,
+          keywords: "pdf sheet notes",
+        },
+      ],
     },
     {
-      id: "attendance",
-      label: "দৈনিক হাজিরা শিট",
-      shortLabel: "হাজিরা",
-      icon: FaSquareCheck,
+      title: "পেমেন্ট ও কমিউনিকেশন",
+      items: [
+        {
+          id: "purchases",
+          label: "শিট পেমেন্ট যাচাই",
+          shortLabel: "শিট পেমেন্ট",
+          icon: TbCashBanknote,
+          badge: pendingCount > 0 ? pendingCount : undefined,
+          isAlertBadge: true,
+          keywords: "payments purchase orders",
+        },
+        {
+          id: "coachingFees",
+          label: "কোচিং মাসিক ফি (৳১২০০)",
+          shortLabel: "কোচিং ফি",
+          icon: TbCashBanknote,
+          badge:
+            feePendingCount && feePendingCount > 0 ? feePendingCount : undefined,
+          isAlertBadge: feePendingCount !== undefined && feePendingCount > 0,
+          keywords: "coaching fees receipt",
+        },
+        {
+          id: "sms",
+          label: "বাল্ক এসএমএস সেন্টার",
+          shortLabel: "এসএমএস",
+          icon: FaCommentSms,
+          badge: "SMS",
+          keywords: "sms message notification",
+        },
+        {
+          id: "liveChat",
+          label: "লাইভ চ্যাট ও AI",
+          shortLabel: "Live Chat & AI",
+          icon: FaComments,
+          badge: chatAlertCount && chatAlertCount > 0 ? chatAlertCount : "AI",
+          isAlertBadge: chatAlertCount !== undefined && chatAlertCount > 0,
+          keywords: "chat ai support",
+        },
+        {
+          id: "inquiries",
+          label: "ইনকোয়ারি ও যোগাযোগ",
+          shortLabel: "ইনকোয়ারি",
+          icon: FaInbox,
+          badge: inquiriesCount && inquiriesCount > 0 ? inquiriesCount : undefined,
+          isAlertBadge: inquiriesCount !== undefined && inquiriesCount > 0,
+          keywords: "contact inquiry message",
+        },
+        {
+          id: "visitors",
+          label: "ভিজিটর ও IP ট্র্যাক",
+          shortLabel: "Visitors & IP",
+          icon: FaGlobe,
+          badge:
+            onlineVisitorsCount && onlineVisitorsCount > 0
+              ? onlineVisitorsCount
+              : undefined,
+          keywords: "visitors ip analytics",
+        },
+      ],
     },
     {
-      id: "students",
-      label: "শিক্ষার্থী তালিকা ও ভর্তি",
-      shortLabel: "শিক্ষার্থী",
-      icon: FaUserGroup,
-    },
-    {
-      id: "users",
-      label: "ইউজার ও ২FA ম্যানেজমেন্ট",
-      shortLabel: "Users & 2FA",
-      icon: FaUsersGear,
-    },
-    {
-      id: "teachers",
-      label: "শিক্ষক ও প্রতিষ্ঠান প্যানেল",
-      shortLabel: "শিক্ষক প্যানেল",
-      icon: FaBuildingColumns,
-    },
-    {
-      id: "purchases",
-      label: "শিট পেমেন্ট যাচাই",
-      shortLabel: "শিট পেমেন্ট",
-      icon: TbCashBanknote,
-      badge: pendingCount > 0 ? pendingCount : undefined,
-      isAlertBadge: true,
-    },
-    {
-      id: "coachingFees",
-      label: "কোচিং মাসিক ফি (৳১২০০)",
-      shortLabel: "কোচিং ফি",
-      icon: TbCashBanknote,
-      badge:
-        feePendingCount && feePendingCount > 0 ? feePendingCount : undefined,
-      isAlertBadge: feePendingCount !== undefined && feePendingCount > 0,
-    },
-    {
-      id: "addPdf",
-      label: "পিডিএফ শিট ও কার্ড",
-      shortLabel: "PDF শিট",
-      icon: FaFilePdf,
-      badge: pdfCount && pdfCount > 0 ? pdfCount : undefined,
-    },
-    {
-      id: "mcqQuiz",
-      label: "অনলাইন কুইজ টেস্ট",
-      shortLabel: "কুইজ ও MCQ",
-      icon: FaBookOpen,
-      badge: "MCQ",
-    },
-    {
-      id: "addResult",
-      label: "রেজাল্ট আপলোড",
-      shortLabel: "রেজাল্ট",
-      icon: FaAward,
-    },
-    {
-      id: "sms",
-      label: "বাল্ক এসএমএস সেন্টার",
-      shortLabel: "এসএমএস",
-      icon: FaCommentSms,
-      badge: "SMS",
-    },
-    {
-      id: "visitors",
-      label: "ভিজিটর ও IP ট্র্যাক",
-      shortLabel: "Visitors & IP",
-      icon: FaGlobe,
-      badge:
-        onlineVisitorsCount && onlineVisitorsCount > 0
-          ? onlineVisitorsCount
-          : undefined,
-    },
-    {
-      id: "liveChat",
-      label: "লাইভ চ্যাট ও AI",
-      shortLabel: "Live Chat & AI",
-      icon: FaComments,
-      badge: chatAlertCount && chatAlertCount > 0 ? chatAlertCount : "AI",
-      isAlertBadge: chatAlertCount !== undefined && chatAlertCount > 0,
-    },
-    {
-      id: "inquiries",
-      label: "ইনকোয়ারি ও যোগাযোগ",
-      shortLabel: "ইনকোয়ারি",
-      icon: FaInbox,
-      badge: inquiriesCount && inquiriesCount > 0 ? inquiriesCount : undefined,
-      isAlertBadge: inquiriesCount !== undefined && inquiriesCount > 0,
-    },
-    {
-      id: "subjects",
-      label: "বিষয় ও NCTB বই (৪র্থ-১২শ)",
-      shortLabel: "বই ও বিষয়",
-      icon: FaBookOpen,
-      badge: "NCTB",
-    },
-    {
-      id: "notices",
-      label: "নোটিশ বোর্ড",
-      shortLabel: "নোটিশ",
-      icon: FaBell,
-    },
-    {
-      id: "gallery",
-      label: "ফটো গ্যালারি",
-      shortLabel: "গ্যালারি",
-      icon: FaImages,
-    },
-    {
-      id: "banners",
-      label: "হিরো ব্যানার স্লাইডার",
-      shortLabel: "ব্যানার",
-      icon: FaImages,
-    },
-    {
-      id: "achievers",
-      label: "আমাদের সাফল্য গাঁথা",
-      shortLabel: "সাফল্য গাঁথা",
-      icon: FaAward,
-    },
-    {
-      id: "appearance",
-      label: "থিম ও ফন্ট স্টুডিও",
-      shortLabel: "থিম ও ফন্ট",
-      icon: FaPalette,
-    },
-    {
-      id: "settings",
-      label: "প্রোফাইল ও সেটিংস",
-      shortLabel: "সেটিংস",
-      icon: FaGear,
+      title: "ওয়েবসাইট, থিম ও সেটিংস",
+      items: [
+        {
+          id: "banners",
+          label: "হিরো ব্যানার স্লাইডার",
+          shortLabel: "ব্যানার",
+          icon: FaImages,
+          keywords: "banners hero slider",
+        },
+        {
+          id: "notices",
+          label: "নোটিশ বোর্ড",
+          shortLabel: "নোটিশ",
+          icon: FaBell,
+          keywords: "notice announcement",
+        },
+        {
+          id: "gallery",
+          label: "ফটো গ্যালারি",
+          shortLabel: "গ্যালারি",
+          icon: FaImages,
+          keywords: "gallery photos",
+        },
+        {
+          id: "achievers",
+          label: "আমাদের সাফল্য গাঁথা",
+          shortLabel: "সাফল্য গাঁথা",
+          icon: FaAward,
+          keywords: "achievers success toppers",
+        },
+        {
+          id: "appearance",
+          label: "থিম ও ফন্ট স্টুডিও",
+          shortLabel: "থিম ও ফন্ট",
+          icon: FaPalette,
+          keywords: "theme font color appearance ador noirrit",
+        },
+        {
+          id: "settings",
+          label: "প্রোফাইল ও সেটিংস",
+          shortLabel: "সেটিংস",
+          icon: FaGear,
+          keywords: "settings profile password",
+        },
+      ],
     },
   ];
+
+  const normalizedQuery = menuQuery.trim().toLowerCase();
+  const filteredGroups = menuGroups
+    .map((group) => ({
+      ...group,
+      items: group.items.filter(
+        (item) =>
+          !normalizedQuery ||
+          item.label.toLowerCase().includes(normalizedQuery) ||
+          item.shortLabel.toLowerCase().includes(normalizedQuery) ||
+          (item.keywords || "").toLowerCase().includes(normalizedQuery),
+      ),
+    }))
+    .filter((group) => group.items.length > 0);
 
   return (
     <>
@@ -377,66 +441,111 @@ export default function AdminSidebar({
           }}
         >
           {!isCollapsed && (
-            <p className="admin-sidebar-section-label">মেন্যু ও ফিচারস</p>
+            <div className="mb-2 px-1">
+              <div className="relative">
+                <FiSearch className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={menuQuery}
+                  onChange={(e) => setMenuQuery(e.target.value)}
+                  placeholder="মেন্যু খুঁজুন..."
+                  className="w-full bg-white/10 hover:bg-white/15 focus:bg-white/15 text-white placeholder:text-slate-400 text-[12px] pl-8 pr-7 py-1.5 rounded-lg border border-white/10 focus:border-blue-400/60 outline-none transition"
+                />
+                {menuQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setMenuQuery("")}
+                    aria-label="Clear menu filter"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-300 hover:text-white cursor-pointer"
+                  >
+                    <FiX size={13} />
+                  </button>
+                )}
+              </div>
+            </div>
           )}
 
-          {menuItems.map((item) => {
-            const isActive = activeTab === item.id;
-            const Icon = item.icon;
-
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  setActiveTab(item.id);
-                  onClose();
-                }}
-                title={isCollapsed ? item.label : ""}
-                className={
-                  "admin-sidebar-item" +
-                  (isActive ? " admin-sidebar-item-active" : "") +
-                  (isCollapsed ? " justify-center px-0" : "")
-                }
-              >
-                <span
-                  className={`w-7 h-7 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
-                    isActive
-                      ? "border-slate-700/60 bg-[#1e293b] text-white"
-                      : "border-[#3b6088] text-white"
-                  }`}
-                >
-                  <Icon className="w-3.5 h-3.5" />
-                </span>
-
-                {!isCollapsed && (
-                  <span className="flex-1 text-left truncate text-[13px]">
-                    {item.label}
-                  </span>
-                )}
-
-                {/* Badge indicator (Hidden completely when sidebar is collapsed) */}
-                {!isCollapsed && item.badge !== undefined && (
-                  <span
-                    className={`inline-flex items-center justify-center text-[10px] font-black rounded-md transition ${
-                      item.isAlertBadge
-                        ? "bg-[#eab308] text-slate-950 px-1.5 py-0.5 min-w-[20px] shadow-2xs animate-pulse"
-                        : isActive
-                          ? "bg-[#051e36] text-white px-1.5 py-0.5 text-[9.5px]"
-                          : "bg-white/15 text-slate-100 px-1.5 py-0.5 text-[9.5px]"
+          {filteredGroups.length === 0 ? (
+            <p className="text-[11px] text-slate-400 text-center py-6 px-2">
+              কোনো মেন্যু পাওয়া যায়নি
+            </p>
+          ) : (
+            filteredGroups.map((group, groupIdx) => (
+              <div key={group.title} className="space-y-1">
+                {!isCollapsed ? (
+                  <p
+                    className={`px-2.5 text-[10px] font-black uppercase tracking-wider text-blue-200/70 ${
+                      groupIdx === 0 ? "pt-0.5 pb-1" : "pt-3 pb-1 border-t border-white/10 mt-2"
                     }`}
                   >
-                    {item.badge}
-                  </span>
+                    {group.title}
+                  </p>
+                ) : (
+                  groupIdx > 0 && (
+                    <div className="my-1.5 border-t border-white/15 mx-2" />
+                  )
                 )}
 
-                {/* Active Dot when expanded */}
-                {!isCollapsed && isActive && (
-                  <span className="admin-sidebar-active-dot" />
-                )}
-              </button>
-            );
-          })}
+                {group.items.map((item) => {
+                  const isActive = activeTab === item.id;
+                  const Icon = item.icon;
+
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => {
+                        setActiveTab(item.id);
+                        onClose();
+                      }}
+                      title={isCollapsed ? item.label : ""}
+                      className={
+                        "admin-sidebar-item w-full" +
+                        (isActive ? " admin-sidebar-item-active" : "") +
+                        (isCollapsed ? " justify-center px-0" : "")
+                      }
+                    >
+                      <span
+                        className={`w-7 h-7 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
+                          isActive
+                            ? "border-slate-700/60 bg-[#1e293b] text-white"
+                            : "border-[#3b6088] text-white"
+                        }`}
+                      >
+                        <Icon className="w-3.5 h-3.5" />
+                      </span>
+
+                      {!isCollapsed && (
+                        <span className="flex-1 text-left truncate text-[13px]">
+                          {item.label}
+                        </span>
+                      )}
+
+                      {/* Badge indicator (Hidden completely when sidebar is collapsed) */}
+                      {!isCollapsed && item.badge !== undefined && (
+                        <span
+                          className={`inline-flex items-center justify-center text-[10px] font-black rounded-md transition ${
+                            item.isAlertBadge
+                              ? "bg-[#eab308] text-slate-950 px-1.5 py-0.5 min-w-[20px] shadow-2xs animate-pulse"
+                              : isActive
+                                ? "bg-[#051e36] text-white px-1.5 py-0.5 text-[9.5px]"
+                                : "bg-white/15 text-slate-100 px-1.5 py-0.5 text-[9.5px]"
+                          }`}
+                        >
+                          {item.badge}
+                        </span>
+                      )}
+
+                      {/* Active Dot when expanded */}
+                      {!isCollapsed && isActive && (
+                        <span className="admin-sidebar-active-dot" />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            ))
+          )}
         </nav>
 
         {/* Bottom Profile & Footer Section - Animated Scroll Reveal */}

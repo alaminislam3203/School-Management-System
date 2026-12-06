@@ -115,7 +115,6 @@ input, select, textarea, button, optgroup, option {
   * {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
-    color-adjust: exact !important;
   }
 
   /* ─── Step 5: Paper size & margins ─── */
@@ -302,7 +301,7 @@ input, select, textarea, button, optgroup, option {
   width: 240px;
   min-height: 100vh;
   height: 100vh;
-  background: #051e36;
+  background: var(--sn-sidebar, #051e36);
   color: #ffffff;
   border-right: 1px solid #0b2b4c;
   display: flex;
@@ -330,7 +329,7 @@ input, select, textarea, button, optgroup, option {
   position: relative;
   box-sizing: border-box;
   flex-shrink: 0;
-  background: #051e36;
+  background: var(--sn-sidebar, #051e36);
 }
 
 .admin-sidebar-collapsed .admin-sidebar-brand {
@@ -446,7 +445,7 @@ input, select, textarea, button, optgroup, option {
 .admin-sidebar-bottom {
   padding: 10px 10px 14px;
   border-top: 1px solid #0b2b4c;
-  background: #051e36;
+  background: var(--sn-sidebar, #051e36);
   flex-shrink: 0;
 }
 

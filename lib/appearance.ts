@@ -10,6 +10,7 @@ export interface SiteAppearanceSettings {
   englishFont: string;
   useClearBanglaOne: boolean;
   fontScale: "compact" | "normal" | "large";
+  cardStyle?: "rounded" | "sharp" | "pill";
   updatedAt?: string;
 }
 
@@ -54,6 +55,7 @@ export const DEFAULT_APPEARANCE: SiteAppearanceSettings = {
   englishFont: "exo2",
   useClearBanglaOne: true,
   fontScale: "normal",
+  cardStyle: "rounded",
 };
 
 export const THEME_PRESETS: ThemePresetOption[] = [
@@ -211,6 +213,10 @@ export function sanitizeAppearanceSettings(
       raw?.fontScale === "compact" || raw?.fontScale === "large"
         ? raw.fontScale
         : "normal",
+    cardStyle:
+      raw?.cardStyle === "sharp" || raw?.cardStyle === "pill"
+        ? raw.cardStyle
+        : "rounded",
     updatedAt: raw?.updatedAt,
   };
 }
@@ -312,6 +318,21 @@ html, body {
 `
     : "";
 
+  const cardRadiusCss =
+    s.cardStyle === "sharp"
+      ? `
+.rounded-3xl { border-radius: 0.625rem !important; }
+.rounded-2xl { border-radius: 0.5rem !important; }
+.rounded-xl { border-radius: 0.375rem !important; }
+`
+      : s.cardStyle === "pill"
+        ? `
+.rounded-3xl { border-radius: 2rem !important; }
+.rounded-2xl { border-radius: 1.35rem !important; }
+.rounded-xl { border-radius: 0.95rem !important; }
+`
+        : "";
+
   return `${fontFaceRules}
 :root {
   --sn-primary: ${s.primaryColor};
@@ -325,6 +346,7 @@ html, body {
   --sn-font-scale: ${scaleValue};
 }
 ${s.fontScale !== "normal" ? `html { font-size: calc(16px * var(--sn-font-scale, 1)); }` : ""}
+${cardRadiusCss}
 ${colorOverrides}
 `;
 }

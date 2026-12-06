@@ -10,6 +10,7 @@
     "@public": "${workspaceFolder}/public"
   },
   "typescript.preferences.importModuleSpecifier": "non-relative",
-  "git.ignoreLimitWarning": true
+  "git.ignoreLimitWarning": true,
+  "css.lint.unknownAtRules": "ignore"
 }
 

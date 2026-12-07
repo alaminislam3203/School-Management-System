@@ -110,13 +110,34 @@ export async function protectAndWatermarkPdf(
   pdfDoc.setTitle(file.name.replace(/\.pdf$/i, ""));
   pdfDoc.setCreator(wmText || "Shikkha Nova PDF Protect");
   pdfDoc.setProducer("Shikkha Nova Academy");
-  if (options.password?.trim()) {
-    pdfDoc.setSubject(`Protected Document (${wmText || "Shikkha Nova"})`);
+
+  const cleanPassword = (options.password || "").trim();
+  const savedBytes = await pdfDoc.save({ useObjectStreams: false });
+  let finalBlob = new Blob([savedBytes], { type: "application/pdf" });
+
+  if (cleanPassword) {
+    const formData = new FormData();
+    formData.append(
+      "file",
+      new File([finalBlob], file.name || "document.pdf", {
+        type: "application/pdf",
+      })
+    );
+    formData.append("password", cleanPassword);
+
+    const res = await fetch("/api/teacher/pdf-protect", {
+      method: "POST",
+      body: formData,
+    });
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.error || "PDF পাসওয়ার্ড লক করা যায়নি");
+    }
+    finalBlob = await res.blob();
   }
 
-  const savedBytes = await pdfDoc.save();
   return {
-    blob: new Blob([savedBytes], { type: "application/pdf" }),
+    blob: finalBlob,
     pageCount: pages.length,
   };
 }

@@ -45,7 +45,9 @@ export default function PdfProtectPage() {
       const baseName = selectedFile.name.replace(/\.pdf$/i, "");
       downloadPdfBlob(blob, `${baseName}-protected.pdf`);
       toast.success(
-        `${pageCount} পৃষ্ঠার পিডিএফ ওয়াটারমার্কসহ ডাউনলোড শুরু হয়েছে!`,
+        protectPassword.trim()
+          ? `${pageCount} পৃষ্ঠার পাসওয়ার্ড-লকড পিডিএফ ডাউনলোড শুরু হয়েছে!`
+          : `${pageCount} পৃষ্ঠার পিডিএফ ওয়াটারমার্কসহ ডাউনলোড শুরু হয়েছে!`,
         { id: toastId }
       );
     } catch (err: any) {
@@ -160,17 +162,17 @@ export default function PdfProtectPage() {
             />
           </div>
 
-          {/* Optional Note / Tag */}
+          {/* Optional Password Lock */}
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">
-              কপিরাইট ট্যাগ / সুরক্ষা কোড (ঐচ্ছিক)
+              পাসওয়ার্ড প্রটেকশন (ঐচ্ছিক — দিলে PDF খুলতে পাসওয়ার্ড চাইবে)
             </label>
             <div className="relative">
               <input
                 type="password"
                 value={protectPassword}
                 onChange={(e) => setProtectPassword(e.target.value)}
-                placeholder="ঐচ্ছিক সুরক্ষা নোট বা কোড"
+                placeholder="PDF খোলার পাসওয়ার্ড দিন"
                 className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold focus:outline-hidden focus:border-amber-500"
               />
               <FaLock className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />

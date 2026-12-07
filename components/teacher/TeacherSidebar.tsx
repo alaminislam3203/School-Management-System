@@ -117,7 +117,7 @@ export default function TeacherSidebar({
           href: "/teacher/personal-database",
           icon: FaDatabase,
           isSpecialGreen: true,
-          badge: "NEW",
+          badge: "Upcomming",
         },
         {
           name: "আমার তৈরী প্রশ্ন",
@@ -128,7 +128,6 @@ export default function TeacherSidebar({
           name: "রুটিন মেকার",
           href: "/teacher/routine",
           icon: FaCalendarDays,
-          badge: "NEW",
         },
         {
           name: "অনলাইন পরীক্ষা",
@@ -144,7 +143,6 @@ export default function TeacherSidebar({
           name: "ব্যাচ বেতন ও রিসিট",
           href: "/teacher/fees",
           icon: FaMoneyBillWave,
-          badge: "NEW",
         },
       ],
     },

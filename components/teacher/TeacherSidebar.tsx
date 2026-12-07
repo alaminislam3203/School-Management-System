@@ -26,6 +26,7 @@ import {
   FaEnvelopeOpenText,
   FaBars,
   FaXmark,
+  FaMoneyBillWave,
 } from "react-icons/fa6";
 import {
   FiExternalLink,
@@ -138,6 +139,12 @@ export default function TeacherSidebar({
           name: "শিক্ষার্থী",
           href: "/teacher/students",
           icon: FaUserGroup,
+        },
+        {
+          name: "ব্যাচ বেতন ও রিসিট",
+          href: "/teacher/fees",
+          icon: FaMoneyBillWave,
+          badge: "NEW",
         },
       ],
     },

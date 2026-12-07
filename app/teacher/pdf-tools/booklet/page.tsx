@@ -8,23 +8,49 @@ import {
   FaUpload,
   FaPrint,
   FaArrowRight,
+  FaSpinner,
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
+import {
+  convertPdfToBooklet,
+  downloadPdfBlob,
+} from "@/lib/clientPdfTools";
 
 export default function PdfBookletPage() {
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [fileName, setFileName] = useState("");
   const [processing, setProcessing] = useState(false);
 
-  const handleGenerateBooklet = () => {
-    if (!fileName) {
+  const handleGenerateBooklet = async () => {
+    if (!selectedFile) {
       toast.error("অনুগ্রহ করে বুকলেটের জন্য একটি পিডিএফ ফাইল নির্বাচন করুন");
       return;
     }
+    if (selectedFile.size > 25 * 1024 * 1024) {
+      toast.error("ফাইল সাইজ ২৫ এমবি-এর কম হতে হবে");
+      return;
+    }
+
     setProcessing(true);
-    setTimeout(() => {
+    const toastId = toast.loading("A4 বুকলেট লেআউট তৈরি হচ্ছে...");
+    try {
+      const { blob, originalPages, bookletSheets } =
+        await convertPdfToBooklet(selectedFile);
+      const baseName = selectedFile.name.replace(/\.pdf$/i, "");
+      downloadPdfBlob(blob, `${baseName}-booklet.pdf`);
+      toast.success(
+        `${originalPages} পৃষ্ঠা → ${bookletSheets}টি A4 বুকলেট শিট ডাউনলোড শুরু হয়েছে!`,
+        { id: toastId }
+      );
+    } catch (err: any) {
+      console.error("Booklet error:", err);
+      toast.error(
+        err?.message || "বুকলেট তৈরি করতে সমস্যা হয়েছে (ফাইলটি যাচাই করুন)",
+        { id: toastId }
+      );
+    } finally {
       setProcessing(false);
-      toast.success("বুকলেট প্রিন্ট লেআউট প্রসেসিং সম্পন্ন হয়েছে!");
-    }, 1000);
+    }
   };
 
   return (
@@ -54,7 +80,7 @@ export default function PdfBookletPage() {
           </h1>
           <p className="text-xs text-slate-500 font-medium">
             শিটকে মাঝখান দিয়ে ভাঁজ করে ছোট বই বা হ্যান্ডনোট আকারে প্রিন্ট দেওয়ার
-            ফরম্যাট তৈরি করুন।
+            ফরম্যাট তৈরি ও ডাউনলোড করুন।
           </p>
         </div>
 
@@ -88,12 +114,14 @@ export default function PdfBookletPage() {
           <div className="border-2 border-dashed border-slate-200 hover:border-indigo-400 rounded-xl p-6 text-center transition-colors cursor-pointer bg-slate-50/50">
             <input
               type="file"
-              accept=".pdf"
+              accept=".pdf,application/pdf"
               id="booklet-pdf-input"
               className="hidden"
               onChange={(e) => {
-                if (e.target.files && e.target.files[0]) {
-                  setFileName(e.target.files[0].name);
+                const file = e.target.files?.[0];
+                if (file) {
+                  setSelectedFile(file);
+                  setFileName(file.name);
                 }
               }}
             />
@@ -120,10 +148,14 @@ export default function PdfBookletPage() {
             disabled={processing}
             className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-black text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 transition-colors shadow-xs cursor-pointer"
           >
-            <FaPrint className="w-4 h-4" />
+            {processing ? (
+              <FaSpinner className="w-4 h-4 animate-spin" />
+            ) : (
+              <FaPrint className="w-4 h-4" />
+            )}
             <span>
               {processing
-                ? "বুকলেট লেআউট তৈরি হচ্ছে..."
+                ? "বুকলেট তৈরি ও ডাউনলোড হচ্ছে..."
                 : "বুকলেট লেআউট ডাউনলোড"}
             </span>
           </button>

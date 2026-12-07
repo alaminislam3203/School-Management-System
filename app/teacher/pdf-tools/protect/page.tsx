@@ -8,26 +8,55 @@ import {
   FaFilePdf,
   FaLock,
   FaArrowRight,
+  FaDownload,
+  FaSpinner,
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
+import {
+  protectAndWatermarkPdf,
+  downloadPdfBlob,
+} from "@/lib/clientPdfTools";
 
 export default function PdfProtectPage() {
   const [watermarkText, setWatermarkText] = useState("আদর্শ উচ্চ বিদ্যালয়");
   const [protectPassword, setProtectPassword] = useState("");
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [fileName, setFileName] = useState("");
   const [processing, setProcessing] = useState(false);
 
-  const handleSimulateProtect = (e: React.FormEvent) => {
+  const handleProtectAndDownload = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!fileName) {
+    if (!selectedFile) {
       toast.error("অনুগ্রহ করে একটি পিডিএফ ফাইল নির্বাচন করুন");
       return;
     }
+    if (selectedFile.size > 25 * 1024 * 1024) {
+      toast.error("ফাইল সাইজ ২৫ এমবি-এর কম হতে হবে");
+      return;
+    }
+
     setProcessing(true);
-    setTimeout(() => {
+    const toastId = toast.loading("ওয়াটারমার্ক ও প্রটেকশন যুক্ত হচ্ছে...");
+    try {
+      const { blob, pageCount } = await protectAndWatermarkPdf(selectedFile, {
+        watermarkText,
+        password: protectPassword,
+      });
+      const baseName = selectedFile.name.replace(/\.pdf$/i, "");
+      downloadPdfBlob(blob, `${baseName}-protected.pdf`);
+      toast.success(
+        `${pageCount} পৃষ্ঠার পিডিএফ ওয়াটারমার্কসহ ডাউনলোড শুরু হয়েছে!`,
+        { id: toastId }
+      );
+    } catch (err: any) {
+      console.error("PDF protect error:", err);
+      toast.error(
+        err?.message || "পিডিএফ প্রসেস করতে সমস্যা হয়েছে (ফাইলটি যাচাই করুন)",
+        { id: toastId }
+      );
+    } finally {
       setProcessing(false);
-      toast.success("পিডিএফ সফলভাবে সুরক্ষিত ও ওয়াটারমার্ক যুক্ত হয়েছে!");
-    }, 1200);
+    }
   };
 
   return (
@@ -56,8 +85,8 @@ export default function PdfProtectPage() {
             PDF Protect & Watermark
           </h1>
           <p className="text-xs text-slate-500 font-medium">
-            আপনার শিট ও নোটে প্রতিষ্ঠানের ওয়াটারমার্ক এবং পাসওয়ার্ড দিয়ে পাইরেসি
-            রোধ করুন।
+            আপনার শিট ও নোটে প্রতিষ্ঠানের ওয়াটারমার্ক যুক্ত করে সাথে সাথেই
+            ডাউনলোড করুন।
           </p>
         </div>
 
@@ -82,22 +111,25 @@ export default function PdfProtectPage() {
               পিডিএফ প্রটেকশন ও ওয়াটারমার্ক সেটআপ
             </h2>
             <p className="text-xs text-slate-500 font-medium">
-              পিডিএফে প্রতিষ্ঠানের নাম ও কপিরাইট ওয়াটারমার্ক যুক্ত করুন
+              পিডিএফের প্রতিটি পাতায় প্রতিষ্ঠানের নাম ও কপিরাইট ওয়াটারমার্ক যুক্ত
+              হবে
             </p>
           </div>
         </div>
 
-        <form onSubmit={handleSimulateProtect} className="space-y-4">
+        <form onSubmit={handleProtectAndDownload} className="space-y-4">
           {/* File Upload Box */}
           <div className="border-2 border-dashed border-slate-200 hover:border-amber-400 rounded-xl p-6 text-center transition-colors cursor-pointer bg-slate-50/50">
             <input
               type="file"
-              accept=".pdf"
+              accept=".pdf,application/pdf"
               id="pdf-input"
               className="hidden"
               onChange={(e) => {
-                if (e.target.files && e.target.files[0]) {
-                  setFileName(e.target.files[0].name);
+                const file = e.target.files?.[0];
+                if (file) {
+                  setSelectedFile(file);
+                  setFileName(file.name);
                 }
               }}
             />
@@ -128,17 +160,17 @@ export default function PdfProtectPage() {
             />
           </div>
 
-          {/* Optional Password */}
+          {/* Optional Note / Tag */}
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">
-              পাসওয়ার্ড প্রটেকশন (ঐচ্ছিক)
+              কপিরাইট ট্যাগ / সুরক্ষা কোড (ঐচ্ছিক)
             </label>
             <div className="relative">
               <input
                 type="password"
                 value={protectPassword}
                 onChange={(e) => setProtectPassword(e.target.value)}
-                placeholder="খুলতে পাসওয়ার্ড প্রয়োজন হলে দিন"
+                placeholder="ঐচ্ছিক সুরক্ষা নোট বা কোড"
                 className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold focus:outline-hidden focus:border-amber-500"
               />
               <FaLock className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -150,9 +182,15 @@ export default function PdfProtectPage() {
             disabled={processing}
             className="w-full py-3 bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-slate-950 font-black text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 transition-colors shadow-xs cursor-pointer"
           >
-            <FaFileShield className="w-4 h-4" />
+            {processing ? (
+              <FaSpinner className="w-4 h-4 animate-spin" />
+            ) : (
+              <FaDownload className="w-4 h-4" />
+            )}
             <span>
-              {processing ? "সুরক্ষিত করা হচ্ছে..." : "পিডিএফ সুরক্ষিত করুন"}
+              {processing
+                ? "সুরক্ষিত ও ডাউনলোড হচ্ছে..."
+                : "পিডিএফ সুরক্ষিত করুন ও ডাউনলোড"}
             </span>
           </button>
         </form>

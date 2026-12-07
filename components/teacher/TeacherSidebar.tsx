@@ -117,7 +117,7 @@ export default function TeacherSidebar({
           href: "/teacher/personal-database",
           icon: FaDatabase,
           isSpecialGreen: true,
-          badge: "Upcomming",
+          badge: "NEW",
         },
         {
           name: "আমার তৈরী প্রশ্ন",

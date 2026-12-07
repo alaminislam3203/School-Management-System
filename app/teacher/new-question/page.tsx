@@ -148,6 +148,22 @@ export default function NewQuestionPage() {
 
   const primarySubject = selectedSubjects[0] || null;
   const combinedSubjectLabel = selectedSubjects.map((s) => s.name).join(", ");
+  const combinedSubjectCode = useMemo(() => {
+    const codes = selectedSubjects
+      .map((s) => {
+        if (s.code) return s.code;
+        const base = s.name.split("(")[0].trim().toLowerCase();
+        const match = NCTB_SUBJECT_DATABASE.find(
+          (item) =>
+            item.code &&
+            (item.name.toLowerCase() === s.name.toLowerCase() ||
+              item.name.split("(")[0].trim().toLowerCase() === base),
+        );
+        return match?.code || "";
+      })
+      .filter(Boolean);
+    return Array.from(new Set(codes)).join(", ");
+  }, [selectedSubjects]);
   const combinedChapterLabel = selectedChapters.join(", ");
 
   // Generated Paper View & Loaded Questions
@@ -857,6 +873,7 @@ export default function NewQuestionPage() {
         <QuestionStudio
           paperId={generatedPaperId}
           initialSubject={combinedSubjectLabel || "বাংলা ১ম পত্র"}
+          initialSubjectCode={combinedSubjectCode}
           initialClass={currentClassObj?.label || ""}
           initialClassGrade={selectedClassGrade || 10}
           initialChapter={combinedChapterLabel}

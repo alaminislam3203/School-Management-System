@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -39,6 +39,8 @@ import {
   nativePrintHtml,
   triggerBlobDownload,
 } from "@/lib/questionPaperPdf";
+import { NCTB_SUBJECT_DATABASE } from "@/lib/nctbSubjects";
+import { getSubjectsForClassAndGroup } from "@/lib/defaultQuizData";
 
 // Branding Color Palette (Matching Header/Footer Settings Screenshots)
 const BRANDING_PALETTE_ROWS = [
@@ -261,6 +263,7 @@ const SHEET_THEME_COLORS = [
 interface QuestionStudioProps {
   paperId?: string;
   initialSubject?: string;
+  initialSubjectCode?: string;
   initialClass?: string;
   initialClassGrade?: number;
   initialChapter?: string;
@@ -279,6 +282,7 @@ interface QuestionStudioProps {
 export default function QuestionStudio({
   paperId,
   initialSubject = "বাংলা ১ম পত্র",
+  initialSubjectCode = "",
   initialClass = "নবম/দশম",
   initialClassGrade = 9,
   initialChapter = "",
@@ -341,6 +345,43 @@ export default function QuestionStudio({
   const [showSubjectCode, setShowSubjectCode] = useState<boolean>(false);
   const [showMarksBox, setShowMarksBox] = useState<boolean>(false); // default OFF, turned ON in screenshot 6
   const [showQrCode, setShowQrCode] = useState<boolean>(true); // Dynamic PDF auto-download QR code (ON by default)
+
+  const resolvedSubjectCode = useMemo(() => {
+    if (initialSubjectCode && initialSubjectCode.trim()) {
+      return initialSubjectCode.trim();
+    }
+    const names = (initialSubject || "")
+      .split(",")
+      .map((n) => n.trim())
+      .filter(Boolean);
+    const codes: string[] = [];
+    const quizSubs = getSubjectsForClassAndGroup(initialClassGrade || 10, "all");
+    for (const name of names) {
+      const lower = name.toLowerCase();
+      const base = name.split("(")[0].trim().toLowerCase();
+      const qMatch = quizSubs.find(
+        (s) =>
+          s.code &&
+          (s.name.toLowerCase() === lower ||
+            s.name.split("(")[0].trim().toLowerCase() === base),
+      );
+      if (qMatch?.code) {
+        codes.push(qMatch.code);
+        continue;
+      }
+      const nctbMatch = NCTB_SUBJECT_DATABASE.find(
+        (item) =>
+          item.code &&
+          (item.name.toLowerCase() === lower ||
+            item.name.split("(")[0].trim().toLowerCase() === base ||
+            lower.includes(item.name.split("(")[0].trim().toLowerCase())),
+      );
+      if (nctbMatch?.code) {
+        codes.push(nctbMatch.code);
+      }
+    }
+    return Array.from(new Set(codes)).join(", ");
+  }, [initialSubjectCode, initialSubject, initialClassGrade]);
 
   // Stable short share ID for scannable low-density PDF auto-download QR code
   const [qrShareId] = useState<string>(() => {
@@ -740,6 +781,7 @@ export default function QuestionStudio({
           examName: initialExamName || "মডেল টেস্ট পরীক্ষা",
           className: initialClass,
           subject: initialSubject,
+          subjectCode: resolvedSubjectCode || "101",
           chapter: initialChapter,
           setCode: SET_CODES[setCodeIndex] || "ক",
           timeMinutes,
@@ -1740,8 +1782,12 @@ export default function QuestionStudio({
               {showSubjectCode && (
                 <div className="text-right text-xs font-bold text-slate-700 mt-1 font-sans">
                   বিষয় কোড:{" "}
-                  <span className="border border-slate-800 px-1.5 py-0.5">
-                    ১০১
+                  <span
+                    className="border border-slate-800 px-1.5 py-0.5"
+                    contentEditable={isEditMode}
+                    suppressContentEditableWarning
+                  >
+                    {toBnNum(resolvedSubjectCode || "১০১")}
                   </span>
                 </div>
               )}

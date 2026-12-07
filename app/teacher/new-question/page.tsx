@@ -479,38 +479,107 @@ export default function NewQuestionPage() {
       }
 
       let finalMapped: QuestionItem[] = [];
-      if (fetchedList.length > 0) {
-        finalMapped = fetchedList.map((q: any, i: number) => ({
-          id: i + 1,
-          q: q.q,
-          opts:
-            q.options && q.options.length === 4
-              ? q.options
-              : ["ক", "খ", "গ", "ঘ"],
-          ans: typeof q.ans === "number" ? q.ans : 0,
-          context: q.context || q.stem || undefined,
-          romanPoints: Array.isArray(q.romanPoints || q.items)
-            ? q.romanPoints || q.items
-            : undefined,
-          info: q.boardInfo || "জ্ঞানমূলক",
-          boardInfo: q.boardInfo || q.chapter || "বোর্ড স্ট্যান্ডার্ড",
-          isImportant: i === 0 || i === 7,
+
+      if (selectedType === "CREATIVE") {
+        const cqCount = Math.max(1, Math.min(10, Math.round(requestedCount / 10) || 3));
+        const subName = combinedSubjectLabel || "নির্বাচিত বিষয়";
+        const chName = combinedChapterLabel || "সকল অধ্যায়";
+        finalMapped = Array.from({ length: cqCount }).map((_, idx) => ({
+          id: Date.now() + idx,
+          questionType: "CREATIVE" as const,
+          q: "",
+          context: `(${subName} — ${chName}) উদ্দীপক ${toBnNum(idx + 1)}: এখানে আপনার সৃজনশীল প্রশ্নের উদ্দীপক লিখুন অথবা '+ ম্যানুয়াল প্রশ্ন যোগ করুন' বাটন থেকে ছবি/চিত্রসহ নতুন সৃজনশীল প্রশ্ন যুক্ত করুন।`,
+          opts: [],
+          ans: 0,
+          marks: 10,
+          info: "সৃজনশীল",
+          boardInfo: chName,
+          subQuestions: [
+            { label: "ক", text: "জ্ঞানমূলক প্রশ্ন লিখুন।", marks: 1 },
+            { label: "খ", text: "অনুধাবনমূলক প্রশ্ন লিখুন।", marks: 2 },
+            { label: "গ", text: "প্রয়োগমূলক প্রশ্ন লিখুন।", marks: 3 },
+            { label: "ঘ", text: "উচ্চতর দক্ষতামূলক প্রশ্ন লিখুন।", marks: 4 },
+          ],
         }));
         setLoadedQuestions(finalMapped);
         toast.success(
-          `${toBnNum(finalMapped.length)}টি MCQ প্রশ্ন সফলভাবে লোড হয়েছে!`,
-          {
-            id: "load-mcq",
-          },
+          `${toBnNum(finalMapped.length)}টি সৃজনশীল প্রশ্নপত্র তৈরি হয়েছে!`,
+          { id: "load-mcq" },
         );
       } else {
-        setLoadedQuestions([]);
-        toast.success(
-          "প্রশ্নপত্র প্রস্তুত হয়েছে — প্রশ্ন ব্যাংক বা ম্যানুয়াল থেকে প্রশ্ন যুক্ত করুন!",
-          {
-            id: "load-mcq",
-          },
-        );
+        if (fetchedList.length > 0) {
+          finalMapped = fetchedList.map((q: any, i: number) => ({
+            id: i + 1,
+            q: q.q,
+            opts:
+              q.options && q.options.length === 4
+                ? q.options
+                : ["ক", "খ", "গ", "ঘ"],
+            ans: typeof q.ans === "number" ? q.ans : 0,
+            context: q.context || q.stem || undefined,
+            romanPoints: Array.isArray(q.romanPoints || q.items)
+              ? q.romanPoints || q.items
+              : undefined,
+            questionType: q.questionType || "MCQ",
+            imageUrl: q.imageUrl || undefined,
+            subQuestions: Array.isArray(q.subQuestions) ? q.subQuestions : undefined,
+            marks: typeof q.marks === "number" ? q.marks : undefined,
+            info: q.boardInfo || "জ্ঞানমূলক",
+            boardInfo: q.boardInfo || q.chapter || "বোর্ড স্ট্যান্ডার্ড",
+            isImportant: i === 0 || i === 7,
+          }));
+        }
+
+        if (selectedType === "COMBINED") {
+          const subName = combinedSubjectLabel || "নির্বাচিত বিষয়";
+          const chName = combinedChapterLabel || "সকল অধ্যায়";
+          finalMapped = [
+            ...finalMapped,
+            {
+              id: Date.now() + 101,
+              questionType: "CREATIVE" as const,
+              q: "",
+              context: `[সৃজনশীল অংশ] (${subName} — ${chName}) উদ্দীপক লিখুন বা এডিট করুন।`,
+              opts: [],
+              ans: 0,
+              marks: 10,
+              info: "সৃজনশীল",
+              subQuestions: [
+                { label: "ক", text: "জ্ঞানমূলক প্রশ্ন লিখুন।", marks: 1 },
+                { label: "খ", text: "অনুধাবনমূলক প্রশ্ন লিখুন।", marks: 2 },
+                { label: "গ", text: "প্রয়োগমূলক প্রশ্ন লিখুন।", marks: 3 },
+                { label: "ঘ", text: "উচ্চতর দক্ষতামূলক প্রশ্ন লিখুন।", marks: 4 },
+              ],
+            },
+            {
+              id: Date.now() + 102,
+              questionType: "SHORT" as const,
+              q: `[সংক্ষিপ্ত প্রশ্ন] (${subName}) এখানে সংক্ষিপ্ত প্রশ্ন লিখুন অথবা '+ ম্যানুয়াল প্রশ্ন যোগ করুন' থেকে নতুন প্রশ্ন ও ছবি যুক্ত করুন।`,
+              opts: [],
+              ans: 0,
+              marks: 2,
+              info: "সংক্ষিপ্ত",
+            },
+          ];
+        }
+
+        if (finalMapped.length > 0) {
+          setLoadedQuestions(finalMapped);
+          toast.success(
+            `${toBnNum(finalMapped.length)}টি প্রশ্ন সফলভাবে লোড হয়েছে!`,
+            {
+              id: "load-mcq",
+            },
+          );
+        } else {
+          setLoadedQuestions([]);
+          toast.success(
+            "প্রশ্নপত্র প্রস্তুত হয়েছে — প্রশ্ন ব্যাংক বা ম্যানুয়াল থেকে প্রশ্ন যুক্ত করুন!",
+            {
+              id: "load-mcq",
+            },
+          );
+        }
       }
 
       // Auto-save this newly created question paper into Cloud Saved Papers (/api/teacher/my-questions)
@@ -794,6 +863,9 @@ export default function NewQuestionPage() {
           initialExamName={programName || "মডেল টেস্ট পরীক্ষা"}
           initialInstitution={institution?.institutionName || ""}
           initialQuestionCount={totalMarks || 30}
+          initialQuestionType={
+            (selectedType as "MCQ" | "CREATIVE" | "COMBINED") || "MCQ"
+          }
           initialQuestions={loadedQuestions}
           onBack={() => setIsGenerated(false)}
         />

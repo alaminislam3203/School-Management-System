@@ -29,6 +29,10 @@ export interface StandardQuestion {
   classGrade?: number;
   boardInfo?: string;
   isCustom?: boolean;
+  questionType?: 'MCQ' | 'CREATIVE' | 'SHORT' | 'OTHER';
+  imageUrl?: string;
+  subQuestions?: { label: string; text: string; marks?: number }[];
+  marks?: number;
 }
 
 function normalizeChapterToken(str: string): string {
@@ -87,9 +91,10 @@ export async function GET(req: Request) {
     const seenTexts = new Set<string>();
 
     const pushUnique = (item: StandardQuestion) => {
-      const key = (item.q || '').trim().toLowerCase();
+      const key = (item.q || item.context || '').trim().toLowerCase();
       if (!key || seenTexts.has(key)) return;
-      if (!Array.isArray(item.options) || item.options.length < 2) return;
+      const isNonMcq = item.questionType && item.questionType !== 'MCQ';
+      if (!isNonMcq && (!Array.isArray(item.options) || item.options.length < 2)) return;
       seenTexts.add(key);
       collected.push({
         ...item,
@@ -340,17 +345,29 @@ export async function POST(req: Request) {
 
     const body = await req.json();
     const qData = body.question || body;
-    const qText = qData.q;
-    const qOpts = qData.options || qData.opts;
+    const qText = qData.q || qData.context || '';
+    const qOpts = qData.options || qData.opts || [];
+    const qType: 'MCQ' | 'CREATIVE' | 'SHORT' | 'OTHER' =
+      qData.questionType === 'CREATIVE' ||
+      qData.questionType === 'SHORT' ||
+      qData.questionType === 'OTHER'
+        ? qData.questionType
+        : 'MCQ';
 
-    if (!qText || !Array.isArray(qOpts) || qOpts.length < 2) {
+    if (!String(qText).trim() && !qData.imageUrl) {
+      return NextResponse.json({ error: 'সঠিক প্রশ্ন বা ছবি প্রদান করুন' }, { status: 400 });
+    }
+    if (qType === 'MCQ' && (!Array.isArray(qOpts) || qOpts.length < 2)) {
       return NextResponse.json({ error: 'সঠিক প্রশ্ন ও অপশন প্রদান করুন' }, { status: 400 });
     }
 
     const newQuestion: StandardQuestion = {
       id: 'custom-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
-      q: String(qText).trim(),
-      options: qOpts.map((o: any) => String(o).trim()).slice(0, 4),
+      q: String(qData.q || '').trim(),
+      context: qData.context ? String(qData.context).trim() : undefined,
+      options: Array.isArray(qOpts)
+        ? qOpts.map((o: any) => String(o).trim()).slice(0, 4)
+        : [],
       ans: typeof qData.ans === 'number' ? qData.ans : 0,
       explanation: qData.explanation?.trim(),
       chapter: qData.chapter?.trim() || 'নিজস্ব তৈরি প্রশ্ন',
@@ -358,6 +375,10 @@ export async function POST(req: Request) {
       classGrade: qData.classGrade || 10,
       boardInfo: qData.boardInfo?.trim() || qData.info?.trim() || 'শিক্ষক প্রণীত',
       isCustom: true,
+      questionType: qType,
+      imageUrl: typeof qData.imageUrl === 'string' && qData.imageUrl ? qData.imageUrl : undefined,
+      subQuestions: Array.isArray(qData.subQuestions) ? qData.subQuestions : undefined,
+      marks: typeof qData.marks === 'number' ? qData.marks : undefined,
     };
 
     // Save into PostgreSQL SystemSetting store

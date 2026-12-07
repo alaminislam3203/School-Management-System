@@ -79,6 +79,12 @@ const isLightColor = (hex: string) => {
   return luma > 180;
 };
 
+export interface QuestionSubItem {
+  label: string;
+  text: string;
+  marks?: number;
+}
+
 export interface QuestionItem {
   id: number;
   q: string;
@@ -90,6 +96,48 @@ export interface QuestionItem {
   info?: string;
   boardInfo?: string; // বোর্ড ও সাল তথ্য যেমন: "ঢা. বো. '২০২৩"
   isStackedOptions?: boolean; // For long options like Q8
+  questionType?: "MCQ" | "CREATIVE" | "SHORT" | "OTHER";
+  imageUrl?: string;
+  subQuestions?: QuestionSubItem[];
+  marks?: number;
+}
+
+async function compressQuestionImageFile(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 900;
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          if (width >= height) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          } else {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          resolve(String(reader.result || ""));
+          return;
+        }
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL("image/jpeg", 0.82));
+      };
+      img.onerror = () => reject(new Error("Invalid image"));
+      img.src = String(reader.result || "");
+    };
+    reader.onerror = () => reject(new Error("Failed to read file"));
+    reader.readAsDataURL(file);
+  });
 }
 
 const DEFAULT_QUESTIONS: QuestionItem[] = [
@@ -222,6 +270,7 @@ interface QuestionStudioProps {
   initialHideQuestions?: boolean;
   initialShowOmr?: boolean;
   initialShowSheet?: boolean;
+  initialQuestionType?: "MCQ" | "CREATIVE" | "COMBINED";
   initialQuestions?: QuestionItem[];
   onPaperSaved?: (paper: any) => void;
   onBack?: () => void;
@@ -239,6 +288,7 @@ export default function QuestionStudio({
   initialHideQuestions = false,
   initialShowOmr = false,
   initialShowSheet = false,
+  initialQuestionType = "MCQ",
   initialQuestions,
   onPaperSaved,
   onBack,
@@ -351,7 +401,9 @@ export default function QuestionStudio({
   const [optionStyle, setOptionStyle] = useState<number>(1); // 0: ○, 1: ( ), 2: ., 3: )
   const [fontFamily, setFontFamily] = useState<string>("বাংলা");
   const [fontSize, setFontSize] = useState<number>(14); // 14px in screenshot
-  const [columns, setColumns] = useState<1 | 2 | 3>(2); // 2 columns in screenshot
+  const [columns, setColumns] = useState<1 | 2 | 3>(
+    initialQuestionType === "CREATIVE" ? 1 : 2,
+  ); // 1 col for creative, 2 columns for MCQ/Combined
   const [showColumnDivider, setShowColumnDivider] = useState<boolean>(true);
   const [questionGap, setQuestionGap] = useState<number>(0); // 0px in screenshot
   const [columnGap, setColumnGap] = useState<number>(15); // 15px in screenshot
@@ -452,7 +504,22 @@ export default function QuestionStudio({
 
   // Add Question Modal State
   const [isAddModalOpen, setIsAddModalOpen] = useState<boolean>(false);
+  const [newQuestionType, setNewQuestionType] = useState<
+    "MCQ" | "CREATIVE" | "SHORT" | "OTHER"
+  >(initialQuestionType === "CREATIVE" ? "CREATIVE" : "MCQ");
   const [newQuestionText, setNewQuestionText] = useState<string>("");
+  const [newContext, setNewContext] = useState<string>("");
+  const [newSubQuestions, setNewSubQuestions] = useState<
+    { label: string; text: string; marks: number }[]
+  >([
+    { label: "ক", text: "", marks: 1 },
+    { label: "খ", text: "", marks: 2 },
+    { label: "গ", text: "", marks: 3 },
+    { label: "ঘ", text: "", marks: 4 },
+  ]);
+  const [newMarks, setNewMarks] = useState<number>(2);
+  const [newOtherTag, setNewOtherTag] = useState<string>("সংক্ষিপ্ত / অন্যান্য");
+  const [newImageUrl, setNewImageUrl] = useState<string>("");
   const [newOptions, setNewOptions] = useState<string[]>(["", "", "", ""]);
   const [newAns, setNewAns] = useState<number>(0);
   const [saveCustomToDb, setSaveCustomToDb] = useState<boolean>(true);
@@ -556,6 +623,10 @@ export default function QuestionStudio({
                   : "জ্ঞানমূলক"),
             boardInfo: q.boardInfo || q.chapter || "NCTB প্রশ্ন ব্যাংক",
             isImportant: q.isImportant,
+            questionType: q.questionType,
+            imageUrl: q.imageUrl,
+            subQuestions: q.subQuestions,
+            marks: q.marks,
           }),
         );
         setBankQuestions(mappedList);
@@ -760,7 +831,12 @@ export default function QuestionStudio({
           className: initialClass,
           classGrade: initialClassGrade,
           chapter: initialChapter,
-          type: "বহুনির্বাচনী",
+          type:
+            initialQuestionType === "CREATIVE"
+              ? "সৃজনশীল"
+              : initialQuestionType === "COMBINED"
+                ? "সমন্বিত"
+                : "বহুনির্বাচনী",
           tag: initialChapter || "মডেল টেস্ট",
           institutionName:
             institutionName || institution?.institutionName || "",
@@ -903,23 +979,68 @@ export default function QuestionStudio({
     );
   };
 
-  // Add Custom Question
+  // Add Custom Question (MCQ, Creative/সৃজনশীল, Short, Other + optional Image)
   const handleAddQuestion = () => {
-    if (!newQuestionText.trim()) {
-      toast.error("প্রশ্নের বিবরণ দিন");
-      return;
+    if (newQuestionType === "MCQ") {
+      if (!newQuestionText.trim() && !newImageUrl) {
+        toast.error("প্রশ্নের বিবরণ বা ছবি দিন");
+        return;
+      }
+      if (newOptions.some((opt) => !opt.trim())) {
+        toast.error("সবগুলো অপশন পূরণ করুন");
+        return;
+      }
+    } else if (newQuestionType === "CREATIVE") {
+      const filledSubs = newSubQuestions.filter((sq) => sq.text.trim());
+      if (!newContext.trim() && !newImageUrl && filledSubs.length === 0) {
+        toast.error("উদ্দীপক/ছবি অথবা ক, খ, গ, ঘ প্রশ্ন লিখুন");
+        return;
+      }
+    } else {
+      if (!newQuestionText.trim() && !newImageUrl) {
+        toast.error("প্রশ্নের বিবরণ বা ছবি দিন");
+        return;
+      }
     }
-    if (newOptions.some((opt) => !opt.trim())) {
-      toast.error("সবগুলো অপশন পূরণ করুন");
-      return;
-    }
+
+    const filteredSubs =
+      newQuestionType === "CREATIVE"
+        ? newSubQuestions
+            .filter((sq) => sq.text.trim())
+            .map((sq) => ({
+              label: sq.label,
+              text: sq.text.trim(),
+              marks: sq.marks,
+            }))
+        : undefined;
+
+    const computedMarks =
+      newQuestionType === "CREATIVE"
+        ? (filteredSubs || []).reduce((s, sq) => s + (sq.marks || 0), 0) || 10
+        : newQuestionType === "SHORT" || newQuestionType === "OTHER"
+          ? Math.max(1, Number(newMarks) || 2)
+          : 1;
 
     const newQ: QuestionItem = {
       id: Date.now(),
+      questionType: newQuestionType,
       q: newQuestionText.trim(),
-      opts: newOptions.map((o) => o.trim()),
-      ans: newAns,
-      info: "শিক্ষক নির্মিত",
+      context:
+        newQuestionType === "CREATIVE" ? newContext.trim() || undefined : undefined,
+      imageUrl: newImageUrl || undefined,
+      subQuestions: filteredSubs,
+      marks: computedMarks,
+      opts:
+        newQuestionType === "MCQ" ? newOptions.map((o) => o.trim()) : [],
+      ans: newQuestionType === "MCQ" ? newAns : 0,
+      info:
+        newQuestionType === "CREATIVE"
+          ? "সৃজনশীল"
+          : newQuestionType === "SHORT"
+            ? "সংক্ষিপ্ত"
+            : newQuestionType === "OTHER"
+              ? newOtherTag.trim() || "অন্যান্য"
+              : "শিক্ষক নির্মিত",
     };
 
     setQuestions([...questions, newQ]);
@@ -929,22 +1050,43 @@ export default function QuestionStudio({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          q: newQuestionText.trim(),
-          opts: newOptions.map((o) => o.trim()),
-          ans: newAns,
+          q: newQ.q,
+          context: newQ.context,
+          questionType: newQ.questionType,
+          imageUrl: newQ.imageUrl,
+          subQuestions: newQ.subQuestions,
+          marks: newQ.marks,
+          opts: newQ.opts,
+          ans: newQ.ans,
           classGrade: initialClassGrade,
           subject: initialSubject,
           chapter: initialChapter || bankChapterFilter || "",
-          info: "শিক্ষক নির্মিত",
+          info: newQ.info,
         }),
       }).catch((err) => console.error("Error saving custom question:", err));
     }
 
     setIsAddModalOpen(false);
     setNewQuestionText("");
+    setNewContext("");
+    setNewSubQuestions([
+      { label: "ক", text: "", marks: 1 },
+      { label: "খ", text: "", marks: 2 },
+      { label: "গ", text: "", marks: 3 },
+      { label: "ঘ", text: "", marks: 4 },
+    ]);
+    setNewMarks(2);
+    setNewImageUrl("");
     setNewOptions(["", "", "", ""]);
     setNewAns(0);
     toast.success("নতুন প্রশ্ন সফলভাবে যুক্ত হয়েছে!");
+  };
+
+  const handleRemoveQuestionImage = (id: number) => {
+    setQuestions((prev) =>
+      prev.map((q) => (q.id === id ? { ...q, imageUrl: undefined } : q)),
+    );
+    toast.success("প্রশ্ন থেকে ছবি সরানো হয়েছে");
   };
 
   // Delete Question
@@ -1569,7 +1711,28 @@ export default function QuestionStudio({
                   <span>সময়— {toBnNum(timeMinutes)} মিনিট</span>
                 </div>
                 <div className="flex items-center gap-1">
-                  <span>পূর্ণমান— {toBnNum(questions.length)}</span>
+                  <span>
+                    পূর্ণমান—{" "}
+                    {toBnNum(
+                      questions.reduce((sum, q) => {
+                        if (typeof q.marks === "number") return sum + q.marks;
+                        if (q.questionType === "CREATIVE") {
+                          const subSum = (q.subQuestions || []).reduce(
+                            (s, sq) => s + (sq.marks || 0),
+                            0,
+                          );
+                          return sum + (subSum || 10);
+                        }
+                        if (
+                          q.questionType === "SHORT" ||
+                          q.questionType === "OTHER"
+                        ) {
+                          return sum + 2;
+                        }
+                        return sum + 1;
+                      }, 0),
+                    )}
+                  </span>
                 </div>
               </div>
 
@@ -1635,6 +1798,7 @@ export default function QuestionStudio({
                           showAnswerSheet={showAnswerSheet}
                           renderOptionBullet={renderOptionBullet}
                           handleDeleteQuestion={handleDeleteQuestion}
+                          handleRemoveQuestionImage={handleRemoveQuestionImage}
                         />
                       ))}
                     </div>
@@ -1660,6 +1824,7 @@ export default function QuestionStudio({
                           showAnswerSheet={showAnswerSheet}
                           renderOptionBullet={renderOptionBullet}
                           handleDeleteQuestion={handleDeleteQuestion}
+                          handleRemoveQuestionImage={handleRemoveQuestionImage}
                         />
                       ))}
                     </div>
@@ -1686,6 +1851,7 @@ export default function QuestionStudio({
                         showAnswerSheet={showAnswerSheet}
                         renderOptionBullet={renderOptionBullet}
                         handleDeleteQuestion={handleDeleteQuestion}
+                        handleRemoveQuestionImage={handleRemoveQuestionImage}
                       />
                     ))}
                   </div>
@@ -4162,82 +4328,277 @@ export default function QuestionStudio({
       )}
 
       {/* ─────────────────────────────────────────────────────────────
-          MODAL: ADD NEW CUSTOM QUESTION
+          MODAL: ADD NEW CUSTOM QUESTION (MCQ / সৃজনশীল / সংক্ষিপ্ত / অন্যান্য + ছবি)
       ───────────────────────────────────────────────────────────── */}
       {isAddModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-          <div className="bg-white rounded-xl max-w-lg w-full p-5 shadow-2xl space-y-4 animate-scaleUp">
-            <h3 className="font-bold text-slate-900 text-sm">
-              প্রশ্নপত্রে নতুন প্রশ্ন যুক্ত করুন
-            </h3>
-
-            <div className="space-y-1">
-              <label className="text-xs font-bold text-slate-700">
-                প্রশ্নের বিবরণ *
-              </label>
-              <textarea
-                value={newQuestionText}
-                onChange={(e) => setNewQuestionText(e.target.value)}
-                placeholder="এখানে প্রশ্নটি লিখুন..."
-                rows={2}
-                className="w-full p-2 rounded-md border border-slate-300 text-xs focus:outline-none focus:border-emerald-600 font-sans"
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700">
-                ৪টি অপশন ও সঠিক উত্তর সিলেক্ট করুন *
-              </label>
-              {newOptions.map((opt, i) => (
-                <div key={i} className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setNewAns(i)}
-                    className={`w-6 h-6 rounded-full text-xs font-bold shrink-0 border transition-all ${
-                      newAns === i
-                        ? "bg-[#008f5d] text-white border-[#008f5d]"
-                        : "bg-slate-100 text-slate-600 border-slate-300"
-                    }`}
-                  >
-                    {OPTION_LETTERS[i]}
-                  </button>
-                  <input
-                    type="text"
-                    value={opt}
-                    onChange={(e) => {
-                      const updated = [...newOptions];
-                      updated[i] = e.target.value;
-                      setNewOptions(updated);
-                    }}
-                    placeholder={`অপশন ${OPTION_LETTERS[i]} লিখুন`}
-                    className="flex-1 px-2.5 py-1 rounded-md border border-slate-300 text-xs font-sans focus:outline-none focus:border-emerald-600"
-                  />
-                </div>
-              ))}
-            </div>
-
-            <div className="pt-2">
-              <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-700 font-sans">
-                <input
-                  type="checkbox"
-                  checked={saveCustomToDb}
-                  onChange={(e) => setSaveCustomToDb(e.target.checked)}
-                  className="rounded text-emerald-600 accent-emerald-600 w-3.5 h-3.5 cursor-pointer"
-                />
-                <span>ভবিষ্যতে ব্যবহারের জন্য প্রশ্ন ব্যাংকে সংরক্ষণ করুন</span>
-              </label>
-            </div>
-
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/55 backdrop-blur-xs">
+          <div className="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-scaleUp">
+            <div className="px-5 py-3.5 bg-[#0F2C59] text-white flex items-center justify-between">
+              <h3 className="font-bold text-sm sm:text-base">
+                প্রশ্নপত্রে নতুন প্রশ্ন যুক্ত করুন
+              </h3>
               <button
+                type="button"
                 onClick={() => setIsAddModalOpen(false)}
-                className="px-3.5 py-1.5 rounded-sm bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition-colors cursor-pointer"
+                className="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer"
+              >
+                <FaXmark className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            <div className="p-5 space-y-4 overflow-y-auto flex-1 font-sans">
+              {/* Question Type Selector Tabs */}
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold text-slate-700 block">
+                  প্রশ্নের ধরন নির্বাচন করুন
+                </label>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                  {(
+                    [
+                      { id: "MCQ", label: "বহুনির্বাচনী" },
+                      { id: "CREATIVE", label: "সৃজনশীল (CQ)" },
+                      { id: "SHORT", label: "সংক্ষিপ্ত" },
+                      { id: "OTHER", label: "অন্যান্য" },
+                    ] as const
+                  ).map((qt) => (
+                    <button
+                      key={qt.id}
+                      type="button"
+                      onClick={() => setNewQuestionType(qt.id)}
+                      className={`py-2 px-2.5 rounded-lg text-xs font-bold border transition cursor-pointer ${
+                        newQuestionType === qt.id
+                          ? "bg-[#008f5d] text-white border-[#008f5d] shadow-xs"
+                          : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                      }`}
+                    >
+                      {qt.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Optional Image Attachment for Any Question Type */}
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold text-slate-700 flex items-center justify-between">
+                  <span>প্রশ্নের সাথে ছবি / চিত্র যুক্ত করুন (ঐচ্ছিক)</span>
+                  {newImageUrl && (
+                    <button
+                      type="button"
+                      onClick={() => setNewImageUrl("")}
+                      className="text-[11px] text-red-600 hover:underline cursor-pointer"
+                    >
+                      ছবি মুছুন
+                    </button>
+                  )}
+                </label>
+                {newImageUrl ? (
+                  <div className="relative rounded-xl border border-slate-200 bg-slate-50 p-2 flex justify-center">
+                    <img
+                      src={newImageUrl}
+                      alt="Question preview"
+                      className="max-h-40 w-auto object-contain rounded"
+                    />
+                  </div>
+                ) : (
+                  <label className="flex items-center justify-center gap-2 p-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 hover:bg-emerald-50/40 hover:border-emerald-400 text-xs font-semibold text-slate-600 cursor-pointer transition">
+                    <FaImage className="w-4 h-4 text-emerald-600" />
+                    <span>জ্যামিতি / চিত্র / উদ্দীপকের ছবি আপলোড করুন</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        e.target.value = "";
+                        if (!file) return;
+                        try {
+                          const compressed =
+                            await compressQuestionImageFile(file);
+                          setNewImageUrl(compressed);
+                        } catch {
+                          toast.error("ছবি লোড করতে সমস্যা হয়েছে");
+                        }
+                      }}
+                    />
+                  </label>
+                )}
+              </div>
+
+              {newQuestionType === "CREATIVE" ? (
+                <>
+                  <div className="space-y-1">
+                    <label className="text-xs font-bold text-slate-700">
+                      উদ্দীপক (অনুচ্ছেদ / তথ্য)
+                    </label>
+                    <textarea
+                      value={newContext}
+                      onChange={(e) => setNewContext(e.target.value)}
+                      placeholder="সৃজনশীল প্রশ্নের উদ্দীপক লিখুন..."
+                      rows={3}
+                      className="w-full p-2.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-emerald-600"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-xs font-bold text-slate-700 block">
+                      উপ-প্রশ্ন (ক, খ, গ, ঘ) ও নম্বর
+                    </label>
+                    {newSubQuestions.map((sq, idx) => (
+                      <div key={sq.label} className="flex items-center gap-2">
+                        <span className="w-6 h-6 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-black flex items-center justify-center shrink-0">
+                          {sq.label}
+                        </span>
+                        <input
+                          type="text"
+                          value={sq.text}
+                          onChange={(e) => {
+                            const next = [...newSubQuestions];
+                            next[idx] = { ...sq, text: e.target.value };
+                            setNewSubQuestions(next);
+                          }}
+                          placeholder={`প্রশ্ন (${sq.label}) লিখুন...`}
+                          className="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-emerald-600"
+                        />
+                        <input
+                          type="number"
+                          min={1}
+                          max={20}
+                          value={sq.marks}
+                          onChange={(e) => {
+                            const next = [...newSubQuestions];
+                            next[idx] = {
+                              ...sq,
+                              marks: Math.max(1, Number(e.target.value) || 1),
+                            };
+                            setNewSubQuestions(next);
+                          }}
+                          className="w-12 px-1.5 py-1.5 rounded-lg border border-slate-300 text-xs text-center font-bold"
+                          title="নম্বর"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </>
+              ) : newQuestionType === "MCQ" ? (
+                <>
+                  <div className="space-y-1">
+                    <label className="text-xs font-bold text-slate-700">
+                      প্রশ্নের বিবরণ *
+                    </label>
+                    <textarea
+                      value={newQuestionText}
+                      onChange={(e) => setNewQuestionText(e.target.value)}
+                      placeholder="এখানে প্রশ্নটি লিখুন..."
+                      rows={2}
+                      className="w-full p-2.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-emerald-600"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-bold text-slate-700">
+                      ৪টি অপশন ও সঠিক উত্তর সিলেক্ট করুন *
+                    </label>
+                    {newOptions.map((opt, i) => (
+                      <div key={i} className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setNewAns(i)}
+                          className={`w-6 h-6 rounded-full text-xs font-bold shrink-0 border transition-all cursor-pointer ${
+                            newAns === i
+                              ? "bg-[#008f5d] text-white border-[#008f5d]"
+                              : "bg-slate-100 text-slate-600 border-slate-300"
+                          }`}
+                        >
+                          {OPTION_LETTERS[i]}
+                        </button>
+                        <input
+                          type="text"
+                          value={opt}
+                          onChange={(e) => {
+                            const updated = [...newOptions];
+                            updated[i] = e.target.value;
+                            setNewOptions(updated);
+                          }}
+                          placeholder={`অপশন ${OPTION_LETTERS[i]} লিখুন`}
+                          className="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-emerald-600"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <>
+                  {newQuestionType === "OTHER" && (
+                    <div className="space-y-1">
+                      <label className="text-xs font-bold text-slate-700">
+                        প্রশ্নের ক্যাটাগরি (যেমন: শূন্যস্থান / সত্য-মিথ্যা / রচনামূলক)
+                      </label>
+                      <input
+                        type="text"
+                        value={newOtherTag}
+                        onChange={(e) => setNewOtherTag(e.target.value)}
+                        placeholder="যেমন: শূন্যস্থান পূরণ"
+                        className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-emerald-600"
+                      />
+                    </div>
+                  )}
+
+                  <div className="space-y-1">
+                    <label className="text-xs font-bold text-slate-700">
+                      প্রশ্নের বিবরণ *
+                    </label>
+                    <textarea
+                      value={newQuestionText}
+                      onChange={(e) => setNewQuestionText(e.target.value)}
+                      placeholder="এখানে সংক্ষিপ্ত বা অন্যান্য প্রশ্নটি লিখুন..."
+                      rows={3}
+                      className="w-full p-2.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-emerald-600"
+                    />
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <label className="text-xs font-bold text-slate-700">
+                      নম্বর (Marks):
+                    </label>
+                    <input
+                      type="number"
+                      min={1}
+                      max={50}
+                      value={newMarks}
+                      onChange={(e) =>
+                        setNewMarks(Math.max(1, Number(e.target.value) || 1))
+                      }
+                      className="w-20 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-center"
+                    />
+                  </div>
+                </>
+              )}
+
+              <div className="pt-1">
+                <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-700">
+                  <input
+                    type="checkbox"
+                    checked={saveCustomToDb}
+                    onChange={(e) => setSaveCustomToDb(e.target.checked)}
+                    className="rounded text-emerald-600 accent-emerald-600 w-3.5 h-3.5 cursor-pointer"
+                  />
+                  <span>ভবিষ্যতে ব্যবহারের জন্য প্রশ্ন ব্যাংকে সংরক্ষণ করুন</span>
+                </label>
+              </div>
+            </div>
+
+            <div className="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setIsAddModalOpen(false)}
+                className="px-3.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold text-slate-700 transition-colors cursor-pointer"
               >
                 বাতিল
               </button>
               <button
+                type="button"
                 onClick={handleAddQuestion}
-                className="px-4 py-1.5 rounded-sm bg-[#008f5d] hover:bg-[#007a4f] text-white text-xs font-bold transition-colors cursor-pointer"
+                className="px-4 py-1.5 rounded-lg bg-[#008f5d] hover:bg-[#007a4f] text-white text-xs font-bold transition-colors cursor-pointer"
               >
                 যুক্ত করুন
               </button>
@@ -4702,6 +5063,7 @@ function QuestionCard({
   showAnswerSheet,
   renderOptionBullet,
   handleDeleteQuestion,
+  handleRemoveQuestionImage,
 }: {
   qItem: QuestionItem;
   qIdx: number;
@@ -4713,12 +5075,14 @@ function QuestionCard({
   showAnswerSheet: boolean;
   renderOptionBullet: (optIdx: number) => React.ReactNode;
   handleDeleteQuestion: (id: number) => void;
+  handleRemoveQuestionImage?: (id: number) => void;
 }) {
   const qNum = padZero(qIdx + 1);
+  const qType = qItem.questionType || "MCQ";
 
   return (
     <div
-      className="relative text-left"
+      className="relative text-left break-inside-avoid"
       style={{
         marginBottom: `${questionGap}px`,
         fontSize: `${fontSize}px`,
@@ -4742,94 +5106,244 @@ function QuestionCard({
         </span>
       )}
 
-      {/* Question Context / উদ্দীপক (if any, matching Q8 & Q9) */}
-      {qItem.context && (
-        <div
-          className="text-xs text-slate-800 font-serif italic mb-1 leading-snug whitespace-pre-line"
-          contentEditable={isEditMode}
-          suppressContentEditableWarning
-        >
-          {qItem.context}
-        </div>
-      )}
-
-      {/* Roman Points (i), (ii), (iii) if any (Q9) */}
-      {qItem.romanPoints && (
-        <div className="pl-4 text-xs space-y-0.5 text-slate-800 font-serif mb-1">
-          {qItem.romanPoints.map((pt, pIdx) => (
-            <div key={pIdx}>
-              ({["i", "ii", "iii", "iv"][pIdx]}) {pt}
+      {/* CREATIVE (সৃজনশীল) RENDERING */}
+      {qType === "CREATIVE" ? (
+        <div className="space-y-1.5">
+          <div className="flex items-start justify-between gap-2">
+            <div className="flex items-start gap-1.5 font-serif text-slate-900 leading-snug">
+              <span className="font-bold shrink-0">{qNum}।</span>
+              <div className="space-y-1">
+                {qItem.context && (
+                  <p
+                    className="whitespace-pre-line"
+                    contentEditable={isEditMode}
+                    suppressContentEditableWarning
+                  >
+                    {qItem.context}
+                  </p>
+                )}
+                {qItem.q && (
+                  <p
+                    className="font-bold"
+                    contentEditable={isEditMode}
+                    suppressContentEditableWarning
+                  >
+                    {qItem.q}
+                  </p>
+                )}
+              </div>
             </div>
-          ))}
-        </div>
-      )}
+            {showQuestionInfo && (qItem.boardInfo || qItem.info) && (
+              <span className="shrink-0 text-amber-600 font-bold text-xs font-sans whitespace-nowrap">
+                [{qItem.boardInfo || qItem.info}]
+              </span>
+            )}
+          </div>
 
-      {/* Question Title & Question Info Tag (Screenshot 3) */}
-      <div className="font-bold text-slate-900 leading-snug flex items-start justify-between gap-1">
-        <div className="flex items-start gap-1">
-          <span className="shrink-0">{qNum}।</span>
-          <span contentEditable={isEditMode} suppressContentEditableWarning>
-            {qItem.q}
-          </span>
-        </div>
-        {showQuestionInfo && (qItem.boardInfo || qItem.info) && (
-          <span className="shrink-0 text-amber-600 font-bold text-xs font-sans whitespace-nowrap pt-0.5">
-            [{qItem.boardInfo || qItem.info}]
-          </span>
-        )}
-      </div>
+          {qItem.imageUrl && (
+            <div className="relative my-1.5 pl-4">
+              <img
+                src={qItem.imageUrl}
+                alt={`Question ${qNum}`}
+                className="max-h-44 w-auto max-w-full object-contain rounded border border-slate-200"
+              />
+              {isEditMode && handleRemoveQuestionImage && (
+                <button
+                  type="button"
+                  onClick={() => handleRemoveQuestionImage(qItem.id)}
+                  className="mt-1 text-[10px] text-red-600 hover:underline font-sans cursor-pointer"
+                >
+                  ছবি সরান
+                </button>
+              )}
+            </div>
+          )}
 
-      {/* Options Layout with Right Side Answer Circle (Screenshot 1 & 3) */}
-      {qItem.isStackedOptions ? (
-        /* Q8 Style: Stacked Vertically for long sentences */
-        <div className="flex items-end justify-between mt-1 pl-4">
-          <div className="space-y-0.5 flex-1 text-xs font-serif text-slate-800">
-            {qItem.opts.map((opt, optIdx) => (
-              <div
-                key={optIdx}
-                className="flex items-start gap-1 leading-tight"
-              >
-                <span className="shrink-0">{renderOptionBullet(optIdx)}</span>
+          {Array.isArray(qItem.subQuestions) && qItem.subQuestions.length > 0 && (
+            <div className="pl-5 space-y-1 text-xs font-serif text-slate-800">
+              {qItem.subQuestions.map((sq, sIdx) => (
+                <div
+                  key={sIdx}
+                  className="flex items-start justify-between gap-3"
+                >
+                  <div className="flex items-start gap-1.5">
+                    <span className="font-bold shrink-0">{sq.label}.</span>
+                    <span
+                      contentEditable={isEditMode}
+                      suppressContentEditableWarning
+                    >
+                      {sq.text}
+                    </span>
+                  </div>
+                  {typeof sq.marks === "number" && (
+                    <span className="shrink-0 font-bold text-slate-700 font-sans">
+                      {toBnNum(sq.marks)}
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      ) : qType === "SHORT" || qType === "OTHER" ? (
+        /* SHORT / OTHER RENDERING */
+        <div className="space-y-1.5">
+          <div className="font-bold text-slate-900 leading-snug flex items-start justify-between gap-2">
+            <div className="flex items-start gap-1">
+              <span className="shrink-0">{qNum}।</span>
+              <div>
+                {qType === "OTHER" && qItem.info && (
+                  <span className="text-[10.5px] font-bold text-emerald-700 mr-1.5 font-sans">
+                    [{qItem.info}]
+                  </span>
+                )}
                 <span
                   contentEditable={isEditMode}
                   suppressContentEditableWarning
                 >
-                  {opt}
+                  {qItem.q}
                 </span>
               </div>
-            ))}
+            </div>
+            <span className="shrink-0 font-bold text-xs text-slate-700 font-sans whitespace-nowrap">
+              [{toBnNum(qItem.marks || 2)}]
+            </span>
           </div>
-          {showAnswerSheet && (
-            <div className="w-5 h-5 rounded-full bg-black text-white text-[11px] font-bold flex items-center justify-center shrink-0 ml-2 mb-0.5">
-              {OPTION_LETTERS[qItem.ans]}
+
+          {qItem.imageUrl && (
+            <div className="relative my-1.5 pl-4">
+              <img
+                src={qItem.imageUrl}
+                alt={`Question ${qNum}`}
+                className="max-h-40 w-auto max-w-full object-contain rounded border border-slate-200"
+              />
+              {isEditMode && handleRemoveQuestionImage && (
+                <button
+                  type="button"
+                  onClick={() => handleRemoveQuestionImage(qItem.id)}
+                  className="mt-1 text-[10px] text-red-600 hover:underline font-sans cursor-pointer"
+                >
+                  ছবি সরান
+                </button>
+              )}
             </div>
           )}
         </div>
       ) : (
-        /* Standard 2x2 Grid Options */
-        <div className="flex items-center justify-between mt-1 pl-4">
-          <div className="grid grid-cols-2 gap-x-2 gap-y-1 flex-1 text-xs font-serif text-slate-800">
-            {qItem.opts.map((opt, optIdx) => (
-              <div
-                key={optIdx}
-                className="flex items-start gap-1 leading-tight"
-              >
-                <span className="shrink-0">{renderOptionBullet(optIdx)}</span>
-                <span
-                  contentEditable={isEditMode}
-                  suppressContentEditableWarning
-                >
-                  {opt}
-                </span>
-              </div>
-            ))}
-          </div>
-          {showAnswerSheet && (
-            <div className="w-5 h-5 rounded-full bg-black text-white text-[11px] font-bold flex items-center justify-center shrink-0 ml-2">
-              {OPTION_LETTERS[qItem.ans]}
+        /* DEFAULT MCQ RENDERING + OPTIONAL IMAGE */
+        <>
+          {/* Question Context / উদ্দীপক (if any, matching Q8 & Q9) */}
+          {qItem.context && (
+            <div
+              className="text-xs text-slate-800 font-serif italic mb-1 leading-snug whitespace-pre-line"
+              contentEditable={isEditMode}
+              suppressContentEditableWarning
+            >
+              {qItem.context}
             </div>
           )}
-        </div>
+
+          {/* Roman Points (i), (ii), (iii) if any (Q9) */}
+          {qItem.romanPoints && (
+            <div className="pl-4 text-xs space-y-0.5 text-slate-800 font-serif mb-1">
+              {qItem.romanPoints.map((pt, pIdx) => (
+                <div key={pIdx}>
+                  ({["i", "ii", "iii", "iv"][pIdx]}) {pt}
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Question Title & Question Info Tag (Screenshot 3) */}
+          <div className="font-bold text-slate-900 leading-snug flex items-start justify-between gap-1">
+            <div className="flex items-start gap-1">
+              <span className="shrink-0">{qNum}।</span>
+              <span
+                contentEditable={isEditMode}
+                suppressContentEditableWarning
+              >
+                {qItem.q}
+              </span>
+            </div>
+            {showQuestionInfo && (qItem.boardInfo || qItem.info) && (
+              <span className="shrink-0 text-amber-600 font-bold text-xs font-sans whitespace-nowrap pt-0.5">
+                [{qItem.boardInfo || qItem.info}]
+              </span>
+            )}
+          </div>
+
+          {qItem.imageUrl && (
+            <div className="relative my-1.5 pl-4">
+              <img
+                src={qItem.imageUrl}
+                alt={`Question ${qNum}`}
+                className="max-h-36 w-auto max-w-full object-contain rounded border border-slate-200"
+              />
+              {isEditMode && handleRemoveQuestionImage && (
+                <button
+                  type="button"
+                  onClick={() => handleRemoveQuestionImage(qItem.id)}
+                  className="mt-1 text-[10px] text-red-600 hover:underline font-sans cursor-pointer"
+                >
+                  ছবি সরান
+                </button>
+              )}
+            </div>
+          )}
+
+          {/* Options Layout with Right Side Answer Circle (Screenshot 1 & 3) */}
+          {qItem.isStackedOptions ? (
+            /* Q8 Style: Stacked Vertically for long sentences */
+            <div className="flex items-end justify-between mt-1 pl-4">
+              <div className="space-y-0.5 flex-1 text-xs font-serif text-slate-800">
+                {qItem.opts.map((opt, optIdx) => (
+                  <div
+                    key={optIdx}
+                    className="flex items-start gap-1 leading-tight"
+                  >
+                    <span className="shrink-0">{renderOptionBullet(optIdx)}</span>
+                    <span
+                      contentEditable={isEditMode}
+                      suppressContentEditableWarning
+                    >
+                      {opt}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              {showAnswerSheet && (
+                <div className="w-5 h-5 rounded-full bg-black text-white text-[11px] font-bold flex items-center justify-center shrink-0 ml-2 mb-0.5">
+                  {OPTION_LETTERS[qItem.ans]}
+                </div>
+              )}
+            </div>
+          ) : (
+            /* Standard 2x2 Grid Options */
+            <div className="flex items-center justify-between mt-1 pl-4">
+              <div className="grid grid-cols-2 gap-x-2 gap-y-1 flex-1 text-xs font-serif text-slate-800">
+                {qItem.opts.map((opt, optIdx) => (
+                  <div
+                    key={optIdx}
+                    className="flex items-start gap-1 leading-tight"
+                  >
+                    <span className="shrink-0">{renderOptionBullet(optIdx)}</span>
+                    <span
+                      contentEditable={isEditMode}
+                      suppressContentEditableWarning
+                    >
+                      {opt}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              {showAnswerSheet && (
+                <div className="w-5 h-5 rounded-full bg-black text-white text-[11px] font-bold flex items-center justify-center shrink-0 ml-2">
+                  {OPTION_LETTERS[qItem.ans]}
+                </div>
+              )}
+            </div>
+          )}
+        </>
       )}
     </div>
   );

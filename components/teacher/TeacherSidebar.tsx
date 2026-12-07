@@ -643,7 +643,7 @@ export default function TeacherSidebar({
       {/* Brand Header matching Admin Sidebar Logo Style */}
       <div className="p-3.5 sm:p-4 border-b border-[#0b2b4c] flex items-center justify-between">
         <Link
-          href="/teacher"
+          href="/"
           onClick={() => setMobileOpen(false)}
           className="flex items-center gap-2.5 no-underline min-w-0 flex-1 overflow-hidden"
           title="শিক্ষা নোভা শিক্ষক প্যানেল"

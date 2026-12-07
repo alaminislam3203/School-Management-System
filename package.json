@@ -5,7 +5,8 @@
   "homepage": "https://shikkhanova.com",
   "description": "শিক্ষানোভা (shikkhanova) - Premium Next.js Educational Platform (Classes 4-12)",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --turbo",
+    "dev:webpack": "next dev",
     "postinstall": "prisma generate",
     "build": "node scripts/build.js",
     "start": "next start",

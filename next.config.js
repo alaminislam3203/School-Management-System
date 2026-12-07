@@ -24,10 +24,16 @@ const nextConfig = {
     optimizePackageImports: [
       'react-icons',
       'react-icons/fa6',
+      'react-icons/fi',
       'react-icons/hi2',
       'react-icons/tb',
       'lucide-react',
     ],
+  },
+  onDemandEntries: {
+    // Keep compiled dev routes hot in memory for 10 minutes
+    maxInactiveAge: 10 * 60 * 1000,
+    pagesBufferLength: 10,
   },
   images: {
     formats: ['image/avif', 'image/webp'],
@@ -39,6 +45,9 @@ const nextConfig = {
     ],
   },
   async headers() {
+    if (process.env.NODE_ENV === 'development') {
+      return [];
+    }
     return [
       {
         source: '/:path*',

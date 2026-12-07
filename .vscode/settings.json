@@ -11,6 +11,18 @@
   },
   "typescript.preferences.importModuleSpecifier": "non-relative",
   "git.ignoreLimitWarning": true,
-  "css.lint.unknownAtRules": "ignore"
+  "css.lint.unknownAtRules": "ignore",
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/node_modules/**": true,
+    "**/.next/**": true,
+    "**/merxodevsolutions/**": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/.next": true,
+    "**/merxodevsolutions": true
+  }
 }
 

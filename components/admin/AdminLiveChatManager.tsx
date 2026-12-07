@@ -96,7 +96,7 @@ function timeAgo(iso?: string): string {
   if (!iso) return "";
   const diff = Math.max(
     0,
-    Math.floor((Date.now() - new Date(iso).getTime()) / 1000)
+    Math.floor((Date.now() - new Date(iso).getTime()) / 1000),
   );
   if (diff < 60) return `${diff}s`;
   if (diff < 3600) return `${Math.floor(diff / 60)}m`;
@@ -125,17 +125,15 @@ function VisitorAvatar({
     size === "hero"
       ? "w-[76px] h-[76px] border-[3px]"
       : size === "lg"
-      ? "w-10 h-10 border-2"
-      : size === "sm"
-      ? "w-6 h-6 border"
-      : "w-8 h-8 border";
+        ? "w-10 h-10 border-2"
+        : size === "sm"
+          ? "w-6 h-6 border"
+          : "w-8 h-8 border";
 
   const iconSize =
     size === "hero" ? 36 : size === "lg" ? 18 : size === "sm" ? 12 : 15;
 
-  const borderClass = highlight
-    ? "border-[#C8102E]"
-    : "border-[#0F2C59]/25";
+  const borderClass = highlight ? "border-[#C8102E]" : "border-[#0F2C59]/25";
 
   if (src && !imgError) {
     return (
@@ -164,19 +162,19 @@ export default function AdminLiveChatManager({
 }) {
   const [sessions, setSessions] = useState<ChatSessionItem[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(
-    initialSessionId || null
+    initialSessionId || null,
   );
   // Mobile responsive view toggle: false = conversation list, true = active thread
   const [mobileChatOpen, setMobileChatOpen] = useState(
-    Boolean(initialSessionId)
+    Boolean(initialSessionId),
   );
   const [messages, setMessages] = useState<ChatMessageItem[]>([]);
   const [replyText, setReplyText] = useState("");
   const [sending, setSending] = useState(false);
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState<"all" | "needs_human" | "unread" | "live">(
-    "all"
-  );
+  const [filter, setFilter] = useState<
+    "all" | "needs_human" | "unread" | "live"
+  >("all");
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [totalUnread, setTotalUnread] = useState(0);
   const [needsHumanCount, setNeedsHumanCount] = useState(0);
@@ -242,7 +240,10 @@ export default function AdminLiveChatManager({
       if (soundEnabled) {
         if (prevHumanRef.current !== null && h > prevHumanRef.current) {
           playUrgentAdminRing();
-        } else if (prevUnreadRef.current !== null && u > prevUnreadRef.current) {
+        } else if (
+          prevUnreadRef.current !== null &&
+          u > prevUnreadRef.current
+        ) {
           playAdminAlertSound();
         }
       }
@@ -261,7 +262,7 @@ export default function AdminLiveChatManager({
     try {
       const res = await fetch(
         `/api/admin/chat?sessionId=${encodeURIComponent(sid)}`,
-        { cache: "no-store" }
+        { cache: "no-store" },
       );
       if (!res.ok) return;
       const data = await res.json();
@@ -278,9 +279,9 @@ export default function AdminLiveChatManager({
       try {
         const res = await fetch(
           `/api/admin/visitors?chatSessionId=${encodeURIComponent(
-            sid
+            sid,
           )}&ip=${encodeURIComponent(ip || "")}`,
-          { cache: "no-store" }
+          { cache: "no-store" },
         );
         if (res.ok) {
           const data = await res.json();
@@ -291,7 +292,7 @@ export default function AdminLiveChatManager({
         setVisitorIntel(null);
       }
     },
-    []
+    [],
   );
 
   useEffect(() => {
@@ -310,12 +311,7 @@ export default function AdminLiveChatManager({
     loadVisitorIntel(selectedId, selectedSession?.visitorIp);
     const timer = setInterval(() => loadMessages(selectedId), 2500);
     return () => clearInterval(timer);
-  }, [
-    selectedId,
-    selectedSession?.visitorIp,
-    loadMessages,
-    loadVisitorIntel,
-  ]);
+  }, [selectedId, selectedSession?.visitorIp, loadMessages, loadVisitorIntel]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -335,7 +331,9 @@ export default function AdminLiveChatManager({
 
   const loadAiConfig = async () => {
     try {
-      const res = await fetch("/api/admin/chat?config=1", { cache: "no-store" });
+      const res = await fetch("/api/admin/chat?config=1", {
+        cache: "no-store",
+      });
       if (!res.ok) return;
       const data = await res.json();
       if (data.config) {
@@ -438,7 +436,7 @@ export default function AdminLiveChatManager({
         toast.success(
           mode === "live"
             ? "Live Support মোড চালু হয়েছে"
-            : "Nova AI মোড চালু হয়েছে"
+            : "Nova AI মোড চালু হয়েছে",
         );
         loadMessages(selectedId);
         loadSessions();
@@ -455,7 +453,7 @@ export default function AdminLiveChatManager({
     try {
       const res = await fetch(
         `/api/admin/chat?sessionId=${encodeURIComponent(sid)}`,
-        { method: "DELETE" }
+        { method: "DELETE" },
       );
       if (res.ok) {
         toast.success("চ্যাট সেশন মুছে ফেলা হয়েছে");
@@ -494,7 +492,7 @@ export default function AdminLiveChatManager({
     if (res.ok) {
       setVisitorIsBlocked(!visitorIsBlocked);
       toast.success(
-        visitorIsBlocked ? "IP আনব্লক করা হয়েছে" : "IP ব্লক করা হয়েছে"
+        visitorIsBlocked ? "IP আনব্লক করা হয়েছে" : "IP ব্লক করা হয়েছে",
       );
     }
   };
@@ -559,7 +557,8 @@ export default function AdminLiveChatManager({
             Live Chat & AI সহায়তা কেন্দ্র
           </h2>
           <p className="text-xs sm:text-sm text-slate-500">
-            শিক্ষার্থী ও অভিভাবকদের লাইভ চ্যাট পরিচালনা করুন, প্রোফাইল ও IP দেখুন এবং AI Brain কনফিগার করুন।
+            শিক্ষার্থী ও অভিভাবকদের লাইভ চ্যাট পরিচালনা করুন, প্রোফাইল ও IP
+            দেখুন এবং AI Brain কনফিগার করুন।
           </p>
         </div>
 
@@ -788,7 +787,8 @@ export default function AdminLiveChatManager({
                 বাম পাশ থেকে একটি কথোপকথন নির্বাচন করুন
               </p>
               <p className="text-xs mt-1">
-                শিক্ষার্থীদের পাঠানো মেসেজ এবং AI উত্তর এখানে রিয়েল-টাইমে দেখা যাবে।
+                শিক্ষার্থীদের পাঠানো মেসেজ এবং AI উত্তর এখানে রিয়েল-টাইমে দেখা
+                যাবে।
               </p>
             </div>
           ) : (
@@ -849,9 +849,6 @@ export default function AdminLiveChatManager({
                       {selectedSession.visitorEmail && (
                         <span>{selectedSession.visitorEmail} •</span>
                       )}
-                      <span className="text-[#0d6efd] font-semibold group-hover:underline">
-                        Click to view visitor details
-                      </span>
                     </div>
                     <div className="sm:hidden text-[10.5px] font-semibold text-[#0d6efd] truncate">
                       বিস্তারিত দেখতে ট্যাপ করুন
@@ -952,8 +949,8 @@ export default function AdminLiveChatManager({
                           {isVisitor
                             ? selectedSession.visitorName || "Visitor"
                             : isAdmin
-                            ? `${m.senderName || "Admin Team"} (Live)`
-                            : "Nova AI"}{" "}
+                              ? `${m.senderName || "Admin Team"} (Live)`
+                              : "Nova AI"}{" "}
                           • {timeAgo(m.createdAt)}
                         </span>
                         <div
@@ -961,8 +958,8 @@ export default function AdminLiveChatManager({
                             isVisitor
                               ? "bg-white border border-slate-200 text-slate-800 rounded-bl-sm"
                               : isAdmin
-                              ? "bg-gradient-to-br from-[#051e36] to-[#0F2C59] text-white rounded-br-sm"
-                              : "bg-indigo-50 border border-indigo-200 text-indigo-950 rounded-br-sm"
+                                ? "bg-gradient-to-br from-[#051e36] to-[#0F2C59] text-white rounded-br-sm"
+                                : "bg-indigo-50 border border-indigo-200 text-indigo-950 rounded-br-sm"
                           }`}
                         >
                           {m.content}
@@ -1146,7 +1143,7 @@ export default function AdminLiveChatManager({
                         type="button"
                         onClick={() => {
                           navigator.clipboard?.writeText(
-                            selectedSession.visitorEmail!
+                            selectedSession.visitorEmail!,
                           );
                           toast.success("ইমেইল কপি হয়েছে!");
                         }}
@@ -1169,7 +1166,7 @@ export default function AdminLiveChatManager({
                       <a
                         href={`https://wa.me/${selectedSession.visitorPhone.replace(
                           /[^0-9]/g,
-                          ""
+                          "",
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -1189,7 +1186,7 @@ export default function AdminLiveChatManager({
                       <a
                         href={`https://wa.me/${selectedSession.visitorPhone.replace(
                           /[^0-9]/g,
-                          ""
+                          "",
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -1201,7 +1198,7 @@ export default function AdminLiveChatManager({
                         type="button"
                         onClick={() => {
                           navigator.clipboard?.writeText(
-                            selectedSession.visitorPhone!
+                            selectedSession.visitorPhone!,
                           );
                           toast.success("ফোন নম্বর কপি হয়েছে!");
                         }}
@@ -1331,8 +1328,8 @@ export default function AdminLiveChatManager({
                       {visitorIntel?.currentPage ||
                         selectedSession.pageUrl ||
                         "/"}{" "}
-                      •{" "}
-                      <strong>{visitorIntel?.pageViewCount || 1}</strong> views
+                      • <strong>{visitorIntel?.pageViewCount || 1}</strong>{" "}
+                      views
                     </span>
                   </div>
                 </div>

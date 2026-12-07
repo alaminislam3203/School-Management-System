@@ -165,7 +165,34 @@ export async function POST(req: NextRequest) {
       }).catch(() => {});
     }
 
-    if (saved.rollNumber) {
+    const session = await getServerSession(authOptions);
+
+    // Notify student via email (session email or matching classGrade + rollNumber)
+    const sendFeePendingEmail = (toEmail: string, fallbackName?: string) => {
+      sendBrandEmail({
+        to: toEmail,
+        subject: `কোচিং ফি রসিদ ও রিকোয়েস্ট জমা (${saved.month})`,
+        text: `প্রিয় ${saved.studentName}, আপনার ${saved.month} মাসের কোচিং ফি (TrxID: ${saved.trxId}) জমা হয়েছে।`,
+        buildHtml: (useCid) =>
+          paymentStatusUpdateTemplate({
+            recipientName: saved.studentName || fallbackName || 'শিক্ষার্থী',
+            itemTitle: `মাসিক কোচিং ফি (${saved.month})`,
+            category: 'কোচিং ফি',
+            amount: saved.amount,
+            trxId: saved.trxId,
+            paymentMethod: saved.paymentMethod,
+            senderPhone: saved.senderPhone,
+            status: 'PENDING',
+            actionUrl: '/pay-fee',
+            actionLabel: 'ফি স্ট্যাটাস ও রসিদ দেখুন',
+            useCid,
+          }),
+      }).catch(() => {});
+    };
+
+    if (session?.user?.email) {
+      sendFeePendingEmail(session.user.email, session.user.name || undefined);
+    } else if (saved.rollNumber) {
       const rInt = parseInt(String(saved.rollNumber), 10);
       if (!isNaN(rInt)) {
         prisma.user
@@ -174,24 +201,7 @@ export async function POST(req: NextRequest) {
             select: { email: true, name: true },
           })
           .then((stu) => {
-            if (!stu?.email) return;
-            return sendBrandEmail({
-              to: stu.email,
-              subject: `কোচিং ফি রিকোয়েস্ট জমা হয়েছে (${saved.month})`,
-              text: `প্রিয় ${saved.studentName}, আপনার ${saved.month} মাসের কোচিং ফি (TrxID: ${saved.trxId}) জমা হয়েছে।`,
-              buildHtml: (useCid) =>
-                paymentStatusUpdateTemplate({
-                  recipientName: saved.studentName || stu.name,
-                  itemTitle: `মাসিক কোচিং ফি (${saved.month})`,
-                  amount: saved.amount,
-                  trxId: saved.trxId,
-                  paymentMethod: saved.paymentMethod,
-                  status: 'PENDING',
-                  actionUrl: '/pay-fee',
-                  actionLabel: 'ফি স্ট্যাটাস দেখুন',
-                  useCid,
-                }),
-            });
+            if (stu?.email) sendFeePendingEmail(stu.email, stu.name);
           })
           .catch(() => {});
       }
@@ -235,40 +245,50 @@ export async function PATCH(req: NextRequest) {
     }
 
     // Send Coaching Fee Status Email Update (non-blocking)
-    if (updated.rollNumber && (status === 'APPROVED' || status === 'REJECTED')) {
-      const rInt = parseInt(String(updated.rollNumber), 10);
-      if (!isNaN(rInt)) {
-        prisma.user
-          .findFirst({
-            where: { classGrade: Number(updated.classGrade), rollNumber: rInt },
-            select: { email: true, name: true },
-          })
-          .then((stu) => {
-            if (!stu?.email) return;
-            return sendBrandEmail({
-              to: stu.email,
-              subject:
-                status === 'APPROVED'
-                  ? `কোচিং ফি অনুমোদিত হয়েছে (${updated.month})`
-                  : `কোচিং ফি স্ট্যাটাস আপডেট (${updated.trxId})`,
-              text: `প্রিয় ${updated.studentName}, আপনার ${updated.month} মাসের কোচিং ফি (${updated.trxId}) স্ট্যাটাস ${status} করা হয়েছে।`,
-              buildHtml: (useCid) =>
-                paymentStatusUpdateTemplate({
-                  recipientName: updated.studentName || stu.name,
-                  itemTitle: `মাসিক কোচিং ফি (${updated.month})`,
-                  amount: updated.amount,
-                  trxId: updated.trxId,
-                  paymentMethod: updated.paymentMethod,
-                  status,
-                  note: updated.note || undefined,
-                  actionUrl: '/pay-fee',
-                  actionLabel: 'কোচিং ফি রসিদ দেখুন',
-                  useCid,
-                }),
-            });
-          })
-          .catch(() => {});
-      }
+    if (status === 'APPROVED' || status === 'REJECTED') {
+      const rInt = updated.rollNumber
+        ? parseInt(String(updated.rollNumber), 10)
+        : NaN;
+      const phoneCandidates = [updated.studentPhone, updated.senderPhone].filter(
+        Boolean
+      ) as string[];
+
+      prisma.user
+        .findFirst({
+          where: !isNaN(rInt)
+            ? { classGrade: Number(updated.classGrade), rollNumber: rInt }
+            : phoneCandidates.length > 0
+            ? { phone: { in: phoneCandidates } }
+            : { name: updated.studentName },
+          select: { email: true, name: true },
+        })
+        .then((stu) => {
+          if (!stu?.email) return;
+          return sendBrandEmail({
+            to: stu.email,
+            subject:
+              status === 'APPROVED'
+                ? `কোচিং ফি রসিদ (অনুমোদিত): ${updated.month}`
+                : `কোচিং ফি স্ট্যাটাস আপডেট (${updated.trxId})`,
+            text: `প্রিয় ${updated.studentName}, আপনার ${updated.month} মাসের কোচিং ফি (${updated.trxId}) স্ট্যাটাস ${status} করা হয়েছে।`,
+            buildHtml: (useCid) =>
+              paymentStatusUpdateTemplate({
+                recipientName: updated.studentName || stu.name,
+                itemTitle: `মাসিক কোচিং ফি (${updated.month})`,
+                category: 'কোচিং ফি',
+                amount: updated.amount,
+                trxId: updated.trxId,
+                paymentMethod: updated.paymentMethod,
+                senderPhone: updated.senderPhone,
+                status,
+                note: updated.note || undefined,
+                actionUrl: '/pay-fee',
+                actionLabel: 'কোচিং ফি রসিদ দেখুন',
+                useCid,
+              }),
+          });
+        })
+        .catch(() => {});
     }
 
     return NextResponse.json({

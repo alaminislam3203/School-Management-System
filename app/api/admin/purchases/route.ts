@@ -165,6 +165,19 @@ export async function PATCH(req: Request) {
         updated.note?.includes('COURSE_ENROLL') ||
         updated.pdfId?.startsWith('course_');
 
+      const category = isTeacherSub
+        ? 'টিচার সাবস্ক্রিপশন'
+        : isCourse
+        ? 'কোর্স এনরোলমেন্ট'
+        : isQuizPkg
+        ? 'কুইজ ও মডেল টেস্ট'
+        : 'পিডিএফ শিট';
+      const resolvedMethod = updated.note?.includes('Method: ROCKET')
+        ? 'ROCKET'
+        : updated.note?.includes('Method: UPAY')
+        ? 'UPAY'
+        : String(updated.paymentMethod);
+
       const actionUrl = isTeacherSub
         ? '/teacher/subscription'
         : isCourse
@@ -184,16 +197,18 @@ export async function PATCH(req: Request) {
         to: updated.student.email,
         subject:
           status === 'APPROVED'
-            ? `পেমেন্ট অনুমোদিত হয়েছে: ${updated.pdf?.title || 'শিক্ষানোভা প্যাকেজ'}`
+            ? `পেমেন্ট রসিদ (অনুমোদিত): ${updated.pdf?.title || category}`
             : `পেমেন্ট স্ট্যাটাস আপডেট (TrxID: ${updated.trxId})`,
         text: `প্রিয় ${updated.student.name || 'শিক্ষার্থী'}, আপনার পেমেন্ট (${updated.trxId}) স্ট্যাটাস ${status} করা হয়েছে।`,
         buildHtml: (useCid) =>
           paymentStatusUpdateTemplate({
             recipientName: updated.student?.name || 'শিক্ষার্থী',
-            itemTitle: updated.pdf?.title || 'পিডিএফ শিট / মডেল টেস্ট',
+            itemTitle: updated.pdf?.title || category,
+            category,
             amount: updated.amount,
             trxId: updated.trxId,
-            paymentMethod: String(updated.paymentMethod),
+            paymentMethod: resolvedMethod,
+            senderPhone: updated.senderPhone,
             status,
             note: updated.note || undefined,
             actionUrl,

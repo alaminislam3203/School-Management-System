@@ -158,20 +158,47 @@ export async function POST(req: Request) {
 
     // Notify student & admin via email (non-blocking)
     if (session.user.email) {
+      const isQuizPkg = pdfId.startsWith('quiz_');
+      const isTeacherSub = pdfId.startsWith('teacher_sub_');
+      const isCourse = pdfId.startsWith('course_');
+      const category = isTeacherSub
+        ? 'টিচার সাবস্ক্রিপশন'
+        : isCourse
+        ? 'কোর্স এনরোলমেন্ট'
+        : isQuizPkg
+        ? 'কুইজ ও মডেল টেস্ট'
+        : 'পিডিএফ শিট';
+      const actionUrl = isTeacherSub
+        ? '/teacher/subscription'
+        : isCourse
+        ? '/courses'
+        : isQuizPkg
+        ? '/quiz'
+        : '/my-notes';
+      const actionLabel = isTeacherSub
+        ? 'টিচার সাবস্ক্রিপশনে যান'
+        : isCourse
+        ? 'কোর্স পেজে যান'
+        : isQuizPkg
+        ? 'কুইজ পেজে যান'
+        : 'আমার নোটস দেখুন';
+
       sendBrandEmail({
         to: session.user.email,
-        subject: `পেমেন্ট রিকোয়েস্ট জমা হয়েছে (TrxID: ${purchase.trxId})`,
-        text: `আপনার পিডিএফ পেমেন্ট রিকোয়েস্ট (TrxID: ${purchase.trxId}) জমা হয়েছে।`,
+        subject: `পেমেন্ট রসিদ ও রিকোয়েস্ট জমা (TrxID: ${purchase.trxId})`,
+        text: `আপনার ${category} পেমেন্ট রিকোয়েস্ট (TrxID: ${purchase.trxId}) জমা হয়েছে।`,
         buildHtml: (useCid) =>
           paymentStatusUpdateTemplate({
             recipientName: session.user.name || 'শিক্ষার্থী',
-            itemTitle: purchase.pdf?.title || 'পিডিএফ শিট',
+            itemTitle: purchase.pdf?.title || category,
+            category,
             amount: purchase.amount,
             trxId: purchase.trxId,
             paymentMethod: methodStr || 'BKASH',
+            senderPhone,
             status: 'PENDING',
-            actionUrl: '/my-notes',
-            actionLabel: 'আমার নোটস দেখুন',
+            actionUrl,
+            actionLabel,
             useCid,
           }),
       }).catch(() => {});

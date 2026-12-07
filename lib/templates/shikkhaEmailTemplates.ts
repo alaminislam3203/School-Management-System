@@ -208,27 +208,35 @@ export function profileUpdatedTemplate({
 }
 
 /**
- * 4. PAYMENT / SUBSCRIPTION / FEE UPDATE EMAIL
+ * 4. OFFICIAL DIGITAL PAYMENT RECEIPT & STATUS UPDATE EMAIL
  */
 export function paymentStatusUpdateTemplate({
   recipientName = "শিক্ষার্থী",
   itemTitle = "কোর্স / পিডিএফ শিট",
+  category = "ডিজিটাল পেমেন্ট",
   amount = 0,
   trxId = "",
+  receiptNo = "",
   paymentMethod = "BKASH",
+  senderPhone = "",
   status = "PENDING",
   note = "",
+  paidAt,
   actionUrl = "/my-notes",
   actionLabel = "আমার ড্যাশবোর্ড দেখুন",
   useCid = true,
 }: {
   recipientName?: string;
   itemTitle?: string;
+  category?: string;
   amount?: number;
   trxId?: string;
+  receiptNo?: string;
   paymentMethod?: string;
+  senderPhone?: string;
   status?: "PENDING" | "APPROVED" | "REJECTED" | string;
   note?: string;
+  paidAt?: string | Date;
   actionUrl?: string;
   actionLabel?: string;
   useCid?: boolean;
@@ -236,8 +244,21 @@ export function paymentStatusUpdateTemplate({
   const { siteUrl } = getBrandImageUrls(useCid);
   const safeName = escapeHtml(recipientName);
   const safeTitle = escapeHtml(itemTitle);
-  const safeTrx = escapeHtml(trxId);
+  const safeCategory = escapeHtml(category);
+  const safeTrx = escapeHtml(trxId || "N/A");
+  const safeReceipt = escapeHtml(
+    receiptNo || (trxId ? `SN-${trxId}` : `SN-${Date.now().toString().slice(-6)}`)
+  );
   const safeMethod = escapeHtml(paymentMethod);
+  const safePhone = escapeHtml(senderPhone);
+  const formattedTime = (paidAt ? new Date(paidAt) : new Date()).toLocaleString(
+    "bn-BD",
+    {
+      timeZone: "Asia/Dhaka",
+      dateStyle: "medium",
+      timeStyle: "short",
+    }
+  );
 
   const isApproved = status === "APPROVED";
   const isRejected = status === "REJECTED";
@@ -246,39 +267,116 @@ export function paymentStatusUpdateTemplate({
   const badgeBorder = isApproved ? "#a7f3d0" : isRejected ? "#fecaca" : "#fde68a";
   const badgeColor = isApproved ? "#059669" : isRejected ? "#C8102E" : "#b45309";
   const badgeText = isApproved
-    ? "Payment Approved"
+    ? "PAID • VERIFIED RECEIPT"
     : isRejected
-    ? "Payment Rejected"
-    : "Payment Received";
+    ? "PAYMENT REJECTED"
+    : "PAYMENT PENDING";
 
   const title = isApproved
-    ? "পেমেন্ট অনুমোদিত হয়েছে!"
+    ? "পেমেন্ট রসিদ (অনুমোদিত)"
     : isRejected
     ? "পেমেন্ট রিকোয়েস্ট বাতিল হয়েছে"
-    : "পেমেন্ট রিকোয়েস্ট জমা হয়েছে";
+    : "পেমেন্ট রিসিভড রসিদ (যাচাই চলছে)";
+
+  const statusTextBn = isApproved
+    ? "পরিশোধিত ও অনুমোদিত ✅"
+    : isRejected
+    ? "বাতিলকৃত ❌"
+    : "অপেক্ষমাণ (যাচাই চলছে) ⏳";
 
   const statusLine = isApproved
-    ? "আপনার পেমেন্টটি যাচাই করে সফলভাবে অনুমোদন দেওয়া হয়েছে। এখনই আপনার কনটেন্ট/সুবিধা ব্যবহার করতে পারবেন।"
+    ? "আপনার পেমেন্টটি যাচাই করে সফলভাবে অনুমোদন দেওয়া হয়েছে। নিচে আপনার ডিজিটাল পেমেন্ট রসিদ সংযুক্ত করা হলো:"
     : isRejected
-    ? "দুঃখিত, আপনার প্রদত্ত ট্রানজ্যাকশন তথ্য যাচাইয়ে অমিল পাওয়া গেছে। অনুগ্রহ করে সঠিক TrxID দিয়ে পুনরায় চেষ্টা করুন অথবা সাপোর্টে যোগাযোগ করুন।"
-    : "আপনার পেমেন্ট রিকোয়েস্টটি গ্রহণ করা হয়েছে। অ্যাডমিন দ্রুত TrxID যাচাই করে অনুমোদন দেবেন।";
+    ? "দুঃখিত, আপনার প্রদত্ত ট্রানজ্যাকশন তথ্য যাচাইয়ে অমিল পাওয়া গেছে। সঠিক TrxID দিয়ে পুনরায় চেষ্টা করুন অথবা হেল্পলাইনে যোগাযোগ করুন।"
+    : "আপনার পেমেন্ট রিকোয়েস্টটি সফলভাবে গ্রহণ করা হয়েছে। অ্যাডমিন TrxID যাচাই করে দ্রুত অনুমোদন দেবেন।";
 
   const bodyHtml = `
-    <p style="margin:0 0 12px;font-size:15.5px;color:#0f172a;">
+    <p style="margin:0 0 10px;font-size:15.5px;color:#0f172a;">
       প্রিয় <strong>${safeName}</strong>,
     </p>
-    <p style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.7;">
+    <p style="margin:0 0 18px;font-size:14px;color:#334155;line-height:1.7;">
       ${statusLine}
     </p>
 
-    <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:18px 20px;margin-bottom:16px;">
+    <!-- Official Digital Payment Receipt Card -->
+    <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background-color:#ffffff;border:1.5px solid #cbd5e1;border-radius:16px;overflow:hidden;margin-bottom:18px;">
       <tr>
-        <td style="font-size:13.5px;color:#1e293b;line-height:1.8;">
-          <div><strong>বিবরণ:</strong> ${safeTitle}</div>
-          <div><strong>পরিমাণ:</strong> ৳${escapeHtml(amount)}</div>
-          <div><strong>মাধ্যম:</strong> ${safeMethod}</div>
-          <div><strong>TrxID:</strong> <span style="font-family:'Courier New',Courier,monospace;font-weight:800;color:#0F2C59;">${safeTrx}</span></div>
-          ${note ? `<div><strong>নোট:</strong> ${escapeHtml(note)}</div>` : ""}
+        <td style="background:linear-gradient(135deg,#051e36 0%,#0F2C59 100%);padding:14px 18px;color:#ffffff;">
+          <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
+            <tr>
+              <td style="font-size:12px;font-weight:800;letter-spacing:0.6px;text-transform:uppercase;">
+                🧾 ডিজিটাল পেমেন্ট রসিদ
+              </td>
+              <td align="right" style="font-family:'Courier New',Courier,monospace;font-size:12px;font-weight:700;color:#facc15;">
+                #${safeReceipt}
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:16px 18px;">
+          <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="font-size:13px;color:#1e293b;border-collapse:collapse;">
+            <tr>
+              <td style="padding:7px 0;border-bottom:1px dashed #e2e8f0;color:#64748b;width:38%;">ক্যাটাগরি</td>
+              <td style="padding:7px 0;border-bottom:1px dashed #e2e8f0;font-weight:700;color:#0F2C59;" align="right">${safeCategory}</td>
+            </tr>
+            <tr>
+              <td style="padding:7px 0;border-bottom:1px dashed #e2e8f0;color:#64748b;">বিবরণ</td>
+              <td style="padding:7px 0;border-bottom:1px dashed #e2e8f0;font-weight:700;" align="right">${safeTitle}</td>
+            </tr>
+            <tr>
+              <td style="padding:7px 0;border-bottom:1px dashed #e2e8f0;color:#64748b;">প্রাপক</td>
+              <td style="padding:7px 0;border-bottom:1px dashed #e2e8f0;font-weight:600;" align="right">${safeName}</td>
+            </tr>
+            <tr>
+              <td style="padding:7px 0;border-bottom:1px dashed #e2e8f0;color:#64748b;">পেমেন্ট মাধ্যম</td>
+              <td style="padding:7px 0;border-bottom:1px dashed #e2e8f0;font-weight:700;" align="right">${safeMethod}</td>
+            </tr>
+            ${
+              safePhone
+                ? `<tr>
+                    <td style="padding:7px 0;border-bottom:1px dashed #e2e8f0;color:#64748b;">প্রেরকের নম্বর</td>
+                    <td style="padding:7px 0;border-bottom:1px dashed #e2e8f0;font-family:'Courier New',Courier,monospace;font-weight:700;" align="right">${safePhone}</td>
+                  </tr>`
+                : ""
+            }
+            <tr>
+              <td style="padding:7px 0;border-bottom:1px dashed #e2e8f0;color:#64748b;">TrxID</td>
+              <td style="padding:7px 0;border-bottom:1px dashed #e2e8f0;font-family:'Courier New',Courier,monospace;font-weight:800;color:#0F2C59;" align="right">${safeTrx}</td>
+            </tr>
+            <tr>
+              <td style="padding:7px 0;border-bottom:1px dashed #e2e8f0;color:#64748b;">তারিখ ও সময়</td>
+              <td style="padding:7px 0;border-bottom:1px dashed #e2e8f0;font-weight:600;" align="right">${escapeHtml(formattedTime)}</td>
+            </tr>
+            <tr>
+              <td style="padding:7px 0;border-bottom:1px dashed #e2e8f0;color:#64748b;">অবস্থা (Status)</td>
+              <td style="padding:7px 0;border-bottom:1px dashed #e2e8f0;font-weight:800;color:${badgeColor};" align="right">${statusTextBn}</td>
+            </tr>
+            ${
+              note
+                ? `<tr>
+                    <td style="padding:7px 0;border-bottom:1px dashed #e2e8f0;color:#64748b;">নোট</td>
+                    <td style="padding:7px 0;border-bottom:1px dashed #e2e8f0;color:#334155;" align="right">${escapeHtml(note)}</td>
+                  </tr>`
+                : ""
+            }
+          </table>
+
+          <!-- Total Amount Box -->
+          <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:14px;background-color:${badgeBg};border:1px solid ${badgeBorder};border-radius:12px;padding:12px 16px;">
+            <tr>
+              <td style="font-size:13px;font-weight:800;color:#0f172a;">মোট পরিশোধিত পরিমাণ</td>
+              <td align="right" style="font-size:20px;font-weight:900;color:${badgeColor};font-family:'Courier New',Courier,monospace;">
+                ৳${escapeHtml(amount)}
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+      <tr>
+        <td style="background-color:#f8fafc;border-top:1px solid #e2e8f0;padding:10px 18px;font-size:11.5px;color:#64748b;text-align:center;">
+          শিক্ষানোভা একাডেমি ডিজিটাল রসিদ • হেল্পলাইন: ০১৭১২৫৯২৫১৯
         </td>
       </tr>
     </table>
@@ -290,13 +388,13 @@ export function paymentStatusUpdateTemplate({
     badgeBg,
     badgeBorder,
     badgeColor,
-    subtitle: "শিক্ষানোভা একাডেমি পেমেন্ট ও এনরোলমেন্ট আপডেট।",
+    subtitle: "শিক্ষানোভা একাডেমি অফিশিয়াল পেমেন্ট রসিদ ও স্ট্যাটাস আপডেট।",
     bodyHtml,
     ctaPrimary: {
       label: actionLabel,
       url: `${siteUrl}${actionUrl}`,
       bg: isApproved
-        ? "linear-gradient(135deg,#059669 0%,#facc15 100%)"
+        ? "linear-gradient(135deg,#059669 0%,#0d9488 100%)"
         : isRejected
         ? "linear-gradient(135deg,#C8102E 0%,#9e0b22 100%)"
         : undefined,

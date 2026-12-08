@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
-import { getInstitutionByUserId } from "@/lib/teacherInstitutionStore";
+import { getTeacherInstitution } from "@/lib/teacherStorage";
 import {
   listPersonalQuestions,
   createPersonalQuestion,
@@ -29,12 +29,12 @@ export async function GET(req: Request) {
     const source: "my" | "institute" | "community" =
       sourceRaw === "institute" || sourceRaw === "community" ? sourceRaw : "my";
 
-    const inst = await getInstitutionByUserId(session.user.id).catch(
+    const inst = await getTeacherInstitution(session.user.id).catch(
       () => null
     );
     const { questions, usingCustomNeon } = await listPersonalQuestions({
       teacherId: session.user.id,
-      institutionId: inst?.id || null,
+      institutionId: inst?.institutionName || null,
       source,
     });
 
@@ -123,14 +123,14 @@ export async function POST(req: Request) {
       );
     }
 
-    const inst = await getInstitutionByUserId(session.user.id).catch(
+    const inst = await getTeacherInstitution(session.user.id).catch(
       () => null
     );
 
     const created = await createPersonalQuestion({
       teacherId: session.user.id,
       teacherName: session.user.name || "শিক্ষক",
-      institutionId: inst?.id || null,
+      institutionId: inst?.institutionName || null,
       institutionName: inst?.institutionName || null,
       classGrade,
       subject,

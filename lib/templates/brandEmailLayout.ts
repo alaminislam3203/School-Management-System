@@ -2,6 +2,7 @@ import path from "path";
 import fs from "fs";
 import nodemailer from "nodemailer";
 import { Resend } from "resend";
+import { addSentEmailLog } from "@/lib/emailLogStore";
 
 export const getSiteUrl = (): string => {
   const envUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXTAUTH_URL;
@@ -408,6 +409,14 @@ export async function sendBrandEmail({
         html: htmlCid,
         attachments: getBrandEmailAttachments(),
       });
+      addSentEmailLog({
+        to,
+        subject,
+        textPreview: (text || "").replace(/\s+/g, " ").slice(0, 240) || subject,
+        replyTo: replyTo || process.env.GMAIL_USER || null,
+        provider: "nodemailer",
+        status: "sent",
+      }).catch(() => {});
       return { sent: true, provider: "nodemailer" };
     } catch (smtpErr: unknown) {
       const msg = smtpErr instanceof Error ? smtpErr.message : String(smtpErr);
@@ -432,6 +441,14 @@ export async function sendBrandEmail({
         html: htmlPublic,
       });
       if (!res.error) {
+        addSentEmailLog({
+          to,
+          subject,
+          textPreview: (text || "").replace(/\s+/g, " ").slice(0, 240) || subject,
+          replyTo: replyTo || null,
+          provider: "resend",
+          status: "sent",
+        }).catch(() => {});
         return { sent: true, provider: "resend" };
       }
       lastError = res.error.message || "Resend delivery failed";
@@ -441,6 +458,16 @@ export async function sendBrandEmail({
       console.warn("sendBrandEmail Resend warning:", msg);
     }
   }
+
+  addSentEmailLog({
+    to,
+    subject,
+    textPreview: (text || "").replace(/\s+/g, " ").slice(0, 240) || subject,
+    replyTo: replyTo || null,
+    provider: "none",
+    status: "failed",
+    error: lastError,
+  }).catch(() => {});
 
   return { sent: false, error: lastError };
 }

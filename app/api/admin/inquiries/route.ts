@@ -144,6 +144,15 @@ export async function DELETE(req: Request) {
 
   try {
     const { searchParams } = new URL(req.url);
+    const deleteAll = searchParams.get("all") === "true";
+    if (deleteAll) {
+      await saveAllInquiries([]);
+      return NextResponse.json({
+        success: true,
+        message: "সকল ওয়েবসাইট ইনকোয়ারি মুছে ফেলা হয়েছে।",
+        newCount: 0,
+      });
+    }
     const id = (searchParams.get("id") || "").trim();
     if (!id) {
       return NextResponse.json(

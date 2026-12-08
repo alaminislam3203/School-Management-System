@@ -21,6 +21,8 @@ import {
   FaPenToSquare,
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
+import { NCTB_CLASSES } from "@/lib/nctbSubjects";
+import { getSubjectsForClassAndGroup } from "@/lib/defaultQuizData";
 
 // Helper for Bangla digits
 function toBnNum(num: number | string): string {
@@ -59,10 +61,12 @@ export default function TeacherExamsPage() {
   const [showQuickModal, setShowQuickModal] = useState<boolean>(false);
 
   // Form states for Create Batch Modal
+  const defaultBatchClass = NCTB_CLASSES[5]?.label || "৯ম-১০ম শ্রেণি (SSC)";
   const [batchForm, setBatchForm] = useState({
     title: "",
-    className: "নবম/দশম",
+    className: defaultBatchClass,
     subject: "বাংলা ১ম পত্র",
+    customSubject: "",
     capacity: 50,
     durationMinutes: 45,
     totalMarks: 50,
@@ -70,15 +74,26 @@ export default function TeacherExamsPage() {
   });
 
   // Form states for Create Quick Exam Modal
+  const defaultQuickClass = NCTB_CLASSES[6]?.label || "একাদশ-দ্বাদশ শ্রেণি (HSC)";
   const [quickForm, setQuickForm] = useState({
     title: "",
-    className: "এইচএসসি",
+    className: defaultQuickClass,
     subject: "পদার্থবিজ্ঞান",
+    customSubject: "",
     totalQuestions: 20,
     durationMinutes: 20,
     totalMarks: 20,
     passPercentage: 40,
   });
+
+  const getDynamicSubjects = (classLabel: string) => {
+    const matched = NCTB_CLASSES.find((c) => c.label === classLabel);
+    const grade = matched?.grade || 10;
+    return getSubjectsForClassAndGroup(grade, "all");
+  };
+
+  const batchSubjects = getDynamicSubjects(batchForm.className);
+  const quickSubjects = getDynamicSubjects(quickForm.className);
 
   // Load saved exams from localStorage
   useEffect(() => {
@@ -161,13 +176,18 @@ export default function TeacherExamsPage() {
       return;
     }
 
+    const finalSubject =
+      batchForm.subject === "__custom__"
+        ? batchForm.customSubject.trim() || "সাধারণ বিষয়"
+        : batchForm.subject;
+
     const randomPin = "BTC-" + Math.floor(1000 + Math.random() * 9000);
     const newExam: ExamItem = {
       id: "exam-" + Date.now(),
       type: "batch",
       title: batchForm.title.trim(),
       className: batchForm.className,
-      subject: batchForm.subject,
+      subject: finalSubject,
       code: randomPin,
       durationMinutes: Number(batchForm.durationMinutes) || 45,
       totalMarks: Number(batchForm.totalMarks) || 50,
@@ -181,8 +201,9 @@ export default function TeacherExamsPage() {
     setShowBatchModal(false);
     setBatchForm({
       title: "",
-      className: "নবম/দশম",
+      className: defaultBatchClass,
       subject: "বাংলা ১ম পত্র",
+      customSubject: "",
       capacity: 50,
       durationMinutes: 45,
       totalMarks: 50,
@@ -199,13 +220,18 @@ export default function TeacherExamsPage() {
       return;
     }
 
+    const finalSubject =
+      quickForm.subject === "__custom__"
+        ? quickForm.customSubject.trim() || "সাধারণ বিষয়"
+        : quickForm.subject;
+
     const randomPin = "QEX-" + Math.floor(1000 + Math.random() * 9000);
     const newExam: ExamItem = {
       id: "exam-" + Date.now(),
       type: "quick",
       title: quickForm.title.trim(),
       className: quickForm.className,
-      subject: quickForm.subject,
+      subject: finalSubject,
       code: randomPin,
       totalQuestions: Number(quickForm.totalQuestions) || 20,
       durationMinutes: Number(quickForm.durationMinutes) || 20,
@@ -224,8 +250,9 @@ export default function TeacherExamsPage() {
     setShowQuickModal(false);
     setQuickForm({
       title: "",
-      className: "এইচএসসি",
+      className: defaultQuickClass,
       subject: "পদার্থবিজ্ঞান",
+      customSubject: "",
       totalQuestions: 20,
       durationMinutes: 20,
       totalMarks: 20,
@@ -627,17 +654,23 @@ export default function TeacherExamsPage() {
                   </label>
                   <select
                     value={batchForm.className}
-                    onChange={(e) =>
-                      setBatchForm({ ...batchForm, className: e.target.value })
-                    }
-                    className="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                    onChange={(e) => {
+                      const nextClass = e.target.value;
+                      const nextSubs = getDynamicSubjects(nextClass);
+                      setBatchForm({
+                        ...batchForm,
+                        className: nextClass,
+                        subject: nextSubs[0]?.name || "__custom__",
+                        customSubject: "",
+                      });
+                    }}
+                    className="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-1 focus:ring-blue-500 focus:outline-none bg-white"
                   >
-                    <option value="এইচএসসি">এইচএসসি</option>
-                    <option value="নবম/দশম">নবম/দশম</option>
-                    <option value="অষ্টম শ্রেণি">অষ্টম শ্রেণি</option>
-                    <option value="সপ্তম শ্রেণি">সপ্তম শ্রেণি</option>
-                    <option value="ষষ্ঠ শ্রেণি">ষষ্ঠ শ্রেণি</option>
-                    <option value="পঞ্চম শ্রেণি">পঞ্চম শ্রেণি</option>
+                    {NCTB_CLASSES.map((cls) => (
+                      <option key={cls.id} value={cls.label}>
+                        {cls.label}
+                      </option>
+                    ))}
                   </select>
                 </div>
 
@@ -645,16 +678,39 @@ export default function TeacherExamsPage() {
                   <label className="block text-xs font-bold text-slate-700 mb-1">
                     বিষয়
                   </label>
-                  <input
-                    type="text"
+                  <select
                     value={batchForm.subject}
                     onChange={(e) =>
                       setBatchForm({ ...batchForm, subject: e.target.value })
                     }
+                    className="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-1 focus:ring-blue-500 focus:outline-none bg-white"
+                  >
+                    {batchSubjects.map((sub) => (
+                      <option key={sub.name} value={sub.name}>
+                        {sub.name}
+                      </option>
+                    ))}
+                    <option value="__custom__">অন্যান্য (নিজে লিখুন)</option>
+                  </select>
+                </div>
+              </div>
+
+              {batchForm.subject === "__custom__" && (
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    বিষয়ের নাম লিখুন
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="যেমন: ইংরেজি ২য় পত্র"
+                    value={batchForm.customSubject}
+                    onChange={(e) =>
+                      setBatchForm({ ...batchForm, customSubject: e.target.value })
+                    }
                     className="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-1 focus:ring-blue-500 focus:outline-none"
                   />
                 </div>
-              </div>
+              )}
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
@@ -776,17 +832,23 @@ export default function TeacherExamsPage() {
                   </label>
                   <select
                     value={quickForm.className}
-                    onChange={(e) =>
-                      setQuickForm({ ...quickForm, className: e.target.value })
-                    }
-                    className="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                    onChange={(e) => {
+                      const nextClass = e.target.value;
+                      const nextSubs = getDynamicSubjects(nextClass);
+                      setQuickForm({
+                        ...quickForm,
+                        className: nextClass,
+                        subject: nextSubs[0]?.name || "__custom__",
+                        customSubject: "",
+                      });
+                    }}
+                    className="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-1 focus:ring-blue-500 focus:outline-none bg-white"
                   >
-                    <option value="এইচএসসি">এইচএসসি</option>
-                    <option value="নবম/দশম">নবম/দশম</option>
-                    <option value="অষ্টম শ্রেণি">অষ্টম শ্রেণি</option>
-                    <option value="সপ্তম শ্রেণি">সপ্তম শ্রেণি</option>
-                    <option value="ষষ্ঠ শ্রেণি">ষষ্ঠ শ্রেণি</option>
-                    <option value="পঞ্চম শ্রেণি">পঞ্চম শ্রেণি</option>
+                    {NCTB_CLASSES.map((cls) => (
+                      <option key={cls.id} value={cls.label}>
+                        {cls.label}
+                      </option>
+                    ))}
                   </select>
                 </div>
 
@@ -794,16 +856,39 @@ export default function TeacherExamsPage() {
                   <label className="block text-xs font-bold text-slate-700 mb-1">
                     বিষয়
                   </label>
-                  <input
-                    type="text"
+                  <select
                     value={quickForm.subject}
                     onChange={(e) =>
                       setQuickForm({ ...quickForm, subject: e.target.value })
                     }
+                    className="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-1 focus:ring-blue-500 focus:outline-none bg-white"
+                  >
+                    {quickSubjects.map((sub) => (
+                      <option key={sub.name} value={sub.name}>
+                        {sub.name}
+                      </option>
+                    ))}
+                    <option value="__custom__">অন্যান্য (নিজে লিখুন)</option>
+                  </select>
+                </div>
+              </div>
+
+              {quickForm.subject === "__custom__" && (
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    বিষয়ের নাম লিখুন
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="যেমন: ইংরেজি ২য় পত্র"
+                    value={quickForm.customSubject}
+                    onChange={(e) =>
+                      setQuickForm({ ...quickForm, customSubject: e.target.value })
+                    }
                     className="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-1 focus:ring-blue-500 focus:outline-none"
                   />
                 </div>
-              </div>
+              )}
 
               <div className="grid grid-cols-3 gap-2 sm:gap-3">
                 <div>

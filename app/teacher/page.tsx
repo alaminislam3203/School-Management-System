@@ -17,9 +17,15 @@ import {
   FaLock,
   FaBookOpen,
   FaTv,
+  FaCopy,
+  FaCheck,
+  FaShareNodes,
+  FaGift,
 } from "react-icons/fa6";
+import toast from "react-hot-toast";
 import InstitutionOnboardingModal from "@/components/teacher/InstitutionOnboardingModal";
 import { TeacherInstitution, getRemainingTrialDays } from "@/lib/teacherTypes";
+import type { TeacherAffiliateProfile } from "@/lib/affiliateStore";
 
 export default function TeacherDashboardPage() {
   const router = useRouter();
@@ -29,6 +35,10 @@ export default function TeacherDashboardPage() {
   );
   const [isOnboardingOpen, setIsOnboardingOpen] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [affiliate, setAffiliate] = useState<TeacherAffiliateProfile | null>(null);
+  const [affiliateLoading, setAffiliateLoading] = useState(false);
+  const [joiningAffiliate, setJoiningAffiliate] = useState(false);
+  const [copiedRef, setCopiedRef] = useState(false);
 
   useEffect(() => {
     if (status === "loading") return;
@@ -58,7 +68,56 @@ export default function TeacherDashboardPage() {
       }
     }
     loadInstitution();
+
+    async function loadAffiliate() {
+      setAffiliateLoading(true);
+      try {
+        const res = await fetch("/api/teacher/affiliate");
+        const data = await res.json();
+        if (data?.success && data?.affiliate) {
+          setAffiliate(data.affiliate);
+        }
+      } catch {
+      } finally {
+        setAffiliateLoading(false);
+      }
+    }
+    loadAffiliate();
   }, [status]);
+
+  const handleJoinAffiliate = async () => {
+    setJoiningAffiliate(true);
+    try {
+      const res = await fetch("/api/teacher/affiliate", { method: "POST" });
+      const data = await res.json();
+      if (!res.ok || !data?.success) {
+        toast.error(data?.error || "অ্যাফিলিয়েট চালু করা যায়নি");
+        return;
+      }
+      setAffiliate(data.affiliate);
+      toast.success("অভিনন্দন! আপনার অ্যাফিলিয়েট প্রোগ্রাম চালু হয়েছে!");
+    } catch {
+      toast.error("নেটওয়ার্ক সমস্যা হয়েছে");
+    } finally {
+      setJoiningAffiliate(false);
+    }
+  };
+
+  const getReferralUrl = (code: string) => {
+    const origin =
+      typeof window !== "undefined"
+        ? window.location.origin
+        : "https://shikkhanova.com";
+    return `${origin}/teacher?ref=${encodeURIComponent(code)}`;
+  };
+
+  const handleCopyReferral = (code: string) => {
+    const url = getReferralUrl(code);
+    navigator.clipboard.writeText(url);
+    setCopiedRef(true);
+    toast.success("রেফারেল লিংক কপি হয়েছে!");
+    setTimeout(() => setCopiedRef(false), 2500);
+  };
 
   const remainingDays = getRemainingTrialDays(institution?.trialEndDate);
 
@@ -576,26 +635,137 @@ export default function TeacherDashboardPage() {
           </div>
         </div>
 
-        {/* Right Column (5 cols): Become an Affiliate matching Screenshot 4 */}
-        <div className="lg:col-span-5 bg-[#071d33] rounded-2xl p-6 sm:p-7 text-white shadow-xs border border-slate-800 flex flex-col items-center justify-center text-center">
-          <div className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-white mb-4 border border-white/10">
-            <FaUsers className="w-7 h-7 text-slate-300" />
+        {/* Right Column (5 cols): Dynamic & Redesigned Become an Affiliate Card */}
+        <div className="lg:col-span-5 relative overflow-hidden bg-gradient-to-br from-[#071d33] via-[#0b2747] to-[#0f355e] rounded-2xl p-6 text-white shadow-sm border border-slate-700/70 flex flex-col justify-between">
+          <div className="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-sky-400/10 blur-xl pointer-events-none" />
+          <div className="absolute -left-10 -bottom-10 w-32 h-32 rounded-full bg-emerald-400/10 blur-xl pointer-events-none" />
+
+          <div className="relative z-10 space-y-4">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-400/25 to-emerald-400/20 flex items-center justify-center text-sky-300 border border-sky-400/25 shrink-0">
+                  <FaGift className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-base sm:text-lg font-black text-white leading-tight">
+                    Become an Affiliate
+                  </h3>
+                  <p className="text-[11px] text-sky-200 font-medium">
+                    রেফার করে নিয়মিত আয় করুন
+                  </p>
+                </div>
+              </div>
+
+              <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-black shrink-0">
+                {affiliate ? `${affiliate.commissionRate}% কমিশন` : "২০% কমিশন"}
+              </span>
+            </div>
+
+            {affiliateLoading ? (
+              <div className="py-6 text-center text-xs text-slate-300 font-medium">
+                অ্যাফিলিয়েট তথ্য লোড হচ্ছে...
+              </div>
+            ) : affiliate ? (
+              <div className="space-y-3.5">
+                {/* Stats */}
+                <div className="grid grid-cols-3 gap-2">
+                  <div className="rounded-xl bg-white/10 border border-white/10 p-2.5 text-center">
+                    <span className="text-[10px] text-slate-300 block">রেফারেল</span>
+                    <strong className="text-sm font-black text-white">
+                      {affiliate.referralsCount} জন
+                    </strong>
+                  </div>
+                  <div className="rounded-xl bg-white/10 border border-white/10 p-2.5 text-center">
+                    <span className="text-[10px] text-slate-300 block">মোট আয়</span>
+                    <strong className="text-sm font-black text-emerald-300">
+                      ৳{affiliate.totalEarned}
+                    </strong>
+                  </div>
+                  <div className="rounded-xl bg-white/10 border border-white/10 p-2.5 text-center">
+                    <span className="text-[10px] text-slate-300 block">স্ট্যাটাস</span>
+                    <strong className="text-xs font-black text-sky-300">
+                      সক্রিয়
+                    </strong>
+                  </div>
+                </div>
+
+                {/* Referral Code & Copy */}
+                <div className="rounded-xl bg-slate-950/50 border border-white/15 p-3 space-y-2">
+                  <div className="flex items-center justify-between text-[11px]">
+                    <span className="text-slate-300">আপনার রেফারেল কোড:</span>
+                    <code className="font-mono font-black text-amber-300">
+                      {affiliate.referralCode}
+                    </code>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleCopyReferral(affiliate.referralCode)}
+                      className="flex-1 py-2 px-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-black inline-flex items-center justify-center gap-1.5 transition cursor-pointer"
+                    >
+                      {copiedRef ? (
+                        <>
+                          <FaCheck className="w-3.5 h-3.5" />
+                          <span>লিংক কপি হয়েছে</span>
+                        </>
+                      ) : (
+                        <>
+                          <FaCopy className="w-3.5 h-3.5" />
+                          <span>রেফারেল লিংক কপি</span>
+                        </>
+                      )}
+                    </button>
+
+                    <a
+                      href={`https://wa.me/?text=${encodeURIComponent(
+                        `শিক্ষানোভা টিচার পোর্টালে যুক্ত হয়ে স্মার্ট প্রশ্নপত্র ও পরীক্ষা পরিচালনা করুন! আমার রেফারেল লিংক: ${getReferralUrl(
+                          affiliate.referralCode
+                        )}`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2 px-3 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 text-emerald-200 text-xs font-bold inline-flex items-center gap-1.5 transition"
+                    >
+                      <FaShareNodes className="w-3.5 h-3.5" />
+                      <span>শেয়ার</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-3.5">
+                <p className="text-xs text-slate-200 leading-relaxed">
+                  সহকর্মী শিক্ষক বা কোচিং সেন্টারকে শিক্ষানোভায় রেফার করুন — প্রতিটি সাবস্ক্রিপশনে পাবেন <strong className="text-emerald-300">২০% নিশ্চিত কমিশন</strong>।
+                </p>
+
+                <button
+                  type="button"
+                  onClick={handleJoinAffiliate}
+                  disabled={joiningAffiliate}
+                  className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-400 hover:from-sky-300 hover:to-emerald-300 text-slate-950 text-xs font-black inline-flex items-center justify-center gap-2 transition shadow-sm cursor-pointer disabled:opacity-60"
+                >
+                  <span>
+                    {joiningAffiliate
+                      ? "চালু হচ্ছে..."
+                      : "এখনই Affiliate চালু করুন (ফ্রি)"}
+                  </span>
+                  <FaArrowRight className="w-3 h-3" />
+                </button>
+              </div>
+            )}
           </div>
 
-          <h3 className="text-lg sm:text-xl font-black text-white">
-            Become an Affiliate
-          </h3>
-          <p className="text-xs text-slate-300 mt-1 font-medium">
-            রেফার করে আয় করুন
-          </p>
-
-          <Link
-            href="/teacher/subscription"
-            className="mt-6 inline-flex items-center gap-2 text-xs font-bold text-sky-400 hover:text-sky-300 transition-colors"
-          >
-            <span>বিস্তারিত দেখুন</span>
-            <FaArrowRight className="w-3 h-3" />
-          </Link>
+          <div className="relative z-10 pt-3 mt-3 border-t border-white/10 flex items-center justify-between text-[11px]">
+            <span className="text-slate-300">ইনস্ট্যান্ট রেফারেল ট্র্যাকিং</span>
+            <Link
+              href="/teacher/subscription"
+              className="inline-flex items-center gap-1 font-bold text-sky-300 hover:text-sky-200 transition-colors"
+            >
+              <span>প্ল্যান দেখুন</span>
+              <FaArrowRight className="w-2.5 h-2.5" />
+            </Link>
+          </div>
         </div>
       </div>
     </div>

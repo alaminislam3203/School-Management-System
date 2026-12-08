@@ -39,6 +39,16 @@ export default function TeacherDashboardPage() {
   const [affiliateLoading, setAffiliateLoading] = useState(false);
   const [joiningAffiliate, setJoiningAffiliate] = useState(false);
   const [copiedRef, setCopiedRef] = useState(false);
+  const [impactScope, setImpactScope] = useState<"all" | "mine">("all");
+  const [impactLoading, setImpactLoading] = useState(true);
+  const [impactData, setImpactData] = useState<{
+    hoursSaved: number;
+    moneySaved: number;
+    totalQuestions: number;
+    totalTests: number;
+    teachers: number;
+  } | null>(null);
+  const [myExamCount, setMyExamCount] = useState(0);
 
   useEffect(() => {
     if (status === "loading") return;
@@ -83,6 +93,29 @@ export default function TeacherDashboardPage() {
       }
     }
     loadAffiliate();
+
+    async function loadImpact() {
+      setImpactLoading(true);
+      try {
+        const res = await fetch("/api/teacher/impact");
+        const data = await res.json();
+        if (data?.success && data?.platform) {
+          setImpactData(data.platform);
+        }
+      } catch {
+      } finally {
+        setImpactLoading(false);
+      }
+    }
+    loadImpact();
+
+    try {
+      const savedExams = localStorage.getItem("teacher_exams_list_v1");
+      if (savedExams) {
+        const parsed = JSON.parse(savedExams);
+        if (Array.isArray(parsed)) setMyExamCount(parsed.length);
+      }
+    } catch {}
   }, [status]);
 
   const handleJoinAffiliate = async () => {
@@ -120,6 +153,36 @@ export default function TeacherDashboardPage() {
   };
 
   const remainingDays = getRemainingTrialDays(institution?.trialEndDate);
+
+  const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+  const toBn = (val: number | string) =>
+    String(val).replace(/\d/g, (d) => BN_DIGITS[Number(d)]);
+
+  const formatHoursBn = (hrs: number) => {
+    if (hrs >= 100000) return `${toBn((hrs / 100000).toFixed(2))} লাখ ঘণ্টা`;
+    if (hrs >= 1000) return `${toBn((hrs / 1000).toFixed(2))} হাজার ঘণ্টা`;
+    return `${toBn(Math.round(hrs * 10) / 10)} ঘণ্টা`;
+  };
+
+  const formatMoneyBn = (bdt: number) => {
+    if (bdt >= 10000000) return `${toBn((bdt / 10000000).toFixed(2))} কোটি টাকা`;
+    if (bdt >= 100000) return `${toBn((bdt / 100000).toFixed(2))} লাখ টাকা`;
+    if (bdt >= 1000) return `${toBn((bdt / 1000).toFixed(2))} হাজার টাকা`;
+    return `${toBn(Math.round(bdt))} টাকা`;
+  };
+
+  const myHoursSaved = Math.max(
+    2,
+    Math.round((myExamCount * 1.5 + (institution ? 6 : 2)) * 10) / 10
+  );
+  const myMoneySaved = Math.round(myHoursSaved * 200 + myExamCount * 120);
+
+  const activeHours =
+    impactScope === "all" ? impactData?.hoursSaved ?? 0 : myHoursSaved;
+  const activeMoney =
+    impactScope === "all" ? impactData?.moneySaved ?? 0 : myMoneySaved;
+  const equivDays = activeHours / 24;
+  const equivYears = equivDays / 365;
 
   return (
     <div className="space-y-6 animate-fadeIn pb-16">
@@ -574,10 +637,10 @@ export default function TeacherDashboardPage() {
 
       {/* 2. MIDDLE GRID: Impact Analytics & Affiliate Card matching Screenshot 4 */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        {/* Left Column (8 cols): ই-প্রশ্নব্যাংকের ইমপ্যাক্ট */}
+        {/* Left Column (7 cols): শিক্ষা নোভার ইমপ্যাক্ট (Dynamic) */}
         <div className="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-2xs space-y-4">
           {/* Header */}
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100 gap-2">
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-rose-500 text-lg leading-none">🚀</span>
@@ -586,15 +649,38 @@ export default function TeacherDashboardPage() {
                 </h2>
               </div>
               <p className="text-xs text-slate-500 font-medium mt-0.5">
-                শিক্ষকদের সময় ও খরচ সাশ্রয়ের পরিসংখ্যান
+                {impactScope === "all"
+                  ? `প্ল্যাটফর্মের ${toBn(impactData?.totalQuestions || 0)}টি প্রশ্ন ও ${toBn(impactData?.totalTests || 0)}টি টেস্ট থেকে সাশ্রয়ের হিসাব`
+                  : "আপনার নিজের তৈরি এক্সাম ও সেটআপ থেকে সাশ্রয়ের হিসাব"}
               </p>
             </div>
 
-            {/* Pill button: [👥 সকল] */}
-            <button className="flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#0a192f] text-white text-xs font-bold shadow-2xs">
-              <FaUsers className="w-3 h-3 text-sky-400" />
-              <span>সকল</span>
-            </button>
+            {/* Interactive Toggle Pill: সকল / আমার */}
+            <div className="inline-flex items-center rounded-lg bg-slate-100 p-0.5 border border-slate-200 shrink-0">
+              <button
+                type="button"
+                onClick={() => setImpactScope("all")}
+                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold transition cursor-pointer ${
+                  impactScope === "all"
+                    ? "bg-[#0a192f] text-white shadow-2xs"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                <FaUsers className="w-3 h-3 text-sky-400" />
+                <span>সকল</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setImpactScope("mine")}
+                className={`px-2.5 py-1 rounded-md text-xs font-bold transition cursor-pointer ${
+                  impactScope === "mine"
+                    ? "bg-[#0a192f] text-white shadow-2xs"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                আমার
+              </button>
+            </div>
           </div>
 
           {/* Stats Row 1: সময় সাশ্রয় */}
@@ -605,8 +691,10 @@ export default function TeacherDashboardPage() {
               </div>
               <span>সময় সাশ্রয়</span>
             </div>
-            <div className="text-2xl sm:text-3xl font-black text-yellow-400 tracking-tight">
-              ৪১.১৪ লাখ ঘণ্টা
+            <div className="text-2xl sm:text-3xl font-black text-amber-500 tracking-tight">
+              {impactLoading && impactScope === "all"
+                ? "হিসাব হচ্ছে..."
+                : formatHoursBn(activeHours)}
             </div>
           </div>
 
@@ -619,7 +707,9 @@ export default function TeacherDashboardPage() {
               <span>টাকা সাশ্রয়</span>
             </div>
             <div className="text-2xl sm:text-3xl font-black text-[#0f2c59] tracking-tight">
-              ৮৯.২৬ কোটি টাকা
+              {impactLoading && impactScope === "all"
+                ? "হিসাব হচ্ছে..."
+                : formatMoneyBn(activeMoney)}
             </div>
           </div>
 
@@ -629,7 +719,9 @@ export default function TeacherDashboardPage() {
             <div>
               <span className="font-bold text-slate-700">সমতুল্য সাশ্রয়</span>
               <p className="text-[11px] text-slate-500 mt-0.5 font-medium">
-                ১.৭১ লাখ দিন অথবা ৪৬৯.৭ বছর সমপরিমাণ পরিশ্রম সাশ্রয় হয়েছে।
+                {impactLoading && impactScope === "all"
+                  ? "তথ্য লোড হচ্ছে..."
+                  : `${toBn(equivDays.toFixed(1))} দিন অথবা ${toBn(equivYears.toFixed(2))} বছর সমপরিমাণ পরিশ্রম সাশ্রয় হয়েছে।`}
               </p>
             </div>
           </div>

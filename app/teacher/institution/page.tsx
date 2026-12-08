@@ -112,7 +112,7 @@ export default function TeacherInstitutionPage() {
   };
 
   return (
-    <div className="space-y-6 pb-16 animate-fadeIn max-w-3xl">
+    <div className="w-full space-y-6 pb-16 animate-fadeIn">
       {/* Top Header */}
       <div>
         <div className="flex items-center gap-2 text-xs font-bold text-slate-500 mb-1">

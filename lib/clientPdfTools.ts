@@ -142,9 +142,61 @@ export async function protectAndWatermarkPdf(
   };
 }
 
+export interface BookletSheetPlan {
+  sheetNo: number;
+  front: [number | null, number | null];
+  back: [number | null, number | null];
+}
+
+export interface PdfMetaInfo {
+  pageCount: number;
+  widthPt: number;
+  heightPt: number;
+  detectedSize: "A5" | "A4" | "Custom";
+  paddedTotal: number;
+  blankPagesAdded: number;
+}
+
+function detectPaperSize(w: number, h: number): "A5" | "A4" | "Custom" {
+  const minD = Math.min(w, h);
+  const maxD = Math.max(w, h);
+  if (Math.abs(minD - 419.53) < 22 && Math.abs(maxD - 595.28) < 22) return "A5";
+  if (Math.abs(minD - 595.28) < 22 && Math.abs(maxD - 841.89) < 22) return "A4";
+  return "Custom";
+}
+
+export async function inspectPdfMeta(file: File): Promise<PdfMetaInfo> {
+  const PDFLib = await loadPdfLib();
+  const inputBytes = await file.arrayBuffer();
+  const srcDoc = await PDFLib.PDFDocument.load(inputBytes, {
+    ignoreEncryption: true,
+  });
+  const n = srcDoc.getPageCount();
+  if (n === 0) {
+    throw new Error("পিডিএফ ফাইলে কোনো পৃষ্ঠা পাওয়া যায়নি");
+  }
+  const firstPage = srcDoc.getPage(0);
+  const { width, height } = firstPage.getSize();
+  const paddedTotal = Math.max(4, Math.ceil(n / 4) * 4);
+  return {
+    pageCount: n,
+    widthPt: Math.round(width),
+    heightPt: Math.round(height),
+    detectedSize: detectPaperSize(width, height),
+    paddedTotal,
+    blankPagesAdded: paddedTotal - n,
+  };
+}
+
 export async function convertPdfToBooklet(
   file: File
-): Promise<{ blob: Blob; originalPages: number; bookletSheets: number }> {
+): Promise<{
+  blob: Blob;
+  originalPages: number;
+  bookletSheets: number;
+  blankPagesAdded: number;
+  sheetPlan: BookletSheetPlan[];
+}> {
   const PDFLib = await loadPdfLib();
   const inputBytes = await file.arrayBuffer();
   const srcDoc = await PDFLib.PDFDocument.load(inputBytes, {
@@ -183,11 +235,29 @@ export async function convertPdfToBooklet(
     outPage.drawPage(emb, { x, y, width: drawW, height: drawH });
   };
 
+  const toPageNum = (idx: number): number | null =>
+    idx >= 0 && idx < n ? idx + 1 : null;
+
+  const sheetPlan: BookletSheetPlan[] = [];
+
   for (let i = 0; i < totalSlots / 2; i++) {
     const outPage = outDoc.addPage([SHEET_W, SHEET_H]);
     const isFront = i % 2 === 0;
     const leftIdx = isFront ? totalSlots - 1 - i : i;
     const rightIdx = isFront ? i : totalSlots - 1 - i;
+
+    if (isFront) {
+      sheetPlan.push({
+        sheetNo: Math.floor(i / 2) + 1,
+        front: [toPageNum(leftIdx), toPageNum(rightIdx)],
+        back: [null, null],
+      });
+    } else {
+      sheetPlan[sheetPlan.length - 1].back = [
+        toPageNum(leftIdx),
+        toPageNum(rightIdx),
+      ];
+    }
 
     drawIntoHalf(outPage, leftIdx, 0);
     drawIntoHalf(outPage, rightIdx, HALF_W);
@@ -210,6 +280,8 @@ export async function convertPdfToBooklet(
     blob: new Blob([savedBytes], { type: "application/pdf" }),
     originalPages: n,
     bookletSheets: totalSlots / 4,
+    blankPagesAdded: totalSlots - n,
+    sheetPlan,
   };
 }
 

@@ -385,6 +385,7 @@ export async function sendBrandEmail({
     return { sent: false, error: "Invalid recipient or template" };
   }
 
+  const toStr = Array.isArray(to) ? to.join(", ") : String(to);
   const htmlCid = buildHtml(true);
   const htmlPublic = buildHtml(false);
   let lastError = "Email credentials are not configured";
@@ -410,7 +411,7 @@ export async function sendBrandEmail({
         attachments: getBrandEmailAttachments(),
       });
       addSentEmailLog({
-        to,
+        to: toStr,
         subject,
         textPreview: (text || "").replace(/\s+/g, " ").slice(0, 240) || subject,
         replyTo: replyTo || process.env.GMAIL_USER || null,
@@ -442,7 +443,7 @@ export async function sendBrandEmail({
       });
       if (!res.error) {
         addSentEmailLog({
-          to,
+          to: toStr,
           subject,
           textPreview: (text || "").replace(/\s+/g, " ").slice(0, 240) || subject,
           replyTo: replyTo || null,
@@ -460,7 +461,7 @@ export async function sendBrandEmail({
   }
 
   addSentEmailLog({
-    to,
+    to: toStr,
     subject,
     textPreview: (text || "").replace(/\s+/g, " ").slice(0, 240) || subject,
     replyTo: replyTo || null,

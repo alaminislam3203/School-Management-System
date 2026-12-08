@@ -1188,7 +1188,6 @@ export default function AdminInquiriesManager({
       )}
         </>
       )}
-
       {/* ==================== INBOX TAB (SHIKKHA NOVA ONLY) ==================== */}
       {activeBox === "inbox" && (
         <div className="space-y-4">

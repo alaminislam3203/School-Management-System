@@ -1222,6 +1222,6 @@ export default function AdminInquiriesManager({
           </div>
         </div>
       )}
-        </>
+    </div>
   );
 }

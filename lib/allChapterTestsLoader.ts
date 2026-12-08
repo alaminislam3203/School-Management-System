@@ -448,8 +448,10 @@ export function findChapterTestById(testId: string): ChapterTest | null {
   ];
 
   // Check by class grades if not in top-level cache
-  const gradesToSearch: (number | null)[] = [null, 5, 6, 7, 8, 11, 12];
-  if (testId.includes('c5') || testId.includes('class5')) {
+  const gradesToSearch: (number | null)[] = [null, 4, 5, 6, 7, 8, 11, 12];
+  if (testId.includes('c4') || testId.includes('class4')) {
+    gradesToSearch.unshift(4);
+  } else if (testId.includes('c5') || testId.includes('class5')) {
     gradesToSearch.unshift(5);
   } else if (testId.includes('c6') || testId.includes('class6')) {
     gradesToSearch.unshift(6);

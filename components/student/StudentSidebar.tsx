@@ -142,6 +142,9 @@ export default function StudentSidebar({
     { href: "/student/attendance", label: "উপস্থিতি ও হাজিরা", icon: FaCalendarCheck },
     { href: "/student/my-notes", label: "আমার সংগৃহীত শিট ও নোট", icon: FaFilePdf },
     { href: "/student/leaderboard", label: "লিডারবোর্ড ও মেধাতালিকা", icon: FaTrophy },
+  ];
+
+  const quickLinks = [
     { href: "/quiz", label: "অনলাইন কুইজ ও মডেল টেস্ট", icon: FaBookOpen },
     { href: "/courses", label: "আমার কোর্সসমূহ", icon: FaGraduationCap },
     { href: "/pdfs", label: "শিট ও হ্যান্ডনোট শপ", icon: FaFilePdf },
@@ -440,6 +443,9 @@ export default function StudentSidebar({
   const filteredStudy = q
     ? studyLinks.filter((i) => normalizeVoiceKey(i.label).includes(q))
     : studyLinks;
+  const filteredQuick = q
+    ? quickLinks.filter((i) => normalizeVoiceKey(i.label).includes(q))
+    : quickLinks;
 
   const sidebarContent = (
     <div className="flex flex-col h-full bg-[#051e36] text-white select-none font-sans group/sidebar">
@@ -594,6 +600,57 @@ export default function StudentSidebar({
           )}
         </div>
 
+        {/* Study & Exams Section (Top) */}
+        {filteredStudy.length > 0 && (
+          <div className="space-y-1.5">
+            {!effectiveCollapsed && (
+              <h3 className="px-2 text-[13px] font-bold text-white tracking-wide">
+                পড়াশোনা ও পরীক্ষা
+              </h3>
+            )}
+            <div className="space-y-1">
+              {filteredStudy.map((lnk) => {
+                const Icon = lnk.icon;
+                const isStudyActive =
+                  lnk.href === "/student"
+                    ? pathname === "/student"
+                    : pathname.startsWith(lnk.href);
+                return (
+                  <Link
+                    key={lnk.href}
+                    href={lnk.href}
+                    title={lnk.label}
+                    onClick={() => {
+                      setMenuQuery("");
+                      setMobileOpen(false);
+                    }}
+                    className={`flex items-center ${
+                      effectiveCollapsed ? "justify-center px-1.5" : "gap-2.5 px-2.5"
+                    } py-2 rounded-lg text-[13px] font-bold transition-all ${
+                      isStudyActive
+                        ? "bg-[#cbd5e1] text-[#0f172a] shadow-xs"
+                        : "text-slate-200 hover:bg-[#072545] hover:text-white"
+                    }`}
+                  >
+                    <div
+                      className={`w-7 h-7 rounded-md border flex items-center justify-center shrink-0 ${
+                        isStudyActive
+                          ? "border-slate-700/60 bg-[#1e293b] text-white"
+                          : "border-[#154673] bg-[#04172e] text-sky-400"
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                    </div>
+                    {!effectiveCollapsed && (
+                      <span className="line-clamp-1">{lnk.label}</span>
+                    )}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
         {/* Main Portal Tabs */}
         {filteredMain.length > 0 && (
           <div className="space-y-1.5">
@@ -722,22 +779,17 @@ export default function StudentSidebar({
           </div>
         )}
 
-        {/* Learning Quick Links */}
-        {filteredStudy.length > 0 && (
+        {/* Bottom Quick Links Section */}
+        {filteredQuick.length > 0 && (
           <div className="space-y-1.5">
             {!effectiveCollapsed && (
               <h3 className="px-2 text-[13px] font-bold text-white tracking-wide">
-                পড়াশোনা ও পরীক্ষা
+                কুইক লিংক
               </h3>
             )}
             <div className="space-y-1">
-              {filteredStudy.map((lnk) => {
+              {filteredQuick.map((lnk) => {
                 const Icon = lnk.icon;
-                const isStudyActive =
-                  lnk.href === "/student"
-                    ? pathname === "/student"
-                    : lnk.href.startsWith("/student/") &&
-                      pathname.startsWith(lnk.href);
                 return (
                   <Link
                     key={lnk.href}
@@ -749,23 +801,15 @@ export default function StudentSidebar({
                     }}
                     className={`flex items-center ${
                       effectiveCollapsed ? "justify-center px-1.5" : "justify-between px-2.5"
-                    } py-2 rounded-lg text-[12.5px] font-bold transition-all ${
-                      isStudyActive
-                        ? "bg-[#cbd5e1] text-[#0f172a] shadow-xs"
-                        : "text-slate-300 hover:bg-[#072545] hover:text-white"
-                    }`}
+                    } py-2 rounded-lg text-[12.5px] font-bold text-slate-300 hover:bg-[#072545] hover:text-white transition-all`}
                   >
                     <span className="flex items-center gap-2.5 truncate">
-                      <Icon
-                        className={`w-3.5 h-3.5 shrink-0 ${
-                          isStudyActive ? "text-[#0f172a]" : "text-sky-400"
-                        }`}
-                      />
+                      <Icon className="w-3.5 h-3.5 text-sky-400 shrink-0" />
                       {!effectiveCollapsed && (
                         <span className="truncate">{lnk.label}</span>
                       )}
                     </span>
-                    {!effectiveCollapsed && !lnk.href.startsWith("/student/") && (
+                    {!effectiveCollapsed && (
                       <FiExternalLink className="w-3 h-3 text-slate-500 shrink-0" />
                     )}
                   </Link>
@@ -777,7 +821,8 @@ export default function StudentSidebar({
 
         {filteredMain.length === 0 &&
           filteredSettings.length === 0 &&
-          filteredStudy.length === 0 && (
+          filteredStudy.length === 0 &&
+          filteredQuick.length === 0 && (
             <p className="text-[11px] text-slate-400 text-center py-6 px-2">
               কোনো মেন্যু পাওয়া যায়নি
             </p>

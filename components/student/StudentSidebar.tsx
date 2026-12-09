@@ -121,6 +121,7 @@ export default function StudentSidebar({
   const navigateTab = useCallback(
     (tab: string) => {
       setActiveTab(tab);
+      setMenuQuery("");
       setMobileOpen(false);
       router.push(`/student/account?tab=${tab}`);
       try {
@@ -152,7 +153,6 @@ export default function StudentSidebar({
     (transcript: string) => {
       const clean = transcript.trim();
       if (!clean) return;
-      setMenuQuery(clean);
       const lower = clean.toLowerCase();
 
       if (lower.includes("পাসওয়ার্ড") || lower.includes("password")) {
@@ -171,15 +171,19 @@ export default function StudentSidebar({
         setVoiceFeedback({ type: "success", text: `যাচ্ছি: অ্যাকাউন্ট ও ছবি` });
         navigateTab("profile");
       } else if (lower.includes("কুইজ") || lower.includes("quiz")) {
+        setMenuQuery("");
         setVoiceFeedback({ type: "success", text: `যাচ্ছি: অনলাইন কুইজ` });
         router.push("/quiz");
       } else if (lower.includes("কোর্স") || lower.includes("course")) {
+        setMenuQuery("");
         setVoiceFeedback({ type: "success", text: `যাচ্ছি: আমার কোর্সসমূহ` });
         router.push("/courses");
       } else if (lower.includes("শিট") || lower.includes("pdf")) {
+        setMenuQuery("");
         setVoiceFeedback({ type: "success", text: `যাচ্ছি: শিট ও হ্যান্ডনোট` });
         router.push("/pdfs");
       } else {
+        setMenuQuery(clean);
         setVoiceFeedback({
           type: "warn",
           text: `"${clean}" ফিল্টার করা হয়েছে`,
@@ -501,7 +505,10 @@ export default function StudentSidebar({
                   <Link
                     key={lnk.href}
                     href={lnk.href}
-                    onClick={() => setMobileOpen(false)}
+                    onClick={() => {
+                      setMenuQuery("");
+                      setMobileOpen(false);
+                    }}
                     className="flex items-center justify-between px-2.5 py-2 rounded-lg text-[12.5px] font-bold text-slate-300 hover:bg-[#072545] hover:text-white transition-all"
                   >
                     <span className="flex items-center gap-2.5 truncate">

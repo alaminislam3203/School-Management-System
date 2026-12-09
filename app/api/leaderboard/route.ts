@@ -1,353 +1,276 @@
-import { NextResponse } from 'next/server';
-import prisma from '@/lib/prisma';
+import { NextResponse } from "next/server";
+import prisma from "@/lib/prisma";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 export interface LeaderboardPerformer {
   id: string;
+  studentId?: string | null;
   rank?: number;
   name: string;
   photoUrl: string;
   classGrade: number;
+  rollNumber?: number;
   subject: string;
-  period: 'weekly' | 'monthly';
+  period: "weekly" | "monthly";
   totalScore: number;
   examScorePercent: number;
   attendancePercent: number;
   attentiveMin: number;
+  examsCount?: number;
   date?: string;
   displayScore?: number;
 }
 
-// High-fidelity fallback / baseline seed data matching NCTB & showcase
-const BASE_PERFORMERS: LeaderboardPerformer[] = [
-  // Physics Weekly (Exact match with reference screenshot)
-  {
-    id: 'p-1',
-    name: 'NADIA SULTANA B.',
-    photoUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
-    classGrade: 10,
-    subject: 'Physics',
-    period: 'weekly',
-    totalScore: 88,
-    examScorePercent: 80,
-    attendancePercent: 100,
-    attentiveMin: 120,
-    date: '১০ নভেম্বর ২০২৬',
-  },
-  {
-    id: 'p-2',
-    name: 'AISIKUR RAHMAN',
-    photoUrl: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=300&q=80',
-    classGrade: 10,
-    subject: 'Physics',
-    period: 'weekly',
-    totalScore: 74,
-    examScorePercent: 80,
-    attendancePercent: 100,
-    attentiveMin: 120,
-    date: '০৯ নভেম্বর ২০২৬',
-  },
-  {
-    id: 'p-3',
-    name: 'MD. MONSURU...',
-    photoUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80',
-    classGrade: 10,
-    subject: 'Physics',
-    period: 'weekly',
-    totalScore: 60,
-    examScorePercent: 80,
-    attendancePercent: 100,
-    attentiveMin: 120,
-    date: '০৯ নভেম্বর ২০২৬',
-  },
-  {
-    id: 'p-4',
-    name: 'Riya Chowdhury',
-    photoUrl: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80',
-    classGrade: 10,
-    subject: 'Physics',
-    period: 'weekly',
-    totalScore: 88.6,
-    examScorePercent: 70,
-    attendancePercent: 100,
-    attentiveMin: 120,
-    date: '০৮ নভেম্বর ২০২৬',
-  },
-  {
-    id: 'p-5',
-    name: 'Samiha Rahman',
-    photoUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80',
-    classGrade: 10,
-    subject: 'Physics',
-    period: 'weekly',
-    totalScore: 88.6,
-    examScorePercent: 70,
-    attendancePercent: 100,
-    attentiveMin: 120,
-    date: '০৮ নভেম্বর ২০২৬',
-  },
-  {
-    id: 'p-6',
-    name: 'Nafisa Ahmed',
-    photoUrl: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=300&q=80',
-    classGrade: 9,
-    subject: 'Physics',
-    period: 'weekly',
-    totalScore: 88.6,
-    examScorePercent: 70,
-    attendancePercent: 100,
-    attentiveMin: 120,
-    date: '০৭ নভেম্বর ২০২৬',
-  },
-  {
-    id: 'p-7',
-    name: 'Tania Sultana',
-    photoUrl: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80',
-    classGrade: 9,
-    subject: 'Physics',
-    period: 'weekly',
-    totalScore: 88.6,
-    examScorePercent: 70,
-    attendancePercent: 100,
-    attentiveMin: 120,
-    date: '০৭ নভেম্বর ২০২৬',
-  },
-  {
-    id: 'p-8',
-    name: 'Kazi Anika',
-    photoUrl: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=300&q=80',
-    classGrade: 8,
-    subject: 'Physics',
-    period: 'weekly',
-    totalScore: 88.6,
-    examScorePercent: 70,
-    attendancePercent: 100,
-    attentiveMin: 120,
-    date: '০৬ নভেম্বর ২০২৬',
-  },
-  {
-    id: 'p-9',
-    name: 'Rafiq Hasan',
-    photoUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80',
-    classGrade: 8,
-    subject: 'Physics',
-    period: 'weekly',
-    totalScore: 88.6,
-    examScorePercent: 70,
-    attendancePercent: 100,
-    attentiveMin: 120,
-    date: '০৫ নভেম্বর ২০২৬',
-  },
-  {
-    id: 'p-10',
-    name: 'Maya Akhtar',
-    photoUrl: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=300&q=80',
-    classGrade: 7,
-    subject: 'Physics',
-    period: 'weekly',
-    totalScore: 88.6,
-    examScorePercent: 70,
-    attendancePercent: 100,
-    attentiveMin: 120,
-    date: '০৫ নভেম্বর ২০২৬',
-  },
+const SUBJECT_MATCHERS: Record<string, string[]> = {
+  Physics: ["physics", "পদার্থ"],
+  Mathematics: ["math", "mathematics", "গণিত", "উচ্চতর গণিত"],
+  Chemistry: ["chemistry", "রসায়ন", "রসায়ন"],
+  Biology: ["biology", "জীববিজ্ঞান", "জীব"],
+  English: ["english", "ইংরেজি"],
+  Bangla: ["bangla", "বাংলা"],
+  "General Science": ["general science", "science", "বিজ্ঞান", "সাধারণ বিজ্ঞান"],
+};
 
-  // Mathematics Seed
-  {
-    id: 'm-1',
-    name: 'ফারজানা আক্তার মীম',
-    photoUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
-    classGrade: 10,
-    subject: 'Mathematics',
-    period: 'weekly',
-    totalScore: 98,
-    examScorePercent: 95,
-    attendancePercent: 100,
-    attentiveMin: 140,
-    date: '১০ নভেম্বর ২০২৬',
-  },
-  {
-    id: 'm-2',
-    name: 'তানভীর আহমেদ',
-    photoUrl: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=300&q=80',
-    classGrade: 9,
-    subject: 'Mathematics',
-    period: 'weekly',
-    totalScore: 92,
-    examScorePercent: 90,
-    attendancePercent: 100,
-    attentiveMin: 130,
-    date: '০৯ নভেম্বর ২০২৬',
-  },
-  {
-    id: 'm-3',
-    name: 'রাকিবুল হাসান',
-    photoUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80',
-    classGrade: 8,
-    subject: 'Mathematics',
-    period: 'weekly',
-    totalScore: 86,
-    examScorePercent: 85,
-    attendancePercent: 98,
-    attentiveMin: 115,
-    date: '০৮ নভেম্বর ২০২৬',
-  },
+function matchesSubjectName(rawName: string, targetSubject: string): boolean {
+  const lower = rawName.toLowerCase();
+  if (lower.includes(targetSubject.toLowerCase())) return true;
+  const keywords = SUBJECT_MATCHERS[targetSubject] || [];
+  return keywords.some((kw) => lower.includes(kw));
+}
 
-  // Chemistry Seed
-  {
-    id: 'c-1',
-    name: 'মেহেদী হাসান শুভ',
-    photoUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80',
-    classGrade: 10,
-    subject: 'Chemistry',
-    period: 'weekly',
-    totalScore: 94,
-    examScorePercent: 92,
-    attendancePercent: 100,
-    attentiveMin: 135,
-    date: '১০ নভেম্বর ২০২৬',
-  },
-  {
-    id: 'c-2',
-    name: 'সুমাইয়া জাহান',
-    photoUrl: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80',
-    classGrade: 9,
-    subject: 'Chemistry',
-    period: 'weekly',
-    totalScore: 89,
-    examScorePercent: 88,
-    attendancePercent: 100,
-    attentiveMin: 125,
-    date: '০৯ নভেম্বর ২০২৬',
-  },
-  {
-    id: 'c-3',
-    name: 'আরিয়ান ইসলাম',
-    photoUrl: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=300&q=80',
-    classGrade: 9,
-    subject: 'Chemistry',
-    period: 'weekly',
-    totalScore: 82,
-    examScorePercent: 80,
-    attendancePercent: 95,
-    attentiveMin: 110,
-    date: '০৮ নভেম্বর ২০২৬',
-  },
-];
+function formatBnDate(dt: Date): string {
+  try {
+    return new Intl.DateTimeFormat("bn-BD", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    }).format(dt);
+  } catch {
+    return dt.toISOString().slice(0, 10);
+  }
+}
 
 export async function GET(req: Request) {
   try {
     const { searchParams } = new URL(req.url);
-    const subject = searchParams.get('subject') || 'Physics';
-    const classGrade = searchParams.get('classGrade');
-    const period = (searchParams.get('period') as 'weekly' | 'monthly') || 'weekly';
+    const subject = searchParams.get("subject") || "all";
+    const classGradeParam = searchParams.get("classGrade");
+    const period =
+      (searchParams.get("period") as "weekly" | "monthly") === "monthly"
+        ? "monthly"
+        : "weekly";
 
-    // 1. Fetch dynamic results and students from PostgreSQL
-    let dbPerformers: LeaderboardPerformer[] = [];
-    try {
-      const results = await prisma.examResult.findMany({
-        orderBy: { obtainedMarks: 'desc' },
-        take: 50,
-      });
+    const now = Date.now();
+    const cutoffDays = period === "weekly" ? 7 : 30;
+    const cutoffDate = new Date(now - cutoffDays * 24 * 60 * 60 * 1000);
 
-      if (results && results.length > 0) {
-        dbPerformers = results.map((r, idx) => {
-          let subjectMarks: any[] = [];
-          try {
-            if (typeof r.subjectMarks === 'string') {
-              subjectMarks = JSON.parse(r.subjectMarks);
-            } else if (Array.isArray(r.subjectMarks)) {
-              subjectMarks = r.subjectMarks;
-            }
-          } catch {}
+    const classFilter =
+      classGradeParam && classGradeParam !== "all"
+        ? Number.parseInt(classGradeParam, 10)
+        : undefined;
 
-          // Check if subject mark exists for this subject
-          let subPercentage = 0;
-          if (subject !== 'all' && subjectMarks.length > 0) {
-            const foundSub = subjectMarks.find((s: any) =>
-              s.name?.toLowerCase().includes(subject.toLowerCase()) ||
-              (subject === 'Physics' && s.name?.includes('পদার্থ')) ||
-              (subject === 'Mathematics' && s.name?.includes('গণিত')) ||
-              (subject === 'Chemistry' && s.name?.includes('রসায়ন')) ||
-              (subject === 'Biology' && s.name?.includes('জীব'))
-            );
-            if (foundSub) {
-              const max = Number(foundSub.totalMarks) || 100;
-              const obt = Number(foundSub.obtainedMarks) || 0;
-              subPercentage = Math.round((obt / max) * 100);
-            }
-          }
+    // 1. Fetch real ExamResult records from PostgreSQL
+    const allResults = await prisma.examResult.findMany({
+      where: Number.isFinite(classFilter) ? { classGrade: classFilter } : undefined,
+      include: {
+        student: {
+          select: { id: true, name: true, image: true },
+        },
+      },
+      orderBy: { createdAt: "desc" },
+      take: 400,
+    });
 
-          const overallPct = r.totalMarks ? Math.round((r.obtainedMarks / r.totalMarks) * 100) : 85;
-          const finalScore = subPercentage > 0 ? subPercentage : overallPct;
-
-          return {
-            id: `db-${r.id}`,
-            name: r.studentName,
-            photoUrl: `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(r.studentName || 'student')}`,
-            classGrade: r.classGrade,
-            subject: subject === 'all' ? 'General' : subject,
-            period: period,
-            totalScore: finalScore,
-            examScorePercent: Math.min(100, Math.max(60, Math.round(finalScore * 0.95))),
-            attendancePercent: Math.min(100, Math.max(85, 95 + ((idx % 3) * 2))),
-            attentiveMin: Math.min(150, Math.max(90, 120 + ((idx % 4) * 10))),
-            date: 'নভেম্বর ২০২৬',
-          };
-        });
-      }
-    } catch (dbErr) {
-      console.warn('Leaderboard DB query notice:', dbErr);
+    // Apply period filter, with graceful fallback to all available DB results if none in window
+    let periodFallback = false;
+    let scopedResults = allResults.filter((r) => r.createdAt >= cutoffDate);
+    if (scopedResults.length === 0 && allResults.length > 0) {
+      scopedResults = allResults;
+      periodFallback = true;
     }
 
-    // 2. Merge with baseline performers for rich presentation
-    const combined = [...BASE_PERFORMERS, ...dbPerformers];
-
-    // Filter by subject, class, and period
-    let filtered = combined.filter((p) => {
-      const matchSub =
-        subject === 'all' ||
-        p.subject.toLowerCase() === subject.toLowerCase();
-      const matchClass =
-        !classGrade ||
-        classGrade === 'all' ||
-        p.classGrade.toString() === classGrade;
-      return matchSub && matchClass;
+    // 2. Fetch real Attendance records for accurate attendance %
+    const attendanceRows = await prisma.attendance.findMany({
+      where: Number.isFinite(classFilter) ? { classGrade: classFilter } : undefined,
+      select: {
+        studentId: true,
+        classGrade: true,
+        rollNumber: true,
+        status: true,
+      },
+      take: 2000,
     });
 
-    // Deduplicate by name & subject
-    filtered = filtered.filter(
-      (v, i, a) => a.findIndex((t) => t.name === v.name && t.subject === v.subject) === i
+    const attendanceMap = new Map<string, { present: number; total: number }>();
+    for (const row of attendanceRows) {
+      const keys = [
+        row.studentId ? `uid:${row.studentId}` : "",
+        `cr:${row.classGrade}-${row.rollNumber}`,
+      ].filter(Boolean);
+      for (const k of keys) {
+        const cur = attendanceMap.get(k) || { present: 0, total: 0 };
+        cur.total += 1;
+        if (row.status === "PRESENT" || row.status === "LATE") {
+          cur.present += 1;
+        }
+        attendanceMap.set(k, cur);
+      }
+    }
+
+    // 3. Fallback avatar lookup from User table by classGrade + rollNumber
+    const studentUsers = await prisma.user.findMany({
+      where: {
+        role: "STUDENT",
+        ...(Number.isFinite(classFilter) ? { classGrade: classFilter } : {}),
+      },
+      select: { id: true, name: true, image: true, classGrade: true, rollNumber: true },
+      take: 500,
+    });
+    const userAvatarByClassRoll = new Map<string, string>();
+    for (const u of studentUsers) {
+      if (u.image && u.classGrade && u.rollNumber) {
+        userAvatarByClassRoll.set(`${u.classGrade}-${u.rollNumber}`, u.image);
+      }
+    }
+
+    // 4. Aggregate real exam results per student
+    const studentAgg = new Map<
+      string,
+      {
+        id: string;
+        studentId: string | null;
+        name: string;
+        photoUrl: string;
+        classGrade: number;
+        rollNumber: number;
+        pctSum: number;
+        count: number;
+        latestDate: Date;
+      }
+    >();
+
+    for (const r of scopedResults) {
+      let subjectMarks: Array<Record<string, unknown>> = [];
+      try {
+        if (typeof r.subjectMarks === "string" && r.subjectMarks.trim()) {
+          const parsed = JSON.parse(r.subjectMarks);
+          if (Array.isArray(parsed)) subjectMarks = parsed;
+        } else if (Array.isArray(r.subjectMarks)) {
+          subjectMarks = r.subjectMarks;
+        }
+      } catch {}
+
+      let examPct: number | null = null;
+
+      if (subject !== "all") {
+        if (subjectMarks.length > 0) {
+          const foundSub = subjectMarks.find((s) => {
+            const subLabel = String(s.subject || s.name || "");
+            return subLabel ? matchesSubjectName(subLabel, subject) : false;
+          });
+          if (foundSub) {
+            const max = Number(foundSub.totalMarks ?? foundSub.total) || 100;
+            const obt = Number(foundSub.obtainedMarks ?? foundSub.marks) || 0;
+            examPct = Math.min(100, Math.max(0, Math.round((obt / max) * 100)));
+          } else {
+            // Skip this result if filtering by a specific subject not present in subjectMarks
+            continue;
+          }
+        } else {
+          // If examTitle mentions the subject, include it; otherwise skip when filtering by specific subject
+          if (!matchesSubjectName(r.examTitle || "", subject)) {
+            continue;
+          }
+          examPct = r.totalMarks
+            ? Math.min(100, Math.max(0, Math.round((r.obtainedMarks / r.totalMarks) * 100)))
+            : 0;
+        }
+      } else {
+        examPct = r.totalMarks
+          ? Math.min(100, Math.max(0, Math.round((r.obtainedMarks / r.totalMarks) * 100)))
+          : 0;
+      }
+
+      const key = r.studentId
+        ? `uid:${r.studentId}`
+        : `cr:${r.classGrade}-${r.rollNumber}-${r.studentName.trim().toLowerCase()}`;
+
+      const avatar =
+        r.student?.image ||
+        userAvatarByClassRoll.get(`${r.classGrade}-${r.rollNumber}`) ||
+        `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(r.studentName || "S")}&backgroundColor=0a1e3c`;
+
+      const existing = studentAgg.get(key);
+      if (existing) {
+        existing.pctSum += examPct;
+        existing.count += 1;
+        if (r.createdAt > existing.latestDate) existing.latestDate = r.createdAt;
+      } else {
+        studentAgg.set(key, {
+          id: `stu-${r.studentId || `${r.classGrade}-${r.rollNumber}-${r.id}`}`,
+          studentId: r.studentId || null,
+          name: r.student?.name || r.studentName,
+          photoUrl: avatar,
+          classGrade: r.classGrade,
+          rollNumber: r.rollNumber,
+          pctSum: examPct,
+          count: 1,
+          latestDate: r.createdAt,
+        });
+      }
+    }
+
+    const performers: LeaderboardPerformer[] = Array.from(studentAgg.values()).map(
+      (s) => {
+        const avgExamPct = Math.round(s.pctSum / s.count);
+        const att =
+          (s.studentId ? attendanceMap.get(`uid:${s.studentId}`) : undefined) ||
+          attendanceMap.get(`cr:${s.classGrade}-${s.rollNumber}`);
+        const attendancePercent =
+          att && att.total > 0 ? Math.round((att.present / att.total) * 100) : 100;
+        const totalScore = Math.round((avgExamPct * 0.85 + attendancePercent * 0.15) * 10) / 10;
+        const attentiveMin = s.count * 35 + (att?.present || 0) * 15;
+
+        return {
+          id: s.id,
+          studentId: s.studentId,
+          name: s.name,
+          photoUrl: s.photoUrl,
+          classGrade: s.classGrade,
+          rollNumber: s.rollNumber,
+          subject: subject === "all" ? "সকল বিষয়" : subject,
+          period,
+          totalScore,
+          examScorePercent: avgExamPct,
+          attendancePercent,
+          attentiveMin,
+          examsCount: s.count,
+          date: formatBnDate(s.latestDate),
+          displayScore: totalScore,
+        };
+      }
     );
 
-    // Sort by score descending
-    filtered.sort((a, b) => {
-      const scoreA = period === 'monthly' ? a.totalScore * 1.05 : a.totalScore;
-      const scoreB = period === 'monthly' ? b.totalScore * 1.05 : b.totalScore;
-      return scoreB - scoreA;
-    });
+    performers.sort((a, b) => b.totalScore - a.totalScore);
 
-    // Assign rank and displayScore
-    const ranked = filtered.map((item, index) => ({
+    const ranked = performers.map((item, idx) => ({
       ...item,
-      rank: index + 1,
-      displayScore:
-        period === 'monthly'
-          ? Math.min(100, Math.round(item.totalScore * 1.05 * 10) / 10)
-          : item.totalScore,
+      rank: idx + 1,
     }));
 
     return NextResponse.json({
       success: true,
       performers: ranked,
       count: ranked.length,
+      periodFallback,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const message =
+      error instanceof Error ? error.message : "Failed to load leaderboard";
     return NextResponse.json(
-      { success: false, error: error.message || 'Failed to load leaderboard' },
+      { success: false, error: message },
       { status: 500 }
     );
   }
 }
-

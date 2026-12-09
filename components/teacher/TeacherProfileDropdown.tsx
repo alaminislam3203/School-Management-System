@@ -67,7 +67,9 @@ export default function TeacherProfileDropdown({
 
   const handleCopyEmail = () => {
     if (!email) return;
-    navigator.clipboard.writeText(email);
+    try {
+      navigator.clipboard?.writeText(email);
+    } catch {}
     setEmailCopied(true);
     setTimeout(() => setEmailCopied(false), 2000);
   };

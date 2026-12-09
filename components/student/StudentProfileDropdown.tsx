@@ -11,6 +11,7 @@ import {
   FiCopy,
   FiCheck,
   FiAward,
+  FiGrid,
 } from "react-icons/fi";
 import { FaRightToBracket } from "react-icons/fa6";
 import { confirmSignOut } from "@/lib/logout";
@@ -139,6 +140,15 @@ export default function StudentProfileDropdown({
 
           {/* Profile Links */}
           <div className="py-1.5 space-y-0.5">
+            <Link
+              href="/student"
+              onClick={() => setOpen(false)}
+              className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-[#0d6efd] transition text-left"
+            >
+              <FiGrid size={14} className="text-slate-500" />
+              <span>ড্যাশবোর্ড ওভারভিউ</span>
+            </Link>
+
             <Link
               href="/student/account?tab=profile"
               onClick={() => setOpen(false)}

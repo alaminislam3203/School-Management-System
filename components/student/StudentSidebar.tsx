@@ -20,6 +20,9 @@ import {
   FaBars,
   FaXmark,
   FaTrophy,
+  FaTableCellsLarge,
+  FaCalendarCheck,
+  FaCircleExclamation,
 } from "react-icons/fa6";
 import {
   FiChevronDown,
@@ -131,12 +134,15 @@ export default function StudentSidebar({
   ];
 
   const studyLinks = [
+    { href: "/student", label: "ড্যাশবোর্ড ওভারভিউ", icon: FaTableCellsLarge },
+    { href: "/student/mistakes", label: "ভুল প্রশ্নের খাতা", icon: FaCircleExclamation },
+    { href: "/student/results", label: "পরীক্ষার ফলাফল", icon: FaAward },
+    { href: "/student/attendance", label: "উপস্থিতি ও হাজিরা", icon: FaCalendarCheck },
     { href: "/student/my-notes", label: "আমার সংগৃহীত শিট ও নোট", icon: FaFilePdf },
     { href: "/student/leaderboard", label: "লিডারবোর্ড ও মেধাতালিকা", icon: FaTrophy },
     { href: "/quiz", label: "অনলাইন কুইজ ও মডেল টেস্ট", icon: FaBookOpen },
     { href: "/courses", label: "আমার কোর্সসমূহ", icon: FaGraduationCap },
     { href: "/pdfs", label: "শিট ও হ্যান্ডনোট শপ", icon: FaFilePdf },
-    { href: "/results", label: "পরীক্ষার ফলাফল", icon: FaAward },
   ];
 
   useEffect(() => {
@@ -206,7 +212,48 @@ export default function StudentSidebar({
       }
       const norm = normalizeVoiceKey(clean);
 
-      if (norm.includes(normalizeVoiceKey("পাসওয়ার্ড")) || norm.includes("password")) {
+      if (
+        norm.includes(normalizeVoiceKey("ওভারভিউ")) ||
+        norm.includes(normalizeVoiceKey("ড্যাশবোর্ড")) ||
+        norm.includes("overview") ||
+        norm.includes("dashboard")
+      ) {
+        setMenuQuery("");
+        setMobileOpen(false);
+        setVoiceFeedback({ type: "success", text: `✓ "${clean}" → ড্যাশবোর্ড ওভারভিউ` });
+        router.push("/student");
+        toast.success("🎙️ ড্যাশবোর্ড ওভারভিউ ওপেন করা হয়েছে");
+      } else if (
+        norm.includes(normalizeVoiceKey("ভুল")) ||
+        norm.includes("mistake")
+      ) {
+        setMenuQuery("");
+        setMobileOpen(false);
+        setVoiceFeedback({ type: "success", text: `✓ "${clean}" → ভুল প্রশ্নের খাতা` });
+        router.push("/student/mistakes");
+        toast.success("🎙️ ভুল প্রশ্নের খাতা ওপেন করা হয়েছে");
+      } else if (
+        norm.includes(normalizeVoiceKey("হাজিরা")) ||
+        norm.includes(normalizeVoiceKey("উপস্থিতি")) ||
+        norm.includes("attendance")
+      ) {
+        setMenuQuery("");
+        setMobileOpen(false);
+        setVoiceFeedback({ type: "success", text: `✓ "${clean}" → উপস্থিতি ও হাজিরা` });
+        router.push("/student/attendance");
+        toast.success("🎙️ উপস্থিতি ও হাজিরা ওপেন করা হয়েছে");
+      } else if (
+        norm.includes(normalizeVoiceKey("রেজাল্ট")) ||
+        norm.includes(normalizeVoiceKey("ফলাফল")) ||
+        norm.includes(normalizeVoiceKey("মার্কশিট")) ||
+        norm.includes("result")
+      ) {
+        setMenuQuery("");
+        setMobileOpen(false);
+        setVoiceFeedback({ type: "success", text: `✓ "${clean}" → পরীক্ষার ফলাফল` });
+        router.push("/student/results");
+        toast.success("🎙️ পরীক্ষার ফলাফল ওপেন করা হয়েছে");
+      } else if (norm.includes(normalizeVoiceKey("পাসওয়ার্ড")) || norm.includes("password")) {
         setMenuQuery("");
         setVoiceFeedback({ type: "success", text: `✓ "${clean}" → পাসওয়ার্ড পরিবর্তন` });
         navigateTab("password");
@@ -675,8 +722,10 @@ export default function StudentSidebar({
               {filteredStudy.map((lnk) => {
                 const Icon = lnk.icon;
                 const isStudyActive =
-                  lnk.href.startsWith("/student/") &&
-                  pathname.startsWith(lnk.href);
+                  lnk.href === "/student"
+                    ? pathname === "/student"
+                    : lnk.href.startsWith("/student/") &&
+                      pathname.startsWith(lnk.href);
                 return (
                   <Link
                     key={lnk.href}

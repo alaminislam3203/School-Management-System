@@ -55,8 +55,8 @@ export default function StudentResultsPage() {
         if (Array.isArray(parsed)) {
           subjects = parsed.map((s: any) => ({
             subject: String(s.subject || s.name || "বিষয়"),
-            totalMarks: Number(s.totalMarks ?? s.total) || 100,
-            obtainedMarks: Number(s.obtainedMarks ?? s.marks) || 0,
+            fullMarks: Number(s.fullMarks ?? s.totalMarks ?? s.total) || 100,
+            obtained: Number(s.obtained ?? s.obtainedMarks ?? s.marks) || 0,
             grade: String(s.grade || r.grade || "A"),
             gpa: Number(s.gpa ?? r.gpa ?? 4.0),
           }));
@@ -65,7 +65,6 @@ export default function StudentResultsPage() {
     }
 
     setSelected({
-      id: r.id,
       studentName: r.studentName,
       classGrade: r.classGrade,
       rollNumber: r.rollNumber,
@@ -74,8 +73,7 @@ export default function StudentResultsPage() {
       obtainedMarks: r.obtainedMarks,
       gpa: r.gpa,
       grade: r.grade,
-      subjectMarks: subjects,
-      createdAt: r.createdAt,
+      subjects,
     });
   };
 
@@ -133,7 +131,7 @@ export default function StudentResultsPage() {
               <span>মার্কশিট প্রিন্ট করুন</span>
             </button>
           </div>
-          <MarksheetView data={selected} />
+          <MarksheetView result={selected} />
         </div>
       ) : results.length === 0 ? (
         <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3 shadow-xs">

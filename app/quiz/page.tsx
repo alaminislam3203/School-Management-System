@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import toast from "react-hot-toast";
 import { recordStudyActivity } from "@/lib/recordStudyStreak";
+import { saveMistakesToNotebook } from "@/lib/mistakeNotebook";
 import {
   RawQuestion,
   SUBJECT_LIST,
@@ -968,11 +969,38 @@ export default function QuizPage() {
   // Submit Active Test
   const handleSubmitTest = (isAuto = false) => {
     let score = 0;
+    const wrongList: {
+      id: string;
+      question: string;
+      options: string[];
+      correctAnswer: number;
+      userAnswer: number;
+      explanation?: string;
+      subject: string;
+      classGrade: number;
+    }[] = [];
+
     activeQuestions.forEach((q, idx) => {
-      if (selectedAnswers[idx] === q.ans) {
+      const picked = selectedAnswers[idx];
+      if (picked === q.ans) {
         score++;
+      } else {
+        wrongList.push({
+          id: `${Date.now()}-${idx}`,
+          question: q.q,
+          options: q.options || [],
+          correctAnswer: q.ans,
+          userAnswer: typeof picked === "number" ? picked : -1,
+          explanation: q.explanation,
+          subject: activeTestTitle.split("—")[1]?.trim() || "মডেল টেস্ট",
+          classGrade: selectedClass ?? 7,
+        });
       }
     });
+
+    if (wrongList.length > 0) {
+      saveMistakesToNotebook(wrongList);
+    }
 
     const total = activeQuestions.length;
     const percentage = total > 0 ? Math.round((score / total) * 100) : 0;

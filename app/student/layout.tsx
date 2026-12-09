@@ -75,7 +75,7 @@ export default async function StudentLayout({
             </Link>
 
             <Link
-              href="/results"
+              href="/student/results"
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0d6efd] hover:bg-slate-800 text-white text-xs font-bold transition-colors shadow-xs"
             >
               <FaAward className="w-3.5 h-3.5" />

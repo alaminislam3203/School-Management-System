@@ -23,6 +23,7 @@ import {
   FaTableCellsLarge,
   FaCalendarCheck,
   FaCircleExclamation,
+  FaListCheck,
 } from "react-icons/fa6";
 import {
   FiChevronDown,
@@ -135,6 +136,7 @@ export default function StudentSidebar({
 
   const studyLinks = [
     { href: "/student", label: "ড্যাশবোর্ড ওভারভিউ", icon: FaTableCellsLarge },
+    { href: "/student/syllabus", label: "সিলেবাস প্রগ্রেস ট্র্যাকার", icon: FaListCheck },
     { href: "/student/mistakes", label: "ভুল প্রশ্নের খাতা", icon: FaCircleExclamation },
     { href: "/student/results", label: "পরীক্ষার ফলাফল", icon: FaAward },
     { href: "/student/attendance", label: "উপস্থিতি ও হাজিরা", icon: FaCalendarCheck },
@@ -223,6 +225,16 @@ export default function StudentSidebar({
         setVoiceFeedback({ type: "success", text: `✓ "${clean}" → ড্যাশবোর্ড ওভারভিউ` });
         router.push("/student");
         toast.success("🎙️ ড্যাশবোর্ড ওভারভিউ ওপেন করা হয়েছে");
+      } else if (
+        norm.includes(normalizeVoiceKey("সিলেবাস")) ||
+        norm.includes(normalizeVoiceKey("অধ্যায়")) ||
+        norm.includes("syllabus")
+      ) {
+        setMenuQuery("");
+        setMobileOpen(false);
+        setVoiceFeedback({ type: "success", text: `✓ "${clean}" → সিলেবাস প্রগ্রেস ট্র্যাকার` });
+        router.push("/student/syllabus");
+        toast.success("🎙️ সিলেবাস প্রগ্রেস ট্র্যাকার ওপেন করা হয়েছে");
       } else if (
         norm.includes(normalizeVoiceKey("ভুল")) ||
         norm.includes("mistake")

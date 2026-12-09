@@ -29,6 +29,8 @@ import AdminCoachingFeesManager from "@/components/admin/AdminCoachingFeesManage
 import AdminVisitorsManager from "@/components/admin/AdminVisitorsManager";
 import AdminLiveChatManager from "@/components/admin/AdminLiveChatManager";
 import AdminInquiriesManager from "@/components/admin/AdminInquiriesManager";
+import AdminContentAnalytics from "@/components/admin/AdminContentAnalytics";
+import AdminRemindersManager from "@/components/admin/AdminRemindersManager";
 import AdminAppearanceManager from "@/components/admin/AdminAppearanceManager";
 import AdminUsersManager from "@/components/admin/AdminUsersManager";
 import AdminTeachersManager from "@/components/admin/AdminTeachersManager";
@@ -95,6 +97,8 @@ const VALID_ADMIN_TABS: AdminTab[] = [
   "visitors",
   "liveChat",
   "inquiries",
+  "contentAnalytics",
+  "reminders",
   "appearance",
   "settings",
 ];
@@ -1114,6 +1118,12 @@ export default function AdminPage() {
           {activeTab === "inquiries" && (
             <AdminInquiriesManager onCountChange={setInquiriesNewCount} />
           )}
+
+          {/* TAB 4.975: Content & Search Analytics */}
+          {activeTab === "contentAnalytics" && <AdminContentAnalytics />}
+
+          {/* TAB 4.976: Auto Trial Expiry & Due Reminders */}
+          {activeTab === "reminders" && <AdminRemindersManager />}
 
           {/* TAB 4.98: Global Theme & Font Studio */}
           {activeTab === "appearance" && <AdminAppearanceManager />}

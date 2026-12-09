@@ -33,6 +33,8 @@ import {
   FaBuildingColumns,
   FaInbox,
   FaPalette,
+  FaMagnifyingGlassChart,
+  FaPaperPlane,
 } from "react-icons/fa6";
 import { TbCashBanknote } from "react-icons/tb";
 
@@ -57,6 +59,8 @@ export type AdminTab =
   | "visitors"
   | "liveChat"
   | "inquiries"
+  | "contentAnalytics"
+  | "reminders"
   | "appearance"
   | "settings";
 
@@ -345,6 +349,23 @@ const ADMIN_TAB_VOICE_ALIASES: Record<AdminTab, string[]> = {
     "contact",
     "inbox",
     "messages",
+  ],
+  contentAnalytics: [
+    "কনটেন্ট ও সার্চ অ্যানালিটিক্স",
+    "সার্চ অ্যানালিটিক্স",
+    "সার্চ রিপোর্ট",
+    "কোন বিষয় বেশি খুঁজছে",
+    "content analytics",
+    "search analytics",
+  ],
+  reminders: [
+    "অটো রিমাইন্ডার",
+    "ডিউ রিমাইন্ডার",
+    "ট্রায়াল রিমাইন্ডার",
+    "বকেয়া অ্যালার্ট",
+    "auto reminder",
+    "due alert",
+    "trial expiry",
   ],
   visitors: [
     "ভিজিটর",
@@ -829,6 +850,20 @@ export default function AdminSidebar({
               ? onlineVisitorsCount
               : undefined,
           keywords: "visitors ip analytics",
+        },
+        {
+          id: "contentAnalytics",
+          label: "কনটেন্ট ও সার্চ অ্যানালিটিক্স",
+          shortLabel: "সার্চ অ্যানালিটিক্স",
+          icon: FaMagnifyingGlassChart,
+          keywords: "search analytics demand report",
+        },
+        {
+          id: "reminders",
+          label: "অটো ট্রায়াল ও ডিউ রিমাইন্ডার",
+          shortLabel: "অটো রিমাইন্ডার",
+          icon: FaPaperPlane,
+          keywords: "trial due reminder email alert",
         },
       ],
     },

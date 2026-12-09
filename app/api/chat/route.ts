@@ -15,6 +15,7 @@ import {
 } from "@/lib/aiEngine";
 import { synthesizeBestSpeech, type VoiceGender } from "@/lib/voiceTts";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+import { logSearchQuery } from "@/lib/searchAnalytics";
 
 export const dynamic = "force-dynamic";
 
@@ -215,6 +216,9 @@ export async function POST(req: Request) {
         : null;
 
     const detectedLang = detectLanguage(cleanMessage);
+    if (rawTextMsg.length >= 2) {
+      void logSearchQuery(rawTextMsg, "AI_CHAT");
+    }
     const needsLangUpdate =
       session.language !== detectedLang ||
       (session.mode === "live" && !session.needsHuman);

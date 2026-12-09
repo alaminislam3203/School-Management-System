@@ -12,6 +12,8 @@ import {
 import { sendBrandEmail } from "@/lib/templates/brandEmailLayout";
 import { liveChatReplyTemplate } from "@/lib/templates/shikkhaEmailTemplates";
 import { requireAdmin } from "@/lib/adminAuth";
+import { clearAiProviderCooldowns } from "@/lib/aiEngine";
+import { saveAdminEnvOverrides } from "@/lib/envConfig";
 
 export const dynamic = "force-dynamic";
 
@@ -96,6 +98,14 @@ export async function POST(req: Request) {
 
     if (action === "save_config") {
       const saved = await saveAiConfig(config || {});
+      const envSync: Record<string, string> = {};
+      if (config?.geminiApiKey?.trim()) envSync.GEMINI_API_KEY = config.geminiApiKey.trim();
+      if (config?.groqApiKey?.trim()) envSync.GROQ_API_KEY = config.groqApiKey.trim();
+      if (config?.openaiApiKey?.trim()) envSync.OPENAI_API_KEY = config.openaiApiKey.trim();
+      if (Object.keys(envSync).length > 0) {
+        await saveAdminEnvOverrides(envSync);
+      }
+      clearAiProviderCooldowns();
       return NextResponse.json({
         success: true,
         config: {

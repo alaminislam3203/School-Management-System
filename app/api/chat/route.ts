@@ -16,6 +16,7 @@ import {
 import { synthesizeBestSpeech, type VoiceGender } from "@/lib/voiceTts";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 import { logSearchQuery } from "@/lib/searchAnalytics";
+import { recordAiApiAlert } from "@/lib/envConfig";
 
 export const dynamic = "force-dynamic";
 
@@ -336,10 +337,28 @@ export async function POST(req: Request) {
     });
   } catch (err) {
     console.error("[/api/chat POST] error:", err);
-    return NextResponse.json(
-      { error: "Failed to process message" },
-      { status: 500 }
-    );
+    void recordAiApiAlert({
+      provider: "all",
+      reason: err instanceof Error ? err.message : "Unexpected chat server error",
+    });
+    return NextResponse.json({
+      sessionId: "",
+      mode: "ai",
+      provider: "shikkhanova-built-in-ai",
+      userMessage: null,
+      replyMessage: {
+        id: `ai_fallback_${Date.now()}`,
+        sender: "ai",
+        senderName: "Nova AI",
+        senderRole: "AI Academic Assistant",
+        content:
+          "এই মুহূর্তে অনেক শিক্ষার্থী একসাথে যুক্ত থাকায় উত্তর দিতে একটু সময় লাগছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন অথবা আমাদের লাইভ সাপোর্টে বার্তা দিন।",
+        createdAt: new Date().toISOString(),
+      },
+      suggestions: ["কোর্স সমূহ", "PDF শিট", "লাইভ সাপোর্ট"],
+      actions: [],
+      ttsAudio: null,
+    });
   }
 }
 

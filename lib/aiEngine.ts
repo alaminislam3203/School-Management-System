@@ -1,9 +1,10 @@
 import { prisma } from "@/lib/prisma";
 import {
   getAiConfig,
-  getOpenRouterApiKey,
+  getOpenRouterApiKeyAsync,
   type ChatMessageRecord,
 } from "@/lib/chatStore";
+import { recordAiApiAlert } from "@/lib/envConfig";
 import { DEFAULT_COURSES, type CourseItem } from "@/lib/defaultCourses";
 import { DEFAULT_LANDING_CONTENT } from "@/lib/defaultLandingContent";
 import {
@@ -493,6 +494,12 @@ function markProviderBlocked(provider: string, key: string): void {
   );
 }
 
+export function clearAiProviderCooldowns(): void {
+  blockedProviderCache.clear();
+  discoveredModelsCache.clear();
+  lastWorkingRoute = null;
+}
+
 async function resolveGeminiModels(apiKey: string): Promise<string[]> {
   const defaults = [
     "gemini-3.5-flash-lite",
@@ -743,7 +750,7 @@ async function callExternalLLM({
     userMessage
   );
   const maxTokens = wantsLong ? 1400 : voiceMode ? 220 : 1024;
-  const openRouterKey = getOpenRouterApiKey();
+  const openRouterKey = await getOpenRouterApiKeyAsync();
   const providerErrors: string[] = [];
 
   const binaryAttachments = (attachments || []).filter((a) => {
@@ -921,10 +928,23 @@ async function callExternalLLM({
           lastGroqErr = `Groq ${model} (HTTP ${hit.status})`;
           if (hit.status === 401 || hit.status === 403 || hit.status === 429) {
             markProviderBlocked("groq", config.groqApiKey);
+            void recordAiApiAlert({
+              provider: "groq",
+              statusCode: hit.status,
+              reason: lastGroqErr,
+              sampleQuery: userMessage,
+            });
             break;
           }
         }
-        if (lastGroqErr) providerErrors.push(lastGroqErr);
+        if (lastGroqErr) {
+          providerErrors.push(lastGroqErr);
+          void recordAiApiAlert({
+            provider: "groq",
+            reason: lastGroqErr,
+            sampleQuery: userMessage,
+          });
+        }
       }
 
       if (provider === "gemini" && config.geminiApiKey) {
@@ -984,10 +1004,23 @@ async function callExternalLLM({
 
           if (hit.status === 401 || hit.status === 403 || hit.status === 429) {
             markProviderBlocked("gemini", config.geminiApiKey);
+            void recordAiApiAlert({
+              provider: "gemini",
+              statusCode: hit.status,
+              reason: lastGeminiErr,
+              sampleQuery: userMessage,
+            });
             break;
           }
         }
-        if (lastGeminiErr) providerErrors.push(lastGeminiErr);
+        if (lastGeminiErr) {
+          providerErrors.push(lastGeminiErr);
+          void recordAiApiAlert({
+            provider: "gemini",
+            reason: lastGeminiErr,
+            sampleQuery: userMessage,
+          });
+        }
       }
 
       if (provider === "openai" && config.openaiApiKey) {
@@ -1022,10 +1055,23 @@ async function callExternalLLM({
           lastOpenAiErr = `OpenAI ${model} (HTTP ${hit.status})`;
           if (hit.status === 401 || hit.status === 403 || hit.status === 429) {
             markProviderBlocked("openai", config.openaiApiKey);
+            void recordAiApiAlert({
+              provider: "openai",
+              statusCode: hit.status,
+              reason: lastOpenAiErr,
+              sampleQuery: userMessage,
+            });
             break;
           }
         }
-        if (lastOpenAiErr) providerErrors.push(lastOpenAiErr);
+        if (lastOpenAiErr) {
+          providerErrors.push(lastOpenAiErr);
+          void recordAiApiAlert({
+            provider: "openai",
+            reason: lastOpenAiErr,
+            sampleQuery: userMessage,
+          });
+        }
       }
 
       if (provider === "openrouter" && openRouterKey) {
@@ -1044,7 +1090,14 @@ async function callExternalLLM({
             providerErrors,
           };
         }
-        providerErrors.push(`OpenRouter (HTTP ${hit.status})`);
+        const orErr = `OpenRouter (HTTP ${hit.status})`;
+        providerErrors.push(orErr);
+        void recordAiApiAlert({
+          provider: "openrouter",
+          statusCode: hit.status,
+          reason: orErr,
+          sampleQuery: userMessage,
+        });
       }
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Network error";
@@ -1513,20 +1566,16 @@ function generateFullKnowledgeBuiltInReply(
     return `${parts.join("\n\n")}\n\nনিচের বাটনে ক্লিক করে সরাসরি বিস্তারিত দেখতে পারবেন।`;
   }
 
-  // Comprehensive honest fallback for general-AI prompts
+  // Natural, friendly public fallback (never expose API key/quota/limit errors to visitors)
   if (llmFailureContext?.hasExternalKeys) {
-    const errList =
-      llmFailureContext.providerErrors.length > 0
-        ? llmFailureContext.providerErrors.join(", ")
-        : "Provider unreachable or quota exhausted";
     return isBn
-      ? `আমি আপনার প্রশ্নটি পেয়েছি: **"${userMessage.trim()}"**।\n\nসার্ভারে AI API Key যুক্ত আছে, কিন্তু এক্সটার্নাল AI প্রোভাইডার থেকে এখন রেসপন্স পাওয়া যায়নি (**কারণ:** ${errList})।\n\nদয়া করে **Admin → Live Chat & AI → Nova AI Brain** অথবা **.env** ফাইলে দেওয়া **Gemini / Groq / OpenAI API Key**-এর মেয়াদ বা ফ্রি কোটা (Quota/Billing) চেক করে নিন। এই মুহূর্তে শিক্ষানোভার কোর্স, শ্রেণি ৪–১২ NCTB, PDF, কুইজ, টিচার পোর্টাল ও অঙ্ক সংক্রান্ত যেকোনো প্রশ্নের উত্তর আমি সাথে সাথে দিতে পারছি!`
-      : `I received your question: **"${userMessage.trim()}"**. External AI API keys are configured on the server, but the AI provider request failed (**Reason:** ${errList}). Please verify the API key validity or quota/billing in **.env** or **Admin → Live Chat & AI → Nova AI Brain**. Meanwhile, I can directly answer all Shikkha Nova academy, Class 4–12 NCTB, Teacher Portal, and math queries!`;
+      ? `আপনার প্রশ্নটি পেয়েছি: **"${userMessage.trim()}"**।\n\nএই মুহূর্তে অনেক শিক্ষার্থী একসাথে প্রশ্ন করায় বিস্তারিত উত্তর প্রস্তুত হতে একটু সময় লাগছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন—অথবা শিক্ষানোভার কোর্স, শ্রেণি ৪–১২ বিষয় ও অধ্যায়, PDF শিট, অনলাইন কুইজ, ফলাফল বা গাণিতিক হিসাব সম্পর্কে সরাসরি জিজ্ঞাসা করলে আমি সাথে সাথেই সাহায্য করতে পারব!`
+      : `I received your question: **"${userMessage.trim()}"**.\n\nOur assistant is currently handling high student traffic, so detailed AI analysis may take a moment. Please try again shortly, or ask me directly about Shikkha Nova courses, Class 4–12 subjects, PDF sheets, online quizzes, or math calculations!`;
   }
 
   return isBn
-    ? `আমি আপনার প্রশ্নটি পেয়েছি: **"${userMessage.trim()}"**।\n\nবর্তমানে সার্ভারের **Nova AI Brain**-এ কোনো এক্সটার্নাল AI কী (**Gemini / Groq / OpenAI API Key**) যুক্ত না থাকায় আমি শুধু **শিক্ষানোভার কোর্স, শ্রেণি ৪–১২ NCTB বিষয়/অধ্যায়, PDF শিট, কুইজ, রেজাল্ট, ফি, টিচার OMR পোর্টাল এবং গাণিতিক হিসাব** সম্পর্কে উত্তর দিতে পারছি।\n\nযেকোনো ধরনের সাধারণ প্রশ্ন, রচনা, অনুবাদ, কোডিং বা যেকোনো স্টাইলে ChatGPT/Gemini-এর মতো উত্তর পেতে **Admin → Live Chat & AI → Nova AI Brain সেটিংস** থেকে ফ্রি **Google Gemini** বা **Groq API Key** সেট করে দিন।`
-    : `I received your question: **"${userMessage.trim()}"**. Right now no external LLM key (**Gemini / Groq / OpenAI**) is configured in **Admin → Live Chat & AI → Nova AI Brain**, so I can only answer Shikkha Nova academy, Class 4–12 NCTB, Teacher Portal, and math queries. Connect a free Gemini or Groq API key to unlock full unrestricted AI answers!`;
+    ? `আপনার প্রশ্নটি পেয়েছি: **"${userMessage.trim()}"**।\n\nআমি এখন **শিক্ষানোভার কোর্স, শ্রেণি ৪–১২ NCTB বিষয় ও অধ্যায়, PDF শিট, অনলাইন কুইজ, রেজাল্ট, ফি, টিচার OMR পোর্টাল এবং গাণিতিক হিসাব** সম্পর্কে সাথে সাথেই সাহায্য করতে পারি। অনুগ্রহ করে এই বিষয়গুলোর মধ্য থেকে যেকোনো প্রশ্ন লিখুন, অথবা সরাসরি আমাদের টিমের সাথে কথা বলতে **"লাইভ সাপোর্ট"** বাটনে ক্লিক করুন!`
+    : `I received your question: **"${userMessage.trim()}"**.\n\nI can immediately help you with **Shikkha Nova courses, Class 4–12 NCTB subjects, PDF sheets, online quizzes, results, fees, Teacher OMR portal, and math calculations**. Feel free to ask about any of these topics or switch to Live Support!`;
 }
 
 export async function generateAiResponse({
@@ -1543,15 +1592,16 @@ export async function generateAiResponse({
   attachments?: ChatAttachmentInput[];
 }): Promise<AiEngineResponse> {
   const lang = detectLanguage(userMessage);
-  const [config, knowledge] = await Promise.all([
+  const [config, knowledge, openRouterKey] = await Promise.all([
     getAiConfig(),
     getLiveKnowledge(),
+    getOpenRouterApiKeyAsync(),
   ]);
   const hasExternalKeys = Boolean(
     config.geminiApiKey ||
       config.groqApiKey ||
       config.openaiApiKey ||
-      getOpenRouterApiKey()
+      openRouterKey
   );
 
   let rawReply: string | null = null;

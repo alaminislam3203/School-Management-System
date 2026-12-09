@@ -44,6 +44,7 @@ export const ADMIN_TAB_META: Record<AdminTab, RouteMeta> = {
   coachingFees: { title: "Coaching Fees", category: "Accounting" },
   addPdf: { title: "PDF Materials", category: "Content" },
   mcqQuiz: { title: "Online Quiz & MCQ", category: "Exam" },
+  questionBank: { title: "Question Bank (Bulk Upload)", category: "Exam" },
   addResult: { title: "Exam Results", category: "Exam" },
   gallery: { title: "Photo Gallery", category: "Media" },
   notices: { title: "Notice Board", category: "Communication" },

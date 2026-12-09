@@ -1,13 +1,17 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import Link from "next/link";
 import {
   FaCalculator,
   FaPlus,
   FaTrash,
   FaRotateLeft,
   FaPrint,
+  FaArrowRight,
+  FaImage,
 } from "react-icons/fa6";
+import AllToolsPillBar from "@/components/tools/AllToolsPillBar";
 
 type ExamLevel = "SSC" | "HSC" | "DAKHIL";
 type GroupType = "science" | "humanities" | "commerce";
@@ -153,18 +157,35 @@ export default function GpaCalculatorPage() {
   }, [rows]);
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6 pb-12">
-      {/* Header */}
-      <div className="bg-gradient-to-r from-[#051e36] via-[#0A1E3C] to-[#163E7A] text-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-md space-y-2">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-[#facc15]">
-          <FaCalculator className="w-3 h-3" /> বাংলাদেশ শিক্ষা বোর্ড নিয়ম
-        </span>
-        <h1 className="text-xl sm:text-3xl font-black">
-          SSC / HSC / দাখিল GPA ক্যালকুলেটর (4th Subject সহ)
-        </h1>
-        <p className="text-xs sm:text-sm text-sky-100 max-w-2xl">
-          অতিরিক্ত বিষয় (4th Subject)-এর ২.০০ পয়েন্টের অতিরিক্ত বোনাস সমন্বয় করে বোর্ড নিয়ম অনুযায়ী নিখুঁত GPA ও গ্রেড হিসাব করুন।
-        </p>
+    <div className="w-full space-y-6 pb-12">
+      {/* Header matching /tools/pdf-booklet */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-2 text-xs font-bold text-slate-500 mb-1">
+            <Link href="/" className="hover:text-slate-800 transition-colors">
+              হোম
+            </Link>
+            <span>/</span>
+            <span>টুলস</span>
+            <span>/</span>
+            <span className="text-slate-800">GPA Calculator</span>
+          </div>
+          <h1 className="text-xl sm:text-2xl font-black text-slate-800 tracking-tight">
+            SSC / HSC / দাখিল GPA ক্যালকুলেটর (4th Subject সহ)
+          </h1>
+          <p className="text-xs text-slate-500 font-medium">
+            অতিরিক্ত বিষয় (4th Subject)-এর ২.০০ পয়েন্টের অতিরিক্ত বোনাস সমন্বয় করে বোর্ড নিয়মে সঠিক GPA হিসাব করুন।
+          </p>
+        </div>
+
+        <Link
+          href="/tools/photo-resizer"
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition-colors shrink-0 self-start sm:self-auto"
+        >
+          <FaImage className="w-3.5 h-3.5" />
+          <span>ছবি রিসাইজার</span>
+          <FaArrowRight className="w-3 h-3" />
+        </Link>
       </div>
 
       {/* Controls */}
@@ -368,6 +389,27 @@ export default function GpaCalculatorPage() {
           </button>
         </div>
       </div>
+      {/* Guide & Tips Section matching /tools/pdf-booklet */}
+      <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="space-y-2.5">
+          <h3 className="text-sm font-black text-slate-800">
+            🎓 বোর্ড নিয়মে GPA ও 4th Subject কীভাবে হিসাব হয়?
+          </h3>
+          <p className="text-xs text-slate-600 leading-relaxed">
+            ৪র্থ বিষয়ে ২.০০ (C গ্রেড)-এর বেশি পাওয়া পয়েন্ট বোনাস হিসেবে মূল বিষয়গুলোর মোট গ্রেড পয়েন্টের সাথে যোগ করে মূল বিষয়ের সংখ্যা দিয়ে ভাগ করা হয় (সর্বোচ্চ GPA ৫.০০)। তবে কোনো আবশ্যিক বিষয়ে F পেলে মোট GPA ০.০০ হবে।
+          </p>
+        </div>
+        <div className="space-y-2.5">
+          <h3 className="text-sm font-black text-slate-800">
+            📊 গ্রেডিং স্কেল (৮০–১০০ = A+)
+          </h3>
+          <p className="text-xs text-slate-600 leading-relaxed">
+            ৮০–১০০: A+ (৫.০০) • ৭০–৭৯: A (৪.০০) • ৬০–৬৯: A- (৩.৫০) • ৫০–৫৯: B (৩.০০) • ৪০–৪৯: C (২.০০) • ৩৩–৩৯: D (১.০০) • ০–৩২: F (০.০০)।
+          </p>
+        </div>
+      </div>
+
+      <AllToolsPillBar />
     </div>
   );
 }

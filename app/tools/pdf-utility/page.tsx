@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect, Suspense } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   FaFilePdf,
   FaImages,
@@ -11,8 +13,11 @@ import {
   FaTrash,
   FaSpinner,
   FaShieldHalved,
+  FaArrowRight,
+  FaBookOpen,
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
+import AllToolsPillBar from "@/components/tools/AllToolsPillBar";
 import {
   imagesToPdf,
   mergePdfFiles,
@@ -21,6 +26,21 @@ import {
 } from "@/lib/clientPdfTools";
 
 type UtilityTab = "img2pdf" | "merge" | "compress";
+
+function PdfUtilityTabSync({
+  onTab,
+}: {
+  onTab: (tab: UtilityTab) => void;
+}) {
+  const sp = useSearchParams();
+  const t = sp.get("tab");
+  useEffect(() => {
+    if (t === "img2pdf" || t === "merge" || t === "compress") {
+      onTab(t);
+    }
+  }, [t, onTab]);
+  return null;
+}
 
 export default function PdfUtilityPage() {
   const [tab, setTab] = useState<UtilityTab>("img2pdf");
@@ -90,18 +110,39 @@ export default function PdfUtilityPage() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6 pb-12">
-      {/* Banner */}
-      <div className="bg-gradient-to-r from-[#051e36] via-[#0A1E3C] to-[#163E7A] text-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-md space-y-2">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-[#facc15]">
-          <FaFilePdf className="w-3 h-3" /> অল-ইন-ওয়ান PDF ইউটিলিটি
-        </span>
-        <h1 className="text-xl sm:text-3xl font-black">
-          Image to PDF, PDF Merge ও Compress টুল
-        </h1>
-        <p className="text-xs sm:text-sm text-sky-100 max-w-2xl">
-          অ্যাসাইনমেন্ট, নোট বা অফিসিয়াল ডকুমেন্ট জমা দেওয়ার জন্য একাধিক ছবি থেকে PDF, একাধিক PDF একত্রিত করা ও ফাইল সাইজ অপ্টিমাইজ করুন।
-        </p>
+    <div className="w-full space-y-6 pb-12">
+      <Suspense fallback={null}>
+        <PdfUtilityTabSync onTab={setTab} />
+      </Suspense>
+
+      {/* Header matching /tools/pdf-booklet */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-2 text-xs font-bold text-slate-500 mb-1">
+            <Link href="/" className="hover:text-slate-800 transition-colors">
+              হোম
+            </Link>
+            <span>/</span>
+            <span>টুলস</span>
+            <span>/</span>
+            <span className="text-slate-800">PDF Utility Suite</span>
+          </div>
+          <h1 className="text-xl sm:text-2xl font-black text-slate-800 tracking-tight">
+            Image to PDF, PDF Merge ও Compress টুল
+          </h1>
+          <p className="text-xs text-slate-500 font-medium">
+            অ্যাসাইনমেন্ট, নোট বা ডকুমেন্টের ছবি থেকে PDF তৈরি, একাধিক PDF একত্রিত ও MB থেকে KB-তে কমপ্রেস করুন।
+          </p>
+        </div>
+
+        <Link
+          href="/tools/pdf-booklet"
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition-colors shrink-0 self-start sm:self-auto"
+        >
+          <FaBookOpen className="w-3.5 h-3.5" />
+          <span>Booklet PDF</span>
+          <FaArrowRight className="w-3 h-3" />
+        </Link>
       </div>
 
       {/* Tabs */}
@@ -342,6 +383,31 @@ export default function PdfUtilityPage() {
         <FaShieldHalved className="text-emerald-600" />
         <span>আপনার সব ফাইল আপনার ডিভাইস/ব্রাউজারেই প্রসেস হয় — সার্ভারে সেভ হয় না।</span>
       </p>
+
+      {/* Guide & Tips Section matching /tools/pdf-booklet */}
+      <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="space-y-2.5">
+          <h3 className="text-sm font-black text-slate-800">
+            📄 PDF ইউটিলিটি টুল কীভাবে কাজ করে?
+          </h3>
+          <ul className="space-y-1.5 text-xs text-slate-600 list-disc pl-5 leading-relaxed">
+            <li><strong>Image to PDF:</strong> একাধিক ছবি নির্বাচন করে A4 বা ছবির মাপ অনুযায়ী এক ক্লিকে PDF বানান।</li>
+            <li><strong>PDF Merge:</strong> একাধিক PDF ফাইল সিলেক্ট করে একটি একক PDF ফাইলে যুক্ত করুন।</li>
+            <li><strong>PDF Compress:</strong> বাড়তি অবজেক্ট ও মেটাডেটা বাদ দিয়ে ফাইল সাইজ অপ্টিমাইজ করুন।</li>
+          </ul>
+        </div>
+        <div className="space-y-2.5">
+          <h3 className="text-sm font-black text-slate-800">
+            💡 সেরা ফলাফলের জন্য পরামর্শ
+          </h3>
+          <ul className="space-y-1.5 text-xs text-slate-600 list-disc pl-5 leading-relaxed">
+            <li>অ্যাসাইনমেন্ট প্রিন্টের জন্য <strong>A4 পেইজ</strong> মোড নির্বাচন করুন।</li>
+            <li>সব প্রসেসিং আপনার ব্রাউজারেই হয়, তাই কোনো ফাইল ইন্টারনেটে আপলোড হয় না।</li>
+          </ul>
+        </div>
+      </div>
+
+      <AllToolsPillBar />
     </div>
   );
 }

@@ -1,0 +1,399 @@
+"use client";
+
+import React, { useState, useRef, useEffect, useCallback } from "react";
+import Link from "next/link";
+import {
+  FaImage,
+  FaSignature,
+  FaSliders,
+  FaDownload,
+  FaUpload,
+  FaCheck,
+  FaArrowRight,
+  FaShieldHalved,
+} from "react-icons/fa6";
+import toast from "react-hot-toast";
+
+type PresetId = "photo" | "signature" | "custom";
+type FitMode = "cover" | "contain";
+
+interface PresetConfig {
+  id: PresetId;
+  label: string;
+  desc: string;
+  width: number;
+  height: number;
+  maxKb: number;
+}
+
+const PRESETS: PresetConfig[] = [
+  {
+    id: "photo",
+    label: "পাসপোর্ট ছবি (300×300)",
+    desc: "ভর্তি, BCS, ব্যাংক ও সরকারি চাকরির আবেদন",
+    width: 300,
+    height: 300,
+    maxKb: 100,
+  },
+  {
+    id: "signature",
+    label: "স্বাক্ষর (300×80)",
+    desc: "অনলাইন ফর্মের নির্ধারিত সিগনেচার মাপ",
+    width: 300,
+    height: 80,
+    maxKb: 60,
+  },
+  {
+    id: "custom",
+    label: "কাস্টম মাপ",
+    desc: "নিজের পছন্দমতো Width, Height ও KB সেট করুন",
+    width: 400,
+    height: 400,
+    maxKb: 150,
+  },
+];
+
+export default function PhotoResizerPage() {
+  const [preset, setPreset] = useState<PresetId>("photo");
+  const [width, setWidth] = useState(300);
+  const [height, setHeight] = useState(300);
+  const [maxKb, setMaxKb] = useState(100);
+  const [fitMode, setFitMode] = useState<FitMode>("cover");
+
+  const [sourceUrl, setSourceUrl] = useState<string | null>(null);
+  const [sourceName, setSourceName] = useState("resized-image");
+  const [outputUrl, setOutputUrl] = useState<string | null>(null);
+  const [outputKb, setOutputKb] = useState<number>(0);
+  const [processing, setProcessing] = useState(false);
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const selectPreset = (p: PresetConfig) => {
+    setPreset(p.id);
+    if (p.id !== "custom") {
+      setWidth(p.width);
+      setHeight(p.height);
+      setMaxKb(p.maxKb);
+    }
+  };
+
+  const processImage = useCallback(async () => {
+    if (!sourceUrl || width < 10 || height < 10) return;
+    setProcessing(true);
+
+    try {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      await new Promise<void>((resolve, reject) => {
+        img.onload = () => resolve();
+        img.onerror = () => reject(new Error("ছবি লোড করা যায়নি"));
+        img.src = sourceUrl;
+      });
+
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("Canvas context unavailable");
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, width, height);
+
+      const scale =
+        fitMode === "cover"
+          ? Math.max(width / img.width, height / img.height)
+          : Math.min(width / img.width, height / img.height);
+      const drawW = img.width * scale;
+      const drawH = img.height * scale;
+      const dx = (width - drawW) / 2;
+      const dy = (height - drawH) / 2;
+
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(img, dx, dy, drawW, drawH);
+
+      const toBlobWithQuality = (q: number) =>
+        new Promise<Blob>((resolve, reject) => {
+          canvas.toBlob(
+            (b) => (b ? resolve(b) : reject(new Error("Blob failed"))),
+            "image/jpeg",
+            q
+          );
+        });
+
+      const targetBytes = Math.max(5, maxKb) * 1024;
+      let low = 0.15;
+      let high = 0.96;
+      let bestBlob = await toBlobWithQuality(0.92);
+
+      if (bestBlob.size > targetBytes) {
+        for (let i = 0; i < 8; i++) {
+          const mid = (low + high) / 2;
+          const candidate = await toBlobWithQuality(mid);
+          if (candidate.size <= targetBytes) {
+            bestBlob = candidate;
+            low = mid;
+          } else {
+            high = mid;
+          }
+        }
+        if (bestBlob.size > targetBytes) {
+          bestBlob = await toBlobWithQuality(low);
+        }
+      }
+
+      const nextUrl = URL.createObjectURL(bestBlob);
+      setOutputUrl((prev) => {
+        if (prev) URL.revokeObjectURL(prev);
+        return nextUrl;
+      });
+      setOutputKb(Math.round((bestBlob.size / 1024) * 10) / 10);
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : "রিসাইজ ব্যর্থ হয়েছে");
+    } finally {
+      setProcessing(false);
+    }
+  }, [sourceUrl, width, height, maxKb, fitMode]);
+
+  useEffect(() => {
+    void processImage();
+  }, [processImage]);
+
+  const handleFile = (file?: File | null) => {
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      toast.error("অনুগ্রহ করে JPG, PNG বা WebP ছবি নির্বাচন করুন।");
+      return;
+    }
+    setSourceName(file.name.replace(/\.[^.]+$/, "") || "resized");
+    const url = URL.createObjectURL(file);
+    setSourceUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return url;
+    });
+  };
+
+  const handleDownload = () => {
+    if (!outputUrl) return;
+    const a = document.createElement("a");
+    a.href = outputUrl;
+    a.download = `${sourceName}_${width}x${height}.jpg`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    toast.success("ছবি সফলভাবে ডাউনলোড হয়েছে!");
+  };
+
+  return (
+    <div className="max-w-5xl mx-auto space-y-6 pb-12">
+      {/* Header */}
+      <div className="bg-gradient-to-r from-[#051e36] via-[#0A1E3C] to-[#163E7A] text-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-md space-y-2">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-[#facc15]">
+          <FaImage className="w-3 h-3" /> ফ্রি ভর্তি ও চাকরির আবেদন টুল
+        </span>
+        <h1 className="text-xl sm:text-3xl font-black">
+          ভর্তি ও পরীক্ষার ফর্মের ছবি ও স্বাক্ষর রিসাইজার
+        </h1>
+        <p className="text-xs sm:text-sm text-sky-100 max-w-2xl">
+          ৩০০×৩০০ পিক্সেল ছবি এবং ৩০০×৮০ পিক্সেল স্বাক্ষর নির্ধারিত KB সাইজে তৈরি করুন। সম্পূর্ণ প্রক্রিয়া আপনার ব্রাউজারেই সম্পন্ন হয়।
+        </p>
+      </div>
+
+      {/* Presets */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        {PRESETS.map((p) => {
+          const active = preset === p.id;
+          return (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => selectPreset(p)}
+              className={`text-left p-4 rounded-2xl border transition cursor-pointer ${
+                active
+                  ? "bg-[#0A1E3C] border-[#0d6efd] text-white shadow-md"
+                  : "bg-white border-slate-200 text-slate-800 hover:border-[#0d6efd]"
+              }`}
+            >
+              <div className="flex items-center gap-2 font-black text-sm">
+                {p.id === "photo" ? (
+                  <FaImage className={active ? "text-[#facc15]" : "text-[#0d6efd]"} />
+                ) : p.id === "signature" ? (
+                  <FaSignature className={active ? "text-[#facc15]" : "text-[#0d6efd]"} />
+                ) : (
+                  <FaSliders className={active ? "text-[#facc15]" : "text-[#0d6efd]"} />
+                )}
+                <span>{p.label}</span>
+              </div>
+              <p className={`text-xs mt-1 ${active ? "text-sky-200" : "text-slate-500"}`}>
+                {p.desc}
+              </p>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Controls & Upload */}
+        <div className="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+          <div
+            onClick={() => fileInputRef.current?.click()}
+            className="border-2 border-dashed border-slate-300 hover:border-[#0d6efd] rounded-2xl p-6 text-center cursor-pointer bg-slate-50/70 hover:bg-blue-50/40 transition space-y-2"
+          >
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={(e) => handleFile(e.target.files?.[0])}
+            />
+            <div className="w-12 h-12 rounded-2xl bg-blue-100 text-[#0d6efd] flex items-center justify-center mx-auto">
+              <FaUpload className="w-5 h-5" />
+            </div>
+            <p className="text-sm font-black text-slate-800">
+              ছবি বা স্বাক্ষর আপলোড করতে ক্লিক করুন
+            </p>
+            <p className="text-xs text-slate-500">JPG, PNG বা WebP ফাইল</p>
+          </div>
+
+          <div className="grid grid-cols-3 gap-3">
+            <div>
+              <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                প্রস্থ (Width px)
+              </label>
+              <input
+                type="number"
+                min={20}
+                max={2000}
+                value={width}
+                onChange={(e) => {
+                  setPreset("custom");
+                  setWidth(Number(e.target.value) || 300);
+                }}
+                className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                উচ্চতা (Height px)
+              </label>
+              <input
+                type="number"
+                min={20}
+                max={2000}
+                value={height}
+                onChange={(e) => {
+                  setPreset("custom");
+                  setHeight(Number(e.target.value) || 300);
+                }}
+                className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                সর্বোচ্চ সাইজ (KB)
+              </label>
+              <input
+                type="number"
+                min={5}
+                max={2000}
+                value={maxKb}
+                onChange={(e) => setMaxKb(Number(e.target.value) || 100)}
+                className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold"
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-bold text-slate-600">ফিট মোড:</span>
+            <button
+              type="button"
+              onClick={() => setFitMode("cover")}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
+                fitMode === "cover"
+                  ? "bg-[#0d6efd] text-white"
+                  : "bg-slate-100 text-slate-700"
+              }`}
+            >
+              ক্রপ করে পূর্ণ করুন (Cover)
+            </button>
+            <button
+              type="button"
+              onClick={() => setFitMode("contain")}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
+                fitMode === "contain"
+                  ? "bg-[#0d6efd] text-white"
+                  : "bg-slate-100 text-slate-700"
+              }`}
+            >
+              সম্পূর্ণ রাখুন (Contain)
+            </button>
+          </div>
+        </div>
+
+        {/* Live Output Preview */}
+        <div className="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-black text-slate-900">
+              আউটপুট প্রিভিউ ({width}×{height} px)
+            </h2>
+            {outputUrl && (
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black">
+                <FaCheck className="w-3 h-3" /> {outputKb} KB
+              </span>
+            )}
+          </div>
+
+          <div className="min-h-[220px] rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center p-4 overflow-hidden">
+            {outputUrl ? (
+              <img
+                src={outputUrl}
+                alt="Resized preview"
+                className="max-h-[240px] rounded-lg shadow-sm border border-slate-300 bg-white"
+              />
+            ) : (
+              <p className="text-xs text-slate-400 font-semibold">
+                {processing ? "প্রসেস হচ্ছে..." : "ছবি আপলোড করলে এখানে প্রিভিউ দেখাবে"}
+              </p>
+            )}
+          </div>
+
+          <button
+            type="button"
+            disabled={!outputUrl || processing}
+            onClick={handleDownload}
+            className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-sm font-black shadow-sm transition cursor-pointer disabled:opacity-50"
+          >
+            <FaDownload className="w-4 h-4" />
+            <span>রিসাইজ করা JPG ডাউনলোড করুন</span>
+          </button>
+
+          <p className="flex items-center justify-center gap-1.5 text-[11px] text-slate-500">
+            <FaShieldHalved className="text-emerald-600" />
+            <span>আপনার কোনো ছবি সার্ভারে আপলোড হয় না — ১০০% প্রাইভেট।</span>
+          </p>
+        </div>
+      </div>
+
+      {/* Related Tools */}
+      <div className="bg-slate-100 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <span className="text-xs font-bold text-slate-700">
+          অন্যান্য প্রয়োজনীয় টুলস:
+        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/tools/pdf-utility"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-[#0d6efd] hover:bg-blue-50"
+          >
+            Image to PDF & Compress <FaArrowRight className="w-2.5 h-2.5" />
+          </Link>
+          <Link
+            href="/tools/gpa-calculator"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-[#0d6efd] hover:bg-blue-50"
+          >
+            SSC/HSC GPA ক্যালকুলেটর <FaArrowRight className="w-2.5 h-2.5" />
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}

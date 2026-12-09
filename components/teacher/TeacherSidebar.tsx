@@ -79,6 +79,9 @@ export default function TeacherSidebar({
   const [settingsOpen, setSettingsOpen] = useState(
     pathname.startsWith("/teacher/account")
   );
+  const [toolsOpen, setToolsOpen] = useState(
+    pathname.startsWith("/teacher/pdf-tools")
+  );
   const [activeAccountTab, setActiveAccountTab] = useState("profile");
   const [showBottomBar, setShowBottomBar] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(false);
@@ -105,6 +108,9 @@ export default function TeacherSidebar({
   useEffect(() => {
     if (pathname.startsWith("/teacher/account")) {
       setSettingsOpen(true);
+    }
+    if (pathname.startsWith("/teacher/pdf-tools")) {
+      setToolsOpen(true);
     }
     try {
       const sp = new URLSearchParams(window.location.search);
@@ -245,21 +251,6 @@ export default function TeacherSidebar({
           name: "OMR মূল্যায়ন",
           href: "/teacher/omr/evaluate",
           icon: FaSquareCheck,
-        },
-      ],
-    },
-    {
-      groupTitle: "PDF টুলস",
-      items: [
-        {
-          name: "PDF Protect",
-          href: "/teacher/pdf-tools/protect",
-          icon: FaFileShield,
-        },
-        {
-          name: "PDF to Booklet",
-          href: "/teacher/pdf-tools/booklet",
-          icon: FaBookOpen,
         },
       ],
     },
@@ -1028,6 +1019,128 @@ export default function TeacherSidebar({
               </div>
             </div>
           ))}
+
+          {/* Collapsible টুলস (PDF Tools) Dropdown */}
+          {(() => {
+            const toolItems = [
+              {
+                name: "PDF Protect",
+                href: "/teacher/pdf-tools/protect",
+                icon: FaFileShield,
+              },
+              {
+                name: "PDF to Booklet",
+                href: "/teacher/pdf-tools/booklet",
+                icon: FaBookOpen,
+              },
+            ].filter((t) => {
+              if (!normalizedQuery) return true;
+              if (t.name.normalize("NFC").toLowerCase().includes(normalizedQuery))
+                return true;
+              const navMeta = TEACHER_NAV_TARGETS.find((m) => m.href === t.href);
+              return Boolean(
+                navMeta &&
+                  (navMeta.title.normalize("NFC").toLowerCase().includes(normalizedQuery) ||
+                    navMeta.aliases.some((a) =>
+                      a.normalize("NFC").toLowerCase().includes(normalizedQuery)
+                    ))
+              );
+            });
+            if (toolItems.length === 0) return null;
+            const isToolsActive = pathname.startsWith("/teacher/pdf-tools");
+            const isExpanded = (toolsOpen || Boolean(normalizedQuery)) && !effectiveCollapsed;
+
+            return (
+              <div className="space-y-1.5 pt-1">
+                {!effectiveCollapsed && (
+                  <h3 className="px-2 text-[13px] font-bold text-white tracking-wide">
+                    টুলস
+                  </h3>
+                )}
+                <button
+                  type="button"
+                  title="টুলস"
+                  onClick={() => {
+                    if (effectiveCollapsed) {
+                      setIsCollapsed(false);
+                      try {
+                        localStorage.setItem("sn_teacher_sidebar_collapsed", "0");
+                      } catch {}
+                      setToolsOpen(true);
+                    } else {
+                      setToolsOpen((v) => !v);
+                    }
+                  }}
+                  aria-expanded={isExpanded}
+                  className={`w-full flex items-center ${
+                    effectiveCollapsed ? "justify-center px-1.5" : "justify-between px-2.5"
+                  } py-2 rounded-lg text-[13px] font-bold transition-all cursor-pointer ${
+                    isToolsActive
+                      ? "bg-[#cbd5e1] text-[#0f172a] shadow-xs"
+                      : "text-slate-200 hover:bg-[#072545] hover:text-white"
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <div
+                      className={`w-7 h-7 rounded-md border flex items-center justify-center shrink-0 ${
+                        isToolsActive
+                          ? "border-slate-700/60 bg-[#1e293b] text-white"
+                          : "border-[#154673] bg-[#04172e] text-slate-300"
+                      }`}
+                    >
+                      <FaFileShield className="w-3.5 h-3.5" />
+                    </div>
+                    {!effectiveCollapsed && (
+                      <span className="line-clamp-1">টুলস</span>
+                    )}
+                  </div>
+                  {!effectiveCollapsed && (
+                    <FiChevronDown
+                      size={14}
+                      className={`transition-transform duration-300 ease-out ${
+                        isExpanded ? "rotate-180" : ""
+                      }`}
+                    />
+                  )}
+                </button>
+
+                <div
+                  className={`grid transition-all duration-300 ease-in-out ${
+                    isExpanded
+                      ? "grid-rows-[1fr] opacity-100 mt-1"
+                      : "grid-rows-[0fr] opacity-0 pointer-events-none"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="ml-3 pl-3 border-l border-[#154673] space-y-1">
+                      {toolItems.map((sub) => {
+                        const SubIcon = sub.icon;
+                        const isSubActive = pathname.startsWith(sub.href);
+                        return (
+                          <Link
+                            key={sub.href}
+                            href={sub.href}
+                            onClick={() => {
+                              setMenuQuery("");
+                              setMobileOpen(false);
+                            }}
+                            className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[12px] font-bold transition-all ${
+                              isSubActive
+                                ? "bg-[#facc15] text-slate-950 shadow-2xs"
+                                : "text-slate-300 hover:bg-[#072545] hover:text-white"
+                            }`}
+                          >
+                            <SubIcon className="w-3 h-3 shrink-0" />
+                            <span className="truncate">{sub.name}</span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
 
           {/* Collapsible Account & Settings Dropdown */}
           <div className="space-y-1.5 pt-1">

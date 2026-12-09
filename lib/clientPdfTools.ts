@@ -295,3 +295,127 @@ export function downloadPdfBlob(blob: Blob, fileName: string): void {
   document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
+
+/**
+ * Convert multiple browser image files (JPG/PNG/WebP) into a single PDF.
+ */
+export async function imagesToPdf(
+  files: File[],
+  pageMode: "A4" | "FIT" = "A4"
+): Promise<Blob> {
+  const PDFLib = await loadPdfLib();
+  const pdfDoc = await PDFLib.PDFDocument.create();
+
+  for (const file of files) {
+    // Normalize any image (including WebP) via canvas to JPEG for universal pdf-lib support
+    const url = URL.createObjectURL(file);
+    try {
+      const img = new Image();
+      await new Promise<void>((resolve, reject) => {
+        img.onload = () => resolve();
+        img.onerror = () => reject(new Error(`ছবি পড়া যায়নি: ${file.name}`));
+        img.src = url;
+      });
+
+      const canvas = document.createElement("canvas");
+      canvas.width = img.width;
+      canvas.height = img.height;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) continue;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0);
+
+      const jpegBlob = await new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob(
+          (b) => (b ? resolve(b) : reject(new Error("Image encode failed"))),
+          "image/jpeg",
+          0.9
+        );
+      });
+      const bytes = await jpegBlob.arrayBuffer();
+      const embedded = await pdfDoc.embedJpg(bytes);
+
+      if (pageMode === "FIT") {
+        const page = pdfDoc.addPage([embedded.width, embedded.height]);
+        page.drawImage(embedded, {
+          x: 0,
+          y: 0,
+          width: embedded.width,
+          height: embedded.height,
+        });
+      } else {
+        const A4_W = 595.28;
+        const A4_H = 841.89;
+        const margin = 24;
+        const page = pdfDoc.addPage([A4_W, A4_H]);
+        const maxW = A4_W - margin * 2;
+        const maxH = A4_H - margin * 2;
+        const scale = Math.min(maxW / embedded.width, maxH / embedded.height);
+        const w = embedded.width * scale;
+        const h = embedded.height * scale;
+        page.drawImage(embedded, {
+          x: (A4_W - w) / 2,
+          y: (A4_H - h) / 2,
+          width: w,
+          height: h,
+        });
+      }
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  const saved = await pdfDoc.save({ useObjectStreams: true });
+  return new Blob([saved], { type: "application/pdf" });
+}
+
+/**
+ * Merge multiple PDF files into one combined PDF.
+ */
+export async function mergePdfFiles(files: File[]): Promise<Blob> {
+  const PDFLib = await loadPdfLib();
+  const merged = await PDFLib.PDFDocument.create();
+
+  for (const file of files) {
+    const bytes = await file.arrayBuffer();
+    const src = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
+    const indices = src.getPageIndices();
+    const copied = await merged.copyPages(src, indices);
+    for (const p of copied) {
+      merged.addPage(p);
+    }
+  }
+
+  const saved = await merged.save({ useObjectStreams: true });
+  return new Blob([saved], { type: "application/pdf" });
+}
+
+/**
+ * Compress a PDF by rebuilding cleanly with object streams & stripping metadata bloat.
+ */
+export async function compressPdfFile(file: File): Promise<{
+  blob: Blob;
+  originalBytes: number;
+  compressedBytes: number;
+}> {
+  const PDFLib = await loadPdfLib();
+  const bytes = await file.arrayBuffer();
+  const src = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
+  const out = await PDFLib.PDFDocument.create();
+  const copied = await out.copyPages(src, src.getPageIndices());
+  for (const p of copied) {
+    out.addPage(p);
+  }
+  const saved = await out.save({
+    useObjectStreams: true,
+    addDefaultPage: false,
+    objectsPerTick: 50,
+  });
+  const blob = new Blob([saved], { type: "application/pdf" });
+  return {
+    blob,
+    originalBytes: bytes.byteLength,
+    compressedBytes: blob.size,
+  };
+}

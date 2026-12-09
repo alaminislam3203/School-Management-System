@@ -50,6 +50,7 @@ import {
   FaLayerGroup,
   FaIdCard,
   FaCertificate,
+  FaClock,
   FaFillDrip,
   FaAward,
   FaGear,

@@ -367,6 +367,163 @@ const navLinks: NavLinkItem[] = [
   },
 ];
 
+const NAVBAR_TOOL_CARDS = [
+  {
+    href: "/tools/photo-resizer",
+    title: "ছবি ও স্বাক্ষর রিসাইজার",
+    desc: "300×300 ছবি ও 300×80 স্বাক্ষর + KB কমপ্রেস",
+    icon: FaImage,
+    iconBg: "from-[#0d6efd] to-[#1E3A8A]",
+  },
+  {
+    href: "/tools/pdf-utility",
+    title: "Image to PDF, Merge ও Compress",
+    desc: "ছবি থেকে PDF, একাধিক PDF মার্জ ও MB→KB",
+    icon: FaFilePdf,
+    iconBg: "from-[#C8102E] to-[#991B1B]",
+  },
+  {
+    href: "/tools/gpa-calculator",
+    title: "SSC / HSC / দাখিল GPA ক্যালকুলেটর",
+    desc: "4th Subject বোনাসসহ বোর্ড নিয়মে GPA হিসাব",
+    icon: FaCalculator,
+    iconBg: "from-emerald-600 to-teal-800",
+  },
+  {
+    href: "/tools/pdf-protect",
+    title: "PDF সুরক্ষিত করুন",
+    desc: "PDF-এ ওপেন পাসওয়ার্ড ও ওয়াটারমার্ক যুক্ত করুন",
+    icon: FaFileShield,
+    iconBg: "from-indigo-600 to-slate-900",
+  },
+  {
+    href: "/tools/pdf-booklet",
+    title: "PDF বুকলেট মেকার",
+    desc: "A4 কাগজে A5 প্রিন্ট-রেডি বুকলেট তৈরি",
+    icon: FaBookOpen,
+    iconBg: "from-amber-600 to-orange-800",
+  },
+  {
+    href: "/tools/pdf-split",
+    title: "Split PDF",
+    desc: "বড় PDF থেকে নির্দিষ্ট পৃষ্ঠা আলাদা করুন",
+    icon: FaScissors,
+    iconBg: "from-orange-500 to-rose-700",
+  },
+  {
+    href: "/tools/pdf-to-image",
+    title: "PDF to JPG",
+    desc: "PDF-এর পৃষ্ঠা ছবি হিসেবে সেভ করুন",
+    icon: FaImage,
+    iconBg: "from-pink-600 to-rose-800",
+  },
+  {
+    href: "/tools/age-calculator",
+    title: "বয়স ক্যালকুলেটর",
+    desc: "ভর্তি ও চাকরির পরীক্ষার সঠিক বয়স হিসাব",
+    icon: FaCalendarDays,
+    iconBg: "from-teal-600 to-emerald-800",
+  },
+  {
+    href: "/tools/word-counter",
+    title: "Word Counter",
+    desc: "বাংলা ও ইংরেজি শব্দ, অক্ষর ও বাক্য গণনা",
+    icon: FaFont,
+    iconBg: "from-cyan-600 to-blue-800",
+  },
+  {
+    href: "/tools/document-scanner",
+    title: "ডকুমেন্ট স্ক্যানার",
+    desc: "ফোনে তোলা ছবি পরিষ্কার স্ক্যান কপিতে রূপান্তর",
+    icon: FaWandMagicSparkles,
+    iconBg: "from-violet-600 to-purple-900",
+  },
+  {
+    href: "/tools/seat-plan",
+    title: "সিট প্ল্যান মেকার",
+    desc: "১ ক্লিকে প্রিন্ট-রেডি পরীক্ষার সিট প্ল্যান",
+    icon: FaChair,
+    iconBg: "from-lime-600 to-emerald-800",
+  },
+  {
+    href: "/tools/rank-sorter",
+    title: "মেধাক্রম / Rank Sorter",
+    desc: "নম্বর থেকে ১ম, ২য়, ৩য় মেধাতালিকা ও গ্রেড",
+    icon: FaListOl,
+    iconBg: "from-fuchsia-600 to-purple-800",
+  },
+  {
+    href: "/tools/qr-generator",
+    title: "QR Code জেনারেটর",
+    desc: "লিংক বা নোটের জন্য PNG QR কোড তৈরি",
+    icon: FaQrcode,
+    iconBg: "from-slate-700 to-slate-950",
+  },
+  {
+    href: "/tools/bmi-calculator",
+    title: "BMI ক্যালকুলেটর",
+    desc: "উচ্চতা ও ওজন দিয়ে আদর্শ ওজন ও BMI হিসাব",
+    icon: FaHeartPulse,
+    iconBg: "from-rose-600 to-red-800",
+  },
+  {
+    href: "/tools/cover-page-maker",
+    title: "কভার পেজ মেকার",
+    desc: "অ্যাসাইনমেন্ট ও ল্যাব রিপোর্ট প্রিন্ট কভার",
+    icon: FaFileLines,
+    iconBg: "from-blue-600 to-indigo-800",
+  },
+  {
+    href: "/tools/bijoy-unicode",
+    title: "বিজয় ↔ ইউনিকোড",
+    desc: "SutonnyMJ থেকে ইউনিকোড ও ইউনিকোড থেকে বিজয়",
+    icon: FaArrowsLeftRight,
+    iconBg: "from-emerald-600 to-green-800",
+  },
+  {
+    href: "/tools/unit-converter",
+    title: "ইউনিট কনভার্টার ও সলভার",
+    desc: "বিজ্ঞান একক ও দ্বিঘাত সমীকরণ সমাধান",
+    icon: FaFlask,
+    iconBg: "from-indigo-600 to-blue-900",
+  },
+  {
+    href: "/tools/flashcards",
+    title: "Study Flashcards",
+    desc: "সূত্র ও ভোকাবুলারি মুখস্থ করার ফ্লিপ কার্ড",
+    icon: FaLayerGroup,
+    iconBg: "from-amber-600 to-yellow-800",
+  },
+  {
+    href: "/tools/admit-card",
+    title: "প্রবেশপত্র জেনারেটর",
+    desc: "রোল রেঞ্জ দিয়ে একসাথে প্রিন্ট-রেডি প্রবেশপত্র",
+    icon: FaIdCard,
+    iconBg: "from-sky-600 to-blue-800",
+  },
+  {
+    href: "/tools/certificate-maker",
+    title: "প্রত্যয়নপত্র মেকার",
+    desc: "স্কুল ও কোচিংয়ের প্রত্যয়নপত্র তৈরি",
+    icon: FaCertificate,
+    iconBg: "from-yellow-600 to-amber-800",
+  },
+  {
+    href: "/tools/exam-timer",
+    title: "এক্সাম হল টাইমার",
+    desc: "ফুলস্ক্রিন পরীক্ষার সময় গণনাকারী ঘড়ি",
+    icon: FaClock,
+    iconBg: "from-teal-600 to-cyan-800",
+  },
+  {
+    href: "/tools/photo-bg",
+    title: "ছবির ব্যাকগ্রাউন্ড চেঞ্জার",
+    desc: "সাদা বা নীল ব্যাকগ্রাউন্ড পাসপোর্ট ছবি",
+    icon: FaFillDrip,
+    iconBg: "from-cyan-600 to-sky-800",
+  },
+];
+
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
@@ -1232,162 +1389,6 @@ export default function Navbar() {
                     pathname === link.href || Boolean(isChildActive);
 
                   if (link.children && link.href === "/tools") {
-                    const toolCards = [
-                      {
-                        href: "/tools/photo-resizer",
-                        title: "ছবি ও স্বাক্ষর রিসাইজার",
-                        desc: "300×300 ছবি ও 300×80 স্বাক্ষর + KB কমপ্রেস",
-                        icon: FaImage,
-                        iconBg: "from-[#0d6efd] to-[#1E3A8A]",
-                      },
-                      {
-                        href: "/tools/pdf-utility",
-                        title: "Image to PDF, Merge ও Compress",
-                        desc: "ছবি থেকে PDF, একাধিক PDF মার্জ ও MB→KB",
-                        icon: FaFilePdf,
-                        iconBg: "from-[#C8102E] to-[#991B1B]",
-                      },
-                      {
-                        href: "/tools/gpa-calculator",
-                        title: "SSC / HSC / দাখিল GPA ক্যালকুলেটর",
-                        desc: "4th Subject বোনাসসহ বোর্ড নিয়মে GPA হিসাব",
-                        icon: FaCalculator,
-                        iconBg: "from-emerald-600 to-teal-800",
-                      },
-                      {
-                        href: "/tools/pdf-protect",
-                        title: "PDF সুরক্ষিত করুন",
-                        desc: "PDF-এ ওপেন পাসওয়ার্ড ও ওয়াটারমার্ক যুক্ত করুন",
-                        icon: FaFileShield,
-                        iconBg: "from-indigo-600 to-slate-900",
-                      },
-                      {
-                        href: "/tools/pdf-booklet",
-                        title: "PDF বুকলেট মেকার",
-                        desc: "A4 কাগজে A5 প্রিন্ট-রেডি বুকলেট তৈরি",
-                        icon: FaBookOpen,
-                        iconBg: "from-amber-600 to-orange-800",
-                      },
-                      {
-                        href: "/tools/pdf-split",
-                        title: "Split PDF",
-                        desc: "বড় PDF থেকে নির্দিষ্ট পৃষ্ঠা আলাদা করুন",
-                        icon: FaScissors,
-                        iconBg: "from-orange-500 to-rose-700",
-                      },
-                      {
-                        href: "/tools/pdf-to-image",
-                        title: "PDF to JPG",
-                        desc: "PDF-এর পৃষ্ঠা ছবি হিসেবে সেভ করুন",
-                        icon: FaImage,
-                        iconBg: "from-pink-600 to-rose-800",
-                      },
-                      {
-                        href: "/tools/age-calculator",
-                        title: "বয়স ক্যালকুলেটর",
-                        desc: "ভর্তি ও চাকরির পরীক্ষার সঠিক বয়স হিসাব",
-                        icon: FaCalendarDays,
-                        iconBg: "from-teal-600 to-emerald-800",
-                      },
-                      {
-                        href: "/tools/word-counter",
-                        title: "Word Counter",
-                        desc: "বাংলা ও ইংরেজি শব্দ, অক্ষর ও বাক্য গণনা",
-                        icon: FaFont,
-                        iconBg: "from-cyan-600 to-blue-800",
-                      },
-                      {
-                        href: "/tools/document-scanner",
-                        title: "ডকুমেন্ট স্ক্যানার",
-                        desc: "ফোনে তোলা ছবি পরিষ্কার স্ক্যান কপিতে রূপান্তর",
-                        icon: FaWandMagicSparkles,
-                        iconBg: "from-violet-600 to-purple-900",
-                      },
-                      {
-                        href: "/tools/seat-plan",
-                        title: "সিট প্ল্যান মেকার",
-                        desc: "১ ক্লিকে প্রিন্ট-রেডি পরীক্ষার সিট প্ল্যান",
-                        icon: FaChair,
-                        iconBg: "from-lime-600 to-emerald-800",
-                      },
-                      {
-                        href: "/tools/rank-sorter",
-                        title: "মেধাক্রম / Rank Sorter",
-                        desc: "নম্বর থেকে ১ম, ২য়, ৩য় মেধাতালিকা ও গ্রেড",
-                        icon: FaListOl,
-                        iconBg: "from-fuchsia-600 to-purple-800",
-                      },
-                      {
-                        href: "/tools/qr-generator",
-                        title: "QR Code জেনারেটর",
-                        desc: "লিংক বা নোটের জন্য PNG QR কোড তৈরি",
-                        icon: FaQrcode,
-                        iconBg: "from-slate-700 to-slate-950",
-                      },
-                      {
-                        href: "/tools/bmi-calculator",
-                        title: "BMI ক্যালকুলেটর",
-                        desc: "উচ্চতা ও ওজন দিয়ে আদর্শ ওজন ও BMI হিসাব",
-                        icon: FaHeartPulse,
-                        iconBg: "from-rose-600 to-red-800",
-                      },
-                      {
-                        href: "/tools/cover-page-maker",
-                        title: "কভার পেজ মেকার",
-                        desc: "অ্যাসাইনমেন্ট ও ল্যাব রিপোর্ট প্রিন্ট কভার",
-                        icon: FaFileLines,
-                        iconBg: "from-blue-600 to-indigo-800",
-                      },
-                      {
-                        href: "/tools/bijoy-unicode",
-                        title: "বিজয় ↔ ইউনিকোড",
-                        desc: "SutonnyMJ থেকে ইউনিকোড ও ইউনিকোড থেকে বিজয়",
-                        icon: FaArrowsLeftRight,
-                        iconBg: "from-emerald-600 to-green-800",
-                      },
-                      {
-                        href: "/tools/unit-converter",
-                        title: "ইউনিট কনভার্টার ও সলভার",
-                        desc: "বিজ্ঞান একক ও দ্বিঘাত সমীকরণ সমাধান",
-                        icon: FaFlask,
-                        iconBg: "from-indigo-600 to-blue-900",
-                      },
-                      {
-                        href: "/tools/flashcards",
-                        title: "Study Flashcards",
-                        desc: "সূত্র ও ভোকাবুলারি মুখস্থ করার ফ্লিপ কার্ড",
-                        icon: FaLayerGroup,
-                        iconBg: "from-amber-600 to-yellow-800",
-                      },
-                      {
-                        href: "/tools/admit-card",
-                        title: "প্রবেশপত্র জেনারেটর",
-                        desc: "রোল রেঞ্জ দিয়ে একসাথে প্রিন্ট-রেডি প্রবেশপত্র",
-                        icon: FaIdCard,
-                        iconBg: "from-sky-600 to-blue-800",
-                      },
-                      {
-                        href: "/tools/certificate-maker",
-                        title: "প্রত্যয়নপত্র মেকার",
-                        desc: "স্কুল ও কোচিংয়ের প্রত্যয়নপত্র তৈরি",
-                        icon: FaCertificate,
-                        iconBg: "from-yellow-600 to-amber-800",
-                      },
-                      {
-                        href: "/tools/exam-timer",
-                        title: "এক্সাম হল টাইমার",
-                        desc: "ফুলস্ক্রিন পরীক্ষার সময় গণনাকারী ঘড়ি",
-                        icon: FaClock,
-                        iconBg: "from-teal-600 to-cyan-800",
-                      },
-                      {
-                        href: "/tools/photo-bg",
-                        title: "ছবির ব্যাকগ্রাউন্ড চেঞ্জার",
-                        desc: "সাদা বা নীল ব্যাকগ্রাউন্ড পাসপোর্ট ছবি",
-                        icon: FaFillDrip,
-                        iconBg: "from-cyan-600 to-sky-800",
-                      },
-                    ];
                     return (
                       <div
                         key={link.href}
@@ -1414,7 +1415,7 @@ export default function Navbar() {
                         </button>
 
                         <div
-                          className={`absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[660px] max-w-[92vw] z-[100] transition-all duration-200 ease-out origin-top ${
+                          className={`absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[900px] max-w-[94vw] z-[100] transition-all duration-200 ease-out origin-top ${
                             toolsMenuOpen
                               ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
                               : "opacity-0 scale-95 -translate-y-2 pointer-events-none"
@@ -1430,8 +1431,8 @@ export default function Navbar() {
                               </span>
                             </div>
 
-                            <div className="grid grid-cols-2 gap-1.5 max-h-[65vh] overflow-y-auto pr-0.5">
-                              {toolCards.map((tc) => {
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 max-h-[68vh] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+                              {NAVBAR_TOOL_CARDS.map((tc) => {
                                 const TIcon = tc.icon;
                                 const isCur = pathname === tc.href;
                                 return (
@@ -1451,11 +1452,11 @@ export default function Navbar() {
                                       <TIcon className="w-4 h-4" />
                                     </div>
                                     <div className="flex-1 min-w-0">
-                                      <div className="flex items-center justify-between">
-                                        <h4 className="text-xs font-black text-slate-900 group-hover:text-[#0d6efd] transition-colors">
+                                      <div className="flex items-center justify-between gap-1">
+                                        <h4 className="text-xs font-black text-slate-900 group-hover:text-[#0d6efd] transition-colors truncate">
                                           {tc.title}
                                         </h4>
-                                        <FaChevronRight className="w-2.5 h-2.5 text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity" />
+                                        <FaChevronRight className="w-2.5 h-2.5 text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
                                       </div>
                                       <p className="text-[11px] text-slate-600 font-medium truncate mt-0.5">
                                         {tc.desc}
@@ -1976,21 +1977,42 @@ export default function Navbar() {
                               : "grid-rows-[0fr] opacity-0"
                           }`}
                         >
-                          <div className="overflow-hidden px-1 space-y-1">
-                            {link.children.map((sub) => (
-                              <Link
-                                key={sub.href}
-                                href={sub.href}
-                                onClick={() => setMobileOpen(false)}
-                                className={`block px-3.5 py-2 rounded-xl border text-xs font-bold transition ${
-                                  pathname === sub.href
-                                    ? "bg-blue-50 border-[#0d6efd] text-[#0d6efd]"
-                                    : "bg-slate-50 border-slate-200 text-slate-700"
-                                }`}
-                              >
-                                {sub.label}
-                              </Link>
-                            ))}
+                          <div className="overflow-hidden px-1">
+                            <div className="grid grid-cols-2 gap-2 max-h-[46vh] overflow-y-auto py-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+                              {NAVBAR_TOOL_CARDS.map((tc) => {
+                                const TIcon = tc.icon;
+                                const isCur = pathname === tc.href;
+                                return (
+                                  <Link
+                                    key={tc.href}
+                                    href={tc.href}
+                                    onClick={() => {
+                                      setMobileToolsOpen(false);
+                                      setMobileOpen(false);
+                                    }}
+                                    className={`group p-2 rounded-xl border transition-all duration-200 flex items-start gap-2 ${
+                                      isCur
+                                        ? "bg-blue-50 border-[#0d6efd] ring-1 ring-[#0d6efd]/30"
+                                        : "bg-slate-50 hover:bg-blue-50/60 border-slate-200/90 hover:border-blue-300"
+                                    }`}
+                                  >
+                                    <div
+                                      className={`w-8 h-8 rounded-lg bg-gradient-to-br ${tc.iconBg} text-white flex items-center justify-center shadow-xs shrink-0 mt-0.5`}
+                                    >
+                                      <TIcon className="w-3.5 h-3.5" />
+                                    </div>
+                                    <div className="flex-1 min-w-0">
+                                      <h4 className="text-[11px] font-black text-slate-900 leading-tight line-clamp-2 group-hover:text-[#0d6efd] transition-colors">
+                                        {tc.title}
+                                      </h4>
+                                      <p className="text-[10px] text-slate-600 font-medium truncate mt-0.5">
+                                        {tc.desc}
+                                      </p>
+                                    </div>
+                                  </Link>
+                                );
+                              })}
+                            </div>
                           </div>
                         </div>
                       </div>

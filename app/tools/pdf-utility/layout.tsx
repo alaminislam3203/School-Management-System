@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { buildRouteMetadata, BRAND_KEYWORDS } from "@/lib/seoConfig";
+import ToolSeoSchema from "@/components/tools/ToolSeoSchema";
 
 export const metadata: Metadata = buildRouteMetadata({
   title:
@@ -25,5 +26,14 @@ export default function PdfUtilityLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <>
+      <ToolSeoSchema
+        name="Image to PDF, PDF Merge ও Compress টুল"
+        description="ছবি থেকে PDF তৈরি, একাধিক PDF একত্রিত করা ও ফাইল সাইজ কমানোর ফ্রি অনলাইন টুল।"
+        path="/tools/pdf-utility"
+      />
+      {children}
+    </>
+  );
 }

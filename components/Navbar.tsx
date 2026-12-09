@@ -37,6 +37,13 @@ import {
   FaCalculator,
   FaFileShield,
   FaBookOpen,
+  FaScissors,
+  FaCalendarDays,
+  FaFont,
+  FaWandMagicSparkles,
+  FaChair,
+  FaListOl,
+  FaQrcode,
   FaAward,
   FaGear,
   FaCartShopping,
@@ -322,7 +329,15 @@ const navLinks: NavLinkItem[] = [
     children: [
       { href: "/tools/photo-resizer", label: "ছবি ও স্বাক্ষর রিসাইজার" },
       { href: "/tools/pdf-utility", label: "Image to PDF, Merge ও Compress" },
+      { href: "/tools/pdf-split", label: "Split PDF (পৃষ্ঠা আলাদা)" },
+      { href: "/tools/pdf-to-image", label: "PDF to JPG কনভার্টার" },
       { href: "/tools/gpa-calculator", label: "SSC / HSC / দাখিল GPA ক্যালকুলেটর" },
+      { href: "/tools/age-calculator", label: "বয়স ক্যালকুলেটর" },
+      { href: "/tools/word-counter", label: "Word & Character Counter" },
+      { href: "/tools/document-scanner", label: "মোবাইল ডকুমেন্ট স্ক্যানার" },
+      { href: "/tools/seat-plan", label: "পরীক্ষার সিট প্ল্যান মেকার" },
+      { href: "/tools/rank-sorter", label: "মেধাক্রম / Rank Sorter" },
+      { href: "/tools/qr-generator", label: "QR Code জেনারেটর" },
       { href: "/tools/pdf-protect", label: "PDF সুরক্ষিত করুন" },
       { href: "/tools/pdf-booklet", label: "PDF বুকলেট মেকার" },
     ],
@@ -1236,6 +1251,62 @@ export default function Navbar() {
                         icon: FaBookOpen,
                         iconBg: "from-amber-600 to-orange-800",
                       },
+                      {
+                        href: "/tools/pdf-split",
+                        title: "Split PDF",
+                        desc: "বড় PDF থেকে নির্দিষ্ট পৃষ্ঠা আলাদা করুন",
+                        icon: FaScissors,
+                        iconBg: "from-orange-500 to-rose-700",
+                      },
+                      {
+                        href: "/tools/pdf-to-image",
+                        title: "PDF to JPG",
+                        desc: "PDF-এর পৃষ্ঠা ছবি হিসেবে সেভ করুন",
+                        icon: FaImage,
+                        iconBg: "from-pink-600 to-rose-800",
+                      },
+                      {
+                        href: "/tools/age-calculator",
+                        title: "বয়স ক্যালকুলেটর",
+                        desc: "ভর্তি ও চাকরির পরীক্ষার সঠিক বয়স হিসাব",
+                        icon: FaCalendarDays,
+                        iconBg: "from-teal-600 to-emerald-800",
+                      },
+                      {
+                        href: "/tools/word-counter",
+                        title: "Word Counter",
+                        desc: "বাংলা ও ইংরেজি শব্দ, অক্ষর ও বাক্য গণনা",
+                        icon: FaFont,
+                        iconBg: "from-cyan-600 to-blue-800",
+                      },
+                      {
+                        href: "/tools/document-scanner",
+                        title: "ডকুমেন্ট স্ক্যানার",
+                        desc: "ফোনে তোলা ছবি পরিষ্কার স্ক্যান কপিতে রূপান্তর",
+                        icon: FaWandMagicSparkles,
+                        iconBg: "from-violet-600 to-purple-900",
+                      },
+                      {
+                        href: "/tools/seat-plan",
+                        title: "সিট প্ল্যান মেকার",
+                        desc: "১ ক্লিকে প্রিন্ট-রেডি পরীক্ষার সিট প্ল্যান",
+                        icon: FaChair,
+                        iconBg: "from-lime-600 to-emerald-800",
+                      },
+                      {
+                        href: "/tools/rank-sorter",
+                        title: "মেধাক্রম / Rank Sorter",
+                        desc: "নম্বর থেকে ১ম, ২য়, ৩য় মেধাতালিকা ও গ্রেড",
+                        icon: FaListOl,
+                        iconBg: "from-fuchsia-600 to-purple-800",
+                      },
+                      {
+                        href: "/tools/qr-generator",
+                        title: "QR Code জেনারেটর",
+                        desc: "লিংক বা নোটের জন্য PNG QR কোড তৈরি",
+                        icon: FaQrcode,
+                        iconBg: "from-slate-700 to-slate-950",
+                      },
                     ];
                     return (
                       <div
@@ -1263,23 +1334,23 @@ export default function Navbar() {
                         </button>
 
                         <div
-                          className={`absolute left-0 top-full pt-2 w-[440px] z-[100] transition-all duration-200 ease-out origin-top-left ${
+                          className={`absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[660px] max-w-[92vw] z-[100] transition-all duration-200 ease-out origin-top ${
                             toolsMenuOpen
                               ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
                               : "opacity-0 scale-95 -translate-y-2 pointer-events-none"
                           }`}
                         >
-                          <div className="bg-white rounded-2xl shadow-[0_20px_50px_rgba(10,30,60,0.22)] border border-slate-200 p-3.5 space-y-2">
+                          <div className="bg-white rounded-2xl shadow-[0_20px_50px_rgba(10,30,60,0.22)] border border-slate-200 p-3.5 space-y-2.5">
                             <div className="px-2 pt-0.5 pb-2 border-b border-slate-100 flex items-center justify-between">
                               <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                                শিক্ষা নোভা স্মার্ট ইউটিলিটি টুলস
+                                শিক্ষা নোভা স্মার্ট ইউটিলিটি টুলস (১৩টি ফ্রি টুল)
                               </span>
                               <span className="text-[10px] font-extrabold text-[#0d6efd] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
                                 ১০০% ফ্রি
                               </span>
                             </div>
 
-                            <div className="space-y-1.5">
+                            <div className="grid grid-cols-2 gap-1.5 max-h-[65vh] overflow-y-auto pr-0.5">
                               {toolCards.map((tc) => {
                                 const TIcon = tc.icon;
                                 const isCur = pathname === tc.href;

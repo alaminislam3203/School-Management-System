@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { buildRouteMetadata, BRAND_KEYWORDS } from "@/lib/seoConfig";
+import ToolSeoSchema from "@/components/tools/ToolSeoSchema";
 
 export const metadata: Metadata = buildRouteMetadata({
   title:
@@ -25,5 +26,21 @@ export default function PhotoResizerLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <>
+      <ToolSeoSchema
+        name="ছবি ও স্বাক্ষর রিসাইজার (300x300px Photo & 300x80px Signature Resizer)"
+        description="স্কুল, কলেজ, বিশ্ববিদ্যালয় ভর্তি, BCS ও চাকরির আবেদনের নির্ধারিত মাপে ছবি ও স্বাক্ষর রিসাইজ এবং KB কমপ্রেস করুন।"
+        path="/tools/photo-resizer"
+        faqs={[
+          {
+            question: "ভর্তি ও চাকরির আবেদনের ছবি ও স্বাক্ষরের আদর্শ মাপ কত?",
+            answer:
+              "সাধারণত ছবি ৩০০×৩০০ পিক্সেল (১০০ KB-এর নিচে) এবং স্বাক্ষর ৩০০×৮০ পিক্সেল (৬০ KB-এর নিচে) হয়ে থাকে।",
+          },
+        ]}
+      />
+      {children}
+    </>
+  );
 }

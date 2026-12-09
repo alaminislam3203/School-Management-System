@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { buildRouteMetadata, BRAND_KEYWORDS } from "@/lib/seoConfig";
+import ToolSeoSchema from "@/components/tools/ToolSeoSchema";
 
 export const metadata: Metadata = buildRouteMetadata({
   title:
@@ -25,5 +26,14 @@ export default function GpaCalculatorLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <>
+      <ToolSeoSchema
+        name="SSC / HSC / দাখিল GPA ক্যালকুলেটর (4th Subject সহ)"
+        description="৪র্থ বিষয় বোনাস পয়েন্ট সমন্বয়সহ বাংলাদেশের শিক্ষা বোর্ডের নিয়মে SSC, HSC ও দাখিল পরীক্ষার GPA হিসাব করুন।"
+        path="/tools/gpa-calculator"
+      />
+      {children}
+    </>
+  );
 }

@@ -777,8 +777,12 @@ const VOICE_FILLER_WORDS = [
 
 export function normalizeVoiceKey(str: string): string {
   return String(str || "")
+    .normalize("NFC")
     .toLowerCase()
     .replace(/[.,?!।;:'"()[\]{}\-_/\\]+/g, " ")
+    .replace(/য়/g, "য়")
+    .replace(/ড়/g, "ড়")
+    .replace(/ঢ়/g, "ঢ়")
     .replace(/ী/g, "ি")
     .replace(/ূ/g, "ু")
     .replace(/ণ/g, "ন")

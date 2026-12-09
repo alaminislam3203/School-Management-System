@@ -386,26 +386,24 @@ export default function StudentSidebar({
     <div className="flex flex-col h-full bg-[#051e36] text-white select-none font-sans group/sidebar">
       {/* Brand Header matching TeacherSidebar */}
       <div
-        className={`border-b border-[#0b2b4c] flex items-center justify-between transition-all ${
-          effectiveCollapsed ? "p-3 justify-center gap-1" : "p-3.5 sm:p-4 gap-2"
+        className={`border-b border-[#0b2b4c] flex items-center transition-all ${
+          effectiveCollapsed ? "p-3 justify-center" : "p-3.5 sm:p-4 justify-between gap-2"
         }`}
       >
-        <Link
-          href="/"
-          onClick={() => setMobileOpen(false)}
-          className={`flex items-center gap-2.5 no-underline min-w-0 overflow-hidden ${
-            effectiveCollapsed ? "justify-center" : "flex-1"
-          }`}
-          title="শিক্ষা নোভা শিক্ষার্থী প্যানেল"
-        >
-          <div className="w-8 h-8 rounded-lg bg-white border border-slate-200/90 shadow-2xs flex items-center justify-center shrink-0 overflow-hidden p-1">
-            <img
-              src="/icon.png"
-              alt="শিক্ষা নোভা"
-              className="w-full h-full object-contain"
-            />
-          </div>
-          {!effectiveCollapsed && (
+        {!effectiveCollapsed && (
+          <Link
+            href="/"
+            onClick={() => setMobileOpen(false)}
+            className="flex items-center gap-2.5 no-underline min-w-0 flex-1 overflow-hidden"
+            title="শিক্ষা নোভা শিক্ষার্থী প্যানেল"
+          >
+            <div className="w-8 h-8 rounded-lg bg-white border border-slate-200/90 shadow-2xs flex items-center justify-center shrink-0 overflow-hidden p-1">
+              <img
+                src="/icon.png"
+                alt="শিক্ষা নোভা"
+                className="w-full h-full object-contain"
+              />
+            </div>
             <div className="flex flex-col min-w-0">
               <span className="text-[13.5px] font-black text-white tracking-tight leading-tight truncate">
                 শিক্ষা নোভা
@@ -415,8 +413,8 @@ export default function StudentSidebar({
                 {classGrade ? ` • শ্রেণি ${classGrade}` : ""}
               </span>
             </div>
-          )}
-        </Link>
+          </Link>
+        )}
         {mobileOpen ? (
           <button
             type="button"

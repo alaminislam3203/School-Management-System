@@ -35,6 +35,7 @@ import AdminAppearanceManager from "@/components/admin/AdminAppearanceManager";
 import AdminUsersManager from "@/components/admin/AdminUsersManager";
 import AdminTeachersManager from "@/components/admin/AdminTeachersManager";
 import TwoFactorSettingsCard from "@/components/common/TwoFactorSettingsCard";
+import AdminEnvSettingsCard from "@/components/admin/AdminEnvSettingsCard";
 import { playAdminAlertSound, playUrgentAdminRing } from "@/lib/chatSound";
 import { PurchaseRecord } from "@/types";
 import {
@@ -135,6 +136,16 @@ export default function AdminPage() {
   const [pdfCount, setPdfCount] = useState<number>(0);
   const [feePendingCount, setFeePendingCount] = useState<number>(0);
   const [chatAlertCount, setChatAlertCount] = useState<number>(0);
+  const [aiApiAlerts, setAiApiAlerts] = useState<
+    Array<{
+      id: string;
+      provider: string;
+      message: string;
+      count: number;
+      lastOccurredAt: string;
+    }>
+  >([]);
+  const prevAiAlertCountRef = useRef<number | null>(null);
   const [inquiriesNewCount, setInquiriesNewCount] = useState<number>(0);
   const [onlineVisitorsCount, setOnlineVisitorsCount] = useState<number>(0);
   const [focusedChatSessionId, setFocusedChatSessionId] = useState<
@@ -275,12 +286,14 @@ export default function AdminPage() {
           fetch("/api/admin/chat", { cache: "no-store" }),
           fetch("/api/admin/visitors?filter=online", { cache: "no-store" }),
           fetch("/api/admin/inquiries", { cache: "no-store" }),
+          fetch("/api/admin/env-settings", { cache: "no-store" }),
         ]);
         const pData = await pRes.json().catch(() => ({}));
         const fData = await fRes.json().catch(() => ({}));
         const cData = await cRes.json().catch(() => ({}));
         const vData = await vRes.json().catch(() => ({}));
         const iData = await iRes.json().catch(() => ({}));
+        const envRes = arguments_placeholder;
 
         const curPendingPurchases = Array.isArray(pData?.purchases)
           ? pData.purchases.filter((p: any) => p.status === "PENDING").length

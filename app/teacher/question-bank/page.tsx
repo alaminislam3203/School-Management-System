@@ -188,9 +188,11 @@ export default function TeacherQuestionBankPage() {
 
           {selectedSets.length === 0 ? (
             <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
-              <FaBookOpen className="w-10 h-10 text-slate-300 mx-auto" />
-              <p className="text-sm font-bold text-slate-700">
-                {selectedCard.institution}-এর জন্য এখনো কোনো প্রশ্ন সেট আপলোড করা হয়নি।
+              <span className="inline-block text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                Upcoming • শীঘ্রই আসছে
+              </span>
+              <p className="text-sm font-bold text-slate-700 pt-1">
+                {selectedCard.institution}-এর প্রশ্ন সেট শীঘ্রই যুক্ত করা হবে।
               </p>
               <p className="text-xs text-slate-500">
                 অ্যাডমিন প্যানেল থেকে বাল্ক আপলোড করলে এখানে সাথে সাথে দেখা যাবে।
@@ -291,13 +293,17 @@ export default function TeacherQuestionBankPage() {
                             : "border-[#cbd5e1] bg-[#edf2f7]"
                         }`}
                       >
-                        <div className="flex-1 min-h-[145px] sm:min-h-[165px] px-4 py-6 flex flex-col items-center justify-center gap-1.5">
+                        <div className="flex-1 min-h-[145px] sm:min-h-[165px] px-4 py-6 flex flex-col items-center justify-center gap-2">
                           <span className="text-sm sm:text-base font-bold text-slate-900 leading-snug group-hover:text-[#0d6efd] transition-colors">
                             {card.institution}
                           </span>
-                          {count > 0 && (
-                            <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-white/80 text-slate-700 border border-slate-200/80">
+                          {count > 0 ? (
+                            <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
                               {toBn(count)}টি সেট
+                            </span>
+                          ) : (
+                            <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-amber-100/90 text-amber-800 border border-amber-200">
+                              Upcoming
                             </span>
                           )}
                         </div>

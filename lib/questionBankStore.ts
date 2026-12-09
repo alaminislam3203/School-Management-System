@@ -35,6 +35,16 @@ export interface QuestionBankSet {
 
 export const DEFAULT_QUESTION_BANK_CARDS: QuestionBankCardItem[] = [
   { id: "card-board-dhaka", category: "board", institution: "ঢাকা বোর্ড" },
+  { id: "card-board-rajshahi", category: "board", institution: "রাজশাহী বোর্ড" },
+  { id: "card-board-comilla", category: "board", institution: "কুমিল্লা বোর্ড" },
+  { id: "card-board-jessore", category: "board", institution: "যশোর বোর্ড" },
+  { id: "card-board-chattogram", category: "board", institution: "চট্টগ্রাম বোর্ড" },
+  { id: "card-board-barishal", category: "board", institution: "বরিশাল বোর্ড" },
+  { id: "card-board-sylhet", category: "board", institution: "সিলেট বোর্ড" },
+  { id: "card-board-dinajpur", category: "board", institution: "দিনাজপুর বোর্ড" },
+  { id: "card-board-mymensingh", category: "board", institution: "ময়মনসিংহ বোর্ড" },
+  { id: "card-board-madrasah", category: "board", institution: "মাদরাসা বোর্ড" },
+  { id: "card-board-technical", category: "board", institution: "কারিগরি বোর্ড" },
   {
     id: "card-test-adamjee",
     category: "test",

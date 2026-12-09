@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { FaFire, FaSnowflake, FaCheck } from "react-icons/fa6";
 import { recordStudyActivity } from "@/lib/recordStudyStreak";
+import { RankTierIcon } from "@/components/student/RankTierIcon";
 import type { RankTierMeta } from "@/lib/streak";
 
 interface StreakPayload {
@@ -96,8 +97,9 @@ export default function StudentStreakBadge({ isLoggedIn }: { isLoggedIn: boolean
         />
         <span>{streak} দিন</span>
         {tier && tier.id !== "STARTER" && (
-          <span className="hidden sm:inline-flex items-center gap-0.5 pl-1 border-l border-amber-300/70 text-[11px]">
-            {tier.emoji} {tier.name}
+          <span className="hidden sm:inline-flex items-center gap-1 pl-1.5 border-l border-amber-300/70 text-[11px]">
+            <RankTierIcon tierId={tier.id} className="w-3 h-3" />
+            <span>{tier.name}</span>
           </span>
         )}
       </button>
@@ -153,12 +155,15 @@ export default function StudentStreakBadge({ isLoggedIn }: { isLoggedIn: boolean
           {/* Rank Progress */}
           <div className="bg-slate-50 rounded-xl p-2.5 border border-slate-200/80 space-y-1.5">
             <div className="flex items-center justify-between text-[11px] font-bold">
-              <span className="text-slate-800">
-                {data.rankInfo.current.emoji} {data.rankInfo.current.bnName}
+              <span className="inline-flex items-center gap-1 text-slate-800">
+                <RankTierIcon tierId={data.rankInfo.current.id} className="w-3.5 h-3.5" />
+                <span>{data.rankInfo.current.bnName}</span>
               </span>
               {data.rankInfo.next ? (
-                <span className="text-slate-500">
-                  পরবর্তী: {data.rankInfo.next.emoji} {data.rankInfo.next.name}
+                <span className="inline-flex items-center gap-1 text-slate-500">
+                  <span>পরবর্তী:</span>
+                  <RankTierIcon tierId={data.rankInfo.next.id} className="w-3 h-3" />
+                  <span>{data.rankInfo.next.name}</span>
                 </span>
               ) : (
                 <span className="text-indigo-600">সর্বোচ্চ র‍্যাংক!</span>
@@ -177,13 +182,17 @@ export default function StudentStreakBadge({ isLoggedIn }: { isLoggedIn: boolean
               type="button"
               onClick={handleCheckIn}
               disabled={checkingIn}
-              className="w-full py-2 px-3 rounded-xl bg-[#0A1E3C] hover:bg-[#0d6efd] text-white text-xs font-bold transition cursor-pointer disabled:opacity-60"
+              className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#0A1E3C] hover:bg-[#0d6efd] text-white text-xs font-bold transition cursor-pointer disabled:opacity-60"
             >
-              {checkingIn ? "আপডেট হচ্ছে..." : "🔥 ডেইলি চেক-ইন করুন (+10 XP)"}
+              <FaFire className="w-3.5 h-3.5 text-orange-400" />
+              <span>
+                {checkingIn ? "আপডেট হচ্ছে..." : "ডেইলি চেক-ইন করুন (+10 XP)"}
+              </span>
             </button>
           ) : (
-            <p className="text-center text-[11px] font-bold text-emerald-600 bg-emerald-50 py-1.5 rounded-lg border border-emerald-200">
-              ✓ আজকের ডেইলি স্ট্রিক সম্পন্ন হয়েছে!
+            <p className="flex items-center justify-center gap-1.5 text-[11px] font-bold text-emerald-600 bg-emerald-50 py-1.5 rounded-lg border border-emerald-200">
+              <FaCheck className="w-3 h-3" />
+              <span>আজকের ডেইলি স্ট্রিক সম্পন্ন হয়েছে!</span>
             </p>
           )}
         </div>

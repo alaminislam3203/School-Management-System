@@ -9,7 +9,9 @@ import {
   FaRotateRight,
   FaTrophy,
   FaSpinner,
+  FaFire,
 } from "react-icons/fa6";
+import { RankTierIcon } from "@/components/student/RankTierIcon";
 
 export interface Performer {
   id: string;
@@ -404,13 +406,15 @@ export default function StudentLeaderboardPage() {
                           {isMe(rank2) ? " • আপনি" : ""}
                         </span>
                         {rank2.rankTier && rank2.rankTier.id !== "STARTER" && (
-                          <span className="px-1.5 py-0.5 rounded bg-white/15 text-[9.5px] font-black text-white">
-                            {rank2.rankTier.emoji} {rank2.rankTier.name}
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-white/15 text-[9.5px] font-black text-white">
+                            <RankTierIcon tierId={rank2.rankTier.id} className="w-2.5 h-2.5" />
+                            <span>{rank2.rankTier.name}</span>
                           </span>
                         )}
                         {(rank2.currentStreak ?? 0) > 0 && (
-                          <span className="px-1.5 py-0.5 rounded bg-orange-500/25 text-[9.5px] font-black text-orange-200">
-                            🔥 {rank2.currentStreak}d
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-orange-500/25 text-[9.5px] font-black text-orange-200">
+                            <FaFire className="w-2.5 h-2.5 text-orange-400" />
+                            <span>{rank2.currentStreak}d</span>
                           </span>
                         )}
                       </div>
@@ -506,13 +510,15 @@ export default function StudentLeaderboardPage() {
                           {isMe(rank1) ? " • আপনি" : ""}
                         </span>
                         {rank1.rankTier && rank1.rankTier.id !== "STARTER" && (
-                          <span className="px-1.5 py-0.5 rounded bg-[#facc15]/25 border border-[#facc15]/50 text-[9.5px] font-black text-[#facc15]">
-                            {rank1.rankTier.emoji} {rank1.rankTier.name}
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#facc15]/25 border border-[#facc15]/50 text-[9.5px] font-black text-[#facc15]">
+                            <RankTierIcon tierId={rank1.rankTier.id} className="w-2.5 h-2.5" />
+                            <span>{rank1.rankTier.name}</span>
                           </span>
                         )}
                         {(rank1.currentStreak ?? 0) > 0 && (
-                          <span className="px-1.5 py-0.5 rounded bg-orange-500/30 text-[9.5px] font-black text-orange-200">
-                            🔥 {rank1.currentStreak}d
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-orange-500/30 text-[9.5px] font-black text-orange-200">
+                            <FaFire className="w-2.5 h-2.5 text-orange-400" />
+                            <span>{rank1.currentStreak}d</span>
                           </span>
                         )}
                       </div>
@@ -612,13 +618,15 @@ export default function StudentLeaderboardPage() {
                           {isMe(rank3) ? " • আপনি" : ""}
                         </span>
                         {rank3.rankTier && rank3.rankTier.id !== "STARTER" && (
-                          <span className="px-1.5 py-0.5 rounded bg-white/15 text-[9.5px] font-black text-white">
-                            {rank3.rankTier.emoji} {rank3.rankTier.name}
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-white/15 text-[9.5px] font-black text-white">
+                            <RankTierIcon tierId={rank3.rankTier.id} className="w-2.5 h-2.5" />
+                            <span>{rank3.rankTier.name}</span>
                           </span>
                         )}
                         {(rank3.currentStreak ?? 0) > 0 && (
-                          <span className="px-1.5 py-0.5 rounded bg-orange-500/25 text-[9.5px] font-black text-orange-200">
-                            🔥 {rank3.currentStreak}d
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-orange-500/25 text-[9.5px] font-black text-orange-200">
+                            <FaFire className="w-2.5 h-2.5 text-orange-400" />
+                            <span>{rank3.currentStreak}d</span>
                           </span>
                         )}
                       </div>
@@ -695,13 +703,15 @@ export default function StudentLeaderboardPage() {
                               </span>
                             )}
                             {performer.rankTier && performer.rankTier.id !== "STARTER" && (
-                              <span className="px-1.5 py-0.5 rounded bg-white/10 text-sky-200 text-[9.5px] font-black shrink-0">
-                                {performer.rankTier.emoji} {performer.rankTier.name}
+                              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-white/10 text-sky-200 text-[9.5px] font-black shrink-0">
+                                <RankTierIcon tierId={performer.rankTier.id} className="w-2.5 h-2.5" />
+                                <span>{performer.rankTier.name}</span>
                               </span>
                             )}
                             {(performer.currentStreak ?? 0) > 0 && (
-                              <span className="px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-300 text-[9.5px] font-black shrink-0">
-                                🔥 {performer.currentStreak}d
+                              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-300 text-[9.5px] font-black shrink-0">
+                                <FaFire className="w-2.5 h-2.5 text-orange-400" />
+                                <span>{performer.currentStreak}d</span>
                               </span>
                             )}
                           </div>

@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import { FaFire, FaSnowflake, FaCheck, FaBolt, FaTrophy } from "react-icons/fa6";
 import { MAIN_RANK_TIERS, type RankTierMeta } from "@/lib/streak";
 import { recordStudyActivity } from "@/lib/recordStudyStreak";
+import { RankTierIcon } from "@/components/student/RankTierIcon";
 
 interface StreakData {
   currentStreak: number;
@@ -61,8 +62,8 @@ export default function StudentStreakCard() {
       <div className="bg-gradient-to-r from-[#051e36] via-[#0A1E3C] to-[#163E7A] p-5 sm:p-6 text-white">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-400 to-amber-500 flex items-center justify-center shadow-lg shrink-0 text-2xl">
-              {current.emoji}
+            <div className="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center shadow-lg shrink-0">
+              <RankTierIcon tierId={current.id} className="w-6 h-6" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
@@ -99,10 +100,21 @@ export default function StudentStreakCard() {
         {/* Progress toward Next Tier */}
         <div className="mt-4 pt-4 border-t border-white/10 space-y-1.5">
           <div className="flex items-center justify-between text-xs font-bold">
-            <span className="text-slate-200">
-              {next
-                ? `পরবর্তী র‍্যাংক: ${next.emoji} ${next.bnName} (${next.minStreak} দিন বা ${next.minXp} XP)`
-                : "🎉 অভিনন্দন! আপনি সর্বোচ্চ Diamond র‍্যাংক অর্জন করেছেন!"}
+            <span className="inline-flex items-center gap-1.5 text-slate-200">
+              {next ? (
+                <>
+                  <span>পরবর্তী র‍্যাংক:</span>
+                  <RankTierIcon tierId={next.id} className="w-3.5 h-3.5" />
+                  <span>
+                    {next.bnName} ({next.minStreak} দিন বা {next.minXp} XP)
+                  </span>
+                </>
+              ) : (
+                <>
+                  <FaTrophy className="w-3.5 h-3.5 text-[#facc15]" />
+                  <span>অভিনন্দন! আপনি সর্বোচ্চ Diamond র‍্যাংক অর্জন করেছেন!</span>
+                </>
+              )}
             </span>
             <span className="text-[#facc15]">{progressPercent}%</span>
           </div>
@@ -132,9 +144,12 @@ export default function StudentStreakCard() {
               type="button"
               onClick={handleCheckIn}
               disabled={checkingIn}
-              className="px-4 py-2 rounded-xl bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-xs font-bold transition shadow-xs cursor-pointer shrink-0 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-xs font-bold transition shadow-xs cursor-pointer shrink-0 disabled:opacity-60"
             >
-              {checkingIn ? "আপডেট হচ্ছে..." : "🔥 আজকের চেক-ইন (+10 XP)"}
+              <FaFire className="w-3.5 h-3.5 text-orange-300" />
+              <span>
+                {checkingIn ? "আপডেট হচ্ছে..." : "আজকের চেক-ইন (+10 XP)"}
+              </span>
             </button>
           ) : (
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold shrink-0">
@@ -191,7 +206,9 @@ export default function StudentStreakCard() {
                         : "bg-slate-50 border-slate-200/80 text-slate-400 opacity-75"
                   }`}
                 >
-                  <div className="text-xl leading-none mb-1">{tier.emoji}</div>
+                  <div className="flex justify-center mb-1.5">
+                    <RankTierIcon tierId={tier.id} className="w-5 h-5" />
+                  </div>
                   <div className="text-[11px] font-black">{tier.name}</div>
                   <div
                     className={`text-[9.5px] font-semibold mt-0.5 ${

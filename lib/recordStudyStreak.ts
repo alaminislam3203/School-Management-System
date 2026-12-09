@@ -18,17 +18,17 @@ export async function recordStudyActivity(type: StudyActivityType) {
 
     if (data.leveledUpTier) {
       toast.success(
-        `${data.leveledUpTier.emoji} অভিনন্দন! আপনি ${data.leveledUpTier.bnName} (${data.leveledUpTier.name}) র‍্যাংকে উন্নীত হয়েছেন!`,
+        `অভিনন্দন! আপনি ${data.leveledUpTier.bnName} (${data.leveledUpTier.name}) র‍্যাংকে উন্নীত হয়েছেন!`,
         { duration: 5000 }
       );
     } else if (data.freezeUsed) {
       toast.success(
-        `❄️ Streak Freeze ব্যবহার করে আপনার ${data.currentStreak} দিনের স্ট্রিক রক্ষা করা হয়েছে! (+${data.xpEarned} XP)`,
+        `Streak Freeze ব্যবহার করে আপনার ${data.currentStreak} দিনের স্ট্রিক রক্ষা করা হয়েছে! (+${data.xpEarned} XP)`,
         { duration: 4500 }
       );
     } else if (data.streakIncremented) {
       toast.success(
-        `🔥 ${data.currentStreak} দিনের স্ট্রিক! (+${data.xpEarned} XP)`,
+        `${data.currentStreak} দিনের স্ট্রিক সম্পন্ন! (+${data.xpEarned} XP)`,
         { duration: 3500 }
       );
     }

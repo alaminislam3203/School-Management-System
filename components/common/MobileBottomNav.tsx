@@ -767,7 +767,7 @@ export default function MobileBottomNav() {
                   )}
 
                   <Link
-                    href="/my-notes"
+                    href="/student/my-notes"
                     onClick={() => setIsMenuOpen(false)}
                     className="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition group"
                   >
@@ -830,7 +830,7 @@ export default function MobileBottomNav() {
                   </Link>
 
                   <Link
-                    href="/leaderboard"
+                    href="/student/leaderboard"
                     onClick={() => setIsMenuOpen(false)}
                     className="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition group"
                   >

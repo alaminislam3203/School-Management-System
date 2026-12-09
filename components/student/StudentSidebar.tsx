@@ -19,6 +19,7 @@ import {
   FaFilePdf,
   FaBars,
   FaXmark,
+  FaTrophy,
 } from "react-icons/fa6";
 import {
   FiChevronDown,
@@ -130,9 +131,11 @@ export default function StudentSidebar({
   ];
 
   const studyLinks = [
+    { href: "/student/my-notes", label: "আমার সংগৃহীত শিট ও নোট", icon: FaFilePdf },
+    { href: "/student/leaderboard", label: "লিডারবোর্ড ও মেধাতালিকা", icon: FaTrophy },
     { href: "/quiz", label: "অনলাইন কুইজ ও মডেল টেস্ট", icon: FaBookOpen },
     { href: "/courses", label: "আমার কোর্সসমূহ", icon: FaGraduationCap },
-    { href: "/pdfs", label: "শিট ও হ্যান্ডনোট", icon: FaFilePdf },
+    { href: "/pdfs", label: "শিট ও হ্যান্ডনোট শপ", icon: FaFilePdf },
     { href: "/results", label: "পরীক্ষার ফলাফল", icon: FaAward },
   ];
 
@@ -238,6 +241,27 @@ export default function StudentSidebar({
         setVoiceFeedback({ type: "success", text: `✓ "${clean}" → অ্যাকাউন্ট ও ছবি` });
         navigateTab("profile");
         toast.success("🎙️ অ্যাকাউন্ট ও ছবি ওপেন করা হয়েছে");
+      } else if (
+        norm.includes(normalizeVoiceKey("আমার নোট")) ||
+        norm.includes(normalizeVoiceKey("আমার শিট")) ||
+        norm.includes(normalizeVoiceKey("সংগৃহীত")) ||
+        norm.includes("my notes")
+      ) {
+        setMenuQuery("");
+        setMobileOpen(false);
+        setVoiceFeedback({ type: "success", text: `✓ "${clean}" → আমার সংগৃহীত শিট ও নোট` });
+        router.push("/student/my-notes");
+        toast.success("🎙️ আমার সংগৃহীত শিট ও নোট ওপেন করা হয়েছে");
+      } else if (
+        norm.includes(normalizeVoiceKey("লিডারবোর্ড")) ||
+        norm.includes(normalizeVoiceKey("মেধাতালিকা")) ||
+        norm.includes("leaderboard")
+      ) {
+        setMenuQuery("");
+        setMobileOpen(false);
+        setVoiceFeedback({ type: "success", text: `✓ "${clean}" → লিডারবোর্ড ও মেধাতালিকা` });
+        router.push("/student/leaderboard");
+        toast.success("🎙️ লিডারবোর্ড ও মেধাতালিকা ওপেন করা হয়েছে");
       } else if (norm.includes(normalizeVoiceKey("কুইজ")) || norm.includes("quiz")) {
         setMenuQuery("");
         setMobileOpen(false);
@@ -652,6 +676,9 @@ export default function StudentSidebar({
             <div className="space-y-1">
               {filteredStudy.map((lnk) => {
                 const Icon = lnk.icon;
+                const isStudyActive =
+                  lnk.href.startsWith("/student/") &&
+                  pathname.startsWith(lnk.href);
                 return (
                   <Link
                     key={lnk.href}
@@ -663,15 +690,23 @@ export default function StudentSidebar({
                     }}
                     className={`flex items-center ${
                       effectiveCollapsed ? "justify-center px-1.5" : "justify-between px-2.5"
-                    } py-2 rounded-lg text-[12.5px] font-bold text-slate-300 hover:bg-[#072545] hover:text-white transition-all`}
+                    } py-2 rounded-lg text-[12.5px] font-bold transition-all ${
+                      isStudyActive
+                        ? "bg-[#cbd5e1] text-[#0f172a] shadow-xs"
+                        : "text-slate-300 hover:bg-[#072545] hover:text-white"
+                    }`}
                   >
                     <span className="flex items-center gap-2.5 truncate">
-                      <Icon className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                      <Icon
+                        className={`w-3.5 h-3.5 shrink-0 ${
+                          isStudyActive ? "text-[#0f172a]" : "text-sky-400"
+                        }`}
+                      />
                       {!effectiveCollapsed && (
                         <span className="truncate">{lnk.label}</span>
                       )}
                     </span>
-                    {!effectiveCollapsed && (
+                    {!effectiveCollapsed && !lnk.href.startsWith("/student/") && (
                       <FiExternalLink className="w-3 h-3 text-slate-500 shrink-0" />
                     )}
                   </Link>

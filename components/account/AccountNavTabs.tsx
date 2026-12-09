@@ -27,7 +27,7 @@ export default function AccountNavTabs({ activeTab }: AccountNavTabsProps) {
     {
       id: 'sheets' as AccountTabKey,
       label: 'আমার শিট ও ফলাফল',
-      href: '/my-notes',
+      href: '/student/my-notes',
       icon: FaBookOpen,
     },
   ];

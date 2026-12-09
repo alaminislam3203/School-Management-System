@@ -6,6 +6,7 @@ import prisma from "@/lib/prisma";
 import StudentSidebar, {
   StudentMobileMenuButton,
 } from "@/components/student/StudentSidebar";
+import StudentProfileDropdown from "@/components/student/StudentProfileDropdown";
 import { FaBookOpen, FaAward } from "react-icons/fa6";
 
 export default async function StudentLayout({
@@ -68,23 +69,15 @@ export default async function StudentLayout({
               <span>ফলাফল</span>
             </Link>
 
-            <Link
-              href="/student/account?tab=profile"
-              className="w-8 h-8 rounded-full overflow-hidden border border-slate-300 bg-[#0A1E3C] text-white flex items-center justify-center font-bold text-xs uppercase shadow-xs shrink-0"
-              title={session?.user?.name || "প্রোফাইল"}
-            >
-              {studentAvatar ? (
-                <img
-                  src={studentAvatar}
-                  alt={session?.user?.name || "Student"}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <span>
-                  {session?.user?.name ? session.user.name.charAt(0) : "S"}
-                </span>
-              )}
-            </Link>
+            <div className="flex items-center gap-2 pl-2 border-l border-slate-200">
+              <StudentProfileDropdown
+                isLoggedIn={Boolean(session?.user)}
+                name={session?.user?.name || "শিক্ষার্থী"}
+                email={session?.user?.email || null}
+                avatar={studentAvatar}
+                classGrade={classGrade}
+              />
+            </div>
           </div>
         </header>
 

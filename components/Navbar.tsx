@@ -541,6 +541,42 @@ export default function Navbar() {
   const [liveName, setLiveName] = useState<string>("");
   const aboutDropdownRef = useRef<HTMLDivElement>(null);
   const toolsDropdownRef = useRef<HTMLDivElement>(null);
+  const mobileToolsScrollRef = useRef<HTMLDivElement>(null);
+  const mobileToolsAutoCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    if (mobileToolsOpen && mobileToolsScrollRef.current) {
+      mobileToolsScrollRef.current.scrollTop = 0;
+    }
+    return () => {
+      if (mobileToolsAutoCloseTimerRef.current) {
+        clearTimeout(mobileToolsAutoCloseTimerRef.current);
+        mobileToolsAutoCloseTimerRef.current = null;
+      }
+    };
+  }, [mobileToolsOpen]);
+
+  const handleMobileToolsScroll = () => {
+    const el = mobileToolsScrollRef.current;
+    if (!el || !mobileToolsOpen) return;
+    const isScrollable = el.scrollHeight > el.clientHeight + 8;
+    const isAtBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 2;
+
+    if (isScrollable && el.scrollTop > 10 && isAtBottom) {
+      if (mobileToolsAutoCloseTimerRef.current) {
+        clearTimeout(mobileToolsAutoCloseTimerRef.current);
+      }
+      mobileToolsAutoCloseTimerRef.current = setTimeout(() => {
+        setMobileToolsOpen(false);
+        if (mobileToolsScrollRef.current) {
+          mobileToolsScrollRef.current.scrollTop = 0;
+        }
+      }, 250);
+    } else if (mobileToolsAutoCloseTimerRef.current) {
+      clearTimeout(mobileToolsAutoCloseTimerRef.current);
+      mobileToolsAutoCloseTimerRef.current = null;
+    }
+  };
 
   // Instant 0ms Global Website Search State
   const [searchQuery, setSearchQuery] = useState("");
@@ -1978,7 +2014,11 @@ export default function Navbar() {
                           }`}
                         >
                           <div className="overflow-hidden px-1">
-                            <div className="grid grid-cols-2 gap-2 max-h-[46vh] overflow-y-auto py-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+                            <div
+                              ref={mobileToolsScrollRef}
+                              onScroll={handleMobileToolsScroll}
+                              className="grid grid-cols-2 gap-2 max-h-[46vh] overflow-y-auto py-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+                            >
                               {NAVBAR_TOOL_CARDS.map((tc) => {
                                 const TIcon = tc.icon;
                                 const isCur = pathname === tc.href;

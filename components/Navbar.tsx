@@ -33,6 +33,10 @@ import {
   FaUserTie,
   FaBell,
   FaTrophy,
+  FaImage,
+  FaCalculator,
+  FaFileShield,
+  FaBookOpen,
   FaAward,
   FaGear,
   FaCartShopping,
@@ -312,7 +316,17 @@ const navLinks: NavLinkItem[] = [
   { href: "/results", label: "রেজাল্ট" },
   { href: "/pdfs", label: "শিট ও নোট" },
   { href: "/pay-fee", label: "কোচিং ফি", badge: "৳১২০০", mobileOnly: true },
-  { href: "/gallery", label: "ফটো গ্যালারি" },
+  {
+    href: "/tools",
+    label: "টুলস",
+    children: [
+      { href: "/tools/photo-resizer", label: "ছবি ও স্বাক্ষর রিসাইজার" },
+      { href: "/tools/pdf-utility", label: "Image to PDF, Merge ও Compress" },
+      { href: "/tools/gpa-calculator", label: "SSC / HSC / দাখিল GPA ক্যালকুলেটর" },
+      { href: "/tools/pdf-protect", label: "PDF সুরক্ষিত করুন" },
+      { href: "/tools/pdf-booklet", label: "PDF বুকলেট মেকার" },
+    ],
+  },
   {
     href: "/videos",
     label: "ভিডিও ক্লাস",
@@ -330,11 +344,14 @@ export default function Navbar() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [aboutMenuOpen, setAboutMenuOpen] = useState(false);
   const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
+  const [toolsMenuOpen, setToolsMenuOpen] = useState(false);
+  const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [liveAvatar, setLiveAvatar] = useState<string>("");
   const [liveRole, setLiveRole] = useState<string>("");
   const [liveName, setLiveName] = useState<string>("");
   const aboutDropdownRef = useRef<HTMLDivElement>(null);
+  const toolsDropdownRef = useRef<HTMLDivElement>(null);
 
   // Instant 0ms Global Website Search State
   const [searchQuery, setSearchQuery] = useState("");
@@ -609,6 +626,12 @@ export default function Navbar() {
         setAboutMenuOpen(false);
       }
       if (
+        toolsDropdownRef.current &&
+        !toolsDropdownRef.current.contains(event.target as Node)
+      ) {
+        setToolsMenuOpen(false);
+      }
+      if (
         searchRef.current &&
         !searchRef.current.contains(event.target as Node)
       ) {
@@ -634,6 +657,7 @@ export default function Navbar() {
   useEffect(() => {
     setDrawerOpen(false);
     setAboutMenuOpen(false);
+    setToolsMenuOpen(false);
     setMobileOpen(false);
     setSearchOpen(false);
     setMobileSearchOpen(false);
@@ -1175,6 +1199,127 @@ export default function Navbar() {
                   const active =
                     pathname === link.href || Boolean(isChildActive);
 
+                  if (link.children && link.href === "/tools") {
+                    const toolCards = [
+                      {
+                        href: "/tools/photo-resizer",
+                        title: "ছবি ও স্বাক্ষর রিসাইজার",
+                        desc: "300×300 ছবি ও 300×80 স্বাক্ষর + KB কমপ্রেস",
+                        icon: FaImage,
+                        iconBg: "from-[#0d6efd] to-[#1E3A8A]",
+                      },
+                      {
+                        href: "/tools/pdf-utility",
+                        title: "Image to PDF, Merge ও Compress",
+                        desc: "ছবি থেকে PDF, একাধিক PDF মার্জ ও MB→KB",
+                        icon: FaFilePdf,
+                        iconBg: "from-[#C8102E] to-[#991B1B]",
+                      },
+                      {
+                        href: "/tools/gpa-calculator",
+                        title: "SSC / HSC / দাখিল GPA ক্যালকুলেটর",
+                        desc: "4th Subject বোনাসসহ বোর্ড নিয়মে GPA হিসাব",
+                        icon: FaCalculator,
+                        iconBg: "from-emerald-600 to-teal-800",
+                      },
+                      {
+                        href: "/tools/pdf-protect",
+                        title: "PDF সুরক্ষিত করুন",
+                        desc: "PDF-এ ওপেন পাসওয়ার্ড ও ওয়াটারমার্ক যুক্ত করুন",
+                        icon: FaFileShield,
+                        iconBg: "from-indigo-600 to-slate-900",
+                      },
+                      {
+                        href: "/tools/pdf-booklet",
+                        title: "PDF বুকলেট মেকার",
+                        desc: "A4 কাগজে A5 প্রিন্ট-রেডি বুকলেট তৈরি",
+                        icon: FaBookOpen,
+                        iconBg: "from-amber-600 to-orange-800",
+                      },
+                    ];
+                    return (
+                      <div
+                        key={link.href}
+                        ref={toolsDropdownRef}
+                        onMouseEnter={() => setToolsMenuOpen(true)}
+                        onMouseLeave={() => setToolsMenuOpen(false)}
+                        className="relative"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setToolsMenuOpen((prev) => !prev)}
+                          className={`px-3 py-2 rounded-sm text-sm font-semibold transition-all flex items-center gap-1.5 relative whitespace-nowrap ${
+                            active
+                              ? "bg-[#0d6efd] text-white shadow-sm font-bold"
+                              : "text-black hover:text-[#C8102E] hover:bg-red-50/50"
+                          }`}
+                        >
+                          <span>{link.label}</span>
+                          <FaChevronDown
+                            className={`w-3 h-3 transition-transform duration-200 ${
+                              toolsMenuOpen ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+
+                        <div
+                          className={`absolute left-0 top-full pt-2 w-[440px] z-[100] transition-all duration-200 ease-out origin-top-left ${
+                            toolsMenuOpen
+                              ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
+                              : "opacity-0 scale-95 -translate-y-2 pointer-events-none"
+                          }`}
+                        >
+                          <div className="bg-white rounded-2xl shadow-[0_20px_50px_rgba(10,30,60,0.22)] border border-slate-200 p-3.5 space-y-2">
+                            <div className="px-2 pt-0.5 pb-2 border-b border-slate-100 flex items-center justify-between">
+                              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                                শিক্ষা নোভা স্মার্ট ইউটিলিটি টুলস
+                              </span>
+                              <span className="text-[10px] font-extrabold text-[#0d6efd] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
+                                ১০০% ফ্রি
+                              </span>
+                            </div>
+
+                            <div className="space-y-1.5">
+                              {toolCards.map((tc) => {
+                                const TIcon = tc.icon;
+                                const isCur = pathname === tc.href;
+                                return (
+                                  <Link
+                                    key={tc.href}
+                                    href={tc.href}
+                                    onClick={() => setToolsMenuOpen(false)}
+                                    className={`group p-2.5 rounded-xl border transition-all duration-200 flex items-center gap-3 cursor-pointer ${
+                                      isCur
+                                        ? "bg-blue-50 border-[#0d6efd] ring-1 ring-[#0d6efd]/30"
+                                        : "bg-slate-50 hover:bg-blue-50/60 border-slate-200/90 hover:border-blue-300"
+                                    }`}
+                                  >
+                                    <div
+                                      className={`w-10 h-10 rounded-xl bg-gradient-to-br ${tc.iconBg} text-white flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform`}
+                                    >
+                                      <TIcon className="w-4 h-4" />
+                                    </div>
+                                    <div className="flex-1 min-w-0">
+                                      <div className="flex items-center justify-between">
+                                        <h4 className="text-xs font-black text-slate-900 group-hover:text-[#0d6efd] transition-colors">
+                                          {tc.title}
+                                        </h4>
+                                        <FaChevronRight className="w-2.5 h-2.5 text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity" />
+                                      </div>
+                                      <p className="text-[11px] text-slate-600 font-medium truncate mt-0.5">
+                                        {tc.desc}
+                                      </p>
+                                    </div>
+                                  </Link>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  }
+
                   if (link.children) {
                     return (
                       <div
@@ -1652,6 +1797,54 @@ export default function Navbar() {
                   );
                   const active =
                     pathname === link.href || Boolean(isChildActive);
+
+                  if (link.children && link.href === "/tools") {
+                    return (
+                      <div key={link.href} className="space-y-1">
+                        <button
+                          type="button"
+                          onClick={() => setMobileToolsOpen((prev) => !prev)}
+                          className={`w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+                            active
+                              ? "bg-[#0d6efd] text-white font-bold shadow-xs"
+                              : "text-slate-700 hover:bg-slate-100"
+                          }`}
+                        >
+                          <span>{link.label}</span>
+                          <FaChevronDown
+                            className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                              mobileToolsOpen ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+
+                        <div
+                          className={`grid transition-all duration-200 ease-in-out ${
+                            mobileToolsOpen
+                              ? "grid-rows-[1fr] opacity-100 mt-1 mb-1"
+                              : "grid-rows-[0fr] opacity-0"
+                          }`}
+                        >
+                          <div className="overflow-hidden px-1 space-y-1">
+                            {link.children.map((sub) => (
+                              <Link
+                                key={sub.href}
+                                href={sub.href}
+                                onClick={() => setMobileOpen(false)}
+                                className={`block px-3.5 py-2 rounded-xl border text-xs font-bold transition ${
+                                  pathname === sub.href
+                                    ? "bg-blue-50 border-[#0d6efd] text-[#0d6efd]"
+                                    : "bg-slate-50 border-slate-200 text-slate-700"
+                                }`}
+                              >
+                                {sub.label}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  }
 
                   if (link.children) {
                     return (

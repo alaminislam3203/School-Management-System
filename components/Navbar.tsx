@@ -43,6 +43,14 @@ import {
   FaChair,
   FaListOl,
   FaQrcode,
+  FaHeartPulse,
+  FaFileLines,
+  FaArrowsLeftRight,
+  FaFlask,
+  FaLayerGroup,
+  FaIdCard,
+  FaCertificate,
+  FaFillDrip,
   FaAward,
   FaGear,
   FaCartShopping,
@@ -339,6 +347,15 @@ const navLinks: NavLinkItem[] = [
       { href: "/tools/qr-generator", label: "QR Code জেনারেটর" },
       { href: "/tools/pdf-protect", label: "PDF সুরক্ষিত করুন" },
       { href: "/tools/pdf-booklet", label: "PDF বুকলেট মেকার" },
+      { href: "/tools/bmi-calculator", label: "BMI ক্যালকুলেটর" },
+      { href: "/tools/cover-page-maker", label: "অ্যাসাইনমেন্ট কভার পেজ" },
+      { href: "/tools/bijoy-unicode", label: "বিজয় ↔ ইউনিকোড" },
+      { href: "/tools/unit-converter", label: "ইউনিট কনভার্টার ও সলভার" },
+      { href: "/tools/flashcards", label: "ডিজিটাল ফ্ল্যাশকার্ড" },
+      { href: "/tools/admit-card", label: "প্রবেশপত্র জেনারেটর" },
+      { href: "/tools/certificate-maker", label: "প্রত্যয়নপত্র মেকার" },
+      { href: "/tools/exam-timer", label: "এক্সাম হল টাইমার" },
+      { href: "/tools/photo-bg", label: "ছবির ব্যাকগ্রাউন্ড চেঞ্জার" },
     ],
   },
   {
@@ -1306,6 +1323,69 @@ export default function Navbar() {
                         icon: FaQrcode,
                         iconBg: "from-slate-700 to-slate-950",
                       },
+                      {
+                        href: "/tools/bmi-calculator",
+                        title: "BMI ক্যালকুলেটর",
+                        desc: "উচ্চতা ও ওজন দিয়ে আদর্শ ওজন ও BMI হিসাব",
+                        icon: FaHeartPulse,
+                        iconBg: "from-rose-600 to-red-800",
+                      },
+                      {
+                        href: "/tools/cover-page-maker",
+                        title: "কভার পেজ মেকার",
+                        desc: "অ্যাসাইনমেন্ট ও ল্যাব রিপোর্ট প্রিন্ট কভার",
+                        icon: FaFileLines,
+                        iconBg: "from-blue-600 to-indigo-800",
+                      },
+                      {
+                        href: "/tools/bijoy-unicode",
+                        title: "বিজয় ↔ ইউনিকোড",
+                        desc: "SutonnyMJ থেকে ইউনিকোড ও ইউনিকোড থেকে বিজয়",
+                        icon: FaArrowsLeftRight,
+                        iconBg: "from-emerald-600 to-green-800",
+                      },
+                      {
+                        href: "/tools/unit-converter",
+                        title: "ইউনিট কনভার্টার ও সলভার",
+                        desc: "বিজ্ঞান একক ও দ্বিঘাত সমীকরণ সমাধান",
+                        icon: FaFlask,
+                        iconBg: "from-indigo-600 to-blue-900",
+                      },
+                      {
+                        href: "/tools/flashcards",
+                        title: "Study Flashcards",
+                        desc: "সূত্র ও ভোকাবুলারি মুখস্থ করার ফ্লিপ কার্ড",
+                        icon: FaLayerGroup,
+                        iconBg: "from-amber-600 to-yellow-800",
+                      },
+                      {
+                        href: "/tools/admit-card",
+                        title: "প্রবেশপত্র জেনারেটর",
+                        desc: "রোল রেঞ্জ দিয়ে একসাথে প্রিন্ট-রেডি প্রবেশপত্র",
+                        icon: FaIdCard,
+                        iconBg: "from-sky-600 to-blue-800",
+                      },
+                      {
+                        href: "/tools/certificate-maker",
+                        title: "প্রত্যয়নপত্র মেকার",
+                        desc: "স্কুল ও কোচিংয়ের প্রত্যয়নপত্র তৈরি",
+                        icon: FaCertificate,
+                        iconBg: "from-yellow-600 to-amber-800",
+                      },
+                      {
+                        href: "/tools/exam-timer",
+                        title: "এক্সাম হল টাইমার",
+                        desc: "ফুলস্ক্রিন পরীক্ষার সময় গণনাকারী ঘড়ি",
+                        icon: FaClock,
+                        iconBg: "from-teal-600 to-cyan-800",
+                      },
+                      {
+                        href: "/tools/photo-bg",
+                        title: "ছবির ব্যাকগ্রাউন্ড চেঞ্জার",
+                        desc: "সাদা বা নীল ব্যাকগ্রাউন্ড পাসপোর্ট ছবি",
+                        icon: FaFillDrip,
+                        iconBg: "from-cyan-600 to-sky-800",
+                      },
                     ];
                     return (
                       <div
@@ -1342,7 +1422,7 @@ export default function Navbar() {
                           <div className="bg-white rounded-2xl shadow-[0_20px_50px_rgba(10,30,60,0.22)] border border-slate-200 p-3.5 space-y-2.5">
                             <div className="px-2 pt-0.5 pb-2 border-b border-slate-100 flex items-center justify-between">
                               <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                                শিক্ষা নোভা স্মার্ট ইউটিলিটি টুলস (১৩টি ফ্রি টুল)
+                                শিক্ষা নোভা স্মার্ট ইউটিলিটি টুলস (২২টি ফ্রি টুল)
                               </span>
                               <span className="text-[10px] font-extrabold text-[#0d6efd] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
                                 ১০০% ফ্রি

@@ -280,7 +280,7 @@ export default function AdminPage() {
   useEffect(() => {
     const checkLiveTelemetry = async () => {
       try {
-        const [pRes, fRes, cRes, vRes, iRes] = await Promise.all([
+        const [pRes, fRes, cRes, vRes, iRes, eRes] = await Promise.all([
           fetch("/api/admin/purchases", { cache: "no-store" }),
           fetch("/api/coaching-fees?limit=1", { cache: "no-store" }),
           fetch("/api/admin/chat", { cache: "no-store" }),
@@ -293,7 +293,18 @@ export default function AdminPage() {
         const cData = await cRes.json().catch(() => ({}));
         const vData = await vRes.json().catch(() => ({}));
         const iData = await iRes.json().catch(() => ({}));
-        const envRes = arguments_placeholder;
+        const eData = await eRes.json().catch(() => ({}));
+        const activeAiAlerts = Array.isArray(eData?.alerts)
+          ? eData.alerts.filter((a: any) => !a.resolved)
+          : [];
+        if (
+          prevAiAlertCountRef.current !== null &&
+          activeAiAlerts.length > prevAiAlertCountRef.current
+        ) {
+          if (soundEnabled) playNotificationChime(true);
+        }
+        prevAiAlertCountRef.current = activeAiAlerts.length;
+        setAiApiAlerts(activeAiAlerts);
 
         const curPendingPurchases = Array.isArray(pData?.purchases)
           ? pData.purchases.filter((p: any) => p.status === "PENDING").length
@@ -1015,6 +1026,57 @@ export default function AdminPage() {
             </div>
           )}
 
+          {/* Global AI API Limit / Quota Alert Banner (Admin Only) */}
+          {aiApiAlerts.length > 0 && (
+            <div className="p-4 rounded-2xl bg-gradient-to-r from-rose-50 via-amber-50 to-rose-50 border border-rose-300 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-start gap-3">
+                <div className="w-9 h-9 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0 animate-pulse">
+                  <FaCircleExclamation className="w-4 h-4" />
+                </div>
+                <div className="space-y-0.5">
+                  <div className="text-xs sm:text-sm font-black text-rose-900">
+                    AI চ্যাট API Key লিমিট / এরর অ্যালার্ট ({aiApiAlerts.length}টি)
+                  </div>
+                  <p className="text-xs font-semibold text-rose-800">
+                    {aiApiAlerts[0]?.message}
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    handleTabChange("settings");
+                    setTimeout(() => {
+                      document
+                        .getElementById("admin-env-settings-card")
+                        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }, 120);
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-black transition cursor-pointer shadow-xs"
+                >
+                  API Key পরিবর্তন করুন →
+                </button>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    try {
+                      await fetch("/api/admin/env-settings", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ action: "resolve_alert" }),
+                      });
+                      setAiApiAlerts([]);
+                    } catch {}
+                  }}
+                  className="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold transition cursor-pointer"
+                >
+                  সমাধান হয়েছে
+                </button>
+              </div>
+            </div>
+          )}
+
           {/* TAB 0: Dynamic Overview Dashboard */}
           {activeTab === "dashboard" && (
             <AdminDashboard
@@ -1377,6 +1439,13 @@ export default function AdminPage() {
 
               {/* Two-Factor Authentication Settings */}
               <TwoFactorSettingsCard />
+
+              {/* System API Keys & .env Manager */}
+              <AdminEnvSettingsCard
+                onAlertsUpdated={(count) => {
+                  if (count === 0) setAiApiAlerts([]);
+                }}
+              />
 
               {/* Dynamic Landing Page Content Manager */}
               <AdminLandingManager />

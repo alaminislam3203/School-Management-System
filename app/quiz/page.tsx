@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import toast from "react-hot-toast";
+import { recordStudyActivity } from "@/lib/recordStudyStreak";
 import {
   RawQuestion,
   SUBJECT_LIST,
@@ -1029,6 +1030,8 @@ export default function QuizPage() {
     try {
       localStorage.setItem("sn_quiz_results", JSON.stringify(updated));
     } catch {}
+
+    void recordStudyActivity("quiz");
 
     // Save to centralized server API
     fetch("/api/quiz/submissions", {

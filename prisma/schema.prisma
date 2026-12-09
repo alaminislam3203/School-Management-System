@@ -42,6 +42,12 @@ model User {
   rollNumber       Int?           // Student Roll
   twoFactorEnabled Boolean        @default(false)
   isActive         Boolean        @default(true)
+  currentStreak    Int            @default(0)
+  longestStreak    Int            @default(0)
+  lastActiveDate   String?        // YYYY-MM-DD in Asia/Dhaka
+  streakFreezes    Int            @default(1)
+  studyXp          Int            @default(0)
+  streakHistory    String?        // JSON array of recent YYYY-MM-DD active dates
   createdAt        DateTime       @default(now())
   updatedAt        DateTime       @updatedAt
 

@@ -22,6 +22,7 @@ import {
 } from "react-icons/fa6";
 import TwoFactorSettingsCard from "@/components/common/TwoFactorSettingsCard";
 import StudentInstitutionsCard from "@/components/account/StudentInstitutionsCard";
+import StudentStreakCard from "@/components/student/StudentStreakCard";
 import { NCTB_CLASSES } from "@/lib/nctbSubjects";
 
 type StudentTab =
@@ -337,7 +338,9 @@ export default function StudentAccountPage() {
       </Suspense>
       {/* TAB 1: PROFILE */}
       {activeTab === "profile" && (
-        <div className="w-full bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-6">
+        <div className="space-y-6">
+          <StudentStreakCard />
+          <div className="w-full bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-6">
           {/* Avatar Box */}
           <div className="p-4 sm:p-5 bg-slate-50 rounded-2xl border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-4">
@@ -541,6 +544,7 @@ export default function StudentAccountPage() {
               </span>
             </button>
           </form>
+          </div>
         </div>
       )}
 

@@ -28,6 +28,9 @@ export interface Performer {
   examsCount?: number;
   date?: string;
   displayScore?: number;
+  currentStreak?: number;
+  studyXp?: number;
+  rankTier?: { id: string; name: string; bnName: string; emoji: string };
 }
 
 const SUBJECT_OPTIONS = [
@@ -395,10 +398,22 @@ export default function StudentLeaderboardPage() {
 
                   <div className="relative pt-2 flex items-end justify-between">
                     <div className="z-10 max-w-[65%]">
-                      <span className="text-[10px] font-bold text-slate-300 block mb-0.5">
-                        শ্রেণি {rank2.classGrade}
-                        {isMe(rank2) ? " • আপনি" : ""}
-                      </span>
+                      <div className="flex items-center gap-1.5 flex-wrap mb-1">
+                        <span className="text-[10px] font-bold text-slate-300">
+                          শ্রেণি {rank2.classGrade}
+                          {isMe(rank2) ? " • আপনি" : ""}
+                        </span>
+                        {rank2.rankTier && rank2.rankTier.id !== "STARTER" && (
+                          <span className="px-1.5 py-0.5 rounded bg-white/15 text-[9.5px] font-black text-white">
+                            {rank2.rankTier.emoji} {rank2.rankTier.name}
+                          </span>
+                        )}
+                        {(rank2.currentStreak ?? 0) > 0 && (
+                          <span className="px-1.5 py-0.5 rounded bg-orange-500/25 text-[9.5px] font-black text-orange-200">
+                            🔥 {rank2.currentStreak}d
+                          </span>
+                        )}
+                      </div>
                       <h3 className="text-xl sm:text-2xl font-black text-white leading-tight uppercase line-clamp-2 drop-shadow">
                         {rank2.name}
                       </h3>
@@ -485,10 +500,22 @@ export default function StudentLeaderboardPage() {
 
                   <div className="relative pt-2 flex items-end justify-between">
                     <div className="z-10 max-w-[65%]">
-                      <span className="text-[10px] font-bold text-[#facc15] block mb-0.5">
-                        শ্রেণি {rank1.classGrade}
-                        {isMe(rank1) ? " • আপনি" : ""}
-                      </span>
+                      <div className="flex items-center gap-1.5 flex-wrap mb-1">
+                        <span className="text-[10px] font-bold text-[#facc15]">
+                          শ্রেণি {rank1.classGrade}
+                          {isMe(rank1) ? " • আপনি" : ""}
+                        </span>
+                        {rank1.rankTier && rank1.rankTier.id !== "STARTER" && (
+                          <span className="px-1.5 py-0.5 rounded bg-[#facc15]/25 border border-[#facc15]/50 text-[9.5px] font-black text-[#facc15]">
+                            {rank1.rankTier.emoji} {rank1.rankTier.name}
+                          </span>
+                        )}
+                        {(rank1.currentStreak ?? 0) > 0 && (
+                          <span className="px-1.5 py-0.5 rounded bg-orange-500/30 text-[9.5px] font-black text-orange-200">
+                            🔥 {rank1.currentStreak}d
+                          </span>
+                        )}
+                      </div>
                       <h3 className="text-2xl sm:text-3xl font-black text-white leading-tight uppercase line-clamp-2 drop-shadow-md">
                         {rank1.name}
                       </h3>
@@ -579,10 +606,22 @@ export default function StudentLeaderboardPage() {
 
                   <div className="relative pt-2 flex items-end justify-between">
                     <div className="z-10 max-w-[65%]">
-                      <span className="text-[10px] font-bold text-orange-200 block mb-0.5">
-                        শ্রেণি {rank3.classGrade}
-                        {isMe(rank3) ? " • আপনি" : ""}
-                      </span>
+                      <div className="flex items-center gap-1.5 flex-wrap mb-1">
+                        <span className="text-[10px] font-bold text-orange-200">
+                          শ্রেণি {rank3.classGrade}
+                          {isMe(rank3) ? " • আপনি" : ""}
+                        </span>
+                        {rank3.rankTier && rank3.rankTier.id !== "STARTER" && (
+                          <span className="px-1.5 py-0.5 rounded bg-white/15 text-[9.5px] font-black text-white">
+                            {rank3.rankTier.emoji} {rank3.rankTier.name}
+                          </span>
+                        )}
+                        {(rank3.currentStreak ?? 0) > 0 && (
+                          <span className="px-1.5 py-0.5 rounded bg-orange-500/25 text-[9.5px] font-black text-orange-200">
+                            🔥 {rank3.currentStreak}d
+                          </span>
+                        )}
+                      </div>
                       <h3 className="text-xl sm:text-2xl font-black text-white leading-tight uppercase line-clamp-2 drop-shadow">
                         {rank3.name}
                       </h3>
@@ -646,13 +685,23 @@ export default function StudentLeaderboardPage() {
                         </div>
 
                         <div className="min-w-0">
-                          <div className="flex items-center gap-1.5">
+                          <div className="flex items-center gap-1.5 flex-wrap">
                             <h4 className="text-sm sm:text-base font-extrabold text-white truncate max-w-[130px] sm:max-w-[220px]">
                               {performer.name}
                             </h4>
                             {mine && (
                               <span className="px-1.5 py-0.5 rounded bg-[#facc15] text-slate-950 text-[9px] font-black shrink-0">
                                 আপনি
+                              </span>
+                            )}
+                            {performer.rankTier && performer.rankTier.id !== "STARTER" && (
+                              <span className="px-1.5 py-0.5 rounded bg-white/10 text-sky-200 text-[9.5px] font-black shrink-0">
+                                {performer.rankTier.emoji} {performer.rankTier.name}
+                              </span>
+                            )}
+                            {(performer.currentStreak ?? 0) > 0 && (
+                              <span className="px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-300 text-[9.5px] font-black shrink-0">
+                                🔥 {performer.currentStreak}d
                               </span>
                             )}
                           </div>

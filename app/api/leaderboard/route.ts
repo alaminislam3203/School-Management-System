@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
+import { computeRankInfo, type RankTierMeta } from "@/lib/streak";
 
 export const dynamic = "force-dynamic";
 
@@ -20,6 +21,9 @@ export interface LeaderboardPerformer {
   examsCount?: number;
   date?: string;
   displayScore?: number;
+  currentStreak?: number;
+  studyXp?: number;
+  rankTier?: Pick<RankTierMeta, "id" | "name" | "bnName" | "emoji">;
 }
 
 const SUBJECT_MATCHERS: Record<string, string[]> = {
@@ -75,7 +79,14 @@ export async function GET(req: Request) {
       where: Number.isFinite(classFilter) ? { classGrade: classFilter } : undefined,
       include: {
         student: {
-          select: { id: true, name: true, image: true },
+          select: {
+            id: true,
+            name: true,
+            image: true,
+            currentStreak: true,
+            longestStreak: true,
+            studyXp: true,
+          },
         },
       },
       orderBy: { createdAt: "desc" },
@@ -124,13 +135,32 @@ export async function GET(req: Request) {
         role: "STUDENT",
         ...(Number.isFinite(classFilter) ? { classGrade: classFilter } : {}),
       },
-      select: { id: true, name: true, image: true, classGrade: true, rollNumber: true },
+      select: {
+        id: true,
+        name: true,
+        image: true,
+        classGrade: true,
+        rollNumber: true,
+        currentStreak: true,
+        longestStreak: true,
+        studyXp: true,
+      },
       take: 500,
     });
     const userAvatarByClassRoll = new Map<string, string>();
+    const userStatsByClassRoll = new Map<
+      string,
+      { currentStreak: number; longestStreak: number; studyXp: number }
+    >();
     for (const u of studentUsers) {
-      if (u.image && u.classGrade && u.rollNumber) {
-        userAvatarByClassRoll.set(`${u.classGrade}-${u.rollNumber}`, u.image);
+      if (u.classGrade && u.rollNumber) {
+        const crKey = `${u.classGrade}-${u.rollNumber}`;
+        if (u.image) userAvatarByClassRoll.set(crKey, u.image);
+        userStatsByClassRoll.set(crKey, {
+          currentStreak: u.currentStreak,
+          longestStreak: u.longestStreak,
+          studyXp: u.studyXp,
+        });
       }
     }
 
@@ -147,6 +177,9 @@ export async function GET(req: Request) {
         pctSum: number;
         count: number;
         latestDate: Date;
+        currentStreak: number;
+        longestStreak: number;
+        studyXp: number;
       }
     >();
 
@@ -207,6 +240,7 @@ export async function GET(req: Request) {
         existing.count += 1;
         if (r.createdAt > existing.latestDate) existing.latestDate = r.createdAt;
       } else {
+        const crStats = userStatsByClassRoll.get(`${r.classGrade}-${r.rollNumber}`);
         studentAgg.set(key, {
           id: `stu-${r.studentId || `${r.classGrade}-${r.rollNumber}-${r.id}`}`,
           studentId: r.studentId || null,
@@ -217,6 +251,9 @@ export async function GET(req: Request) {
           pctSum: examPct,
           count: 1,
           latestDate: r.createdAt,
+          currentStreak: r.student?.currentStreak ?? crStats?.currentStreak ?? 0,
+          longestStreak: r.student?.longestStreak ?? crStats?.longestStreak ?? 0,
+          studyXp: r.student?.studyXp ?? crStats?.studyXp ?? 0,
         });
       }
     }
@@ -231,6 +268,7 @@ export async function GET(req: Request) {
           att && att.total > 0 ? Math.round((att.present / att.total) * 100) : 100;
         const totalScore = Math.round((avgExamPct * 0.85 + attendancePercent * 0.15) * 10) / 10;
         const attentiveMin = s.count * 35 + (att?.present || 0) * 15;
+        const tier = computeRankInfo(s.longestStreak, s.studyXp).current;
 
         return {
           id: s.id,
@@ -248,6 +286,14 @@ export async function GET(req: Request) {
           examsCount: s.count,
           date: formatBnDate(s.latestDate),
           displayScore: totalScore,
+          currentStreak: s.currentStreak,
+          studyXp: s.studyXp,
+          rankTier: {
+            id: tier.id,
+            name: tier.name,
+            bnName: tier.bnName,
+            emoji: tier.emoji,
+          },
         };
       }
     );

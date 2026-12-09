@@ -8,6 +8,7 @@ import StudentSidebar, {
   StudentMobileMenuButton,
 } from "@/components/student/StudentSidebar";
 import StudentProfileDropdown from "@/components/student/StudentProfileDropdown";
+import StudentStreakBadge from "@/components/student/StudentStreakBadge";
 import { FaBookOpen, FaAward } from "react-icons/fa6";
 
 export default async function StudentLayout({
@@ -80,6 +81,8 @@ export default async function StudentLayout({
               <FaAward className="w-3.5 h-3.5" />
               <span>ফলাফল</span>
             </Link>
+
+            <StudentStreakBadge isLoggedIn={Boolean(session?.user)} />
 
             <div className="flex items-center gap-2 pl-2 border-l border-slate-200">
               <StudentProfileDropdown

@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef, useCallback, Suspense } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { confirmSignOut } from "@/lib/logout";
 import toast from "react-hot-toast";
@@ -22,6 +23,26 @@ import {
 import TwoFactorSettingsCard from "@/components/common/TwoFactorSettingsCard";
 
 type AccountTab = "profile" | "password" | "2fa" | "institution";
+
+function TeacherTabQuerySync({
+  onTabChange,
+}: {
+  onTabChange: (tab: AccountTab) => void;
+}) {
+  const searchParams = useSearchParams();
+  const tab = searchParams.get("tab");
+  useEffect(() => {
+    if (
+      tab === "profile" ||
+      tab === "password" ||
+      tab === "2fa" ||
+      tab === "institution"
+    ) {
+      onTabChange(tab);
+    }
+  }, [tab, onTabChange]);
+  return null;
+}
 
 export default function TeacherAccountPage() {
   const { data: session, update } = useSession();
@@ -216,6 +237,9 @@ export default function TeacherAccountPage() {
 
   return (
     <div className="w-full space-y-6 pb-16 animate-fadeIn">
+      <Suspense fallback={null}>
+        <TeacherTabQuerySync onTabChange={setActiveTab} />
+      </Suspense>
       {/* TAB 1: ACCOUNT & PROFILE */}
       {activeTab === "profile" && (
         <div className="w-full bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-6">

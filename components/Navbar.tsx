@@ -38,7 +38,6 @@ import {
   FaFileShield,
   FaBookOpen,
   FaScissors,
-  FaCalendarDays,
   FaFont,
   FaWandMagicSparkles,
   FaChair,

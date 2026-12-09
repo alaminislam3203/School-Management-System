@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { buildRouteMetadata, BRAND_KEYWORDS } from "@/lib/seoConfig";
+import ToolSeoSchema from "@/components/tools/ToolSeoSchema";
 
 export const metadata: Metadata = buildRouteMetadata({
   title:
@@ -23,5 +24,14 @@ export default function ToolsPdfProtectLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <>
+      <ToolSeoSchema
+        name="PDF সুরক্ষিত করুন (Password ও Watermark যুক্ত করুন)"
+        description="প্রশ্নপত্র, হ্যান্ডনোট বা অফিসিয়াল PDF ফাইলে পাসওয়ার্ড ও ওয়াটারমার্ক যুক্ত করার ফ্রি অনলাইন টুল।"
+        path="/tools/pdf-protect"
+      />
+      {children}
+    </>
+  );
 }

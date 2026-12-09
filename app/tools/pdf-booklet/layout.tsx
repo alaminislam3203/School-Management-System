@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { buildRouteMetadata, BRAND_KEYWORDS } from "@/lib/seoConfig";
+import ToolSeoSchema from "@/components/tools/ToolSeoSchema";
 
 export const metadata: Metadata = buildRouteMetadata({
   title:
@@ -23,5 +24,14 @@ export default function ToolsPdfBookletLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <>
+      <ToolSeoSchema
+        name="PDF Booklet ও Landscape কনভার্টার"
+        description="সাধারণ PDF-কে স্বয়ংক্রিয় Page Reordering সহ A4 কাগজে A5 বুকলেট আকারে রূপান্তর করুন।"
+        path="/tools/pdf-booklet"
+      />
+      {children}
+    </>
+  );
 }

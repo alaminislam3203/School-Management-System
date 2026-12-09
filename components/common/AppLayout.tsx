@@ -13,9 +13,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith('/admin');
   const isTeacher = pathname?.startsWith('/teacher');
+  const isStudentPortal = pathname?.startsWith('/student');
 
-  // If in Admin Panel or Teacher Portal: No Public Navbar, No Public Footer, Full-width screen
-  if (isAdmin || isTeacher) {
+  // If in Admin Panel, Teacher Portal, or Student Portal: No Public Navbar, No Public Footer, Full-width screen
+  if (isAdmin || isTeacher || isStudentPortal) {
     return (
       <div className="min-h-screen bg-slate-100/90 text-slate-800 antialiased">
         <RouteProgressBar />

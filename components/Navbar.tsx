@@ -1978,7 +1978,13 @@ export default function Navbar() {
           >
             <div className="overflow-hidden">
               <div className="py-4 space-y-1.5 px-0.5">
-                {navLinks.map((link) => {
+                {[
+                  ...navLinks.filter((l) => l.href === "/courses"),
+                  ...navLinks.filter((l) => l.href === "/tools"),
+                  ...navLinks.filter(
+                    (l) => l.href !== "/courses" && l.href !== "/tools"
+                  ),
+                ].map((link) => {
                   const Icon = link.icon;
                   const isChildActive = link.children?.some(
                     (c) => pathname === c.href,

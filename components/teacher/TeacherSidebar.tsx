@@ -31,6 +31,23 @@ import {
   FaUser,
   FaLock,
   FaShieldHalved,
+  FaImage,
+  FaFilePdf,
+  FaCalculator,
+  FaScissors,
+  FaFont,
+  FaWandMagicSparkles,
+  FaChair,
+  FaListOl,
+  FaQrcode,
+  FaHeartPulse,
+  FaFileLines,
+  FaArrowsLeftRight,
+  FaFlask,
+  FaIdCard,
+  FaCertificate,
+  FaClock,
+  FaFillDrip,
 } from "react-icons/fa6";
 import {
   FiExternalLink,
@@ -80,7 +97,7 @@ export default function TeacherSidebar({
     pathname.startsWith("/teacher/account")
   );
   const [toolsOpen, setToolsOpen] = useState(
-    pathname.startsWith("/teacher/pdf-tools")
+    pathname.startsWith("/teacher/pdf-tools") || pathname.startsWith("/tools")
   );
   const [activeAccountTab, setActiveAccountTab] = useState("profile");
   const [showBottomBar, setShowBottomBar] = useState(false);
@@ -109,7 +126,7 @@ export default function TeacherSidebar({
     if (pathname.startsWith("/teacher/account")) {
       setSettingsOpen(true);
     }
-    if (pathname.startsWith("/teacher/pdf-tools")) {
+    if (pathname.startsWith("/teacher/pdf-tools") || pathname.startsWith("/tools")) {
       setToolsOpen(true);
     }
     try {
@@ -1020,7 +1037,7 @@ export default function TeacherSidebar({
             </div>
           ))}
 
-          {/* Collapsible টুলস (PDF Tools) Dropdown */}
+          {/* Collapsible টুলস (Tools) Dropdown */}
           {(() => {
             const toolItems = [
               {
@@ -1032,6 +1049,106 @@ export default function TeacherSidebar({
                 name: "PDF to Booklet",
                 href: "/teacher/pdf-tools/booklet",
                 icon: FaBookOpen,
+              },
+              {
+                name: "ছবি ও স্বাক্ষর রিসাইজার",
+                href: "/tools/photo-resizer",
+                icon: FaImage,
+              },
+              {
+                name: "Image to PDF, Merge ও Compress",
+                href: "/tools/pdf-utility",
+                icon: FaFilePdf,
+              },
+              {
+                name: "SSC / HSC / দাখিল GPA ক্যালকুলেটর",
+                href: "/tools/gpa-calculator",
+                icon: FaCalculator,
+              },
+              {
+                name: "Split PDF (পৃষ্ঠা আলাদা)",
+                href: "/tools/pdf-split",
+                icon: FaScissors,
+              },
+              {
+                name: "PDF to JPG কনভার্টার",
+                href: "/tools/pdf-to-image",
+                icon: FaImage,
+              },
+              {
+                name: "বয়স ক্যালকুলেটর",
+                href: "/tools/age-calculator",
+                icon: FaCalendarDays,
+              },
+              {
+                name: "Word & Character Counter",
+                href: "/tools/word-counter",
+                icon: FaFont,
+              },
+              {
+                name: "ডকুমেন্ট স্ক্যানার",
+                href: "/tools/document-scanner",
+                icon: FaWandMagicSparkles,
+              },
+              {
+                name: "পরীক্ষার সিট প্ল্যান মেকার",
+                href: "/tools/seat-plan",
+                icon: FaChair,
+              },
+              {
+                name: "মেধাক্রম / Rank Sorter",
+                href: "/tools/rank-sorter",
+                icon: FaListOl,
+              },
+              {
+                name: "QR Code জেনারেটর",
+                href: "/tools/qr-generator",
+                icon: FaQrcode,
+              },
+              {
+                name: "BMI ক্যালকুলেটর",
+                href: "/tools/bmi-calculator",
+                icon: FaHeartPulse,
+              },
+              {
+                name: "অ্যাসাইনমেন্ট কভার পেজ",
+                href: "/tools/cover-page-maker",
+                icon: FaFileLines,
+              },
+              {
+                name: "বিজয় ↔ ইউনিকোড",
+                href: "/tools/bijoy-unicode",
+                icon: FaArrowsLeftRight,
+              },
+              {
+                name: "ইউনিট কনভার্টার ও সলভার",
+                href: "/tools/unit-converter",
+                icon: FaFlask,
+              },
+              {
+                name: "Study Flashcards",
+                href: "/tools/flashcards",
+                icon: FaLayerGroup,
+              },
+              {
+                name: "প্রবেশপত্র জেনারেটর",
+                href: "/tools/admit-card",
+                icon: FaIdCard,
+              },
+              {
+                name: "প্রত্যয়নপত্র মেকার",
+                href: "/tools/certificate-maker",
+                icon: FaCertificate,
+              },
+              {
+                name: "এক্সাম হল টাইমার",
+                href: "/tools/exam-timer",
+                icon: FaClock,
+              },
+              {
+                name: "ছবির ব্যাকগ্রাউন্ড চেঞ্জার",
+                href: "/tools/photo-bg",
+                icon: FaFillDrip,
               },
             ].filter((t) => {
               if (!normalizedQuery) return true;
@@ -1047,7 +1164,9 @@ export default function TeacherSidebar({
               );
             });
             if (toolItems.length === 0) return null;
-            const isToolsActive = pathname.startsWith("/teacher/pdf-tools");
+            const isToolsActive =
+              pathname.startsWith("/teacher/pdf-tools") ||
+              pathname.startsWith("/tools");
             const isExpanded = (toolsOpen || Boolean(normalizedQuery)) && !effectiveCollapsed;
 
             return (
@@ -1112,7 +1231,7 @@ export default function TeacherSidebar({
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <div className="ml-3 pl-3 border-l border-[#154673] space-y-1">
+                    <div className="ml-3 pl-3 border-l border-[#154673] space-y-1 max-h-[42vh] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
                       {toolItems.map((sub) => {
                         const SubIcon = sub.icon;
                         const isSubActive = pathname.startsWith(sub.href);

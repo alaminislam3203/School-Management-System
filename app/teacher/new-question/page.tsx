@@ -176,6 +176,46 @@ export default function NewQuestionPage() {
   const [isGenerated, setIsGenerated] = useState<boolean>(false);
   const printRef = useRef<HTMLDivElement>(null);
 
+  useEffect(() => {
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      if (sp.get("fromBank") === "1") {
+        const raw = sessionStorage.getItem("sn_question_bank_preload");
+        if (raw) {
+          sessionStorage.removeItem("sn_question_bank_preload");
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed?.questions) && parsed.questions.length > 0) {
+            const mapped: QuestionItem[] = parsed.questions.map(
+              (q: any, idx: number) => ({
+                id: idx + 1,
+                questionType: q.questionType || "MCQ",
+                q: q.q || "",
+                context: q.context || undefined,
+                opts: Array.isArray(q.options) ? q.options : [],
+                ans: typeof q.ans === "number" ? q.ans : 0,
+                marks: typeof q.marks === "number" ? q.marks : undefined,
+                section: q.section || undefined,
+                info: q.boardInfo || "প্রশ্নব্যাংক",
+                boardInfo: q.boardInfo || q.chapter || "প্রশ্নব্যাংক",
+                imageUrl: q.imageUrl || undefined,
+                subQuestions: Array.isArray(q.subQuestions)
+                  ? q.subQuestions
+                  : undefined,
+              })
+            );
+            if (parsed.title) setProgramName(parsed.title);
+            if (parsed.classGrade) setSelectedClassGrade(Number(parsed.classGrade));
+            if (parsed.questionType) setSelectedType(parsed.questionType);
+            setLoadedQuestions(mapped);
+            setGeneratedPaperId(`paper-bank-${Date.now()}`);
+            setIsGenerated(true);
+            toast.success(`${toBnNum(mapped.length)}টি প্রশ্নব্যাংক প্রশ্ন লোড হয়েছে!`);
+          }
+        }
+      }
+    } catch {}
+  }, []);
+
   // All subjects for the currently selected class (exact same list as /quiz)
   const allClassSubjects = useMemo(
     () =>

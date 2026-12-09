@@ -36,6 +36,7 @@ import AdminUsersManager from "@/components/admin/AdminUsersManager";
 import AdminTeachersManager from "@/components/admin/AdminTeachersManager";
 import TwoFactorSettingsCard from "@/components/common/TwoFactorSettingsCard";
 import AdminEnvSettingsCard from "@/components/admin/AdminEnvSettingsCard";
+import AdminQuestionBankManager from "@/components/admin/AdminQuestionBankManager";
 import { playAdminAlertSound, playUrgentAdminRing } from "@/lib/chatSound";
 import { PurchaseRecord } from "@/types";
 import {
@@ -87,6 +88,7 @@ const VALID_ADMIN_TABS: AdminTab[] = [
   "addResult",
   "addPdf",
   "mcqQuiz",
+  "questionBank",
   "gallery",
   "notices",
   "students",
@@ -1202,6 +1204,9 @@ export default function AdminPage() {
 
           {/* TAB 4.98: Global Theme & Font Studio */}
           {activeTab === "appearance" && <AdminAppearanceManager />}
+
+          {/* TAB 4.99: Teacher Question Bank Bulk Upload */}
+          {activeTab === "questionBank" && <AdminQuestionBankManager />}
 
           {/* TAB 5: Admin Profile Photo & Center Settings */}
           {activeTab === "settings" && (

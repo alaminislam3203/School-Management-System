@@ -47,6 +47,7 @@ export type AdminTab =
   | "coachingFees"
   | "addPdf"
   | "mcqQuiz"
+  | "questionBank"
   | "addResult"
   | "gallery"
   | "notices"
@@ -252,6 +253,15 @@ const ADMIN_TAB_VOICE_ALIASES: Record<AdminTab, string[]> = {
     "mcq quiz",
     "model test",
     "online exam",
+  ],
+  questionBank: [
+    "প্রশ্নব্যাংক",
+    "বাল্ক আপলোড",
+    "বোর্ড প্রশ্ন",
+    "সৃজনশীল আপলোড",
+    "question bank",
+    "bulk upload",
+    "board question",
   ],
   addPdf: [
     "পিডিএফ শিট",
@@ -781,6 +791,14 @@ export default function AdminSidebar({
           icon: FaBookOpen,
           badge: "MCQ",
           keywords: "quiz mcq exam",
+        },
+        {
+          id: "questionBank",
+          label: "প্রশ্নব্যাংক (বাল্ক আপলোড)",
+          shortLabel: "প্রশ্নব্যাংক",
+          icon: FaBookOpen,
+          badge: "Bulk",
+          keywords: "question bank bulk upload board medical university",
         },
         {
           id: "addPdf",

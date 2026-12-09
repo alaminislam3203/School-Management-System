@@ -3,6 +3,7 @@ import TeacherSidebar, {
   TeacherMobileMenuButton,
 } from "@/components/teacher/TeacherSidebar";
 import TeacherActionGuard from "@/components/teacher/TeacherActionGuard";
+import TeacherProfileDropdown from "@/components/teacher/TeacherProfileDropdown";
 import Link from "next/link";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
@@ -16,7 +17,6 @@ import {
   FaListUl,
   FaBuildingColumns,
   FaClock,
-  FaRightToBracket,
 } from "react-icons/fa6";
 import { buildRouteMetadata, TEACHER_GLOBAL_KEYWORDS } from "@/lib/seoConfig";
 
@@ -167,33 +167,13 @@ export default async function TeacherLayout({
 
             {/* Profile Pill or Login CTA */}
             <div className="flex items-center gap-2 pl-2 border-l border-slate-200">
-              {isLoggedIn ? (
-                <Link
-                  href="/account"
-                  title={session?.user?.name || "আমার অ্যাকাউন্ট"}
-                  className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border border-slate-300 bg-slate-800 text-white flex items-center justify-center font-bold text-xs uppercase shadow-xs hover:ring-2 hover:ring-blue-500/40 transition"
-                >
-                  {teacherAvatar ? (
-                    <img
-                      src={teacherAvatar}
-                      alt={session?.user?.name || "Teacher"}
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <span>
-                      {session?.user?.name ? session.user.name.charAt(0) : "T"}
-                    </span>
-                  )}
-                </Link>
-              ) : (
-                <Link
-                  href="/login?callbackUrl=/teacher"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white text-xs font-bold transition-colors shadow-xs"
-                >
-                  <FaRightToBracket className="w-3 h-3" />
-                  <span>লগইন</span>
-                </Link>
-              )}
+              <TeacherProfileDropdown
+                isLoggedIn={isLoggedIn}
+                name={session?.user?.name || "শিক্ষক"}
+                email={session?.user?.email || null}
+                avatar={teacherAvatar}
+                institutionName={institution?.institutionName || null}
+              />
             </div>
           </div>
         </header>

@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import { buildRouteMetadata, BRAND_KEYWORDS } from "@/lib/seoConfig";
+
+export const metadata: Metadata = buildRouteMetadata({
+  title:
+    "PDF সুরক্ষিত করুন (Password ও Watermark যুক্ত করুন) — ফ্রি অনলাইন PDF টুল",
+  description:
+    "প্রশ্নপত্র, হ্যান্ডনোট বা অফিসিয়াল PDF ফাইলে ওপেন পাসওয়ার্ড ও প্রতিষ্ঠানের ওয়াটারমার্ক (Watermark) যুক্ত করুন ব্রাউজারেই — ১০০% নিরাপদ ও ফ্রি।",
+  path: "/tools/pdf-protect",
+  keywords: [
+    ...BRAND_KEYWORDS,
+    "pdf password protect online",
+    "add watermark to pdf bangla",
+    "lock pdf with password free",
+    "পিডিএফ পাসওয়ার্ড প্রোটেক্ট",
+    "পিডিএফ ওয়াটারমার্ক",
+  ],
+  ogAlt: "শিক্ষানোভা PDF পাসওয়ার্ড ও ওয়াটারমার্ক টুল",
+});
+
+export default function ToolsPdfProtectLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return <>{children}</>;
+}

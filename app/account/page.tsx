@@ -87,8 +87,17 @@ export default function AccountPage() {
   useEffect(() => {
     if (status === "unauthenticated") {
       router.push("/login");
+    } else if (status === "authenticated") {
+      const role = String(
+        (session?.user as { role?: string } | undefined)?.role || ""
+      ).toUpperCase();
+      if (role === "TEACHER") {
+        router.replace("/teacher/account");
+      } else if (role === "ADMIN") {
+        router.replace("/admin?tab=settings");
+      }
     }
-  }, [status, router]);
+  }, [status, session, router]);
 
   useEffect(() => {
     if (session?.user) {

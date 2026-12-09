@@ -419,3 +419,91 @@ export async function compressPdfFile(file: File): Promise<{
     compressedBytes: blob.size,
   };
 }
+
+/**
+ * Parse page range strings like "1-3, 5, 8-10" into 0-based page indices.
+ */
+export function parsePageRange(rangeText: string, totalPages: number): number[] {
+  const result: number[] = [];
+  const seen = new Set<number>();
+  const parts = String(rangeText || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  for (const part of parts) {
+    if (part.includes("-")) {
+      const [aRaw, bRaw] = part.split("-").map((x) => Number.parseInt(x.trim(), 10));
+      if (Number.isFinite(aRaw) && Number.isFinite(bRaw)) {
+        const start = Math.max(1, Math.min(aRaw, bRaw));
+        const end = Math.min(totalPages, Math.max(aRaw, bRaw));
+        for (let p = start; p <= end; p++) {
+          if (!seen.has(p - 1)) {
+            seen.add(p - 1);
+            result.push(p - 1);
+          }
+        }
+      }
+    } else {
+      const num = Number.parseInt(part, 10);
+      if (Number.isFinite(num) && num >= 1 && num <= totalPages && !seen.has(num - 1)) {
+        seen.add(num - 1);
+        result.push(num - 1);
+      }
+    }
+  }
+  return result;
+}
+
+/**
+ * Split / extract specific pages from a PDF file.
+ */
+export async function splitPdfPages(
+  file: File,
+  rangeText: string
+): Promise<{ blob: Blob; extractedCount: number; totalPages: number }> {
+  const PDFLib = await loadPdfLib();
+  const bytes = await file.arrayBuffer();
+  const src = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
+  const totalPages = src.getPageCount();
+  const indices = parsePageRange(rangeText, totalPages);
+  if (indices.length === 0) {
+    throw new Error(`সঠিক পৃষ্ঠা নম্বর দিন (১ থেকে ${totalPages} এর মধ্যে)`);
+  }
+
+  const out = await PDFLib.PDFDocument.create();
+  const copied = await out.copyPages(src, indices);
+  for (const p of copied) {
+    out.addPage(p);
+  }
+  const saved = await out.save({ useObjectStreams: true });
+  return {
+    blob: new Blob([saved], { type: "application/pdf" }),
+    extractedCount: indices.length,
+    totalPages,
+  };
+}
+
+let pdfJsLoadPromise: Promise<any> | null = null;
+
+export async function loadPdfJs(): Promise<any> {
+  if (typeof window === "undefined") {
+    throw new Error("PDF rendering only runs in browser");
+  }
+  if ((window as any).pdfjsLib) {
+    return (window as any).pdfjsLib;
+  }
+  if (!pdfJsLoadPromise) {
+    pdfJsLoadPromise = (async () => {
+      await loadScript(
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"
+      );
+      const lib = (window as any).pdfjsLib;
+      if (!lib) throw new Error("PDF.js could not be loaded");
+      lib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      return lib;
+    })();
+  }
+  return pdfJsLoadPromise;
+}

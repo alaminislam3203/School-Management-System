@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { confirmSignOut } from "@/lib/logout";
@@ -21,10 +21,13 @@ import {
 } from "react-icons/fa6";
 import TwoFactorSettingsCard from "@/components/common/TwoFactorSettingsCard";
 
+type AccountTab = "profile" | "password" | "2fa" | "institution";
+
 export default function TeacherAccountPage() {
   const { data: session, update } = useSession();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  const [activeTab, setActiveTab] = useState<AccountTab>("profile");
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
   const [savingProfile, setSavingProfile] = useState(false);
@@ -43,6 +46,41 @@ export default function TeacherAccountPage() {
     newPassword: "",
     confirmPassword: "",
   });
+
+  const syncTabFromUrl = useCallback(() => {
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      const t = sp.get("tab");
+      if (t === "profile" || t === "password" || t === "2fa" || t === "institution") {
+        setActiveTab(t);
+      }
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    syncTabFromUrl();
+    const onTabEv = (e: Event) => {
+      const t = (e as CustomEvent<string>).detail;
+      if (t === "profile" || t === "password" || t === "2fa" || t === "institution") {
+        setActiveTab(t);
+      }
+    };
+    window.addEventListener("popstate", syncTabFromUrl);
+    window.addEventListener("teacher-account-tab", onTabEv);
+    return () => {
+      window.removeEventListener("popstate", syncTabFromUrl);
+      window.removeEventListener("teacher-account-tab", onTabEv);
+    };
+  }, [syncTabFromUrl]);
+
+  const switchTab = (tab: AccountTab) => {
+    setActiveTab(tab);
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("tab", tab);
+      window.history.replaceState({}, "", url.toString());
+    } catch {}
+  };
 
   useEffect(() => {
     async function load() {
@@ -186,13 +224,13 @@ export default function TeacherAccountPage() {
               ড্যাশবোর্ড
             </Link>
             <span>/</span>
-            <span className="text-slate-800">আমার অ্যাকাউন্ট</span>
+            <span className="text-slate-800">অ্যাকাউন্ট ও সেটিংস</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-black text-slate-800">
             শিক্ষক অ্যাকাউন্ট ও নিরাপত্তা সেটিংস
           </h1>
           <p className="text-xs text-slate-500 font-medium">
-            টিচার পোর্টালের ভেতর থেকেই আপনার প্রোফাইল, ছবি, পাসওয়ার্ড ও ২FA নিয়ন্ত্রণ করুন।
+            টিচার পোর্টালের ভেতর থেকেই আলাদা ট্যাবে আপনার প্রোফাইল, পাসওয়ার্ড ও ২FA নিয়ন্ত্রণ করুন।
           </p>
         </div>
 
@@ -206,10 +244,41 @@ export default function TeacherAccountPage() {
         </button>
       </div>
 
-      {/* Main Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left: Profile & Photo (7 cols) */}
-        <div className="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-xs space-y-6">
+      {/* Separate Tab Bar */}
+      <div className="bg-white rounded-2xl border border-slate-200 p-2 flex flex-wrap items-center gap-2 shadow-2xs">
+        {[
+          { id: "profile" as const, label: "অ্যাকাউন্ট ও ছবি", icon: FaUser },
+          { id: "password" as const, label: "পাসওয়ার্ড পরিবর্তন", icon: FaLock },
+          { id: "2fa" as const, label: "২FA নিরাপত্তা", icon: FaShieldHalved },
+          {
+            id: "institution" as const,
+            label: "প্রতিষ্ঠান ও প্ল্যান",
+            icon: FaBuildingColumns,
+          },
+        ].map((tab) => {
+          const Icon = tab.icon;
+          const active = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => switchTab(tab.id)}
+              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${
+                active
+                  ? "bg-[#0A1E3C] text-white shadow-sm"
+                  : "text-slate-600 hover:bg-slate-100"
+              }`}
+            >
+              <Icon className="w-3.5 h-3.5" />
+              <span>{tab.label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* TAB 1: ACCOUNT & PROFILE */}
+      {activeTab === "profile" && (
+        <div className="w-full bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-6">
           {/* Avatar Box */}
           <div className="p-4 sm:p-5 bg-slate-50 rounded-2xl border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-4">
@@ -335,23 +404,29 @@ export default function TeacherAccountPage() {
             </button>
           </form>
         </div>
+      )}
 
-        {/* Right: Password Change + Quick Portal Links (5 cols) */}
-        <div className="lg:col-span-5 space-y-6">
-          {/* Password Change Card */}
-          <form
-            onSubmit={handleChangePassword}
-            className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4"
-          >
-            <div className="flex items-center gap-2 pb-2 border-b border-slate-100">
-              <FaLock className="w-4 h-4 text-amber-600" />
-              <h3 className="text-sm font-black text-slate-800">
-                পাসওয়ার্ড পরিবর্তন
-              </h3>
-            </div>
-
+      {/* TAB 2: PASSWORD */}
+      {activeTab === "password" && (
+        <form
+          onSubmit={handleChangePassword}
+          className="w-full bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-4"
+        >
+          <div className="flex items-center gap-2 pb-3 border-b border-slate-100">
+            <FaLock className="w-4 h-4 text-amber-600" />
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
+              <h2 className="text-base font-black text-slate-800">
+                পাসওয়ার্ড পরিবর্তন
+              </h2>
+              <p className="text-xs text-slate-500">
+                অ্যাকাউন্টের নিরাপত্তার জন্য শক্তিশালী পাসওয়ার্ড ব্যবহার করুন।
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
                 বর্তমান পাসওয়ার্ড
               </label>
               <input
@@ -361,12 +436,12 @@ export default function TeacherAccountPage() {
                   setPwForm({ ...pwForm, currentPassword: e.target.value })
                 }
                 placeholder="বর্তমান পাসওয়ার্ড দিন"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:border-amber-500"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold focus:outline-none focus:border-amber-500"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
                 নতুন পাসওয়ার্ড
               </label>
               <input
@@ -375,13 +450,13 @@ export default function TeacherAccountPage() {
                 onChange={(e) =>
                   setPwForm({ ...pwForm, newPassword: e.target.value })
                 }
-                placeholder="কমপক্ষে ৬ অক্ষরের নতুন পাসওয়ার্ড"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:border-amber-500"
+                placeholder="কমপক্ষে ৬ অক্ষর"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold focus:outline-none focus:border-amber-500"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
                 নতুন পাসওয়ার্ড নিশ্চিত করুন
               </label>
               <input
@@ -391,52 +466,58 @@ export default function TeacherAccountPage() {
                   setPwForm({ ...pwForm, confirmPassword: e.target.value })
                 }
                 placeholder="আবার নতুন পাসওয়ার্ড দিন"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:border-amber-500"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold focus:outline-none focus:border-amber-500"
               />
             </div>
+          </div>
 
-            <button
-              type="submit"
-              disabled={savingPassword}
-              className="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-black cursor-pointer disabled:opacity-50"
-            >
-              {savingPassword ? "পরিবর্তন হচ্ছে..." : "পাসওয়ার্ড আপডেট করুন"}
-            </button>
-          </form>
+          <button
+            type="submit"
+            disabled={savingPassword}
+            className="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs sm:text-sm font-black cursor-pointer disabled:opacity-50"
+          >
+            {savingPassword ? "পরিবর্তন হচ্ছে..." : "পাসওয়ার্ড আপডেট করুন"}
+          </button>
+        </form>
+      )}
 
-          {/* Quick Teacher Shortcuts */}
-          <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-2.5">
-            <h3 className="text-xs font-black text-slate-500 uppercase tracking-wider">
-              টিচার পোর্টাল শর্টকাট
-            </h3>
+      {/* TAB 3: 2FA SECURITY */}
+      {activeTab === "2fa" && (
+        <div className="w-full bg-white rounded-2xl border border-slate-200 p-1 shadow-xs">
+          <TwoFactorSettingsCard />
+        </div>
+      )}
+
+      {/* TAB 4: INSTITUTION & PLAN */}
+      {activeTab === "institution" && (
+        <div className="w-full bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-4">
+          <h2 className="text-base font-black text-slate-800">
+            প্রতিষ্ঠান ও সাবস্ক্রিপশন পরিচালনা
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Link
               href="/teacher/institution"
-              className="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-800 transition"
+              className="flex items-center justify-between p-4 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-bold text-slate-800 transition"
             >
-              <span className="inline-flex items-center gap-2">
-                <FaBuildingColumns className="text-emerald-600" />
+              <span className="inline-flex items-center gap-2.5">
+                <FaBuildingColumns className="text-emerald-600 w-4 h-4" />
                 <span>প্রতিষ্ঠানের তথ্য ও সেটিংস</span>
               </span>
-              <FaArrowRight className="w-3 h-3 text-slate-400" />
+              <FaArrowRight className="w-3.5 h-3.5 text-slate-400" />
             </Link>
             <Link
               href="/teacher/subscription"
-              className="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-800 transition"
+              className="flex items-center justify-between p-4 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-bold text-slate-800 transition"
             >
-              <span className="inline-flex items-center gap-2">
-                <FaCreditCard className="text-[#0d6efd]" />
+              <span className="inline-flex items-center gap-2.5">
+                <FaCreditCard className="text-[#0d6efd] w-4 h-4" />
                 <span>সাবস্ক্রিপশন ও প্ল্যান</span>
               </span>
-              <FaArrowRight className="w-3 h-3 text-slate-400" />
+              <FaArrowRight className="w-3.5 h-3.5 text-slate-400" />
             </Link>
           </div>
         </div>
-      </div>
-
-      {/* 2FA Security Card */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-1 shadow-xs">
-        <TwoFactorSettingsCard />
-      </div>
+      )}
     </div>
   );
 }

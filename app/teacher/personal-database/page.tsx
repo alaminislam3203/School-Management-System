@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useCallback } from "react";
 import Link from "next/link";
+import { useSession } from "next-auth/react";
 import {
   FaDatabase,
   FaPlus,
@@ -63,8 +64,18 @@ const PUB_STATUS_META: Record<QuestionPubStatus, { label: string; cls: string }>
 };
 
 export default function PersonalDatabasePage() {
+  const { status: sessionStatus } = useSession();
   const [activeTab, setActiveTab] = useState<"bank" | "create" | "neon">("bank");
   const [sourceTab, setSourceTab] = useState<"my" | "institute" | "community">("my");
+
+  const switchTab = useCallback((tab: "bank" | "create" | "neon") => {
+    setActiveTab(tab);
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("tab", tab);
+      window.history.replaceState({}, "", url.toString());
+    } catch {}
+  }, []);
 
   // Connection state
   const [neonConnected, setNeonConnected] = useState(false);
@@ -130,47 +141,90 @@ export default function PersonalDatabasePage() {
     }
   }, [dynamicChapters, chapter]);
 
-  const loadNeonStatus = async () => {
+  const loadNeonStatus = useCallback(async () => {
     try {
       const res = await fetch("/api/teacher/personal-db/connect", {
         cache: "no-store",
       });
       const data = await res.json();
       if (data?.success) {
-        setNeonConnected(Boolean(data.connected));
+        const isConn = Boolean(data.connected);
+        setNeonConnected(isConn);
         setMaskedUrl(data.maskedUrl || null);
         setConnectedAt(data.connectedAt || null);
+        try {
+          if (isConn) {
+            localStorage.setItem(
+              "sn_neon_status_v1",
+              JSON.stringify({
+                connected: true,
+                maskedUrl: data.maskedUrl || null,
+                connectedAt: data.connectedAt || null,
+              })
+            );
+          } else {
+            localStorage.removeItem("sn_neon_status_v1");
+          }
+        } catch {}
       }
     } catch {}
-  };
+  }, []);
 
-  const loadQuestions = async (src = sourceTab) => {
-    setLoadingQs(true);
-    try {
-      const res = await fetch(
-        `/api/teacher/personal-db/questions?source=${src}`,
-        { cache: "no-store" }
-      );
-      const data = await res.json();
-      if (data?.success && Array.isArray(data.questions)) {
-        setQuestions(data.questions);
-      } else {
-        setQuestions([]);
+  const loadQuestions = useCallback(
+    async (src = sourceTab) => {
+      setLoadingQs(true);
+      try {
+        const res = await fetch(
+          `/api/teacher/personal-db/questions?source=${src}`,
+          { cache: "no-store" }
+        );
+        const data = await res.json();
+        if (data?.success && Array.isArray(data.questions)) {
+          setQuestions(data.questions);
+          if (typeof data.usingCustomNeon === "boolean") {
+            setNeonConnected(data.usingCustomNeon);
+          }
+        } else {
+          setQuestions([]);
+        }
+      } catch {
+        toast.error("প্রশ্ন লোড করতে সমস্যা হয়েছে");
+      } finally {
+        setLoadingQs(false);
       }
-    } catch {
-      toast.error("প্রশ্ন লোড করতে সমস্যা হয়েছে");
-    } finally {
-      setLoadingQs(false);
-    }
-  };
+    },
+    [sourceTab]
+  );
 
+  // Restore activeTab from URL ?tab=... and optimistic Neon status on mount
   useEffect(() => {
-    loadNeonStatus();
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const t = params.get("tab");
+      if (t === "bank" || t === "create" || t === "neon") {
+        setActiveTab(t);
+      }
+      const cached = localStorage.getItem("sn_neon_status_v1");
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed?.connected) {
+          setNeonConnected(true);
+          setMaskedUrl(parsed.maskedUrl || null);
+          setConnectedAt(parsed.connectedAt || null);
+        }
+      }
+    } catch {}
   }, []);
 
   useEffect(() => {
+    if (sessionStatus === "loading") return;
+    loadNeonStatus();
+  }, [sessionStatus, loadNeonStatus]);
+
+  useEffect(() => {
+    if (sessionStatus === "loading") return;
     loadQuestions(sourceTab);
-  }, [sourceTab]);
+  }, [sessionStatus, sourceTab, loadQuestions]);
 
   const handleConnectNeon = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -195,6 +249,16 @@ export default function PersonalDatabasePage() {
       setMaskedUrl(data.maskedUrl);
       setConnectedAt(data.connectedAt);
       setConnInput("");
+      try {
+        localStorage.setItem(
+          "sn_neon_status_v1",
+          JSON.stringify({
+            connected: true,
+            maskedUrl: data.maskedUrl || null,
+            connectedAt: data.connectedAt || null,
+          })
+        );
+      } catch {}
       toast.success(data.message || "Neon DB সফলভাবে যুক্ত হয়েছে!", { id: tId });
       loadQuestions(sourceTab);
     } catch {
@@ -221,6 +285,9 @@ export default function PersonalDatabasePage() {
       setNeonConnected(false);
       setMaskedUrl(null);
       setConnectedAt(null);
+      try {
+        localStorage.removeItem("sn_neon_status_v1");
+      } catch {}
       toast.success(data.message || "ডিসকানেক্ট করা হয়েছে");
       loadQuestions(sourceTab);
     } catch {
@@ -390,7 +457,7 @@ export default function PersonalDatabasePage() {
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           <button
             type="button"
-            onClick={() => setActiveTab("neon")}
+            onClick={() => switchTab("neon")}
             className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
               neonConnected
                 ? "bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100"
@@ -409,7 +476,7 @@ export default function PersonalDatabasePage() {
             type="button"
             onClick={() => {
               resetForm();
-              setActiveTab("create");
+              switchTab("create");
             }}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-xs transition cursor-pointer"
           >
@@ -423,7 +490,7 @@ export default function PersonalDatabasePage() {
       <div className="bg-white rounded-2xl border border-slate-200 p-2 flex flex-wrap items-center gap-2 shadow-2xs">
         <button
           type="button"
-          onClick={() => setActiveTab("bank")}
+          onClick={() => switchTab("bank")}
           className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${
             activeTab === "bank"
               ? "bg-[#0A1E3C] text-white shadow-sm"
@@ -436,7 +503,7 @@ export default function PersonalDatabasePage() {
 
         <button
           type="button"
-          onClick={() => setActiveTab("create")}
+          onClick={() => switchTab("create")}
           className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${
             activeTab === "create"
               ? "bg-emerald-600 text-white shadow-sm"
@@ -449,7 +516,7 @@ export default function PersonalDatabasePage() {
 
         <button
           type="button"
-          onClick={() => setActiveTab("neon")}
+          onClick={() => switchTab("neon")}
           className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${
             activeTab === "neon"
               ? "bg-[#0d6efd] text-white shadow-sm"

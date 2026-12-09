@@ -6,14 +6,8 @@ import AppLayout from "@/components/common/AppLayout";
 import AppearanceLiveSync from "@/components/common/AppearanceLiveSync";
 import { Toaster } from "react-hot-toast";
 import { migrateExistingQuestionsDir } from "@/lib/quizStorage";
-import {
-  DEFAULT_APPEARANCE,
-  generateAppearanceCss,
-} from "@/lib/appearance";
-import {
-  getSiteAppearance,
-  scanLocalFontFaces,
-} from "@/lib/appearanceServer";
+import { DEFAULT_APPEARANCE, generateAppearanceCss } from "@/lib/appearance";
+import { getSiteAppearance, scanLocalFontFaces } from "@/lib/appearanceServer";
 import {
   BRAND_KEYWORDS,
   STUDENT_COACHING_KEYWORDS,
@@ -153,7 +147,7 @@ export const metadata: Metadata = {
       ...BRAND_KEYWORDS,
       ...TEACHER_GLOBAL_KEYWORDS,
       ...STUDENT_COACHING_KEYWORDS,
-    ])
+    ]),
   ),
   authors: [
     {
@@ -196,7 +190,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "শিক্ষানোভা (Shikkha Nova) — প্রশ্ন তৈরি, OMR স্ক্যানার ও অনলাইন কোচিং",
+    title:
+      "শিক্ষানোভা (Shikkha Nova) — প্রশ্ন তৈরি, OMR স্ক্যানার ও অনলাইন কোচিং",
     description:
       "১ ক্লিকে প্রশ্ন তৈরি, ক্যামেরা OMR চেকার, স্মার্টবোর্ড ও ৪র্থ-১২শ শ্রেণির অনলাইন MCQ, শিট ও রেজাল্ট প্ল্যাটফর্ম।",
     images: ["https://shikkhanova.com/og-image.png"],
@@ -548,7 +543,7 @@ export default async function RootLayout({
   const appearanceCss = generateAppearanceCss(
     appearance,
     localFonts.faces,
-    localFonts.families
+    localFonts.families,
   );
 
   return (

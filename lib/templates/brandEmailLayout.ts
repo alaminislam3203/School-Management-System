@@ -3,6 +3,7 @@ import fs from "fs";
 import nodemailer from "nodemailer";
 import { Resend } from "resend";
 import { addSentEmailLog } from "@/lib/emailLogStore";
+import { getEffectiveEnvBatch } from "@/lib/envConfig";
 
 export const getSiteUrl = (): string => {
   const envUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXTAUTH_URL;
@@ -390,21 +391,32 @@ export async function sendBrandEmail({
   const htmlPublic = buildHtml(false);
   let lastError = "Email credentials are not configured";
 
+  const emailEnv = await getEffectiveEnvBatch([
+    "GMAIL_USER",
+    "GMAIL_PASS",
+    "RESEND_API_KEY",
+    "RESEND_FROM_EMAIL",
+  ]);
+  const gmailUser = emailEnv.GMAIL_USER;
+  const gmailPass = emailEnv.GMAIL_PASS;
+  const resendApiKey = emailEnv.RESEND_API_KEY;
+  const resendFromEmail = emailEnv.RESEND_FROM_EMAIL;
+
   // 1. Try Gmail SMTP first when configured so inline CID logo.png always attaches
-  if (process.env.GMAIL_USER && process.env.GMAIL_PASS) {
+  if (gmailUser && gmailPass) {
     try {
       const transporter = nodemailer.createTransport({
         service: "gmail",
         auth: {
-          user: process.env.GMAIL_USER,
-          pass: process.env.GMAIL_PASS,
+          user: gmailUser,
+          pass: gmailPass,
         },
       });
 
       await transporter.sendMail({
-        from: `"${BRAND_NAME_BN}" <${process.env.GMAIL_USER}>`,
+        from: `"${BRAND_NAME_BN}" <${gmailUser}>`,
         to,
-        replyTo: replyTo || process.env.GMAIL_USER,
+        replyTo: replyTo || gmailUser,
         subject,
         text,
         html: htmlCid,
@@ -414,7 +426,7 @@ export async function sendBrandEmail({
         to: toStr,
         subject,
         textPreview: (text || "").replace(/\s+/g, " ").slice(0, 240) || subject,
-        replyTo: replyTo || process.env.GMAIL_USER || null,
+        replyTo: replyTo || gmailUser || null,
         provider: "nodemailer",
         status: "sent",
       }).catch(() => {});
@@ -427,11 +439,11 @@ export async function sendBrandEmail({
   }
 
   // 2. Fallback to Resend if configured
-  if (process.env.RESEND_API_KEY) {
+  if (resendApiKey) {
     try {
-      const resend = new Resend(process.env.RESEND_API_KEY);
+      const resend = new Resend(resendApiKey);
       const fromSender =
-        process.env.RESEND_FROM_EMAIL ||
+        resendFromEmail ||
         `${BRAND_NAME} <onboarding@resend.dev>`;
       const res = await resend.emails.send({
         from: fromSender,

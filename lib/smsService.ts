@@ -1,5 +1,6 @@
 import prisma from '@/lib/prisma';
 import { getDbSetting, setDbSetting } from '@/lib/dbSettings';
+import { getEffectiveEnv, getEffectiveEnvBatch } from '@/lib/envConfig';
 
 export const BULK_SMS_ENABLED_KEY = 'is_bulk_sms_enabled';
 
@@ -160,7 +161,7 @@ export async function clearSmsLogs(): Promise<void> {
  * Check BulkSMSBD account balance
  */
 export async function checkSmsBalance(): Promise<SmsBalanceResponse> {
-  const apiKey = process.env.BULKSMSBD_API_KEY || '';
+  const apiKey = (await getEffectiveEnv('BULKSMSBD_API_KEY')) || '';
   
   if (!apiKey || apiKey === 'YOUR_BULKSMSBD_API_KEY') {
     return {
@@ -255,10 +256,15 @@ export async function sendBulkSms(params: SmsSendParams): Promise<{
     };
   }
 
-  const apiKey = process.env.BULKSMSBD_API_KEY || '';
+  const smsEnv = await getEffectiveEnvBatch([
+    'BULKSMSBD_API_KEY',
+    'BULKSMSBD_SENDER_ID',
+    'BULKSMSBD_API_URL',
+  ]);
+  const apiKey = smsEnv.BULKSMSBD_API_KEY || '';
   const resolvedSenderId =
-    senderId || process.env.BULKSMSBD_SENDER_ID || '8809617618999';
-  const apiUrl = process.env.BULKSMSBD_API_URL || 'http://bulksmsbd.net/api/smsapi';
+    senderId || smsEnv.BULKSMSBD_SENDER_ID || '8809617618999';
+  const apiUrl = smsEnv.BULKSMSBD_API_URL || 'http://bulksmsbd.net/api/smsapi';
 
   const logId = `sms-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
   const commaSeparatedNumbers = validNumbers.join(',');

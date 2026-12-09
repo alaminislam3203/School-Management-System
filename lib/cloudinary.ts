@@ -1,4 +1,5 @@
 import crypto from 'crypto';
+import { getEffectiveEnvBatch } from '@/lib/envConfig';
 
 /**
  * Checks whether Cloudinary credentials have been configured in .env
@@ -31,9 +32,14 @@ export async function uploadToCloudinary(
   publicIdPrefix?: string,
   options?: { isPdf?: boolean }
 ): Promise<string> {
-  const cloudName = process.env.CLOUDINARY_CLOUD_NAME?.trim();
-  const apiKey = process.env.CLOUDINARY_API_KEY?.trim();
-  const apiSecret = process.env.CLOUDINARY_API_SECRET?.trim();
+  const cloudEnv = await getEffectiveEnvBatch([
+    'CLOUDINARY_CLOUD_NAME',
+    'CLOUDINARY_API_KEY',
+    'CLOUDINARY_API_SECRET',
+  ]);
+  const cloudName = cloudEnv.CLOUDINARY_CLOUD_NAME?.trim();
+  const apiKey = cloudEnv.CLOUDINARY_API_KEY?.trim();
+  const apiSecret = cloudEnv.CLOUDINARY_API_SECRET?.trim();
 
   if (!cloudName || !apiKey || !apiSecret) {
     throw new Error('Cloudinary এনভায়রনমেন্ট ভেরিয়েবল (CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET) পাওয়া যায়নি');

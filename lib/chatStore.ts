@@ -2,6 +2,11 @@ import { prisma } from "@/lib/prisma";
 import { randomUUID } from "crypto";
 import fs from "fs";
 import path from "path";
+import {
+  getEffectiveEnv,
+  getEffectiveEnvBatch,
+  resolveAiApiAlertsByProvider,
+} from "@/lib/envConfig";
 
 export interface ChatSessionRecord {
   id: string;
@@ -734,10 +739,18 @@ function readAiEnvFromDisk(): Record<string, string> {
   return result;
 }
 
+export function invalidateAiConfigCache() {
+  cachedAiConfig = null;
+}
+
 export function getOpenRouterApiKey(): string {
   const fromProcess = (process.env.OPENROUTER_API_KEY || "").trim();
   if (fromProcess) return fromProcess;
   return (readAiEnvFromDisk().OPENROUTER_API_KEY || "").trim();
+}
+
+export async function getOpenRouterApiKeyAsync(): Promise<string> {
+  return await getEffectiveEnv("OPENROUTER_API_KEY");
 }
 
 export async function getAiConfig(): Promise<AiChatConfig> {
@@ -745,9 +758,14 @@ export async function getAiConfig(): Promise<AiChatConfig> {
     return cachedAiConfig.data;
   }
 
-  const diskEnv = readAiEnvFromDisk();
+  const [diskEnv, effectiveBatch] = await Promise.all([
+    Promise.resolve(readAiEnvFromDisk()),
+    getEffectiveEnvBatch(["GEMINI_API_KEY", "GROQ_API_KEY", "OPENAI_API_KEY"]),
+  ]);
+
   const defaults: AiChatConfig = {
     geminiApiKey: (
+      effectiveBatch.GEMINI_API_KEY ||
       process.env.GEMINI_API_KEY ||
       process.env.GOOGLE_GENERATIVE_AI_API_KEY ||
       process.env.GOOGLE_API_KEY ||
@@ -756,8 +774,18 @@ export async function getAiConfig(): Promise<AiChatConfig> {
       diskEnv.GOOGLE_API_KEY ||
       ""
     ).trim(),
-    groqApiKey: (process.env.GROQ_API_KEY || diskEnv.GROQ_API_KEY || "").trim(),
-    openaiApiKey: (process.env.OPENAI_API_KEY || diskEnv.OPENAI_API_KEY || "").trim(),
+    groqApiKey: (
+      effectiveBatch.GROQ_API_KEY ||
+      process.env.GROQ_API_KEY ||
+      diskEnv.GROQ_API_KEY ||
+      ""
+    ).trim(),
+    openaiApiKey: (
+      effectiveBatch.OPENAI_API_KEY ||
+      process.env.OPENAI_API_KEY ||
+      diskEnv.OPENAI_API_KEY ||
+      ""
+    ).trim(),
     preferredModel: "auto",
     customInstructions: "",
     autoReplyEnabled: true,
@@ -770,9 +798,9 @@ export async function getAiConfig(): Promise<AiChatConfig> {
     if (row?.value) {
       const parsed = JSON.parse(row.value) as Partial<AiChatConfig>;
       const resolved: AiChatConfig = {
-        geminiApiKey: parsed.geminiApiKey?.trim() || defaults.geminiApiKey,
-        groqApiKey: parsed.groqApiKey?.trim() || defaults.groqApiKey,
-        openaiApiKey: parsed.openaiApiKey?.trim() || defaults.openaiApiKey,
+        geminiApiKey: effectiveBatch.GEMINI_API_KEY || parsed.geminiApiKey?.trim() || defaults.geminiApiKey,
+        groqApiKey: effectiveBatch.GROQ_API_KEY || parsed.groqApiKey?.trim() || defaults.groqApiKey,
+        openaiApiKey: effectiveBatch.OPENAI_API_KEY || parsed.openaiApiKey?.trim() || defaults.openaiApiKey,
         preferredModel: parsed.preferredModel || "auto",
         customInstructions: parsed.customInstructions || "",
         autoReplyEnabled: parsed.autoReplyEnabled !== false,
@@ -822,6 +850,15 @@ export async function saveAiConfig(
       create: { key: "ai_chat_config", value: JSON.stringify(nextConfig) },
     });
     cachedAiConfig = { data: nextConfig, ts: Date.now() };
+    if (config.geminiApiKey?.trim()) {
+      await resolveAiApiAlertsByProvider("gemini");
+    }
+    if (config.groqApiKey?.trim()) {
+      await resolveAiApiAlertsByProvider("groq");
+    }
+    if (config.openaiApiKey?.trim()) {
+      await resolveAiApiAlertsByProvider("openai");
+    }
   } catch (err) {
     console.warn("[ChatStore] saveAiConfig DB warning:", err);
   }

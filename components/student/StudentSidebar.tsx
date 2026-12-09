@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef, useCallback, Suspense } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
+import toast from "react-hot-toast";
+import { normalizeVoiceKey } from "@/lib/voiceNavigation";
 import {
   FaUser,
   FaLock,
@@ -46,6 +48,23 @@ export function StudentMobileMenuButton() {
       <FaBars className="w-4 h-4" />
     </button>
   );
+}
+
+function StudentSidebarTabSync({
+  pathname,
+  onTabChange,
+}: {
+  pathname: string;
+  onTabChange: (tab: string) => void;
+}) {
+  const searchParams = useSearchParams();
+  const tab = searchParams.get("tab");
+  useEffect(() => {
+    if (pathname.startsWith("/student/account")) {
+      onTabChange(tab || "profile");
+    }
+  }, [pathname, tab, onTabChange]);
+  return null;
 }
 
 export default function StudentSidebar({
@@ -174,44 +193,76 @@ export default function StudentSidebar({
   const handleVoiceTranscript = useCallback(
     (transcript: string) => {
       const clean = transcript.trim();
-      if (!clean) return;
-      const lower = clean.toLowerCase();
-
-      if (lower.includes("পাসওয়ার্ড") || lower.includes("password")) {
-        setVoiceFeedback({ type: "success", text: `যাচ্ছি: পাসওয়ার্ড পরিবর্তন` });
-        navigateTab("password");
-      } else if (lower.includes("2fa") || lower.includes("নিরাপত্তা") || lower.includes("টু ফ্যাক্টর")) {
-        setVoiceFeedback({ type: "success", text: `যাচ্ছি: ২FA নিরাপত্তা` });
-        navigateTab("2fa");
-      } else if (lower.includes("প্রতিষ্ঠান") || lower.includes("ফলাফল")) {
-        setVoiceFeedback({ type: "success", text: `যাচ্ছি: প্রতিষ্ঠান ও ফলাফল` });
-        navigateTab("institutions");
-      } else if (lower.includes("শিক্ষক")) {
-        setVoiceFeedback({ type: "success", text: `যাচ্ছি: শিক্ষক হওয়ার আবেদন` });
-        navigateTab("become-teacher");
-      } else if (lower.includes("প্রোফাইল") || lower.includes("অ্যাকাউন্ট") || lower.includes("ছবি")) {
-        setVoiceFeedback({ type: "success", text: `যাচ্ছি: অ্যাকাউন্ট ও ছবি` });
-        navigateTab("profile");
-      } else if (lower.includes("কুইজ") || lower.includes("quiz")) {
-        setMenuQuery("");
-        setVoiceFeedback({ type: "success", text: `যাচ্ছি: অনলাইন কুইজ` });
-        router.push("/quiz");
-      } else if (lower.includes("কোর্স") || lower.includes("course")) {
-        setMenuQuery("");
-        setVoiceFeedback({ type: "success", text: `যাচ্ছি: আমার কোর্সসমূহ` });
-        router.push("/courses");
-      } else if (lower.includes("শিট") || lower.includes("pdf")) {
-        setMenuQuery("");
-        setVoiceFeedback({ type: "success", text: `যাচ্ছি: শিট ও হ্যান্ডনোট` });
-        router.push("/pdfs");
-      } else {
-        setMenuQuery(clean);
+      if (!clean) {
         setVoiceFeedback({
           type: "warn",
-          text: `"${clean}" ফিল্টার করা হয়েছে`,
+          text: "ঠিকমতো শুনতে পাইনি, অনুগ্রহ করে আবার বলুন।",
+        });
+        scheduleFeedbackClear(5000);
+        return;
+      }
+      const norm = normalizeVoiceKey(clean);
+
+      if (norm.includes(normalizeVoiceKey("পাসওয়ার্ড")) || norm.includes("password")) {
+        setMenuQuery("");
+        setVoiceFeedback({ type: "success", text: `✓ "${clean}" → পাসওয়ার্ড পরিবর্তন` });
+        navigateTab("password");
+        toast.success("🎙️ পাসওয়ার্ড পরিবর্তন ওপেন করা হয়েছে");
+      } else if (
+        norm.includes("2fa") ||
+        norm.includes(normalizeVoiceKey("২এফএ")) ||
+        norm.includes(normalizeVoiceKey("নিরাপত্তা")) ||
+        norm.includes(normalizeVoiceKey("টু ফ্যাক্টর"))
+      ) {
+        setMenuQuery("");
+        setVoiceFeedback({ type: "success", text: `✓ "${clean}" → ২FA নিরাপত্তা` });
+        navigateTab("2fa");
+        toast.success("🎙️ ২FA নিরাপত্তা ওপেন করা হয়েছে");
+      } else if (norm.includes(normalizeVoiceKey("প্রতিষ্ঠান")) || norm.includes(normalizeVoiceKey("ফলাফল"))) {
+        setMenuQuery("");
+        setVoiceFeedback({ type: "success", text: `✓ "${clean}" → প্রতিষ্ঠান ও ফলাফল` });
+        navigateTab("institutions");
+        toast.success("🎙️ প্রতিষ্ঠান ও ফলাফল ওপেন করা হয়েছে");
+      } else if (norm.includes(normalizeVoiceKey("শিক্ষক"))) {
+        setMenuQuery("");
+        setVoiceFeedback({ type: "success", text: `✓ "${clean}" → শিক্ষক হওয়ার আবেদন` });
+        navigateTab("become-teacher");
+        toast.success("🎙️ শিক্ষক হওয়ার আবেদন ওপেন করা হয়েছে");
+      } else if (
+        norm.includes(normalizeVoiceKey("প্রোফাইল")) ||
+        norm.includes(normalizeVoiceKey("অ্যাকাউন্ট")) ||
+        norm.includes(normalizeVoiceKey("একাউন্ট")) ||
+        norm.includes(normalizeVoiceKey("ছবি"))
+      ) {
+        setMenuQuery("");
+        setVoiceFeedback({ type: "success", text: `✓ "${clean}" → অ্যাকাউন্ট ও ছবি` });
+        navigateTab("profile");
+        toast.success("🎙️ অ্যাকাউন্ট ও ছবি ওপেন করা হয়েছে");
+      } else if (norm.includes(normalizeVoiceKey("কুইজ")) || norm.includes("quiz")) {
+        setMenuQuery("");
+        setMobileOpen(false);
+        setVoiceFeedback({ type: "success", text: `✓ "${clean}" → অনলাইন কুইজ` });
+        router.push("/quiz");
+        toast.success("🎙️ অনলাইন কুইজ ওপেন করা হয়েছে");
+      } else if (norm.includes(normalizeVoiceKey("কোর্স")) || norm.includes("course")) {
+        setMenuQuery("");
+        setMobileOpen(false);
+        setVoiceFeedback({ type: "success", text: `✓ "${clean}" → আমার কোর্সসমূহ` });
+        router.push("/courses");
+        toast.success("🎙️ আমার কোর্সসমূহ ওপেন করা হয়েছে");
+      } else if (norm.includes(normalizeVoiceKey("শিট")) || norm.includes("pdf") || norm.includes(normalizeVoiceKey("নোট"))) {
+        setMenuQuery("");
+        setMobileOpen(false);
+        setVoiceFeedback({ type: "success", text: `✓ "${clean}" → শিট ও হ্যান্ডনোট` });
+        router.push("/pdfs");
+        toast.success("🎙️ শিট ও হ্যান্ডনোট ওপেন করা হয়েছে");
+      } else {
+        setVoiceFeedback({
+          type: "error",
+          text: `"${clean}" নামে বা সম্পর্কিত কোনো মেন্যু পাওয়া যায়নি। আবার বলুন।`,
         });
       }
-      scheduleFeedbackClear(3500);
+      scheduleFeedbackClear(4500);
     },
     [navigateTab, router, scheduleFeedbackClear]
   );
@@ -296,15 +347,15 @@ export default function StudentSidebar({
     return () => window.removeEventListener("keydown", onKey);
   }, [toggleVoiceNavigation, stopVoiceNav]);
 
-  const q = menuQuery.trim().toLowerCase();
+  const q = normalizeVoiceKey(menuQuery);
   const filteredMain = q
-    ? mainItems.filter((i) => i.label.toLowerCase().includes(q))
+    ? mainItems.filter((i) => normalizeVoiceKey(i.label).includes(q))
     : mainItems;
   const filteredSettings = q
-    ? settingItems.filter((i) => i.label.toLowerCase().includes(q))
+    ? settingItems.filter((i) => normalizeVoiceKey(i.label).includes(q))
     : settingItems;
   const filteredStudy = q
-    ? studyLinks.filter((i) => i.label.toLowerCase().includes(q))
+    ? studyLinks.filter((i) => normalizeVoiceKey(i.label).includes(q))
     : studyLinks;
 
   const sidebarContent = (
@@ -691,6 +742,12 @@ export default function StudentSidebar({
 
   return (
     <>
+      <Suspense fallback={null}>
+        <StudentSidebarTabSync
+          pathname={pathname}
+          onTabChange={setActiveTab}
+        />
+      </Suspense>
       {/* Mobile Animated Backdrop & Slide-in Drawer matching TeacherSidebar */}
       <div
         className={`lg:hidden fixed inset-0 z-50 flex transition-visibility duration-300 ${

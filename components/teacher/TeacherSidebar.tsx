@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef, useCallback, Suspense } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import toast from "react-hot-toast";
 import { TEACHER_NAV_TARGETS, matchVoiceTarget } from "@/lib/voiceNavigation";
 import {
@@ -47,6 +47,26 @@ import { signOut, useSession } from "next-auth/react";
 
 interface TeacherSidebarProps {
   institutionName?: string;
+}
+
+function TeacherSidebarTabSync({
+  pathname,
+  onTabChange,
+  onAccountRoute,
+}: {
+  pathname: string;
+  onTabChange: (tab: string) => void;
+  onAccountRoute: () => void;
+}) {
+  const searchParams = useSearchParams();
+  const tab = searchParams.get("tab");
+  useEffect(() => {
+    if (pathname.startsWith("/teacher/account")) {
+      onAccountRoute();
+      onTabChange(tab || "profile");
+    }
+  }, [pathname, tab, onTabChange, onAccountRoute]);
+  return null;
 }
 
 export default function TeacherSidebar({
@@ -662,19 +682,19 @@ export default function TeacherSidebar({
     };
   }, [stopVoiceNav]);
 
-  const normalizedQuery = menuQuery.trim().toLowerCase();
+  const normalizedQuery = menuQuery.normalize("NFC").trim().toLowerCase();
   const filteredSections = menuSections
     .map((sec) => ({
       ...sec,
       items: sec.items.filter((item) => {
         if (!normalizedQuery) return true;
-        if (item.name.toLowerCase().includes(normalizedQuery)) return true;
+        if (item.name.normalize("NFC").toLowerCase().includes(normalizedQuery)) return true;
         const navMeta = TEACHER_NAV_TARGETS.find((t) => t.href === item.href);
         if (
           navMeta &&
-          (navMeta.title.toLowerCase().includes(normalizedQuery) ||
+          (navMeta.title.normalize("NFC").toLowerCase().includes(normalizedQuery) ||
             navMeta.aliases.some((a) =>
-              a.toLowerCase().includes(normalizedQuery),
+              a.normalize("NFC").toLowerCase().includes(normalizedQuery),
             ))
         ) {
           return true;
@@ -911,7 +931,10 @@ export default function TeacherSidebar({
                       (item.href !== "/teacher" &&
                         pathname.startsWith(item.href));
 
-                  const handleItemClick = () => setMobileOpen(false);
+                  const handleItemClick = () => {
+                    setMenuQuery("");
+                    setMobileOpen(false);
+                  };
 
                   // Special Green style for 'পার্সোনাল ডেটাবেজ'
                   if (item.isSpecialGreen) {
@@ -1103,6 +1126,7 @@ export default function TeacherSidebar({
                         href={`/teacher/account?tab=${sub.tab}`}
                         onClick={() => {
                           setActiveAccountTab(sub.tab);
+                          setMenuQuery("");
                           setMobileOpen(false);
                           try {
                             window.dispatchEvent(
@@ -1183,6 +1207,13 @@ export default function TeacherSidebar({
 
   return (
     <>
+      <Suspense fallback={null}>
+        <TeacherSidebarTabSync
+          pathname={pathname}
+          onTabChange={setActiveAccountTab}
+          onAccountRoute={() => setSettingsOpen(true)}
+        />
+      </Suspense>
       {/* Mobile Animated Backdrop & Slide-in Drawer */}
       <div
         className={`lg:hidden fixed inset-0 z-50 flex transition-visibility duration-300 ${

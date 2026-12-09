@@ -40,6 +40,8 @@ import {
   FiMic,
   FiX,
   FiChevronDown,
+  FiChevronLeft,
+  FiChevronRight,
 } from "react-icons/fi";
 import { signOut, useSession } from "next-auth/react";
 
@@ -59,6 +61,26 @@ export default function TeacherSidebar({
   );
   const [activeAccountTab, setActiveAccountTab] = useState("profile");
   const [showBottomBar, setShowBottomBar] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("sn_teacher_sidebar_collapsed");
+      if (saved === "1") setIsCollapsed(true);
+    } catch {}
+  }, []);
+
+  const handleCollapseToggle = useCallback(() => {
+    setIsCollapsed((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem("sn_teacher_sidebar_collapsed", next ? "1" : "0");
+      } catch {}
+      return next;
+    });
+  }, []);
+
+  const effectiveCollapsed = isCollapsed && !mobileOpen;
 
   useEffect(() => {
     if (pathname.startsWith("/teacher/account")) {
@@ -665,11 +687,17 @@ export default function TeacherSidebar({
   const sidebarContent = (
     <div className="flex flex-col h-full bg-[#051e36] text-white select-none font-sans group/sidebar">
       {/* Brand Header matching Admin Sidebar Logo Style */}
-      <div className="p-3.5 sm:p-4 border-b border-[#0b2b4c] flex items-center justify-between">
+      <div
+        className={`border-b border-[#0b2b4c] flex items-center justify-between transition-all ${
+          effectiveCollapsed ? "p-3 justify-center gap-1" : "p-3.5 sm:p-4 gap-2"
+        }`}
+      >
         <Link
           href="/"
           onClick={() => setMobileOpen(false)}
-          className="flex items-center gap-2.5 no-underline min-w-0 flex-1 overflow-hidden"
+          className={`flex items-center gap-2.5 no-underline min-w-0 overflow-hidden ${
+            effectiveCollapsed ? "justify-center" : "flex-1"
+          }`}
           title="শিক্ষা নোভা শিক্ষক প্যানেল"
         >
           {/* icon.png Brand Icon in white rounded box */}
@@ -681,16 +709,18 @@ export default function TeacherSidebar({
             />
           </div>
 
-          <div className="flex flex-col min-w-0">
-            <span className="text-[13.5px] font-black text-white tracking-tight leading-tight truncate">
-              শিক্ষা নোভা
-            </span>
-            <span className="text-[9.5px] font-bold text-yellow-400 tracking-wider uppercase leading-none mt-0.5">
-              শিক্ষক প্যানেল
-            </span>
-          </div>
+          {!effectiveCollapsed && (
+            <div className="flex flex-col min-w-0">
+              <span className="text-[13.5px] font-black text-white tracking-tight leading-tight truncate">
+                শিক্ষা নোভা
+              </span>
+              <span className="text-[9.5px] font-bold text-yellow-400 tracking-wider uppercase leading-none mt-0.5">
+                শিক্ষক প্যানেল
+              </span>
+            </div>
+          )}
         </Link>
-        {mobileOpen && (
+        {mobileOpen ? (
           <button
             onClick={() => setMobileOpen(false)}
             className="text-slate-400 hover:text-white p-1 rounded-lg"
@@ -698,12 +728,28 @@ export default function TeacherSidebar({
           >
             <FaXmark className="w-5 h-5" />
           </button>
+        ) : (
+          <button
+            type="button"
+            onClick={handleCollapseToggle}
+            aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+            title={isCollapsed ? "প্রসারিত করুন" : "সংকুচিত করুন"}
+            className="hidden lg:flex w-6 h-6 rounded-md bg-white/10 hover:bg-white/20 border border-white/10 text-slate-300 hover:text-white items-center justify-center shrink-0 transition cursor-pointer"
+          >
+            {isCollapsed ? (
+              <FiChevronRight size={14} />
+            ) : (
+              <FiChevronLeft size={14} />
+            )}
+          </button>
         )}
       </div>
 
       {/* Navigation Sections matching screenshot 1 & 2 */}
       <div
-        className="flex-1 px-3.5 py-4 space-y-5 teacher-sidebar-scroll"
+        className={`flex-1 py-4 space-y-5 teacher-sidebar-scroll ${
+          effectiveCollapsed ? "px-2" : "px-3.5"
+        }`}
         onScroll={(e) => {
           const st = e.currentTarget.scrollTop;
           setShowBottomBar((prev) => (st > 30 ? true : st < 10 ? false : prev));
@@ -711,6 +757,23 @@ export default function TeacherSidebar({
       >
         {/* Teacher Sidebar Search + Voice Navigation (Matching Admin Sidebar) */}
         <div className="space-y-1.5">
+          {effectiveCollapsed ? (
+            <div className="flex justify-center">
+              <button
+                type="button"
+                onClick={toggleVoiceNavigation}
+                title="ভয়েস দিয়ে ট্যাবে যান (Alt + M)"
+                aria-label="Voice search teacher menu"
+                className={`w-9 h-9 rounded-lg border flex items-center justify-center transition cursor-pointer ${
+                  isVoiceListening
+                    ? "bg-red-500 border-red-400 text-white animate-pulse"
+                    : "bg-white/10 hover:bg-white/20 border-white/15 text-slate-200 hover:text-white"
+                }`}
+              >
+                <FiMic size={15} />
+              </button>
+            </div>
+          ) : (
           <div className="relative">
             <FiSearch className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
@@ -765,6 +828,7 @@ export default function TeacherSidebar({
               </button>
             </div>
           </div>
+          )}
 
           {voiceFeedback && (
             <div
@@ -832,9 +896,11 @@ export default function TeacherSidebar({
           {filteredSections.map((sec, sIdx) => (
             <div key={sIdx} className="space-y-1.5">
               {/* Category Title: Bold white Bengali text matching screenshot */}
-              <h3 className="px-2 text-[13px] font-bold text-white tracking-wide">
-                {sec.groupTitle}
-              </h3>
+              {!effectiveCollapsed && (
+                <h3 className="px-2 text-[13px] font-bold text-white tracking-wide">
+                  {sec.groupTitle}
+                </h3>
+              )}
 
               <div className="space-y-1">
                 {sec.items.map((item, iIdx) => {
@@ -854,7 +920,10 @@ export default function TeacherSidebar({
                         key={iIdx}
                         href={item.href}
                         onClick={handleItemClick}
-                        className={`flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] font-bold border transition-all ${
+                        title={item.name}
+                        className={`flex items-center ${
+                          effectiveCollapsed ? "justify-center px-1.5" : "justify-between px-2.5"
+                        } py-2 rounded-lg text-[13px] font-bold border transition-all ${
                           isActive
                             ? "bg-[#cbd5e1] text-[#0f172a] border-white"
                             : "border-[#154673] bg-[#072545]/70 text-white hover:bg-[#0a2e54]"
@@ -864,11 +933,15 @@ export default function TeacherSidebar({
                           <div className="w-7 h-7 rounded-md bg-[#facc15] text-white flex items-center justify-center shadow-xs shrink-0">
                             <Icon className="w-3.5 h-3.5" />
                           </div>
-                          <span className="line-clamp-1">{item.name}</span>
+                          {!effectiveCollapsed && (
+                            <span className="line-clamp-1">{item.name}</span>
+                          )}
                         </div>
-                        <span className="text-[10px] font-black bg-[#eab308] text-slate-950 px-2 py-0.5 rounded-md shadow-2xs">
-                          NEW
-                        </span>
+                        {!effectiveCollapsed && (
+                          <span className="text-[10px] font-black bg-[#eab308] text-slate-950 px-2 py-0.5 rounded-md shadow-2xs">
+                            NEW
+                          </span>
+                        )}
                       </Link>
                     );
                   }
@@ -881,15 +954,20 @@ export default function TeacherSidebar({
                         key={iIdx}
                         href={item.href}
                         onClick={handleItemClick}
-                        className="flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] font-bold bg-[#cbd5e1] text-[#0f172a] shadow-xs transition-all"
+                        title={item.name}
+                        className={`flex items-center ${
+                          effectiveCollapsed ? "justify-center px-1.5" : "justify-between px-2.5"
+                        } py-2 rounded-lg text-[13px] font-bold bg-[#cbd5e1] text-[#0f172a] shadow-xs transition-all`}
                       >
                         <div className="flex items-center gap-2.5">
                           <div className="w-7 h-7 rounded-md border border-slate-700/60 bg-[#1e293b] text-white flex items-center justify-center shrink-0">
                             <Icon className="w-3.5 h-3.5" />
                           </div>
-                          <span className="line-clamp-1">{item.name}</span>
+                          {!effectiveCollapsed && (
+                            <span className="line-clamp-1">{item.name}</span>
+                          )}
                         </div>
-                        {item.badge && (
+                        {!effectiveCollapsed && item.badge && (
                           <span className="text-[9px] font-black bg-emerald-500 text-white px-1.5 py-0.5 rounded">
                             {item.badge}
                           </span>
@@ -905,15 +983,20 @@ export default function TeacherSidebar({
                       key={iIdx}
                       href={item.href}
                       onClick={handleItemClick}
-                      className="flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] font-medium text-white hover:bg-white/10 transition-colors"
+                      title={item.name}
+                      className={`flex items-center ${
+                        effectiveCollapsed ? "justify-center px-1.5" : "justify-between px-2.5"
+                      } py-2 rounded-lg text-[13px] font-medium text-white hover:bg-white/10 transition-colors`}
                     >
                       <div className="flex items-center gap-2.5">
                         <div className="w-7 h-7 rounded-md border border-[#3b6088] flex items-center justify-center text-white shrink-0">
                           <Icon className="w-3.5 h-3.5" />
                         </div>
-                        <span className="line-clamp-1">{item.name}</span>
+                        {!effectiveCollapsed && (
+                          <span className="line-clamp-1">{item.name}</span>
+                        )}
                       </div>
-                      {item.badge && (
+                      {!effectiveCollapsed && item.badge && (
                         <span className="text-[9px] font-black bg-emerald-500/90 text-white px-1.5 py-0.5 rounded">
                           {item.badge}
                         </span>
@@ -927,14 +1010,29 @@ export default function TeacherSidebar({
 
           {/* Collapsible Account & Settings Dropdown */}
           <div className="space-y-1.5 pt-1">
-            <h3 className="px-2 text-[13px] font-bold text-white tracking-wide">
-              সেটিংস
-            </h3>
+            {!effectiveCollapsed && (
+              <h3 className="px-2 text-[13px] font-bold text-white tracking-wide">
+                সেটিংস
+              </h3>
+            )}
             <button
               type="button"
-              onClick={() => setSettingsOpen((v) => !v)}
-              aria-expanded={settingsOpen}
-              className={`w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] font-bold transition-all cursor-pointer ${
+              title="অ্যাকাউন্ট ও সেটিংস"
+              onClick={() => {
+                if (effectiveCollapsed) {
+                  setIsCollapsed(false);
+                  try {
+                    localStorage.setItem("sn_teacher_sidebar_collapsed", "0");
+                  } catch {}
+                  setSettingsOpen(true);
+                } else {
+                  setSettingsOpen((v) => !v);
+                }
+              }}
+              aria-expanded={settingsOpen && !effectiveCollapsed}
+              className={`w-full flex items-center ${
+                effectiveCollapsed ? "justify-center px-1.5" : "justify-between px-2.5"
+              } py-2 rounded-lg text-[13px] font-bold transition-all cursor-pointer ${
                 pathname.startsWith("/teacher/account")
                   ? "bg-[#cbd5e1] text-[#0f172a] shadow-xs"
                   : "text-slate-200 hover:bg-[#072545] hover:text-white"
@@ -950,72 +1048,84 @@ export default function TeacherSidebar({
                 >
                   <FaGear className="w-3.5 h-3.5" />
                 </div>
-                <span className="line-clamp-1">অ্যাকাউন্ট ও সেটিংস</span>
+                {!effectiveCollapsed && (
+                  <span className="line-clamp-1">অ্যাকাউন্ট ও সেটিংস</span>
+                )}
               </div>
-              <FiChevronDown
-                size={14}
-                className={`transition-transform duration-150 ${
-                  settingsOpen ? "rotate-180" : ""
-                }`}
-              />
+              {!effectiveCollapsed && (
+                <FiChevronDown
+                  size={14}
+                  className={`transition-transform duration-300 ease-out ${
+                    settingsOpen ? "rotate-180" : ""
+                  }`}
+                />
+              )}
             </button>
 
-            {settingsOpen && (
-              <div className="ml-3 pl-3 border-l border-[#154673] space-y-1">
-                {[
-                  {
-                    tab: "profile",
-                    label: "অ্যাকাউন্ট ও ছবি",
-                    icon: FaUser,
-                  },
-                  {
-                    tab: "password",
-                    label: "পাসওয়ার্ড পরিবর্তন",
-                    icon: FaLock,
-                  },
-                  {
-                    tab: "2fa",
-                    label: "২FA নিরাপত্তা",
-                    icon: FaShieldHalved,
-                  },
-                  {
-                    tab: "institution",
-                    label: "প্রতিষ্ঠান ও প্ল্যান",
-                    icon: FaBuildingColumns,
-                  },
-                ].map((sub) => {
-                  const SubIcon = sub.icon;
-                  const isSubActive =
-                    pathname.startsWith("/teacher/account") &&
-                    activeAccountTab === sub.tab;
-                  return (
-                    <Link
-                      key={sub.tab}
-                      href={`/teacher/account?tab=${sub.tab}`}
-                      onClick={() => {
-                        setActiveAccountTab(sub.tab);
-                        setMobileOpen(false);
-                        try {
-                          window.dispatchEvent(
-                            new CustomEvent("teacher-account-tab", {
-                              detail: sub.tab,
-                            })
-                          );
-                        } catch {}
-                      }}
-                      className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[12px] font-bold transition-all ${
-                        isSubActive
-                          ? "bg-[#facc15] text-slate-950 shadow-2xs"
-                          : "text-slate-300 hover:bg-[#072545] hover:text-white"
-                      }`}
-                    >
-                      <SubIcon className="w-3 h-3 shrink-0" />
-                      <span className="truncate">{sub.label}</span>
-                    </Link>
-                  );
-                })}
+            <div
+              className={`grid transition-all duration-300 ease-in-out ${
+                settingsOpen && !effectiveCollapsed
+                  ? "grid-rows-[1fr] opacity-100 mt-1"
+                  : "grid-rows-[0fr] opacity-0 pointer-events-none"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <div className="ml-3 pl-3 border-l border-[#154673] space-y-1">
+                  {[
+                    {
+                      tab: "profile",
+                      label: "অ্যাকাউন্ট ও ছবি",
+                      icon: FaUser,
+                    },
+                    {
+                      tab: "password",
+                      label: "পাসওয়ার্ড পরিবর্তন",
+                      icon: FaLock,
+                    },
+                    {
+                      tab: "2fa",
+                      label: "২FA নিরাপত্তা",
+                      icon: FaShieldHalved,
+                    },
+                    {
+                      tab: "institution",
+                      label: "প্রতিষ্ঠান ও প্ল্যান",
+                      icon: FaBuildingColumns,
+                    },
+                  ].map((sub) => {
+                    const SubIcon = sub.icon;
+                    const isSubActive =
+                      pathname.startsWith("/teacher/account") &&
+                      activeAccountTab === sub.tab;
+                    return (
+                      <Link
+                        key={sub.tab}
+                        href={`/teacher/account?tab=${sub.tab}`}
+                        onClick={() => {
+                          setActiveAccountTab(sub.tab);
+                          setMobileOpen(false);
+                          try {
+                            window.dispatchEvent(
+                              new CustomEvent("teacher-account-tab", {
+                                detail: sub.tab,
+                              })
+                            );
+                          } catch {}
+                        }}
+                        className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[12px] font-bold transition-all ${
+                          isSubActive
+                            ? "bg-[#facc15] text-slate-950 shadow-2xs"
+                            : "text-slate-300 hover:bg-[#072545] hover:text-white"
+                        }`}
+                      >
+                        <SubIcon className="w-3 h-3 shrink-0" />
+                        <span className="truncate">{sub.label}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
               </div>
-            )}
+            </div>
           </div>
           </>
         )}
@@ -1030,7 +1140,11 @@ export default function TeacherSidebar({
         }`}
         aria-hidden={!showBottomBar}
       >
-        <div className="grid grid-cols-2 gap-1.5">
+        <div
+          className={`grid gap-1.5 ${
+            effectiveCollapsed ? "grid-cols-1" : "grid-cols-2"
+          }`}
+        >
           <Link
             href="/"
             target="_blank"
@@ -1038,7 +1152,7 @@ export default function TeacherSidebar({
             className="inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/20 text-white border border-[#1e4e7c] font-semibold py-2 px-2 rounded-lg text-[11px] transition"
           >
             <FiExternalLink className="w-3.5 h-3.5 shrink-0" />
-            <span>ওয়েবসাইট</span>
+            {!effectiveCollapsed && <span>ওয়েবসাইট</span>}
           </Link>
 
           {status === "authenticated" ? (
@@ -1049,7 +1163,7 @@ export default function TeacherSidebar({
               className="inline-flex items-center justify-center gap-1.5 bg-[#dc2626] hover:bg-[#b91c1c] text-white font-semibold py-2 px-2 rounded-lg text-[11px] transition cursor-pointer shadow-xs"
             >
               <FiLogOut className="w-3.5 h-3.5 shrink-0" />
-              <span>লগআউট</span>
+              {!effectiveCollapsed && <span>লগআউট</span>}
             </button>
           ) : (
             <Link
@@ -1059,7 +1173,7 @@ export default function TeacherSidebar({
               className="inline-flex items-center justify-center gap-1.5 bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white font-semibold py-2 px-2 rounded-lg text-[11px] transition shadow-xs"
             >
               <FiLogIn className="w-3.5 h-3.5 shrink-0" />
-              <span>লগইন</span>
+              {!effectiveCollapsed && <span>লগইন</span>}
             </Link>
           )}
         </div>
@@ -1094,7 +1208,11 @@ export default function TeacherSidebar({
       </div>
 
       {/* Desktop Persistent Sidebar */}
-      <aside className="hidden lg:block w-64 shrink-0 h-screen sticky top-0 border-r border-[#08223d] shadow-xl z-20">
+      <aside
+        className={`hidden lg:block shrink-0 h-screen sticky top-0 border-r border-[#08223d] shadow-xl z-20 transition-all duration-300 ease-in-out ${
+          isCollapsed ? "w-[74px]" : "w-64"
+        }`}
+      >
         {sidebarContent}
       </aside>
     </>

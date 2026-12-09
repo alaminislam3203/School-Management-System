@@ -17,6 +17,7 @@ import {
   FaArrowLeft,
   FaMagnifyingGlass,
   FaSpinner,
+  FaFileCode,
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
 import { TeacherInstitution } from "@/lib/teacherTypes";
@@ -105,6 +106,7 @@ function getFallbackChaptersForSubject(
 const QUESTION_TYPES = [
   { id: "MCQ", label: "বহুনির্বাচনী" },
   { id: "CREATIVE", label: "সৃজনশীল" },
+  { id: "SHORT", label: "সংক্ষিপ্ত প্রশ্ন" },
   {
     id: "COMBINED",
     label: "সমন্বিত প্রশ্ন (সৃজঃ + বহুঃ + সংক্ষিপ্ত + অন্যান্য)",
@@ -143,6 +145,7 @@ export default function NewQuestionPage() {
   const [isSubjectModalOpen, setIsSubjectModalOpen] = useState<boolean>(false);
   const [isChapterModalOpen, setIsChapterModalOpen] = useState<boolean>(false);
   const [subjectSearch, setSubjectSearch] = useState<string>("");
+  const jsonFileInputRef = useRef<HTMLInputElement>(null);
   const [tempSubjectNames, setTempSubjectNames] = useState<string[]>([]);
   const [tempChapters, setTempChapters] = useState<string[]>([]);
 
@@ -438,7 +441,7 @@ export default function NewQuestionPage() {
     const requestedCount = Math.max(1, Math.min(100, Number(totalMarks) || 30));
 
     setIsLoadingQuestions(true);
-    toast.loading("ডেটাবেজ থেকে আসল MCQ লোড হচ্ছে...", { id: "load-mcq" });
+    toast.loading("ডেটাবেজ থেকে প্রশ্ন লোড হচ্ছে...", { id: "load-mcq" });
 
     try {
       const specificChapters = selectedChapters
@@ -459,7 +462,7 @@ export default function NewQuestionPage() {
       const res = await fetch(
         `/api/teacher/questions?classGrade=${selectedClassGrade}&subject=${encodeURIComponent(
           subjectQuery,
-        )}${chapterParam}&limit=${requestedCount}`,
+        )}${chapterParam}&questionType=${encodeURIComponent(selectedType)}&limit=${requestedCount}`,
         { cache: "no-store" },
       );
       const data = await res.json();
@@ -469,7 +472,7 @@ export default function NewQuestionPage() {
         data.questions.length > 0
       ) {
         fetchedList = data.questions.slice(0, requestedCount);
-      } else {
+      } else if (selectedType === "MCQ" || selectedType === "COMBINED") {
         // Fallback: fetch directly from /api/quiz/questions across selected subjects
         const quizResults = await Promise.all(
           selectedSubjects.map((sub) =>
@@ -495,33 +498,115 @@ export default function NewQuestionPage() {
       }
 
       let finalMapped: QuestionItem[] = [];
+      const isMathSub =
+        combinedSubjectLabel.includes("গণিত") ||
+        combinedSubjectLabel.toLowerCase().includes("math");
 
       if (selectedType === "CREATIVE") {
-        const cqCount = Math.max(1, Math.min(10, Math.round(requestedCount / 10) || 3));
-        const subName = combinedSubjectLabel || "নির্বাচিত বিষয়";
-        const chName = combinedChapterLabel || "সকল অধ্যায়";
-        finalMapped = Array.from({ length: cqCount }).map((_, idx) => ({
-          id: Date.now() + idx,
-          questionType: "CREATIVE" as const,
-          q: "",
-          context: `(${subName} — ${chName}) উদ্দীপক ${toBnNum(idx + 1)}: এখানে আপনার সৃজনশীল প্রশ্নের উদ্দীপক লিখুন অথবা '+ ম্যানুয়াল প্রশ্ন যোগ করুন' বাটন থেকে ছবি/চিত্রসহ নতুন সৃজনশীল প্রশ্ন যুক্ত করুন।`,
-          opts: [],
-          ans: 0,
-          marks: 10,
-          info: "সৃজনশীল",
-          boardInfo: chName,
-          subQuestions: [
-            { label: "ক", text: "জ্ঞানমূলক প্রশ্ন লিখুন।", marks: 1 },
-            { label: "খ", text: "অনুধাবনমূলক প্রশ্ন লিখুন।", marks: 2 },
-            { label: "গ", text: "প্রয়োগমূলক প্রশ্ন লিখুন।", marks: 3 },
-            { label: "ঘ", text: "উচ্চতর দক্ষতামূলক প্রশ্ন লিখুন।", marks: 4 },
-          ],
-        }));
-        setLoadedQuestions(finalMapped);
-        toast.success(
-          `${toBnNum(finalMapped.length)}টি সৃজনশীল প্রশ্নপত্র তৈরি হয়েছে!`,
-          { id: "load-mcq" },
-        );
+        if (fetchedList.length > 0) {
+          const cqLimit = Math.max(1, Math.min(20, requestedCount <= 10 ? requestedCount : Math.round(requestedCount / 10) || 8));
+          finalMapped = fetchedList.slice(0, cqLimit).map((q: any, i: number) => ({
+            id: i + 1,
+            questionType: "CREATIVE" as const,
+            q: q.q || "",
+            context: q.context || q.stem || undefined,
+            opts: [],
+            ans: 0,
+            marks: typeof q.marks === "number" ? q.marks : 10,
+            info: q.boardInfo || "সৃজনশীল",
+            boardInfo: q.boardInfo || q.chapter || "সৃজনশীল প্রশ্ন",
+            section: q.section || undefined,
+            imageUrl: q.imageUrl || undefined,
+            subQuestions: Array.isArray(q.subQuestions) && q.subQuestions.length > 0
+              ? q.subQuestions
+              : isMathSub
+              ? [
+                  { label: "ক", text: "জ্ঞানমূলক প্রশ্ন লিখুন।", marks: 2 },
+                  { label: "খ", text: "অনুধাবনমূলক প্রশ্ন লিখুন।", marks: 4 },
+                  { label: "গ", text: "প্রয়োগমূলক প্রশ্ন লিখুন।", marks: 4 },
+                ]
+              : [
+                  { label: "ক", text: "জ্ঞানমূলক প্রশ্ন লিখুন।", marks: 1 },
+                  { label: "খ", text: "অনুধাবনমূলক প্রশ্ন লিখুন।", marks: 2 },
+                  { label: "গ", text: "প্রয়োগমূলক প্রশ্ন লিখুন।", marks: 3 },
+                  { label: "ঘ", text: "উচ্চতর দক্ষতামূলক প্রশ্ন লিখুন।", marks: 4 },
+                ],
+          }));
+          setLoadedQuestions(finalMapped);
+          toast.success(
+            `${toBnNum(finalMapped.length)}টি সৃজনশীল প্রশ্ন লোড হয়েছে!`,
+            { id: "load-mcq" },
+          );
+        } else {
+          const cqCount = Math.max(1, Math.min(10, Math.round(requestedCount / 10) || 3));
+          const subName = combinedSubjectLabel || "নির্বাচিত বিষয়";
+          const chName = combinedChapterLabel || "সকল অধ্যায়";
+          finalMapped = Array.from({ length: cqCount }).map((_, idx) => ({
+            id: Date.now() + idx,
+            questionType: "CREATIVE" as const,
+            q: "",
+            context: `(${subName} — ${chName}) উদ্দীপক ${toBnNum(idx + 1)}: এখানে আপনার সৃজনশীল প্রশ্নের উদ্দীপক লিখুন অথবা JSON ফাইল ইম্পোর্ট করুন।`,
+            opts: [],
+            ans: 0,
+            marks: 10,
+            info: "সৃজনশীল",
+            boardInfo: chName,
+            subQuestions: isMathSub
+              ? [
+                  { label: "ক", text: "প্রশ্ন লিখুন।", marks: 2 },
+                  { label: "খ", text: "প্রশ্ন লিখুন।", marks: 4 },
+                  { label: "গ", text: "প্রশ্ন লিখুন।", marks: 4 },
+                ]
+              : [
+                  { label: "ক", text: "জ্ঞানমূলক প্রশ্ন লিখুন।", marks: 1 },
+                  { label: "খ", text: "অনুধাবনমূলক প্রশ্ন লিখুন।", marks: 2 },
+                  { label: "গ", text: "প্রয়োগমূলক প্রশ্ন লিখুন।", marks: 3 },
+                  { label: "ঘ", text: "উচ্চতর দক্ষতামূলক প্রশ্ন লিখুন।", marks: 4 },
+                ],
+          }));
+          setLoadedQuestions(finalMapped);
+          toast.success(
+            `${toBnNum(finalMapped.length)}টি সৃজনশীল প্রশ্নপত্র তৈরি হয়েছে!`,
+            { id: "load-mcq" },
+          );
+        }
+      } else if (selectedType === "SHORT") {
+        if (fetchedList.length > 0) {
+          finalMapped = fetchedList.map((q: any, i: number) => ({
+            id: i + 1,
+            questionType: "SHORT" as const,
+            q: q.q || q.context || "",
+            opts: [],
+            ans: 0,
+            marks: typeof q.marks === "number" ? q.marks : 2,
+            info: "সংক্ষিপ্ত",
+            boardInfo: q.boardInfo || q.chapter || "সংক্ষিপ্ত প্রশ্ন",
+            section: q.section || undefined,
+            imageUrl: q.imageUrl || undefined,
+          }));
+          setLoadedQuestions(finalMapped);
+          toast.success(
+            `${toBnNum(finalMapped.length)}টি সংক্ষিপ্ত প্রশ্ন লোড হয়েছে!`,
+            { id: "load-mcq" },
+          );
+        } else {
+          const shortCount = Math.max(1, Math.min(15, Math.round(requestedCount / 2) || 5));
+          const subName = combinedSubjectLabel || "নির্বাচিত বিষয়";
+          finalMapped = Array.from({ length: shortCount }).map((_, idx) => ({
+            id: Date.now() + idx,
+            questionType: "SHORT" as const,
+            q: `(${subName}) সংক্ষিপ্ত প্রশ্ন ${toBnNum(idx + 1)}: এখানে প্রশ্ন লিখুন অথবা JSON ইম্পোর্ট করুন।`,
+            opts: [],
+            ans: 0,
+            marks: 2,
+            info: "সংক্ষিপ্ত",
+          }));
+          setLoadedQuestions(finalMapped);
+          toast.success(
+            `${toBnNum(finalMapped.length)}টি সংক্ষিপ্ত প্রশ্নপত্র তৈরি হয়েছে!`,
+            { id: "load-mcq" },
+          );
+        }
       } else {
         if (fetchedList.length > 0) {
           finalMapped = fetchedList.map((q: any, i: number) => ({
@@ -540,6 +625,7 @@ export default function NewQuestionPage() {
             imageUrl: q.imageUrl || undefined,
             subQuestions: Array.isArray(q.subQuestions) ? q.subQuestions : undefined,
             marks: typeof q.marks === "number" ? q.marks : undefined,
+            section: q.section || undefined,
             info: q.boardInfo || "জ্ঞানমূলক",
             boardInfo: q.boardInfo || q.chapter || "বোর্ড স্ট্যান্ডার্ড",
             isImportant: i === 0 || i === 7,
@@ -549,9 +635,10 @@ export default function NewQuestionPage() {
         if (selectedType === "COMBINED") {
           const subName = combinedSubjectLabel || "নির্বাচিত বিষয়";
           const chName = combinedChapterLabel || "সকল অধ্যায়";
-          finalMapped = [
-            ...finalMapped,
-            {
+          const hasCq = finalMapped.some((q) => q.questionType === "CREATIVE");
+          const hasShort = finalMapped.some((q) => q.questionType === "SHORT");
+          if (!hasCq) {
+            finalMapped.push({
               id: Date.now() + 101,
               questionType: "CREATIVE" as const,
               q: "",
@@ -560,14 +647,22 @@ export default function NewQuestionPage() {
               ans: 0,
               marks: 10,
               info: "সৃজনশীল",
-              subQuestions: [
-                { label: "ক", text: "জ্ঞানমূলক প্রশ্ন লিখুন।", marks: 1 },
-                { label: "খ", text: "অনুধাবনমূলক প্রশ্ন লিখুন।", marks: 2 },
-                { label: "গ", text: "প্রয়োগমূলক প্রশ্ন লিখুন।", marks: 3 },
-                { label: "ঘ", text: "উচ্চতর দক্ষতামূলক প্রশ্ন লিখুন।", marks: 4 },
-              ],
-            },
-            {
+              subQuestions: isMathSub
+                ? [
+                    { label: "ক", text: "প্রশ্ন লিখুন।", marks: 2 },
+                    { label: "খ", text: "প্রশ্ন লিখুন।", marks: 4 },
+                    { label: "গ", text: "প্রশ্ন লিখুন।", marks: 4 },
+                  ]
+                : [
+                    { label: "ক", text: "জ্ঞানমূলক প্রশ্ন লিখুন।", marks: 1 },
+                    { label: "খ", text: "অনুধাবনমূলক প্রশ্ন লিখুন।", marks: 2 },
+                    { label: "গ", text: "প্রয়োগমূলক প্রশ্ন লিখুন।", marks: 3 },
+                    { label: "ঘ", text: "উচ্চতর দক্ষতামূলক প্রশ্ন লিখুন।", marks: 4 },
+                  ],
+            });
+          }
+          if (!hasShort) {
+            finalMapped.push({
               id: Date.now() + 102,
               questionType: "SHORT" as const,
               q: `[সংক্ষিপ্ত প্রশ্ন] (${subName}) এখানে সংক্ষিপ্ত প্রশ্ন লিখুন অথবা '+ ম্যানুয়াল প্রশ্ন যোগ করুন' থেকে নতুন প্রশ্ন ও ছবি যুক্ত করুন।`,
@@ -575,8 +670,8 @@ export default function NewQuestionPage() {
               ans: 0,
               marks: 2,
               info: "সংক্ষিপ্ত",
-            },
-          ];
+            });
+          }
         }
 
         if (finalMapped.length > 0) {
@@ -864,6 +959,82 @@ export default function NewQuestionPage() {
                 <span>প্রশ্ন তৈরী করুন</span>
               )}
             </button>
+
+            {/* 1-Click JSON Import (CQ & Short) */}
+            <div className="pt-1 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+              <button
+                type="button"
+                onClick={() => jsonFileInputRef.current?.click()}
+                className="w-full py-2.5 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold flex items-center justify-center gap-2 transition cursor-pointer font-bangla"
+              >
+                <FaFileCode className="w-4 h-4 text-emerald-700" />
+                <span>JSON ফাইল থেকে ১-ক্লিকে সৃজনশীল / সংক্ষিপ্ত প্রশ্ন লোড ও সেভ করুন</span>
+              </button>
+              <input
+                ref={jsonFileInputRef}
+                type="file"
+                accept=".json,application/json"
+                className="hidden"
+                onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  e.target.value = "";
+                  if (!file) return;
+                  try {
+                    const text = await file.text();
+                    const parsed = JSON.parse(text);
+                    toast.loading("JSON প্রশ্ন ইম্পোর্ট ও লোড হচ্ছে...", {
+                      id: "json-import",
+                    });
+                    const res = await fetch("/api/teacher/questions", {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify(parsed),
+                    });
+                    const data = await res.json();
+                    if (!res.ok) {
+                      toast.error(data.error || "JSON ফাইল লোড করা যায়নি", {
+                        id: "json-import",
+                      });
+                      return;
+                    }
+                    const importedList = Array.isArray(data.questions)
+                      ? data.questions
+                      : [];
+                    if (importedList.length > 0) {
+                      const mapped: QuestionItem[] = importedList.map(
+                        (q: any, idx: number) => ({
+                          id: idx + 1,
+                          questionType: q.questionType || "CREATIVE",
+                          q: q.q || "",
+                          context: q.context || undefined,
+                          opts: Array.isArray(q.options) ? q.options : [],
+                          ans: typeof q.ans === "number" ? q.ans : 0,
+                          marks: typeof q.marks === "number" ? q.marks : 10,
+                          section: q.section || undefined,
+                          info: q.boardInfo || "সৃজনশীল",
+                          boardInfo: q.boardInfo || q.chapter || "JSON প্রশ্ন",
+                          imageUrl: q.imageUrl || undefined,
+                          subQuestions: Array.isArray(q.subQuestions)
+                            ? q.subQuestions
+                            : undefined,
+                        }),
+                      );
+                      setLoadedQuestions(mapped);
+                      setGeneratedPaperId(`paper-json-${Date.now()}`);
+                      setIsGenerated(true);
+                      toast.success(
+                        `${toBnNum(mapped.length)}টি প্রশ্ন লোড ও ডেটাবেজে সেভ হয়েছে!`,
+                        { id: "json-import" },
+                      );
+                    }
+                  } catch {
+                    toast.error("বৈধ JSON ফাইল নির্বাচন করুন!", {
+                      id: "json-import",
+                    });
+                  }
+                }}
+              />
+            </div>
           </form>
         </div>
       ) : (
@@ -881,7 +1052,9 @@ export default function NewQuestionPage() {
           initialInstitution={institution?.institutionName || ""}
           initialQuestionCount={totalMarks || 30}
           initialQuestionType={
-            (selectedType as "MCQ" | "CREATIVE" | "COMBINED") || "MCQ"
+            selectedType === "SHORT"
+              ? "CREATIVE"
+              : (selectedType as "MCQ" | "CREATIVE" | "COMBINED") || "MCQ"
           }
           initialQuestions={loadedQuestions}
           onBack={() => setIsGenerated(false)}

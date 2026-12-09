@@ -12,6 +12,10 @@ import {
   getTestsBySubjectKey,
 } from '@/lib/allChapterTestsLoader';
 import { getQuestionsFromDb } from '@/lib/quizStorage';
+import {
+  loadCreativeQuestionsFromDisk,
+  normalizeQuestionsPayload,
+} from '@/lib/creativeQuestionsLoader';
 import prisma from '@/lib/prisma';
 
 export const dynamic = 'force-dynamic';
@@ -33,6 +37,7 @@ export interface StandardQuestion {
   imageUrl?: string;
   subQuestions?: { label: string; text: string; marks?: number }[];
   marks?: number;
+  section?: string;
 }
 
 function normalizeChapterToken(str: string): string {
@@ -72,6 +77,7 @@ export async function GET(req: Request) {
     const chapter = searchParams.get('chapter')?.trim() || '';
     const search = searchParams.get('search')?.toLowerCase().trim() || '';
     const scope = searchParams.get('scope') || 'subject'; // 'chapter' | 'subject' | 'all'
+    const questionTypeFilter = (searchParams.get('questionType') || 'MCQ').toUpperCase();
     const limit = Math.max(1, Math.min(200, parseInt(searchParams.get('limit') || '50', 10) || 50));
 
     const subjectTargets = subject
@@ -111,6 +117,12 @@ export async function GET(req: Request) {
         const customList: StandardQuestion[] = JSON.parse(customStore.value);
         if (Array.isArray(customList)) {
           customList.forEach((cq) => {
+            const gradeOk =
+              !classGrade ||
+              !cq.classGrade ||
+              cq.classGrade === classGrade ||
+              ((classGrade === 9 || classGrade === 10) &&
+                (cq.classGrade === 9 || cq.classGrade === 10));
             const subOk =
               scope === 'all' ||
               subjectTargets.length === 0 ||
@@ -120,11 +132,43 @@ export async function GET(req: Request) {
                 const cs = cq.subject!.toLowerCase();
                 return cs.includes(ct) || ct.includes(cs);
               });
-            if (subOk) pushUnique(cq);
+            if (gradeOk && subOk) pushUnique(cq);
           });
         }
       }
     } catch {}
+
+    // 1.5. Load Creative & Short Questions from data/creative-questions/*.json
+    if (
+      questionTypeFilter === 'CREATIVE' ||
+      questionTypeFilter === 'SHORT' ||
+      questionTypeFilter === 'COMBINED' ||
+      questionTypeFilter === 'ALL'
+    ) {
+      const diskCreativeList = loadCreativeQuestionsFromDisk({
+        classGrade,
+        subjects: scope === 'all' ? [] : subjectTargets,
+      });
+      diskCreativeList.forEach((item) => {
+        pushUnique({
+          id: item.id,
+          q: item.q,
+          context: item.context,
+          options: item.options,
+          ans: item.ans,
+          explanation: item.explanation,
+          chapter: item.chapter,
+          subject: item.subject,
+          classGrade: item.classGrade,
+          boardInfo: item.boardInfo,
+          questionType: item.questionType,
+          imageUrl: item.imageUrl,
+          subQuestions: item.subQuestions,
+          marks: item.marks,
+          section: item.section,
+        });
+      });
+    }
 
     // 2. Load from Unified Chapter Tests Database (allChapterTestsLoader)
     const loadFromChapterTests = (subName: string, grade?: number) => {
@@ -283,6 +327,15 @@ export async function GET(req: Request) {
       );
     }
 
+    // Apply Question Type Filter
+    if (questionTypeFilter === 'CREATIVE') {
+      filtered = filtered.filter((q) => q.questionType === 'CREATIVE');
+    } else if (questionTypeFilter === 'SHORT') {
+      filtered = filtered.filter((q) => q.questionType === 'SHORT');
+    } else if (questionTypeFilter === 'MCQ') {
+      filtered = filtered.filter((q) => !q.questionType || q.questionType === 'MCQ');
+    }
+
     // Prioritize chapter matches first!
     // When multiple subjects are requested, interleave questions across subjects for balanced coverage!
     let ordered = filtered;
@@ -344,6 +397,68 @@ export async function POST(req: Request) {
     }
 
     const body = await req.json();
+
+    // Bulk JSON Import Support (for Creative, Short & MCQ JSON files)
+    if (Array.isArray(body?.questions) || Array.isArray(body?.bulkQuestions)) {
+      const rawPayload = Array.isArray(body?.bulkQuestions)
+        ? { ...body, questions: body.bulkQuestions }
+        : body;
+      const normalized = normalizeQuestionsPayload(rawPayload, {
+        classGrade: body.classGrade ? Number(body.classGrade) : undefined,
+        subject: body.subject ? String(body.subject) : undefined,
+        chapter: body.chapter ? String(body.chapter) : undefined,
+      });
+
+      if (normalized.length === 0) {
+        return NextResponse.json(
+          { error: 'JSON ফাইলে কোনো বৈধ প্রশ্ন পাওয়া যায়নি' },
+          { status: 400 }
+        );
+      }
+
+      let currentCustom: StandardQuestion[] = [];
+      try {
+        const setting = await prisma.systemSetting.findUnique({
+          where: { key: 'teacher_custom_questions' },
+        });
+        if (setting && setting.value) {
+          currentCustom = JSON.parse(setting.value);
+        }
+      } catch {}
+
+      const existingKeys = new Set(
+        currentCustom.map((item) =>
+          `${item.questionType || 'MCQ'}:${(item.q || item.context || '').trim().toLowerCase()}`
+        )
+      );
+
+      const newItems: StandardQuestion[] = [];
+      for (const item of normalized) {
+        const dedupeKey = `${item.questionType}:${(item.q || item.context || '').trim().toLowerCase()}`;
+        if (!existingKeys.has(dedupeKey)) {
+          existingKeys.add(dedupeKey);
+          newItems.push({
+            ...item,
+            isCustom: true,
+          });
+        }
+      }
+
+      const merged = [...newItems, ...currentCustom];
+      await prisma.systemSetting.upsert({
+        where: { key: 'teacher_custom_questions' },
+        update: { value: JSON.stringify(merged) },
+        create: { key: 'teacher_custom_questions', value: JSON.stringify(merged) },
+      });
+
+      return NextResponse.json({
+        success: true,
+        importedCount: newItems.length,
+        totalProvided: normalized.length,
+        questions: normalized,
+      });
+    }
+
     const qData = body.question || body;
     const qText = qData.q || qData.context || '';
     const qOpts = qData.options || qData.opts || [];
@@ -379,6 +494,7 @@ export async function POST(req: Request) {
       imageUrl: typeof qData.imageUrl === 'string' && qData.imageUrl ? qData.imageUrl : undefined,
       subQuestions: Array.isArray(qData.subQuestions) ? qData.subQuestions : undefined,
       marks: typeof qData.marks === 'number' ? qData.marks : undefined,
+      section: qData.section ? String(qData.section).trim() : undefined,
     };
 
     // Save into PostgreSQL SystemSetting store

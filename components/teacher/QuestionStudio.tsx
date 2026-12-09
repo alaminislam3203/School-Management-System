@@ -102,6 +102,7 @@ export interface QuestionItem {
   imageUrl?: string;
   subQuestions?: QuestionSubItem[];
   marks?: number;
+  section?: string;
 }
 
 async function compressQuestionImageFile(file: File): Promise<string> {
@@ -5150,6 +5151,12 @@ function QuestionCard({
         <span className="inline-block bg-amber-100 text-amber-800 text-[10px] font-bold px-1.5 py-0.2 rounded-sm mr-1.5 font-sans">
           ★ গুরুত্বপূর্ণ
         </span>
+      )}
+
+      {qItem.section && (
+        <div className="mb-1 text-[11px] font-black text-slate-800 border-b border-slate-300/80 pb-0.5 inline-block">
+          {qItem.section}
+        </div>
       )}
 
       {/* CREATIVE (সৃজনশীল) RENDERING */}

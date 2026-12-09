@@ -9,7 +9,6 @@ import {
   FiLogOut,
   FiCopy,
   FiCheck,
-  FiChevronDown,
   FiCreditCard,
 } from "react-icons/fi";
 import { FaRightToBracket } from "react-icons/fa6";
@@ -80,28 +79,17 @@ export default function TeacherProfileDropdown({
         onClick={() => setOpen((v) => !v)}
         title={name || "আমার অ্যাকাউন্ট"}
         aria-expanded={open}
-        className="inline-flex items-center gap-1.5 pl-1 pr-2 py-1 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300 transition cursor-pointer"
+        className="w-8 h-8 rounded-full overflow-hidden border border-slate-300 bg-[#0A1E3C] text-white flex items-center justify-center font-bold text-xs uppercase shadow-xs hover:ring-2 hover:ring-blue-500/40 transition cursor-pointer shrink-0"
       >
-        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border border-slate-300 bg-[#0A1E3C] text-white flex items-center justify-center font-bold text-xs uppercase shadow-2xs shrink-0">
-          {avatar ? (
-            <img
-              src={avatar}
-              alt={name || "Teacher"}
-              className="w-full h-full object-cover"
-            />
-          ) : (
-            <span>{name ? name.charAt(0) : "T"}</span>
-          )}
-        </div>
-        <span className="hidden xl:inline text-xs font-bold text-slate-700 max-w-[110px] truncate">
-          {name}
-        </span>
-        <FiChevronDown
-          size={13}
-          className={`text-slate-500 transition-transform duration-150 ${
-            open ? "rotate-180" : ""
-          }`}
-        />
+        {avatar ? (
+          <img
+            src={avatar}
+            alt={name || "Teacher"}
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <span>{name ? name.charAt(0) : "T"}</span>
+        )}
       </button>
 
       {open && (

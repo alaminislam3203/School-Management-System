@@ -66,7 +66,7 @@ export async function GET() {
       const pendingPurchases = await prisma.pdfPurchase.findMany({
         where: { status: "PENDING" },
         include: {
-          user: { select: { name: true, email: true } },
+          student: { select: { name: true, email: true } },
           pdf: { select: { title: true } },
         },
         orderBy: { createdAt: "desc" },
@@ -74,12 +74,12 @@ export async function GET() {
       });
 
       for (const p of pendingPurchases) {
-        if (p.user?.email) {
+        if (p.student?.email) {
           dueAlerts.push({
             id: `pdf-${p.id}`,
             kind: "DUE",
-            name: p.user.name,
-            email: p.user.email,
+            name: p.student.name,
+            email: p.student.email,
             amount: p.amount,
             detail: `PDF পেমেন্ট যাচাই/বকেয়া: ${p.pdf?.title || "হ্যান্ডনোট"} (৳${p.amount})`,
           });
@@ -151,7 +151,6 @@ export async function POST(req: Request) {
       );
     }
 
-    const { logoUrl } = getBrandImageUrls();
     const existingLogs = await getDbSetting<ReminderLog[]>(REMINDER_LOG_KEY, []);
     const newLogs: ReminderLog[] = [];
     let sentCount = 0;
@@ -177,22 +176,27 @@ export async function POST(req: Request) {
             <p style="margin:0;">অনুগ্রহ করে দ্রুত পেমেন্ট সম্পন্ন করে আপনার সেবা সচল রাখুন।</p>
           `;
 
-      const html = renderBrandCardEmail({
-        eyebrow: target.kind === "TRIAL" ? "SUBSCRIPTION REMINDER" : "FEE DUE ALERT",
-        title: subject,
-        subtitle: "শিক্ষা নোভা অটো রিমাইন্ডার সিস্টেম",
-        bodyHtml: htmlBody,
-        logoUrl,
-      });
-
       const res = await sendBrandEmail({
         to: target.email,
         subject,
-        html,
         text: `${target.name} — ${target.detail}`,
+        buildHtml: (useCid) => {
+          const { siteUrl } = getBrandImageUrls(useCid);
+          return renderBrandCardEmail({
+            useCid,
+            badgeText: target.kind === "TRIAL" ? "SUBSCRIPTION REMINDER" : "FEE DUE ALERT",
+            title: subject,
+            subtitle: "শিক্ষা নোভা অটো রিমাইন্ডার সিস্টেম",
+            bodyHtml: htmlBody,
+            ctaPrimary: {
+              label: target.kind === "TRIAL" ? "সাবস্ক্রিপশন দেখুন" : "পেমেন্ট সম্পন্ন করুন",
+              url: target.kind === "TRIAL" ? `${siteUrl}/teacher/subscription` : `${siteUrl}/student/my-notes`,
+            },
+          });
+        },
       });
 
-      const ok = Boolean(res?.ok);
+      const ok = Boolean(res?.sent);
       if (ok) sentCount++;
       else failedCount++;
 

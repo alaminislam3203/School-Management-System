@@ -56,6 +56,8 @@ export const ADMIN_TAB_META: Record<AdminTab, RouteMeta> = {
   visitors: { title: "Visitors & IP Track", category: "Security" },
   liveChat: { title: "Live Chat & AI", category: "Support" },
   inquiries: { title: "Contact Inquiries", category: "Support" },
+  contentAnalytics: { title: "Content & Search Analytics", category: "Analytics" },
+  reminders: { title: "Auto Trial & Due Reminders", category: "Automation" },
   appearance: { title: "Theme & Font Studio", category: "Design" },
   settings: { title: "Admin Settings", category: "System" },
 };

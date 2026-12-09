@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { FaArrowRight } from "react-icons/fa6";
+import { RevealText, GradientShimmerText } from "@/components/common/MotionText";
 import {
   DEFAULT_LANDING_CONTENT,
   getStoredLandingContent,
@@ -52,17 +53,26 @@ export default function AboutPreviewSection() {
           </div>
 
           {/* Impactful Title */}
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-slate-900 tracking-tight leading-snug sm:leading-tight">
+          <RevealText
+            as="h2"
+            variant="mask-up"
+            className="text-xl sm:text-2xl md:text-3xl font-black text-slate-900 tracking-tight leading-snug sm:leading-tight"
+          >
             {about.titlePrefix}{" "}
-            <span className="text-[#C8102E] font-black inline-block">
+            <GradientShimmerText className="font-black inline-block">
               {about.titleHighlight}
-            </span>
-          </h2>
+            </GradientShimmerText>
+          </RevealText>
 
           {/* Narrative Paragraph */}
-          <p className="text-xs sm:text-sm md:text-[15px] text-slate-600 leading-relaxed sm:leading-loose text-justify font-normal">
+          <RevealText
+            as="p"
+            variant="fade-up"
+            delay={120}
+            className="text-xs sm:text-sm md:text-[15px] text-slate-600 leading-relaxed sm:leading-loose text-justify font-normal"
+          >
             {about.description}
-          </p>
+          </RevealText>
 
           {/* Action Button: আরও পড়ুন -> /about */}
           <div className="pt-2">

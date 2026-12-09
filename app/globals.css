@@ -600,4 +600,85 @@ input, select, textarea, button, optgroup, option {
   background-color: rgba(148, 163, 184, 0.8);
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   Shikkha Nova Professional Scroll & Text Animation System
+   (Bangla-safe: no character splitting so ligatures/যুক্তবর্ণ stay intact)
+   ═══════════════════════════════════════════════════════════════════════════ */
+[data-sn-reveal] {
+  opacity: 0;
+  will-change: opacity, transform, filter;
+  transition-property: opacity, transform, filter;
+  transition-duration: 640ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--sn-delay, 0ms);
+}
+
+[data-sn-reveal="fade-up"] {
+  transform: translate3d(0, 18px, 0);
+}
+
+[data-sn-reveal="blur-up"] {
+  transform: translate3d(0, 15px, 0);
+  filter: blur(4px);
+}
+
+[data-sn-reveal="fade-left"] {
+  transform: translate3d(-20px, 0, 0);
+}
+
+[data-sn-reveal="fade-right"] {
+  transform: translate3d(20px, 0, 0);
+}
+
+[data-sn-reveal="zoom-soft"] {
+  transform: scale(0.96) translate3d(0, 10px, 0);
+}
+
+[data-sn-reveal="mask-up"] {
+  transform: translate3d(0, 100%, 0);
+}
+
+[data-sn-reveal][data-sn-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+@keyframes sn-gradient-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.sn-gradient-shimmer {
+  background-size: 200% auto;
+  animation: sn-gradient-shimmer 5s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-sn-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .sn-gradient-shimmer {
+    animation: none !important;
+  }
+}
+
+@media print {
+  [data-sn-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}
 

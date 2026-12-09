@@ -8,6 +8,7 @@ import MobileBottomNav from '@/components/common/MobileBottomNav';
 import RouteProgressBar from '@/components/common/RouteProgressBar';
 import VisitorTracker from '@/components/common/VisitorTracker';
 import AIChatbot from '@/components/common/AIChatbot';
+import GlobalTextAnimations from '@/components/common/GlobalTextAnimations';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -20,6 +21,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     return (
       <div className="min-h-screen bg-slate-100/90 text-slate-800 antialiased">
         <RouteProgressBar />
+        {!isAdmin && <GlobalTextAnimations />}
         {children}
       </div>
     );
@@ -31,6 +33,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased overflow-x-clip selection:bg-nova-500 selection:text-white">
       <RouteProgressBar />
+      <GlobalTextAnimations />
       <Navbar />
       <main
         className={`flex-1 max-w-8xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-24 lg:pb-8 ${

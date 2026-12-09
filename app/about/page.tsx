@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import { FaCircleCheck, FaLocationDot, FaPhone, FaCopy } from "react-icons/fa6";
+import { RevealText, GradientShimmerText } from "@/components/common/MotionText";
 
 // Decorative Section Header Component matching the reference editorial style
 function EditorialHeading({
@@ -17,12 +18,18 @@ function EditorialHeading({
 }) {
   return (
     <div className="text-center space-y-2.5 max-w-4xl mx-auto mb-6 sm:mb-8">
-      <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-slate-900 tracking-tight">
+      <RevealText
+        as="h2"
+        variant="blur-up"
+        className="text-xl sm:text-2xl md:text-3xl font-black text-slate-900 tracking-tight"
+      >
         {title}{" "}
         {highlight && (
-          <span className="text-[#C8102E] font-black">{highlight}</span>
+          <GradientShimmerText className="font-black">
+            {highlight}
+          </GradientShimmerText>
         )}
-      </h2>
+      </RevealText>
 
       {/* Decorative Red Accent Line with Diamond */}
       <div className="flex items-center justify-center gap-2">
@@ -32,9 +39,14 @@ function EditorialHeading({
       </div>
 
       {subtitle && (
-        <p className="text-xs sm:text-sm font-semibold text-[#C8102E] italic">
+        <RevealText
+          as="p"
+          variant="fade-up"
+          delay={100}
+          className="text-xs sm:text-sm font-semibold text-[#C8102E] italic"
+        >
           {subtitle}
-        </p>
+        </RevealText>
       )}
     </div>
   );

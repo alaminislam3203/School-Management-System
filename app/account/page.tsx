@@ -95,6 +95,8 @@ export default function AccountPage() {
         router.replace("/teacher/account");
       } else if (role === "ADMIN") {
         router.replace("/admin?tab=settings");
+      } else if (role === "STUDENT") {
+        router.replace("/student/account");
       }
     }
   }, [status, session, router]);

@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import prisma from "@/lib/prisma";
@@ -15,20 +16,31 @@ export default async function StudentLayout({
   children: React.ReactNode;
 }) {
   const session = await getServerSession(authOptions);
+  let role = String(
+    (session?.user as { role?: string } | undefined)?.role || ""
+  ).toUpperCase();
+  if (role === "TEACHER") {
+    redirect("/teacher");
+  }
+
   let studentAvatar = session?.user?.image || null;
   let classGrade: number | null =
     (session?.user as { classGrade?: number | null } | undefined)?.classGrade ||
     null;
 
-  if (session?.user?.email && (!studentAvatar || !classGrade)) {
+  if (session?.user?.email) {
     try {
       const dbUser = await prisma.user.findUnique({
         where: { email: session.user.email },
-        select: { image: true, classGrade: true },
+        select: { image: true, classGrade: true, role: true },
       });
+      if (dbUser?.role) role = String(dbUser.role).toUpperCase();
       if (!studentAvatar && dbUser?.image) studentAvatar = dbUser.image;
       if (!classGrade && dbUser?.classGrade) classGrade = dbUser.classGrade;
     } catch {}
+    if (role === "TEACHER") {
+      redirect("/teacher");
+    }
   }
 
   return (

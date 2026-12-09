@@ -10,6 +10,11 @@ export default withAuth(
     const userEmail = String(token?.email || '').toLowerCase().trim();
     const isAdmin = userRole === 'ADMIN' || userEmail === adminEmail;
 
+    // Block TEACHER role from entering /student/*
+    if (pathname.startsWith('/student') && userRole === 'TEACHER') {
+      return NextResponse.redirect(new URL('/teacher', req.url));
+    }
+
     // Protect all /admin web pages
     if (pathname.startsWith('/admin') && !isAdmin) {
       const loginUrl = new URL('/login', req.url);
@@ -45,6 +50,6 @@ export default withAuth(
 );
 
 export const config = {
-  matcher: ['/admin/:path*', '/api/admin/:path*'],
+  matcher: ['/admin/:path*', '/api/admin/:path*', '/student/:path*'],
 };
 

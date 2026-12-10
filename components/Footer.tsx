@@ -233,6 +233,38 @@ export default function Footer() {
                   </Link>
                 </li>
               </ul>
+
+              <div className="mt-5 pt-4 border-t border-slate-200/80">
+                <h4 className="text-[12px] font-bold text-slate-700 mb-2.5 uppercase tracking-wider">
+                  জনপ্রিয় টুলস
+                </h4>
+                <ul className="space-y-2 text-[13px] font-medium text-slate-600">
+                  <li>
+                    <Link
+                      href="/tools/photo-resizer"
+                      className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
+                    >
+                      <span>ছবি ও স্বাক্ষর রিসাইজার</span>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/tools/pdf-utility"
+                      className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
+                    >
+                      <span>PDF ও বুকলেট টুলস</span>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/tools/gpa-calculator"
+                      className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
+                    >
+                      <span>SSC / HSC GPA ক্যালকুলেটর</span>
+                    </Link>
+                  </li>
+                </ul>
+              </div>
             </div>
 
             {/* Col 3: Academic Services (3 cols) */}

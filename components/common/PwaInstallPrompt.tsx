@@ -19,6 +19,7 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 const DISMISS_KEY = "sn_pwa_install_dismissed_at";
+const INSTALLED_KEY = "sn_pwa_installed";
 const DISMISS_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 export default function PwaInstallPrompt() {
@@ -44,7 +45,7 @@ export default function PwaInstallPrompt() {
     setIsIosDevice(isIos);
     if (isIos) setSelectedPlatform("ios");
 
-    const onBeforeInstall = (e: Event) => {
+    const onBeforeInstall = async (e: Event) => {
       e.preventDefault();
       setDeferredPrompt(e as BeforeInstallPromptEvent);
 
@@ -54,13 +55,37 @@ export default function PwaInstallPrompt() {
       if (isStandalone) return;
 
       try {
+        if (localStorage.getItem(INSTALLED_KEY) === "1") {
+          return;
+        }
         const dismissedAt = Number(localStorage.getItem(DISMISS_KEY) || "0");
         if (dismissedAt && Date.now() - dismissedAt < DISMISS_TTL_MS) {
           return;
         }
       } catch {}
 
+      try {
+        const navAny = window.navigator as any;
+        if (typeof navAny.getInstalledRelatedApps === "function") {
+          const relatedApps = await navAny.getInstalledRelatedApps();
+          if (Array.isArray(relatedApps) && relatedApps.length > 0) {
+            try {
+              localStorage.setItem(INSTALLED_KEY, "1");
+            } catch {}
+            return;
+          }
+        }
+      } catch {}
+
       setVisible(true);
+    };
+
+    const onAppInstalled = () => {
+      try {
+        localStorage.setItem(INSTALLED_KEY, "1");
+      } catch {}
+      setVisible(false);
+      setDeferredPrompt(null);
     };
 
     const onManualOpen = (e: Event) => {
@@ -77,11 +102,13 @@ export default function PwaInstallPrompt() {
     };
 
     window.addEventListener("beforeinstallprompt", onBeforeInstall);
+    window.addEventListener("appinstalled", onAppInstalled);
     window.addEventListener("sn-open-pwa-install", onManualOpen);
     window.addEventListener("keydown", onKeyDown);
 
     return () => {
       window.removeEventListener("beforeinstallprompt", onBeforeInstall);
+      window.removeEventListener("appinstalled", onAppInstalled);
       window.removeEventListener("sn-open-pwa-install", onManualOpen);
       window.removeEventListener("keydown", onKeyDown);
     };
@@ -100,6 +127,9 @@ export default function PwaInstallPrompt() {
       await deferredPrompt.prompt();
       const choice = await deferredPrompt.userChoice;
       if (choice.outcome === "accepted") {
+        try {
+          localStorage.setItem(INSTALLED_KEY, "1");
+        } catch {}
         setVisible(false);
       }
       setDeferredPrompt(null);

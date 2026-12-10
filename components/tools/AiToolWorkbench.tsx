@@ -5,6 +5,7 @@ import Link from "next/link";
 import toast from "react-hot-toast";
 import { FaWandMagicSparkles, FaCopy, FaRotateLeft, FaSpinner, FaArrowRight } from "react-icons/fa6";
 import AllToolsPillBar from "@/components/tools/AllToolsPillBar";
+import FormattedAiContent from "@/components/tools/FormattedAiContent";
 import type { AiToolKind } from "@/app/api/tools/ai/route";
 
 interface AiToolWorkbenchProps {
@@ -183,9 +184,7 @@ export default function AiToolWorkbench({
               <span className="text-xs font-bold">সমাধান তৈরি হচ্ছে...</span>
             </div>
           ) : result ? (
-            <div className="text-sm text-slate-800 whitespace-pre-wrap leading-relaxed font-medium">
-              {result}
-            </div>
+            <FormattedAiContent content={result} />
           ) : (
             <div className="py-14 text-center text-xs text-slate-400 font-medium">
               বাম পাশের বক্সে লিখে সাবমিট করলে এখানে বিস্তারিত উত্তর দেখাবে।

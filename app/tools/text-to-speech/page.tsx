@@ -14,6 +14,56 @@ import {
 } from "react-icons/fa6";
 import AllToolsPillBar from "@/components/tools/AllToolsPillBar";
 
+function pcm16Base64ToPlayableUrl(
+  base64Data: string,
+  mimeType = "audio/L16;rate=24000"
+): { url: string; ext: string } {
+  const cleanB64 = base64Data.replace(/^data:[^;]+;base64,/, "");
+  const binStr = atob(cleanB64);
+  const bytes = new Uint8Array(binStr.length);
+  for (let i = 0; i < binStr.length; i++) {
+    bytes[i] = binStr.charCodeAt(i);
+  }
+
+  if (
+    /mp3|mpeg|wav|ogg|webm|aac|mp4/i.test(mimeType) &&
+    !/L16|pcm/i.test(mimeType)
+  ) {
+    const cleanMime = mimeType.split(";")[0].trim() || "audio/mpeg";
+    const blob = new Blob([bytes.buffer], { type: cleanMime });
+    const ext = cleanMime.includes("wav") ? "wav" : "mp3";
+    return { url: URL.createObjectURL(blob), ext };
+  }
+
+  // Raw PCM16 (from Gemini TTS) -> wrap in standard WAV header so browsers play it
+  const rateMatch = mimeType.match(/rate=(\d+)/i);
+  const sampleRate = rateMatch ? Number(rateMatch[1]) || 24000 : 24000;
+  const wavBuffer = new ArrayBuffer(44 + bytes.length);
+  const view = new DataView(wavBuffer);
+  const writeStr = (offset: number, str: string) => {
+    for (let i = 0; i < str.length; i++) {
+      view.setUint8(offset + i, str.charCodeAt(i));
+    }
+  };
+  writeStr(0, "RIFF");
+  view.setUint32(4, 36 + bytes.length, true);
+  writeStr(8, "WAVE");
+  writeStr(12, "fmt ");
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
+  writeStr(36, "data");
+  view.setUint32(40, bytes.length, true);
+  new Uint8Array(wavBuffer, 44).set(bytes);
+
+  const blob = new Blob([wavBuffer], { type: "audio/wav" });
+  return { url: URL.createObjectURL(blob), ext: "wav" };
+}
+
 export default function TextToSpeechPage() {
   const [text, setText] = useState(
     "শিক্ষানোভা একাডেমিতে স্বাগতম। নিয়মিত অনুশীলন এবং স্মার্ট পড়াশোনাই সাফল্যের চাবিকাঠি।"
@@ -25,14 +75,19 @@ export default function TextToSpeechPage() {
   const [loading, setLoading] = useState(false);
   const [speaking, setSpeaking] = useState(false);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
+  const [audioExt, setAudioExt] = useState("mp3");
   const [activeVoiceLabel, setActiveVoiceLabel] = useState<string>("");
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const objectUrlRef = useRef<string | null>(null);
 
   useEffect(() => {
     return () => {
       if (audioRef.current) {
         audioRef.current.pause();
         audioRef.current = null;
+      }
+      if (objectUrlRef.current) {
+        URL.revokeObjectURL(objectUrlRef.current);
       }
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
         window.speechSynthesis.cancel();
@@ -84,6 +139,11 @@ export default function TextToSpeechPage() {
     utter.onstart = () => setSpeaking(true);
     utter.onend = () => setSpeaking(false);
     utter.onerror = () => setSpeaking(false);
+    setActiveVoiceLabel(
+      matched
+        ? `${matched.name} (${gender === "male" ? "পুরুষ" : "নারী"})`
+        : `ব্রাউজার ভয়েস (${gender === "male" ? "পুরুষ" : "নারী"})`
+    );
     window.speechSynthesis.speak(utter);
   };
 
@@ -93,6 +153,10 @@ export default function TextToSpeechPage() {
       return;
     }
     stopAll();
+    if (objectUrlRef.current) {
+      URL.revokeObjectURL(objectUrlRef.current);
+      objectUrlRef.current = null;
+    }
     setAudioUrl(null);
     setActiveVoiceLabel("");
     setLoading(true);
@@ -112,9 +176,13 @@ export default function TextToSpeechPage() {
       const data = await res.json().catch(() => ({}));
 
       if (res.ok && data?.audioBase64) {
-        const mime = data.mimeType || "audio/mpeg";
-        const url = `data:${mime};base64,${data.audioBase64}`;
+        const { url, ext } = pcm16Base64ToPlayableUrl(
+          data.audioBase64,
+          data.mimeType || "audio/mpeg"
+        );
+        objectUrlRef.current = url;
         setAudioUrl(url);
+        setAudioExt(ext);
         setActiveVoiceLabel(
           data.model
             ? `${data.model} (${gender === "male" ? "পুরুষ কণ্ঠ" : "নারী কণ্ঠ"})`
@@ -132,7 +200,11 @@ export default function TextToSpeechPage() {
           speakWithBrowserFallback();
         };
         audioRef.current = audio;
-        await audio.play();
+        try {
+          await audio.play();
+        } catch {
+          toast("নিচের অডিও প্লেয়ার থেকে Play বাটনে ক্লিক করুন");
+        }
         return;
       }
 
@@ -241,7 +313,7 @@ export default function TextToSpeechPage() {
             {audioUrl && (
               <a
                 href={audioUrl}
-                download={`shikkhanova-tts-${gender}-${Date.now()}.mp3`}
+                download={`shikkhanova-tts-${gender}-${Date.now()}.${audioExt}`}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-bold"
               >
                 <FaDownload className="w-3.5 h-3.5" />
@@ -249,6 +321,12 @@ export default function TextToSpeechPage() {
               </a>
             )}
           </div>
+
+          {audioUrl && (
+            <div className="pt-2">
+              <audio controls src={audioUrl} className="w-full h-10" />
+            </div>
+          )}
 
           {activeVoiceLabel && (
             <p className="text-[11px] font-bold text-slate-500">
@@ -330,7 +408,7 @@ export default function TextToSpeechPage() {
           </div>
 
           <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-600 leading-relaxed">
-            <strong>টিপস:</strong> সার্ভার-ভিত্তিক প্রাকৃতিক বাংলা ও ইংরেজি ভয়েস অডিও তৈরি করে সরাসরি শোনা ও MP3 ডাউনলোড করা যাবে।
+            <strong>টিপস:</strong> সার্ভার-ভিত্তিক প্রাকৃতিক বাংলা ও ইংরেজি ভয়েস অডিও তৈরি করে সরাসরি শোনা ও ডাউনলোড করা যাবে।
           </div>
         </div>
       </div>

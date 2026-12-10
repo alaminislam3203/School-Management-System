@@ -5,6 +5,7 @@ import Link from "next/link";
 import toast from "react-hot-toast";
 import { FaLanguage, FaUpload, FaCopy, FaSpinner, FaFilePdf, FaArrowRight } from "react-icons/fa6";
 import AllToolsPillBar from "@/components/tools/AllToolsPillBar";
+import FormattedAiContent from "@/components/tools/FormattedAiContent";
 import { loadPdfJs } from "@/lib/clientPdfTools";
 
 export default function PdfTranslatorPage() {
@@ -176,9 +177,7 @@ export default function PdfTranslatorPage() {
             )}
           </div>
           {translated ? (
-            <div className="text-sm text-slate-800 whitespace-pre-wrap leading-relaxed font-medium">
-              {translated}
-            </div>
+            <FormattedAiContent content={translated} />
           ) : (
             <div className="py-16 text-center text-xs text-slate-400 font-medium">
               অনুবাদ বাটনে ক্লিক করলে এখানে ফলাফল দেখাবে।

@@ -16,6 +16,10 @@ import {
   FaPenToSquare,
   FaBars,
   FaXmark,
+  FaCircleCheck,
+  FaLightbulb,
+  FaStar,
+  FaCircleQuestion,
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
 import {
@@ -328,6 +332,24 @@ export default function TeacherTutorialsPage() {
             </div>
           )}
 
+          {/* Feature Benefits (ফিচারের সুবিধা) */}
+          {activeArticle.benefits && activeArticle.benefits.length > 0 && (
+            <div className="space-y-3 border-t border-slate-100 pt-5">
+              <h3 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
+                <FaBullseye className="w-4 h-4 text-emerald-600" />
+                <span>এই ফিচারের সুবিধা</span>
+              </h3>
+              <ul className="space-y-2 text-xs sm:text-sm text-slate-700 font-medium">
+                {activeArticle.benefits.map((b, i) => (
+                  <li key={i} className="flex items-start gap-2.5">
+                    <FaCircleCheck className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {/* Warning Box */}
           {activeArticle.warning && (
             <div className="p-4 sm:p-5 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2">
@@ -354,6 +376,13 @@ export default function TeacherTutorialsPage() {
                 <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                   {step.description}
                 </p>
+                {Array.isArray(step.bullets) && step.bullets.length > 0 && (
+                  <ul className="space-y-1.5 text-xs sm:text-sm text-slate-600 pl-5 list-disc">
+                    {step.bullets.map((bl, bIdx) => (
+                      <li key={bIdx}>{bl}</li>
+                    ))}
+                  </ul>
+                )}
                 {step.mockupId && (
                   <TutorialMockupPreview
                     mockupId={step.mockupId}
@@ -363,6 +392,63 @@ export default function TeacherTutorialsPage() {
               </div>
             ))}
           </div>
+
+          {/* Best Practices (সেরা চর্চা) & Tips (টিপস) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-slate-100 pt-5">
+            {activeArticle.bestPractices &&
+              activeArticle.bestPractices.length > 0 && (
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                  <h3 className="text-sm font-black text-slate-900 flex items-center gap-2">
+                    <FaStar className="w-4 h-4 text-amber-500" />
+                    <span>সেরা চর্চা (Best Practices)</span>
+                  </h3>
+                  <ul className="space-y-1.5 text-xs text-slate-700 leading-relaxed pl-4 list-disc">
+                    {activeArticle.bestPractices.map((bp, i) => (
+                      <li key={i}>{bp}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+            {activeArticle.tips && activeArticle.tips.length > 0 && (
+              <div className="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-2.5">
+                <h3 className="text-sm font-black text-emerald-900 flex items-center gap-2">
+                  <FaLightbulb className="w-4 h-4 text-emerald-600" />
+                  <span>টিপস (Pro Tips)</span>
+                </h3>
+                <ul className="space-y-1.5 text-xs text-emerald-900/90 leading-relaxed pl-4 list-disc">
+                  {activeArticle.tips.map((tp, i) => (
+                    <li key={i}>{tp}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+
+          {/* FAQ Section (সাধারণ জিজ্ঞাসা) */}
+          {activeArticle.faqs && activeArticle.faqs.length > 0 && (
+            <div className="space-y-3 border-t border-slate-100 pt-5">
+              <h3 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
+                <FaCircleQuestion className="w-4 h-4 text-[#0d6efd]" />
+                <span>সাধারণ জিজ্ঞাসা (FAQ)</span>
+              </h3>
+              <div className="space-y-2.5">
+                {activeArticle.faqs.map((faq, fIdx) => (
+                  <div
+                    key={fIdx}
+                    className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1"
+                  >
+                    <div className="text-xs sm:text-sm font-black text-slate-900">
+                      প্রশ্ন: {faq.q}
+                    </div>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      উত্তর: {faq.a}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Direct Action CTA + Prev / Next Navigation */}
           <div className="pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">

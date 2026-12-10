@@ -3,6 +3,7 @@ import CredentialsProvider from 'next-auth/providers/credentials';
 import GoogleProvider from 'next-auth/providers/google';
 import bcrypt from 'bcryptjs';
 import crypto from 'crypto';
+import { cookies } from 'next/headers';
 import prisma from './prisma';
 import { Role } from '@prisma/client';
 import {
@@ -155,6 +156,14 @@ export const authOptions: NextAuthOptions = {
 
         const existing = await prisma.user.findUnique({ where: { email } });
         if (!existing) {
+          let intendedRole: Role = Role.STUDENT;
+          try {
+            const cookieStore = await cookies();
+            if (cookieStore.get('sn_oauth_role')?.value === 'TEACHER') {
+              intendedRole = Role.TEACHER;
+            }
+          } catch {}
+
           const randomPasswordHash = await bcrypt.hash(
             crypto.randomUUID(),
             10
@@ -165,8 +174,8 @@ export const authOptions: NextAuthOptions = {
               email,
               password: randomPasswordHash,
               image: user.image || null,
-              role: Role.STUDENT,
-              classGrade: 7,
+              role: intendedRole,
+              classGrade: intendedRole === Role.TEACHER ? null : 7,
               rollNumber: null,
             },
           });

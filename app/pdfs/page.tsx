@@ -296,7 +296,7 @@ export default function PdfsPage() {
           >
             <img
               src="/banners/pdf-page-banner.webp"
-              alt="৫ম থেকে ১০ম শ্রেণির স্মার্ট হ্যান্ডনোট ও এক্সক্লুসিভ সাজেশন • বিকাশ, নগদ, রকেট, উপায়: 01712592519"
+              alt="চতুর্থ থেকে দ্বাদশ শ্রেণির স্মার্ট হ্যান্ডনোট ও এক্সক্লুসিভ সাজেশন • বিকাশ, নগদ, রকেট, উপায়: 01712592519"
               className="w-full h-auto object-cover group-hover:scale-[1.005] transition-transform duration-300"
             />
           </a>

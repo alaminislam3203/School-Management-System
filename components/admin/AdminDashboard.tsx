@@ -1208,8 +1208,8 @@ export default function AdminDashboard({
                 </span>
               </h3>
               <p className="text-xs text-slate-500">
-                ৫ম থেকে ১০ম শ্রেণি—প্রতিটি ক্লাসের কোচিং বনাম স্কুল শিক্ষার্থী
-                অনুপাত
+                চতুর্থ থেকে দ্বাদশ শ্রেণি—প্রতিটি ক্লাসের কোচিং বনাম স্কুল
+                শিক্ষার্থী অনুপাত
               </p>
             </div>
             <div className="flex items-center gap-3 text-xs font-bold">

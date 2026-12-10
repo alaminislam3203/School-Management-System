@@ -276,9 +276,9 @@ export default function PayFeePage() {
             শিক্ষানোভা একাডেমি — মাসিক কোচিং ফি
           </h1>
           <p className="text-xs sm:text-sm lg:text-base text-slate-200 font-medium max-w-3xl leading-relaxed">
-            ৫ম থেকে ১০ম শ্রেণির শিক্ষার্থীদের মাসিক কোচিং ফি বিকাশ, নগদ, রকেট বা
-            উপায়ের মাধ্যমে পাঠিয়ে TrxID দিয়ে নিশ্চিত করুন। পেমেন্ট অনুমোদন শেষে
-            ডিজিটাল মানি রসিদ ডাউনলোড ও প্রিন্ট করতে পারবেন।
+            চতুর্থ থেকে দ্বাদশ শ্রেণির শিক্ষার্থীদের মাসিক কোচিং ফি বিকাশ, নগদ,
+            রকেট বা উপায়ের মাধ্যমে পাঠিয়ে TrxID দিয়ে নিশ্চিত করুন। পেমেন্ট
+            অনুমোদন শেষে ডিজিটাল মানি রসিদ ডাউনলোড ও প্রিন্ট করতে পারবেন।
           </p>
 
           <div className="pt-2 flex flex-wrap items-center gap-3">
@@ -345,7 +345,9 @@ export default function PayFeePage() {
                   </div>
                   <div className="text-[10px] sm:text-[11px] text-slate-500 font-medium truncate mt-0.5 flex items-center gap-1">
                     <span>শিক্ষা নোভা ({method.name})</span>
-                    <span className="text-[9px] text-[#C8102E] font-bold opacity-80 group-hover/num:opacity-100 transition-opacity">• ট্যাপে কপি</span>
+                    <span className="text-[9px] text-[#C8102E] font-bold opacity-80 group-hover/num:opacity-100 transition-opacity">
+                      • ট্যাপে কপি
+                    </span>
                   </div>
                 </div>
 
@@ -462,7 +464,9 @@ export default function PayFeePage() {
                 {/* Selected Method Instruction Box */}
                 <div className="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between text-xs text-slate-600">
                   <div
-                    onClick={() => handleCopyNumber(activeConfig.number, activeConfig.name)}
+                    onClick={() =>
+                      handleCopyNumber(activeConfig.number, activeConfig.name)
+                    }
                     className="flex items-center gap-2 cursor-pointer group/inst select-none"
                     title="ক্লিক করলেই নম্বর কপি হবে"
                   >
@@ -790,7 +794,9 @@ export default function PayFeePage() {
                 </span>
                 <a
                   href="tel:01712592519"
-                  onClick={() => handleCopyNumber("01712592519", "পরিচালক হেল্পলাইন")}
+                  onClick={() =>
+                    handleCopyNumber("01712592519", "পরিচালক হেল্পলাইন")
+                  }
                   className="font-mono text-sm font-black text-emerald-400 hover:text-emerald-300 flex items-center gap-1.5 cursor-pointer group/call"
                   title="কল করতে ও নম্বর কপি করতে ক্লিক করুন"
                 >
@@ -905,7 +911,12 @@ export default function PayFeePage() {
                     </span>
                     <button
                       type="button"
-                      onClick={() => handleCopyNumber(submittedReceipt.senderPhone, "প্রেরকের নম্বর")}
+                      onClick={() =>
+                        handleCopyNumber(
+                          submittedReceipt.senderPhone,
+                          "প্রেরকের নম্বর",
+                        )
+                      }
                       className="font-mono font-bold text-slate-800 hover:text-[#C8102E] flex items-center gap-1 cursor-pointer"
                       title="ক্লিক করে নম্বর কপি করুন"
                     >
@@ -950,7 +961,8 @@ export default function PayFeePage() {
                       ডিজিটাল ভেরিফিকেশন QR
                     </p>
                     <p className="text-[10px] text-slate-500 leading-snug">
-                      রসিদ নম্বর #{submittedReceipt.id} ও TrxID যাচাই করতে স্ক্যান করুন।
+                      রসিদ নম্বর #{submittedReceipt.id} ও TrxID যাচাই করতে
+                      স্ক্যান করুন।
                     </p>
                   </div>
                   <div className="p-1 bg-white rounded-lg border border-slate-200 shrink-0 shadow-2xs">

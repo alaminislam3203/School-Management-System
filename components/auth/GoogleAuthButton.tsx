@@ -7,11 +7,13 @@ import toast from "react-hot-toast";
 interface GoogleAuthButtonProps {
   label?: string;
   callbackUrl?: string;
+  intendedRole?: "STUDENT" | "TEACHER";
 }
 
 export default function GoogleAuthButton({
   label = "Google দিয়ে চালিয়ে যান",
   callbackUrl = "/",
+  intendedRole = "STUDENT",
 }: GoogleAuthButtonProps) {
   const [googleEnabled, setGoogleEnabled] = useState<boolean | null>(null);
   const [loading, setLoading] = useState(false);
@@ -41,6 +43,13 @@ export default function GoogleAuthButton({
     }
     setLoading(true);
     try {
+      if (intendedRole === "TEACHER") {
+        document.cookie =
+          "sn_oauth_role=TEACHER; path=/; max-age=300; SameSite=Lax";
+      } else {
+        document.cookie =
+          "sn_oauth_role=; path=/; max-age=0; SameSite=Lax";
+      }
       await signIn("google", { callbackUrl });
     } catch {
       toast.error("Google দিয়ে সাইন ইন করা যায়নি। আবার চেষ্টা করুন।");

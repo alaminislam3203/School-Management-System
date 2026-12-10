@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useState, useRef, useEffect, useMemo, useCallback } from "react";
+import React, {
+  useState,
+  useRef,
+  useEffect,
+  useMemo,
+  useCallback,
+} from "react";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import Logo from "@/components/common/Logo";
@@ -87,7 +93,8 @@ const INSTANT_SITE_INDEX = [
   {
     id: "page-home",
     title: "হোম পেইজ (শিক্ষানোভা একাডেমি)",
-    subtitle: "৫ম থেকে ১০ম শ্রেণির ডিজিটাল শিক্ষা ব্যবস্থাপনা • নীলফামারী সদর",
+    subtitle:
+      "চতুর্থ থেকে দ্বাদশ শ্রেণির ডিজিটাল শিক্ষা ব্যবস্থাপনা • নীলফামারী সদর",
     categoryLabel: "পেইজ",
     href: "/",
     keywords: "home হোম শিক্ষানোভা একাডেমি স্লোগান শিখবো জিতবো",
@@ -339,7 +346,10 @@ const navLinks: NavLinkItem[] = [
       { href: "/tools/pdf-utility", label: "Image to PDF, Merge ও Compress" },
       { href: "/tools/pdf-split", label: "Split PDF (পৃষ্ঠা আলাদা)" },
       { href: "/tools/pdf-to-image", label: "PDF to JPG কনভার্টার" },
-      { href: "/tools/gpa-calculator", label: "SSC / HSC / দাখিল GPA ক্যালকুলেটর" },
+      {
+        href: "/tools/gpa-calculator",
+        label: "SSC / HSC / দাখিল GPA ক্যালকুলেটর",
+      },
       { href: "/tools/age-calculator", label: "বয়স ক্যালকুলেটর" },
       { href: "/tools/word-counter", label: "Word & Character Counter" },
       { href: "/tools/document-scanner", label: "মোবাইল ডকুমেন্ট স্ক্যানার" },
@@ -563,7 +573,7 @@ export default function Navbar() {
   } | null>(null);
   const voiceActiveRef = useRef(false);
   const voiceRecRef = useRef<{ stop: () => void; abort: () => void } | null>(
-    null
+    null,
   );
   const voiceRecorderRef = useRef<MediaRecorder | null>(null);
   const voiceStreamRef = useRef<MediaStream | null>(null);
@@ -703,7 +713,7 @@ export default function Navbar() {
 
   const roleNavTargets = useMemo<VoiceNavTarget[]>(
     () => getNavTargetsForRole(effectiveRole, Boolean(session?.user)),
-    [effectiveRole, session?.user]
+    [effectiveRole, session?.user],
   );
 
   const roleSearchItems = useMemo(
@@ -720,7 +730,7 @@ export default function Navbar() {
         aliases: item.aliases,
         keywords: `${item.aliases.join(" ")} ${item.categoryLabel} ${item.shortLabel}`,
       })),
-    [roleNavTargets]
+    [roleNavTargets],
   );
 
   const searchableVoicePoolRef = useRef<
@@ -931,7 +941,7 @@ export default function Navbar() {
       const { best, bestScore } = matchVoiceTarget(
         trimmed,
         searchableVoicePoolRef.current,
-        preferredRoleScope
+        preferredRoleScope,
       );
 
       if (best && bestScore >= 46) {
@@ -967,7 +977,7 @@ export default function Navbar() {
       });
       scheduleFeedbackClear(7000);
     },
-    [preferredRoleScope, router, scheduleFeedbackClear]
+    [preferredRoleScope, router, scheduleFeedbackClear],
   );
 
   const toggleVoiceSearch = useCallback(async () => {
@@ -1018,9 +1028,14 @@ export default function Navbar() {
         interimResults: boolean;
         continuous: boolean;
         maxAlternatives: number;
-        onresult: ((ev: {
-          results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }>;
-        }) => void) | null;
+        onresult:
+          | ((ev: {
+              results: ArrayLike<{
+                isFinal: boolean;
+                0: { transcript: string };
+              }>;
+            }) => void)
+          | null;
         onerror: ((ev: { error?: string }) => void) | null;
         onend: (() => void) | null;
         start: () => void;
@@ -1032,9 +1047,14 @@ export default function Navbar() {
         interimResults: boolean;
         continuous: boolean;
         maxAlternatives: number;
-        onresult: ((ev: {
-          results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }>;
-        }) => void) | null;
+        onresult:
+          | ((ev: {
+              results: ArrayLike<{
+                isFinal: boolean;
+                0: { transcript: string };
+              }>;
+            }) => void)
+          | null;
         onerror: ((ev: { error?: string }) => void) | null;
         onend: (() => void) | null;
         start: () => void;
@@ -1116,7 +1136,10 @@ export default function Navbar() {
         rec.onerror = (ev) => {
           finalized = true;
           stopVoiceNav();
-          if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+          if (
+            ev.error === "not-allowed" ||
+            ev.error === "service-not-allowed"
+          ) {
             setVoiceFeedback({
               type: "error",
               text: "মাইক্রোফোন অনুমতি দেওয়া হয়নি—অ্যাড্রেস বারের 🔒 থেকে Mic Allow করুন।",
@@ -1170,7 +1193,11 @@ export default function Navbar() {
 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
-        audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true },
+        audio: {
+          channelCount: 1,
+          echoCancellation: true,
+          noiseSuppression: true,
+        },
       });
       voiceStreamRef.current = stream;
       const chunks: Blob[] = [];
@@ -1274,14 +1301,16 @@ export default function Navbar() {
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const seen = new Set<string>();
-    const combined = [...roleSearchItems, ...dbSearchItems, ...INSTANT_SITE_INDEX].filter(
-      (item) => {
-        const key = `${item.href}::${item.title}`;
-        if (seen.has(key)) return false;
-        seen.add(key);
-        return true;
-      }
-    );
+    const combined = [
+      ...roleSearchItems,
+      ...dbSearchItems,
+      ...INSTANT_SITE_INDEX,
+    ].filter((item) => {
+      const key = `${item.href}::${item.title}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
 
     if (!q) {
       return combined.slice(0, 6);
@@ -1424,7 +1453,8 @@ export default function Navbar() {
                           <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-[0_24px_60px_rgba(10,30,60,0.22)] border border-slate-200/90 p-3.5 space-y-2.5">
                             <div className="px-2 pt-0.5 pb-2 border-b border-slate-100 flex items-center justify-between">
                               <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                                শিক্ষা নোভা স্মার্ট ইউটিলিটি টুলস (২২টি ফ্রি টুল)
+                                শিক্ষা নোভা স্মার্ট ইউটিলিটি টুলস (২২টি ফ্রি
+                                টুল)
                               </span>
                               <span className="text-[10px] font-extrabold text-[#0d6efd] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
                                 ১০০% ফ্রি
@@ -1651,7 +1681,9 @@ export default function Navbar() {
                         ensureDbIndexLoaded();
                       }}
                       placeholder={
-                        isVoiceListening ? "শুনছি... কথা বলুন" : animatedPlaceholder
+                        isVoiceListening
+                          ? "শুনছি... কথা বলুন"
+                          : animatedPlaceholder
                       }
                       className="w-full min-w-0 h-full bg-transparent pl-2 pr-1 text-xs font-medium text-slate-800 placeholder:text-slate-400 placeholder:font-normal focus:outline-none"
                     />
@@ -1964,7 +1996,7 @@ export default function Navbar() {
                   ...navLinks.filter((l) => l.href === "/courses"),
                   ...navLinks.filter((l) => l.href === "/tools"),
                   ...navLinks.filter(
-                    (l) => l.href !== "/courses" && l.href !== "/tools"
+                    (l) => l.href !== "/courses" && l.href !== "/tools",
                   ),
                 ].map((link) => {
                   const Icon = link.icon;
@@ -2328,7 +2360,9 @@ export default function Navbar() {
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder={
-                        isVoiceListening ? "শুনছি... কথা বলুন" : animatedPlaceholder
+                        isVoiceListening
+                          ? "শুনছি... কথা বলুন"
+                          : animatedPlaceholder
                       }
                       className="w-full min-w-0 h-full bg-transparent pl-2.5 pr-1 text-slate-900 placeholder:text-slate-400 text-xs font-semibold focus:outline-none"
                     />

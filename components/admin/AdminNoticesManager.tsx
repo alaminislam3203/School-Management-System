@@ -283,7 +283,7 @@ export default function AdminNoticesManager() {
                 onChange={(e) =>
                   setFormData({ ...formData, title: e.target.value })
                 }
-                placeholder="যেমন: ৫ম থেকে ১০ম শ্রেণির মাসিক পরীক্ষার সময়সূচি প্রকাশ"
+                placeholder="যেমন: চতুর্থ থেকে দ্বাদশ শ্রেণির মাসিক পরীক্ষার সময়সূচি প্রকাশ"
                 className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-semibold text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white"
               />
             </div>

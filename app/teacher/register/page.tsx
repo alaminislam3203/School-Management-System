@@ -246,7 +246,7 @@ export default function TeacherRegisterPage() {
         </div>
 
         {/* Merxo-Hub style container with Shikkha Nova Theme matching /register */}
-        <div className="max-w-[550px] mx-auto overflow-hidden bg-white rounded-2xl shadow-xl border border-slate-200/90">
+        <div className="max-w-[550px] lg:max-w-4xl mx-auto overflow-hidden bg-white rounded-2xl shadow-xl border border-slate-200/90">
           {/* Card Header matching /register */}
           <div className="px-6 pt-7 text-center">
             <div className="inline-block mb-3">
@@ -311,58 +311,60 @@ export default function TeacherRegisterPage() {
                   ১. শিক্ষকের ব্যক্তিগত বিবরণ
                 </span>
 
-                {/* Full Name with FiUser */}
-                <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
-                    <FiUser />
-                  </span>
-                  <input
-                    type="text"
-                    name="name"
-                    required
-                    placeholder="শিক্ষকের পূর্ণ নাম *"
-                    value={formData.name}
-                    onChange={handleChange}
-                    className="w-full border border-[#ccc] rounded-[5px] p-[10px] text-sm bg-transparent focus:outline-none focus:border-[#0F2C59] transition"
-                    style={{ paddingLeft: '34px' }}
-                  />
-                </div>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+                  {/* Full Name with FiUser */}
+                  <div className="relative">
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
+                      <FiUser />
+                    </span>
+                    <input
+                      type="text"
+                      name="name"
+                      required
+                      placeholder="শিক্ষকের পূর্ণ নাম *"
+                      value={formData.name}
+                      onChange={handleChange}
+                      className="w-full border border-[#ccc] rounded-[5px] p-[10px] text-sm bg-transparent focus:outline-none focus:border-[#0F2C59] transition"
+                      style={{ paddingLeft: '34px' }}
+                    />
+                  </div>
 
-                {/* Email with FiMail */}
-                <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
-                    <FiMail />
-                  </span>
-                  <input
-                    type="email"
-                    name="email"
-                    required
-                    readOnly={isLoggedInStudent}
-                    placeholder="ইমেইল ঠিকানা *"
-                    value={formData.email}
-                    onChange={handleChange}
-                    className={`w-full border border-[#ccc] rounded-[5px] p-[10px] text-sm focus:outline-none focus:border-[#0F2C59] transition font-sans ${
-                      isLoggedInStudent ? 'bg-slate-100 text-slate-600 cursor-not-allowed' : 'bg-transparent'
-                    }`}
-                    style={{ paddingLeft: '34px' }}
-                  />
-                </div>
+                  {/* Email with FiMail */}
+                  <div className="relative">
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
+                      <FiMail />
+                    </span>
+                    <input
+                      type="email"
+                      name="email"
+                      required
+                      readOnly={isLoggedInStudent}
+                      placeholder="ইমেইল ঠিকানা *"
+                      value={formData.email}
+                      onChange={handleChange}
+                      className={`w-full border border-[#ccc] rounded-[5px] p-[10px] text-sm focus:outline-none focus:border-[#0F2C59] transition font-sans ${
+                        isLoggedInStudent ? 'bg-slate-100 text-slate-600 cursor-not-allowed' : 'bg-transparent'
+                      }`}
+                      style={{ paddingLeft: '34px' }}
+                    />
+                  </div>
 
-                {/* Mobile Phone with FiPhone */}
-                <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
-                    <FiPhone />
-                  </span>
-                  <input
-                    type="tel"
-                    name="phone"
-                    required
-                    placeholder="মোবাইল নম্বর *"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    className="w-full border border-[#ccc] rounded-[5px] p-[10px] text-sm bg-transparent focus:outline-none focus:border-[#0F2C59] transition font-mono"
-                    style={{ paddingLeft: '34px' }}
-                  />
+                  {/* Mobile Phone with FiPhone */}
+                  <div className="relative lg:col-span-2">
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
+                      <FiPhone />
+                    </span>
+                    <input
+                      type="tel"
+                      name="phone"
+                      required
+                      placeholder="মোবাইল নম্বর *"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      className="w-full border border-[#ccc] rounded-[5px] p-[10px] text-sm bg-transparent focus:outline-none focus:border-[#0F2C59] transition font-mono"
+                      style={{ paddingLeft: '34px' }}
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -372,37 +374,39 @@ export default function TeacherRegisterPage() {
                   ২. শিক্ষা প্রতিষ্ঠান ও বিষয়ের বিবরণ
                 </span>
 
-                {/* Institution Name with FiHome */}
-                <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
-                    <FiHome />
-                  </span>
-                  <input
-                    type="text"
-                    name="institutionName"
-                    required
-                    placeholder="বিদ্যালয় / কলেজ / কোচিং সেন্টারের নাম *"
-                    value={formData.institutionName}
-                    onChange={handleChange}
-                    className="w-full border border-[#ccc] rounded-[5px] p-[10px] text-sm bg-transparent focus:outline-none focus:border-[#0F2C59] transition"
-                    style={{ paddingLeft: '34px' }}
-                  />
-                </div>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+                  {/* Institution Name with FiHome */}
+                  <div className="relative">
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
+                      <FiHome />
+                    </span>
+                    <input
+                      type="text"
+                      name="institutionName"
+                      required
+                      placeholder="বিদ্যালয় / কলেজ / কোচিং সেন্টারের নাম *"
+                      value={formData.institutionName}
+                      onChange={handleChange}
+                      className="w-full border border-[#ccc] rounded-[5px] p-[10px] text-sm bg-transparent focus:outline-none focus:border-[#0F2C59] transition"
+                      style={{ paddingLeft: '34px' }}
+                    />
+                  </div>
 
-                {/* Designation / Subject with FiBook */}
-                <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
-                    <FiBook />
-                  </span>
-                  <input
-                    type="text"
-                    name="designation"
-                    placeholder="পদবি বা বিষয় (যেমন: সহকারী শিক্ষক / গণিত)"
-                    value={formData.designation}
-                    onChange={handleChange}
-                    className="w-full border border-[#ccc] rounded-[5px] p-[10px] text-sm bg-transparent focus:outline-none focus:border-[#0F2C59] transition"
-                    style={{ paddingLeft: '34px' }}
-                  />
+                  {/* Designation / Subject with FiBook */}
+                  <div className="relative">
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
+                      <FiBook />
+                    </span>
+                    <input
+                      type="text"
+                      name="designation"
+                      placeholder="পদবি বা বিষয় (যেমন: সহকারী শিক্ষক / গণিত)"
+                      value={formData.designation}
+                      onChange={handleChange}
+                      className="w-full border border-[#ccc] rounded-[5px] p-[10px] text-sm bg-transparent focus:outline-none focus:border-[#0F2C59] transition"
+                      style={{ paddingLeft: '34px' }}
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -412,6 +416,8 @@ export default function TeacherRegisterPage() {
                 <span className="text-xs font-bold text-slate-700 uppercase tracking-wider block">
                   ৩. একাউন্ট পাসওয়ার্ড
                 </span>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5 items-start">
 
                 {/* Password with FiLock & strength bar */}
                 <div className="relative">
@@ -475,6 +481,7 @@ export default function TeacherRegisterPage() {
                   >
                     {showConfirm ? <FiEyeOff /> : <FiEye />}
                   </button>
+                </div>
                 </div>
               </div>
               )}

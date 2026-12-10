@@ -4,6 +4,7 @@ import "./globals.css";
 import AuthProvider from "@/components/AuthProvider";
 import AppLayout from "@/components/common/AppLayout";
 import AppearanceLiveSync from "@/components/common/AppearanceLiveSync";
+import PwaInstallPrompt from "@/components/common/PwaInstallPrompt";
 import { Toaster } from "react-hot-toast";
 import { migrateExistingQuestionsDir } from "@/lib/quizStorage";
 import { DEFAULT_APPEARANCE, generateAppearanceCss } from "@/lib/appearance";
@@ -568,6 +569,10 @@ export default async function RootLayout({
           name="msapplication-navbutton-color"
           content={appearance.accentColor}
         />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta name="apple-mobile-web-app-title" content="Shikkha Nova" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <style
           id="sn-appearance-style"
           dangerouslySetInnerHTML={{ __html: appearanceCss }}
@@ -604,6 +609,7 @@ export default async function RootLayout({
       >
         <AuthProvider>
           <AppearanceLiveSync />
+          <PwaInstallPrompt />
           <Toaster
             position="top-center"
             containerStyle={{

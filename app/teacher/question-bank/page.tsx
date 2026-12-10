@@ -297,13 +297,9 @@ export default function TeacherQuestionBankPage() {
                           <span className="text-sm sm:text-base font-bold text-slate-900 leading-snug group-hover:text-[#0d6efd] transition-colors">
                             {card.institution}
                           </span>
-                          {count > 0 ? (
+                          {count > 0 && (
                             <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
                               {toBn(count)}টি সেট
-                            </span>
-                          ) : (
-                            <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-amber-100/90 text-amber-800 border border-amber-200">
-                              Upcoming
                             </span>
                           )}
                         </div>

@@ -190,6 +190,7 @@ export default function TeacherSidebar({
           name: "প্রশ্নব্যাংক",
           href: "/teacher/question-bank",
           icon: FaLayerGroup,
+          badge: "Upcoming",
         },
       ],
     },

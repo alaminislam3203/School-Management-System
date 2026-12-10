@@ -34,6 +34,7 @@ export interface QuestionBankSet {
 }
 
 export const DEFAULT_QUESTION_BANK_CARDS: QuestionBankCardItem[] = [
+  // বোর্ড পরীক্ষা
   { id: "card-board-dhaka", category: "board", institution: "ঢাকা বোর্ড" },
   { id: "card-board-rajshahi", category: "board", institution: "রাজশাহী বোর্ড" },
   { id: "card-board-comilla", category: "board", institution: "কুমিল্লা বোর্ড" },
@@ -45,34 +46,50 @@ export const DEFAULT_QUESTION_BANK_CARDS: QuestionBankCardItem[] = [
   { id: "card-board-mymensingh", category: "board", institution: "ময়মনসিংহ বোর্ড" },
   { id: "card-board-madrasah", category: "board", institution: "মাদরাসা বোর্ড" },
   { id: "card-board-technical", category: "board", institution: "কারিগরি বোর্ড" },
-  {
-    id: "card-test-adamjee",
-    category: "test",
-    institution: "আদমজী ক্যান্টনমেন্ট কলেজ, ঢাকা",
-  },
+
+  // নির্বাচনী পরীক্ষা (Top Colleges & Schools)
+  { id: "card-test-adamjee", category: "test", institution: "আদমজী ক্যান্টনমেন্ট কলেজ, ঢাকা" },
+  { id: "card-test-ndc", category: "test", institution: "নটর ডেম কলেজ, ঢাকা" },
+  { id: "card-test-vnsc", category: "test", institution: "ভিকারুননিসা নূন স্কুল অ্যান্ড কলেজ, ঢাকা" },
+  { id: "card-test-hcc", category: "test", institution: "হলিক্রস কলেজ, ঢাকা" },
+  { id: "card-test-rumc", category: "test", institution: "রাজউক উত্তরা মডেল কলেজ, ঢাকা" },
+  { id: "card-test-dc", category: "test", institution: "ঢাকা কলেজ" },
+  { id: "card-test-dcc", category: "test", institution: "ঢাকা সিটি কলেজ" },
+  { id: "card-test-drmc", category: "test", institution: "ঢাকা রেসিডেনসিয়াল মডেল কলেজ" },
+  { id: "card-test-sjs", category: "test", institution: "সেন্ট জোসেফ উচ্চ মাধ্যমিক বিদ্যালয়, ঢাকা" },
+  { id: "card-test-bnmpc", category: "test", institution: "বীরশ্রেষ্ঠ নূর মোহাম্মদ পাবলিক কলেজ, ঢাকা" },
+  { id: "card-test-bmarpc", category: "test", institution: "বীরশ্রেষ্ঠ মুন্সী আব্দুর রউফ পাবলিক কলেজ, ঢাকা" },
+  { id: "card-test-srcc", category: "test", institution: "শহীদ রমিজ উদ্দিন ক্যান্টনমেন্ট কলেজ, ঢাকা" },
+  { id: "card-test-isc", category: "test", institution: "আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল" },
+  { id: "card-test-glhs", category: "test", institution: "গভর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা" },
+  { id: "card-test-cc", category: "test", institution: "চট্টগ্রাম কলেজ" },
+  { id: "card-test-rc", category: "test", institution: "রাজশাহী কলেজ" },
+  { id: "card-test-mcc", category: "test", institution: "এম সি কলেজ, সিলেট" },
+  { id: "card-test-cpsc", category: "test", institution: "ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, রংপুর" },
+
+  // মেডিকেল
   { id: "card-med-mbbs", category: "medical", institution: "মেডিকেল" },
   { id: "card-med-afmc", category: "medical", institution: "AFMC" },
   { id: "card-med-dental", category: "medical", institution: "ডেন্টাল" },
-  {
-    id: "card-uni-cu",
-    category: "university",
-    institution: "চট্টগ্রাম বিশ্ববিদ্যালয়",
-  },
-  {
-    id: "card-uni-du",
-    category: "university",
-    institution: "ঢাকা বিশ্ববিদ্যালয়",
-  },
-  {
-    id: "card-uni-ru",
-    category: "university",
-    institution: "রাজশাহী বিশ্ববিদ্যালয়",
-  },
-  {
-    id: "card-uni-ju",
-    category: "university",
-    institution: "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
-  },
+
+  // বিশ্ববিদ্যালয় (Top Universities)
+  { id: "card-uni-du", category: "university", institution: "ঢাকা বিশ্ববিদ্যালয়" },
+  { id: "card-uni-cu", category: "university", institution: "চট্টগ্রাম বিশ্ববিদ্যালয়" },
+  { id: "card-uni-ru", category: "university", institution: "রাজশাহী বিশ্ববিদ্যালয়" },
+  { id: "card-uni-ju", category: "university", institution: "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়" },
+  { id: "card-uni-buet", category: "university", institution: "বাংলাদেশ প্রকৌশল বিশ্ববিদ্যালয় (বুয়েট)" },
+  { id: "card-uni-kuet", category: "university", institution: "খুলনা প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয় (কুয়েট)" },
+  { id: "card-uni-ruet", category: "university", institution: "রাজশাহী প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয় (রুয়েট)" },
+  { id: "card-uni-cuet", category: "university", institution: "চট্টগ্রাম প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয় (চুয়েট)" },
+  { id: "card-uni-jnu", category: "university", institution: "জগন্নাথ বিশ্ববিদ্যালয়" },
+  { id: "card-uni-ku", category: "university", institution: "খুলনা বিশ্ববিদ্যালয়" },
+  { id: "card-uni-sust", category: "university", institution: "শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (শাবিপ্রবি)" },
+  { id: "card-uni-bau", category: "university", institution: "বাংলাদেশ কৃষি বিশ্ববিদ্যালয় (বাকৃবি)" },
+  { id: "card-uni-iu", category: "university", institution: "ইসলামী বিশ্ববিদ্যালয়, কুষ্টিয়া" },
+  { id: "card-uni-cou", category: "university", institution: "কুমিল্লা বিশ্ববিদ্যালয়" },
+  { id: "card-uni-bu", category: "university", institution: "বরিশাল বিশ্ববিদ্যালয়" },
+  { id: "card-uni-brur", category: "university", institution: "বেগম রোকেয়া বিশ্ববিদ্যালয়, রংপুর" },
+  { id: "card-uni-gst", category: "university", institution: "গুচ্ছ ভর্তি পরীক্ষা (GST)" },
 ];
 
 const QB_SETS_DB_KEY = "teacher_question_bank_sets";

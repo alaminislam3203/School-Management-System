@@ -1415,13 +1415,13 @@ export default function Navbar() {
                         </button>
 
                         <div
-                          className={`absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[900px] max-w-[94vw] z-[100] transition-all duration-200 ease-out origin-top ${
+                          className={`absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[900px] max-w-[94vw] z-[100] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] origin-top [perspective:1200px] ${
                             toolsMenuOpen
                               ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
                               : "opacity-0 scale-95 -translate-y-2 pointer-events-none"
                           }`}
                         >
-                          <div className="bg-white rounded-2xl shadow-[0_20px_50px_rgba(10,30,60,0.22)] border border-slate-200 p-3.5 space-y-2.5">
+                          <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-[0_24px_60px_rgba(10,30,60,0.22)] border border-slate-200/90 p-3.5 space-y-2.5">
                             <div className="px-2 pt-0.5 pb-2 border-b border-slate-100 flex items-center justify-between">
                               <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                                 শিক্ষা নোভা স্মার্ট ইউটিলিটি টুলস (২২টি ফ্রি টুল)
@@ -1431,8 +1431,8 @@ export default function Navbar() {
                               </span>
                             </div>
 
-                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 max-h-[68vh] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-                              {NAVBAR_TOOL_CARDS.map((tc) => {
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 max-h-[68vh] overflow-y-auto p-0.5 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+                              {NAVBAR_TOOL_CARDS.map((tc, idx) => {
                                 const TIcon = tc.icon;
                                 const isCur = pathname === tc.href;
                                 return (
@@ -1440,14 +1440,32 @@ export default function Navbar() {
                                     key={tc.href}
                                     href={tc.href}
                                     onClick={() => setToolsMenuOpen(false)}
-                                    className={`group p-2.5 rounded-xl border transition-all duration-200 flex items-center gap-3 cursor-pointer ${
+                                    style={{
+                                      transitionDelay: toolsMenuOpen
+                                        ? `${Math.min(idx, 14) * 20}ms`
+                                        : "0ms",
+                                    }}
+                                    className={`group p-2.5 rounded-xl border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] flex items-center gap-3 cursor-pointer ${
+                                      toolsMenuOpen
+                                        ? "opacity-100 scale-100 rotate-0 translate-y-0"
+                                        : "opacity-0 scale-75 -rotate-6 translate-y-2"
+                                    } ${
                                       isCur
-                                        ? "bg-blue-50 border-[#0d6efd] ring-1 ring-[#0d6efd]/30"
-                                        : "bg-slate-50 hover:bg-blue-50/60 border-slate-200/90 hover:border-blue-300"
+                                        ? "bg-blue-50 border-[#0d6efd] ring-1 ring-[#0d6efd]/30 shadow-xs"
+                                        : "bg-slate-50/90 hover:bg-gradient-to-br hover:from-blue-50/90 hover:via-white hover:to-indigo-50/60 border-slate-200/90 hover:border-blue-300 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-6px_rgba(13,110,253,0.22)]"
                                     }`}
                                   >
                                     <div
-                                      className={`w-10 h-10 rounded-xl bg-gradient-to-br ${tc.iconBg} text-white flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform`}
+                                      style={{
+                                        transitionDelay: toolsMenuOpen
+                                          ? `${Math.min(idx, 14) * 20}ms`
+                                          : "0ms",
+                                      }}
+                                      className={`w-10 h-10 rounded-xl bg-gradient-to-br ${tc.iconBg} text-white flex items-center justify-center shadow-sm shrink-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-[360deg] group-hover:scale-110 group-hover:shadow-md ${
+                                        toolsMenuOpen
+                                          ? "rotate-0 scale-100"
+                                          : "-rotate-180 scale-50"
+                                      }`}
                                     >
                                       <TIcon className="w-4 h-4" />
                                     </div>
@@ -1456,7 +1474,7 @@ export default function Navbar() {
                                         <h4 className="text-xs font-black text-slate-900 group-hover:text-[#0d6efd] transition-colors truncate">
                                           {tc.title}
                                         </h4>
-                                        <FaChevronRight className="w-2.5 h-2.5 text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                                        <FaChevronRight className="w-2.5 h-2.5 text-blue-600 opacity-0 -translate-x-1 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-200 shrink-0" />
                                       </div>
                                       <p className="text-[11px] text-slate-600 font-medium truncate mt-0.5">
                                         {tc.desc}

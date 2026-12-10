@@ -33,13 +33,15 @@ import TutorialMockupPreview from "@/components/teacher/TutorialMockupPreview";
 
 export default function TeacherTutorialsPage() {
   const [selectedId, setSelectedId] = useState<string>(TUTORIAL_ARTICLES[0].id);
-  const [openCategories, setOpenCategories] = useState<Record<string, boolean>>(() => {
-    const init: Record<string, boolean> = {};
-    TUTORIAL_CATEGORIES.forEach((c) => {
-      init[c.id] = true;
-    });
-    return init;
-  });
+  const [openCategories, setOpenCategories] = useState<Record<string, boolean>>(
+    () => {
+      const init: Record<string, boolean> = {};
+      TUTORIAL_CATEGORIES.forEach((c) => {
+        init[c.id] = true;
+      });
+      return init;
+    },
+  );
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -65,7 +67,7 @@ export default function TeacherTutorialsPage() {
         a.title.toLowerCase().includes(q) ||
         a.heading.toLowerCase().includes(q) ||
         a.categoryLabel.toLowerCase().includes(q) ||
-        a.summary.toLowerCase().includes(q)
+        a.summary.toLowerCase().includes(q),
     );
   }, [searchQuery]);
 
@@ -76,23 +78,34 @@ export default function TeacherTutorialsPage() {
   }, [selectedId]);
 
   const activeIndex = TUTORIAL_ARTICLES.findIndex(
-    (a) => a.id === activeArticle.id
+    (a) => a.id === activeArticle.id,
   );
-  const prevArticle = activeIndex > 0 ? TUTORIAL_ARTICLES[activeIndex - 1] : null;
+  const prevArticle =
+    activeIndex > 0 ? TUTORIAL_ARTICLES[activeIndex - 1] : null;
   const nextArticle =
     activeIndex < TUTORIAL_ARTICLES.length - 1
       ? TUTORIAL_ARTICLES[activeIndex + 1]
       : null;
 
   const tocItems = useMemo(() => {
-    const list: { id: string; label: string; kind: "intro" | "benefits" | "warning" | "step" | "best" | "faq" }[] = [
-      { id: "sec-intro", label: activeArticle.title, kind: "intro" },
-    ];
+    const list: {
+      id: string;
+      label: string;
+      kind: "intro" | "benefits" | "warning" | "step" | "best" | "faq";
+    }[] = [{ id: "sec-intro", label: activeArticle.title, kind: "intro" }];
     if (activeArticle.benefits?.length) {
-      list.push({ id: "sec-benefits", label: "এই ফিচারের সুবিধা", kind: "benefits" });
+      list.push({
+        id: "sec-benefits",
+        label: "এই ফিচারের সুবিধা",
+        kind: "benefits",
+      });
     }
     if (activeArticle.warning) {
-      list.push({ id: "sec-warning", label: activeArticle.warning.title, kind: "warning" });
+      list.push({
+        id: "sec-warning",
+        label: activeArticle.warning.title,
+        kind: "warning",
+      });
     }
     activeArticle.steps.forEach((s, idx) => {
       list.push({ id: `sec-step-${idx}`, label: s.title, kind: "step" });
@@ -118,7 +131,7 @@ export default function TeacherTutorialsPage() {
           }
         }
       },
-      { rootMargin: "-15% 0px -65% 0px", threshold: 0.05 }
+      { rootMargin: "-15% 0px -65% 0px", threshold: 0.05 },
     );
     ids.forEach((id) => {
       const el = document.getElementById(id);
@@ -175,14 +188,18 @@ export default function TeacherTutorialsPage() {
       {TUTORIAL_CATEGORIES.map((cat) => {
         const items = filteredArticles.filter((a) => a.categoryId === cat.id);
         if (items.length === 0) return null;
-        const isOpen = Boolean(openCategories[cat.id]) || Boolean(searchQuery.trim());
+        const isOpen =
+          Boolean(openCategories[cat.id]) || Boolean(searchQuery.trim());
 
         return (
           <div key={cat.id} className="space-y-1">
             <button
               type="button"
               onClick={() =>
-                setOpenCategories((prev) => ({ ...prev, [cat.id]: !prev[cat.id] }))
+                setOpenCategories((prev) => ({
+                  ...prev,
+                  [cat.id]: !prev[cat.id],
+                }))
               }
               className="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-black text-slate-800 hover:bg-slate-100 transition cursor-pointer"
             >
@@ -388,7 +405,10 @@ export default function TeacherTutorialsPage() {
 
           {/* Feature Benefits (ফিচারের সুবিধা) */}
           {activeArticle.benefits && activeArticle.benefits.length > 0 && (
-            <div id="sec-benefits" className="space-y-3 border-t border-slate-100 pt-5 scroll-mt-6">
+            <div
+              id="sec-benefits"
+              className="space-y-3 border-t border-slate-100 pt-5 scroll-mt-6"
+            >
               <h3 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
                 <FaBullseye className="w-4 h-4 text-emerald-600" />
                 <span>এই ফিচারের সুবিধা</span>
@@ -406,7 +426,10 @@ export default function TeacherTutorialsPage() {
 
           {/* Warning Box */}
           {activeArticle.warning && (
-            <div id="sec-warning" className="p-4 sm:p-5 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2 scroll-mt-6">
+            <div
+              id="sec-warning"
+              className="p-4 sm:p-5 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2 scroll-mt-6"
+            >
               <div className="flex items-center gap-2 text-sm font-black text-amber-900">
                 <FaTriangleExclamation className="w-4 h-4 text-amber-600" />
                 <span>{activeArticle.warning.title}</span>
@@ -422,7 +445,11 @@ export default function TeacherTutorialsPage() {
           {/* Numbered Steps with Visual UI Mockups / Screenshots */}
           <div className="space-y-6 border-t border-slate-100 pt-5">
             {activeArticle.steps.map((step, sIdx) => (
-              <div key={sIdx} id={`sec-step-${sIdx}`} className="space-y-3 scroll-mt-6">
+              <div
+                key={sIdx}
+                id={`sec-step-${sIdx}`}
+                className="space-y-3 scroll-mt-6"
+              >
                 <h3 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
                   <FaPenToSquare className="w-4 h-4 text-[#0d6efd]" />
                   <span>{step.title}</span>
@@ -448,7 +475,10 @@ export default function TeacherTutorialsPage() {
           </div>
 
           {/* Best Practices (সেরা চর্চা) & Tips (টিপস) */}
-          <div id="sec-best" className="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-slate-100 pt-5 scroll-mt-6">
+          <div
+            id="sec-best"
+            className="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-slate-100 pt-5 scroll-mt-6"
+          >
             {activeArticle.bestPractices &&
               activeArticle.bestPractices.length > 0 && (
                 <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
@@ -481,7 +511,10 @@ export default function TeacherTutorialsPage() {
 
           {/* FAQ Section (সাধারণ জিজ্ঞাসা) */}
           {activeArticle.faqs && activeArticle.faqs.length > 0 && (
-            <div id="sec-faq" className="space-y-3 border-t border-slate-100 pt-5 scroll-mt-6">
+            <div
+              id="sec-faq"
+              className="space-y-3 border-t border-slate-100 pt-5 scroll-mt-6"
+            >
               <h3 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
                 <FaCircleQuestion className="w-4 h-4 text-[#0d6efd]" />
                 <span>সাধারণ জিজ্ঞাসা (FAQ)</span>
@@ -522,7 +555,9 @@ export default function TeacherTutorialsPage() {
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer transition"
                 >
                   <FaArrowLeft className="w-3 h-3" />
-                  <span className="truncate max-w-[130px]">{prevArticle.title}</span>
+                  <span className="truncate max-w-[130px]">
+                    {prevArticle.title}
+                  </span>
                 </button>
               )}
               {nextArticle && (
@@ -531,7 +566,9 @@ export default function TeacherTutorialsPage() {
                   onClick={() => handleSelectArticle(nextArticle.id)}
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer transition"
                 >
-                  <span className="truncate max-w-[130px]">{nextArticle.title}</span>
+                  <span className="truncate max-w-[130px]">
+                    {nextArticle.title}
+                  </span>
                   <FaArrowRight className="w-3 h-3" />
                 </button>
               )}
@@ -539,10 +576,10 @@ export default function TeacherTutorialsPage() {
           </div>
         </article>
 
-        {/* Right Sticky "On This Page" TOC */}
+        {/* Right Sticky "এই পৃষ্ঠায় যা আছে " TOC */}
         <aside className="hidden xl:block xl:col-span-3 bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs sticky top-4 max-h-[82vh] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] space-y-4">
           <div className="text-xs font-black text-slate-900 tracking-wide">
-            On This Page
+            এই পৃষ্ঠায় যা আছে
           </div>
 
           <nav className="space-y-1">
@@ -590,7 +627,7 @@ export default function TeacherTutorialsPage() {
               href="/contact-us?tab=feedback"
               className="flex items-center gap-1.5 text-[11px] font-bold text-slate-500 hover:text-[#0d6efd] transition"
             >
-              <span>Question? Give us feedback</span>
+              <span>কোনো প্রশ্ন আছে ? আমাদের মতামত দিন।</span>
               <FaArrowUpRightFromSquare className="w-2.5 h-2.5" />
             </Link>
             <button

@@ -51,6 +51,7 @@ export default function PwaInstallPrompt() {
 
       const isStandalone =
         window.matchMedia?.("(display-mode: standalone)")?.matches ||
+        window.matchMedia?.("(display-mode: fullscreen)")?.matches ||
         Boolean((window.navigator as any).standalone);
       if (isStandalone) return;
 

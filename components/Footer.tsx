@@ -22,6 +22,7 @@ import {
   FaTiktok,
   FaInstagram,
   FaEnvelope,
+  FaApple,
 } from "react-icons/fa6";
 
 function toBnDigits(numStr: string): string {
@@ -494,6 +495,81 @@ export default function Footer() {
                 >
                   <FaEnvelope className="w-4 h-4" />
                 </a>
+              </div>
+            </div>
+
+            {/* Download App on Mobile (Bengali + Play Store & App Store PWA Triggers) */}
+            <div className="pt-4 space-y-2.5 text-center sm:text-left">
+              <h5 className="text-sm font-black text-[#0A1E3C]">
+                মোবাইল অ্যাপ ডাউনলোড করুন :
+              </h5>
+              <div className="flex items-center justify-center sm:justify-start gap-2.5 flex-wrap">
+                {/* Google Play Button */}
+                <button
+                  type="button"
+                  onClick={() =>
+                    window.dispatchEvent(
+                      new CustomEvent("sn-open-pwa-install", {
+                        detail: { platform: "android" },
+                      }),
+                    )
+                  }
+                  className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#222831] hover:bg-[#0A1E3C] text-white shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="w-6 h-6 shrink-0"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill="#00D2FF"
+                      d="M3.6 1.8c-.4.4-.6 1-.6 1.8v16.8c0 .8.2 1.4.6 1.8l.1.1 9.4-9.4v-.2L3.7 1.7l-.1.1z"
+                    />
+                    <path
+                      fill="#00F076"
+                      d="M16.2 15.1l-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2-.1 0z"
+                    />
+                    <path
+                      fill="#FF3A44"
+                      d="M16.3 15.1L13.1 11.9 3.6 21.4c.4.4 1 .4 1.8 0l10.9-6.3z"
+                    />
+                    <path
+                      fill="#FFC800"
+                      d="M16.3 8.9L5.4 2.6c-.8-.4-1.4-.4-1.8 0l9.5 9.5 3.2-3.2z"
+                    />
+                  </svg>
+                  <div className="text-left leading-tight">
+                    <span className="block text-[9px] font-bold uppercase tracking-wider text-slate-300">
+                      GET IT ON
+                    </span>
+                    <span className="block text-sm font-black tracking-tight text-white">
+                      Google Play
+                    </span>
+                  </div>
+                </button>
+
+                {/* App Store Button */}
+                <button
+                  type="button"
+                  onClick={() =>
+                    window.dispatchEvent(
+                      new CustomEvent("sn-open-pwa-install", {
+                        detail: { platform: "ios" },
+                      }),
+                    )
+                  }
+                  className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-[#1E293B] border border-slate-200 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                >
+                  <FaApple className="w-6 h-6 text-[#1E293B] shrink-0" />
+                  <div className="text-left leading-tight">
+                    <span className="block text-[9px] font-bold text-slate-500">
+                      Download on the
+                    </span>
+                    <span className="block text-sm font-black tracking-tight text-[#1E293B]">
+                      App Store
+                    </span>
+                  </div>
+                </button>
               </div>
             </div>
           </div>

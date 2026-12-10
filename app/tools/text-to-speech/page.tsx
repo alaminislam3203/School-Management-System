@@ -63,9 +63,22 @@ export default function TextToSpeechPage() {
 
     const voices = window.speechSynthesis.getVoices();
     const prefix = lang.slice(0, 2).toLowerCase();
-    const matched =
-      voices.find((v) => v.lang.toLowerCase().startsWith(prefix)) || voices[0];
+    const langVoices = voices.filter((v) =>
+      v.lang.toLowerCase().startsWith(prefix)
+    );
+    const pool = langVoices.length > 0 ? langVoices : voices;
+    const genderRe =
+      gender === "male"
+        ? /male|pradeep|david|mark|andrew|guy|daniel|bashkar|ravi/i
+        : /female|nabanita|zira|jenny|aria|samantha|tanishaa|heera/i;
+    const matched = pool.find((v) => genderRe.test(v.name)) || pool[0];
     if (matched) utter.voice = matched;
+    if (!pool.some((v) => genderRe.test(v.name))) {
+      utter.pitch =
+        gender === "male"
+          ? Math.max(0.6, pitch * 0.82)
+          : Math.min(1.5, pitch * 1.12);
+    }
 
     utter.onstart = () => setSpeaking(true);
     utter.onend = () => setSpeaking(false);
@@ -89,6 +102,8 @@ export default function TextToSpeechPage() {
           text: text.trim(),
           lang,
           gender,
+          rate,
+          pitch,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -284,7 +299,7 @@ export default function TextToSpeechPage() {
 
           <div>
             <div className="flex justify-between text-xs font-bold text-slate-700 mb-1">
-              <span>স্বর (Pitch — ব্রাউজার মোড)</span>
+              <span>স্বর (Pitch)</span>
               <span>{pitch.toFixed(1)}</span>
             </div>
             <input

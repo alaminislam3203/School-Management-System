@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getEffectiveEnvBatch, recordAiApiAlert } from "@/lib/envConfig";
+import { getAiConfig, getOpenRouterApiKeyAsync } from "@/lib/chatStore";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 
 export const dynamic = "force-dynamic";
@@ -100,86 +101,100 @@ export async function POST(req: Request) {
 
     const systemPrompt =
       TOOL_SYSTEM_PROMPTS[tool] || TOOL_SYSTEM_PROMPTS["study-assistant"];
-    const envs = await getEffectiveEnvBatch([
-      "GEMINI_API_KEY",
-      "GROQ_API_KEY",
-      "OPENAI_API_KEY",
-      "OPENROUTER_API_KEY",
+    const [envs, aiCfg, openRouterFallbackKey] = await Promise.all([
+      getEffectiveEnvBatch([
+        "GEMINI_API_KEY",
+        "GROQ_API_KEY",
+        "OPENAI_API_KEY",
+        "OPENROUTER_API_KEY",
+      ]),
+      getAiConfig().catch(() => null),
+      getOpenRouterApiKeyAsync().catch(() => ""),
     ]);
 
-    const geminiKey = envs.GEMINI_API_KEY?.trim();
-    const groqKey = envs.GROQ_API_KEY?.trim();
-    const openaiKey = envs.OPENAI_API_KEY?.trim();
-    const openrouterKey = envs.OPENROUTER_API_KEY?.trim();
+    const geminiKey = (aiCfg?.geminiApiKey || envs.GEMINI_API_KEY || "").trim();
+    const groqKey = (aiCfg?.groqApiKey || envs.GROQ_API_KEY || "").trim();
+    const openaiKey = (aiCfg?.openaiApiKey || envs.OPENAI_API_KEY || "").trim();
+    const openrouterKey = (envs.OPENROUTER_API_KEY || openRouterFallbackKey || "").trim();
 
-    // 1. Try Gemini
+    // 1. Try Gemini across current stable & flash models
     if (geminiKey) {
-      try {
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(
-            geminiKey
-          )}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              systemInstruction: { parts: [{ text: systemPrompt }] },
-              contents: [{ role: "user", parts: [{ text: prompt.slice(0, 12000) }] }],
-              generationConfig: { temperature: 0.4, maxOutputTokens: 2048 },
-            }),
+      const geminiModels = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
+      for (const model of geminiModels) {
+        try {
+          const res = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
+              geminiKey
+            )}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              signal: AbortSignal.timeout(12000),
+              body: JSON.stringify({
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                contents: [{ role: "user", parts: [{ text: prompt.slice(0, 12000) }] }],
+                generationConfig: { temperature: 0.4, maxOutputTokens: 2048 },
+              }),
+            }
+          );
+          const data = await res.json().catch(() => ({}));
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (res.ok && text) {
+            return NextResponse.json({ result: text, provider: model });
           }
-        );
-        const data = await res.json().catch(() => ({}));
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (res.ok && text) {
-          return NextResponse.json({ result: text, provider: "gemini" });
-        }
-        const errMsg = data?.error?.message || `HTTP ${res.status}`;
-        if (detectProviderIssue(res.status, errMsg)) {
-          await recordAiApiAlert({
-            provider: "gemini",
-            statusCode: res.status,
-            reason: errMsg,
-            sampleQuery: `tools/${tool}`,
-          }).catch(() => {});
-        }
-      } catch {}
+          const errMsg = data?.error?.message || `HTTP ${res.status}`;
+          if (detectProviderIssue(res.status, errMsg)) {
+            await recordAiApiAlert({
+              provider: "gemini",
+              statusCode: res.status,
+              reason: errMsg,
+              sampleQuery: `tools/${tool}`,
+            }).catch(() => {});
+            break;
+          }
+        } catch {}
+      }
     }
 
     // 2. Try Groq
     if (groqKey) {
-      try {
-        const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${groqKey}`,
-          },
-          body: JSON.stringify({
-            model: "llama-3.3-70b-versatile",
-            messages: [
-              { role: "system", content: systemPrompt },
-              { role: "user", content: prompt.slice(0, 12000) },
-            ],
-            temperature: 0.4,
-            max_tokens: 2048,
-          }),
-        });
-        const data = await res.json().catch(() => ({}));
-        const text = data?.choices?.[0]?.message?.content;
-        if (res.ok && text) {
-          return NextResponse.json({ result: text, provider: "groq" });
-        }
-        const errMsg = data?.error?.message || `HTTP ${res.status}`;
-        if (detectProviderIssue(res.status, errMsg)) {
-          await recordAiApiAlert({
-            provider: "groq",
-            statusCode: res.status,
-            reason: errMsg,
-            sampleQuery: `tools/${tool}`,
-          }).catch(() => {});
-        }
-      } catch {}
+      const groqModels = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"];
+      for (const model of groqModels) {
+        try {
+          const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${groqKey}`,
+            },
+            signal: AbortSignal.timeout(12000),
+            body: JSON.stringify({
+              model,
+              messages: [
+                { role: "system", content: systemPrompt },
+                { role: "user", content: prompt.slice(0, 12000) },
+              ],
+              temperature: 0.4,
+              max_tokens: 2048,
+            }),
+          });
+          const data = await res.json().catch(() => ({}));
+          const text = data?.choices?.[0]?.message?.content;
+          if (res.ok && text) {
+            return NextResponse.json({ result: text, provider: `groq-${model}` });
+          }
+          const errMsg = data?.error?.message || `HTTP ${res.status}`;
+          if (detectProviderIssue(res.status, errMsg)) {
+            await recordAiApiAlert({
+              provider: "groq",
+              statusCode: res.status,
+              reason: errMsg,
+              sampleQuery: `tools/${tool}`,
+            }).catch(() => {});
+            break;
+          }
+        } catch {}
+      }
     }
 
     // 3. Try OpenAI
@@ -191,6 +206,7 @@ export async function POST(req: Request) {
             "Content-Type": "application/json",
             Authorization: `Bearer ${openaiKey}`,
           },
+          signal: AbortSignal.timeout(12000),
           body: JSON.stringify({
             model: "gpt-4o-mini",
             messages: [
@@ -220,29 +236,36 @@ export async function POST(req: Request) {
 
     // 4. Try OpenRouter
     if (openrouterKey) {
-      try {
-        const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${openrouterKey}`,
-          },
-          body: JSON.stringify({
-            model: "google/gemini-2.0-flash-001",
-            messages: [
-              { role: "system", content: systemPrompt },
-              { role: "user", content: prompt.slice(0, 12000) },
-            ],
-            temperature: 0.4,
-            max_tokens: 2048,
-          }),
-        });
-        const data = await res.json().catch(() => ({}));
-        const text = data?.choices?.[0]?.message?.content;
-        if (res.ok && text) {
-          return NextResponse.json({ result: text, provider: "openrouter" });
-        }
-      } catch {}
+      const orModels = [
+        "google/gemini-2.0-flash-001",
+        "meta-llama/llama-3.3-70b-instruct:free",
+      ];
+      for (const model of orModels) {
+        try {
+          const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${openrouterKey}`,
+            },
+            signal: AbortSignal.timeout(12000),
+            body: JSON.stringify({
+              model,
+              messages: [
+                { role: "system", content: systemPrompt },
+                { role: "user", content: prompt.slice(0, 12000) },
+              ],
+              temperature: 0.4,
+              max_tokens: 2048,
+            }),
+          });
+          const data = await res.json().catch(() => ({}));
+          const text = data?.choices?.[0]?.message?.content;
+          if (res.ok && text) {
+            return NextResponse.json({ result: text, provider: `openrouter-${model}` });
+          }
+        } catch {}
+      }
     }
 
     // Safe public fallback (never expose raw provider errors)

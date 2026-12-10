@@ -200,7 +200,9 @@ function escapeXml(str: string): string {
 
 function buildHumanConversationalSSML(
   cleanText: string,
-  voiceName: string
+  voiceName: string,
+  ratePct = -2,
+  pitchHz = 0
 ): string {
   let escaped = escapeXml(cleanText);
 
@@ -214,7 +216,10 @@ function buildHumanConversationalSSML(
     .replace(/,(\s+)/g, ', <break time="180ms"/> ')
     .replace(/([;:])(\s+)/g, '$1 <break time="210ms"/> ');
 
-  return `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='bn-BD'><voice name='${voiceName}'><prosody rate='-2%' pitch='+0Hz'>${escaped}</prosody></voice></speak>`;
+  const rateStr = `${ratePct >= 0 ? "+" : ""}${Math.round(ratePct)}%`;
+  const pitchStr = `${pitchHz >= 0 ? "+" : ""}${Math.round(pitchHz)}Hz`;
+
+  return `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='bn-BD'><voice name='${voiceName}'><prosody rate='${rateStr}' pitch='${pitchStr}'>${escaped}</prosody></voice></speak>`;
 }
 
 /**
@@ -410,16 +415,25 @@ function streamEdgeTtsOverTls(ssml: string): Promise<Buffer> {
 export async function synthesizeEdgeTts(
   text: string,
   lang: "bn" | "en",
-  gender: VoiceGender = "female"
+  gender: VoiceGender = "female",
+  prosody?: { ratePct?: number; pitchHz?: number }
 ): Promise<{ audioBase64: string; mimeType: string; model: string } | null> {
   const cleanText = formatForHumanSpeech(text, lang, 650);
   if (!cleanText) return null;
 
-  // Always lock to the exact Bangladeshi Neural persona so the voice NEVER changes mid-call!
   const voiceName =
-    gender === "male" ? "bn-BD-PradeepNeural" : "bn-BD-NabanitaNeural";
+    lang === "en"
+      ? gender === "male"
+        ? "en-US-AndrewNeural"
+        : "en-US-JennyNeural"
+      : gender === "male"
+      ? "bn-BD-PradeepNeural"
+      : "bn-BD-NabanitaNeural";
 
-  const cacheKey = `${voiceName}:${cleanText}`;
+  const ratePct = prosody?.ratePct ?? -2;
+  const pitchHz = prosody?.pitchHz ?? 0;
+
+  const cacheKey = `${voiceName}:${ratePct}:${pitchHz}:${cleanText}`;
   const cached = ttsAudioCache.get(cacheKey);
   if (cached && Date.now() - cached.ts < 30 * 60_000) {
     return {
@@ -429,7 +443,7 @@ export async function synthesizeEdgeTts(
     };
   }
 
-  const ssml = buildHumanConversationalSSML(cleanText, voiceName);
+  const ssml = buildHumanConversationalSSML(cleanText, voiceName, ratePct, pitchHz);
 
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
@@ -606,9 +620,10 @@ export async function synthesizeBestSpeech(
   text: string,
   lang: "bn" | "en",
   geminiApiKey?: string,
-  gender: VoiceGender = "female"
+  gender: VoiceGender = "female",
+  prosody?: { ratePct?: number; pitchHz?: number }
 ): Promise<{ audioBase64: string; mimeType: string; model: string } | null> {
-  const edge = await synthesizeEdgeTts(text, lang, gender);
+  const edge = await synthesizeEdgeTts(text, lang, gender, prosody);
   if (edge) return edge;
 
   if (geminiApiKey) {

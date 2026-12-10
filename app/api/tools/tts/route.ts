@@ -20,6 +20,14 @@ export async function POST(req: Request) {
     const text = String(body?.text || "").trim().slice(0, 2500);
     const lang = body?.lang === "en-US" || body?.lang === "en" ? "en" : "bn";
     const gender = body?.gender === "male" ? "male" : "female";
+    const rateNum = Number(body?.rate);
+    const pitchNum = Number(body?.pitch);
+    const ratePct = Number.isFinite(rateNum)
+      ? Math.max(-45, Math.min(80, Math.round((rateNum - 1) * 100)))
+      : -2;
+    const pitchHz = Number.isFinite(pitchNum)
+      ? Math.max(-40, Math.min(40, Math.round((pitchNum - 1) * 50)))
+      : 0;
 
     if (!text) {
       return NextResponse.json(
@@ -33,7 +41,8 @@ export async function POST(req: Request) {
       text,
       lang,
       cfg?.geminiApiKey || undefined,
-      gender
+      gender,
+      { ratePct, pitchHz }
     );
 
     if (!tts?.audioBase64) {

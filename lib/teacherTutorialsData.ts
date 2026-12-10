@@ -28,12 +28,12 @@ export interface TutorialCategory {
 }
 
 export const TUTORIAL_CATEGORIES: TutorialCategory[] = [
-  { id: "customization", label: "Customization" },
-  { id: "question-making", label: "Question Making" },
-  { id: "personal-database", label: "Personal Database" },
-  { id: "omr-evaluator", label: "OMR Evaluator" },
-  { id: "online-exam-fees", label: "Online Exam & Fees" },
-  { id: "tools", label: "Tools" },
+  { id: "customization", label: "প্রশ্নপত্র কাস্টমাইজেশন" },
+  { id: "question-making", label: "প্রশ্ন তৈরি" },
+  { id: "personal-database", label: "পার্সোনাল ডেটাবেজ" },
+  { id: "omr-evaluator", label: "OMR মূল্যায়ন" },
+  { id: "online-exam-fees", label: "অনলাইন পরীক্ষা ও বেতন" },
+  { id: "tools", label: "টুলস" },
 ];
 
 export const TUTORIAL_ARTICLES: TutorialArticle[] = [
@@ -41,7 +41,7 @@ export const TUTORIAL_ARTICLES: TutorialArticle[] = [
   {
     id: "permanent-edit",
     categoryId: "customization",
-    categoryLabel: "Customization",
+    categoryLabel: "প্রশ্নপত্র কাস্টমাইজেশন",
     title: "পার্মানেন্ট এডিট ও এডিটিং মোড",
     heading: "প্রশ্ন সম্পাদনা: নিজের প্রয়োজন অনুযায়ী প্রশ্নপত্র সাজান",
     summary:
@@ -80,7 +80,7 @@ export const TUTORIAL_ARTICLES: TutorialArticle[] = [
   {
     id: "section-divider",
     categoryId: "customization",
-    categoryLabel: "Customization",
+    categoryLabel: "প্রশ্নপত্র কাস্টমাইজেশন",
     title: "প্রশ্নে বিভাগ (ক, খ, গ) যুক্তকরণ",
     heading: "প্রশ্নে বিভাগ (ক, খ, গ) ও সেকশন যুক্তকরণ",
     summary:
@@ -114,7 +114,7 @@ export const TUTORIAL_ARTICLES: TutorialArticle[] = [
   {
     id: "page-number",
     categoryId: "customization",
-    categoryLabel: "Customization",
+    categoryLabel: "প্রশ্নপত্র কাস্টমাইজেশন",
     title: "প্রশ্নপত্রে পৃষ্ঠা নম্বর ও A4/A5 সেটআপ",
     heading: "প্রশ্নপত্রে পৃষ্ঠা নম্বর, ওয়াটারমার্ক ও পেপার সাইজ সেটআপ",
     summary:
@@ -141,7 +141,7 @@ export const TUTORIAL_ARTICLES: TutorialArticle[] = [
   {
     id: "header-clean",
     categoryId: "customization",
-    categoryLabel: "Customization",
+    categoryLabel: "প্রশ্নপত্র কাস্টমাইজেশন",
     title: "প্রশ্ন থেকে Website Link, Time মুছে ফেলুন",
     heading: "প্রশ্নপত্রের হেডার, সময় ও ওয়েবসাইট লিংক কাস্টমাইজেশন",
     summary:
@@ -170,7 +170,7 @@ export const TUTORIAL_ARTICLES: TutorialArticle[] = [
   {
     id: "combined-question",
     categoryId: "question-making",
-    categoryLabel: "Question Making",
+    categoryLabel: "প্রশ্ন তৈরি",
     title: "৫০ সৃজনশীল + ২০ সংক্ষিপ্ত (সমন্বিত প্রশ্ন)",
     heading: "৫০ নম্বর সৃজনশীল + ২০ নম্বর সংক্ষিপ্ত (সমন্বিত প্রশ্ন) তৈরি",
     summary:
@@ -197,7 +197,7 @@ export const TUTORIAL_ARTICLES: TutorialArticle[] = [
   {
     id: "json-import",
     categoryId: "question-making",
-    categoryLabel: "Question Making",
+    categoryLabel: "প্রশ্ন তৈরি",
     title: "JSON থেকে ১-ক্লিকে সৃজনশীল ও সংক্ষিপ্ত লোড",
     heading: "AI দিয়ে বানানো JSON ফাইল থেকে ১-ক্লিকে প্রশ্ন লোড ও সেভ",
     summary:
@@ -226,7 +226,7 @@ export const TUTORIAL_ARTICLES: TutorialArticle[] = [
   {
     id: "personal-db-intro",
     categoryId: "personal-database",
-    categoryLabel: "Personal Database",
+    categoryLabel: "পার্সোনাল ডেটাবেজ",
     title: "পার্সোনাল ডেটাবেজ — পরিচিতি",
     heading: "পার্সোনাল ডেটাবেজ: নিজের প্রশ্ন, নিজের নিয়ন্ত্রণ",
     summary:
@@ -258,7 +258,7 @@ export const TUTORIAL_ARTICLES: TutorialArticle[] = [
   {
     id: "personal-db-neon",
     categoryId: "personal-database",
-    categoryLabel: "Personal Database",
+    categoryLabel: "পার্সোনাল ডেটাবেজ",
     title: "নিজস্ব Neon DB কানেক্ট",
     heading: "অ্যাডভান্সড: নিজের Neon PostgreSQL ডেটাবেজ সংযুক্ত করা",
     summary:
@@ -286,7 +286,7 @@ export const TUTORIAL_ARTICLES: TutorialArticle[] = [
   {
     id: "omr-intro",
     categoryId: "omr-evaluator",
-    categoryLabel: "OMR Evaluator",
+    categoryLabel: "OMR মূল্যায়ন",
     title: "OMR শিট তৈরি ও মূল্যায়ন পরিচিতি",
     heading: "OMR Evaluator: শিট তৈরি, টোকেন এবং স্বয়ংক্রিয় খাতা দেখা",
     summary:
@@ -315,7 +315,7 @@ export const TUTORIAL_ARTICLES: TutorialArticle[] = [
   {
     id: "exam-batch",
     categoryId: "online-exam-fees",
-    categoryLabel: "Online Exam & Fees",
+    categoryLabel: "অনলাইন পরীক্ষা ও বেতন",
     title: "এক্সাম ব্যাচ ও ১ ক্লিকে অনলাইন পরীক্ষা",
     heading: "এক্সাম ব্যাচ তৈরি ও ১ ক্লিকে অনলাইন পরীক্ষা পরিচালনা",
     summary:
@@ -341,7 +341,7 @@ export const TUTORIAL_ARTICLES: TutorialArticle[] = [
   {
     id: "fee-receipt",
     categoryId: "online-exam-fees",
-    categoryLabel: "Online Exam & Fees",
+    categoryLabel: "অনলাইন পরীক্ষা ও বেতন",
     title: "ব্যাচভিত্তিক বেতন ও ডিজিটাল মানি রিসিট",
     heading: "ব্যাচভিত্তিক মাসিক বেতন, বকেয়া তালিকা ও ১-ক্লিক মানি রিসিট",
     summary:
@@ -369,7 +369,7 @@ export const TUTORIAL_ARTICLES: TutorialArticle[] = [
   {
     id: "booklet-maker",
     categoryId: "tools",
-    categoryLabel: "Tools",
+    categoryLabel: "টুলস",
     title: "ল্যান্ডস্ক্যাপ / বুকলেট প্রশ্ন তৈরি",
     heading: "PDF থেকে A4 কাগজে A5 প্রিন্ট-রেডি বুকলেট তৈরি",
     summary:
@@ -394,7 +394,7 @@ export const TUTORIAL_ARTICLES: TutorialArticle[] = [
   {
     id: "pdf-protect",
     categoryId: "tools",
-    categoryLabel: "Tools",
+    categoryLabel: "টুলস",
     title: "PDF সুরক্ষিত করুন (পাসওয়ার্ড)",
     heading: "প্রশ্নপত্র ও নোট PDF-এ ওপেন পাসওয়ার্ড যুক্ত করা",
     summary:
@@ -419,7 +419,7 @@ export const TUTORIAL_ARTICLES: TutorialArticle[] = [
   {
     id: "seat-plan-qr",
     categoryId: "tools",
-    categoryLabel: "Tools",
+    categoryLabel: "টুলস",
     title: "সিট প্ল্যান মেকার ও QR Code জেনারেটর",
     heading: "পরীক্ষার সিট প্ল্যান (২/৩ জন বেঞ্চ) ও প্রশ্নপত্রের QR Code তৈরি",
     summary:

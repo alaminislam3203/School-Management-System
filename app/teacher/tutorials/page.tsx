@@ -136,27 +136,35 @@ export default function TeacherTutorialsPage() {
               />
             </button>
 
-            {isOpen && (
-              <div className="pl-2 space-y-1 border-l-2 border-slate-100 ml-2.5">
-                {items.map((item) => {
-                  const isActive = item.id === activeArticle.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => handleSelectArticle(item.id)}
-                      className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
-                        isActive
-                          ? "bg-blue-50 text-[#0d6efd] border border-blue-200 shadow-2xs"
-                          : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
-                      }`}
-                    >
-                      {item.title}
-                    </button>
-                  );
-                })}
+            <div
+              className={`grid transition-all duration-300 ease-in-out ${
+                isOpen
+                  ? "grid-rows-[1fr] opacity-100 mt-1"
+                  : "grid-rows-[0fr] opacity-0 pointer-events-none"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <div className="pl-2 space-y-1 border-l-2 border-slate-100 ml-2.5 py-0.5">
+                  {items.map((item) => {
+                    const isActive = item.id === activeArticle.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => handleSelectArticle(item.id)}
+                        className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+                          isActive
+                            ? "bg-blue-50 text-[#0d6efd] border border-blue-200 shadow-2xs"
+                            : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                        }`}
+                      >
+                        {item.title}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            )}
+            </div>
           </div>
         );
       })}
@@ -210,11 +218,19 @@ export default function TeacherTutorialsPage() {
       </div>
 
       {/* Mobile Docs Sidebar Drawer */}
-      {mobileNavOpen && (
-        <div className="lg:hidden bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          {renderSidebarTree()}
+      <div
+        className={`lg:hidden grid transition-all duration-300 ease-in-out ${
+          mobileNavOpen
+            ? "grid-rows-[1fr] opacity-100"
+            : "grid-rows-[0fr] opacity-0 pointer-events-none"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            {renderSidebarTree()}
+          </div>
         </div>
-      )}
+      </div>
 
       {/* Main 2-Column Documentation Body */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">

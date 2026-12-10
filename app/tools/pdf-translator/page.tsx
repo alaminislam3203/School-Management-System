@@ -5,6 +5,7 @@ import Link from "next/link";
 import toast from "react-hot-toast";
 import { FaLanguage, FaUpload, FaCopy, FaSpinner, FaFilePdf, FaArrowRight } from "react-icons/fa6";
 import AllToolsPillBar from "@/components/tools/AllToolsPillBar";
+import { loadPdfJs } from "@/lib/clientPdfTools";
 
 export default function PdfTranslatorPage() {
   const fileRef = useRef<HTMLInputElement>(null);
@@ -19,9 +20,8 @@ export default function PdfTranslatorPage() {
     if (!file) return;
     setExtracting(true);
     try {
-      const pdfjsLib = await import("pdfjs-dist");
-      pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.mjs`;
-      const buf = await file.arrayBuffer();
+      const pdfjsLib = await loadPdfJs();
+      const buf = new Uint8Array(await file.arrayBuffer());
       const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
       const maxPages = Math.min(pdf.numPages, 5);
       let combined = "";

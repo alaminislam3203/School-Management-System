@@ -79,8 +79,8 @@ function detectProviderIssue(status: number, message: string): boolean {
 export async function POST(req: Request) {
   try {
     const ip = getClientIp(req);
-    const rl = checkRateLimit(`tools_ai_${ip}`, 30, 60_000);
-    if (!rl.allowed) {
+    const rl = checkRateLimit(`tools_ai_${ip}`);
+    if (!rl.success) {
       return NextResponse.json(
         { error: "অনেকগুলো অনুরোধ পাঠানো হয়েছে, অনুগ্রহ করে একটু পর চেষ্টা করুন।" },
         { status: 429 }
@@ -138,10 +138,9 @@ export async function POST(req: Request) {
         if (detectProviderIssue(res.status, errMsg)) {
           await recordAiApiAlert({
             provider: "gemini",
-            keyName: "GEMINI_API_KEY",
             statusCode: res.status,
-            message: errMsg,
-            source: `tools/${tool}`,
+            reason: errMsg,
+            sampleQuery: `tools/${tool}`,
           }).catch(() => {});
         }
       } catch {}
@@ -175,10 +174,9 @@ export async function POST(req: Request) {
         if (detectProviderIssue(res.status, errMsg)) {
           await recordAiApiAlert({
             provider: "groq",
-            keyName: "GROQ_API_KEY",
             statusCode: res.status,
-            message: errMsg,
-            source: `tools/${tool}`,
+            reason: errMsg,
+            sampleQuery: `tools/${tool}`,
           }).catch(() => {});
         }
       } catch {}
@@ -212,10 +210,9 @@ export async function POST(req: Request) {
         if (detectProviderIssue(res.status, errMsg)) {
           await recordAiApiAlert({
             provider: "openai",
-            keyName: "OPENAI_API_KEY",
             statusCode: res.status,
-            message: errMsg,
-            source: `tools/${tool}`,
+            reason: errMsg,
+            sampleQuery: `tools/${tool}`,
           }).catch(() => {});
         }
       } catch {}

@@ -6,12 +6,23 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import { FiMail, FiLock, FiEye, FiEyeOff, FiShield, FiArrowLeft, FiRefreshCw } from "react-icons/fi";
+import GoogleAuthButton from "@/components/auth/GoogleAuthButton";
 
 function LoginFormInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get("callbackUrl") || "/";
+  const authError = searchParams.get("error");
   const { data: session, status } = useSession();
+
+  useEffect(() => {
+    if (!authError) return;
+    if (authError === "AccountSuspended") {
+      toast.error("আপনার অ্যাকাউন্টটি সাময়িকভাবে স্থগিত করা হয়েছে। অ্যাডমিনের সাথে যোগাযোগ করুন");
+    } else if (authError === "OAuthAccountNotLinked" || authError === "OAuthCallback" || authError === "AccessDenied") {
+      toast.error("Google দিয়ে লগইন সম্পন্ন করা যায়নি। আবার চেষ্টা করুন।");
+    }
+  }, [authError]);
 
   // If already logged in, block entry to /login and redirect
   useEffect(() => {
@@ -386,6 +397,20 @@ function LoginFormInner() {
                 {loading ? "যাচাই হচ্ছে..." : "লগইন করুন"}
               </button>
             </form>
+            )}
+
+            {!is2FAStep && (
+              <>
+                <div className="flex items-center gap-3 my-4">
+                  <div className="flex-1 h-px bg-gray-200" />
+                  <span className="text-xs text-gray-500">অথবা</span>
+                  <div className="flex-1 h-px bg-gray-200" />
+                </div>
+                <GoogleAuthButton
+                  label="Google দিয়ে লগইন করুন"
+                  callbackUrl={callbackUrl}
+                />
+              </>
             )}
 
             {/* Registration Link */}

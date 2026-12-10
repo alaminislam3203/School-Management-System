@@ -17,6 +17,7 @@ import {
   FiHome,
   FiUsers,
 } from 'react-icons/fi';
+import GoogleAuthButton from '@/components/auth/GoogleAuthButton';
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -561,6 +562,11 @@ export default function RegisterPage() {
               <span className="text-xs text-gray-500">অথবা</span>
               <div className="flex-1 h-px bg-gray-200" />
             </div>
+
+            <GoogleAuthButton
+              label="Google দিয়ে নিবন্ধন করুন"
+              callbackUrl="/"
+            />
 
             {/* Login Link */}
             <div className="flex items-center justify-center gap-2 mt-4 text-sm text-gray-600">

@@ -1,6 +1,8 @@
 import { NextAuthOptions } from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
+import GoogleProvider from 'next-auth/providers/google';
 import bcrypt from 'bcryptjs';
+import crypto from 'crypto';
 import prisma from './prisma';
 import { Role } from '@prisma/client';
 import {
@@ -35,6 +37,14 @@ export const authOptions: NextAuthOptions = {
     signIn: '/login',
   },
   providers: [
+    ...(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
+      ? [
+          GoogleProvider({
+            clientId: process.env.GOOGLE_CLIENT_ID,
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+          }),
+        ]
+      : []),
     CredentialsProvider({
       name: 'Credentials',
       credentials: {
@@ -127,7 +137,81 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
-    async jwt({ token, user, trigger, session }) {
+    async signIn({ user, account }) {
+      if (account?.provider !== 'google') return true;
+      const email = user?.email?.trim().toLowerCase();
+      if (!email) return false;
+
+      const adminEmail = (process.env.ADMIN_EMAIL || 'robiulnil101@gmail.com')
+        .toLowerCase()
+        .trim();
+      if (email === adminEmail) return true;
+
+      try {
+        const userSec = await getUserSecurityState(email);
+        if (!userSec.isActive) {
+          return '/login?error=AccountSuspended';
+        }
+
+        const existing = await prisma.user.findUnique({ where: { email } });
+        if (!existing) {
+          const randomPasswordHash = await bcrypt.hash(
+            crypto.randomUUID(),
+            10
+          );
+          await prisma.user.create({
+            data: {
+              name: user.name?.trim() || email.split('@')[0],
+              email,
+              password: randomPasswordHash,
+              image: user.image || null,
+              role: Role.STUDENT,
+              classGrade: 7,
+              rollNumber: null,
+            },
+          });
+        } else if (!existing.image && user.image) {
+          await prisma.user.update({
+            where: { id: existing.id },
+            data: { image: user.image },
+          });
+        }
+        return true;
+      } catch (err) {
+        console.error('Google signIn error:', err);
+        return false;
+      }
+    },
+    async jwt({ token, user, account, trigger, session }) {
+      if (account?.provider === 'google' && user?.email) {
+        const email = user.email.trim().toLowerCase();
+        const adminEmail = (process.env.ADMIN_EMAIL || 'robiulnil101@gmail.com')
+          .toLowerCase()
+          .trim();
+        if (email === adminEmail) {
+          token.id = 'admin-master-id';
+          token.name = 'শিক্ষানোভা অ্যাডমিন (shikkhanova Admin)';
+          token.role = 'ADMIN' as Role;
+          token.classGrade = null;
+          token.rollNumber = null;
+          token.phone = '01712592519';
+          if (user.image) token.picture = user.image;
+          return token;
+        }
+        try {
+          const dbUser = await prisma.user.findUnique({ where: { email } });
+          if (dbUser) {
+            token.id = dbUser.id;
+            token.name = dbUser.name;
+            token.role = dbUser.role;
+            token.classGrade = dbUser.classGrade;
+            token.rollNumber = dbUser.rollNumber;
+            token.phone = dbUser.phone;
+            token.picture = dbUser.image || user.image || undefined;
+            return token;
+          }
+        } catch {}
+      }
       if (user) {
         token.id = user.id;
         token.role = user.role;

@@ -38,5 +38,28 @@ export default function manifest(): MetadataRoute.Manifest {
         type: "image/png",
       },
     ],
+    screenshots: [
+      {
+        src: "/og-image.png",
+        sizes: "1200x630",
+        type: "image/png",
+        form_factor: "wide",
+        label: "শিক্ষানোভা — ড্যাশবোর্ড ও শিক্ষা টুলস",
+      },
+      {
+        src: "/banners/banner1.png",
+        sizes: "1536x511",
+        type: "image/png",
+        form_factor: "wide",
+        label: "অনলাইন মডেল টেস্ট ও স্মার্ট প্রশ্নব্যাংক",
+      },
+      {
+        src: "/pwa-screenshot-mobile.png",
+        sizes: "540x960",
+        type: "image/png",
+        form_factor: "narrow",
+        label: "শিক্ষানোভা মোবাইল অ্যাপ অভিজ্ঞতা",
+      },
+    ] as unknown as MetadataRoute.Manifest["screenshots"],
   };
 }

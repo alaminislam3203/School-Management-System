@@ -241,9 +241,7 @@ export default function TeacherRegisterPage() {
       <div className="max-w-7xl mx-auto px-4 w-full">
         {/* Top Logo */}
         <div className="flex justify-center mb-3">
-          <Link href="/" className="inline-flex items-center gap-2.5">
-            <Logo size="md" />
-          </Link>
+          <Logo size="md" />
         </div>
 
         {/* Merxo-Hub style container with Shikkha Nova Theme matching /register */}

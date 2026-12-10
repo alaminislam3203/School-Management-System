@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import { getEffectiveEnvBatch, recordAiApiAlert } from "@/lib/envConfig";
-import { getAiConfig, getOpenRouterApiKeyAsync } from "@/lib/chatStore";
+import { generateToolAiText } from "@/lib/aiEngine";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 
 export const dynamic = "force-dynamic";
@@ -35,7 +34,7 @@ function buildFallbackResponse(tool: AiToolKind, prompt: string): string {
   const short = prompt.slice(0, 120);
   switch (tool) {
     case "math-solver":
-      return `**ধাপে ধাপে সমাধান নির্দেশিকা**\n\n১. **প্রশ্ন:** ${short}\n২. **করণীয়:** প্রদত্ত মানগুলো আলাদা করে লিখুন এবং প্রযোজ্য বীজগণিতীয় বা জ্যামিতিক সূত্র নির্বাচন করুন।\n৩. **পরামর্শ:** দ্বিঘাত বা রৈখিক সমীকরণ হলে আমাদের **Equation Solver** (/tools/equation-solver) বা **Science Calculator** (/tools/science-calculator) দিয়ে সাথে সাথেই যাচাই করতে পারেন।\n\n*(নোট: এই মুহূর্তে AI সার্ভিস ব্যস্ত থাকায় স্ট্যান্ডার্ড গাইড দেখানো হয়েছে — কিছুক্ষণ পর আবার চেষ্টা করুন।)*`;
+      return `**ধাপে ধাপে সমাধান নির্দেশিকা**\n\n১. **প্রশ্ন:** ${short}\n২. **করণীয়:** প্রদত্ত মানগুলো আলাদা করে লিখুন এবং প্রযোজ্য বীজগণিতীয় বা জ্যামিতিক সূত্র নির্বাচন করুন।\n৩. **পরামর্শ:** দ্বিঘাত বা রৈখিক সমীকরণ হলে আমাদের **Equation Solver** (/tools/equation-solver) বা **Science Calculator** (/tools/science-calculator) দিয়ে সাথে সাথেই যাচাই করতে পারেন।`;
     case "grammar-checker":
       return `**Grammar Review Summary**\n\n- **মূল লেখা:** "${short}"\n- **পরামর্শ:**\n  ১. Subject-Verb Agreement (যেমন: He/She + verb-s/es) যাচাই করুন।\n  ২. Tense-এর ধারাবাহিকতা ঠিক আছে কি না দেখুন।\n  ৩. বাক্যের শুরুতে Capital letter এবং শেষে সঠিক Punctuation (./?) ব্যবহার করুন।`;
     case "mcq-generator":
@@ -63,20 +62,6 @@ function buildFallbackResponse(tool: AiToolKind, prompt: string): string {
   }
 }
 
-function detectProviderIssue(status: number, message: string): boolean {
-  const m = message.toLowerCase();
-  return (
-    status === 429 ||
-    status === 401 ||
-    status === 403 ||
-    m.includes("quota") ||
-    m.includes("rate limit") ||
-    m.includes("resource_exhausted") ||
-    m.includes("exceeded") ||
-    m.includes("invalid api key")
-  );
-}
-
 export async function POST(req: Request) {
   try {
     const ip = getClientIp(req);
@@ -101,174 +86,17 @@ export async function POST(req: Request) {
 
     const systemPrompt =
       TOOL_SYSTEM_PROMPTS[tool] || TOOL_SYSTEM_PROMPTS["study-assistant"];
-    const [envs, aiCfg, openRouterFallbackKey] = await Promise.all([
-      getEffectiveEnvBatch([
-        "GEMINI_API_KEY",
-        "GROQ_API_KEY",
-        "OPENAI_API_KEY",
-        "OPENROUTER_API_KEY",
-      ]),
-      getAiConfig().catch(() => null),
-      getOpenRouterApiKeyAsync().catch(() => ""),
-    ]);
 
-    const geminiKey = (aiCfg?.geminiApiKey || envs.GEMINI_API_KEY || "").trim();
-    const groqKey = (aiCfg?.groqApiKey || envs.GROQ_API_KEY || "").trim();
-    const openaiKey = (aiCfg?.openaiApiKey || envs.OPENAI_API_KEY || "").trim();
-    const openrouterKey = (envs.OPENROUTER_API_KEY || openRouterFallbackKey || "").trim();
+    const { text, provider } = await generateToolAiText({
+      systemPrompt,
+      userPrompt: prompt,
+      maxTokens: 1600,
+    });
 
-    // 1. Try Gemini across current stable & flash models
-    if (geminiKey) {
-      const geminiModels = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
-      for (const model of geminiModels) {
-        try {
-          const res = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
-              geminiKey
-            )}`,
-            {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              signal: AbortSignal.timeout(12000),
-              body: JSON.stringify({
-                systemInstruction: { parts: [{ text: systemPrompt }] },
-                contents: [{ role: "user", parts: [{ text: prompt.slice(0, 12000) }] }],
-                generationConfig: { temperature: 0.4, maxOutputTokens: 2048 },
-              }),
-            }
-          );
-          const data = await res.json().catch(() => ({}));
-          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (res.ok && text) {
-            return NextResponse.json({ result: text, provider: model });
-          }
-          const errMsg = data?.error?.message || `HTTP ${res.status}`;
-          if (detectProviderIssue(res.status, errMsg)) {
-            await recordAiApiAlert({
-              provider: "gemini",
-              statusCode: res.status,
-              reason: errMsg,
-              sampleQuery: `tools/${tool}`,
-            }).catch(() => {});
-            break;
-          }
-        } catch {}
-      }
+    if (text) {
+      return NextResponse.json({ result: text, provider });
     }
 
-    // 2. Try Groq
-    if (groqKey) {
-      const groqModels = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"];
-      for (const model of groqModels) {
-        try {
-          const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${groqKey}`,
-            },
-            signal: AbortSignal.timeout(12000),
-            body: JSON.stringify({
-              model,
-              messages: [
-                { role: "system", content: systemPrompt },
-                { role: "user", content: prompt.slice(0, 12000) },
-              ],
-              temperature: 0.4,
-              max_tokens: 2048,
-            }),
-          });
-          const data = await res.json().catch(() => ({}));
-          const text = data?.choices?.[0]?.message?.content;
-          if (res.ok && text) {
-            return NextResponse.json({ result: text, provider: `groq-${model}` });
-          }
-          const errMsg = data?.error?.message || `HTTP ${res.status}`;
-          if (detectProviderIssue(res.status, errMsg)) {
-            await recordAiApiAlert({
-              provider: "groq",
-              statusCode: res.status,
-              reason: errMsg,
-              sampleQuery: `tools/${tool}`,
-            }).catch(() => {});
-            break;
-          }
-        } catch {}
-      }
-    }
-
-    // 3. Try OpenAI
-    if (openaiKey) {
-      try {
-        const res = await fetch("https://api.openai.com/v1/chat/completions", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${openaiKey}`,
-          },
-          signal: AbortSignal.timeout(12000),
-          body: JSON.stringify({
-            model: "gpt-4o-mini",
-            messages: [
-              { role: "system", content: systemPrompt },
-              { role: "user", content: prompt.slice(0, 12000) },
-            ],
-            temperature: 0.4,
-            max_tokens: 2048,
-          }),
-        });
-        const data = await res.json().catch(() => ({}));
-        const text = data?.choices?.[0]?.message?.content;
-        if (res.ok && text) {
-          return NextResponse.json({ result: text, provider: "openai" });
-        }
-        const errMsg = data?.error?.message || `HTTP ${res.status}`;
-        if (detectProviderIssue(res.status, errMsg)) {
-          await recordAiApiAlert({
-            provider: "openai",
-            statusCode: res.status,
-            reason: errMsg,
-            sampleQuery: `tools/${tool}`,
-          }).catch(() => {});
-        }
-      } catch {}
-    }
-
-    // 4. Try OpenRouter
-    if (openrouterKey) {
-      const orModels = [
-        "google/gemini-2.0-flash-001",
-        "meta-llama/llama-3.3-70b-instruct:free",
-      ];
-      for (const model of orModels) {
-        try {
-          const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${openrouterKey}`,
-            },
-            signal: AbortSignal.timeout(12000),
-            body: JSON.stringify({
-              model,
-              messages: [
-                { role: "system", content: systemPrompt },
-                { role: "user", content: prompt.slice(0, 12000) },
-              ],
-              temperature: 0.4,
-              max_tokens: 2048,
-            }),
-          });
-          const data = await res.json().catch(() => ({}));
-          const text = data?.choices?.[0]?.message?.content;
-          if (res.ok && text) {
-            return NextResponse.json({ result: text, provider: `openrouter-${model}` });
-          }
-        } catch {}
-      }
-    }
-
-    // Safe public fallback (never expose raw provider errors)
     return NextResponse.json({
       result: buildFallbackResponse(tool, prompt),
       provider: "fallback",

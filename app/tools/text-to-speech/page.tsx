@@ -25,6 +25,7 @@ export default function TextToSpeechPage() {
   const [loading, setLoading] = useState(false);
   const [speaking, setSpeaking] = useState(false);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
+  const [activeVoiceLabel, setActiveVoiceLabel] = useState<string>("");
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
@@ -92,6 +93,8 @@ export default function TextToSpeechPage() {
       return;
     }
     stopAll();
+    setAudioUrl(null);
+    setActiveVoiceLabel("");
     setLoading(true);
 
     try {
@@ -112,6 +115,13 @@ export default function TextToSpeechPage() {
         const mime = data.mimeType || "audio/mpeg";
         const url = `data:${mime};base64,${data.audioBase64}`;
         setAudioUrl(url);
+        setActiveVoiceLabel(
+          data.model
+            ? `${data.model} (${gender === "male" ? "পুরুষ কণ্ঠ" : "নারী কণ্ঠ"})`
+            : gender === "male"
+            ? "পুরুষ কণ্ঠ"
+            : "নারী কণ্ঠ"
+        );
 
         const audio = new Audio(url);
         audio.playbackRate = rate;
@@ -231,7 +241,7 @@ export default function TextToSpeechPage() {
             {audioUrl && (
               <a
                 href={audioUrl}
-                download={`shikkhanova-tts-${Date.now()}.mp3`}
+                download={`shikkhanova-tts-${gender}-${Date.now()}.mp3`}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-bold"
               >
                 <FaDownload className="w-3.5 h-3.5" />
@@ -239,6 +249,12 @@ export default function TextToSpeechPage() {
               </a>
             )}
           </div>
+
+          {activeVoiceLabel && (
+            <p className="text-[11px] font-bold text-slate-500">
+              সক্রিয় ভয়েস: <span className="text-[#0A1E3C]">{activeVoiceLabel}</span>
+            </p>
+          )}
         </div>
 
         <div className="lg:col-span-4 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">

@@ -52,6 +52,7 @@ export async function POST(req: Request) {
     return NextResponse.json({
       audioBase64: tts.audioBase64,
       mimeType: tts.mimeType || "audio/mpeg",
+      model: tts.model,
     });
   } catch {
     return NextResponse.json({ audioBase64: null, mimeType: null });

@@ -1648,3 +1648,148 @@ export async function generateAiResponse({
     language: lang,
   };
 }
+
+/**
+ * Shared LLM runner for /api/tools/ai — reuses the exact same config, key rotation,
+ * Vertex AI (AQ.) fallback, Groq/OpenAI/OpenRouter chain, and admin alert system as AIChatbot.
+ */
+export async function generateToolAiText({
+  systemPrompt,
+  userPrompt,
+  maxTokens = 1600,
+}: {
+  systemPrompt: string;
+  userPrompt: string;
+  maxTokens?: number;
+}): Promise<{ text: string | null; provider: string }> {
+  const [config, openRouterKey] = await Promise.all([
+    getAiConfig(),
+    getOpenRouterApiKeyAsync(),
+  ]);
+
+  const turns = [{ role: "user" as const, content: userPrompt.slice(0, 12000) }];
+  const geminiContents: { role: string; parts: GeminiContentPart[] }[] = [
+    { role: "user", parts: [{ text: userPrompt.slice(0, 12000) }] },
+  ];
+
+  // Try Gemini first if configured
+  if (config.geminiApiKey) {
+    const geminiModels = await resolveGeminiModels(config.geminiApiKey);
+    const isAqKey = config.geminiApiKey.startsWith("AQ.");
+    for (const model of geminiModels) {
+      const hit = await invokeGeminiSingle(
+        config.geminiApiKey,
+        model,
+        systemPrompt,
+        geminiContents,
+        maxTokens
+      );
+      if (hit.text) {
+        return { text: hit.text, provider: model };
+      }
+      if (isAqKey && (hit.status === 401 || hit.status === 403)) {
+        try {
+          const vRes = await fetch(
+            `https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent?key=${encodeURIComponent(
+              config.geminiApiKey
+            )}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              signal: AbortSignal.timeout(10000),
+              body: JSON.stringify({
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                contents: geminiContents,
+                generationConfig: { temperature: 0.45, maxOutputTokens: maxTokens },
+              }),
+            }
+          );
+          if (vRes.ok) {
+            const vData = (await vRes.json()) as {
+              candidates?: { content?: { parts?: { text?: string }[] } }[];
+            };
+            const vReply = vData?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+            if (vReply) return { text: vReply, provider: model };
+          }
+        } catch {}
+      }
+      if (hit.status === 401 || hit.status === 403 || hit.status === 429) {
+        void recordAiApiAlert({
+          provider: "gemini",
+          statusCode: hit.status,
+          reason: `Gemini ${model} (HTTP ${hit.status})`,
+          sampleQuery: userPrompt.slice(0, 100),
+        });
+        break;
+      }
+    }
+  }
+
+  // Try Groq
+  if (config.groqApiKey) {
+    const groqModels = await resolveGroqModels(config.groqApiKey);
+    for (const model of groqModels) {
+      const hit = await invokeOpenAiCompatible(
+        "https://api.groq.com/openai/v1/chat/completions",
+        config.groqApiKey,
+        model,
+        systemPrompt,
+        turns,
+        maxTokens,
+        "Groq"
+      );
+      if (hit.text) {
+        return { text: hit.text, provider: `groq-${model}` };
+      }
+      if (hit.status === 401 || hit.status === 403 || hit.status === 429) {
+        void recordAiApiAlert({
+          provider: "groq",
+          statusCode: hit.status,
+          reason: `Groq ${model} (HTTP ${hit.status})`,
+          sampleQuery: userPrompt.slice(0, 100),
+        });
+        break;
+      }
+    }
+  }
+
+  // Try OpenAI
+  if (config.openaiApiKey) {
+    const hit = await invokeOpenAiCompatible(
+      "https://api.openai.com/v1/chat/completions",
+      config.openaiApiKey,
+      "gpt-4o-mini",
+      systemPrompt,
+      turns,
+      maxTokens,
+      "OpenAI"
+    );
+    if (hit.text) {
+      return { text: hit.text, provider: "openai-gpt-4o-mini" };
+    }
+  }
+
+  // Try OpenRouter
+  if (openRouterKey) {
+    for (const model of [
+      "openrouter/free",
+      "google/gemini-2.0-flash-001",
+      "meta-llama/llama-3.3-70b-instruct:free",
+    ]) {
+      const hit = await invokeOpenAiCompatible(
+        "https://openrouter.ai/api/v1/chat/completions",
+        openRouterKey,
+        model,
+        systemPrompt,
+        turns,
+        maxTokens,
+        "OpenRouter"
+      );
+      if (hit.text) {
+        return { text: hit.text, provider: `openrouter-${model}` };
+      }
+    }
+  }
+
+  return { text: null, provider: "fallback" };
+}

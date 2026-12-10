@@ -202,7 +202,8 @@ function buildHumanConversationalSSML(
   cleanText: string,
   voiceName: string,
   ratePct = -2,
-  pitchHz = 0
+  pitchHz = 0,
+  xmlLang: "bn-BD" | "en-US" = "bn-BD"
 ): string {
   let escaped = escapeXml(cleanText);
 
@@ -219,7 +220,7 @@ function buildHumanConversationalSSML(
   const rateStr = `${ratePct >= 0 ? "+" : ""}${Math.round(ratePct)}%`;
   const pitchStr = `${pitchHz >= 0 ? "+" : ""}${Math.round(pitchHz)}Hz`;
 
-  return `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='bn-BD'><voice name='${voiceName}'><prosody rate='${rateStr}' pitch='${pitchStr}'>${escaped}</prosody></voice></speak>`;
+  return `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='${xmlLang}'><voice name='${voiceName}'><prosody rate='${rateStr}' pitch='${pitchStr}'>${escaped}</prosody></voice></speak>`;
 }
 
 /**
@@ -443,7 +444,13 @@ export async function synthesizeEdgeTts(
     };
   }
 
-  const ssml = buildHumanConversationalSSML(cleanText, voiceName, ratePct, pitchHz);
+  const ssml = buildHumanConversationalSSML(
+    cleanText,
+    voiceName,
+    ratePct,
+    pitchHz,
+    lang === "en" ? "en-US" : "bn-BD"
+  );
 
   for (let attempt = 0; attempt < 2; attempt++) {
     try {

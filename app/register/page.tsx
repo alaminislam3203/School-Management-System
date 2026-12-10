@@ -227,11 +227,11 @@ export default function RegisterPage() {
 
   return (
     <div className="w-full">
-      <div className="max-w-7xl mx-auto px-4 py-8 sm:py-12">
+      <div className="max-w-7xl mx-auto px-4 py-1 sm:py-2">
         {/* Merxo-Hub style container with Shikkha Nova Theme */}
         <div className="max-w-[550px] lg:max-w-4xl mx-auto overflow-hidden">
           {/* Card Header matching Merxo Hub */}
-          <div className="px-6 pt-6 text-center">
+          <div className="px-6 pt-2 text-center">
             <div className="inline-block mb-3">
               <span className="text-xs font-bold tracking-widest text-white px-4 py-2 rounded-full bg-[#0F2C59]">
                 রেজিস্ট্রেশন
@@ -246,7 +246,7 @@ export default function RegisterPage() {
           </div>
 
           {/* Form Body matching Merxo Hub layout */}
-          <div className="p-6 sm:p-8 border-t border-gray-100">
+          <div className="p-5 sm:p-6 border-t border-gray-100">
             {error && (
               <div className="mb-4 text-sm text-red-700 bg-red-50 border border-red-200 rounded-[5px] px-3.5 py-2.5">
                 {error}

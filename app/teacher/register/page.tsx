@@ -16,6 +16,7 @@ import {
   FiHome,
 } from 'react-icons/fi';
 import Logo from '@/components/common/Logo';
+import GoogleAuthButton from '@/components/auth/GoogleAuthButton';
 
 export default function TeacherRegisterPage() {
   const router = useRouter();
@@ -236,10 +237,10 @@ export default function TeacherRegisterPage() {
   };
 
   return (
-    <div className="w-full min-h-screen py-8 sm:py-14 flex flex-col items-center justify-center bg-[#F4F6F9] font-sans">
+    <div className="w-full py-2 sm:py-4 bg-[#F4F6F9] font-sans">
       <div className="max-w-7xl mx-auto px-4 w-full">
         {/* Top Logo */}
-        <div className="flex justify-center mb-6">
+        <div className="flex justify-center mb-3">
           <Link href="/" className="inline-flex items-center gap-2.5">
             <Logo size="md" />
           </Link>
@@ -248,7 +249,7 @@ export default function TeacherRegisterPage() {
         {/* Merxo-Hub style container with Shikkha Nova Theme matching /register */}
         <div className="max-w-[550px] lg:max-w-4xl mx-auto overflow-hidden bg-white rounded-2xl shadow-xl border border-slate-200/90">
           {/* Card Header matching /register */}
-          <div className="px-6 pt-7 text-center">
+          <div className="px-6 pt-4 text-center">
             <div className="inline-block mb-3">
               <span className="text-xs font-bold tracking-widest text-white px-4 py-1.5 rounded-full bg-[#0F2C59] shadow-xs">
                 শিক্ষক রেজিস্ট্রেশন
@@ -263,7 +264,7 @@ export default function TeacherRegisterPage() {
           </div>
 
           {/* Form Body matching /register layout */}
-          <div className="p-6 sm:p-8 border-t border-gray-100">
+          <div className="p-5 sm:p-6 border-t border-gray-100">
             {error && (
               <div className="mb-4 text-sm text-red-700 bg-red-50 border border-red-200 rounded-[5px] px-3.5 py-2.5 font-bangla">
                 {error}
@@ -508,11 +509,21 @@ export default function TeacherRegisterPage() {
             )}
 
             {/* Divider */}
-            <div className="flex items-center gap-3 my-4">
-              <div className="flex-1 h-px bg-gray-200" />
-              <span className="text-xs text-gray-500">অথবা</span>
-              <div className="flex-1 h-px bg-gray-200" />
-            </div>
+            {!isLoggedInStudent && (
+              <>
+                <div className="flex items-center gap-3 my-4">
+                  <div className="flex-1 h-px bg-gray-200" />
+                  <span className="text-xs text-gray-500">অথবা</span>
+                  <div className="flex-1 h-px bg-gray-200" />
+                </div>
+
+                <GoogleAuthButton
+                  label="Google দিয়ে শিক্ষক নিবন্ধন করুন"
+                  callbackUrl="/teacher"
+                  intendedRole="TEACHER"
+                />
+              </>
+            )}
 
             {/* Login Link */}
             <div className="flex items-center justify-center gap-2 mt-4 text-sm text-gray-600 font-bangla">

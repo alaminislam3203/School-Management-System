@@ -1,26 +1,41 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'শিক্ষানোভা (shikkhanova)',
-    short_name: 'শিক্ষানোভা',
-    description: 'শিক্ষানোভা একাডেমি - ৪র্থ থেকে দ্বাদশ শ্রেণি ডিজিটাল শিক্ষা প্ল্যাটফর্ম',
-    start_url: '/',
-    display: 'standalone',
-    background_color: '#ffffff',
-    theme_color: '#0d6efd',
+    name: "শিক্ষানোভা একাডেমি (Shikkha Nova)",
+    short_name: "Shikkha Nova",
+    description:
+      "শ্রেণি ৪–১২ অনলাইন মডেল টেস্ট, PDF নোট, স্মার্ট টিচার পোর্টাল ও ২২টি ফ্রি শিক্ষা টুলস।",
+    start_url: "/",
+    display: "standalone",
+    background_color: "#0A1E3C",
+    theme_color: "#0A1E3C",
+    orientation: "portrait",
+    lang: "bn",
     icons: [
       {
-        src: '/icon.svg',
-        sizes: 'any',
-        type: 'image/svg+xml',
+        src: "/icon-192.png",
+        sizes: "192x192",
+        type: "image/png",
+        purpose: "any",
       },
       {
-        src: '/icon.png',
-        sizes: '512x512',
-        type: 'image/png',
+        src: "/icon-512.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: "/icon-512.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "maskable",
+      },
+      {
+        src: "/apple-touch-icon.png",
+        sizes: "180x180",
+        type: "image/png",
       },
     ],
   };
 }
-

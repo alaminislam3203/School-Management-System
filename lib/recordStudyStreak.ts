@@ -1,5 +1,6 @@
 import toast from "react-hot-toast";
 import type { StudyActivityType } from "./streak";
+import { triggerCelebrationConfetti } from "./confetti";
 
 export async function recordStudyActivity(type: StudyActivityType) {
   try {
@@ -17,6 +18,7 @@ export async function recordStudyActivity(type: StudyActivityType) {
     } catch {}
 
     if (data.leveledUpTier) {
+      triggerCelebrationConfetti({ intensity: "milestone" });
       toast.success(
         `অভিনন্দন! আপনি ${data.leveledUpTier.bnName} (${data.leveledUpTier.name}) র‍্যাংকে উন্নীত হয়েছেন!`,
         { duration: 5000 }

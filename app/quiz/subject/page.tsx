@@ -12,6 +12,7 @@ import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import toast from "react-hot-toast";
+import { triggerCelebrationConfetti } from "@/lib/confetti";
 import {
   RawQuestion,
   toBengaliClass,
@@ -1097,6 +1098,12 @@ function SubjectDetailsContent() {
     setReviewFilter("all");
 
     const currentExam = activeExam;
+
+    if (percentage >= 80) {
+      triggerCelebrationConfetti({
+        intensity: percentage === 100 ? "milestone" : "normal",
+      });
+    }
 
     if (isTimeOut) {
       // Automatic time-out: close exam runner and show completion modal

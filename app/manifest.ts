@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "শিক্ষানোভা একাডেমি (Shikkha Nova)",
-    short_name: "Shikkha Nova",
+    name: "শিক্ষানোভা",
+    short_name: "শিক্ষানোভা",
     description:
       "শ্রেণি ৪–১২ অনলাইন মডেল টেস্ট, PDF নোট, স্মার্ট টিচার পোর্টাল ও ২২টি ফ্রি শিক্ষা টুলস।",
     start_url: "/",

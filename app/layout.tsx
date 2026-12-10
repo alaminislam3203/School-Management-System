@@ -571,7 +571,7 @@ export default async function RootLayout({
         />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <meta name="apple-mobile-web-app-title" content="Shikkha Nova" />
+        <meta name="apple-mobile-web-app-title" content="শিক্ষানোভা" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <style
           id="sn-appearance-style"

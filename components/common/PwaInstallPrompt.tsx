@@ -27,7 +27,7 @@ export default function PwaInstallPrompt() {
     useState<BeforeInstallPromptEvent | null>(null);
   const [isIosDevice, setIsIosDevice] = useState(false);
   const [selectedPlatform, setSelectedPlatform] = useState<"android" | "ios">(
-    "android"
+    "android",
   );
   const [visible, setVisible] = useState(false);
 
@@ -110,7 +110,8 @@ export default function PwaInstallPrompt() {
 
   if (!visible || pathname.startsWith("/admin")) return null;
 
-  const showIosGuide = selectedPlatform === "ios" || (isIosDevice && !deferredPrompt);
+  const showIosGuide =
+    selectedPlatform === "ios" || (isIosDevice && !deferredPrompt);
 
   return (
     <div
@@ -146,7 +147,7 @@ export default function PwaInstallPrompt() {
                 <span>Mobile and Desktop App</span>
               </div>
               <h3 className="text-base sm:text-lg font-black leading-tight">
-                শিক্ষানোভা মোবাইল অ্যাপ
+                শিক্ষানোভা অ্যাপ
               </h3>
               <p className="text-[11px] text-blue-100/90 font-medium">
                 সরাসরি হোম স্ক্রিনে ইনস্টল করুন — ১০০% ফ্রি ও নিরাপদ
@@ -268,7 +269,8 @@ export default function PwaInstallPrompt() {
                   <span>
                     ব্রাউজারের উপরের ডান কোনায়{" "}
                     <FaEllipsisVertical className="inline w-3 h-3 text-[#0d6efd]" />{" "}
-                    মেনু বা অ্যাড্রেস বারের <strong>Install</strong> আইকনে ক্লিক করুন।
+                    মেনু বা অ্যাড্রেস বারের <strong>Install</strong> আইকনে ক্লিক
+                    করুন।
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -276,7 +278,8 @@ export default function PwaInstallPrompt() {
                     ২
                   </span>
                   <span>
-                    <strong>Install App / Add to Home Screen</strong> নির্বাচন করুন।
+                    <strong>Install App / Add to Home Screen</strong> নির্বাচন
+                    করুন।
                   </span>
                 </div>
               </div>

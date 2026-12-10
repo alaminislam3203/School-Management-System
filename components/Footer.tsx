@@ -156,186 +156,186 @@ export default function Footer() {
           <div className="md:col-span-2 lg:col-span-5 grid grid-cols-2 lg:grid-cols-5 gap-5 sm:gap-8">
             {/* Col 2: Navigation Links */}
             <div className="lg:col-span-2 space-y-4">
-            <h4 className="text-base font-black text-[#0A1E3C] uppercase tracking-wider pb-2 border-b-2 border-red-500/20 inline-block">
-              গুরুত্বপূর্ণ লিংক
-            </h4>
-            <ul className="space-y-3 text-sm sm:text-base font-medium text-slate-700">
-              <li>
-                <Link
-                  href="/"
-                  className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
-                >
-                  <span>হোম পেইজ</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/about"
-                  className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
-                >
-                  <span>আমাদের সম্পর্কে</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/chairman-message"
-                  className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
-                >
-                  <span>চেয়ারম্যানের বার্তা</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/notices"
-                  className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
-                >
-                  <span>নোটিশ বোর্ড</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/gallery"
-                  className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
-                >
-                  <span>ফটো গ্যালারি</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/videos"
-                  className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
-                >
-                  <span>ভিডিও ক্লাস</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact-us"
-                  className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
-                >
-                  <span>যোগাযোগ করুন</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/privacy-policy"
-                  className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
-                >
-                  <span>প্রাইভেসি পলিসি</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/terms-and-conditions"
-                  className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
-                >
-                  <span>শর্তাবলী ও নিয়মাবলী</span>
-                </Link>
-              </li>
-            </ul>
-          </div>
+              <h4 className="text-base font-black text-[#0A1E3C] uppercase tracking-wider pb-2 border-b-2 border-red-500/20 inline-block">
+                গুরুত্বপূর্ণ লিংক
+              </h4>
+              <ul className="space-y-3 text-sm sm:text-base font-medium text-slate-700">
+                <li>
+                  <Link
+                    href="/"
+                    className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
+                  >
+                    <span>হোম পেইজ</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/about"
+                    className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
+                  >
+                    <span>আমাদের সম্পর্কে</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/chairman-message"
+                    className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
+                  >
+                    <span>চেয়ারম্যানের বার্তা</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/notices"
+                    className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
+                  >
+                    <span>নোটিশ বোর্ড</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/gallery"
+                    className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
+                  >
+                    <span>ফটো গ্যালারি</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/videos"
+                    className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
+                  >
+                    <span>ভিডিও ক্লাস</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/contact-us"
+                    className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
+                  >
+                    <span>যোগাযোগ করুন</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/privacy-policy"
+                    className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
+                  >
+                    <span>প্রাইভেসি পলিসি</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/terms-and-conditions"
+                    className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
+                  >
+                    <span>শর্তাবলী ও নিয়মাবলী</span>
+                  </Link>
+                </li>
+              </ul>
+            </div>
 
-          {/* Col 3: Academic Services (3 cols) */}
-          <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-base font-black text-[#0A1E3C] uppercase tracking-wider pb-2 border-b-2 border-red-500/20 inline-block">
-              একাডেমিক সেবা
-            </h4>
-            <ul className="space-y-3 text-sm sm:text-base font-medium text-slate-700">
-              <li>
-                <Link
-                  href="/courses"
-                  className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
-                >
-                  <span className="font-bold text-[#0d6efd] group-hover:text-[#C8102E]">
-                    অনলাইন ও অফলাইন কোর্সসমূহ
-                  </span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/quiz"
-                  className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
-                >
-                  <span>অনলাইন কুইজ ও মডেল টেস্ট</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/results"
-                  className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
-                >
-                  <span>কোচিং পরীক্ষার ফলাফল ও মার্কশিট</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/pdfs"
-                  className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
-                >
-                  <span>অধ্যায়ভিত্তিক শিট ও রঙিন হ্যান্ডনোট</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/about"
-                  className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
-                >
-                  <span>৪র্থ থেকে দ্বাদশ শ্রেণির ব্যাচসমূহ</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/pdfs"
-                  className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
-                >
-                  <span>মডেল টেস্ট ও স্পেশাল সাজেশন</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/account"
-                  className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
-                >
-                  <span>শিক্ষার্থী ড্যাশবোর্ড</span>
-                </Link>
-              </li>
-              <li className="pt-2 border-t border-slate-200/70">
-                <p className="text-[11px] font-black uppercase tracking-wider text-yellow-500 mb-2">
-                  টিচার ও প্রতিষ্ঠান পোর্টাল
-                </p>
-                <div className="space-y-2.5 text-sm">
+            {/* Col 3: Academic Services (3 cols) */}
+            <div className="lg:col-span-3 space-y-4">
+              <h4 className="text-base font-black text-[#0A1E3C] uppercase tracking-wider pb-2 border-b-2 border-red-500/20 inline-block">
+                একাডেমিক সেবা
+              </h4>
+              <ul className="space-y-3 text-sm sm:text-base font-medium text-slate-700">
+                <li>
                   <Link
-                    href="/teacher"
-                    className="hover:text-[#0d6efd] transition-colors flex items-center gap-2"
+                    href="/courses"
+                    className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                   >
-                    <span className="font-bold text-[#0A1E3C] hover:text-[#0d6efd]">
-                      টিচার ড্যাশবোর্ড ও প্রশ্ন স্টুডিও
+                    <span className="font-bold text-[#0d6efd] group-hover:text-[#C8102E]">
+                      অনলাইন ও অফলাইন কোর্সসমূহ
                     </span>
                   </Link>
+                </li>
+                <li>
                   <Link
-                    href="/teacher/register"
-                    className="hover:text-[#0d6efd] transition-colors flex items-center gap-2"
+                    href="/quiz"
+                    className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                   >
-                    <span>টিচার ফ্রি রেজিস্ট্রেশন</span>
-                    <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-yellow-50 text-yellow-700 border border-yellow-200">
-                      ৩ মাস ফ্রি
-                    </span>
+                    <span>অনলাইন কুইজ ও মডেল টেস্ট</span>
                   </Link>
+                </li>
+                <li>
                   <Link
-                    href="/teacher/omr"
-                    className="hover:text-[#0d6efd] transition-colors block"
+                    href="/results"
+                    className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                   >
-                    OMR শীট মেকার ও স্ক্যানার
+                    <span>কোচিং পরীক্ষার ফলাফল ও মার্কশিট</span>
                   </Link>
+                </li>
+                <li>
                   <Link
-                    href="/teacher/pdf-tools"
-                    className="hover:text-[#0d6efd] transition-colors block"
+                    href="/pdfs"
+                    className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                   >
-                    প্রাতিষ্ঠানিক PDF ও Booklet টুলস
+                    <span>অধ্যায়ভিত্তিক শিট ও রঙিন হ্যান্ডনোট</span>
                   </Link>
-                </div>
-              </li>
-            </ul>
+                </li>
+                <li>
+                  <Link
+                    href="/about"
+                    className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
+                  >
+                    <span>৪র্থ থেকে দ্বাদশ শ্রেণির ব্যাচসমূহ</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/pdfs"
+                    className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
+                  >
+                    <span>মডেল টেস্ট ও স্পেশাল সাজেশন</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/account"
+                    className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
+                  >
+                    <span>শিক্ষার্থী ড্যাশবোর্ড</span>
+                  </Link>
+                </li>
+                <li className="pt-2 border-t border-slate-200/70">
+                  <p className="text-[11px] font-black uppercase tracking-wider text-yellow-500 mb-2">
+                    টিচার ও প্রতিষ্ঠান পোর্টাল
+                  </p>
+                  <div className="space-y-2.5 text-sm">
+                    <Link
+                      href="/teacher"
+                      className="hover:text-[#0d6efd] transition-colors flex items-center gap-2"
+                    >
+                      <span className="font-bold text-[#0A1E3C] hover:text-[#0d6efd]">
+                        টিচার ড্যাশবোর্ড ও প্রশ্ন স্টুডিও
+                      </span>
+                    </Link>
+                    <Link
+                      href="/teacher/register"
+                      className="hover:text-[#0d6efd] transition-colors flex items-center gap-2"
+                    >
+                      <span>টিচার ফ্রি রেজিস্ট্রেশন</span>
+                      <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-yellow-50 text-yellow-700 border border-yellow-200">
+                        ৩ মাস ফ্রি
+                      </span>
+                    </Link>
+                    <Link
+                      href="/teacher/omr"
+                      className="hover:text-[#0d6efd] transition-colors block"
+                    >
+                      OMR শীট মেকার ও স্ক্যানার
+                    </Link>
+                    <Link
+                      href="/teacher/pdf-tools"
+                      className="hover:text-[#0d6efd] transition-colors block"
+                    >
+                      প্রাতিষ্ঠানিক PDF ও Booklet টুলস
+                    </Link>
+                  </div>
+                </li>
+              </ul>
             </div>
           </div>
 
@@ -504,9 +504,9 @@ export default function Footer() {
             {/* Download App on Mobile (Bengali + Play Store & App Store PWA Triggers) */}
             <div className="pt-4 space-y-2.5 text-center sm:text-left">
               <h5 className="text-sm font-black text-[#0A1E3C]">
-                মোবাইল অ্যাপ ডাউনলোড করুন :
+                অ্যাপ ডাউনলোড করুন :
               </h5>
-              <div className="flex items-center justify-center sm:justify-start gap-2.5 flex-wrap">
+              <div className="grid grid-cols-2 gap-2.5 max-w-sm mx-auto sm:mx-0">
                 {/* Google Play Button */}
                 <button
                   type="button"
@@ -517,7 +517,7 @@ export default function Footer() {
                       }),
                     )
                   }
-                  className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#222831] hover:bg-[#0A1E3C] text-white shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-[#222831] hover:bg-[#0A1E3C] text-white shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -561,7 +561,7 @@ export default function Footer() {
                       }),
                     )
                   }
-                  className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-[#1E293B] border border-slate-200 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-[#1E293B] border border-slate-200 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
                 >
                   <FaApple className="w-6 h-6 text-[#1E293B] shrink-0" />
                   <div className="text-left leading-tight">

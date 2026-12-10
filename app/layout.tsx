@@ -5,6 +5,7 @@ import AuthProvider from "@/components/AuthProvider";
 import AppLayout from "@/components/common/AppLayout";
 import AppearanceLiveSync from "@/components/common/AppearanceLiveSync";
 import PwaInstallPrompt from "@/components/common/PwaInstallPrompt";
+import PwaSplashScreen from "@/components/common/PwaSplashScreen";
 import { Toaster } from "react-hot-toast";
 import { migrateExistingQuestionsDir } from "@/lib/quizStorage";
 import { DEFAULT_APPEARANCE, generateAppearanceCss } from "@/lib/appearance";
@@ -609,6 +610,7 @@ export default async function RootLayout({
       >
         <AuthProvider>
           <AppearanceLiveSync />
+          <PwaSplashScreen />
           <PwaInstallPrompt />
           <Toaster
             position="top-center"

@@ -635,7 +635,7 @@ export default function TeacherTutorialsPage() {
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
               className="flex items-center gap-1.5 text-[11px] font-bold text-slate-500 hover:text-slate-900 transition cursor-pointer"
             >
-              <span>Scroll to top</span>
+              <span>উপরে স্ক্রোল করুন</span>
               <FaArrowUp className="w-3 h-3 rounded-full border border-slate-300 p-0.5" />
             </button>
           </div>

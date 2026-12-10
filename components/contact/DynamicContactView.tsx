@@ -727,10 +727,10 @@ export default function DynamicContactView({
               </p>
             </div>
             <a
-              href={displayMapUrl}
+              href="https://www.google.com/maps/search/?api=1&query=Shikkha+Nova+Coaching%2C+Sadar+-+%E0%A6%9C%E0%A7%81%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%BE%E0%A6%AA%E0%A6%BE%E0%A7%9C%E0%A6%BE%2C+Nilphamari+5300"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-bold text-[#C8102E] hover:underline shrink-0"
+              className="text-xs font-bold text-[#C8102E] hover:underline shrink-0 inline-flex items-center gap-1"
             >
               গুগল ম্যাপে দেখুন →
             </a>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import { FaChevronRight, FaArrowRight, FaPrint } from "react-icons/fa6";
@@ -79,11 +79,38 @@ function toBnNumber(num: number): string {
 
 export default function OneClickQuestionDemoSection() {
   const [page, setPage] = useState<number>(1);
-  // Pre-select 2 sample questions so preview looks alive immediately on load
-  const [selectedIds, setSelectedIds] = useState<number[]>([5, 6]);
-  const [submittedIds, setSubmittedIds] = useState<number[]>([5, 6]);
+  // Auto-demo cycles through questions & updates right preview until user interacts manually
+  const [isAutoDemo, setIsAutoDemo] = useState<boolean>(true);
+  const [autoActiveId, setAutoActiveId] = useState<number | null>(1);
+  const [selectedIds, setSelectedIds] = useState<number[]>([1]);
+  const [submittedIds, setSubmittedIds] = useState<number[]>([1]);
   const [justGenerated, setJustGenerated] = useState<boolean>(false);
   const previewRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isAutoDemo) return;
+
+    const sequence: Array<{ page: number; ids: number[]; activeId: number }> = [
+      { page: 1, ids: [1], activeId: 1 },
+      { page: 1, ids: [1, 2], activeId: 2 },
+      { page: 1, ids: [1, 2, 3], activeId: 3 },
+      { page: 1, ids: [1, 2, 3, 4], activeId: 4 },
+      { page: 2, ids: [1, 2, 3, 4, 6], activeId: 6 },
+      { page: 2, ids: [1, 2, 3, 4, 6, 7], activeId: 7 },
+    ];
+
+    let stepIdx = 0;
+    const timer = setInterval(() => {
+      stepIdx = (stepIdx + 1) % sequence.length;
+      const step = sequence[stepIdx];
+      setPage(step.page);
+      setSelectedIds(step.ids);
+      setSubmittedIds(step.ids);
+      setAutoActiveId(step.activeId);
+    }, 1500);
+
+    return () => clearInterval(timer);
+  }, [isAutoDemo]);
 
   const totalPages = Math.ceil(DEMO_QUESTIONS.length / PAGE_SIZE);
   const paginatedQuestions = DEMO_QUESTIONS.slice(
@@ -92,12 +119,20 @@ export default function OneClickQuestionDemoSection() {
   );
 
   const toggleQuestion = (id: number) => {
+    if (isAutoDemo) {
+      setIsAutoDemo(false);
+      setAutoActiveId(null);
+    }
     setSelectedIds((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
     );
   };
 
   const handleSubmitPaper = () => {
+    if (isAutoDemo) {
+      setIsAutoDemo(false);
+      setAutoActiveId(null);
+    }
     if (selectedIds.length === 0) {
       toast.error("কমপক্ষে ১টি প্রশ্ন সিলেক্ট করে সাবমিট করুন!");
       return;
@@ -195,6 +230,7 @@ export default function OneClickQuestionDemoSection() {
             <div className="space-y-2.5">
               {paginatedQuestions.map((item) => {
                 const isSelected = selectedIds.includes(item.id);
+                const isAutoPulse = isAutoDemo && autoActiveId === item.id;
                 return (
                   <button
                     key={item.id}
@@ -202,7 +238,9 @@ export default function OneClickQuestionDemoSection() {
                     onClick={() => toggleQuestion(item.id)}
                     className={`w-full text-left rounded-lg p-3 sm:p-3.5 transition-all cursor-pointer ${
                       isSelected
-                        ? "border-2 border-yellow-400 bg-yellow-50/20 shadow-2xs"
+                        ? `border-2 border-yellow-400 bg-yellow-50/20 shadow-2xs ${
+                            isAutoPulse ? "ring-2 ring-yellow-300/70 scale-[1.01]" : ""
+                          }`
                         : "border border-slate-200 hover:border-slate-300 bg-white"
                     }`}
                   >
@@ -231,7 +269,13 @@ export default function OneClickQuestionDemoSection() {
               <button
                 type="button"
                 disabled={page <= 1}
-                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                onClick={() => {
+                  if (isAutoDemo) {
+                    setIsAutoDemo(false);
+                    setAutoActiveId(null);
+                  }
+                  setPage((p) => Math.max(1, p - 1));
+                }}
                 className="px-3 py-1.5 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 font-semibold disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition"
               >
                 ← পূর্ববর্তী
@@ -242,7 +286,13 @@ export default function OneClickQuestionDemoSection() {
               <button
                 type="button"
                 disabled={page >= totalPages}
-                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                onClick={() => {
+                  if (isAutoDemo) {
+                    setIsAutoDemo(false);
+                    setAutoActiveId(null);
+                  }
+                  setPage((p) => Math.min(totalPages, p + 1));
+                }}
                 className="px-3 py-1.5 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 font-semibold disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition"
               >
                 পরবর্তী →

@@ -146,12 +146,14 @@ export default function DynamicContactView({
       "",
     ) || "01712592519";
   const displayEmail = contact.email || "shikkhanova@gmail.com";
-  const displayAddress = contact.address || "জুম্মাপাড়া, নীলফামারী সদর";
+  const displayAddress =
+    contact.address ||
+    "Shikkha Nova Coaching, Sadar - জুম্মাপাড়া, Nilphamari 5300";
   const displayHours = contact.hours || "প্রতিদিন সকাল ৮টা – রাত ৯টা";
   const displayMapUrl =
     contact.mapUrl && contact.mapUrl.startsWith("http")
       ? contact.mapUrl
-      : "https://maps.google.com?q=Jummapara,Nilphamari";
+      : "https://www.google.com/maps/search/?api=1&query=Shikkha+Nova+Coaching%2C+Sadar+-+%E0%A6%9C%E0%A7%81%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%BE%E0%A6%AA%E0%A6%BE%E0%A7%9C%E0%A6%BE%2C+Nilphamari+5300";
 
   const contactCards = [
     {
@@ -720,7 +722,9 @@ export default function DynamicContactView({
               <h4 className="text-sm font-bold text-slate-900">
                 আমাদের অবস্থান মানচিত্র
               </h4>
-              <p className="text-xs text-slate-500">{displayAddress}</p>
+              <p className="text-xs text-slate-500">
+                Shikkha Nova Coaching, Sadar - জুম্মাপাড়া, Nilphamari 5300
+              </p>
             </div>
             <a
               href={displayMapUrl}
@@ -733,8 +737,8 @@ export default function DynamicContactView({
           </div>
           <div className="relative h-[240px] sm:h-[300px] md:h-[350px]">
             <iframe
-              title="Shikkha Nova Location"
-              src="https://www.google.com/maps?q=Jummapara,Nilphamari&output=embed"
+              title="Shikkha Nova Coaching, Sadar - জুম্মাপাড়া, Nilphamari 5300"
+              src="https://www.google.com/maps?q=Shikkha+Nova+Coaching,+Sadar+-+%E0%A6%9C%E0%A7%81%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%BE%E0%A6%AA%E0%A6%BE%E0%A7%9C%E0%A6%BE,+Nilphamari+5300&output=embed"
               className="w-full h-full grayscale-25 opacity-90 hover:grayscale-0 hover:opacity-100 transition-all duration-500"
               style={{ border: 0 }}
               loading="lazy"

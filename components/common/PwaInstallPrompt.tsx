@@ -121,8 +121,8 @@ export default function PwaInstallPrompt() {
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-md bg-white rounded-3xl border border-slate-200 shadow-[0_28px_70px_rgba(10,30,60,0.35)] overflow-hidden animate-in zoom-in-95 duration-200"
       >
-        {/* Top Premium Navy-Blue Header */}
-        <div className="bg-gradient-to-br from-[#0A1E3C] via-[#102A52] to-[#0d6efd] p-5 text-white relative">
+        {/* Top Solid Navy Header */}
+        <div className="bg-[#0A1E3C] p-5 text-white relative">
           <button
             type="button"
             onClick={handleDismiss}
@@ -143,7 +143,7 @@ export default function PwaInstallPrompt() {
             <div className="space-y-1">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 border border-white/20 text-[10px] font-black text-amber-300">
                 <FaMobileScreenButton className="w-2.5 h-2.5" />
-                <span>Progressive Web App (PWA)</span>
+                <span>Mobile and Desktop App</span>
               </div>
               <h3 className="text-base sm:text-lg font-black leading-tight">
                 শিক্ষানোভা মোবাইল অ্যাপ
@@ -208,7 +208,7 @@ export default function PwaInstallPrompt() {
               <button
                 type="button"
                 onClick={handleInstall}
-                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#0d6efd] to-[#0A1E3C] hover:opacity-95 text-white text-xs sm:text-sm font-black shadow-md flex items-center justify-center gap-2 transition cursor-pointer"
+                className="w-full py-3 px-4 rounded-xl bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-xs sm:text-sm font-black shadow-md flex items-center justify-center gap-2 transition cursor-pointer"
               >
                 <FaDownload className="w-4 h-4" />
                 <span>এখনই অ্যাপ ইনস্টল করুন (Install App)</span>

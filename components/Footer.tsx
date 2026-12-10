@@ -152,8 +152,10 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Col 2: Navigation Links (2 cols) */}
-          <div className="lg:col-span-2 space-y-4">
+          {/* Col 2 & Col 3: Important Links + Academic & Teacher Portal (2 Columns on Mobile & Desktop) */}
+          <div className="md:col-span-2 lg:col-span-5 grid grid-cols-2 lg:grid-cols-5 gap-5 sm:gap-8">
+            {/* Col 2: Navigation Links */}
+            <div className="lg:col-span-2 space-y-4">
             <h4 className="text-base font-black text-[#0A1E3C] uppercase tracking-wider pb-2 border-b-2 border-red-500/20 inline-block">
               গুরুত্বপূর্ণ লিংক
             </h4>
@@ -334,6 +336,7 @@ export default function Footer() {
                 </div>
               </li>
             </ul>
+            </div>
           </div>
 
           {/* Col 4: Payments & Social Media (3 cols) */}

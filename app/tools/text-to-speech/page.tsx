@@ -1,8 +1,17 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { FaVolumeHigh, FaStop, FaPlay, FaFont, FaArrowRight } from "react-icons/fa6";
+import toast from "react-hot-toast";
+import {
+  FaVolumeHigh,
+  FaStop,
+  FaPlay,
+  FaFont,
+  FaArrowRight,
+  FaSpinner,
+  FaDownload,
+} from "react-icons/fa6";
 import AllToolsPillBar from "@/components/tools/AllToolsPillBar";
 
 export default function TextToSpeechPage() {
@@ -10,44 +19,104 @@ export default function TextToSpeechPage() {
     "শিক্ষানোভা একাডেমিতে স্বাগতম। নিয়মিত অনুশীলন এবং স্মার্ট পড়াশোনাই সাফল্যের চাবিকাঠি।"
   );
   const [lang, setLang] = useState<"bn-BD" | "en-US">("bn-BD");
+  const [gender, setGender] = useState<"female" | "male">("female");
   const [rate, setRate] = useState(1);
   const [pitch, setPitch] = useState(1);
+  const [loading, setLoading] = useState(false);
   const [speaking, setSpeaking] = useState(false);
+  const [audioUrl, setAudioUrl] = useState<string | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     return () => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
+      }
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
     };
   }, []);
 
-  const handleSpeak = () => {
+  const stopAll = () => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+    }
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    setSpeaking(false);
+  };
+
+  const speakWithBrowserFallback = () => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+      toast.error("আপনার ব্রাউজারে ভয়েস সাপোর্ট নেই");
       return;
     }
-    if (!text.trim()) return;
     window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
+    const utter = new SpeechSynthesisUtterance(text.trim());
     utter.lang = lang;
     utter.rate = rate;
     utter.pitch = pitch;
+
     const voices = window.speechSynthesis.getVoices();
-    const matched = voices.find((v) =>
-      v.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase())
-    );
+    const prefix = lang.slice(0, 2).toLowerCase();
+    const matched =
+      voices.find((v) => v.lang.toLowerCase().startsWith(prefix)) || voices[0];
     if (matched) utter.voice = matched;
+
     utter.onstart = () => setSpeaking(true);
     utter.onend = () => setSpeaking(false);
     utter.onerror = () => setSpeaking(false);
     window.speechSynthesis.speak(utter);
   };
 
-  const handleStop = () => {
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
+  const handleSpeak = async () => {
+    if (!text.trim()) {
+      toast.error("অনুগ্রহ করে কিছু লেখা লিখুন");
+      return;
     }
-    setSpeaking(false);
+    stopAll();
+    setLoading(true);
+
+    try {
+      const res = await fetch("/api/tools/tts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          text: text.trim(),
+          lang,
+          gender,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+
+      if (res.ok && data?.audioBase64) {
+        const mime = data.mimeType || "audio/mpeg";
+        const url = `data:${mime};base64,${data.audioBase64}`;
+        setAudioUrl(url);
+
+        const audio = new Audio(url);
+        audio.playbackRate = rate;
+        audio.onplay = () => setSpeaking(true);
+        audio.onended = () => setSpeaking(false);
+        audio.onerror = () => {
+          setSpeaking(false);
+          speakWithBrowserFallback();
+        };
+        audioRef.current = audio;
+        await audio.play();
+        return;
+      }
+
+      speakWithBrowserFallback();
+    } catch {
+      speakWithBrowserFallback();
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -65,7 +134,7 @@ export default function TextToSpeechPage() {
             টেক্সট টু স্পিচ (Text to Speech)
           </h1>
           <p className="text-xs text-slate-500 font-medium">
-            পড়াশোনার নোট, রচনা বা ইংরেজি অনুচ্ছেদ লিখে সহজেই ভয়েসে শুনে মুখস্থ ও উচ্চারণ চর্চা করুন।
+            পড়াশোনার নোট, রচনা বা ইংরেজি অনুচ্ছেদ লিখে প্রাকৃতিক বাংলা ও ইংরেজি ভয়েসে শুনুন এবং অডিও ডাউনলোড করুন।
           </p>
         </div>
 
@@ -82,7 +151,7 @@ export default function TextToSpeechPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-8 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => setLang("bn-BD")}
@@ -118,20 +187,42 @@ export default function TextToSpeechPage() {
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
+              disabled={loading}
               onClick={handleSpeak}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-slate-800 text-white text-xs sm:text-sm font-black cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-slate-800 text-white text-xs sm:text-sm font-black cursor-pointer disabled:opacity-60"
             >
-              <FaPlay className="w-3.5 h-3.5" />
-              <span>{speaking ? "পুনরায় শুনুন" : "ভয়েস চালু করুন"}</span>
+              {loading ? (
+                <FaSpinner className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <FaPlay className="w-3.5 h-3.5" />
+              )}
+              <span>
+                {loading
+                  ? "ভয়েস তৈরি হচ্ছে..."
+                  : speaking
+                  ? "পুনরায় শুনুন"
+                  : "ভয়েস চালু করুন"}
+              </span>
             </button>
             <button
               type="button"
-              onClick={handleStop}
+              onClick={stopAll}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-[#C8102E] border border-rose-200 text-xs sm:text-sm font-bold cursor-pointer"
             >
               <FaStop className="w-3.5 h-3.5" />
               <span>থামান</span>
             </button>
+
+            {audioUrl && (
+              <a
+                href={audioUrl}
+                download={`shikkhanova-tts-${Date.now()}.mp3`}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-bold"
+              >
+                <FaDownload className="w-3.5 h-3.5" />
+                <span>অডিও ডাউনলোড</span>
+              </a>
+            )}
           </div>
         </div>
 
@@ -142,24 +233,58 @@ export default function TextToSpeechPage() {
           </div>
 
           <div>
+            <span className="block text-xs font-bold text-slate-700 mb-1.5">
+              কণ্ঠস্বর (Voice)
+            </span>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => setGender("female")}
+                className={`py-2 rounded-xl text-xs font-bold cursor-pointer border ${
+                  gender === "female"
+                    ? "bg-blue-50 border-[#0d6efd] text-[#0d6efd]"
+                    : "bg-slate-50 border-slate-200 text-slate-600"
+                }`}
+              >
+                নারী কণ্ঠ
+              </button>
+              <button
+                type="button"
+                onClick={() => setGender("male")}
+                className={`py-2 rounded-xl text-xs font-bold cursor-pointer border ${
+                  gender === "male"
+                    ? "bg-blue-50 border-[#0d6efd] text-[#0d6efd]"
+                    : "bg-slate-50 border-slate-200 text-slate-600"
+                }`}
+              >
+                পুরুষ কণ্ঠ
+              </button>
+            </div>
+          </div>
+
+          <div>
             <div className="flex justify-between text-xs font-bold text-slate-700 mb-1">
               <span>গতি (Speed)</span>
               <span>{rate.toFixed(1)}x</span>
             </div>
             <input
               type="range"
-              min="0.5"
+              min="0.6"
               max="1.8"
               step="0.1"
               value={rate}
-              onChange={(e) => setRate(Number(e.target.value))}
+              onChange={(e) => {
+                const next = Number(e.target.value);
+                setRate(next);
+                if (audioRef.current) audioRef.current.playbackRate = next;
+              }}
               className="w-full accent-[#0d6efd]"
             />
           </div>
 
           <div>
             <div className="flex justify-between text-xs font-bold text-slate-700 mb-1">
-              <span>স্বর (Pitch)</span>
+              <span>স্বর (Pitch — ব্রাউজার মোড)</span>
               <span>{pitch.toFixed(1)}</span>
             </div>
             <input
@@ -174,7 +299,7 @@ export default function TextToSpeechPage() {
           </div>
 
           <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-600 leading-relaxed">
-            <strong>টিপস:</strong> ইংরেজি উচ্চারণ অনুশীলনের জন্য <strong>English</strong> সিলেক্ট করে গতি <strong>0.8x</strong> রেখে শুনুন।
+            <strong>টিপস:</strong> সার্ভার-ভিত্তিক প্রাকৃতিক বাংলা ও ইংরেজি ভয়েস অডিও তৈরি করে সরাসরি শোনা ও MP3 ডাউনলোড করা যাবে।
           </div>
         </div>
       </div>

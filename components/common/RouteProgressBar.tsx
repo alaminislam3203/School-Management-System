@@ -13,7 +13,8 @@ function RouteProgressBarContent() {
   // Track page scroll progress
   useEffect(() => {
     const updateScrollProgress = () => {
-      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      const scrollTop =
+        window.scrollY || document.documentElement.scrollTop || 0;
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
       if (docHeight <= 0 || scrollTop <= 0) {

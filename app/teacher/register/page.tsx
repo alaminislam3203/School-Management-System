@@ -524,8 +524,11 @@ export default function TeacherRegisterPage() {
             )}
 
             {/* Login Link */}
-            <div className="flex items-center justify-center gap-2 mt-4 text-sm text-gray-600 font-bangla">
-              <p>ইতোমধ্যে শিক্ষক অ্যাকাউন্ট রয়েছে?</p>
+            <div
+              data-sn-no-anim="true"
+              className="flex items-center justify-center gap-2 mt-4 text-sm text-gray-600 font-bangla"
+            >
+              <span>ইতোমধ্যে শিক্ষক অ্যাকাউন্ট রয়েছে?</span>
               <Link href="/login" className="text-[#C8102E] font-semibold hover:underline">
                 লগইন করুন
               </Link>

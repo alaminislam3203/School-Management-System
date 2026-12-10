@@ -314,60 +314,60 @@ export default function RegisterPage() {
 
                   {/* Class, Roll & Religion Grid */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
-                      <FiBook />
-                    </span>
-                    <select
-                      name="classGrade"
-                      required
-                      value={formData.classGrade}
-                      onChange={handleChange}
-                      className="w-full border border-[#ccc] rounded-[5px] p-[10px] text-sm bg-white focus:outline-none focus:border-[#0F2C59] transition"
-                      style={{ paddingLeft: "34px" }}
-                    >
-                      <option value="4">৪র্থ শ্রেণি</option>
-                      <option value="5">৫ম শ্রেণি</option>
-                      <option value="6">৬ষ্ঠ শ্রেণি</option>
-                      <option value="7">৭ম শ্রেণি</option>
-                      <option value="8">৮ম শ্রেণি</option>
-                      <option value="9">৯ম শ্রেণি</option>
-                      <option value="10">১০ম শ্রেণি</option>
-                      <option value="11">একাদশ শ্রেণি</option>
-                      <option value="12">দ্বাদশ শ্রেণি</option>
-                    </select>
-                  </div>
+                    <div className="relative">
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
+                        <FiBook />
+                      </span>
+                      <select
+                        name="classGrade"
+                        required
+                        value={formData.classGrade}
+                        onChange={handleChange}
+                        className="w-full border border-[#ccc] rounded-[5px] p-[10px] text-sm bg-white focus:outline-none focus:border-[#0F2C59] transition"
+                        style={{ paddingLeft: "34px" }}
+                      >
+                        <option value="4">৪র্থ শ্রেণি</option>
+                        <option value="5">৫ম শ্রেণি</option>
+                        <option value="6">৬ষ্ঠ শ্রেণি</option>
+                        <option value="7">৭ম শ্রেণি</option>
+                        <option value="8">৮ম শ্রেণি</option>
+                        <option value="9">৯ম শ্রেণি</option>
+                        <option value="10">১০ম শ্রেণি</option>
+                        <option value="11">একাদশ শ্রেণি</option>
+                        <option value="12">দ্বাদশ শ্রেণি</option>
+                      </select>
+                    </div>
 
-                  <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 font-mono text-xs pointer-events-none">
-                      #
-                    </span>
-                    <input
-                      type="number"
-                      name="rollNumber"
-                      required
-                      placeholder="রোল নম্বর *"
-                      value={formData.rollNumber}
-                      onChange={handleChange}
-                      className="w-full border border-[#ccc] rounded-[5px] p-[10px] text-sm bg-transparent focus:outline-none focus:border-[#0F2C59] transition font-mono"
-                      style={{ paddingLeft: "28px" }}
-                    ></input>
-                  </div>
+                    <div className="relative">
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 font-mono text-xs pointer-events-none">
+                        #
+                      </span>
+                      <input
+                        type="number"
+                        name="rollNumber"
+                        required
+                        placeholder="রোল নম্বর *"
+                        value={formData.rollNumber}
+                        onChange={handleChange}
+                        className="w-full border border-[#ccc] rounded-[5px] p-[10px] text-sm bg-transparent focus:outline-none focus:border-[#0F2C59] transition font-mono"
+                        style={{ paddingLeft: "28px" }}
+                      ></input>
+                    </div>
 
-                  {/* Religion (ধর্ম) Selector */}
-                  <div className="relative">
-                    <select
-                      name="religion"
-                      required
-                      value={formData.religion}
-                      onChange={handleChange}
-                      className="w-full border border-[#ccc] rounded-[5px] p-[10px] text-sm bg-white focus:outline-none focus:border-[#0F2C59] transition font-bold text-slate-800"
-                    >
-                      <option value="ইসলাম">ধর্ম: ইসলাম</option>
-                      <option value="হিন্দু">ধর্ম: হিন্দু</option>
-                    </select>
+                    {/* Religion (ধর্ম) Selector */}
+                    <div className="relative">
+                      <select
+                        name="religion"
+                        required
+                        value={formData.religion}
+                        onChange={handleChange}
+                        className="w-full border border-[#ccc] rounded-[5px] p-[10px] text-sm bg-white focus:outline-none focus:border-[#0F2C59] transition font-bold text-slate-800"
+                      >
+                        <option value="ইসলাম">ধর্ম: ইসলাম</option>
+                        <option value="হিন্দু">ধর্ম: হিন্দু</option>
+                      </select>
+                    </div>
                   </div>
-                </div>
                 </div>
 
                 {/* 4th Subject (ঐচ্ছিক বিষয়) Selector for Class 9 & 10 */}
@@ -494,73 +494,72 @@ export default function RegisterPage() {
                 </span>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5 items-start">
+                  {/* Password with FiLock & strength bar */}
+                  <div className="relative">
+                    <span className="absolute left-3 top-[22px] -translate-y-1/2 text-gray-500 pointer-events-none">
+                      <FiLock />
+                    </span>
+                    <input
+                      type={showPassword ? "text" : "password"}
+                      name="password"
+                      required
+                      placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর) *"
+                      value={formData.password}
+                      onChange={handleChange}
+                      className="w-full border border-[#ccc] rounded-[5px] p-[10px] text-sm bg-transparent focus:outline-none focus:border-[#0F2C59] transition"
+                      style={{ paddingLeft: "34px", paddingRight: "40px" }}
+                    />
+                    <button
+                      type="button"
+                      className="absolute right-3 top-[22px] -translate-y-1/2 text-gray-500 hover:text-gray-700 cursor-pointer"
+                      onClick={() => setShowPassword((s) => !s)}
+                      aria-label="Toggle password visibility"
+                    >
+                      {showPassword ? <FiEyeOff /> : <FiEye />}
+                    </button>
 
-                {/* Password with FiLock & strength bar */}
-                <div className="relative">
-                  <span className="absolute left-3 top-[22px] -translate-y-1/2 text-gray-500 pointer-events-none">
-                    <FiLock />
-                  </span>
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    name="password"
-                    required
-                    placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর) *"
-                    value={formData.password}
-                    onChange={handleChange}
-                    className="w-full border border-[#ccc] rounded-[5px] p-[10px] text-sm bg-transparent focus:outline-none focus:border-[#0F2C59] transition"
-                    style={{ paddingLeft: "34px", paddingRight: "40px" }}
-                  />
-                  <button
-                    type="button"
-                    className="absolute right-3 top-[22px] -translate-y-1/2 text-gray-500 hover:text-gray-700 cursor-pointer"
-                    onClick={() => setShowPassword((s) => !s)}
-                    aria-label="Toggle password visibility"
-                  >
-                    {showPassword ? <FiEyeOff /> : <FiEye />}
-                  </button>
-
-                  {formData.password && (
-                    <div className="mt-2">
-                      <div className="h-1.5 bg-gray-200 rounded">
-                        <div
-                          className="h-1.5 rounded bg-[#0F2C59] transition-all duration-300"
-                          style={{ width: `${(passScore / 4) * 100}%` }}
-                        />
+                    {formData.password && (
+                      <div className="mt-2">
+                        <div className="h-1.5 bg-gray-200 rounded">
+                          <div
+                            className="h-1.5 rounded bg-[#0F2C59] transition-all duration-300"
+                            style={{ width: `${(passScore / 4) * 100}%` }}
+                          />
+                        </div>
+                        <p className="text-[11px] text-gray-500 mt-1">
+                          পাসওয়ার্ডের শক্তি:{" "}
+                          <span className="font-semibold text-slate-700">
+                            {scoreLabel}
+                          </span>
+                        </p>
                       </div>
-                      <p className="text-[11px] text-gray-500 mt-1">
-                        পাসওয়ার্ডের শক্তি:{" "}
-                        <span className="font-semibold text-slate-700">
-                          {scoreLabel}
-                        </span>
-                      </p>
-                    </div>
-                  )}
-                </div>
+                    )}
+                  </div>
 
-                {/* Confirm Password with FiLock */}
-                <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
-                    <FiLock />
-                  </span>
-                  <input
-                    type={showConfirm ? "text" : "password"}
-                    name="confirmPassword"
-                    required
-                    placeholder="কনফার্ম পাসওয়ার্ড *"
-                    value={formData.confirmPassword}
-                    onChange={handleChange}
-                    className="w-full border border-[#ccc] rounded-[5px] p-[10px] text-sm bg-transparent focus:outline-none focus:border-[#0F2C59] transition"
-                    style={{ paddingLeft: "34px", paddingRight: "40px" }}
-                  />
-                  <button
-                    type="button"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 cursor-pointer"
-                    onClick={() => setShowConfirm((s) => !s)}
-                    aria-label="Toggle confirm password visibility"
-                  >
-                    {showConfirm ? <FiEyeOff /> : <FiEye />}
-                  </button>
-                </div>
+                  {/* Confirm Password with FiLock */}
+                  <div className="relative">
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
+                      <FiLock />
+                    </span>
+                    <input
+                      type={showConfirm ? "text" : "password"}
+                      name="confirmPassword"
+                      required
+                      placeholder="কনফার্ম পাসওয়ার্ড *"
+                      value={formData.confirmPassword}
+                      onChange={handleChange}
+                      className="w-full border border-[#ccc] rounded-[5px] p-[10px] text-sm bg-transparent focus:outline-none focus:border-[#0F2C59] transition"
+                      style={{ paddingLeft: "34px", paddingRight: "40px" }}
+                    />
+                    <button
+                      type="button"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 cursor-pointer"
+                      onClick={() => setShowConfirm((s) => !s)}
+                      aria-label="Toggle confirm password visibility"
+                    >
+                      {showConfirm ? <FiEyeOff /> : <FiEye />}
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -587,15 +586,18 @@ export default function RegisterPage() {
             />
 
             {/* Teacher Register & Login Link */}
-            <div className="flex flex-wrap items-center justify-between gap-3 mt-4 pt-3 border-t border-slate-100 text-sm text-gray-600">
+            <div
+              data-sn-no-anim="true"
+              className="flex flex-wrap items-center justify-between gap-3 mt-4 pt-3 border-t border-slate-100 text-sm text-gray-600"
+            >
               <Link
                 href="/teacher/register"
                 className="inline-flex items-center gap-1.5 text-xs text-emerald-700 font-bold hover:bg-emerald-100 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200 transition"
               >
                 <span>শিক্ষক রেজিস্ট্রেশন</span>
               </Link>
-              <div className="flex items-center gap-1.5">
-                <p>ইতোমধ্যে অ্যাকাউন্ট রয়েছে?</p>
+              <div className="flex items-center gap-1.5 text-gray-600">
+                <span>ইতোমধ্যে অ্যাকাউন্ট রয়েছে?</span>
                 <Link
                   href="/login"
                   className="text-[#C8102E] font-semibold hover:underline"

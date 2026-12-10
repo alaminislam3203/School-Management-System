@@ -68,6 +68,35 @@ async function ensureAchieversTable() {
   }
 }
 
+function inferClassGrade(row: any): number {
+  if (typeof row.classGrade === 'number' && !Number.isNaN(row.classGrade)) {
+    return row.classGrade;
+  }
+  const text = `${row.examTitle || ''} ${row.achievement || ''} ${row.story || ''}`.toLowerCase();
+  if (text.includes('দ্বাদশ') || text.includes('১২') || text.includes('hsc')) return 12;
+  if (text.includes('একাদশ') || text.includes('১১')) return 11;
+  if (text.includes('প্রাক-নির্বাচনি') || text.includes('নির্বাচনি') || text.includes('ssc') || text.includes('১০ম')) return 10;
+  if (text.includes('৯ম')) return 9;
+  if (text.includes('৮ম') || text.includes('জেএসসি')) return 8;
+  if (text.includes('৭ম')) return 7;
+  if (text.includes('৬ষ্ঠ')) return 6;
+  if (text.includes('প্রাথমিক বৃত্তি') || text.includes('৫ম')) return 5;
+  if (text.includes('৪র্থ')) return 4;
+  return 10;
+}
+
+const BENGALI_CLASS_LABELS: Record<number, string> = {
+  4: '৪র্থ শ্রেণি',
+  5: '৫ম শ্রেণি',
+  6: '৬ষ্ঠ শ্রেণি',
+  7: '৭ম শ্রেণি',
+  8: '৮ম শ্রেণি',
+  9: '৯ম শ্রেণি',
+  10: '১০ম শ্রেণি',
+  11: 'একাদশ শ্রেণি',
+  12: 'দ্বাদশ শ্রেণি',
+};
+
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const classGradeParam = searchParams.get('classGrade');
@@ -77,26 +106,43 @@ export async function GET(req: Request) {
   const dbReady = await ensureAchieversTable();
   if (dbReady) {
     try {
-      let query = `SELECT * FROM "SuccessStory"`;
-      let params: any[] = [];
-      if (targetClass) {
-        query += ` WHERE "classGrade" = $1`;
-        params.push(targetClass);
-      }
-      query += ` ORDER BY "classGrade" DESC, "createdAt" ASC`;
+      const rows: any[] = await prisma.$queryRawUnsafe(
+        `SELECT * FROM "SuccessStory" ORDER BY "isFeatured" DESC, "createdAt" ASC`
+      );
 
-      const rows: any[] = await prisma.$queryRawUnsafe(query, ...params);
-      const achievers: AchieverItem[] = rows.map((r) => ({
-        id: r.id,
-        name: r.name,
-        classGrade: Number(r.classGrade),
-        classLabel: r.classLabel,
-        achievement: r.achievement,
-        institution: r.institution,
-        photoUrl: r.photoUrl,
-        badge: r.badge || '',
-        year: r.year || '২০২৬',
-      }));
+      // Deduplicate by studentName (prefer latest / .jpg over .avif if duplicate)
+      const uniqueMap = new Map<string, any>();
+      for (const r of rows) {
+        const key = String(r.studentName || r.name || r.id).trim().toLowerCase();
+        const existing = uniqueMap.get(key);
+        if (!existing) {
+          uniqueMap.set(key, r);
+        } else if (
+          String(existing.photoUrl || '').endsWith('.avif') &&
+          !String(r.photoUrl || '').endsWith('.avif')
+        ) {
+          uniqueMap.set(key, r);
+        }
+      }
+
+      let achievers: AchieverItem[] = Array.from(uniqueMap.values()).map((r) => {
+        const grade = inferClassGrade(r);
+        return {
+          id: r.id,
+          name: r.studentName || r.name || 'কৃতি শিক্ষার্থী',
+          classGrade: grade,
+          classLabel: r.classLabel || BENGALI_CLASS_LABELS[grade] || `${grade}ম শ্রেণি`,
+          achievement: r.examTitle || r.achievement || 'গোল্ডেন A+',
+          institution: r.schoolName || r.institution || 'শিক্ষানোভা একাডেমি',
+          photoUrl: r.photoUrl,
+          badge: r.badge || r.rank || r.result || (r.isFeatured ? 'সেরা সাফল্য' : 'কৃতি শিক্ষার্থী'),
+          year: r.year || '২০২৬',
+        };
+      });
+
+      if (targetClass) {
+        achievers = achievers.filter((a) => a.classGrade === targetClass);
+      }
 
       return NextResponse.json({ achievers });
     } catch (err) {
@@ -155,17 +201,16 @@ export async function POST(req: Request) {
     if (dbReady) {
       try {
         await prisma.$executeRawUnsafe(
-          `INSERT INTO "SuccessStory" ("id", "name", "classGrade", "classLabel", "achievement", "institution", "photoUrl", "badge", "year")
-           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+          `INSERT INTO "SuccessStory" ("id", "studentName", "examTitle", "schoolName", "year", "rank", "photoUrl", "isFeatured", "updatedAt")
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, CURRENT_TIMESTAMP)`,
           newAchiever.id,
           newAchiever.name,
-          newAchiever.classGrade,
-          newAchiever.classLabel,
           newAchiever.achievement,
           newAchiever.institution,
+          newAchiever.year || '২০২৬',
+          newAchiever.badge || null,
           newAchiever.photoUrl,
-          newAchiever.badge || '',
-          newAchiever.year || '২০২৬'
+          false
         );
         return NextResponse.json({
           achiever: newAchiever,

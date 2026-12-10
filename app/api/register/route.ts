@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import prisma from '@/lib/prisma';
 import { Role } from '@prisma/client';
 import { saveStudentProfile } from '@/lib/studentProfiles';
+import { setDbSetting } from '@/lib/dbSettings';
 import { sendBrandEmail } from '@/lib/templates/brandEmailLayout';
 import {
   welcomeUserTemplate,
@@ -83,7 +84,12 @@ export async function POST(req: Request) {
       },
     });
 
-    if (!wantsTeacher) {
+    if (wantsTeacher) {
+      await setDbSetting(`teacher_profile_${newUser.id}`, {
+        institutionName: typeof schoolName === 'string' ? schoolName.trim() : '',
+        designation: typeof body.designation === 'string' ? body.designation.trim() : '',
+      }).catch(() => {});
+    } else {
       // Save extra profile details for students (Father, Mother, School, DOB, Religion, Fourth Subject)
       saveStudentProfile(
         numClass,

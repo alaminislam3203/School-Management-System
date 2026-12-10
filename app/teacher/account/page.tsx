@@ -19,6 +19,7 @@ import {
   FaCreditCard,
   FaArrowRight,
   FaSpinner,
+  FaBriefcase,
 } from "react-icons/fa6";
 import TwoFactorSettingsCard from "@/components/common/TwoFactorSettingsCard";
 
@@ -58,6 +59,8 @@ export default function TeacherAccountPage() {
     name: "",
     email: "",
     phone: "",
+    institutionName: "",
+    designation: "",
     image: "",
     role: "TEACHER",
   });
@@ -113,6 +116,8 @@ export default function TeacherAccountPage() {
             name: data.user.name || "",
             email: data.user.email || "",
             phone: data.user.phone || "",
+            institutionName: data.user.institutionName || "",
+            designation: data.user.designation || "",
             image: data.user.image || "",
             role: data.user.role || "TEACHER",
           });
@@ -175,6 +180,8 @@ export default function TeacherAccountPage() {
         body: JSON.stringify({
           name: profile.name.trim(),
           phone: profile.phone.trim(),
+          institutionName: profile.institutionName.trim(),
+          designation: profile.designation.trim(),
         }),
       });
       const data = await res.json();
@@ -350,6 +357,47 @@ export default function TeacherAccountPage() {
                       setProfile({ ...profile, phone: e.target.value })
                     }
                     placeholder="017xxxxxxxx"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#0d6efd]"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  শিক্ষা প্রতিষ্ঠানের নাম
+                </label>
+                <div className="relative">
+                  <FaBuildingColumns className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={profile.institutionName}
+                    onChange={(e) =>
+                      setProfile({
+                        ...profile,
+                        institutionName: e.target.value,
+                      })
+                    }
+                    placeholder="যেমন: নীলফামারী সরকারি উচ্চ বিদ্যালয়"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#0d6efd]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  পদবি / বিষয়
+                </label>
+                <div className="relative">
+                  <FaBriefcase className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={profile.designation}
+                    onChange={(e) =>
+                      setProfile({ ...profile, designation: e.target.value })
+                    }
+                    placeholder="যেমন: সহকারী শিক্ষক (গণিত)"
                     className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#0d6efd]"
                   />
                 </div>

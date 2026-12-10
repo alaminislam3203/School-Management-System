@@ -500,7 +500,7 @@ export default function StudentAccountPage() {
                   onChange={(e) =>
                     setProfile({ ...profile, fatherName: e.target.value })
                   }
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#0d6efd]"
                 />
               </div>
 
@@ -514,7 +514,7 @@ export default function StudentAccountPage() {
                   onChange={(e) =>
                     setProfile({ ...profile, motherName: e.target.value })
                   }
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#0d6efd]"
                 />
               </div>
 
@@ -528,10 +528,67 @@ export default function StudentAccountPage() {
                   onChange={(e) =>
                     setProfile({ ...profile, schoolName: e.target.value })
                   }
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#0d6efd]"
                 />
               </div>
             </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  ধর্ম
+                </label>
+                <select
+                  value={profile.religion}
+                  onChange={(e) =>
+                    setProfile({ ...profile, religion: e.target.value })
+                  }
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white focus:outline-none focus:border-[#0d6efd]"
+                >
+                  <option value="ইসলাম">ইসলাম</option>
+                  <option value="হিন্দু">হিন্দু</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  জন্ম তারিখ
+                </label>
+                <input
+                  type="date"
+                  value={profile.dateOfBirth}
+                  onChange={(e) =>
+                    setProfile({ ...profile, dateOfBirth: e.target.value })
+                  }
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#0d6efd]"
+                />
+              </div>
+            </div>
+
+            {(profile.classGrade === "9" || profile.classGrade === "10") && (
+              <div className="p-3.5 bg-gradient-to-r from-purple-50/90 to-indigo-50/60 rounded-xl border border-purple-200/90 space-y-1.5">
+                <label className="block text-xs font-black text-purple-950">
+                  ৪র্থ বিষয় / ঐচ্ছিক বিষয় (নবম-দশম শ্রেণি)
+                </label>
+                <select
+                  value={profile.fourthSubject}
+                  onChange={(e) =>
+                    setProfile({ ...profile, fourthSubject: e.target.value })
+                  }
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-purple-300 text-sm font-bold bg-white text-slate-800 focus:outline-none focus:border-purple-600"
+                >
+                  <option value="উচ্চতর গণিত">
+                    উচ্চতর গণিত (Higher Mathematics) — কোড: ১২৬
+                  </option>
+                  <option value="কৃষিশিক্ষা">
+                    কৃষিশিক্ষা (Agricultural Studies) — কোড: ১৩৪
+                  </option>
+                  <option value="গার্হস্থ্য বিজ্ঞান">
+                    গার্হস্থ্য বিজ্ঞান (Home Science) — কোড: ১৫১
+                  </option>
+                </select>
+              </div>
+            )}
 
             <button
               type="submit"

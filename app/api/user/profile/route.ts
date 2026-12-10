@@ -4,6 +4,8 @@ import { authOptions } from '@/lib/auth';
 import prisma from '@/lib/prisma';
 import bcrypt from 'bcryptjs';
 import { getStudentProfile, saveStudentProfile } from '@/lib/studentProfiles';
+import { getDbSetting, setDbSetting } from '@/lib/dbSettings';
+import { getTeacherInstitution, saveTeacherInstitution } from '@/lib/teacherStorage';
 import { sendBrandEmail } from '@/lib/templates/brandEmailLayout';
 import {
   passwordChangedTemplate,
@@ -53,6 +55,22 @@ export async function GET() {
     }
 
     const prof = getStudentProfile(user.classGrade || 7, user.rollNumber || 1, user.email);
+    let institutionName = '';
+    let designation = '';
+    if (user.role === 'TEACHER' || user.role === 'ADMIN') {
+      try {
+        const tp = await getDbSetting<{ institutionName?: string; designation?: string }>(
+          `teacher_profile_${user.id}`,
+          {}
+        );
+        institutionName = tp?.institutionName || '';
+        designation = tp?.designation || '';
+        if (!institutionName) {
+          const inst = await getTeacherInstitution(user.id);
+          if (inst?.institutionName) institutionName = inst.institutionName;
+        }
+      } catch {}
+    }
 
     return NextResponse.json({
       user: {
@@ -69,6 +87,8 @@ export async function GET() {
         dateOfBirth: prof.dateOfBirth,
         religion: prof.religion || 'ইসলাম',
         fourthSubject: prof.fourthSubject || null,
+        institutionName,
+        designation,
         image: (user as any).image || null,
         createdAt: user.createdAt,
       },
@@ -99,6 +119,8 @@ export async function PATCH(req: Request) {
       dateOfBirth,
       religion,
       fourthSubject,
+      institutionName,
+      designation,
     } = body;
 
     if (session.user.id === 'admin-master-id') {
@@ -136,6 +158,34 @@ export async function PATCH(req: Request) {
     const rollNum = rollNumber ? parseInt(rollNumber) : (session.user as any)?.rollNumber || 1;
     if (fatherName !== undefined || motherName !== undefined || schoolName !== undefined || dateOfBirth !== undefined || religion !== undefined || fourthSubject !== undefined) {
       saveStudentProfile(clsNum, rollNum, { fatherName, motherName, schoolName, dateOfBirth, religion, fourthSubject }, session.user.email || undefined);
+    }
+
+    if (institutionName !== undefined || designation !== undefined) {
+      try {
+        const key = `teacher_profile_${session.user.id}`;
+        const existingTp = await getDbSetting<{ institutionName?: string; designation?: string }>(key, {});
+        const nextInstName =
+          institutionName !== undefined ? String(institutionName).trim() : existingTp?.institutionName || '';
+        const nextDesig =
+          designation !== undefined ? String(designation).trim() : existingTp?.designation || '';
+        await setDbSetting(key, {
+          institutionName: nextInstName,
+          designation: nextDesig,
+        });
+        if (nextInstName) {
+          const existingInst = await getTeacherInstitution(session.user.id);
+          if (existingInst) {
+            await saveTeacherInstitution({
+              ...existingInst,
+              teacherName: name || existingInst.teacherName,
+              phone: phone !== undefined ? phone : existingInst.phone,
+              institutionName: nextInstName,
+            });
+          }
+        }
+      } catch (err) {
+        console.error('Error saving teacher profile extras:', err);
+      }
     }
 
     // Handle Password Change if requested

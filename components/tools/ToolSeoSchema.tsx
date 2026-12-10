@@ -1,5 +1,5 @@
 import React from "react";
-import { SITE_URL, SITE_NAME } from "@/lib/seoConfig";
+import { SITE_URL, SITE_NAME, getFeatureOgImageUrl } from "@/lib/seoConfig";
 
 interface ToolFaqItem {
   question: string;
@@ -20,6 +20,7 @@ export default function ToolSeoSchema({
   faqs = [],
 }: ToolSeoSchemaProps) {
   const fullUrl = `${SITE_URL}${path}`;
+  const ogImageUrl = getFeatureOgImageUrl(path, name, description);
   const graph: Record<string, unknown>[] = [
     {
       "@type": "WebApplication",
@@ -27,6 +28,8 @@ export default function ToolSeoSchema({
       name,
       description,
       url: fullUrl,
+      image: ogImageUrl,
+      screenshot: ogImageUrl,
       applicationCategory: "EducationalApplication",
       operatingSystem: "Web Browser",
       inLanguage: "bn-BD",

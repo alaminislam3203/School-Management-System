@@ -59,6 +59,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/teacher/omr/tutorial', changeFrequency: 'monthly', priority: 0.86 },
     { path: '/teacher/omr/tokens', changeFrequency: 'weekly', priority: 0.78 },
     { path: '/teacher/smartboard', changeFrequency: 'weekly', priority: 0.90 },
+    { path: '/teacher/question-bank', changeFrequency: 'weekly', priority: 0.92 },
+    { path: '/teacher/tutorials', changeFrequency: 'weekly', priority: 0.88 },
     { path: '/teacher/pdf-tools', changeFrequency: 'weekly', priority: 0.88 },
     { path: '/teacher/pdf-tools/protect', changeFrequency: 'weekly', priority: 0.86 },
     { path: '/teacher/pdf-tools/booklet', changeFrequency: 'weekly', priority: 0.86 },
@@ -101,10 +103,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/pdfs?class=class_11_12', changeFrequency: 'weekly', priority: 0.85 },
   ];
 
-  return routes.map((item) => ({
-    url: `${baseUrl}${item.path}`,
-    lastModified: new Date(),
-    changeFrequency: item.changeFrequency,
-    priority: item.priority,
-  }));
+  return routes.map((item) => {
+    const cleanPath = item.path === '' ? '/' : item.path.split('?')[0];
+    const images: string[] =
+      item.path === ''
+        ? [
+            `${baseUrl}/opengraph-image`,
+            `${baseUrl}/api/og?feature=teacher`,
+            `${baseUrl}/api/og?feature=omr`,
+            `${baseUrl}/api/og?feature=tools`,
+            `${baseUrl}/api/og?feature=quiz`,
+            `${baseUrl}/api/og?feature=pdfs`,
+          ]
+        : [`${baseUrl}/api/og?path=${encodeURIComponent(cleanPath)}`];
+
+    return {
+      url: `${baseUrl}${item.path}`,
+      lastModified: new Date(),
+      changeFrequency: item.changeFrequency,
+      priority: item.priority,
+      images,
+    };
+  });
 }

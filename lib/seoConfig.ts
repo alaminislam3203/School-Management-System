@@ -118,7 +118,21 @@ export interface RouteSeoInput {
   ogTitle?: string;
   ogDescription?: string;
   ogAlt?: string;
+  ogImage?: string;
   noIndex?: boolean;
+}
+
+export function getFeatureOgImageUrl(
+  path: string,
+  title?: string,
+  subtitle?: string
+): string {
+  const cleanPath = path === "/" ? "/" : path.startsWith("/") ? path : `/${path}`;
+  const params = new URLSearchParams();
+  params.set("path", cleanPath);
+  if (title) params.set("title", title.slice(0, 80));
+  if (subtitle) params.set("subtitle", subtitle.slice(0, 120));
+  return `${SITE_URL}/api/og?${params.toString()}`;
 }
 
 export function buildRouteMetadata({
@@ -129,10 +143,18 @@ export function buildRouteMetadata({
   ogTitle,
   ogDescription,
   ogAlt,
+  ogImage,
   noIndex = false,
 }: RouteSeoInput): Metadata {
   const cleanPath = path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
   const canonicalUrl = `${SITE_URL}${cleanPath}`;
+  const resolvedOgImage =
+    ogImage ||
+    getFeatureOgImageUrl(
+      cleanPath || "/",
+      ogTitle || title,
+      ogDescription || description
+    );
   const mergedKeywords = Array.from(
     new Set([
       ...keywords,
@@ -157,7 +179,7 @@ export function buildRouteMetadata({
       type: "website",
       images: [
         {
-          url: DEFAULT_OG_IMAGE,
+          url: resolvedOgImage,
           width: 1200,
           height: 630,
           alt: ogAlt || title,
@@ -168,7 +190,7 @@ export function buildRouteMetadata({
       card: "summary_large_image",
       title: ogTitle || `${title} — ${SITE_NAME}`,
       description: ogDescription || description,
-      images: [DEFAULT_OG_IMAGE],
+      images: [resolvedOgImage],
     },
     robots: noIndex
       ? {
@@ -224,6 +246,10 @@ export function buildRouteBreadcrumbJsonLd({
         name: title,
         description,
         inLanguage: "bn-BD",
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: getFeatureOgImageUrl(cleanPath || "/", title, description),
+        },
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@id": `${SITE_URL}/#organization` },
       },

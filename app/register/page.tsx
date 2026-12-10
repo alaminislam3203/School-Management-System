@@ -568,12 +568,20 @@ export default function RegisterPage() {
               callbackUrl="/"
             />
 
-            {/* Login Link */}
-            <div className="flex items-center justify-center gap-2 mt-4 text-sm text-gray-600">
-              <p>ইতোমধ্যে অ্যাকাউন্ট রয়েছে?</p>
-              <Link href="/login" className="text-[#C8102E] font-semibold hover:underline">
-                লগইন করুন
+            {/* Teacher Register & Login Link */}
+            <div className="flex flex-wrap items-center justify-between gap-3 mt-4 pt-3 border-t border-slate-100 text-sm text-gray-600">
+              <Link
+                href="/teacher/register"
+                className="inline-flex items-center gap-1.5 text-xs text-emerald-700 font-bold hover:bg-emerald-100 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200 transition"
+              >
+                <span>শিক্ষক রেজিস্ট্রেশন</span>
               </Link>
+              <div className="flex items-center gap-1.5">
+                <p>ইতোমধ্যে অ্যাকাউন্ট রয়েছে?</p>
+                <Link href="/login" className="text-[#C8102E] font-semibold hover:underline">
+                  লগইন করুন
+                </Link>
+              </div>
             </div>
 
           </div>

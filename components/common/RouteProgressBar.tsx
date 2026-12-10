@@ -5,16 +5,41 @@ import { usePathname } from "next/navigation";
 
 function RouteProgressBarContent() {
   const pathname = usePathname();
-  const [progress, setProgress] = useState(0);
-  const [visible, setVisible] = useState(false);
+  const [navProgress, setNavProgress] = useState(0);
+  const [isNavigating, setIsNavigating] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Track page scroll progress
+  useEffect(() => {
+    const updateScrollProgress = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight <= 0 || scrollTop <= 0) {
+        setScrollProgress(0);
+        return;
+      }
+      const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+      setScrollProgress(pct);
+    };
+
+    updateScrollProgress();
+    window.addEventListener("scroll", updateScrollProgress, { passive: true });
+    window.addEventListener("resize", updateScrollProgress, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateScrollProgress);
+      window.removeEventListener("resize", updateScrollProgress);
+    };
+  }, [pathname]);
 
   // Complete progress and smoothly fade out when navigation finishes
   useEffect(() => {
-    setProgress(100);
+    if (timerRef.current) clearInterval(timerRef.current);
+    setNavProgress(100);
     const hideTimeout = setTimeout(() => {
-      setVisible(false);
-      setProgress(0);
+      setIsNavigating(false);
+      setNavProgress(0);
     }, 250);
     return () => clearTimeout(hideTimeout);
   }, [pathname]);
@@ -47,13 +72,13 @@ function RouteProgressBarContent() {
       }
 
       // Start progress animation
-      setVisible(true);
-      setProgress(25);
+      setIsNavigating(true);
+      setNavProgress(25);
 
       if (timerRef.current) clearInterval(timerRef.current);
 
       timerRef.current = setInterval(() => {
-        setProgress((prev) => {
+        setNavProgress((prev) => {
           if (prev >= 85) {
             if (timerRef.current) clearInterval(timerRef.current);
             return prev;
@@ -70,17 +95,24 @@ function RouteProgressBarContent() {
     };
   }, []);
 
-  if (!visible && progress === 0) return null;
+  const activeProgress = isNavigating ? navProgress : scrollProgress;
+  const isVisible = isNavigating || scrollProgress > 0;
+
+  if (!isVisible && activeProgress === 0) return null;
 
   return (
     <div
       aria-hidden="true"
       className="fixed top-0 left-0 right-0 z-[99999] pointer-events-none transition-opacity duration-200"
-      style={{ opacity: visible ? 1 : 0 }}
+      style={{ opacity: isVisible ? 1 : 0 }}
     >
       <div
-        className="h-[3px] bg-gradient-to-r from-[#0A1E3C] via-[#C8102E] to-[#EF4444] shadow-[0_0_12px_#C8102E] transition-all duration-200 ease-out"
-        style={{ width: `${progress}%` }}
+        className={`h-[3px] bg-yellow-400 shadow-[0_0_8px_rgba(250,204,21,0.65)] ${
+          isNavigating
+            ? "transition-all duration-200 ease-out"
+            : "transition-[width] duration-75 ease-out"
+        }`}
+        style={{ width: `${activeProgress}%` }}
       />
     </div>
   );

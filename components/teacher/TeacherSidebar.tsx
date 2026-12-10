@@ -1151,6 +1151,66 @@ export default function TeacherSidebar({
                 href: "/tools/photo-bg",
                 icon: FaFillDrip,
               },
+              {
+                name: "এআই ম্যাথ সলভার",
+                href: "/tools/ai-math-solver",
+                icon: FaWandMagicSparkles,
+              },
+              {
+                name: "ইকুয়েশন সলভার",
+                href: "/tools/equation-solver",
+                icon: FaCalculator,
+              },
+              {
+                name: "সায়েন্স ক্যালকুলেটর",
+                href: "/tools/science-calculator",
+                icon: FaFlask,
+              },
+              {
+                name: "গ্রামার চেকার",
+                href: "/tools/grammar-checker",
+                icon: FaFont,
+              },
+              {
+                name: "ভোকাবুলারি বিল্ডার",
+                href: "/tools/vocabulary-builder",
+                icon: FaBookOpen,
+              },
+              {
+                name: "MCQ জেনারেটর",
+                href: "/tools/mcq-generator",
+                icon: FaListOl,
+              },
+              {
+                name: "স্টাডি প্ল্যানার",
+                href: "/tools/study-planner",
+                icon: FaCalendarDays,
+              },
+              {
+                name: "পিডিএফ ট্রান্সলেটর",
+                href: "/tools/pdf-translator",
+                icon: FaArrowsLeftRight,
+              },
+              {
+                name: "টেক্সট টু স্পিচ",
+                href: "/tools/text-to-speech",
+                icon: FaWandMagicSparkles,
+              },
+              {
+                name: "ক্যারিয়ার গাইড",
+                href: "/tools/career-guide",
+                icon: FaCertificate,
+              },
+              {
+                name: "এআই স্টাডি অ্যাসিস্ট্যান্ট",
+                href: "/tools/ai-study-assistant",
+                icon: FaWandMagicSparkles,
+              },
+              {
+                name: "অ্যাসাইনমেন্ট হেল্পার",
+                href: "/tools/assignment-helper",
+                icon: FaFileLines,
+              },
             ].filter((t) => {
               if (!normalizedQuery) return true;
               if (t.name.normalize("NFC").toLowerCase().includes(normalizedQuery))

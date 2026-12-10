@@ -20,6 +20,8 @@ import {
   FaLightbulb,
   FaStar,
   FaCircleQuestion,
+  FaArrowUp,
+  FaArrowUpRightFromSquare,
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
 import {
@@ -41,6 +43,7 @@ export default function TeacherTutorialsPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [activeSectionId, setActiveSectionId] = useState<string>("sec-intro");
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -80,6 +83,57 @@ export default function TeacherTutorialsPage() {
     activeIndex < TUTORIAL_ARTICLES.length - 1
       ? TUTORIAL_ARTICLES[activeIndex + 1]
       : null;
+
+  const tocItems = useMemo(() => {
+    const list: { id: string; label: string; kind: "intro" | "benefits" | "warning" | "step" | "best" | "faq" }[] = [
+      { id: "sec-intro", label: activeArticle.title, kind: "intro" },
+    ];
+    if (activeArticle.benefits?.length) {
+      list.push({ id: "sec-benefits", label: "এই ফিচারের সুবিধা", kind: "benefits" });
+    }
+    if (activeArticle.warning) {
+      list.push({ id: "sec-warning", label: activeArticle.warning.title, kind: "warning" });
+    }
+    activeArticle.steps.forEach((s, idx) => {
+      list.push({ id: `sec-step-${idx}`, label: s.title, kind: "step" });
+    });
+    if (activeArticle.bestPractices?.length || activeArticle.tips?.length) {
+      list.push({ id: "sec-best", label: "সেরা চর্চা ও টিপস", kind: "best" });
+    }
+    if (activeArticle.faqs?.length) {
+      list.push({ id: "sec-faq", label: "সাধারণ জিজ্ঞাসা (FAQ)", kind: "faq" });
+    }
+    return list;
+  }, [activeArticle]);
+
+  useEffect(() => {
+    setActiveSectionId("sec-intro");
+    const ids = tocItems.map((t) => t.id);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSectionId(entry.target.id);
+            break;
+          }
+        }
+      },
+      { rootMargin: "-15% 0px -65% 0px", threshold: 0.05 }
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, [tocItems]);
+
+  const scrollToSection = (id: string) => {
+    setActiveSectionId(id);
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   const handleSelectArticle = (id: string) => {
     setSelectedId(id);
@@ -236,15 +290,15 @@ export default function TeacherTutorialsPage() {
         </div>
       </div>
 
-      {/* Main 2-Column Documentation Body */}
+      {/* Main 3-Column Documentation Body */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Left Navigation Tree (Desktop) */}
-        <aside className="hidden lg:block lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs sticky top-4 max-h-[82vh] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+        <aside className="hidden lg:block lg:col-span-3 xl:col-span-3 bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs sticky top-4 max-h-[82vh] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
           {renderSidebarTree()}
         </aside>
 
-        {/* Right Article Body (Light Mode) */}
-        <article className="lg:col-span-9 bg-white rounded-3xl border border-slate-200 shadow-xs p-5 sm:p-8 space-y-7">
+        {/* Center Article Body (Light Mode) */}
+        <article className="lg:col-span-9 xl:col-span-6 bg-white rounded-3xl border border-slate-200 shadow-xs p-5 sm:p-8 space-y-7">
           {/* Breadcrumb + Copy Page */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div className="flex items-center gap-1.5 text-xs font-bold text-slate-500">
@@ -273,7 +327,7 @@ export default function TeacherTutorialsPage() {
           </div>
 
           {/* Heading & Summary */}
-          <div className="space-y-3">
+          <div id="sec-intro" className="space-y-3 scroll-mt-6">
             <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight leading-snug">
               {activeArticle.heading}
             </h2>
@@ -334,7 +388,7 @@ export default function TeacherTutorialsPage() {
 
           {/* Feature Benefits (ফিচারের সুবিধা) */}
           {activeArticle.benefits && activeArticle.benefits.length > 0 && (
-            <div className="space-y-3 border-t border-slate-100 pt-5">
+            <div id="sec-benefits" className="space-y-3 border-t border-slate-100 pt-5 scroll-mt-6">
               <h3 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
                 <FaBullseye className="w-4 h-4 text-emerald-600" />
                 <span>এই ফিচারের সুবিধা</span>
@@ -352,7 +406,7 @@ export default function TeacherTutorialsPage() {
 
           {/* Warning Box */}
           {activeArticle.warning && (
-            <div className="p-4 sm:p-5 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2">
+            <div id="sec-warning" className="p-4 sm:p-5 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2 scroll-mt-6">
               <div className="flex items-center gap-2 text-sm font-black text-amber-900">
                 <FaTriangleExclamation className="w-4 h-4 text-amber-600" />
                 <span>{activeArticle.warning.title}</span>
@@ -368,7 +422,7 @@ export default function TeacherTutorialsPage() {
           {/* Numbered Steps with Visual UI Mockups / Screenshots */}
           <div className="space-y-6 border-t border-slate-100 pt-5">
             {activeArticle.steps.map((step, sIdx) => (
-              <div key={sIdx} className="space-y-3">
+              <div key={sIdx} id={`sec-step-${sIdx}`} className="space-y-3 scroll-mt-6">
                 <h3 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
                   <FaPenToSquare className="w-4 h-4 text-[#0d6efd]" />
                   <span>{step.title}</span>
@@ -394,7 +448,7 @@ export default function TeacherTutorialsPage() {
           </div>
 
           {/* Best Practices (সেরা চর্চা) & Tips (টিপস) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-slate-100 pt-5">
+          <div id="sec-best" className="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-slate-100 pt-5 scroll-mt-6">
             {activeArticle.bestPractices &&
               activeArticle.bestPractices.length > 0 && (
                 <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
@@ -427,7 +481,7 @@ export default function TeacherTutorialsPage() {
 
           {/* FAQ Section (সাধারণ জিজ্ঞাসা) */}
           {activeArticle.faqs && activeArticle.faqs.length > 0 && (
-            <div className="space-y-3 border-t border-slate-100 pt-5">
+            <div id="sec-faq" className="space-y-3 border-t border-slate-100 pt-5 scroll-mt-6">
               <h3 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
                 <FaCircleQuestion className="w-4 h-4 text-[#0d6efd]" />
                 <span>সাধারণ জিজ্ঞাসা (FAQ)</span>
@@ -484,6 +538,71 @@ export default function TeacherTutorialsPage() {
             </div>
           </div>
         </article>
+
+        {/* Right Sticky "On This Page" TOC */}
+        <aside className="hidden xl:block xl:col-span-3 bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs sticky top-4 max-h-[82vh] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] space-y-4">
+          <div className="text-xs font-black text-slate-900 tracking-wide">
+            On This Page
+          </div>
+
+          <nav className="space-y-1">
+            {tocItems.map((item) => {
+              const isCur = activeSectionId === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => scrollToSection(item.id)}
+                  className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs flex items-start gap-2 transition cursor-pointer ${
+                    isCur
+                      ? "bg-blue-50 text-[#0d6efd] font-black"
+                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-semibold"
+                  }`}
+                >
+                  <span className="mt-0.5 shrink-0">
+                    {item.kind === "intro" && (
+                      <FaPenToSquare className="w-3 h-3 text-slate-500" />
+                    )}
+                    {item.kind === "benefits" && (
+                      <FaBullseye className="w-3 h-3 text-emerald-600" />
+                    )}
+                    {item.kind === "warning" && (
+                      <FaTriangleExclamation className="w-3 h-3 text-amber-500" />
+                    )}
+                    {item.kind === "step" && (
+                      <FaPenToSquare className="w-3 h-3 text-blue-600" />
+                    )}
+                    {item.kind === "best" && (
+                      <FaStar className="w-3 h-3 text-amber-500" />
+                    )}
+                    {item.kind === "faq" && (
+                      <FaCircleQuestion className="w-3 h-3 text-indigo-600" />
+                    )}
+                  </span>
+                  <span className="leading-snug">{item.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+
+          <div className="pt-3 border-t border-slate-100 space-y-2">
+            <Link
+              href="/contact-us?tab=feedback"
+              className="flex items-center gap-1.5 text-[11px] font-bold text-slate-500 hover:text-[#0d6efd] transition"
+            >
+              <span>Question? Give us feedback</span>
+              <FaArrowUpRightFromSquare className="w-2.5 h-2.5" />
+            </Link>
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="flex items-center gap-1.5 text-[11px] font-bold text-slate-500 hover:text-slate-900 transition cursor-pointer"
+            >
+              <span>Scroll to top</span>
+              <FaArrowUp className="w-3 h-3 rounded-full border border-slate-300 p-0.5" />
+            </button>
+          </div>
+        </aside>
       </div>
     </div>
   );

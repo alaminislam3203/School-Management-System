@@ -124,6 +124,7 @@ export async function generateViewport(): Promise<Viewport> {
     themeColor: accent,
     width: "device-width",
     initialScale: 1,
+    viewportFit: "cover",
   };
 }
 

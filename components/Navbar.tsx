@@ -1521,7 +1521,7 @@ export default function Navbar() {
             {/* Desktop Navigation Links + Global Search Box */}
             <nav className="hidden lg:flex items-center gap-1">
               {navLinks
-                .filter((link) => !link.mobileOnly)
+                .filter((link) => !link.mobileOnly && link.href !== "/notices")
                 .map((link) => {
                   const Icon = link.icon;
                   const isChildActive = link.children?.some(

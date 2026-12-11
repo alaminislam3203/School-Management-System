@@ -391,7 +391,10 @@ const navLinks: NavLinkItem[] = [
       { href: "/tools/pdf-translator", label: "পিডিএফ ট্রান্সলেটর" },
       { href: "/tools/text-to-speech", label: "টেক্সট টু স্পিচ" },
       { href: "/tools/career-guide", label: "ক্যারিয়ার গাইড" },
-      { href: "/tools/ai-study-assistant", label: "এআই স্টাডি অ্যাসিস্ট্যান্ট" },
+      {
+        href: "/tools/ai-study-assistant",
+        label: "এআই স্টাডি অ্যাসিস্ট্যান্ট",
+      },
       { href: "/tools/assignment-helper", label: "অ্যাসাইনমেন্ট হেল্পার" },
     ],
   },
@@ -1769,18 +1772,15 @@ export default function Navbar() {
                   );
                 })}
 
-                <a
-                  href={SHOP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3 py-2 rounded-sm text-sm font-bold text-[#0F2C59] hover:text-[#C8102E] hover:bg-red-50/50 transition-all flex items-center gap-1.5 whitespace-nowrap"
-                >
-                  <FaCartShopping className="w-4 h-4 text-[#C8102E]" />
-                  <span>শপ</span>
-                  <span className="text-[10px] bg-[#C8102E] text-white px-1.5 py-0.5 rounded-full font-bold">
-                    নতুন
-                  </span>
-                </a>
+              <a
+                href={SHOP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-2 rounded-sm text-sm font-bold text-[#0F2C59] hover:text-[#C8102E] hover:bg-red-50/50 transition-all flex items-center gap-1.5 whitespace-nowrap"
+              >
+                <FaCartShopping className="w-4 h-4 text-[#C8102E]" />
+                <span>শপ</span>
+              </a>
 
               {/* Global Website Search Box (Modern Sleek Pill with Integrated Voice & Search Actions) */}
               <div className="relative ml-2" ref={searchRef}>

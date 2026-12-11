@@ -38,6 +38,14 @@ const HomeCoursesSection = dynamic(
   },
 );
 
+const HomeShopShowcase = dynamic(
+  () => import("@/components/home/HomeShopShowcase"),
+  {
+    ssr: false,
+    loading: () => <div className="min-h-[220px]" />,
+  },
+);
+
 const HomeGallerySection = dynamic(
   () => import("@/components/home/HomeGallerySection"),
   {
@@ -79,6 +87,9 @@ export default function HomePage() {
 
       {/* 5.5. Popular Skills & Academic Courses Showcase */}
       <HomeCoursesSection />
+
+      {/* 5.6. Shikkha Nova Shop (Books, Stationery & Study Gear) */}
+      <HomeShopShowcase />
 
       {/* 5.8. Dedicated Teacher & Institution Smart Portal Showcase */}
       <TeacherPortalShowcase />

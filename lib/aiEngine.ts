@@ -286,6 +286,10 @@ ${videoLines}
 
 TEACHER PORTAL & TOOLS:
 - Teacher Portal: 3-month (90 days) free trial after approval, NCTB Question Studio (Class 4–12), Smartboard presentation, Printable OMR Generator (20–100 questions) & Camera/Image OMR Evaluator, PDF Protect/Watermark & PDF to Booklet tools.
+
+SHIKKHA NOVA SHOP (ONLINE STORE):
+- Official Shop URL: https://shop.shikkhanova.com
+- Available items: Academic books, handwritten notes, stationery, scientific calculators, geometry kits, and study gadgets with nationwide home delivery. If a user asks to buy books, stationery, or educational accessories, share the link https://shop.shikkhanova.com.
 `;
 
   cachedKnowledge = {

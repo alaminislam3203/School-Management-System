@@ -78,7 +78,21 @@ import {
 import { TbCashBanknote } from "react-icons/tb";
 import { HiSparkles } from "react-icons/hi2";
 
+const SHOP_URL =
+  process.env.NEXT_PUBLIC_SHOP_URL || "https://shop.shikkhanova.com";
+
 const INSTANT_SITE_INDEX = [
+  {
+    id: "page-shop",
+    title: "শিক্ষানোভা শপ — বই ও শিক্ষা সামগ্রী (Shikkha Nova Shop)",
+    subtitle:
+      "একাডেমিক বই, খাতা, স্টেশনারি, ক্যালকুলেটর ও শিক্ষা উপকরণ অর্ডার করুন",
+    categoryLabel: "শপ",
+    href: SHOP_URL,
+    badge: "নতুন",
+    keywords:
+      "shop store book books খাতা বই কলম শিক্ষা সামগ্রী কিনুন অর্ডার শপ স্টোর",
+  },
   {
     id: "page-courses",
     title: "শিক্ষা নোভা কোর্স ও অনলাইন ব্যাচ (Courses)",
@@ -1755,6 +1769,19 @@ export default function Navbar() {
                   );
                 })}
 
+                <a
+                  href={SHOP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-2 rounded-sm text-sm font-bold text-[#0F2C59] hover:text-[#C8102E] hover:bg-red-50/50 transition-all flex items-center gap-1.5 whitespace-nowrap"
+                >
+                  <FaCartShopping className="w-4 h-4 text-[#C8102E]" />
+                  <span>শপ</span>
+                  <span className="text-[10px] bg-[#C8102E] text-white px-1.5 py-0.5 rounded-full font-bold">
+                    নতুন
+                  </span>
+                </a>
+
               {/* Global Website Search Box (Modern Sleek Pill with Integrated Voice & Search Actions) */}
               <div className="relative ml-2" ref={searchRef}>
                 <form
@@ -2274,6 +2301,22 @@ export default function Navbar() {
                     </Link>
                   );
                 })}
+
+                <a
+                  href={SHOP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-bold text-[#0F2C59] bg-red-50/60 hover:bg-red-50 transition-all"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <FaCartShopping className="w-4 h-4 text-[#C8102E]" />
+                    <span>শিক্ষানোভা শপ</span>
+                  </div>
+                  <span className="text-[10px] bg-[#C8102E] text-white px-2 py-0.5 rounded-full font-bold">
+                    নতুন
+                  </span>
+                </a>
 
                 {mounted && session?.user && (
                   <div

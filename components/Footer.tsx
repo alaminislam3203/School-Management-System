@@ -331,6 +331,18 @@ export default function Footer() {
                     <span>শিক্ষার্থী ড্যাশবোর্ড</span>
                   </Link>
                 </li>
+                <li>
+                  <a
+                    href={process.env.NEXT_PUBLIC_SHOP_URL || "https://shop.shikkhanova.com"}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
+                  >
+                    <span className="font-bold text-[#C8102E]">
+                      শিক্ষানোভা শপ (বই ও শিক্ষা সামগ্রী)
+                    </span>
+                  </a>
+                </li>
                 <li className="pt-2 border-t border-slate-200/70">
                   <p className="text-[11px] font-black uppercase tracking-wider text-yellow-500 mb-2">
                     টিচার ও প্রতিষ্ঠান পোর্টাল

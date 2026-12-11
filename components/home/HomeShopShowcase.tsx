@@ -239,17 +239,15 @@ export default function HomeShopShowcase() {
 
                   <div className="mt-auto pt-2 flex items-end justify-between gap-2">
                     <div
-                      className={`flex items-baseline gap-1.5 overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                        isBuyHovered
-                          ? "max-w-0 opacity-0 -translate-x-2 pointer-events-none"
-                          : "max-w-[180px] opacity-100 translate-x-0"
+                      className={`flex items-center gap-1 text-[#0F2C59] overflow-hidden transition-all duration-200 ${
+                        isBuyHovered ? "w-0 opacity-0" : "w-auto opacity-100"
                       }`}
                     >
-                      <span className="text-base sm:text-lg font-extrabold text-[#0F2C59] whitespace-nowrap">
+                      <span className="text-lg sm:text-xl font-extrabold leading-none whitespace-nowrap">
                         ৳{hasDiscount ? discount : price}
                       </span>
                       {hasDiscount && (
-                        <span className="text-xs text-slate-400 line-through whitespace-nowrap">
+                        <span className="ml-1 text-[11px] sm:text-[12px] text-slate-400 line-through whitespace-nowrap">
                           ৳{price}
                         </span>
                       )}
@@ -270,9 +268,9 @@ export default function HomeShopShowcase() {
                           "noopener,noreferrer",
                         );
                       }}
-                      className={`relative overflow-hidden inline-flex items-center justify-center rounded-lg border py-1.5 text-[11px] sm:text-xs font-bold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap cursor-pointer ${
+                      className={`inline-flex items-center justify-center rounded-xs border py-1.5 text-[10px] sm:text-xs font-medium transition-all duration-200 uppercase whitespace-nowrap cursor-pointer ${
                         isBuyHovered
-                          ? "flex-1 bg-[#C8102E] border-[#C8102E] text-white px-3 shadow-md"
+                          ? "w-full bg-[#C8102E] border-[#C8102E] text-white px-3 shadow-sm"
                           : "px-3 border-[#0F2C59] text-[#0F2C59] hover:bg-[#0F2C59] hover:text-white"
                       }`}
                     >

@@ -37,6 +37,7 @@ export default function HomeShopShowcase() {
   const [shopUrl, setShopUrl] = useState(DEFAULT_SHOP_URL);
   const [loading, setLoading] = useState(true);
   const [hoveredId, setHoveredId] = useState<string | number | null>(null);
+  const [isPaused, setIsPaused] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -83,11 +84,31 @@ export default function HomeShopShowcase() {
     const el = scrollRef.current;
     if (!el) return;
     const step = Math.max(el.clientWidth * 0.75, 280);
+    if (direction === "right" && el.scrollLeft + el.clientWidth >= el.scrollWidth - 8) {
+      el.scrollTo({ left: 0, behavior: "smooth" });
+      return;
+    }
     el.scrollBy({
       left: direction === "left" ? -step : step,
       behavior: "smooth",
     });
   };
+
+  useEffect(() => {
+    if (loading || isPaused || products.length <= 1) return;
+    const timer = setInterval(() => {
+      const el = scrollRef.current;
+      if (!el) return;
+      if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 8) {
+        el.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        const firstCard = el.firstElementChild as HTMLElement | null;
+        const step = firstCard ? firstCard.offsetWidth + 16 : 260;
+        el.scrollBy({ left: step, behavior: "smooth" });
+      }
+    }, 3200);
+    return () => clearInterval(timer);
+  }, [loading, isPaused, products.length]);
 
   if (!loading && products.length === 0) {
     return null;
@@ -155,6 +176,10 @@ export default function HomeShopShowcase() {
       ) : (
         <div
           ref={scrollRef}
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onTouchStart={() => setIsPaused(true)}
+          onTouchEnd={() => setIsPaused(false)}
           className="flex gap-3.5 sm:gap-4 overflow-x-auto pb-2 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
         >
           {products.map((product) => {

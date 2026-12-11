@@ -36,6 +36,7 @@ export default function HomeShopShowcase() {
   const [products, setProducts] = useState<ShopProduct[]>([]);
   const [shopUrl, setShopUrl] = useState(DEFAULT_SHOP_URL);
   const [loading, setLoading] = useState(true);
+  const [hoveredId, setHoveredId] = useState<string | number | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -167,10 +168,12 @@ export default function HomeShopShowcase() {
             const title = product.name_bn || product.name;
             const summary = getSummary(product);
             const slug = product.sku || product.id;
+            const cardKey = product.id || slug;
+            const isBuyHovered = hoveredId === cardKey;
 
             return (
               <a
-                key={product.id || slug}
+                key={cardKey}
                 href={`${shopUrl}/products/${slug}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -209,21 +212,49 @@ export default function HomeShopShowcase() {
                     {summary}
                   </p>
 
-                  <div className="mt-auto pt-2 flex items-center justify-between gap-2">
-                    <div className="flex items-baseline gap-1.5">
-                      <span className="text-base font-black text-[#0F2C59]">
+                  <div className="mt-auto pt-2 flex items-end justify-between gap-2">
+                    <div
+                      className={`flex items-baseline gap-1.5 overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isBuyHovered
+                          ? "max-w-0 opacity-0 -translate-x-2 pointer-events-none"
+                          : "max-w-[180px] opacity-100 translate-x-0"
+                      }`}
+                    >
+                      <span className="text-base sm:text-lg font-extrabold text-[#0F2C59] whitespace-nowrap">
                         ৳{hasDiscount ? discount : price}
                       </span>
                       {hasDiscount && (
-                        <span className="text-xs text-slate-400 line-through">
+                        <span className="text-xs text-slate-400 line-through whitespace-nowrap">
                           ৳{price}
                         </span>
                       )}
                     </div>
 
-                    <span className="text-[11px] font-bold text-[#C8102E] group-hover/product:underline">
-                      অর্ডার করুন →
-                    </span>
+                    <button
+                      type="button"
+                      onMouseEnter={() => setHoveredId(cardKey)}
+                      onMouseLeave={() => setHoveredId(null)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        window.open(
+                          `${shopUrl}/checkout?productId=${encodeURIComponent(
+                            String(product.id),
+                          )}&quantity=1`,
+                          "_blank",
+                          "noopener,noreferrer",
+                        );
+                      }}
+                      className={`relative overflow-hidden inline-flex items-center justify-center rounded-lg border py-1.5 text-[11px] sm:text-xs font-bold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap cursor-pointer ${
+                        isBuyHovered
+                          ? "flex-1 bg-[#C8102E] border-[#C8102E] text-white px-3 shadow-md"
+                          : "px-3 border-[#0F2C59] text-[#0F2C59] hover:bg-[#0F2C59] hover:text-white"
+                      }`}
+                    >
+                      <span>
+                        {isBuyHovered ? "এখনই অর্ডার করুন" : "অর্ডার করুন"}
+                      </span>
+                    </button>
                   </div>
                 </div>
               </a>

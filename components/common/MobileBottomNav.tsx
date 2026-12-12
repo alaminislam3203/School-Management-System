@@ -37,8 +37,12 @@ import {
   FaBuildingColumns,
   FaTv,
   FaCalendarDays,
+  FaCartShopping,
 } from "react-icons/fa6";
 import { HiSparkles } from "react-icons/hi2";
+
+const SHOP_URL =
+  process.env.NEXT_PUBLIC_SHOP_URL || "https://shop.shikkhanova.com";
 
 interface LiveProfileState {
   name?: string;
@@ -190,17 +194,17 @@ export default function MobileBottomNav() {
           {/* Subtle curved white halo behind center elevated button */}
           <div className="absolute left-1/2 -translate-x-1/2 -top-5 w-16 h-16 rounded-full bg-white shadow-[0_-4px_15px_rgba(0,0,0,0.06)] -z-10" />
 
-          {/* Center Elevated Floating Results Button */}
+          {/* Center Elevated Floating Shop Button */}
           <div className="absolute left-1/2 -translate-x-1/2 -top-6 z-20">
-            <Link
-              href="/results"
-              aria-label="কোচিং পরীক্ষার রেজাল্ট ও মার্কশিট"
-              className={`w-14 h-14 rounded-full bg-gradient-to-tr from-[#9B0D23] via-[#C8102E] to-[#E5254A] text-white flex items-center justify-center border-4 border-white shadow-[0_8px_20px_rgba(200,16,46,0.38)] active:scale-95 hover:scale-105 transition-all duration-200 ${
-                isResultActive ? "ring-2 ring-[#C8102E] ring-offset-2" : ""
-              }`}
+            <a
+              href={SHOP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="শিক্ষানোভা শপ — বই ও শিক্ষা সামগ্রী"
+              className="w-14 h-14 rounded-full bg-gradient-to-tr from-[#9B0D23] via-[#C8102E] to-[#E5254A] text-white flex items-center justify-center border-4 border-white shadow-[0_8px_20px_rgba(200,16,46,0.38)] active:scale-95 hover:scale-105 transition-all duration-200"
             >
-              <FaAward className="w-6 h-6 drop-shadow-xs" />
-            </Link>
+              <FaCartShopping className="w-6 h-6 drop-shadow-xs" />
+            </a>
           </div>
 
           {/* Nav Container with rounded-t-3xl and 5 Slots in Bangla */}
@@ -270,26 +274,18 @@ export default function MobileBottomNav() {
                 </span>
               </Link>
 
-              {/* 3. রেজাল্ট (Results) Slot - Elevated in Center */}
-              <Link
-                href="/results"
-                className={`flex flex-col items-center justify-end group transition-all duration-150 ${
-                  isResultActive
-                    ? "text-[#C8102E]"
-                    : "text-slate-600 hover:text-[#C8102E]"
-                }`}
+              {/* 3. শপ (Shop) Slot - Elevated in Center */}
+              <a
+                href={SHOP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col items-center justify-end group transition-all duration-150 text-slate-600 hover:text-[#C8102E]"
               >
                 <div className="h-7 w-full pointer-events-none" />
-                <span
-                  className={`text-[11px] tracking-tight mt-0.5 leading-tight ${
-                    isResultActive
-                      ? "font-black text-[#C8102E]"
-                      : "font-bold text-slate-600"
-                  }`}
-                >
-                  রেজাল্ট
+                <span className="text-[11px] tracking-tight mt-0.5 leading-tight font-bold text-slate-600 group-hover:text-[#C8102E]">
+                  শপ
                 </span>
-              </Link>
+              </a>
 
               {/* 4. মডেল টেস্ট (Model Test / Quiz) Slot */}
               <Link
@@ -681,6 +677,19 @@ export default function MobileBottomNav() {
                   </div>
 
                   <div className="pt-1 border-t border-slate-100 space-y-0.5">
+                    <Link
+                      href="/results"
+                      onClick={() => setIsMenuOpen(false)}
+                      className="flex items-center justify-between p-2 rounded-xl hover:bg-slate-50 transition group"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <FaAward className="w-3.5 h-3.5 text-amber-600" />
+                        <span className="text-xs font-bold text-slate-700">
+                          রেজাল্ট ও মার্কশিট
+                        </span>
+                      </div>
+                      <FaChevronRight className="w-3 h-3 text-slate-400" />
+                    </Link>
                     <Link
                       href="/teacher/institution"
                       onClick={() => setIsMenuOpen(false)}

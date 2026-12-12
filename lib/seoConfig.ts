@@ -55,6 +55,28 @@ export const STUDENT_COACHING_KEYWORDS: string[] = [
   "বিসিএস প্রস্তুতি কুইজ",
 ];
 
+export const SHOP_KEYWORDS: string[] = [
+  "Shikkha Nova Shop",
+  "shop.shikkhanova.com",
+  "শিক্ষানোভা শপ",
+  "শিক্ষানোভা বুক স্টোর",
+  "অনলাইন বইয়ের দোকান বাংলাদেশ",
+  "অনলাইনে বই কিনুন",
+  "এসএসসি গাইড বই ও টেস্ট পেপার",
+  "এইচএসসি গাইড বই ও টেস্ট পেপার",
+  "বিশ্ববিদ্যালয় ভর্তি পরীক্ষার বই",
+  "মেডিকেল ও ইঞ্জিনিয়ারিং ভর্তি বই",
+  "বিসিএস ও চাকরির প্রস্তুতি বই",
+  "ই-বুক ও পিডিএফ নোট",
+  "স্টেশনারি ও শিক্ষা উপকরণ",
+  "সায়েন্টিফিক ক্যালকুলেটর বাংলাদেশ",
+  "স্টুডেন্ট ব্যাকপ্যাক ও স্টাডি ল্যাম্প",
+  "buy academic books online bangladesh",
+  "online book shop bd",
+  "student gadgets and stationery bd",
+  "cash on delivery books bangladesh",
+];
+
 export const TEACHER_GLOBAL_KEYWORDS: string[] = [
   "প্রশ্ন তৈরির সফটওয়্যার",
   "১ ক্লিকে প্রশ্ন তৈরি",

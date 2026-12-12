@@ -12,6 +12,7 @@ import { DEFAULT_APPEARANCE, generateAppearanceCss } from "@/lib/appearance";
 import { getSiteAppearance, scanLocalFontFaces } from "@/lib/appearanceServer";
 import {
   BRAND_KEYWORDS,
+  SHOP_KEYWORDS,
   STUDENT_COACHING_KEYWORDS,
   TEACHER_GLOBAL_KEYWORDS,
 } from "@/lib/seoConfig";
@@ -150,6 +151,7 @@ export const metadata: Metadata = {
       ...BRAND_KEYWORDS,
       ...TEACHER_GLOBAL_KEYWORDS,
       ...STUDENT_COACHING_KEYWORDS,
+      ...SHOP_KEYWORDS,
     ]),
   ),
   authors: [
@@ -268,6 +270,7 @@ const organizationJsonLd = {
       sameAs: [
         "https://facebook.com/shikkhanova",
         "https://youtube.com/@shikkhanova",
+        "https://shop.shikkhanova.com",
       ],
     },
     {

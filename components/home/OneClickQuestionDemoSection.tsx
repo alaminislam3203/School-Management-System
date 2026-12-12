@@ -227,7 +227,7 @@ export default function OneClickQuestionDemoSection() {
             </div>
 
             {/* Selectable Questions List */}
-            <div className="space-y-2.5">
+            <div className="space-y-2.5 min-h-[420px] sm:min-h-[440px]">
               {paginatedQuestions.map((item) => {
                 const isSelected = selectedIds.includes(item.id);
                 const isAutoPulse = isAutoDemo && autoActiveId === item.id;
@@ -241,7 +241,7 @@ export default function OneClickQuestionDemoSection() {
                         ? `border-2 border-yellow-400 bg-yellow-50/20 shadow-2xs ${
                             isAutoPulse ? "ring-2 ring-yellow-300/70 scale-[1.01]" : ""
                           }`
-                        : "border border-slate-200 hover:border-slate-300 bg-white"
+                        : "border-2 border-slate-200 hover:border-slate-300 bg-white"
                     }`}
                   >
                     <p className="text-xs sm:text-[13px] font-bold text-slate-800 leading-snug mb-1.5">
@@ -308,11 +308,13 @@ export default function OneClickQuestionDemoSection() {
                 সাবমিট করুন ({toBnNumber(selectedIds.length)}টি প্রশ্ন)
               </button>
 
-              {hasPendingChanges && (
-                <p className="text-[11px] font-semibold text-amber-700">
-                  পরিবর্তন দেখতে “সাবমিট করুন” বাটনে ক্লিক করুন
-                </p>
-              )}
+              <p
+                className={`text-[11px] font-semibold text-amber-700 min-h-[18px] transition-opacity ${
+                  hasPendingChanges ? "opacity-100" : "opacity-0 pointer-events-none"
+                }`}
+              >
+                পরিবর্তন দেখতে “সাবমিট করুন” বাটনে ক্লিক করুন
+              </p>
             </div>
           </div>
         </div>
@@ -347,14 +349,14 @@ export default function OneClickQuestionDemoSection() {
                 <span>পূর্ণমান: {toBnNumber(generatedQuestions.length)}</span>
               </div>
 
-              {/* Generated Questions List */}
+              {/* Generated Questions List (Fixed height so auto-demo never shifts page layout) */}
               {generatedQuestions.length === 0 ? (
-                <div className="py-16 text-center text-xs text-slate-400 font-medium">
+                <div className="h-[340px] sm:h-[380px] flex items-center justify-center text-center text-xs text-slate-400 font-medium">
                   বাম পাশ থেকে প্রশ্ন সিলেক্ট করে &ldquo;সাবমিট করুন&rdquo;
                   বাটনে ক্লিক করুন...
                 </div>
               ) : (
-                <div className="space-y-3 text-slate-800 max-h-[430px] overflow-y-auto pr-1">
+                <div className="space-y-3 text-slate-800 h-[340px] sm:h-[380px] overflow-y-auto pr-1">
                   {generatedQuestions.map((qItem, idx) => (
                     <div key={qItem.id} className="space-y-1">
                       <p className="text-[11px] sm:text-xs font-bold leading-snug">

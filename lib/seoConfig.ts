@@ -59,8 +59,14 @@ const SHOP_CITIES = [
   "ঢাকা", "চট্টগ্রাম", "রাজশাহী", "খুলনা", "সিলেট", "রংপুর", "বরিশাল", "ময়মনসিংহ",
   "কুমিল্লা", "গাজীপুর", "নারায়ণগঞ্জ", "নীলফামারী", "দিনাজপুর", "বগুড়া", "যশোর",
   "নোয়াখালী", "ফরিদপুর", "টাঙ্গাইল", "পাবনা", "কুষ্টিয়া", "কক্সবাজার", "সাতক্ষীরা",
+  "নরসিংদী", "ব্রাহ্মণবাড়িয়া", "ফেনী", "সিরাজগঞ্জ", "জামালপুর", "কিশোরগঞ্জ", "নওগাঁ",
+  "ঠাকুরগাঁও", "পঞ্চগড়", "লালমনিরহাট", "কুড়িগ্রাম", "গাইবান্ধা", "হবিগঞ্জ", "মৌলভীবাজার",
+  "সুনামগঞ্জ", "চাঁদপুর", "লক্ষ্মীপুর", "রাঙামাটি", "বান্দরবান", "খাগড়াছড়ি", "পটুয়াখালী",
+  "ভোলা", "বরগুনা", "ঝালকাঠি", "পিরোজপুর", "বাগেরহাট", "নড়াইল", "মাগুরা", "ঝিনাইদহ",
+  "চুয়াডাঙ্গা", "মেহেরপুর", "মুন্সিগঞ্জ", "মানিকগঞ্জ", "মাদারীপুর", "শরীয়তপুর", "গোপালগঞ্জ",
+  "রাজবাড়ী", "নেত্রকোনা", "শেরপুর", "জয়পুরহাট", "নাটোর", "চাঁপাইনবাবগঞ্জ",
   "Dhaka", "Chattogram", "Rajshahi", "Khulna", "Sylhet", "Rangpur", "Barishal",
-  "Mymensingh", "Cumilla", "Nilphamari", "Bogura", "Jessore", "Dinajpur",
+  "Mymensingh", "Cumilla", "Nilphamari", "Bogura", "Jessore", "Dinajpur", "Gazipur", "Narayanganj",
 ];
 
 const SHOP_SUBJECTS = [
@@ -173,7 +179,7 @@ export const SHOP_KEYWORDS: string[] = Array.from(
     "bcs preparation books bangladesh",
     "admission test books bd",
     "ebook store bangladesh",
-    // Stationery & Student Gadgets
+    // stationery & student gadgets
     "স্টেশনারি ও শিক্ষা উপকরণ",
     "সায়েন্টিফিক ক্যালকুলেটর বাংলাদেশ",
     "ক্যাসিও ৯৯১EX ক্যালকুলেটর",
@@ -184,6 +190,30 @@ export const SHOP_KEYWORDS: string[] = Array.from(
     "student gadgets and stationery bd",
     "scientific calculator price in bd",
     "cash on delivery books bangladesh",
+    // Voice, Question, Comparison, Long-Tail Price & 2026 Exam Keywords
+    "ঘরে বসে অনলাইনে বই অর্ডার করবো কিভাবে",
+    "অরিজিনাল বই ও নকল বই চেনার উপায়",
+    "ঢাকার বাইরে কুরিয়ারে বই আসতে কত দিন লাগে",
+    "বিকাশ নগদে পেমেন্ট করে কম দামে বই কেনার ওয়েবসাইট",
+    "রকমারি নাকি শিক্ষানোভা শপ",
+    "rokomari alternative bangladesh",
+    "wafilife alternative bd",
+    "পাঞ্জেরী নাকি লেকচার গাইড কোনটা ভালো",
+    "উদ্ভাস নাকি জয়কলি প্রশ্ন ব্যাংক কোনটা সেরা",
+    "খায়রুলস বেসিক ম্যাথ লেটেস্ট এডিশন দাম",
+    "বেলা ফুরাবার আগে বইয়ের দাম কত",
+    "প্যারাডক্সিক্যাল সাজিদ ১ ও ২ দাম",
+    "ক্যাসিও 991EX অরিজিনাল ক্যালকুলেটর দাম বাংলাদেশ",
+    "SSC 2026 short syllabus guide book",
+    "HSC 2026 test paper price bd",
+    "47th BCS book list",
+    "48th BCS preparation books",
+    "DU Ka unit question bank 2026",
+    "GST admission book 2026",
+    "মিরপুরে অনলাইন বই ডেলিভারি",
+    "উত্তরায় কম দামে বই",
+    "সৈয়দপুরে বই হোম ডেলিভারি",
+    "নীলফামারীতে ক্যাশ অন ডেলিভারি বই",
     // Programmatic City, Class, Subject & Publisher Combinations
     ...SHOP_CITIES.flatMap((c) => [
       `${c} অনলাইন বই হোম ডেলিভারি`,

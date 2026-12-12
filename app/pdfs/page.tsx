@@ -17,6 +17,7 @@ import {
   FaPlus,
   FaKey,
   FaXmark,
+  FaCartShopping,
 } from "react-icons/fa6";
 
 export default function PdfsPage() {
@@ -248,6 +249,43 @@ export default function PdfsPage() {
 
   return (
     <div className="space-y-5 sm:space-y-8">
+      {/* Printed Books Cross-Link to Shikkha Nova Shop */}
+      <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xs">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-[#0F2C59] text-white flex items-center justify-center shrink-0">
+            <FaCartShopping className="w-4 h-4 text-amber-300" />
+          </div>
+          <div>
+            <h4 className="text-sm font-bold text-[#0A1E3C]">
+              প্রিন্টেড বই, গাইড ও শিক্ষা সামগ্রী খুঁজছেন?
+            </h4>
+            <p className="text-xs text-slate-600">
+              সারা দেশে হোম ডেলিভারিসহ আমাদের অফিশিয়াল শপ থেকে সরাসরি অর্ডার করুন।
+            </p>
+          </div>
+        </div>
+        <a
+          href={`${
+            process.env.NEXT_PUBLIC_SHOP_URL || "https://shop.shikkhanova.com"
+          }/products${
+            selectedClass !== "all"
+              ? `?classLevel=${encodeURIComponent(
+                  selectedClass === "9-10"
+                    ? "Class 9-10 (SSC)"
+                    : selectedClass === "11-12"
+                      ? "Class 11-12 (HSC)"
+                      : `Class ${selectedClass}`,
+                )}`
+              : ""
+          }`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#C8102E] hover:bg-[#a50d26] text-white text-xs font-bold shadow-sm transition text-center shrink-0"
+        >
+          শপ থেকে বই কিনুন →
+        </a>
+      </div>
+
       {/* Login Required Notice Banner */}
       {!session?.user && (
         <div className="bg-amber-50 border-2 border-amber-300 rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm animate-in fade-in">

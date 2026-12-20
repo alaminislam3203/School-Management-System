@@ -7,6 +7,9 @@ import {
   FaCircleCheck,
   FaPaperPlane,
   FaPrint,
+  FaMagnifyingGlass,
+  FaIdCard,
+  FaTrophy,
 } from "react-icons/fa6";
 
 export default function OnlineAdmissionPage() {

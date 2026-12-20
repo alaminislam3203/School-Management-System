@@ -122,7 +122,7 @@ export default function PdfPreviewModal({
                     href={pdf.fileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0d6efd] text-white text-xs font-bold"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#772B91] text-white text-xs font-bold"
                   >
                     <FaEye className="w-3.5 h-3.5" />
                     <span>নতুন ট্যাবে ফাইল দেখুন</span>

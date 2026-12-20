@@ -91,7 +91,7 @@ export default function PdfToImagePage() {
       </div>
 
       <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-5">
-        <div className="border-2 border-dashed border-slate-200 hover:border-[#0d6efd] rounded-xl p-6 text-center bg-slate-50/50 cursor-pointer">
+        <div className="border-2 border-dashed border-slate-200 hover:border-[#772B91] rounded-xl p-6 text-center bg-slate-50/50 cursor-pointer">
           <input
             type="file"
             accept=".pdf,application/pdf"
@@ -101,9 +101,9 @@ export default function PdfToImagePage() {
           />
           <label htmlFor="pdf2img-input" className="cursor-pointer block">
             {working ? (
-              <FaSpinner className="w-8 h-8 text-[#0d6efd] animate-spin mx-auto mb-2" />
+              <FaSpinner className="w-8 h-8 text-[#772B91] animate-spin mx-auto mb-2" />
             ) : (
-              <FaUpload className="w-8 h-8 text-[#0d6efd] mx-auto mb-2" />
+              <FaUpload className="w-8 h-8 text-[#772B91] mx-auto mb-2" />
             )}
             <span className="text-xs sm:text-sm font-bold text-slate-700 block">
               {working ? "পৃষ্ঠাগুলো ছবিতে রূপান্তর হচ্ছে..." : "PDF ফাইল আপলোড করুন (সর্বোচ্চ ২৫ পৃষ্ঠা)"}
@@ -130,7 +130,7 @@ export default function PdfToImagePage() {
                   <a
                     href={p.dataUrl}
                     download={`${fileName}-page-${p.pageNumber}.jpg`}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-xs font-bold"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-bold"
                   >
                     <FaDownload className="w-3 h-3" />
                     <span>JPG সেভ</span>

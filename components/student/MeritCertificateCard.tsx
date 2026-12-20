@@ -42,7 +42,7 @@ export default function MeritCertificateCard({
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0A1E3C] hover:bg-[#0d6efd] text-white text-xs font-bold transition cursor-pointer shrink-0"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0A1E3C] hover:bg-[#772B91] text-white text-xs font-bold transition cursor-pointer shrink-0"
         >
           <FaPrint className="w-3 h-3" />
           <span>প্রিন্ট / PDF</span>

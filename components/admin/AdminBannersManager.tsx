@@ -283,7 +283,7 @@ export default function AdminBannersManager() {
       {/* Top Header */}
       <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-[#0d6efd] text-white flex items-center justify-center shrink-0 shadow-sm">
+          <div className="w-12 h-12 rounded-2xl bg-[#772B91] text-white flex items-center justify-center shrink-0 shadow-sm">
             <FaImages className="w-5 h-5" />
           </div>
           <div>
@@ -352,7 +352,7 @@ export default function AdminBannersManager() {
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={uploadingImage}
-                  className="inline-flex items-center justify-center gap-2 bg-[#0A1E3C] hover:bg-[#0d6efd] text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow-sm transition shrink-0 disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 bg-[#0A1E3C] hover:bg-[#772B91] text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow-sm transition shrink-0 disabled:opacity-60"
                 >
                   {uploadingImage ? (
                     <>
@@ -464,7 +464,7 @@ export default function AdminBannersManager() {
             <button
               type="submit"
               disabled={saving || uploadingImage}
-              className="w-full bg-[#0d6efd] hover:bg-[#A50D26] text-white font-black py-3 px-5 rounded-xl shadow-sm transition flex items-center justify-center gap-2 disabled:opacity-60"
+              className="w-full bg-[#772B91] hover:bg-[#A50D26] text-white font-black py-3 px-5 rounded-xl shadow-sm transition flex items-center justify-center gap-2 disabled:opacity-60"
             >
               {saving ? (
                 <>

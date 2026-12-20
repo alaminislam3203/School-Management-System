@@ -174,9 +174,9 @@ export default function HomeGallerySection() {
 
         {/* Accent Line (━━━ ■ ━━━) */}
         <div className="flex items-center justify-center gap-1.5 pt-1">
-          <div className="w-10 h-[3px] bg-[#0d6efd] rounded-full" />
-          <div className="w-3.5 h-[6px] bg-[#0d6efd] rounded-xs" />
-          <div className="w-10 h-[3px] bg-[#0d6efd] rounded-full" />
+          <div className="w-10 h-[3px] bg-[#772B91] rounded-full" />
+          <div className="w-3.5 h-[6px] bg-[#772B91] rounded-xs" />
+          <div className="w-10 h-[3px] bg-[#772B91] rounded-full" />
         </div>
 
         <p className="text-xs sm:text-sm md:text-base text-slate-600 font-medium leading-relaxed">
@@ -236,7 +236,7 @@ export default function HomeGallerySection() {
       <div className="text-center pt-2">
         <Link
           href="/gallery"
-          className="inline-flex items-center gap-2 bg-[#0A1E3C] hover:bg-[#0d6efd] text-white font-bold text-xs sm:text-sm px-7 py-3.5 rounded-xl transition hover:scale-105"
+          className="inline-flex items-center gap-2 bg-[#0A1E3C] hover:bg-[#772B91] text-white font-bold text-xs sm:text-sm px-7 py-3.5 rounded-xl transition hover:scale-105"
         >
           <FaImages className="text-amber-400 w-4 h-4" />
           <span>সকল ছবি দেখুন (ফটো গ্যালারি)</span>
@@ -273,7 +273,7 @@ export default function HomeGallerySection() {
             </div>
             <div className="p-6 sm:p-8 space-y-3">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-bold bg-[#0d6efd] text-white px-3 py-1 rounded-md">
+                <span className="text-xs font-bold bg-[#772B91] text-white px-3 py-1 rounded-md">
                   {activePhoto.categoryLabel}
                 </span>
                 <span className="text-xs text-slate-500 font-semibold flex items-center gap-1">

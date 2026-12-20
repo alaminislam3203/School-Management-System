@@ -49,7 +49,7 @@ export default function StudentAttendancePage() {
   if (loading) {
     return (
       <div className="py-24 text-center space-y-2">
-        <FaSpinner className="w-7 h-7 animate-spin text-[#0d6efd] mx-auto" />
+        <FaSpinner className="w-7 h-7 animate-spin text-[#772B91] mx-auto" />
         <p className="text-xs font-bold text-slate-500">
           আপনার উপস্থিতির তথ্য লোড হচ্ছে...
         </p>
@@ -75,7 +75,7 @@ export default function StudentAttendancePage() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
           <p className="text-[11px] font-bold text-slate-500">উপস্থিতির হার</p>
-          <p className="text-2xl font-black text-[#0d6efd] mt-1">
+          <p className="text-2xl font-black text-[#772B91] mt-1">
             {stats.attendancePercent}%
           </p>
         </div>

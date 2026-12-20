@@ -50,10 +50,10 @@ const PRESETS = [
   {
     id: "blue",
     name: "Royal Blue",
-    fg: "#0d6efd",
+    fg: "#772B91",
     bg: "#ffffff",
     frame: "rounded_card" as FrameStyle,
-    frameColor: "#0d6efd",
+    frameColor: "#772B91",
     frameText: "স্ক্যান করুন",
   },
   {
@@ -757,7 +757,7 @@ export default function QrGeneratorPage() {
                           onClick={() => setFrameStyle(f.id)}
                           className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
                             frameStyle === f.id
-                              ? "bg-[#0d6efd] text-white border-[#0d6efd]"
+                              ? "bg-[#772B91] text-white border-[#772B91]"
                               : "bg-white text-slate-700 border-slate-200"
                           }`}
                         >
@@ -811,7 +811,7 @@ export default function QrGeneratorPage() {
                         {[
                           "#000000",
                           "#0A1E3C",
-                          "#0d6efd",
+                          "#772B91",
                           "#C8102E",
                           "#059669",
                         ].map((c) => (
@@ -906,7 +906,7 @@ export default function QrGeneratorPage() {
                           }}
                           className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold border cursor-pointer ${
                             logoTextBadge === badge
-                              ? "bg-[#0d6efd] text-white border-[#0d6efd]"
+                              ? "bg-[#772B91] text-white border-[#772B91]"
                               : "bg-white text-slate-700 border-slate-200"
                           }`}
                         >
@@ -965,7 +965,7 @@ export default function QrGeneratorPage() {
                         onClick={() => applyPreset(p)}
                         className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold border flex items-center justify-between cursor-pointer transition ${
                           activePreset === p.id
-                            ? "bg-white border-[#0d6efd] text-[#0d6efd] ring-1 ring-[#0d6efd]/30"
+                            ? "bg-white border-[#772B91] text-[#772B91] ring-1 ring-[#772B91]/30"
                             : "bg-white border-slate-200 text-slate-700 hover:border-slate-300"
                         }`}
                       >

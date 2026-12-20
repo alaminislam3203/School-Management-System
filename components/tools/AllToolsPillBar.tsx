@@ -35,7 +35,7 @@ const ALL_TOOL_PILLS = [
     matchPath: "/tools/photo-resizer",
     label: "ছবি রিসাইজার (300×300)",
     icon: FaImage,
-    iconBg: "bg-blue-50 text-[#0d6efd]",
+    iconBg: "bg-blue-50 text-[#772B91]",
   },
   {
     href: "/tools/photo-resizer?preset=signature",
@@ -316,7 +316,7 @@ export default function AllToolsPillBar() {
               className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full border text-xs sm:text-[13px] font-bold transition-all shadow-2xs hover:shadow-md hover:-translate-y-0.5 ${
                 isCurrent
                   ? "bg-[#0A1E3C] border-[#0A1E3C] text-white"
-                  : "bg-white border-slate-200/90 text-slate-700 hover:border-[#0d6efd] hover:text-[#0d6efd]"
+                  : "bg-white border-slate-200/90 text-slate-700 hover:border-[#772B91] hover:text-[#772B91]"
               }`}
             >
               <span

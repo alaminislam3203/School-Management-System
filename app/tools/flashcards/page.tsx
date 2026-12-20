@@ -126,7 +126,7 @@ export default function FlashcardsPage() {
                       setFlipped(false);
                       setIndex((i) => (i + 1) % cards.length);
                     }}
-                    className="inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-xs font-bold cursor-pointer"
+                    className="inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-bold cursor-pointer"
                   >
                     পরেরটি <FaChevronRight />
                   </button>
@@ -141,7 +141,7 @@ export default function FlashcardsPage() {
           className="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4"
         >
           <h2 className="text-sm font-black text-slate-800 flex items-center gap-2">
-            <FaLayerGroup className="text-[#0d6efd]" /> নতুন ফ্ল্যাশকার্ড যোগ করুন
+            <FaLayerGroup className="text-[#772B91]" /> নতুন ফ্ল্যাশকার্ড যোগ করুন
           </h2>
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">
@@ -169,7 +169,7 @@ export default function FlashcardsPage() {
           </div>
           <button
             type="submit"
-            className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-xs font-black cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-black cursor-pointer"
           >
             <FaPlus /> কার্ড যোগ করুন
           </button>

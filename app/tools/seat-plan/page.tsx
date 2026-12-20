@@ -295,7 +295,7 @@ export default function SeatPlanPage() {
                   onClick={() => setSeatsPerBench(cnt)}
                   className={`py-2 px-2.5 rounded-xl text-xs font-black border transition cursor-pointer flex items-center justify-center gap-1.5 ${
                     seatsPerBench === cnt
-                      ? "bg-[#0d6efd] text-white border-[#0d6efd] shadow-xs"
+                      ? "bg-[#772B91] text-white border-[#772B91] shadow-xs"
                       : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
                   }`}
                 >
@@ -464,7 +464,7 @@ export default function SeatPlanPage() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-xs font-black cursor-pointer shadow-xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-black cursor-pointer shadow-xs"
             >
               <FaPrint /> প্রিন্ট সিট প্ল্যান
             </button>
@@ -515,7 +515,7 @@ export default function SeatPlanPage() {
               >
                 <div className="flex items-center justify-between px-1 text-[11px] font-black text-slate-600 border-b border-slate-100 pb-1">
                   <span className="inline-flex items-center gap-1.5">
-                    <FaChair className="text-[#0d6efd]" />
+                    <FaChair className="text-[#772B91]" />
                     বেঞ্চ #{toBn(bench.benchNumber)}
                   </span>
                   <span className="text-[10px] font-semibold text-slate-400">

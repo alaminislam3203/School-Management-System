@@ -123,7 +123,7 @@ export default function SuccessStoriesSection() {
           <div className="p-1.5 sm:p-5 flex flex-col justify-between flex-1 space-y-1 sm:space-y-2 border-t border-slate-100">
             <div className="space-y-1 sm:space-y-2">
               {/* Name Skeleton (Crimson light bar) */}
-              <div className="h-3 sm:h-5 bg-[#0d6efd]/20 rounded-xs w-4/5" />
+              <div className="h-3 sm:h-5 bg-[#772B91]/20 rounded-xs w-4/5" />
               {/* Class Skeleton */}
               <div className="h-2 sm:h-3.5 bg-slate-200 rounded-xs w-3/5" />
               {/* Achievement Skeleton */}
@@ -150,9 +150,9 @@ export default function SuccessStoriesSection() {
 
         {/* UCC Style Red Accent Line With Center Block */}
         <div className="flex items-center justify-center gap-1.5 pt-1">
-          <div className="w-9 h-[3px] bg-[#0d6efd] rounded-full" />
-          <div className="w-3 h-[6px] bg-[#0d6efd] rounded-xs" />
-          <div className="w-9 h-[3px] bg-[#0d6efd] rounded-full" />
+          <div className="w-9 h-[3px] bg-[#772B91] rounded-full" />
+          <div className="w-3 h-[6px] bg-[#772B91] rounded-xs" />
+          <div className="w-9 h-[3px] bg-[#772B91] rounded-full" />
         </div>
 
         <p className="text-xs sm:text-sm text-slate-500 max-w-xl mx-auto pt-1 font-medium">
@@ -170,7 +170,7 @@ export default function SuccessStoriesSection() {
             onClick={() => setSelectedClass(tab.value)}
             className={`px-3.5 py-1.5 rounded-sm text-xs font-bold transition-all whitespace-nowrap ${
               selectedClass === tab.value
-                ? "bg-[#0d6efd] text-white shadow-xs"
+                ? "bg-[#772B91] text-white shadow-xs"
                 : "bg-white text-slate-700 hover:text-[#C8102E] hover:bg-red-50 border border-slate-200/90"
             }`}
           >
@@ -193,7 +193,7 @@ export default function SuccessStoriesSection() {
           onClick={() => handleScroll("left")}
           title="পূর্ববর্তী শিক্ষার্থী"
           aria-label="Previous Student"
-          className="absolute left-0 sm:-left-3 top-1/2 -translate-y-1/2 z-20 w-6 sm:w-8 h-9 sm:h-12 bg-[#0d6efd]/90 hover:bg-[#A50D26] text-white flex items-center justify-center shadow-lg transition-all rounded-xs focus:outline-none"
+          className="absolute left-0 sm:-left-3 top-1/2 -translate-y-1/2 z-20 w-6 sm:w-8 h-9 sm:h-12 bg-[#772B91]/90 hover:bg-[#A50D26] text-white flex items-center justify-center shadow-lg transition-all rounded-xs focus:outline-none"
         >
           <FaChevronLeft className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />
         </button>
@@ -204,7 +204,7 @@ export default function SuccessStoriesSection() {
           onClick={() => handleScroll("right")}
           title="পরবর্তী শিক্ষার্থী"
           aria-label="Next Student"
-          className="absolute right-0 sm:-right-3 top-1/2 -translate-y-1/2 z-20 w-6 sm:w-8 h-9 sm:h-12 bg-[#0d6efd]/90 hover:bg-[#A50D26] text-white flex items-center justify-center shadow-lg transition-all rounded-xs focus:outline-none"
+          className="absolute right-0 sm:-right-3 top-1/2 -translate-y-1/2 z-20 w-6 sm:w-8 h-9 sm:h-12 bg-[#772B91]/90 hover:bg-[#A50D26] text-white flex items-center justify-center shadow-lg transition-all rounded-xs focus:outline-none"
         >
           <FaChevronRight className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />
         </button>
@@ -253,7 +253,7 @@ export default function SuccessStoriesSection() {
                     />
 
                     {student.badge && (
-                      <span className="absolute top-1 right-1 sm:top-2.5 sm:right-2.5 bg-[#0d6efd] text-white text-[7px] sm:text-[10px] font-bold px-1 sm:px-2 py-0.5 rounded-xs shadow-xs tracking-wider">
+                      <span className="absolute top-1 right-1 sm:top-2.5 sm:right-2.5 bg-[#772B91] text-white text-[7px] sm:text-[10px] font-bold px-1 sm:px-2 py-0.5 rounded-xs shadow-xs tracking-wider">
                         {student.badge}
                       </span>
                     )}
@@ -301,7 +301,7 @@ export default function SuccessStoriesSection() {
       <div className="text-center pt-2">
         <Link
           href="/results"
-          className="inline-flex items-center gap-2 bg-[#0A1E3C] hover:bg-[#0d6efd] text-white font-bold text-xs px-5 py-2.5 rounded-sm transition shadow-xs"
+          className="inline-flex items-center gap-2 bg-[#0A1E3C] hover:bg-[#772B91] text-white font-bold text-xs px-5 py-2.5 rounded-sm transition shadow-xs"
         >
           <FaAward className="text-amber-400" />
           <span>সকল পরীক্ষার ফলাফল ও মেধা তালিকা দেখুন</span>

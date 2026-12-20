@@ -106,7 +106,7 @@ export default function StudentSyllabusPage() {
   if (loading) {
     return (
       <div className="py-24 text-center space-y-2">
-        <FaSpinner className="w-7 h-7 animate-spin text-[#0d6efd] mx-auto" />
+        <FaSpinner className="w-7 h-7 animate-spin text-[#772B91] mx-auto" />
         <p className="text-xs font-bold text-slate-500">
           সিলেবাস ট্র্যাকার লোড হচ্ছে...
         </p>
@@ -207,11 +207,11 @@ export default function StudentSyllabusPage() {
                 <div className="flex items-center gap-2 min-w-[160px]">
                   <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-gradient-to-r from-[#0d6efd] to-emerald-500 transition-all duration-300"
+                      className="h-full bg-gradient-to-r from-[#772B91] to-emerald-500 transition-all duration-300"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
-                  <span className="text-xs font-black text-[#0d6efd]">
+                  <span className="text-xs font-black text-[#772B91]">
                     {pct}%
                   </span>
                 </div>
@@ -244,7 +244,7 @@ export default function StudentSyllabusPage() {
                           }
                           className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
                             state.read
-                              ? "bg-[#0d6efd] border-[#0d6efd] text-white"
+                              ? "bg-[#772B91] border-[#772B91] text-white"
                               : "bg-white border-slate-300 text-slate-600 hover:bg-slate-100"
                           }`}
                         >

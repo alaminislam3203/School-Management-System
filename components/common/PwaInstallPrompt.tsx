@@ -240,7 +240,7 @@ export default function PwaInstallPrompt() {
               <button
                 type="button"
                 onClick={handleInstall}
-                className="w-full py-3 px-4 rounded-xl bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-xs sm:text-sm font-black shadow-md flex items-center justify-center gap-2 transition cursor-pointer"
+                className="w-full py-3 px-4 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs sm:text-sm font-black shadow-md flex items-center justify-center gap-2 transition cursor-pointer"
               >
                 <FaDownload className="w-4 h-4" />
                 <span>এখনই অ্যাপ ইনস্টল করুন (Install App)</span>
@@ -260,17 +260,17 @@ export default function PwaInstallPrompt() {
                   iPhone / iPad-এ ইনস্টল করার নিয়ম:
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-full bg-[#0d6efd] text-white text-[10px] font-black flex items-center justify-center shrink-0">
+                  <span className="w-5 h-5 rounded-full bg-[#772B91] text-white text-[10px] font-black flex items-center justify-center shrink-0">
                     ১
                   </span>
                   <span>
                     Safari ব্রাউজারের নিচে{" "}
-                    <FaArrowUpFromBracket className="inline w-3.5 h-3.5 text-[#0d6efd] mx-0.5" />{" "}
+                    <FaArrowUpFromBracket className="inline w-3.5 h-3.5 text-[#772B91] mx-0.5" />{" "}
                     <strong>Share</strong> আইকনে ট্যাপ করুন।
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-full bg-[#0d6efd] text-white text-[10px] font-black flex items-center justify-center shrink-0">
+                  <span className="w-5 h-5 rounded-full bg-[#772B91] text-white text-[10px] font-black flex items-center justify-center shrink-0">
                     ২
                   </span>
                   <span>
@@ -294,18 +294,18 @@ export default function PwaInstallPrompt() {
                   Android / Chrome-এ ইনস্টল করার নিয়ম:
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-full bg-[#0d6efd] text-white text-[10px] font-black flex items-center justify-center shrink-0">
+                  <span className="w-5 h-5 rounded-full bg-[#772B91] text-white text-[10px] font-black flex items-center justify-center shrink-0">
                     ১
                   </span>
                   <span>
                     ব্রাউজারের উপরের ডান কোনায়{" "}
-                    <FaEllipsisVertical className="inline w-3 h-3 text-[#0d6efd]" />{" "}
+                    <FaEllipsisVertical className="inline w-3 h-3 text-[#772B91]" />{" "}
                     মেনু বা অ্যাড্রেস বারের <strong>Install</strong> আইকনে ক্লিক
                     করুন।
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-full bg-[#0d6efd] text-white text-[10px] font-black flex items-center justify-center shrink-0">
+                  <span className="w-5 h-5 rounded-full bg-[#772B91] text-white text-[10px] font-black flex items-center justify-center shrink-0">
                     ২
                   </span>
                   <span>

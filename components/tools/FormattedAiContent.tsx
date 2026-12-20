@@ -190,7 +190,7 @@ export default function FormattedAiContent({ content }: { content: string }) {
             level <= 2 ? "mt-5 mb-2" : "mt-4 mb-1.5"
           }`}
         >
-          <span className="w-1 h-4 rounded-full bg-[#0d6efd] shrink-0" />
+          <span className="w-1 h-4 rounded-full bg-[#772B91] shrink-0" />
           <h3
             className={`font-black text-[#0A1E3C] ${
               level <= 2 ? "text-base sm:text-lg" : "text-sm sm:text-base"
@@ -218,7 +218,7 @@ export default function FormattedAiContent({ content }: { content: string }) {
               key={idx}
               className="flex items-start gap-2.5 text-sm text-slate-700 leading-relaxed"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0d6efd] mt-2 shrink-0" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#772B91] mt-2 shrink-0" />
               <span className="flex-1">{renderInline(item)}</span>
             </li>
           ))}

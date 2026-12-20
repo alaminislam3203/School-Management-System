@@ -219,7 +219,7 @@ export default function GpaCalculatorPage() {
               onClick={() => switchPreset(level, g.id)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
                 group === g.id
-                  ? "bg-[#0d6efd] text-white"
+                  ? "bg-[#772B91] text-white"
                   : "bg-slate-100 text-slate-700 hover:bg-slate-200"
               }`}
             >
@@ -249,7 +249,7 @@ export default function GpaCalculatorPage() {
                     },
                   ])
                 }
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-[#0d6efd] text-xs font-bold cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-[#772B91] text-xs font-bold cursor-pointer"
               >
                 <FaPlus className="w-2.5 h-2.5" /> বিষয় যোগ
               </button>

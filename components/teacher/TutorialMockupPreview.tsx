@@ -217,7 +217,7 @@ export default function TutorialMockupPreview({
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
-            <div className="px-3.5 py-2 rounded-xl bg-[#0d6efd] text-white text-xs font-black">
+            <div className="px-3.5 py-2 rounded-xl bg-[#772B91] text-white text-xs font-black">
               প্রশ্ন তৈরী করুন
             </div>
             <div
@@ -257,7 +257,7 @@ export default function TutorialMockupPreview({
             <div className="text-[11px] font-mono text-slate-600 truncate">
               postgresql://user:pass@ep-xxx.neon.tech/neondb?sslmode=require
             </div>
-            <span className="px-2.5 py-1 rounded-lg bg-[#0d6efd] text-white text-[10px] font-black shrink-0">
+            <span className="px-2.5 py-1 rounded-lg bg-[#772B91] text-white text-[10px] font-black shrink-0">
               Connect Neon DB
             </span>
           </div>

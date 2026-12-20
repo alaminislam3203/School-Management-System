@@ -79,7 +79,7 @@ export default function StudyFocusTimer() {
     <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between gap-4">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#0d6efd] flex items-center justify-center">
+          <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#772B91] flex items-center justify-center">
             <FaClock className="w-4 h-4" />
           </div>
           <div>
@@ -142,7 +142,7 @@ export default function StudyFocusTimer() {
       <div className="space-y-1.5">
         <div className="flex items-center justify-between text-xs font-bold">
           <span className="inline-flex items-center gap-1.5 text-slate-700">
-            <FaBullseye className="text-[#0d6efd]" />
+            <FaBullseye className="text-[#772B91]" />
             <span>আজকের লক্ষ্য: {sessionsDone}/{dailyGoal} সেশন</span>
           </span>
           <select
@@ -158,7 +158,7 @@ export default function StudyFocusTimer() {
         </div>
         <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-[#0d6efd] to-emerald-500 transition-all duration-300"
+            className="h-full bg-gradient-to-r from-[#772B91] to-emerald-500 transition-all duration-300"
             style={{ width: `${goalPct}%` }}
           />
         </div>

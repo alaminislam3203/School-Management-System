@@ -23,14 +23,14 @@ const FEATURE_PRESETS: Record<string, FeaturePreset> = {
     badge: "SMART TEACHER PORTAL",
     title: "নীলফামারী ক্যাডেট একাডেমি টিচার ড্যাশবোর্ড",
     subtitle: "১ ক্লিকে প্রশ্ন তৈরী, স্মার্টবোর্ড, প্রশ্নব্যাংক, OMR ও কোচিং ম্যানেজমেন্ট",
-    accent: "#0d6efd",
+    accent: "#772B91",
     pills: ["১ ক্লিকে প্রশ্ন", "OMR মূল্যায়ন", "ব্যাচ ও বেতন", "পার্সোনাল ডেটাবেজ"],
   },
   "/teacher/new-question": {
     badge: "1-CLICK QUESTION MAKER",
     title: "১ ক্লিকে প্রশ্নপত্র তৈরী সফটওয়্যার",
     subtitle: "MCQ, সৃজনশীল (CQ) ও সংক্ষিপ্ত প্রশ্ন — NCTB সিলেবাস ও কাস্টম হেডারসহ",
-    accent: "#0d6efd",
+    accent: "#772B91",
     pills: ["৩০ MCQ", "৫০ সৃজনশীল", "JSON ইম্পোর্ট", "A4/A5 PDF"],
   },
   "/teacher/omr": {
@@ -58,7 +58,7 @@ const FEATURE_PRESETS: Record<string, FeaturePreset> = {
     badge: "BOARD & ADMISSION BANK",
     title: "টিচার প্রশ্নব্যাংক (বোর্ড, কলেজ ও ভর্তি)",
     subtitle: "সকল শিক্ষা বোর্ড, শীর্ষ কলেজ, মেডিকেল ও বিশ্ববিদ্যালয়ের প্রশ্ন ১ ক্লিকে লোড",
-    accent: "#0d6efd",
+    accent: "#772B91",
     pills: ["১১ শিক্ষা বোর্ড", "শীর্ষ কলেজ", "মেডিকেল", "বিশ্ববিদ্যালয়"],
   },
   "/teacher/fees": {
@@ -72,7 +72,7 @@ const FEATURE_PRESETS: Record<string, FeaturePreset> = {
     badge: "FREE UTILITY TOOLS",
     title: "ভর্তি ও পরীক্ষার ছবি ও স্বাক্ষর রিসাইজার",
     subtitle: "300×300px ছবি ও 300×80px স্বাক্ষর এবং নির্ধারিত KB সাইজ কমানোর টুল",
-    accent: "#0d6efd",
+    accent: "#772B91",
     pills: ["300×300 ছবি", "300×80 স্বাক্ষর", "KB কমপ্রেস"],
   },
   "/tools/pdf-utility": {
@@ -128,7 +128,7 @@ const FEATURE_PRESETS: Record<string, FeaturePreset> = {
     badge: "DIGITAL NOTES & SHEETS",
     title: "লেকচার শিট ও PDF হ্যান্ডনোট ভান্ডার",
     subtitle: "সকল শ্রেণির বোর্ড-স্ট্যান্ডার্ড PDF শিট ও সাজেশন ডাউনলোড",
-    accent: "#0d6efd",
+    accent: "#772B91",
     pills: ["ফ্রি ও প্রিমিয়াম শিট", "NCTB সিলেবাস", "তাৎক্ষণিক ডাউনলোড"],
   },
 };
@@ -163,7 +163,7 @@ function resolvePreset(req: NextRequest): FeaturePreset {
     subtitle: customSubtitle
       ? customSubtitle.slice(0, 120)
       : preset?.subtitle || "বাংলাদেশের স্মার্ট ডিজিটাল শিক্ষা ও শিক্ষক পোর্টাল",
-    accent: preset?.accent || (pathParam.startsWith("/tools") ? "#0d6efd" : "#C8102E"),
+    accent: preset?.accent || (pathParam.startsWith("/tools") ? "#772B91" : "#C8102E"),
     pills: preset?.pills || ["নীলফামারী ক্যাডেট একাডেমি", "অনলাইন পরীক্ষা", "টিচার পোর্টাল", "ফ্রি টুলস"],
   };
 }

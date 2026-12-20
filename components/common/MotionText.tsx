@@ -112,7 +112,7 @@ export function GradientShimmerText({
 }: GradientShimmerTextProps) {
   return (
     <span
-      className={`bg-clip-text text-transparent bg-gradient-to-r from-[#0d6efd] via-indigo-500 to-rose-500 sn-gradient-shimmer ${className}`}
+      className={`bg-clip-text text-transparent bg-gradient-to-r from-[#772B91] via-indigo-500 to-rose-500 sn-gradient-shimmer ${className}`}
     >
       {children}
     </span>

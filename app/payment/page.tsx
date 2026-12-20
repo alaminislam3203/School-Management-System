@@ -407,7 +407,7 @@ function PaymentContent() {
           </p>
           <Link
             href={returnUrl}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0A1E3C] hover:bg-[#0d6efd] text-white text-xs font-bold transition"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0A1E3C] hover:bg-[#772B91] text-white text-xs font-bold transition"
           >
             <FaArrowLeft className="w-3.5 h-3.5" />
             <span>আগের পেজে ফিরে যান</span>
@@ -522,7 +522,7 @@ function PaymentContent() {
                             onClick={() => setTargetClass(cls)}
                             className={`py-1.5 rounded-xl text-xs font-black transition border cursor-pointer ${
                               targetClass === cls
-                                ? "bg-[#0d6efd] text-white border-[#C8102E] shadow-xs"
+                                ? "bg-[#772B91] text-white border-[#C8102E] shadow-xs"
                                 : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
                             }`}
                           >
@@ -692,7 +692,7 @@ function PaymentContent() {
             {/* Step 2: Verification Form */}
             <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm space-y-4">
               <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-[#0d6efd] text-white text-xs font-black flex items-center justify-center">
+                <span className="w-6 h-6 rounded-full bg-[#772B91] text-white text-xs font-black flex items-center justify-center">
                   ২
                 </span>
                 <h3 className="text-sm font-black text-slate-800">

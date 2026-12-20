@@ -71,10 +71,10 @@ export default function NoticesPage() {
         }}
         className="relative overflow-hidden text-white p-4 sm:p-8 lg:p-12 rounded-2xl sm:rounded-3xl shadow-xl sm:shadow-2xl border-b-4 border-[#C8102E]"
       >
-        <div className="absolute -right-16 -top-16 w-52 h-52 sm:w-72 sm:h-72 bg-[#0d6efd]/20 rounded-full blur-2xl sm:blur-3xl pointer-events-none" />
+        <div className="absolute -right-16 -top-16 w-52 h-52 sm:w-72 sm:h-72 bg-[#772B91]/20 rounded-full blur-2xl sm:blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-3.5 sm:gap-6">
           <div className="space-y-2 sm:space-y-3 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 bg-[#0d6efd] text-white text-[10px] sm:text-xs font-bold px-2.5 py-0.5 sm:px-3.5 sm:py-1 rounded-sm uppercase tracking-wider shadow-xs">
+            <span className="inline-flex items-center gap-1.5 bg-[#772B91] text-white text-[10px] sm:text-xs font-bold px-2.5 py-0.5 sm:px-3.5 sm:py-1 rounded-sm uppercase tracking-wider shadow-xs">
               <FaBell className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-300" />
               অফিশিয়াল নোটিশ বোর্ড
             </span>
@@ -125,7 +125,7 @@ export default function NoticesPage() {
               onClick={() => setSelectedCategory(cat.id)}
               className={`px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-sm text-xs font-bold transition whitespace-nowrap ${
                 selectedCategory === cat.id
-                  ? "bg-[#0d6efd] text-white shadow-xs"
+                  ? "bg-[#772B91] text-white shadow-xs"
                   : "bg-slate-100 text-slate-700 hover:bg-red-50 hover:text-[#C8102E]"
               }`}
             >
@@ -171,7 +171,7 @@ export default function NoticesPage() {
               <div className="space-y-2 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
                   {notice.isPinned && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold bg-[#0d6efd] text-white px-2 py-0.5 rounded-sm">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold bg-[#772B91] text-white px-2 py-0.5 rounded-sm">
                       <FaThumbtack className="w-2.5 h-2.5" /> পিন করা নোটিশ
                     </span>
                   )}
@@ -204,7 +204,7 @@ export default function NoticesPage() {
                 <button
                   type="button"
                   onClick={() => setActiveNotice(notice)}
-                  className="inline-flex items-center gap-1.5 bg-[#0A1E3C] hover:bg-[#0d6efd] text-white text-xs font-bold px-4 py-2.5 rounded-sm transition shadow-xs cursor-pointer"
+                  className="inline-flex items-center gap-1.5 bg-[#0A1E3C] hover:bg-[#772B91] text-white text-xs font-bold px-4 py-2.5 rounded-sm transition shadow-xs cursor-pointer"
                 >
                   <FaEye className="w-3.5 h-3.5" />
                   <span>বিস্তারিত দেখুন</span>
@@ -228,7 +228,7 @@ export default function NoticesPage() {
             <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-bold bg-[#0d6efd] text-white px-2.5 py-0.5 rounded-sm">
+                  <span className="text-[11px] font-bold bg-[#772B91] text-white px-2.5 py-0.5 rounded-sm">
                     {activeNotice.categoryLabel || "সাধারণ নোটিশ"}
                   </span>
                   <span className="text-xs text-slate-500 font-semibold">
@@ -274,7 +274,7 @@ export default function NoticesPage() {
                 {activeNotice.attachmentUrl && (
                   <Link
                     href={activeNotice.attachmentUrl}
-                    className="inline-flex items-center gap-1.5 bg-[#0d6efd] hover:bg-[#A50D26] text-white text-xs font-bold px-4 py-2 rounded-sm transition"
+                    className="inline-flex items-center gap-1.5 bg-[#772B91] hover:bg-[#A50D26] text-white text-xs font-bold px-4 py-2 rounded-sm transition"
                   >
                     <span>সংশ্লিষ্ট পেজে যান</span>
                     <FaArrowRight className="w-3 h-3" />

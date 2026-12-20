@@ -104,12 +104,12 @@ export default function StudentInstitutionsCard() {
             value={inviteCode}
             onChange={(e) => setInviteCode(e.target.value)}
             placeholder="ইনস্টিটিউট ID / লিংক..."
-            className="flex-1 sm:w-44 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#0d6efd]"
+            className="flex-1 sm:w-44 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#772B91]"
           />
           <button
             type="submit"
             disabled={!inviteCode.trim()}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#0A1E3C] hover:bg-[#0d6efd] disabled:opacity-50 text-white text-xs font-bold transition cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#0A1E3C] hover:bg-[#772B91] disabled:opacity-50 text-white text-xs font-bold transition cursor-pointer shrink-0"
           >
             <FaPlus className="w-3 h-3" />
             <span>যুক্ত হোন</span>
@@ -196,7 +196,7 @@ export default function StudentInstitutionsCard() {
                     {inst.recentPapers.length > 0 && (
                       <div className="pt-2 border-t border-slate-200/70 space-y-1">
                         <p className="text-[10px] font-black text-slate-500 flex items-center gap-1">
-                          <FaFileLines className="w-2.5 h-2.5 text-[#0d6efd]" />
+                          <FaFileLines className="w-2.5 h-2.5 text-[#772B91]" />
                           সাম্প্রতিক প্রকাশিত প্রশ্ন/অ্যাসেসমেন্ট ({inst.paperCount}টি)
                         </p>
                         <div className="flex flex-wrap gap-1.5">
@@ -223,7 +223,7 @@ export default function StudentInstitutionsCard() {
               <span>সাম্প্রতিক পরীক্ষার ফলাফল</span>
               <Link
                 href="/results"
-                className="text-[11px] font-bold text-[#0d6efd] hover:underline flex items-center gap-1"
+                className="text-[11px] font-bold text-[#772B91] hover:underline flex items-center gap-1"
               >
                 <span>সব দেখুন</span>
                 <FaArrowRight className="w-2.5 h-2.5" />
@@ -238,7 +238,7 @@ export default function StudentInstitutionsCard() {
                 <div className="flex flex-wrap gap-2 pt-1">
                   <Link
                     href="/quiz"
-                    className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0d6efd] hover:underline"
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-[#772B91] hover:underline"
                   >
                     অনলাইন কুইজ দিন <FaArrowRight className="w-2.5 h-2.5" />
                   </Link>
@@ -250,14 +250,14 @@ export default function StudentInstitutionsCard() {
                   <Link
                     key={r.id}
                     href={`/results?class=${r.classGrade}&roll=${r.rollNumber}`}
-                    className="flex items-center justify-between p-3 rounded-2xl bg-slate-50/80 hover:bg-white border border-slate-200/80 hover:border-[#0d6efd]/40 transition group"
+                    className="flex items-center justify-between p-3 rounded-2xl bg-slate-50/80 hover:bg-white border border-slate-200/80 hover:border-[#772B91]/40 transition group"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center shrink-0">
                         <FaAward className="w-4 h-4" />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-xs font-black text-[#0A1E3C] truncate group-hover:text-[#0d6efd]">
+                        <p className="text-xs font-black text-[#0A1E3C] truncate group-hover:text-[#772B91]">
                           {r.examTitle}
                         </p>
                         <p className="text-[10px] text-slate-500">

@@ -269,7 +269,7 @@ export default function EquationSolverPage() {
 
         <div className="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
           <div className="flex items-center gap-2">
-            <FaSuperscript className="w-4 h-4 text-[#0d6efd]" />
+            <FaSuperscript className="w-4 h-4 text-[#772B91]" />
             <h2 className="text-sm font-black text-slate-800">
               {solution?.title || "সঠিক সংখ্যা লিখুন"}
             </h2>

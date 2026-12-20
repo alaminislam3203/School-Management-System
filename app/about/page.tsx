@@ -36,9 +36,9 @@ function EditorialHeading({
 
       {/* Decorative Red Accent Line with Diamond */}
       <div className="flex items-center justify-center gap-2">
-        <span className="h-0.5 w-12 sm:w-20 bg-[#0d6efd]/30 rounded-full" />
-        <span className="w-2 h-2 rotate-45 bg-[#0d6efd] rounded-xs" />
-        <span className="h-0.5 w-12 sm:w-20 bg-[#0d6efd]/30 rounded-full" />
+        <span className="h-0.5 w-12 sm:w-20 bg-[#772B91]/30 rounded-full" />
+        <span className="w-2 h-2 rotate-45 bg-[#772B91] rounded-xs" />
+        <span className="h-0.5 w-12 sm:w-20 bg-[#772B91]/30 rounded-full" />
       </div>
 
       {subtitle && (
@@ -120,7 +120,7 @@ export default function AboutPage() {
             {/* Column 1 */}
             <div className="space-y-3.5">
               <div className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0d6efd] mt-2 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#772B91] mt-2 shrink-0" />
                 <p>
                   <strong>অভিজ্ঞ ও নিবেদিত বিষয়ভিত্তিক শিক্ষক:</strong> গণিত,
                   বিজ্ঞান ও ইংরেজি সহ প্রতিটি বিষয়ের জন্য রয়েছেন অভিজ্ঞ ও
@@ -129,7 +129,7 @@ export default function AboutPage() {
               </div>
 
               <div className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0d6efd] mt-2 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#772B91] mt-2 shrink-0" />
                 <p>
                   <strong>এনসিটিবি (NCTB) পাঠ্যক্রমের গভীর বিশ্লেষণ:</strong>{" "}
                   বোর্ড বইয়ের প্রতিটি অনুচ্ছেদ, পাঠ ও সূত্রের বাস্তবধর্মী ও
@@ -138,7 +138,7 @@ export default function AboutPage() {
               </div>
 
               <div className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0d6efd] mt-2 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#772B91] mt-2 shrink-0" />
                 <p>
                   <strong>অধ্যায়ভিত্তিক প্রিমিয়াম রঙিন হ্যান্ডনোট:</strong>{" "}
                   পরীক্ষার উপযোগী বিশেষ সংকলন, যা সহজে বোধগম্য ও শতভাগ কমন
@@ -147,7 +147,7 @@ export default function AboutPage() {
               </div>
 
               <div className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0d6efd] mt-2 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#772B91] mt-2 shrink-0" />
                 <p>
                   <strong>প্রতিদিনের মূল্যায়ন ও Daily Class Test:</strong>{" "}
                   ক্লাসের পড়া ক্লাসেই আদায় ও নিয়মিত সংক্ষিপ্ত লিখিত পরীক্ষা।
@@ -155,7 +155,7 @@ export default function AboutPage() {
               </div>
 
               <div className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0d6efd] mt-2 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#772B91] mt-2 shrink-0" />
                 <p>
                   <strong>অনলাইন কুইজ ও MCQ প্র্যাকটিস:</strong> স্মার্টফোনে ও
                   কম্পিউটারে রিয়েল-টাইম কুইজ পরীক্ষা ও তাৎক্ষণিক লিডারবোর্ড।
@@ -163,7 +163,7 @@ export default function AboutPage() {
               </div>
 
               <div className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0d6efd] mt-2 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#772B91] mt-2 shrink-0" />
                 <p>
                   <strong>ডিজিটাল মার্কশিট ও রেজাল্ট প্রকাশ:</strong> ওয়েবসাইটের
                   মাধ্যমে রোল নম্বর দিয়ে ফলাফল, মোট নম্বর ও জিপিএ দেখার সুবিধা।
@@ -174,7 +174,7 @@ export default function AboutPage() {
             {/* Column 2 */}
             <div className="space-y-3.5">
               <div className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0d6efd] mt-2 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#772B91] mt-2 shrink-0" />
                 <p>
                   <strong>স্বয়ংক্রিয় মোবাইল এসএমএস নোটিফিকেশন:</strong>{" "}
                   শিক্ষার্থীর অনুপস্থিতি, পরীক্ষার ফলাফল ও ফি সংক্রান্ত বার্তা
@@ -183,7 +183,7 @@ export default function AboutPage() {
               </div>
 
               <div className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0d6efd] mt-2 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#772B91] mt-2 shrink-0" />
                 <p>
                   <strong>স্পেশাল প্রবলেম সলভিং ও এক্সট্রা কেয়ার:</strong> যেসব
                   শিক্ষার্থী কোনো বিষয়ে পিছিয়ে থাকে তাদের জন্য বিশেষ অতিরিক্ত
@@ -192,7 +192,7 @@ export default function AboutPage() {
               </div>
 
               <div className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0d6efd] mt-2 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#772B91] mt-2 shrink-0" />
                 <p>
                   <strong>সাপ্তাহিক ও পূর্ণাঙ্গ মডেল টেস্ট সিরিজ:</strong>{" "}
                   চূড়ান্ত পরীক্ষার অনুরূপ পরিবেশে সময় ধরে সম্পূর্ণ সিলেবাসের
@@ -201,7 +201,7 @@ export default function AboutPage() {
               </div>
 
               <div className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0d6efd] mt-2 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#772B91] mt-2 shrink-0" />
                 <p>
                   <strong>মেধা তালিকা ও প্রগ্রেস ট্র্যাকিং:</strong> প্রতিটি
                   পরীক্ষার পর শিক্ষার্থীদের মেধা ক্রম ও দুর্বলতা চিহ্নিত করে
@@ -210,7 +210,7 @@ export default function AboutPage() {
               </div>
 
               <div className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0d6efd] mt-2 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#772B91] mt-2 shrink-0" />
                 <p>
                   <strong>নিয়মিত অভিভাবক মতবিনিময় সভা:</strong> শিক্ষার্থীর
                   পাঠোন্নতি ও আচরণিক দিক নিয়ে অভিভাবকদের সাথে সরাসরি খোলামেলা
@@ -219,7 +219,7 @@ export default function AboutPage() {
               </div>
 
               <div className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0d6efd] mt-2 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#772B91] mt-2 shrink-0" />
                 <p>
                   <strong>নৈতিক শিক্ষা ও মোটিভেশনাল সেশন:</strong> পড়ালেখার
                   পাশাপাশি চরিত্র গঠন, নিয়মানুবর্তিতা ও আত্মবিশ্বাস বৃদ্ধির
@@ -300,7 +300,7 @@ export default function AboutPage() {
 
             <div className="bg-white rounded-2xl p-6 sm:p-8 border border-rose-200/80 shadow-xs space-y-3.5">
               <h3 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#0d6efd]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#772B91]" />
                 <span>এ প্রোগ্রামের বৈশিষ্ট্য:</span>
               </h3>
 
@@ -498,7 +498,7 @@ export default function AboutPage() {
 
             <div className="space-y-2.5 pt-2">
               <div className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0d6efd] mt-2 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#772B91] mt-2 shrink-0" />
                 <p>
                   <strong>একক ও কম্বাইন্ড কোর্স সুবিধা:</strong> নির্দিষ্ট কোনো
                   একটি বিষয় (যেমন উচ্চতর গণিত/পদার্থ/রসায়ন) অথবা সম্পূর্ণ
@@ -507,7 +507,7 @@ export default function AboutPage() {
               </div>
 
               <div className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0d6efd] mt-2 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#772B91] mt-2 shrink-0" />
                 <p>
                   <strong>বোর্ড সেরা প্রশ্ন ব্যাংক সমাধান:</strong> বিগত ১০
                   বছরের ক্যাডেট কলেজ, সরকারি জিলা স্কুল ও বোর্ড পরীক্ষার শীর্ষ
@@ -516,7 +516,7 @@ export default function AboutPage() {
               </div>
 
               <div className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0d6efd] mt-2 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#772B91] mt-2 shrink-0" />
                 <p>
                   <strong>অলিম্পিয়াড ও ক্রিয়েটিভ প্রবলেম সলভিং:</strong> মুখস্থ
                   সূত্রের বাইরে ভিন্নধর্মী ও জটিল গাণিতিক সমস্যার ত্বরিত সমাধান
@@ -525,7 +525,7 @@ export default function AboutPage() {
               </div>
 
               <div className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0d6efd] mt-2 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#772B91] mt-2 shrink-0" />
                 <p>
                   <strong>র‍্যাঙ্কিং ও লাইভ ড্যাশবোর্ড প্রতিযোগিতা:</strong>{" "}
                   প্রতিটি পরীক্ষায় সর্বোচ্চ স্কোরের সাথে তুলনা করে নিজের অবস্থান
@@ -534,7 +534,7 @@ export default function AboutPage() {
               </div>
 
               <div className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0d6efd] mt-2 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#772B91] mt-2 shrink-0" />
                 <p>
                   <strong>সরাসরি পরিচালকের তত্ত্বাবধান:</strong> নিয়মিত
                   ক্যারিয়ার ও শিক্ষা পরিকল্পনা নিয়ে দিকনির্দেশনা ও মেন্টরশিপ।
@@ -582,7 +582,7 @@ export default function AboutPage() {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href="/contact-us"
-              className="px-5 py-3 rounded-xl bg-[#0d6efd] hover:bg-[#A50D26] text-white font-bold text-xs sm:text-sm shadow-md transition transform hover:scale-105 active:scale-95"
+              className="px-5 py-3 rounded-xl bg-[#772B91] hover:bg-[#A50D26] text-white font-bold text-xs sm:text-sm shadow-md transition transform hover:scale-105 active:scale-95"
             >
               সরাসরি যোগাযোগ করুন
             </Link>

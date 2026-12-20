@@ -1388,7 +1388,7 @@ export default function AdminQuizManager() {
                 onClick={() => setCategory("paid")}
                 className={`py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
                   category === "paid"
-                    ? "bg-[#0d6efd] text-white shadow-xs"
+                    ? "bg-[#772B91] text-white shadow-xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -1569,7 +1569,7 @@ export default function AdminQuizManager() {
           }}
           className={`px-4 py-2 rounded-2xl text-xs font-bold transition flex items-center gap-2 ${
             activeTab === "add"
-              ? "bg-[#0d6efd] text-white shadow-sm"
+              ? "bg-[#772B91] text-white shadow-sm"
               : "bg-white hover:bg-slate-100 text-slate-700 border border-slate-200"
           }`}
         >
@@ -1726,7 +1726,7 @@ export default function AdminQuizManager() {
                 resetForm();
                 setActiveTab("add");
               }}
-              className="px-3.5 py-1.5 rounded-xl bg-[#0d6efd] hover:bg-[#A50D26] text-white font-bold text-xs shadow-xs transition flex items-center gap-1.5"
+              className="px-3.5 py-1.5 rounded-xl bg-[#772B91] hover:bg-[#A50D26] text-white font-bold text-xs shadow-xs transition flex items-center gap-1.5"
             >
               <FaPlus className="w-3 h-3" />
               <span>নতুন প্রশ্ন যোগ</span>
@@ -1971,7 +1971,7 @@ export default function AdminQuizManager() {
           <div className="flex items-center gap-3 pt-2">
             <button
               type="submit"
-              className="px-6 py-3 rounded-2xl bg-[#0d6efd] hover:bg-[#A50D26] text-white font-black text-xs sm:text-sm shadow-md transition active:scale-98"
+              className="px-6 py-3 rounded-2xl bg-[#772B91] hover:bg-[#A50D26] text-white font-black text-xs sm:text-sm shadow-md transition active:scale-98"
             >
               {editingIndex !== null
                 ? " পরিবর্তন সংরক্ষণ করুন"
@@ -2115,7 +2115,7 @@ export default function AdminQuizManager() {
           <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
             <div>
               <h4 className="text-sm font-black text-slate-800 flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#0d6efd]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#772B91]" />
                 শ্রেণিভিত্তিক পেইড মডেল টেস্টের ফি (Class-wise Paid Tests)
               </h4>
               <p className="text-xs text-slate-500 font-medium mt-0.5">
@@ -2767,7 +2767,7 @@ export default function AdminQuizManager() {
                 onClick={() => setImportScope("single")}
                 className={`px-3 py-2 rounded-xl text-xs font-black transition flex items-center gap-1.5 cursor-pointer ${
                   importScope === "single"
-                    ? "bg-[#0d6efd] text-white shadow-xs"
+                    ? "bg-[#772B91] text-white shadow-xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -2791,7 +2791,7 @@ export default function AdminQuizManager() {
                     onClick={() => setImportTargetClass(c)}
                     className={`w-8 h-8 rounded-lg text-xs font-black transition cursor-pointer ${
                       importTargetClass === c
-                        ? "bg-[#0d6efd] text-white shadow-xs"
+                        ? "bg-[#772B91] text-white shadow-xs"
                         : "bg-transparent text-slate-700 hover:bg-slate-100"
                     }`}
                   >

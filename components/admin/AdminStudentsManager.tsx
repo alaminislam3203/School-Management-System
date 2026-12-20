@@ -372,7 +372,7 @@ export default function AdminStudentsManager() {
             onClick={() => setSubView("students")}
             className={`px-4 py-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-2 transition ${
               subView === "students"
-                ? "bg-[#0d6efd] text-white shadow-sm"
+                ? "bg-[#772B91] text-white shadow-sm"
                 : "text-slate-600 hover:text-[#0A1E3C]"
             }`}
           >
@@ -384,7 +384,7 @@ export default function AdminStudentsManager() {
             onClick={() => setSubView("attendance")}
             className={`px-4 py-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-2 transition ${
               subView === "attendance"
-                ? "bg-[#0d6efd] text-white shadow-sm"
+                ? "bg-[#772B91] text-white shadow-sm"
                 : "text-slate-600 hover:text-[#0A1E3C]"
             }`}
           >
@@ -646,7 +646,7 @@ export default function AdminStudentsManager() {
                   <button
                     type="submit"
                     disabled={saving}
-                    className="flex-1 bg-[#0d6efd] hover:bg-[#A50D26] text-white font-black py-3 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+                    className="flex-1 bg-[#772B91] hover:bg-[#A50D26] text-white font-black py-3 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
                   >
                     {saving ? (
                       <>
@@ -701,7 +701,7 @@ export default function AdminStudentsManager() {
                   className={`px-4 py-2 rounded-xl text-xs font-black transition flex items-center gap-2 cursor-pointer shadow-xs shrink-0 ${
                     showAddForm
                       ? "bg-slate-100 hover:bg-slate-200 text-slate-700"
-                      : "bg-[#0d6efd] hover:bg-[#A50D26] text-white shadow-md active:scale-95"
+                      : "bg-[#772B91] hover:bg-[#A50D26] text-white shadow-md active:scale-95"
                   }`}
                 >
                   {showAddForm ? (
@@ -815,7 +815,7 @@ export default function AdminStudentsManager() {
                 onClick={() => setSelectedClassFilter("all")}
                 className={`px-3.5 py-2 rounded-sm text-xs font-bold transition whitespace-nowrap ${
                   selectedClassFilter === "all"
-                    ? "bg-[#0d6efd] text-white shadow-xs"
+                    ? "bg-[#772B91] text-white shadow-xs"
                     : "bg-slate-100 text-slate-700 hover:bg-red-50 hover:text-[#C8102E]"
                 }`}
               >
@@ -832,7 +832,7 @@ export default function AdminStudentsManager() {
                     onClick={() => setSelectedClassFilter(String(cls))}
                     className={`px-3.5 py-2 rounded-sm text-xs font-bold transition whitespace-nowrap ${
                       selectedClassFilter === String(cls)
-                        ? "bg-[#0d6efd] text-white shadow-xs"
+                        ? "bg-[#772B91] text-white shadow-xs"
                         : "bg-slate-100 text-slate-700 hover:bg-red-50 hover:text-[#C8102E]"
                     }`}
                   >
@@ -867,7 +867,7 @@ export default function AdminStudentsManager() {
                     resetForm();
                     setShowAddForm(true);
                   }}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-[#0d6efd] hover:bg-[#A50D26] text-white text-xs font-black rounded-xl shadow-xs transition cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-[#772B91] hover:bg-[#A50D26] text-white text-xs font-black rounded-xl shadow-xs transition cursor-pointer"
                 >
                   <FaUserPlus className="w-3.5 h-3.5" />
                   <span>নতুন শিক্ষার্থী যোগ করুন</span>
@@ -1466,7 +1466,7 @@ export default function AdminStudentsManager() {
 
                 {/* Bottom Strip */}
                 <div
-                  className="bg-[#0d6efd] py-1 text-[9px] font-bold text-white tracking-wider"
+                  className="bg-[#772B91] py-1 text-[9px] font-bold text-white tracking-wider"
                   style={{ backgroundColor: "#C8102E", color: "#ffffff" }}
                 >
                   NILPHAMARI CADET ACADEMY • নীলফামারী

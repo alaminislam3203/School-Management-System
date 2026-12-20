@@ -38,7 +38,7 @@ export default function CertificateMakerPage() {
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-xs font-black cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-black cursor-pointer self-start sm:self-auto"
         >
           <FaPrint /> প্রত্যয়নপত্র প্রিন্ট / PDF
         </button>

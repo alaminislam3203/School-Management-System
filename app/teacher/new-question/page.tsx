@@ -988,7 +988,7 @@ export default function NewQuestionPage() {
             <button
               type="submit"
               disabled={isLoadingQuestions}
-              className="w-full py-3.5 bg-[#0d6efd] hover:bg-slate-800 active:scale-98 text-white font-bold text-base rounded-xl transition-all shadow-md cursor-pointer flex items-center justify-center gap-2 font-bangla disabled:opacity-75"
+              className="w-full py-3.5 bg-[#772B91] hover:bg-slate-800 active:scale-98 text-white font-bold text-base rounded-xl transition-all shadow-md cursor-pointer flex items-center justify-center gap-2 font-bangla disabled:opacity-75"
             >
               {isLoadingQuestions ? (
                 <>

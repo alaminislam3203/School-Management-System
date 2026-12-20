@@ -237,7 +237,7 @@ export default function AdminLandingManager() {
             type="button"
             onClick={() => handleSave()}
             disabled={saving}
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-white bg-[#0d6efd] hover:bg-[#0A1E3C] rounded-xl shadow-xs transition disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-white bg-[#772B91] hover:bg-[#0A1E3C] rounded-xl shadow-xs transition disabled:opacity-50 cursor-pointer"
           >
             <FaCheck className="w-3.5 h-3.5" />
             <span>{saving ? 'সংরক্ষণ হচ্ছে...' : 'সব পরিবর্তন সেভ করুন'}</span>
@@ -265,7 +265,7 @@ export default function AdminLandingManager() {
           onClick={() => setActiveSubTab('stats')}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer ${
             activeSubTab === 'stats'
-              ? 'bg-white text-[#0d6efd] shadow-sm'
+              ? 'bg-white text-[#772B91] shadow-sm'
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
@@ -278,7 +278,7 @@ export default function AdminLandingManager() {
           onClick={() => setActiveSubTab('about_director')}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer ${
             activeSubTab === 'about_director'
-              ? 'bg-white text-[#0d6efd] shadow-sm'
+              ? 'bg-white text-[#772B91] shadow-sm'
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
@@ -291,7 +291,7 @@ export default function AdminLandingManager() {
           onClick={() => setActiveSubTab('teacher_why')}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer ${
             activeSubTab === 'teacher_why'
-              ? 'bg-white text-[#0d6efd] shadow-sm'
+              ? 'bg-white text-[#772B91] shadow-sm'
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
@@ -304,7 +304,7 @@ export default function AdminLandingManager() {
           onClick={() => setActiveSubTab('contact')}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer ${
             activeSubTab === 'contact'
-              ? 'bg-white text-[#0d6efd] shadow-sm'
+              ? 'bg-white text-[#772B91] shadow-sm'
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
@@ -317,7 +317,7 @@ export default function AdminLandingManager() {
           onClick={() => setActiveSubTab('faqs')}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer ${
             activeSubTab === 'faqs'
-              ? 'bg-white text-[#0d6efd] shadow-sm'
+              ? 'bg-white text-[#772B91] shadow-sm'
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
@@ -363,7 +363,7 @@ export default function AdminLandingManager() {
                       copy[idx] = { ...copy[idx], label: e.target.value };
                       setContent({ ...content, stats: copy });
                     }}
-                    className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+                    className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:border-[#772B91] focus:bg-white"
                   />
                 </div>
 
@@ -381,7 +381,7 @@ export default function AdminLandingManager() {
                         copy[idx] = { ...copy[idx], value: Number(e.target.value) || 0 };
                         setContent({ ...content, stats: copy });
                       }}
-                      className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-800 font-mono focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+                      className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-800 font-mono focus:outline-none focus:border-[#772B91] focus:bg-white"
                     />
                   </div>
 
@@ -397,7 +397,7 @@ export default function AdminLandingManager() {
                         copy[idx] = { ...copy[idx], suffix: e.target.value };
                         setContent({ ...content, stats: copy });
                       }}
-                      className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+                      className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:border-[#772B91] focus:bg-white"
                     />
                   </div>
                 </div>
@@ -414,7 +414,7 @@ export default function AdminLandingManager() {
                       copy[idx] = { ...copy[idx], description: e.target.value };
                       setContent({ ...content, stats: copy });
                     }}
-                    className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+                    className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:border-[#772B91] focus:bg-white"
                   />
                 </div>
               </div>
@@ -451,7 +451,7 @@ export default function AdminLandingManager() {
                       aboutPreview: { ...content.aboutPreview, titlePrefix: e.target.value },
                     })
                   }
-                  className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd]"
+                  className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#772B91]"
                 />
               </div>
 
@@ -468,7 +468,7 @@ export default function AdminLandingManager() {
                       aboutPreview: { ...content.aboutPreview, titleHighlight: e.target.value },
                     })
                   }
-                  className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-[#C8102E] focus:outline-none focus:border-[#0d6efd]"
+                  className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-[#C8102E] focus:outline-none focus:border-[#772B91]"
                 />
               </div>
             </div>
@@ -486,7 +486,7 @@ export default function AdminLandingManager() {
                     aboutPreview: { ...content.aboutPreview, description: e.target.value },
                   })
                 }
-                className="w-full text-xs leading-relaxed bg-white border border-slate-300 rounded-xl p-3.5 text-slate-800 focus:outline-none focus:border-[#0d6efd]"
+                className="w-full text-xs leading-relaxed bg-white border border-slate-300 rounded-xl p-3.5 text-slate-800 focus:outline-none focus:border-[#772B91]"
               />
             </div>
 
@@ -503,7 +503,7 @@ export default function AdminLandingManager() {
                     aboutPreview: { ...content.aboutPreview, ctaLabel: e.target.value },
                   })
                 }
-                className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-slate-800 focus:outline-none focus:border-[#0d6efd]"
+                className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-slate-800 focus:outline-none focus:border-[#772B91]"
               />
             </div>
           </div>
@@ -542,7 +542,7 @@ export default function AdminLandingManager() {
                       director: { ...content.director, name: e.target.value },
                     })
                   }
-                  className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+                  className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#772B91] focus:bg-white"
                 />
               </div>
 
@@ -559,7 +559,7 @@ export default function AdminLandingManager() {
                       director: { ...content.director, designation: e.target.value },
                     })
                   }
-                  className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+                  className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#772B91] focus:bg-white"
                 />
               </div>
 
@@ -576,7 +576,7 @@ export default function AdminLandingManager() {
                       director: { ...content.director, phone: e.target.value },
                     })
                   }
-                  className="w-full text-xs font-mono font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+                  className="w-full text-xs font-mono font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#772B91] focus:bg-white"
                 />
               </div>
 
@@ -593,7 +593,7 @@ export default function AdminLandingManager() {
                       director: { ...content.director, email: e.target.value },
                     })
                   }
-                  className="w-full text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+                  className="w-full text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#772B91] focus:bg-white"
                 />
               </div>
             </div>
@@ -611,7 +611,7 @@ export default function AdminLandingManager() {
                     director: { ...content.director, quote: e.target.value },
                   })
                 }
-                className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+                className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#772B91] focus:bg-white"
               />
             </div>
 
@@ -628,7 +628,7 @@ export default function AdminLandingManager() {
                     director: { ...content.director, message: e.target.value },
                   })
                 }
-                className="w-full text-xs leading-relaxed bg-slate-50 border border-slate-300 rounded-xl p-3.5 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+                className="w-full text-xs leading-relaxed bg-slate-50 border border-slate-300 rounded-xl p-3.5 text-slate-800 focus:outline-none focus:border-[#772B91] focus:bg-white"
               />
             </div>
 
@@ -646,7 +646,7 @@ export default function AdminLandingManager() {
                     director: { ...content.director, image: e.target.value },
                   })
                 }
-                className="w-full text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+                className="w-full text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#772B91] focus:bg-white"
               />
             </div>
           </div>
@@ -659,7 +659,7 @@ export default function AdminLandingManager() {
           {/* Teacher Portal Showcase Copy */}
           <div className="p-5 rounded-2xl bg-slate-50/70 border border-slate-200 space-y-4">
             <div className="flex items-center gap-2">
-              <FaChalkboardUser className="w-4 h-4 text-[#0d6efd]" />
+              <FaChalkboardUser className="w-4 h-4 text-[#772B91]" />
               <div>
                 <h3 className="text-sm font-black text-[#0A1E3C]">
                   হোমপেজ টিচার পোর্টাল ও প্ল্যান সেকশন (TeacherPortalShowcase)
@@ -684,7 +684,7 @@ export default function AdminLandingManager() {
                       teacherShowcase: { ...content.teacherShowcase, badge: e.target.value },
                     })
                   }
-                  className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd]"
+                  className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#772B91]"
                 />
               </div>
 
@@ -701,7 +701,7 @@ export default function AdminLandingManager() {
                       teacherShowcase: { ...content.teacherShowcase, trialBadge: e.target.value },
                     })
                   }
-                  className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-amber-800 focus:outline-none focus:border-[#0d6efd]"
+                  className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-amber-800 focus:outline-none focus:border-[#772B91]"
                 />
               </div>
 
@@ -718,7 +718,7 @@ export default function AdminLandingManager() {
                       teacherShowcase: { ...content.teacherShowcase, headingPrefix: e.target.value },
                     })
                   }
-                  className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd]"
+                  className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#772B91]"
                 />
               </div>
 
@@ -738,7 +738,7 @@ export default function AdminLandingManager() {
                       },
                     })
                   }
-                  className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-[#C8102E] focus:outline-none focus:border-[#0d6efd]"
+                  className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-[#C8102E] focus:outline-none focus:border-[#772B91]"
                 />
               </div>
             </div>
@@ -756,7 +756,7 @@ export default function AdminLandingManager() {
                     teacherShowcase: { ...content.teacherShowcase, description: e.target.value },
                   })
                 }
-                className="w-full text-xs bg-white border border-slate-300 rounded-xl p-3 text-slate-800 focus:outline-none focus:border-[#0d6efd]"
+                className="w-full text-xs bg-white border border-slate-300 rounded-xl p-3 text-slate-800 focus:outline-none focus:border-[#772B91]"
               />
             </div>
 
@@ -774,7 +774,7 @@ export default function AdminLandingManager() {
                       teacherShowcase: { ...content.teacherShowcase, stepsHeading: e.target.value },
                     })
                   }
-                  className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-slate-800 focus:outline-none focus:border-[#0d6efd]"
+                  className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-slate-800 focus:outline-none focus:border-[#772B91]"
                 />
               </div>
 
@@ -791,7 +791,7 @@ export default function AdminLandingManager() {
                       teacherShowcase: { ...content.teacherShowcase, plansHeading: e.target.value },
                     })
                   }
-                  className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-slate-800 focus:outline-none focus:border-[#0d6efd]"
+                  className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-slate-800 focus:outline-none focus:border-[#772B91]"
                 />
               </div>
             </div>
@@ -840,7 +840,7 @@ export default function AdminLandingManager() {
                       copy[idx] = { ...copy[idx], title: e.target.value };
                       setContent({ ...content, whyUs: copy });
                     }}
-                    className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:border-[#0d6efd]"
+                    className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:border-[#772B91]"
                   />
                   <textarea
                     rows={2}
@@ -850,7 +850,7 @@ export default function AdminLandingManager() {
                       copy[idx] = { ...copy[idx], description: e.target.value };
                       setContent({ ...content, whyUs: copy });
                     }}
-                    className="w-full text-xs bg-white border border-slate-300 rounded-xl p-2.5 text-slate-700 focus:outline-none focus:border-[#0d6efd]"
+                    className="w-full text-xs bg-white border border-slate-300 rounded-xl p-2.5 text-slate-700 focus:outline-none focus:border-[#772B91]"
                   />
                 </div>
               ))}
@@ -889,7 +889,7 @@ export default function AdminLandingManager() {
               <div className="sm:col-span-2">
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-1.5 bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-1.5 bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer"
                 >
                   <FaPlus className="w-3 h-3" />
                   <span>যোগ</span>
@@ -921,7 +921,7 @@ export default function AdminLandingManager() {
                     contact: { ...content.contact, helpline: e.target.value },
                   })
                 }
-                className="w-full text-xs font-mono font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+                className="w-full text-xs font-mono font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#772B91] focus:bg-white"
               />
             </div>
 
@@ -938,7 +938,7 @@ export default function AdminLandingManager() {
                     contact: { ...content.contact, whatsapp: e.target.value },
                   })
                 }
-                className="w-full text-xs font-mono font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+                className="w-full text-xs font-mono font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#772B91] focus:bg-white"
               />
             </div>
           </div>
@@ -957,7 +957,7 @@ export default function AdminLandingManager() {
                     contact: { ...content.contact, email: e.target.value },
                   })
                 }
-                className="w-full text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+                className="w-full text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#772B91] focus:bg-white"
               />
             </div>
 
@@ -974,7 +974,7 @@ export default function AdminLandingManager() {
                     contact: { ...content.contact, hours: e.target.value },
                   })
                 }
-                className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+                className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#772B91] focus:bg-white"
               />
             </div>
           </div>
@@ -993,7 +993,7 @@ export default function AdminLandingManager() {
                     contact: { ...content.contact, address: e.target.value },
                   })
                 }
-                className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+                className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#772B91] focus:bg-white"
               />
             </div>
 
@@ -1010,7 +1010,7 @@ export default function AdminLandingManager() {
                     contact: { ...content.contact, tradeLicense: e.target.value },
                   })
                 }
-                className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+                className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#772B91] focus:bg-white"
               />
             </div>
           </div>
@@ -1028,7 +1028,7 @@ export default function AdminLandingManager() {
                   contact: { ...content.contact, mapUrl: e.target.value },
                 })
               }
-              className="w-full text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+              className="w-full text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#772B91] focus:bg-white"
             />
           </div>
 
@@ -1045,7 +1045,7 @@ export default function AdminLandingManager() {
                   contact: { ...content.contact, academyBio: e.target.value },
                 })
               }
-              className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl p-3 text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+              className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl p-3 text-slate-800 focus:outline-none focus:border-[#772B91] focus:bg-white"
             />
           </div>
         </div>
@@ -1060,7 +1060,7 @@ export default function AdminLandingManager() {
             className="p-5 bg-gradient-to-r from-slate-50 to-blue-50/30 rounded-2xl border border-slate-200 space-y-3"
           >
             <h4 className="text-xs font-black uppercase text-slate-700 tracking-wider flex items-center gap-1.5">
-              <FaPlus className="w-3 h-3 text-[#0d6efd]" /> নতুন সাধারণ প্রশ্ন ও উত্তর যোগ করুন
+              <FaPlus className="w-3 h-3 text-[#772B91]" /> নতুন সাধারণ প্রশ্ন ও উত্তর যোগ করুন
             </h4>
 
             <div>
@@ -1070,7 +1070,7 @@ export default function AdminLandingManager() {
                 placeholder="প্রশ্ন (যেমন: মডেল টেস্টের ফলাফল কীভাবে দেখতে পাব?)"
                 value={newQuestion}
                 onChange={(e) => setNewQuestion(e.target.value)}
-                className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#0d6efd]"
+                className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#772B91]"
               />
             </div>
 
@@ -1081,13 +1081,13 @@ export default function AdminLandingManager() {
                 placeholder="উত্তর লিখুন..."
                 value={newAnswer}
                 onChange={(e) => setNewAnswer(e.target.value)}
-                className="w-full text-xs bg-white border border-slate-300 rounded-xl p-3 text-slate-800 focus:outline-none focus:border-[#0d6efd]"
+                className="w-full text-xs bg-white border border-slate-300 rounded-xl p-3 text-slate-800 focus:outline-none focus:border-[#772B91]"
               />
             </div>
 
             <button
               type="submit"
-              className="inline-flex items-center gap-2 bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xs transition cursor-pointer"
+              className="inline-flex items-center gap-2 bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xs transition cursor-pointer"
             >
               <FaPlus className="w-3 h-3" />
               <span>প্রশ্ন যোগ করুন</span>
@@ -1112,7 +1112,7 @@ export default function AdminLandingManager() {
                 >
                   <div className="space-y-2 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="w-5 h-5 rounded-full bg-blue-100 text-[#0d6efd] text-[10px] font-black flex items-center justify-center shrink-0">
+                      <span className="w-5 h-5 rounded-full bg-blue-100 text-[#772B91] text-[10px] font-black flex items-center justify-center shrink-0">
                         {index + 1}
                       </span>
                       <span
@@ -1134,7 +1134,7 @@ export default function AdminLandingManager() {
                         copy[index] = { ...copy[index], question: e.target.value };
                         setContent({ ...content, faqs: copy });
                       }}
-                      className="w-full text-xs sm:text-sm font-black bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:border-[#0d6efd]"
+                      className="w-full text-xs sm:text-sm font-black bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:border-[#772B91]"
                     />
                     <textarea
                       rows={2}
@@ -1144,7 +1144,7 @@ export default function AdminLandingManager() {
                         copy[index] = { ...copy[index], answer: e.target.value };
                         setContent({ ...content, faqs: copy });
                       }}
-                      className="w-full text-xs bg-white border border-slate-200 rounded-xl p-2.5 text-slate-600 leading-relaxed focus:outline-none focus:border-[#0d6efd]"
+                      className="w-full text-xs bg-white border border-slate-200 rounded-xl p-2.5 text-slate-600 leading-relaxed focus:outline-none focus:border-[#772B91]"
                     />
                   </div>
 

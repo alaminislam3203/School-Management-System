@@ -1110,7 +1110,7 @@ export default function TeacherRoutineMakerPage() {
             type="button"
             disabled={exportingPdf}
             onClick={handleDownloadPdf}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0d6efd] hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#772B91] hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition cursor-pointer disabled:opacity-60"
           >
             {exportingPdf ? (
               <FaSpinner className="w-3.5 h-3.5 animate-spin" />
@@ -1168,7 +1168,7 @@ export default function TeacherRoutineMakerPage() {
                         setShowSavedDrawer(false);
                         toast.success("রুটিন লোড করা হয়েছে!");
                       }}
-                      className="px-2.5 py-1.5 rounded-lg bg-[#051e36] text-white text-[11px] font-bold hover:bg-[#0d6efd] cursor-pointer"
+                      className="px-2.5 py-1.5 rounded-lg bg-[#051e36] text-white text-[11px] font-bold hover:bg-[#772B91] cursor-pointer"
                     >
                       লোড
                     </button>
@@ -1238,7 +1238,7 @@ export default function TeacherRoutineMakerPage() {
                   onChange={(e) =>
                     setRoutine({ ...routine, institutionName: e.target.value })
                   }
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold focus:outline-hidden focus:border-[#0d6efd]"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold focus:outline-hidden focus:border-[#772B91]"
                 />
               </div>
               <div>
@@ -1251,7 +1251,7 @@ export default function TeacherRoutineMakerPage() {
                   onChange={(e) =>
                     setRoutine({ ...routine, institutionAddress: e.target.value })
                   }
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#0d6efd]"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#772B91]"
                 />
               </div>
             </div>
@@ -1267,7 +1267,7 @@ export default function TeacherRoutineMakerPage() {
                   onChange={(e) =>
                     setRoutine({ ...routine, title: e.target.value })
                   }
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold focus:outline-hidden focus:border-[#0d6efd]"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold focus:outline-hidden focus:border-[#772B91]"
                 />
               </div>
               <div>
@@ -1281,7 +1281,7 @@ export default function TeacherRoutineMakerPage() {
                     setRoutine({ ...routine, classLabel: e.target.value })
                   }
                   placeholder="যেমন: ৯ম-১০ম শ্রেণি"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#0d6efd]"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#772B91]"
                 />
               </div>
             </div>
@@ -1298,7 +1298,7 @@ export default function TeacherRoutineMakerPage() {
                     setRoutine({ ...routine, subtitle: e.target.value })
                   }
                   placeholder="শিক্ষাবর্ষ ২০২৬"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#0d6efd]"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#772B91]"
                 />
               </div>
               <div>
@@ -1312,7 +1312,7 @@ export default function TeacherRoutineMakerPage() {
                     setRoutine({ ...routine, watermarkText: e.target.value })
                   }
                   placeholder="ফাঁকা রাখলে জলছাপ থাকবে না"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#0d6efd]"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#772B91]"
                 />
               </div>
               <div>
@@ -1483,7 +1483,7 @@ export default function TeacherRoutineMakerPage() {
                     <button
                       type="button"
                       onClick={handleAddExamRow}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#051e36] text-white text-xs font-bold hover:bg-[#0d6efd] cursor-pointer"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#051e36] text-white text-xs font-bold hover:bg-[#772B91] cursor-pointer"
                     >
                       <FaPlus className="w-3 h-3" />
                       <span>নতুন সারি</span>
@@ -1670,7 +1670,7 @@ export default function TeacherRoutineMakerPage() {
                       <button
                         type="button"
                         onClick={() => handleAddClassPeriod(false)}
-                        className="px-2.5 py-1 rounded-lg bg-[#051e36] hover:bg-[#0d6efd] text-[11px] font-bold text-white cursor-pointer"
+                        className="px-2.5 py-1 rounded-lg bg-[#051e36] hover:bg-[#772B91] text-[11px] font-bold text-white cursor-pointer"
                       >
                         + পিরিয়ড
                       </button>
@@ -1830,7 +1830,7 @@ export default function TeacherRoutineMakerPage() {
                     instructions: e.target.value.split("\n"),
                   })
                 }
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#0d6efd]"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#772B91]"
               />
             </div>
 
@@ -1875,7 +1875,7 @@ export default function TeacherRoutineMakerPage() {
         <div className="xl:col-span-6 space-y-3">
           <div className="no-print flex items-center justify-between px-1">
             <span className="text-xs font-black text-slate-700 flex items-center gap-1.5">
-              <FaCalendarDays className="text-[#0d6efd]" />
+              <FaCalendarDays className="text-[#772B91]" />
               <span>লাইভ প্রিন্ট-রেডি প্রিভিউ ({routine.orientation === "LANDSCAPE" ? "A4 Landscape" : "A4 Portrait"})</span>
             </span>
             <span className="text-[11px] text-slate-500 font-medium">

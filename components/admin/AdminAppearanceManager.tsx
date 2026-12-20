@@ -181,7 +181,7 @@ export default function AdminAppearanceManager() {
   if (loading) {
     return (
       <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-2">
-        <FaClock className="w-7 h-7 text-[#0d6efd] animate-spin mx-auto" />
+        <FaClock className="w-7 h-7 text-[#772B91] animate-spin mx-auto" />
         <p className="text-xs font-bold text-slate-500">
           থিম ও ফন্ট সেটিংস লোড হচ্ছে...
         </p>
@@ -198,7 +198,7 @@ export default function AdminAppearanceManager() {
       {/* Top Action Bar */}
       <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0d6efd] border border-blue-200 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#772B91] border border-blue-200 flex items-center justify-center shrink-0">
             <FaPalette className="w-5 h-5" />
           </div>
           <div>
@@ -234,7 +234,7 @@ export default function AdminAppearanceManager() {
             type="button"
             disabled={saving}
             onClick={handleSave}
-            className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#0d6efd] hover:bg-[#0b5ed7] text-white text-xs sm:text-sm font-black shadow-sm transition cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white text-xs sm:text-sm font-black shadow-sm transition cursor-pointer disabled:opacity-60"
           >
             <FaFloppyDisk className="w-3.5 h-3.5" />
             <span>{saving ? "সেভ হচ্ছে..." : "সেভ ও পাবলিশ করুন"}</span>
@@ -270,7 +270,7 @@ export default function AdminAppearanceManager() {
                 onClick={() => handleApplyPreset(preset.id)}
                 className={`text-left p-4 rounded-2xl border transition-all cursor-pointer relative ${
                   isSelected
-                    ? "border-2 border-[#0d6efd] bg-blue-50/30 shadow-sm"
+                    ? "border-2 border-[#772B91] bg-blue-50/30 shadow-sm"
                     : "border-slate-200 hover:border-slate-300 bg-slate-50/50 hover:bg-white"
                 }`}
               >
@@ -290,7 +290,7 @@ export default function AdminAppearanceManager() {
                     ))}
                   </div>
                   {isSelected && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-black text-[#0d6efd]">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-black text-[#772B91]">
                       <FaCircleCheck className="w-3.5 h-3.5" /> নির্বাচিত
                     </span>
                   )}
@@ -311,7 +311,7 @@ export default function AdminAppearanceManager() {
       {/* Section 2: Custom Color Pickers */}
       <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200 p-5 sm:p-6 space-y-4 shadow-2xs">
         <div className="flex items-center gap-2 pb-3 border-b border-slate-100">
-          <FaSliders className="w-4 h-4 text-[#0d6efd]" />
+          <FaSliders className="w-4 h-4 text-[#772B91]" />
           <div>
             <h3 className="text-sm sm:text-base font-black text-[#0A1E3C]">
               ২. কাস্টম কালার টিউনিং
@@ -376,7 +376,7 @@ export default function AdminAppearanceManager() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <div className="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl border border-slate-200 p-5 sm:p-6 space-y-5 shadow-2xs">
           <div className="flex items-center gap-2 pb-3 border-b border-slate-100">
-            <FaFont className="w-4 h-4 text-[#0d6efd]" />
+            <FaFont className="w-4 h-4 text-[#772B91]" />
             <div>
               <h3 className="text-sm sm:text-base font-black text-[#0A1E3C]">
                 ৩. বাংলা ও ইংরেজি ফন্ট নির্বাচন
@@ -403,7 +403,7 @@ export default function AdminAppearanceManager() {
                     onClick={() => handleFontChange({ banglaFont: font.id })}
                     className={`p-3.5 rounded-xl border text-left transition cursor-pointer space-y-1 ${
                       active
-                        ? "border-2 border-[#0d6efd] bg-blue-50/40"
+                        ? "border-2 border-[#772B91] bg-blue-50/40"
                         : "border-slate-200 bg-slate-50/60 hover:bg-white"
                     }`}
                   >
@@ -412,7 +412,7 @@ export default function AdminAppearanceManager() {
                         {font.label}
                       </span>
                       {active && (
-                        <FaCheck className="w-3.5 h-3.5 text-[#0d6efd] shrink-0" />
+                        <FaCheck className="w-3.5 h-3.5 text-[#772B91] shrink-0" />
                       )}
                     </div>
                     {isAdor && (
@@ -441,7 +441,7 @@ export default function AdminAppearanceManager() {
                     onClick={() => handleFontChange({ banglaFont: font.id })}
                     className={`p-3.5 rounded-xl border text-left transition cursor-pointer space-y-1 ${
                       active
-                        ? "border-2 border-[#0d6efd] bg-blue-50/40"
+                        ? "border-2 border-[#772B91] bg-blue-50/40"
                         : "border-slate-200 bg-slate-50/60 hover:bg-white"
                     }`}
                   >
@@ -450,7 +450,7 @@ export default function AdminAppearanceManager() {
                         {font.label}
                       </span>
                       {active && (
-                        <FaCheck className="w-3.5 h-3.5 text-[#0d6efd] shrink-0" />
+                        <FaCheck className="w-3.5 h-3.5 text-[#772B91] shrink-0" />
                       )}
                     </div>
                     <p
@@ -480,7 +480,7 @@ export default function AdminAppearanceManager() {
                     onClick={() => handleFontChange({ englishFont: font.id })}
                     className={`p-3 rounded-xl border text-left transition cursor-pointer ${
                       active
-                        ? "border-2 border-[#0d6efd] bg-blue-50/40"
+                        ? "border-2 border-[#772B91] bg-blue-50/40"
                         : "border-slate-200 bg-slate-50/60 hover:bg-white"
                     }`}
                   >
@@ -544,7 +544,7 @@ export default function AdminAppearanceManager() {
                       onClick={() => handleFontChange({ cardStyle: st.id })}
                       className={`py-2 px-2 rounded-xl text-[11px] font-bold border transition cursor-pointer ${
                         (settings.cardStyle || "rounded") === st.id
-                          ? "bg-[#0d6efd] text-white border-[#0d6efd]"
+                          ? "bg-[#772B91] text-white border-[#772B91]"
                           : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
                       }`}
                     >

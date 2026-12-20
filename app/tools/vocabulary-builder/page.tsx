@@ -185,7 +185,7 @@ export default function VocabularyBuilderPage() {
               <button
                 type="button"
                 onClick={() => speakWord(w.word)}
-                className="p-2 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-[#0d6efd] cursor-pointer"
+                className="p-2 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-[#772B91] cursor-pointer"
                 title="উচ্চারণ শুনুন"
               >
                 <FaVolumeHigh className="w-3.5 h-3.5" />
@@ -206,7 +206,7 @@ export default function VocabularyBuilderPage() {
         className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4"
       >
         <div className="flex items-center gap-2">
-          <FaBookBookmark className="w-4 h-4 text-[#0d6efd]" />
+          <FaBookBookmark className="w-4 h-4 text-[#772B91]" />
           <h2 className="text-sm font-black text-slate-800">নিজের নতুন শব্দ যুক্ত করুন</h2>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">

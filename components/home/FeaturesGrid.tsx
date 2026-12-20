@@ -162,9 +162,9 @@ export default function FeaturesGrid() {
 
           {/* UCC Style Center Accent Line */}
           <div className="flex items-center justify-center gap-1.5 pt-1">
-            <div className="w-9 h-[3px] bg-[#0d6efd] rounded-full" />
-            <div className="w-3 h-[6px] bg-[#0d6efd] rounded-xs" />
-            <div className="w-9 h-[3px] bg-[#0d6efd] rounded-full" />
+            <div className="w-9 h-[3px] bg-[#772B91] rounded-full" />
+            <div className="w-3 h-[6px] bg-[#772B91] rounded-xs" />
+            <div className="w-9 h-[3px] bg-[#772B91] rounded-full" />
           </div>
 
           <p className="text-xs sm:text-sm text-slate-500 max-w-xl mx-auto pt-1 font-medium">

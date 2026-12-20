@@ -562,7 +562,7 @@ export default function AddResultForm({
                 onClick={() => setExamTitle(preset)}
                 className={`text-[10px] sm:text-[11px] px-2.5 py-0.5 rounded-lg font-semibold transition border ${
                   examTitle === preset
-                    ? "bg-[#0d6efd] text-white border-[#C8102E]"
+                    ? "bg-[#772B91] text-white border-[#C8102E]"
                     : "bg-slate-50 text-slate-600 hover:bg-slate-100 border-slate-200"
                 }`}
               >
@@ -727,7 +727,7 @@ export default function AddResultForm({
                       }}
                       className={`text-[11px] px-2.5 py-1 rounded-lg font-bold transition border flex items-center gap-1.5 ${
                         isSelected
-                          ? "bg-[#0d6efd] text-white border-[#C8102E] shadow-xs"
+                          ? "bg-[#772B91] text-white border-[#C8102E] shadow-xs"
                           : "bg-white text-slate-700 hover:bg-red-50 hover:border-red-200 border-slate-200"
                       }`}
                     >
@@ -1137,7 +1137,7 @@ export default function AddResultForm({
                 type="button"
                 disabled={saving}
                 onClick={() => handleSaveResult(true)}
-                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#0d6efd] hover:bg-[#A00D24] text-white text-xs sm:text-sm font-bold shadow-md transition active:scale-95 disabled:opacity-60 flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#772B91] hover:bg-[#A00D24] text-white text-xs sm:text-sm font-bold shadow-md transition active:scale-95 disabled:opacity-60 flex items-center justify-center gap-2"
                 title="বর্তমান শিক্ষার্থীর নম্বর সেভ করে স্বয়ংক্রিয়ভাবে পরবর্তী রোলে এগিয়ে যান"
               >
                 <FaForwardStep className="w-4 h-4 text-white" />

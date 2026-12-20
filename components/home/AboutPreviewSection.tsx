@@ -48,8 +48,8 @@ export default function AboutPreviewSection() {
         <div className="lg:col-span-7 space-y-4 sm:space-y-5">
           {/* Red Accent Top Bar */}
           <div className="flex items-center gap-1.5">
-            <span className="w-10 sm:w-12 h-1 bg-[#0d6efd] rounded-full block" />
-            <span className="w-2 h-1 bg-[#0d6efd]/40 rounded-full block" />
+            <span className="w-10 sm:w-12 h-1 bg-[#772B91] rounded-full block" />
+            <span className="w-2 h-1 bg-[#772B91]/40 rounded-full block" />
           </div>
 
           {/* Impactful Title */}
@@ -79,7 +79,7 @@ export default function AboutPreviewSection() {
             <Link
               href="/about"
               aria-label="নীলফামারী ক্যাডেট একাডেমি পরিবার সম্পর্কে আরও বিস্তারিত পড়ুন"
-              className="inline-flex items-center gap-2 bg-[#0d6efd] hover:bg-[#A50D26] text-white font-bold text-xs sm:text-sm px-6 py-2.5 rounded-lg shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+              className="inline-flex items-center gap-2 bg-[#772B91] hover:bg-[#A50D26] text-white font-bold text-xs sm:text-sm px-6 py-2.5 rounded-lg shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 active:translate-y-0"
             >
               <span>{about.ctaLabel || "আরও পড়ুন"}</span>
               <FaArrowRight className="w-3.5 h-3.5" />

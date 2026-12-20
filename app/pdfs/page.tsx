@@ -306,7 +306,7 @@ export default function PdfsPage() {
           </div>
           <Link
             href="/login?callbackUrl=/pdfs"
-            className="w-full sm:w-auto px-5 py-2.5 bg-[#0d6efd] hover:bg-[#A50D26] text-white text-xs font-black rounded-xl shadow-md transition transform active:scale-95 text-center shrink-0"
+            className="w-full sm:w-auto px-5 py-2.5 bg-[#772B91] hover:bg-[#A50D26] text-white text-xs font-black rounded-xl shadow-md transition transform active:scale-95 text-center shrink-0"
           >
             লগইন করুন
           </Link>

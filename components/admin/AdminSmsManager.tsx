@@ -444,7 +444,7 @@ export default function AdminSmsManager() {
     <div suppressHydrationWarning className="space-y-6">
       {/* 1. Header & Live Balance Hero Card */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#07172C] via-[#0F2C59] to-[#0A1E3C] p-6 sm:p-8 text-white shadow-xl border border-slate-700/60">
-        <div className="absolute top-0 right-1/4 w-80 h-80 bg-[#0d6efd]/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-1/4 w-80 h-80 bg-[#772B91]/15 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-10 left-10 w-60 h-60 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
@@ -1517,7 +1517,7 @@ export default function AdminSmsManager() {
                 className={`w-full py-2.5 rounded-xl text-white text-xs font-bold flex items-center justify-center gap-2 shadow-xs transition disabled:opacity-50 cursor-pointer ${
                   !isSmsEnabled
                     ? "bg-rose-700 hover:bg-rose-800"
-                    : "bg-[#0d6efd] hover:bg-[#A60D26]"
+                    : "bg-[#772B91] hover:bg-[#A60D26]"
                 }`}
               >
                 {sendingTest ? (

@@ -247,17 +247,17 @@ export default function PhotoResizerPage() {
               onClick={() => selectPreset(p)}
               className={`text-left p-4 rounded-2xl border transition cursor-pointer ${
                 active
-                  ? "bg-[#0A1E3C] border-[#0d6efd] text-white shadow-md"
-                  : "bg-white border-slate-200 text-slate-800 hover:border-[#0d6efd]"
+                  ? "bg-[#0A1E3C] border-[#772B91] text-white shadow-md"
+                  : "bg-white border-slate-200 text-slate-800 hover:border-[#772B91]"
               }`}
             >
               <div className="flex items-center gap-2 font-black text-sm">
                 {p.id === "photo" ? (
-                  <FaImage className={active ? "text-[#facc15]" : "text-[#0d6efd]"} />
+                  <FaImage className={active ? "text-[#facc15]" : "text-[#772B91]"} />
                 ) : p.id === "signature" ? (
-                  <FaSignature className={active ? "text-[#facc15]" : "text-[#0d6efd]"} />
+                  <FaSignature className={active ? "text-[#facc15]" : "text-[#772B91]"} />
                 ) : (
-                  <FaSliders className={active ? "text-[#facc15]" : "text-[#0d6efd]"} />
+                  <FaSliders className={active ? "text-[#facc15]" : "text-[#772B91]"} />
                 )}
                 <span>{p.label}</span>
               </div>
@@ -274,7 +274,7 @@ export default function PhotoResizerPage() {
         <div className="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
           <div
             onClick={() => fileInputRef.current?.click()}
-            className="border-2 border-dashed border-slate-300 hover:border-[#0d6efd] rounded-2xl p-6 text-center cursor-pointer bg-slate-50/70 hover:bg-blue-50/40 transition space-y-2"
+            className="border-2 border-dashed border-slate-300 hover:border-[#772B91] rounded-2xl p-6 text-center cursor-pointer bg-slate-50/70 hover:bg-blue-50/40 transition space-y-2"
           >
             <input
               ref={fileInputRef}
@@ -283,7 +283,7 @@ export default function PhotoResizerPage() {
               className="hidden"
               onChange={(e) => handleFile(e.target.files?.[0])}
             />
-            <div className="w-12 h-12 rounded-2xl bg-blue-100 text-[#0d6efd] flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-2xl bg-blue-100 text-[#772B91] flex items-center justify-center mx-auto">
               <FaUpload className="w-5 h-5" />
             </div>
             <p className="text-sm font-black text-slate-800">
@@ -347,7 +347,7 @@ export default function PhotoResizerPage() {
               onClick={() => setFitMode("cover")}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
                 fitMode === "cover"
-                  ? "bg-[#0d6efd] text-white"
+                  ? "bg-[#772B91] text-white"
                   : "bg-slate-100 text-slate-700"
               }`}
             >
@@ -358,7 +358,7 @@ export default function PhotoResizerPage() {
               onClick={() => setFitMode("contain")}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
                 fitMode === "contain"
-                  ? "bg-[#0d6efd] text-white"
+                  ? "bg-[#772B91] text-white"
                   : "bg-slate-100 text-slate-700"
               }`}
             >
@@ -398,7 +398,7 @@ export default function PhotoResizerPage() {
             type="button"
             disabled={!outputUrl || processing}
             onClick={handleDownload}
-            className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-sm font-black shadow-sm transition cursor-pointer disabled:opacity-50"
+            className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-sm font-black shadow-sm transition cursor-pointer disabled:opacity-50"
           >
             <FaDownload className="w-4 h-4" />
             <span>রিসাইজ করা JPG ডাউনলোড করুন</span>

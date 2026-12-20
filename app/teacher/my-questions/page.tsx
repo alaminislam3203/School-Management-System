@@ -432,7 +432,7 @@ export default function MyQuestionsPage() {
 
         <Link
           href="/teacher/new-question"
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-[#051e36] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#051e36] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors shrink-0"
         >
           <FaPlus className="w-3.5 h-3.5" />
           <span>নতুন প্রশ্ন তৈরি করুন</span>
@@ -795,7 +795,7 @@ export default function MyQuestionsPage() {
                         )}
                         <Link
                           href="/teacher/new-question"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0d6efd] hover:bg-[#051e36] text-white text-xs font-bold transition shadow-2xs"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#772B91] hover:bg-[#051e36] text-white text-xs font-bold transition shadow-2xs"
                         >
                           <FaPlus className="w-3 h-3" />
                           <span>নতুন প্রশ্নপত্র তৈরি করুন</span>

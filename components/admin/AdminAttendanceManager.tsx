@@ -269,7 +269,7 @@ export default function AdminAttendanceManager() {
               type="button"
               onClick={handleSave}
               disabled={saving || loading}
-              className="px-4 py-2.5 bg-[#0d6efd] hover:bg-[#A50D26] text-white font-bold text-xs rounded-sm shadow-sm transition flex items-center gap-2 disabled:opacity-70 cursor-pointer"
+              className="px-4 py-2.5 bg-[#772B91] hover:bg-[#A50D26] text-white font-bold text-xs rounded-sm shadow-sm transition flex items-center gap-2 disabled:opacity-70 cursor-pointer"
             >
               <FaFloppyDisk className="w-3.5 h-3.5" />
               <span>{saving ? "সংরক্ষণ হচ্ছে..." : "হাজিরা সংরক্ষণ করুন"}</span>
@@ -286,7 +286,7 @@ export default function AdminAttendanceManager() {
               onClick={() => setSelectedClass(cls)}
               className={`px-4 py-2 rounded-sm text-xs font-bold transition whitespace-nowrap ${
                 selectedClass === cls
-                  ? "bg-[#0d6efd] text-white shadow-xs"
+                  ? "bg-[#772B91] text-white shadow-xs"
                   : "bg-slate-100 text-slate-700 hover:bg-red-50 hover:text-[#C8102E]"
               }`}
             >

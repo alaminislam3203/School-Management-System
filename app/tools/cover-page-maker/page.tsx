@@ -47,7 +47,7 @@ export default function CoverPageMakerPage() {
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-xs font-black cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-black cursor-pointer self-start sm:self-auto"
         >
           <FaPrint className="w-3.5 h-3.5" />
           <span>কভার পেজ প্রিন্ট / PDF</span>
@@ -58,7 +58,7 @@ export default function CoverPageMakerPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3 no-print">
           <h2 className="text-sm font-black text-slate-800 flex items-center gap-1.5">
-            <FaFileLines className="text-[#0d6efd]" /> তথ্য পূরণ করুন
+            <FaFileLines className="text-[#772B91]" /> তথ্য পূরণ করুন
           </h2>
           {[
             {
@@ -103,8 +103,8 @@ export default function CoverPageMakerPage() {
             id="printableArea"
             className="bg-white rounded-2xl border-4 border-double border-[#0A1E3C] p-8 sm:p-12 shadow-md space-y-8 text-center min-h-[600px] flex flex-col justify-between"
           >
-            <div className="space-y-2 border-b-2 border-[#0d6efd]/30 pb-6">
-              <p className="text-xs font-black uppercase tracking-[0.2em] text-[#0d6efd]">
+            <div className="space-y-2 border-b-2 border-[#772B91]/30 pb-6">
+              <p className="text-xs font-black uppercase tracking-[0.2em] text-[#772B91]">
                 {docType}
               </p>
               <h2 className="text-2xl sm:text-3xl font-black text-[#0A1E3C]">
@@ -113,7 +113,7 @@ export default function CoverPageMakerPage() {
             </div>
 
             <div className="space-y-3 py-4">
-              <span className="inline-block px-4 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-black text-[#0d6efd]">
+              <span className="inline-block px-4 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-black text-[#772B91]">
                 বিষয়: {subject}
               </span>
               <h3 className="text-xl sm:text-2xl font-black text-slate-900 leading-snug">
@@ -123,7 +123,7 @@ export default function CoverPageMakerPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left bg-slate-50 p-5 rounded-2xl border border-slate-200 text-xs">
               <div className="space-y-1.5">
-                <p className="text-[10px] font-black uppercase text-[#0d6efd]">
+                <p className="text-[10px] font-black uppercase text-[#772B91]">
                   প্রস্তুতকারী (Submitted By)
                 </p>
                 <p className="font-black text-slate-900 text-sm">
@@ -133,7 +133,7 @@ export default function CoverPageMakerPage() {
                 <p className="font-bold text-slate-700">রোল নং: {roll}</p>
               </div>
               <div className="space-y-1.5 sm:border-l sm:border-slate-200 sm:pl-4">
-                <p className="text-[10px] font-black uppercase text-[#0d6efd]">
+                <p className="text-[10px] font-black uppercase text-[#772B91]">
                   জমা গ্রহীতা (Submitted To)
                 </p>
                 <p className="font-black text-slate-900 text-sm">

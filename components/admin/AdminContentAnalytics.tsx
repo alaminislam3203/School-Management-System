@@ -64,7 +64,7 @@ export default function AdminContentAnalytics() {
       {/* Header */}
       <div className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0d6efd] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#772B91] flex items-center justify-center shrink-0">
             <FaMagnifyingGlassChart className="w-5 h-5" />
           </div>
           <div>
@@ -105,7 +105,7 @@ export default function AdminContentAnalytics() {
 
       {loading && !report ? (
         <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center">
-          <FaSpinner className="w-6 h-6 animate-spin text-[#0d6efd] mx-auto" />
+          <FaSpinner className="w-6 h-6 animate-spin text-[#772B91] mx-auto" />
         </div>
       ) : (
         <>
@@ -119,7 +119,7 @@ export default function AdminContentAnalytics() {
             </div>
             <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
               <p className="text-xs font-bold text-slate-500">ইউনিক টপিক</p>
-              <p className="text-2xl font-black text-[#0d6efd] mt-1">
+              <p className="text-2xl font-black text-[#772B91] mt-1">
                 {report?.uniqueQueries ?? 0}
               </p>
             </div>
@@ -146,7 +146,7 @@ export default function AdminContentAnalytics() {
             {/* Top Demanded Keywords */}
             <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
               <h3 className="text-sm font-black text-slate-900 flex items-center gap-2">
-                <FaBookOpen className="text-[#0d6efd]" />
+                <FaBookOpen className="text-[#772B91]" />
                 <span>সবচেয়ে বেশি খোঁজা বিষয় ও চাহিদা</span>
               </h3>
 
@@ -182,7 +182,7 @@ export default function AdminContentAnalytics() {
                         </div>
                       </div>
 
-                      <span className="px-2.5 py-1 rounded-lg bg-blue-100 text-[#0d6efd] text-xs font-black shrink-0">
+                      <span className="px-2.5 py-1 rounded-lg bg-blue-100 text-[#772B91] text-xs font-black shrink-0">
                         {kw.count} বার
                       </span>
                     </div>

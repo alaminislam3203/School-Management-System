@@ -47,7 +47,7 @@ export const DEFAULT_APPEARANCE: SiteAppearanceSettings = {
   themePreset: "default",
   primaryColor: "#0A1E3C",
   secondaryColor: "#0F2C59",
-  accentColor: "#0d6efd",
+  accentColor: "#772B91",
   highlightColor: "#C8102E",
   backgroundColor: "#F4F6F9",
   sidebarColor: "#051e36",
@@ -65,7 +65,7 @@ export const THEME_PRESETS: ThemePresetOption[] = [
     subtitle: "নেভি ব্লু, ক্রিমসন রেড ও ইলেকট্রিক ব্লু",
     primaryColor: "#0A1E3C",
     secondaryColor: "#0F2C59",
-    accentColor: "#0d6efd",
+    accentColor: "#772B91",
     highlightColor: "#C8102E",
     backgroundColor: "#F4F6F9",
     sidebarColor: "#051e36",
@@ -315,11 +315,11 @@ html, body {
 .bg-nova-gradient, .bg-slogan-gradient {
   background: linear-gradient(135deg, ${s.highlightColor} 0%, ${s.primaryColor} 100%) !important;
 }
-[class*="bg-[#0d6efd]"] { background-color: ${s.accentColor} !important; }
-[class*="text-[#0d6efd]"] { color: ${s.accentColor} !important; }
-[class*="border-[#0d6efd]"] { border-color: ${s.accentColor} !important; }
-[class*="hover:bg-[#0d6efd]"]:hover { background-color: ${s.accentColor} !important; }
-[class*="hover:text-[#0d6efd]"]:hover { color: ${s.accentColor} !important; }
+[class*="bg-[#772B91]"] { background-color: ${s.accentColor} !important; }
+[class*="text-[#772B91]"] { color: ${s.accentColor} !important; }
+[class*="border-[#772B91]"] { border-color: ${s.accentColor} !important; }
+[class*="hover:bg-[#772B91]"]:hover { background-color: ${s.accentColor} !important; }
+[class*="hover:text-[#772B91]"]:hover { color: ${s.accentColor} !important; }
 
 [class*="bg-[#0A1E3C]"], [class*="bg-[#0a192f]"] { background-color: ${s.primaryColor} !important; }
 [class*="text-[#0A1E3C]"] { color: ${s.primaryColor} !important; }

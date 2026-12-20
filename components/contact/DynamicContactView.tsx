@@ -291,7 +291,7 @@ export default function DynamicContactView({
               rel="noopener noreferrer"
               className="group relative bg-slate-50/70 hover:bg-white rounded-2xl p-3.5 sm:p-5 lg:p-6 border border-slate-200/80 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
             >
-              <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center mb-3 sm:mb-5 text-white bg-[#0F2C59] group-hover:scale-105 group-hover:bg-[#0d6efd] transition-all duration-300 shadow-md">
+              <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center mb-3 sm:mb-5 text-white bg-[#0F2C59] group-hover:scale-105 group-hover:bg-[#772B91] transition-all duration-300 shadow-md">
                 <IconComponent className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div className="space-y-0.5 sm:space-y-1">
@@ -348,7 +348,7 @@ export default function DynamicContactView({
                     }
                     className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs font-bold transition cursor-pointer ${
                       formData.userType === "student_parent"
-                        ? "bg-[#0d6efd] text-white border-[#0d6efd] shadow-xs"
+                        ? "bg-[#772B91] text-white border-[#772B91] shadow-xs"
                         : "bg-white text-slate-700 border-slate-200 hover:border-slate-300"
                     }`}
                   >
@@ -400,7 +400,7 @@ export default function DynamicContactView({
                       onChange={handleInputChange}
                       required
                       placeholder="আপনার নাম লিখুন"
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#0d6efd] focus:outline-none transition text-sm"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#772B91] focus:outline-none transition text-sm"
                     />
                   </div>
                 </div>
@@ -423,7 +423,7 @@ export default function DynamicContactView({
                       value={formData.phone}
                       onChange={handleInputChange}
                       placeholder="01XXXXXXXXX"
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#0d6efd] focus:outline-none transition text-sm font-mono"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#772B91] focus:outline-none transition text-sm font-mono"
                     />
                   </div>
                 </div>
@@ -450,7 +450,7 @@ export default function DynamicContactView({
                       onChange={handleInputChange}
                       required
                       placeholder="name@example.com"
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#0d6efd] focus:outline-none transition text-sm"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#772B91] focus:outline-none transition text-sm"
                     />
                   </div>
                 </div>
@@ -473,7 +473,7 @@ export default function DynamicContactView({
                         ? "যেমন: টিচার প্যানেল ও OMR ট্রায়াল"
                         : "যেমন: ৭ম শ্রেণি ভর্তি বা মডেল টেস্ট"
                     }
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#0d6efd] focus:outline-none transition text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#772B91] focus:outline-none transition text-sm"
                   />
                 </div>
               </div>
@@ -544,7 +544,7 @@ export default function DynamicContactView({
                   required
                   rows={4}
                   placeholder="আপনার জিজ্ঞাসা, শ্রেণি/প্রতিষ্ঠানের নাম ও বিস্তারিত তথ্য লিখুন..."
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#0d6efd] focus:outline-none transition text-sm resize-none"
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#772B91] focus:outline-none transition text-sm resize-none"
                 />
               </div>
 
@@ -552,7 +552,7 @@ export default function DynamicContactView({
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#0F2C59] hover:bg-[#0d6efd] text-white font-bold py-3 rounded-xl transition-all duration-200 shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="w-full bg-[#0F2C59] hover:bg-[#772B91] text-white font-bold py-3 rounded-xl transition-all duration-200 shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {loading ? (
                   <>

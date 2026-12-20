@@ -94,7 +94,7 @@ export default function DocumentScannerPage() {
         <div className="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
           <div
             onClick={() => fileRef.current?.click()}
-            className="border-2 border-dashed border-slate-300 hover:border-[#0d6efd] rounded-xl p-6 text-center cursor-pointer bg-slate-50/70"
+            className="border-2 border-dashed border-slate-300 hover:border-[#772B91] rounded-xl p-6 text-center cursor-pointer bg-slate-50/70"
           >
             <input
               ref={fileRef}
@@ -103,7 +103,7 @@ export default function DocumentScannerPage() {
               className="hidden"
               onChange={(e) => handleFile(e.target.files?.[0])}
             />
-            <FaUpload className="w-8 h-8 text-[#0d6efd] mx-auto mb-2" />
+            <FaUpload className="w-8 h-8 text-[#772B91] mx-auto mb-2" />
             <p className="text-xs sm:text-sm font-bold text-slate-700">
               বই, খাতা বা কাগজের ছবি আপলোড করুন
             </p>
@@ -165,14 +165,14 @@ export default function DocumentScannerPage() {
         <div className="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-black text-slate-800 flex items-center gap-1.5">
-              <FaWandMagicSparkles className="text-[#0d6efd]" /> স্ক্যান প্রিভিউ
+              <FaWandMagicSparkles className="text-[#772B91]" /> স্ক্যান প্রিভিউ
             </h2>
             {outputUrl && (
               <a
                 href={outputUrl}
                 download={`scanned-doc-${Date.now()}.jpg`}
                 onClick={() => toast.success("স্ক্যান কপি ডাউনলোড হয়েছে!")}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-xs font-bold"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-bold"
               >
                 <FaDownload className="w-3.5 h-3.5" /> ডাউনলোড করুন
               </a>

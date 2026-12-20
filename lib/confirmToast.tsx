@@ -21,7 +21,7 @@ export const showConfirmToast = ({
   message,
   confirmText = "হ্যাঁ, নিশ্চিত করুন",
   cancelText = "বাতিল",
-  confirmButtonClass = "bg-[#0d6efd] hover:bg-[#A50D26]",
+  confirmButtonClass = "bg-[#772B91] hover:bg-[#A50D26]",
   onConfirm,
 }: ConfirmToastOptions) => {
   // Dismiss any existing toast first so confirmation is clean and immediate

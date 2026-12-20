@@ -386,7 +386,7 @@ export default function OneClickQuestionDemoSection() {
               </span>
               <Link
                 href="/teacher/new-question"
-                className="inline-flex items-center gap-1 font-bold text-[#0d6efd] hover:underline"
+                className="inline-flex items-center gap-1 font-bold text-[#772B91] hover:underline"
               >
                 <span>ফুল স্টুডিও খুলুন</span>
                 <FaArrowRight className="w-2.5 h-2.5" />

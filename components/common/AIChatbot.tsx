@@ -303,7 +303,7 @@ function formatTextClean(text = "") {
           href={part}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-0.5 text-[#0d6efd] underline underline-offset-2 font-semibold"
+          className="inline-flex items-center gap-0.5 text-[#772B91] underline underline-offset-2 font-semibold"
         >
           Link
           <ArrowUpRight size={12} />
@@ -2730,7 +2730,7 @@ export default function AIChatbot() {
             setShowProactiveTeaser(false);
             setUnreadCount(0);
           }}
-          className="mb-3 max-w-[290px] bg-white border border-slate-200 rounded-2xl shadow-2xl p-3.5 cursor-pointer hover:border-[#0d6efd] transition animate-in fade-in slide-in-from-bottom-2"
+          className="mb-3 max-w-[290px] bg-white border border-slate-200 rounded-2xl shadow-2xl p-3.5 cursor-pointer hover:border-[#772B91] transition animate-in fade-in slide-in-from-bottom-2"
         >
           <div className="flex items-start justify-between gap-2 mb-1">
             <div className="flex items-center gap-2">
@@ -3670,7 +3670,7 @@ export default function AIChatbot() {
                     <div className="bg-white border border-slate-200 rounded-2xl rounded-bl-sm px-3.5 py-2.5 flex items-center gap-1.5 shadow-xs">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#0F2C59] animate-bounce" />
                       <span className="w-1.5 h-1.5 rounded-full bg-[#C8102E] animate-bounce [animation-delay:0.15s]" />
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#0d6efd] animate-bounce [animation-delay:0.3s]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#772B91] animate-bounce [animation-delay:0.3s]" />
                     </div>
                   </div>
                 )}

@@ -98,7 +98,7 @@ export default function StudentMistakesPage() {
               onClick={() => setSubjectFilter(sub)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                 subjectFilter === sub
-                  ? "bg-[#0d6efd] text-white shadow-xs"
+                  ? "bg-[#772B91] text-white shadow-xs"
                   : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
               }`}
             >
@@ -130,7 +130,7 @@ export default function StudentMistakesPage() {
           </p>
           <Link
             href="/quiz"
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0d6efd] text-white text-xs font-bold"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#772B91] text-white text-xs font-bold"
           >
             কুইজ প্র্যাকটিস করুন <FaArrowRight className="w-3 h-3" />
           </Link>
@@ -149,7 +149,7 @@ export default function StudentMistakesPage() {
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="px-2.5 py-0.5 rounded-lg bg-blue-50 text-[#0d6efd] border border-blue-200 text-[11px] font-bold">
+                    <span className="px-2.5 py-0.5 rounded-lg bg-blue-50 text-[#772B91] border border-blue-200 text-[11px] font-bold">
                       শ্রেণি {item.classGrade} • {item.subject}
                     </span>
                     {item.mastered && (

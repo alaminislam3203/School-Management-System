@@ -228,7 +228,7 @@ export default function TeacherQuestionBankPage() {
                         <button
                           type="button"
                           onClick={() => handleLoadIntoMaker(s)}
-                          className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-xs font-black transition cursor-pointer"
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-black transition cursor-pointer"
                         >
                           <FaWandMagicSparkles className="w-3 h-3" />
                           <span>১ ক্লিকে প্রশ্নপত্রে নিন</span>
@@ -294,7 +294,7 @@ export default function TeacherQuestionBankPage() {
                         }`}
                       >
                         <div className="flex-1 min-h-[145px] sm:min-h-[165px] px-4 py-6 flex flex-col items-center justify-center gap-2">
-                          <span className="text-sm sm:text-base font-bold text-slate-900 leading-snug group-hover:text-[#0d6efd] transition-colors">
+                          <span className="text-sm sm:text-base font-bold text-slate-900 leading-snug group-hover:text-[#772B91] transition-colors">
                             {card.institution}
                           </span>
                           {count > 0 && (
@@ -402,7 +402,7 @@ export default function TeacherQuestionBankPage() {
               <button
                 type="button"
                 onClick={() => handleLoadIntoMaker(previewSet)}
-                className="px-4 py-2 rounded-xl bg-[#0d6efd] text-white text-xs font-black cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#772B91] text-white text-xs font-black cursor-pointer"
               >
                 ১ ক্লিকে প্রশ্নপত্রে নিন
               </button>

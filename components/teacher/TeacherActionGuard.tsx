@@ -279,7 +279,7 @@ export default function TeacherActionGuard({
           {needsInstitutionRegistration ? (
             <Link
               href="/teacher/institution"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0d6efd] hover:bg-blue-600 text-white text-xs font-bold transition shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#772B91] hover:bg-blue-600 text-white text-xs font-bold transition shadow-2xs"
             >
               <FaBuildingColumns className="w-3 h-3" />
               <span>প্রতিষ্ঠান রেজিস্ট্রেশন করুন</span>
@@ -288,7 +288,7 @@ export default function TeacherActionGuard({
             <>
               <Link
                 href="/teacher/register"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0d6efd] hover:bg-blue-600 text-white text-xs font-bold transition shadow-2xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#772B91] hover:bg-blue-600 text-white text-xs font-bold transition shadow-2xs"
               >
                 <FaUserPlus className="w-3 h-3" />
                 <span>শিক্ষক রেজিস্ট্রেশন</span>

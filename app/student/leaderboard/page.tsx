@@ -267,7 +267,7 @@ export default function StudentLeaderboardPage() {
                   onClick={() => setSelectedSubject(sub.id)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${
                     active
-                      ? "bg-[#0d6efd] text-white shadow-md"
+                      ? "bg-[#772B91] text-white shadow-md"
                       : "bg-white/5 hover:bg-white/10 text-slate-300"
                   }`}
                 >
@@ -452,7 +452,7 @@ export default function StudentLeaderboardPage() {
                 <div
                   style={{
                     background:
-                      "linear-gradient(155deg, #0d6efd 0%, #0F2C59 50%, #051e36 100%)",
+                      "linear-gradient(155deg, #772B91 0%, #0F2C59 50%, #051e36 100%)",
                   }}
                   className="rounded-3xl p-6 sm:p-7 border border-[#facc15]/60 shadow-[0_20px_50px_rgba(13,110,253,0.4)] relative overflow-hidden backdrop-blur-md flex flex-col justify-between min-h-[420px] md:-translate-y-6 z-20 group transition-all duration-300 md:order-2"
                 >
@@ -672,7 +672,7 @@ export default function StudentLeaderboardPage() {
                       className={`rounded-2xl sm:rounded-full bg-[#04172a]/90 hover:bg-[#072545] border p-2.5 sm:px-6 sm:py-3.5 flex items-center justify-between gap-3 shadow-lg hover:shadow-2xl transition-all duration-200 group ${
                         mine
                           ? "border-[#facc15] ring-1 ring-[#facc15]/40"
-                          : "border-[#154673] hover:border-[#0d6efd]"
+                          : "border-[#154673] hover:border-[#772B91]"
                       }`}
                     >
                       <div className="flex items-center gap-3 sm:gap-4 min-w-0">

@@ -236,7 +236,7 @@ export default function TeacherSubscriptionPage() {
           <div className="pt-6">
             <Link
               href={`/payment?scope=teacher_subscription&plan=YEARLY&returnUrl=${encodeURIComponent("/teacher/subscription")}`}
-              className="w-full py-2.5 rounded-xl bg-[#0d6efd] hover:bg-slate-800 text-white font-black text-xs transition-colors shadow-md flex items-center justify-center gap-1.5"
+              className="w-full py-2.5 rounded-xl bg-[#772B91] hover:bg-slate-800 text-white font-black text-xs transition-colors shadow-md flex items-center justify-center gap-1.5"
             >
               <span>বার্ষিক প্ল্যান নিন (৳২৯৯)</span>
               <FaArrowRight className="w-3 h-3" />
@@ -248,7 +248,7 @@ export default function TeacherSubscriptionPage() {
       {/* Subscription Policy matching SRS Page 3 */}
       <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
         <h3 className="text-sm sm:text-base font-black text-slate-800 mb-3 flex items-center gap-2">
-          <FaShieldHalved className="text-[#0d6efd] w-4 h-4" />
+          <FaShieldHalved className="text-[#772B91] w-4 h-4" />
           <span>সাবস্ক্রিপশন নীতিমালা ও নিশ্চয়তা (Subscription Policy)</span>
         </h3>
         <ul className="space-y-2 text-xs text-slate-600 font-medium leading-relaxed list-disc list-inside">

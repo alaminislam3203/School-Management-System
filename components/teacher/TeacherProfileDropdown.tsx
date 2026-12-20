@@ -118,7 +118,7 @@ export default function TeacherProfileDropdown({
                   type="button"
                   onClick={handleCopyEmail}
                   title="ইমেইল কপি করুন"
-                  className="inline-flex items-center gap-1 text-[10.5px] text-slate-500 hover:text-[#0d6efd] font-mono truncate max-w-full cursor-pointer mt-0.5"
+                  className="inline-flex items-center gap-1 text-[10.5px] text-slate-500 hover:text-[#772B91] font-mono truncate max-w-full cursor-pointer mt-0.5"
                 >
                   <span className="truncate">{email}</span>
                   {emailCopied ? (
@@ -141,7 +141,7 @@ export default function TeacherProfileDropdown({
             <Link
               href="/teacher/account"
               onClick={() => setOpen(false)}
-              className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-[#0d6efd] transition text-left"
+              className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-[#772B91] transition text-left"
             >
               <FiUser size={14} className="text-slate-500" />
               <span>আমার অ্যাকাউন্ট</span>
@@ -150,7 +150,7 @@ export default function TeacherProfileDropdown({
             <Link
               href="/teacher/institution"
               onClick={() => setOpen(false)}
-              className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-[#0d6efd] transition text-left"
+              className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-[#772B91] transition text-left"
             >
               <FiSettings size={14} className="text-slate-500" />
               <span>প্রতিষ্ঠানের সেটিংস</span>
@@ -159,7 +159,7 @@ export default function TeacherProfileDropdown({
             <Link
               href="/teacher/subscription"
               onClick={() => setOpen(false)}
-              className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-[#0d6efd] transition text-left"
+              className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-[#772B91] transition text-left"
             >
               <FiCreditCard size={14} className="text-slate-500" />
               <span>সাবস্ক্রিপশন ও প্ল্যান</span>
@@ -169,7 +169,7 @@ export default function TeacherProfileDropdown({
               href="/"
               target="_blank"
               onClick={() => setOpen(false)}
-              className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-[#0d6efd] transition text-left"
+              className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-[#772B91] transition text-left"
             >
               <FiExternalLink size={14} className="text-slate-500" />
               <span>মেইন ওয়েবসাইট ভিজিট</span>

@@ -104,7 +104,7 @@ export default function StudyPlannerPage() {
           className="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4"
         >
           <div className="flex items-center gap-2">
-            <FaCalendarCheck className="w-4 h-4 text-[#0d6efd]" />
+            <FaCalendarCheck className="w-4 h-4 text-[#772B91]" />
             <h2 className="text-sm font-black text-slate-800">নতুন পড়ার টাস্ক যোগ করুন</h2>
           </div>
 
@@ -144,7 +144,7 @@ export default function StudyPlannerPage() {
 
           <button
             type="submit"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-slate-800 text-white text-xs sm:text-sm font-black cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#772B91] hover:bg-slate-800 text-white text-xs sm:text-sm font-black cursor-pointer"
           >
             <FaPlus className="w-3.5 h-3.5" />
             <span>রুটিনে যোগ করুন</span>

@@ -366,7 +366,7 @@ export default function PdfCard({
                 title="স্যাম্পল নমুনা প্রিভিউ দেখুন"
                 className="inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 py-2 sm:py-3 rounded-xl sm:rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-[11px] sm:text-xs transition shrink-0 cursor-pointer"
               >
-                <FaEye className="w-3.5 h-3.5 text-[#0d6efd]" />
+                <FaEye className="w-3.5 h-3.5 text-[#772B91]" />
                 <span className="hidden sm:inline">নমুনা</span>
               </button>
             )}

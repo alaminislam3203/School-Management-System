@@ -518,7 +518,7 @@ export default function AdminCustomExamsTab({
       {/* 1. TOP HEADER & STATS */}
       <div className="bg-gradient-to-r from-[#0A1E3C] via-[#0F2C59] to-[#200A18] text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0d6efd] text-white text-xs font-bold">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#772B91] text-white text-xs font-bold">
             <FaBullseye className="w-3.5 h-3.5" />
             <span>কাস্টম MCQ এক্সাম কন্ট্রোল</span>
           </div>
@@ -544,7 +544,7 @@ export default function AdminCustomExamsTab({
           <button
             type="button"
             onClick={handleOpenCreateModal}
-            className="px-5 py-3 rounded-2xl bg-[#0d6efd] hover:bg-[#A50D26] text-white font-black text-xs shadow-lg transition active:scale-95 flex items-center gap-2 cursor-pointer"
+            className="px-5 py-3 rounded-2xl bg-[#772B91] hover:bg-[#A50D26] text-white font-black text-xs shadow-lg transition active:scale-95 flex items-center gap-2 cursor-pointer"
           >
             <FaPlus className="w-3.5 h-3.5" />
             <span>নতুন পরীক্ষা তৈরি করুন</span>
@@ -969,7 +969,7 @@ export default function AdminCustomExamsTab({
                       }}
                       className={`px-3 py-1 text-xs font-black rounded-lg transition inline-flex items-center gap-1.5 ${
                         formIsPaid
-                          ? "bg-[#0d6efd] text-white shadow-xs"
+                          ? "bg-[#772B91] text-white shadow-xs"
                           : "text-slate-600 hover:text-slate-900"
                       }`}
                     >
@@ -1055,7 +1055,7 @@ export default function AdminCustomExamsTab({
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="px-5 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-[#A50D26] text-white font-black text-xs shadow-md transition disabled:opacity-50 flex items-center gap-2 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#A50D26] text-white font-black text-xs shadow-md transition disabled:opacity-50 flex items-center gap-2 cursor-pointer"
                 >
                   <FaCheck className="w-3.5 h-3.5" />
                   <span>{isSaving ? "সংরক্ষণ হচ্ছে..." : "সংরক্ষণ করুন"}</span>
@@ -1128,7 +1128,7 @@ export default function AdminCustomExamsTab({
                       <span>স্যাম্পল JSON ডাউনলোড</span>
                     </button>
 
-                    <label className="px-4 py-2 rounded-xl bg-[#0d6efd] hover:bg-[#A50D26] text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-sm active:scale-95">
+                    <label className="px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#A50D26] text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-sm active:scale-95">
                       <FaCloudArrowUp className="w-3.5 h-3.5" />
                       <span>.JSON ফাইল সিলেক্ট করুন</span>
                       <input
@@ -1427,7 +1427,7 @@ export default function AdminCustomExamsTab({
                   type="button"
                   onClick={handleSaveQuestionsToExam}
                   disabled={isSavingQuestions}
-                  className="px-6 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-[#A50D26] text-white font-black text-xs shadow-md transition disabled:opacity-50 flex items-center gap-2 cursor-pointer active:scale-95"
+                  className="px-6 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#A50D26] text-white font-black text-xs shadow-md transition disabled:opacity-50 flex items-center gap-2 cursor-pointer active:scale-95"
                 >
                   <FaCheck className="w-3.5 h-3.5" />
                   <span>

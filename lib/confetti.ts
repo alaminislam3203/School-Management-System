@@ -13,7 +13,7 @@ interface ConfettiParticle {
 }
 
 const COLORS = [
-  "#0d6efd",
+  "#772B91",
   "#facc15",
   "#10b981",
   "#C8102E",

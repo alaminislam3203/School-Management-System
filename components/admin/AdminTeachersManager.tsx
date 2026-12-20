@@ -186,10 +186,10 @@ export default function AdminTeachersManager() {
           </p>
         </div>
         <div className="bg-white rounded-2xl border border-blue-200/80 p-4 shadow-2xs">
-          <p className="text-[11px] font-bold text-[#0d6efd]">
+          <p className="text-[11px] font-bold text-[#772B91]">
             পেইড সাবস্ক্রাইবার
           </p>
-          <p className="text-2xl font-black text-[#0d6efd] mt-1">
+          <p className="text-2xl font-black text-[#772B91] mt-1">
             {stats.paid}
           </p>
         </div>
@@ -212,7 +212,7 @@ export default function AdminTeachersManager() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="প্রতিষ্ঠানের নাম, শিক্ষক, ইমেইল বা জেলা খুঁজুন..."
-            className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white transition"
+            className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#772B91] focus:bg-white transition"
           />
         </div>
 
@@ -255,7 +255,7 @@ export default function AdminTeachersManager() {
       {/* Institutions List */}
       {loading ? (
         <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-2">
-          <FaClock className="w-7 h-7 text-[#0d6efd] animate-spin mx-auto" />
+          <FaClock className="w-7 h-7 text-[#772B91] animate-spin mx-auto" />
           <p className="text-xs font-bold text-slate-500">
             টিচার প্রতিষ্ঠানসমূহ লোড হচ্ছে...
           </p>
@@ -318,7 +318,7 @@ export default function AdminTeachersManager() {
                       </span>
 
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200">
-                        <FaClock className="w-2.5 h-2.5 text-[#0d6efd]" />
+                        <FaClock className="w-2.5 h-2.5 text-[#772B91]" />
                         বাকি: {daysLeft} দিন
                       </span>
 
@@ -368,7 +368,7 @@ export default function AdminTeachersManager() {
 
                     <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px]">
                       <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 font-bold text-slate-700">
-                        <FaUserGroup className="w-3 h-3 text-[#0d6efd]" />
+                        <FaUserGroup className="w-3 h-3 text-[#772B91]" />
                         শিক্ষার্থী: {inst.approvedStudents || 0} অনুমোদিত
                         {inst.pendingStudents
                           ? ` (${inst.pendingStudents} পেন্ডিং)`
@@ -400,7 +400,7 @@ export default function AdminTeachersManager() {
                             subscriptionPlan: e.target.value,
                           })
                         }
-                        className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800 focus:outline-none focus:border-[#0d6efd] cursor-pointer"
+                        className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800 focus:outline-none focus:border-[#772B91] cursor-pointer"
                       >
                         <option value="FREE_TRIAL">ফ্রি ট্রায়াল</option>
                         <option value="MONTHLY">মাসিক প্ল্যান (৳৪৯)</option>
@@ -455,7 +455,7 @@ export default function AdminTeachersManager() {
                         }
                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition cursor-pointer disabled:opacity-60"
                       >
-                        <FaCalendarPlus className="w-3 h-3 text-[#0d6efd]" />
+                        <FaCalendarPlus className="w-3 h-3 text-[#772B91]" />
                         <span>+৯০ দিন</span>
                       </button>
                     </div>

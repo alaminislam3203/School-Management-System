@@ -171,7 +171,7 @@ export default function StudentStreakBadge({ isLoggedIn }: { isLoggedIn: boolean
             </div>
             <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-[#0d6efd] to-[#facc15] transition-all duration-500"
+                className="h-full bg-gradient-to-r from-[#772B91] to-[#facc15] transition-all duration-500"
                 style={{ width: `${data.rankInfo.progressPercent}%` }}
               />
             </div>
@@ -182,7 +182,7 @@ export default function StudentStreakBadge({ isLoggedIn }: { isLoggedIn: boolean
               type="button"
               onClick={handleCheckIn}
               disabled={checkingIn}
-              className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#0A1E3C] hover:bg-[#0d6efd] text-white text-xs font-bold transition cursor-pointer disabled:opacity-60"
+              className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#0A1E3C] hover:bg-[#772B91] text-white text-xs font-bold transition cursor-pointer disabled:opacity-60"
             >
               <FaFire className="w-3.5 h-3.5 text-orange-400" />
               <span>

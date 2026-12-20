@@ -242,7 +242,7 @@ export default function AdminGalleryManager() {
                 setShowForm(!showForm);
               }
             }}
-            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-[#A00D24] text-white text-xs font-bold shadow-xs transition active:scale-95"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#A00D24] text-white text-xs font-bold shadow-xs transition active:scale-95"
           >
             {showForm ? (
               <>
@@ -461,7 +461,7 @@ export default function AdminGalleryManager() {
               <button
                 type="submit"
                 disabled={saving || uploadingImage}
-                className="px-6 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-[#A00D24] text-white text-xs font-bold shadow-xs transition active:scale-95 disabled:opacity-60 flex items-center gap-2"
+                className="px-6 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#A00D24] text-white text-xs font-bold shadow-xs transition active:scale-95 disabled:opacity-60 flex items-center gap-2"
               >
                 {saving ? (
                   <>

@@ -519,7 +519,7 @@ export default function PersonalDatabasePage() {
           onClick={() => switchTab("neon")}
           className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${
             activeTab === "neon"
-              ? "bg-[#0d6efd] text-white shadow-sm"
+              ? "bg-[#772B91] text-white shadow-sm"
               : "text-slate-600 hover:bg-slate-100"
           }`}
         >
@@ -1122,7 +1122,7 @@ export default function PersonalDatabasePage() {
           <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
               <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#0d6efd] border border-blue-200 flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#772B91] border border-blue-200 flex items-center justify-center shrink-0">
                   <FaPlug className="w-5 h-5" />
                 </div>
                 <div>
@@ -1184,12 +1184,12 @@ export default function PersonalDatabasePage() {
                     value={connInput}
                     onChange={(e) => setConnInput(e.target.value)}
                     placeholder="postgresql://user:password@ep-xxxx.aws.neon.tech/neondb?sslmode=require"
-                    className="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:border-[#0d6efd]"
+                    className="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:border-[#772B91]"
                   />
                   <button
                     type="submit"
                     disabled={connecting}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0d6efd] hover:bg-[#0b5ed7] text-white text-xs font-black shadow-xs cursor-pointer disabled:opacity-50 shrink-0"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-black shadow-xs cursor-pointer disabled:opacity-50 shrink-0"
                   >
                     {connecting ? (
                       <FaSpinner className="w-3.5 h-3.5 animate-spin" />
@@ -1223,7 +1223,7 @@ export default function PersonalDatabasePage() {
                   ডিফল্ট অথবা নিজস্ব Neon DB বেছে নিন
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  কোনো ঝামেলা ছাড়াই সরাসরি আমাদের সেন্ট্রাল ডেটাবেজে নিজের প্রশ্ন রাখতে পারেন। অথবা নিজস্ব ডেটাবেজ চাইলে <a href="https://neon.tech" target="_blank" rel="noopener noreferrer" className="text-[#0d6efd] font-bold hover:underline">Neon.tech</a> থেকে ফ্রি PostgreSQL কানেকশন স্ট্রিং এনে ওপরে <strong>Test &amp; Auto-Migrate</strong> করুন।
+                  কোনো ঝামেলা ছাড়াই সরাসরি আমাদের সেন্ট্রাল ডেটাবেজে নিজের প্রশ্ন রাখতে পারেন। অথবা নিজস্ব ডেটাবেজ চাইলে <a href="https://neon.tech" target="_blank" rel="noopener noreferrer" className="text-[#772B91] font-bold hover:underline">Neon.tech</a> থেকে ফ্রি PostgreSQL কানেকশন স্ট্রিং এনে ওপরে <strong>Test &amp; Auto-Migrate</strong> করুন।
                 </p>
                 <p className="text-xs text-slate-600">
                   <strong>Note:</strong> কানেক্ট করলেই সিস্টেম স্বয়ংক্রিয়ভাবে টেবিল তৈরি করে আপনার আগের প্রশ্নগুলো সিঙ্ক করে নেবে।

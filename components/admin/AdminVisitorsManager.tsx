@@ -351,7 +351,7 @@ export default function AdminVisitorsManager({
             <span className="text-xs font-bold text-slate-500">
               আজকের ইউনিক
             </span>
-            <Globe size={16} className="text-[#0d6efd]" />
+            <Globe size={16} className="text-[#772B91]" />
           </div>
           <div className="text-2xl font-black text-[#051e36]">
             {stats.todayUnique}
@@ -699,7 +699,7 @@ export default function AdminVisitorsManager({
                               );
                             }}
                             title="সরাসরি লাইভ চ্যাট বার্তা পাঠান"
-                            className="p-1.5 rounded-lg bg-blue-50 hover:bg-[#0d6efd] hover:text-white text-[#0d6efd] transition cursor-pointer"
+                            className="p-1.5 rounded-lg bg-blue-50 hover:bg-[#772B91] hover:text-white text-[#772B91] transition cursor-pointer"
                           >
                             <MessageSquare size={14} />
                           </button>
@@ -830,7 +830,7 @@ export default function AdminVisitorsManager({
                 href={`https://www.google.com/maps?q=${selectedVisitor.lat},${selectedVisitor.lon}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0d6efd] hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#772B91] hover:underline"
               >
                 <MapPin size={14} /> Google Maps-এ আনুমানিক অবস্থান দেখুন
                 <ExternalLink size={12} />
@@ -912,7 +912,7 @@ export default function AdminVisitorsManager({
           <div className="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-black text-[#051e36] flex items-center gap-2">
-                <MessageSquare size={18} className="text-[#0d6efd]" /> ভিজিটরকে
+                <MessageSquare size={18} className="text-[#772B91]" /> ভিজিটরকে
                 সরাসরি বার্তা পাঠান
               </h3>
               <button
@@ -934,7 +934,7 @@ export default function AdminVisitorsManager({
               rows={3}
               value={proactiveText}
               onChange={(e) => setProactiveText(e.target.value)}
-              className="w-full text-xs p-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0d6efd]/20"
+              className="w-full text-xs p-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#772B91]/20"
             />
             <div className="flex justify-end gap-2">
               <button

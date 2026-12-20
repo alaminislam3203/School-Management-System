@@ -564,7 +564,7 @@ export default function AdminUsersManager() {
         </div>
         <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
           <span className="text-[11px] font-bold text-slate-500">শিক্ষার্থী</span>
-          <div className="text-2xl font-black text-[#0d6efd] mt-1">
+          <div className="text-2xl font-black text-[#772B91] mt-1">
             {stats.students}
           </div>
         </div>
@@ -702,7 +702,7 @@ export default function AdminUsersManager() {
                           <button
                             type="button"
                             onClick={() => handleCopyEmail(u.email)}
-                            className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-500 hover:text-[#0d6efd] mt-0.5 cursor-pointer"
+                            className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-500 hover:text-[#772B91] mt-0.5 cursor-pointer"
                             title="কপি করতে ক্লিক করুন"
                           >
                             <span>{u.email}</span>
@@ -905,7 +905,7 @@ export default function AdminUsersManager() {
                               setNewPassword("");
                             }}
                             title="পাসওয়ার্ড রিসেট করুন"
-                            className="p-1.5 rounded-lg bg-blue-50 hover:bg-[#0d6efd] hover:text-white text-[#0d6efd] transition cursor-pointer"
+                            className="p-1.5 rounded-lg bg-blue-50 hover:bg-[#772B91] hover:text-white text-[#772B91] transition cursor-pointer"
                           >
                             <KeyRound size={14} />
                           </button>
@@ -1204,7 +1204,7 @@ export default function AdminUsersManager() {
             className="bg-white border border-slate-200 rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4"
           >
             <h3 className="text-base font-black text-[#051e36] flex items-center gap-2">
-              <KeyRound size={17} className="text-[#0d6efd]" /> পাসওয়ার্ড রিসেট
+              <KeyRound size={17} className="text-[#772B91]" /> পাসওয়ার্ড রিসেট
             </h3>
             <p className="text-xs text-slate-500">
               <strong>{resetTarget.name}</strong> ({resetTarget.email})-এর জন্য
@@ -1230,7 +1230,7 @@ export default function AdminUsersManager() {
               <button
                 type="submit"
                 disabled={resettingPwd}
-                className="px-4 py-2 rounded-xl bg-[#0d6efd] text-white text-xs font-bold cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#772B91] text-white text-xs font-bold cursor-pointer"
               >
                 {resettingPwd ? "রিসেট হচ্ছে..." : "রিসেট করুন"}
               </button>

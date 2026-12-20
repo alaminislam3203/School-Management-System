@@ -223,7 +223,7 @@ export default function AdminNoticesManager() {
                   toast.error("নোটিশ ডিলিট করতে সমস্যা হয়েছে");
                 }
               }}
-              className="px-4 py-2 rounded-sm text-xs font-bold bg-[#0d6efd] hover:bg-[#A50D26] text-white"
+              className="px-4 py-2 rounded-sm text-xs font-bold bg-[#772B91] hover:bg-[#A50D26] text-white"
             >
               হ্যাঁ, ডিলিট করুন
             </button>
@@ -401,7 +401,7 @@ export default function AdminNoticesManager() {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center justify-center gap-2 bg-[#0d6efd] hover:bg-[#A50D26] text-white font-bold px-6 py-3 rounded-sm shadow-sm transition disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 bg-[#772B91] hover:bg-[#A50D26] text-white font-bold px-6 py-3 rounded-sm shadow-sm transition disabled:opacity-60"
             >
               {editingId ? <FaCheck /> : <FaPlus />}
               <span>
@@ -466,7 +466,7 @@ export default function AdminNoticesManager() {
                 <div className="space-y-1.5 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     {notice.isPinned && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold bg-[#0d6efd] text-white px-2 py-0.5 rounded-sm">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold bg-[#772B91] text-white px-2 py-0.5 rounded-sm">
                         <FaThumbtack className="w-2.5 h-2.5" /> পিন করা
                       </span>
                     )}
@@ -498,7 +498,7 @@ export default function AdminNoticesManager() {
                     title={notice.isPinned ? "আনপিন করুন" : "পিন করুন"}
                     className={`px-3 py-2 rounded-sm text-xs font-bold inline-flex items-center gap-1.5 transition ${
                       notice.isPinned
-                        ? "bg-[#0d6efd] text-white"
+                        ? "bg-[#772B91] text-white"
                         : "bg-white border border-slate-200 text-slate-700 hover:border-[#C8102E] hover:text-[#C8102E]"
                     }`}
                   >

@@ -1355,7 +1355,7 @@ export default function QuizPage() {
         {/* Top Compact Info & Student Capsule Bar (Same balanced layout on mobile & desktop, scaled down) */}
         <div className="bg-gradient-to-r from-[#0A1E3C] via-[#0F2C59] to-[#1A0E2A] text-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-7 shadow-xl border border-slate-700/40 relative overflow-hidden">
           {/* Subtle Glows */}
-          <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#0d6efd]/20 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#772B91]/20 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute -bottom-12 -left-12 w-48 h-48 bg-blue-500/15 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-5">
@@ -1697,7 +1697,7 @@ export default function QuizPage() {
                     <button
                       type="button"
                       onClick={() => scrollTo(resultsRef)}
-                      className="px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-[#0d6efd] hover:bg-[#A50D26] text-white text-[11px] sm:text-xs font-black shadow-lg transition cursor-pointer"
+                      className="px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-[#772B91] hover:bg-[#A50D26] text-white text-[11px] sm:text-xs font-black shadow-lg transition cursor-pointer"
                     >
                       লিডারবোর্ড দেখুন
                     </button>
@@ -2065,7 +2065,7 @@ export default function QuizPage() {
                 onClick={() => setSelectedClass(tab.key)}
                 className={`px-2.5 py-1 rounded-lg text-xs font-black transition flex items-center gap-1 ${
                   selectedClass !== null && tab.grades.includes(selectedClass)
-                    ? "bg-[#0d6efd] text-white shadow-xs"
+                    ? "bg-[#772B91] text-white shadow-xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -2231,7 +2231,7 @@ export default function QuizPage() {
                       >
                         {sub.name}
                       </h4>
-                      <div className="shrink-0 px-2 sm:px-2.5 py-1.5 rounded-lg bg-[#0d6efd] group-hover:bg-[#9B0017] text-white font-bold text-[10px] sm:text-[11px] transition-colors flex items-center gap-1 shadow-xs">
+                      <div className="shrink-0 px-2 sm:px-2.5 py-1.5 rounded-lg bg-[#772B91] group-hover:bg-[#9B0017] text-white font-bold text-[10px] sm:text-[11px] transition-colors flex items-center gap-1 shadow-xs">
                         <span>টেস্টসমূহ দেখুন</span>
                         <FaArrowRight className="w-2.5 h-2.5 shrink-0" />
                       </div>
@@ -2815,7 +2815,7 @@ export default function QuizPage() {
                           onClick={() => setPaymentTargetClass(cls)}
                           className={`py-1.5 rounded-xl text-xs font-black transition border cursor-pointer ${
                             paymentTargetClass === cls
-                              ? "bg-[#0d6efd] text-white border-[#C8102E] shadow-xs"
+                              ? "bg-[#772B91] text-white border-[#C8102E] shadow-xs"
                               : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
                           }`}
                         >
@@ -2964,7 +2964,7 @@ export default function QuizPage() {
                 <button
                   type="submit"
                   disabled={submittingPayment}
-                  className="w-full py-3 rounded-2xl bg-[#0d6efd] hover:bg-[#A50D26] text-white font-black text-xs shadow-lg transition active:scale-98 cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-60"
+                  className="w-full py-3 rounded-2xl bg-[#772B91] hover:bg-[#A50D26] text-white font-black text-xs shadow-lg transition active:scale-98 cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-60"
                 >
                   {submittingPayment ? (
                     <>
@@ -3045,7 +3045,7 @@ export default function QuizPage() {
                 </button>
                 <button
                   type="submit"
-                  className="w-1/2 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-[#A50D26] text-white font-black text-xs shadow-md transition flex items-center justify-center gap-1"
+                  className="w-1/2 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#A50D26] text-white font-black text-xs shadow-md transition flex items-center justify-center gap-1"
                 >
                   <span>শুরু করুন</span>
                   <FaArrowRight className="w-3 h-3" />

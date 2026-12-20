@@ -272,7 +272,7 @@ export default function AdminTopNav({
 
           {/* Mobile Page Title display */}
           <div className="md:hidden flex items-center gap-1.5 min-w-0">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0d6efd] shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#772B91] shrink-0" />
             <h1 className="text-xs font-bold text-slate-800 truncate leading-tight max-w-[130px] sm:max-w-[200px]">
               {currentTabMeta.title}
             </h1>

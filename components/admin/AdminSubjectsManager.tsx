@@ -670,7 +670,7 @@ export default function AdminSubjectsManager() {
       {/* Top Banner */}
       <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-[#0d6efd] text-white flex items-center justify-center shrink-0 shadow-sm">
+          <div className="w-12 h-12 rounded-2xl bg-[#772B91] text-white flex items-center justify-center shrink-0 shadow-sm">
             <FaBookOpen className="w-5 h-5" />
           </div>
           <div>
@@ -1032,7 +1032,7 @@ export default function AdminSubjectsManager() {
                       }
                       className={`text-[10px] font-bold px-2 py-0.5 rounded-md transition ${
                         formData.coverImage === preset.url
-                          ? "bg-[#0d6efd] text-white shadow-xs"
+                          ? "bg-[#772B91] text-white shadow-xs"
                           : "bg-white border border-slate-200 text-slate-600 hover:border-[#C8102E] hover:text-[#C8102E]"
                       }`}
                     >
@@ -1064,7 +1064,7 @@ export default function AdminSubjectsManager() {
             <button
               type="submit"
               disabled={saving}
-              className="w-full bg-[#0d6efd] hover:bg-[#A50D26] text-white font-black py-3 px-5 rounded-xl shadow-sm transition flex items-center justify-center gap-2 disabled:opacity-60"
+              className="w-full bg-[#772B91] hover:bg-[#A50D26] text-white font-black py-3 px-5 rounded-xl shadow-sm transition flex items-center justify-center gap-2 disabled:opacity-60"
             >
               {saving ? (
                 <>
@@ -1170,7 +1170,7 @@ export default function AdminSubjectsManager() {
                   }}
                   className={`px-3.5 py-2 rounded-sm text-xs font-bold transition whitespace-nowrap ${
                     selectedClassFilter === tab.key
-                      ? "bg-[#0d6efd] text-white shadow-xs"
+                      ? "bg-[#772B91] text-white shadow-xs"
                       : "bg-slate-100 text-slate-700 hover:bg-red-50 hover:text-[#C8102E]"
                   }`}
                 >

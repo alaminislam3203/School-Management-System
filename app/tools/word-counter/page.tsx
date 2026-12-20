@@ -70,7 +70,7 @@ export default function WordCounterPage() {
             key={box.label}
             className="bg-white rounded-2xl border border-slate-200 p-4 text-center shadow-xs"
           >
-            <div className="text-2xl font-black text-[#0d6efd]">{box.value}</div>
+            <div className="text-2xl font-black text-[#772B91]">{box.value}</div>
             <div className="text-[11px] font-bold text-slate-500 mt-0.5">{box.label}</div>
           </div>
         ))}
@@ -79,7 +79,7 @@ export default function WordCounterPage() {
       <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
         <div className="flex items-center justify-between">
           <span className="inline-flex items-center gap-1.5 text-xs font-black text-slate-700">
-            <FaFont className="text-[#0d6efd]" /> আপনার লেখা লিখুন বা পেস্ট করুন
+            <FaFont className="text-[#772B91]" /> আপনার লেখা লিখুন বা পেস্ট করুন
           </span>
           <div className="flex items-center gap-2">
             <button
@@ -104,7 +104,7 @@ export default function WordCounterPage() {
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="এখানে বাংলা বা ইংরেজি লেখা টাইপ বা পেস্ট করুন..."
-          className="w-full p-4 rounded-xl border border-slate-300 text-sm leading-relaxed focus:outline-none focus:border-[#0d6efd]"
+          className="w-full p-4 rounded-xl border border-slate-300 text-sm leading-relaxed focus:outline-none focus:border-[#772B91]"
         />
       </div>
 

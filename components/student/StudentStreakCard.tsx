@@ -144,7 +144,7 @@ export default function StudentStreakCard() {
               type="button"
               onClick={handleCheckIn}
               disabled={checkingIn}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-xs font-bold transition shadow-xs cursor-pointer shrink-0 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-bold transition shadow-xs cursor-pointer shrink-0 disabled:opacity-60"
             >
               <FaFire className="w-3.5 h-3.5 text-orange-300" />
               <span>

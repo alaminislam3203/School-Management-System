@@ -100,7 +100,7 @@ export default function PhotoBgPage() {
         <div className="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
           <div
             onClick={() => fileRef.current?.click()}
-            className="border-2 border-dashed border-slate-300 hover:border-[#0d6efd] rounded-xl p-6 text-center cursor-pointer bg-slate-50/70"
+            className="border-2 border-dashed border-slate-300 hover:border-[#772B91] rounded-xl p-6 text-center cursor-pointer bg-slate-50/70"
           >
             <input
               ref={fileRef}
@@ -117,7 +117,7 @@ export default function PhotoBgPage() {
                 }
               }}
             />
-            <FaUpload className="w-8 h-8 text-[#0d6efd] mx-auto mb-2" />
+            <FaUpload className="w-8 h-8 text-[#772B91] mx-auto mb-2" />
             <p className="text-xs sm:text-sm font-bold text-slate-700">
               পাসপোর্ট ছবি আপলোড করুন
             </p>
@@ -125,7 +125,7 @@ export default function PhotoBgPage() {
 
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-bold text-slate-700 flex items-center gap-1">
-              <FaFillDrip className="text-[#0d6efd]" /> নতুন ব্যাকগ্রাউন্ড:
+              <FaFillDrip className="text-[#772B91]" /> নতুন ব্যাকগ্রাউন্ড:
             </span>
             {[
               { label: "সাদা (White)", hex: "#ffffff" },
@@ -138,7 +138,7 @@ export default function PhotoBgPage() {
                 onClick={() => setBgColor(c.hex)}
                 className={`px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer ${
                   bgColor === c.hex
-                    ? "border-[#0d6efd] bg-blue-50 text-[#0d6efd]"
+                    ? "border-[#772B91] bg-blue-50 text-[#772B91]"
                     : "border-slate-200 bg-white text-slate-700"
                 }`}
               >
@@ -183,7 +183,7 @@ export default function PhotoBgPage() {
               href={outputUrl}
               download={`passport-bg-${Date.now()}.jpg`}
               onClick={() => toast.success("ছবি ডাউনলোড হয়েছে!")}
-              className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-xs font-black"
+              className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-black"
             >
               <FaDownload /> ডাউনলোড করুন
             </a>

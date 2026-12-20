@@ -234,7 +234,7 @@ export default function TeacherAccountPage() {
   if (loading) {
     return (
       <div className="w-full py-20 flex flex-col items-center justify-center gap-3">
-        <FaSpinner className="w-7 h-7 text-[#0d6efd] animate-spin" />
+        <FaSpinner className="w-7 h-7 text-[#772B91] animate-spin" />
         <p className="text-xs font-bold text-slate-500">
           আপনার অ্যাকাউন্ট তথ্য লোড হচ্ছে...
         </p>
@@ -254,7 +254,7 @@ export default function TeacherAccountPage() {
           <div className="p-4 sm:p-5 bg-slate-50 rounded-2xl border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <div className="relative shrink-0">
-                <div className="w-20 h-20 rounded-2xl overflow-hidden border-2 border-[#0d6efd] bg-[#0A1E3C] text-white flex items-center justify-center text-2xl font-black shadow-sm">
+                <div className="w-20 h-20 rounded-2xl overflow-hidden border-2 border-[#772B91] bg-[#0A1E3C] text-white flex items-center justify-center text-2xl font-black shadow-sm">
                   {profile.image ? (
                     <img
                       src={profile.image}
@@ -271,7 +271,7 @@ export default function TeacherAccountPage() {
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={uploading}
-                  className="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-xl bg-[#0d6efd] hover:bg-slate-800 text-white flex items-center justify-center shadow border-2 border-white cursor-pointer"
+                  className="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-xl bg-[#772B91] hover:bg-slate-800 text-white flex items-center justify-center shadow border-2 border-white cursor-pointer"
                   title="ছবি পরিবর্তন করুন"
                 >
                   <FaCamera className="w-3 h-3" />
@@ -323,7 +323,7 @@ export default function TeacherAccountPage() {
                   onChange={(e) =>
                     setProfile({ ...profile, name: e.target.value })
                   }
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#0d6efd]"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#772B91]"
                 />
               </div>
             </div>
@@ -357,7 +357,7 @@ export default function TeacherAccountPage() {
                       setProfile({ ...profile, phone: e.target.value })
                     }
                     placeholder="017xxxxxxxx"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#0d6efd]"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#772B91]"
                   />
                 </div>
               </div>
@@ -380,7 +380,7 @@ export default function TeacherAccountPage() {
                       })
                     }
                     placeholder="যেমন: নীলফামারী সরকারি উচ্চ বিদ্যালয়"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#0d6efd]"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#772B91]"
                   />
                 </div>
               </div>
@@ -398,7 +398,7 @@ export default function TeacherAccountPage() {
                       setProfile({ ...profile, designation: e.target.value })
                     }
                     placeholder="যেমন: সহকারী শিক্ষক (গণিত)"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#0d6efd]"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#772B91]"
                   />
                 </div>
               </div>
@@ -407,7 +407,7 @@ export default function TeacherAccountPage() {
             <button
               type="submit"
               disabled={savingProfile}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-slate-800 text-white text-xs sm:text-sm font-black shadow-xs cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#772B91] hover:bg-slate-800 text-white text-xs sm:text-sm font-black shadow-xs cursor-pointer disabled:opacity-50"
             >
               <FaCheck className="w-3.5 h-3.5" />
               <span>
@@ -522,7 +522,7 @@ export default function TeacherAccountPage() {
               className="flex items-center justify-between p-4 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-bold text-slate-800 transition"
             >
               <span className="inline-flex items-center gap-2.5">
-                <FaCreditCard className="text-[#0d6efd] w-4 h-4" />
+                <FaCreditCard className="text-[#772B91] w-4 h-4" />
                 <span>সাবস্ক্রিপশন ও প্ল্যান</span>
               </span>
               <FaArrowRight className="w-3.5 h-3.5 text-slate-400" />

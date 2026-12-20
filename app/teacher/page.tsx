@@ -234,7 +234,7 @@ export default function TeacherDashboardPage() {
               type="button"
               data-allow-without-institution="true"
               onClick={() => setIsOnboardingOpen(true)}
-              className="px-4 py-2 rounded-xl bg-[#0d6efd] hover:bg-slate-800 text-xs font-black text-white shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-[#772B91] hover:bg-slate-800 text-xs font-black text-white shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <FaBuildingColumns className="w-3.5 h-3.5" />
               <span>প্রতিষ্ঠান রেজিস্ট্রেশন করুন</span>

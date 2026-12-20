@@ -43,7 +43,7 @@ export default function AdmitCardPage() {
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-xs font-black cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-black cursor-pointer self-start sm:self-auto"
         >
           <FaPrint /> সব প্রবেশপত্র প্রিন্ট / PDF
         </button>
@@ -117,7 +117,7 @@ export default function AdmitCardPage() {
             <div className="flex items-center justify-between border-b border-slate-200 pb-2">
               <div>
                 <h3 className="text-sm font-black text-[#0A1E3C]">{institution}</h3>
-                <p className="text-[11px] font-bold text-[#0d6efd]">{examTitle}</p>
+                <p className="text-[11px] font-bold text-[#772B91]">{examTitle}</p>
               </div>
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0A1E3C] text-[#facc15] text-[10px] font-black">
                 <FaIdCard /> প্রবেশপত্র
@@ -131,7 +131,7 @@ export default function AdmitCardPage() {
               </div>
               <div>
                 <span className="text-slate-500">রোল নং:</span>{" "}
-                <strong className="text-[#0d6efd] text-sm">{roll}</strong>
+                <strong className="text-[#772B91] text-sm">{roll}</strong>
               </div>
               <div className="col-span-2">
                 <span className="text-slate-500">পরীক্ষা শুরু:</span>{" "}

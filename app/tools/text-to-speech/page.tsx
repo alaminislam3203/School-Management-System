@@ -278,7 +278,7 @@ export default function TextToSpeechPage() {
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="এখানে বাংলা বা ইংরেজি লেখা পেস্ট করুন..."
-            className="w-full p-4 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:border-[#0d6efd]"
+            className="w-full p-4 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:border-[#772B91]"
           />
 
           <div className="flex flex-wrap items-center gap-3">
@@ -286,7 +286,7 @@ export default function TextToSpeechPage() {
               type="button"
               disabled={loading}
               onClick={handleSpeak}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-slate-800 text-white text-xs sm:text-sm font-black cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#772B91] hover:bg-slate-800 text-white text-xs sm:text-sm font-black cursor-pointer disabled:opacity-60"
             >
               {loading ? (
                 <FaSpinner className="w-3.5 h-3.5 animate-spin" />
@@ -337,7 +337,7 @@ export default function TextToSpeechPage() {
 
         <div className="lg:col-span-4 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
           <div className="flex items-center gap-2">
-            <FaVolumeHigh className="w-4 h-4 text-[#0d6efd]" />
+            <FaVolumeHigh className="w-4 h-4 text-[#772B91]" />
             <h2 className="text-sm font-black text-slate-800">ভয়েস সেটিংস</h2>
           </div>
 
@@ -351,7 +351,7 @@ export default function TextToSpeechPage() {
                 onClick={() => setGender("female")}
                 className={`py-2 rounded-xl text-xs font-bold cursor-pointer border ${
                   gender === "female"
-                    ? "bg-blue-50 border-[#0d6efd] text-[#0d6efd]"
+                    ? "bg-blue-50 border-[#772B91] text-[#772B91]"
                     : "bg-slate-50 border-slate-200 text-slate-600"
                 }`}
               >
@@ -362,7 +362,7 @@ export default function TextToSpeechPage() {
                 onClick={() => setGender("male")}
                 className={`py-2 rounded-xl text-xs font-bold cursor-pointer border ${
                   gender === "male"
-                    ? "bg-blue-50 border-[#0d6efd] text-[#0d6efd]"
+                    ? "bg-blue-50 border-[#772B91] text-[#772B91]"
                     : "bg-slate-50 border-slate-200 text-slate-600"
                 }`}
               >
@@ -387,7 +387,7 @@ export default function TextToSpeechPage() {
                 setRate(next);
                 if (audioRef.current) audioRef.current.playbackRate = next;
               }}
-              className="w-full accent-[#0d6efd]"
+              className="w-full accent-[#772B91]"
             />
           </div>
 
@@ -403,7 +403,7 @@ export default function TextToSpeechPage() {
               step="0.1"
               value={pitch}
               onChange={(e) => setPitch(Number(e.target.value))}
-              className="w-full accent-[#0d6efd]"
+              className="w-full accent-[#772B91]"
             />
           </div>
 

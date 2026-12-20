@@ -161,11 +161,11 @@ export default function PdfUtilityPage() {
               onClick={() => setTab(t.id)}
               className={`flex items-center justify-center gap-2 py-3 px-3 rounded-2xl border text-xs sm:text-sm font-black transition cursor-pointer ${
                 active
-                  ? "bg-[#0A1E3C] border-[#0d6efd] text-white shadow-sm"
-                  : "bg-white border-slate-200 text-slate-700 hover:border-[#0d6efd]"
+                  ? "bg-[#0A1E3C] border-[#772B91] text-white shadow-sm"
+                  : "bg-white border-slate-200 text-slate-700 hover:border-[#772B91]"
               }`}
             >
-              <Icon className={active ? "text-[#facc15]" : "text-[#0d6efd]"} />
+              <Icon className={active ? "text-[#facc15]" : "text-[#772B91]"} />
               <span>{t.label}</span>
             </button>
           );
@@ -177,7 +177,7 @@ export default function PdfUtilityPage() {
         <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
           <div
             onClick={() => imgInputRef.current?.click()}
-            className="border-2 border-dashed border-slate-300 hover:border-[#0d6efd] rounded-2xl p-6 text-center cursor-pointer bg-slate-50/70 space-y-2"
+            className="border-2 border-dashed border-slate-300 hover:border-[#772B91] rounded-2xl p-6 text-center cursor-pointer bg-slate-50/70 space-y-2"
           >
             <input
               ref={imgInputRef}
@@ -190,7 +190,7 @@ export default function PdfUtilityPage() {
                 if (list.length) setImgFiles((prev) => [...prev, ...list]);
               }}
             />
-            <FaUpload className="w-6 h-6 text-[#0d6efd] mx-auto" />
+            <FaUpload className="w-6 h-6 text-[#772B91] mx-auto" />
             <p className="text-sm font-black text-slate-800">
               একাধিক ছবি নির্বাচন করুন (JPG, PNG, WebP)
             </p>
@@ -208,7 +208,7 @@ export default function PdfUtilityPage() {
                     onClick={() => setPageMode("A4")}
                     className={`px-3 py-1 rounded-lg text-xs font-bold cursor-pointer ${
                       pageMode === "A4"
-                        ? "bg-[#0d6efd] text-white"
+                        ? "bg-[#772B91] text-white"
                         : "bg-slate-100 text-slate-700"
                     }`}
                   >
@@ -219,7 +219,7 @@ export default function PdfUtilityPage() {
                     onClick={() => setPageMode("FIT")}
                     className={`px-3 py-1 rounded-lg text-xs font-bold cursor-pointer ${
                       pageMode === "FIT"
-                        ? "bg-[#0d6efd] text-white"
+                        ? "bg-[#772B91] text-white"
                         : "bg-slate-100 text-slate-700"
                     }`}
                   >
@@ -254,7 +254,7 @@ export default function PdfUtilityPage() {
                 type="button"
                 disabled={working}
                 onClick={handleImages}
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-sm font-black cursor-pointer disabled:opacity-50"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-sm font-black cursor-pointer disabled:opacity-50"
               >
                 {working ? <FaSpinner className="animate-spin" /> : <FaDownload />}
                 <span>PDF তৈরি ও ডাউনলোড করুন</span>
@@ -269,7 +269,7 @@ export default function PdfUtilityPage() {
         <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
           <div
             onClick={() => mergeInputRef.current?.click()}
-            className="border-2 border-dashed border-slate-300 hover:border-[#0d6efd] rounded-2xl p-6 text-center cursor-pointer bg-slate-50/70 space-y-2"
+            className="border-2 border-dashed border-slate-300 hover:border-[#772B91] rounded-2xl p-6 text-center cursor-pointer bg-slate-50/70 space-y-2"
           >
             <input
               ref={mergeInputRef}
@@ -282,7 +282,7 @@ export default function PdfUtilityPage() {
                 if (list.length) setPdfFiles((prev) => [...prev, ...list]);
               }}
             />
-            <FaUpload className="w-6 h-6 text-[#0d6efd] mx-auto" />
+            <FaUpload className="w-6 h-6 text-[#772B91] mx-auto" />
             <p className="text-sm font-black text-slate-800">
               একত্রিত করার জন্য ২ বা ততোধিক PDF ফাইল নির্বাচন করুন
             </p>
@@ -316,7 +316,7 @@ export default function PdfUtilityPage() {
                 type="button"
                 disabled={working || pdfFiles.length < 2}
                 onClick={handleMerge}
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-sm font-black cursor-pointer disabled:opacity-50"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-sm font-black cursor-pointer disabled:opacity-50"
               >
                 {working ? <FaSpinner className="animate-spin" /> : <FaDownload />}
                 <span>সব PDF একত্রিত করে ডাউনলোড করুন</span>
@@ -331,7 +331,7 @@ export default function PdfUtilityPage() {
         <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
           <div
             onClick={() => compressInputRef.current?.click()}
-            className="border-2 border-dashed border-slate-300 hover:border-[#0d6efd] rounded-2xl p-6 text-center cursor-pointer bg-slate-50/70 space-y-2"
+            className="border-2 border-dashed border-slate-300 hover:border-[#772B91] rounded-2xl p-6 text-center cursor-pointer bg-slate-50/70 space-y-2"
           >
             <input
               ref={compressInputRef}
@@ -344,7 +344,7 @@ export default function PdfUtilityPage() {
                 setCompressStats(null);
               }}
             />
-            <FaUpload className="w-6 h-6 text-[#0d6efd] mx-auto" />
+            <FaUpload className="w-6 h-6 text-[#772B91] mx-auto" />
             <p className="text-sm font-black text-slate-800">
               সাইজ কমানোর জন্য একটি PDF ফাইল নির্বাচন করুন
             </p>
@@ -354,7 +354,7 @@ export default function PdfUtilityPage() {
             <div className="space-y-3">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs font-bold">
                 <span className="truncate">{compressTarget.name}</span>
-                <span className="text-[#0d6efd] shrink-0">
+                <span className="text-[#772B91] shrink-0">
                   মূল সাইজ: {Math.round(compressTarget.size / 1024)} KB
                 </span>
               </div>
@@ -369,7 +369,7 @@ export default function PdfUtilityPage() {
                 type="button"
                 disabled={working}
                 onClick={handleCompress}
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-sm font-black cursor-pointer disabled:opacity-50"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-sm font-black cursor-pointer disabled:opacity-50"
               >
                 {working ? <FaSpinner className="animate-spin" /> : <FaDownload />}
                 <span>PDF অপ্টিমাইজ ও ডাউনলোড করুন</span>

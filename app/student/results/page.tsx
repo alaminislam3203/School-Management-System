@@ -80,7 +80,7 @@ export default function StudentResultsPage() {
   if (loading) {
     return (
       <div className="py-24 text-center space-y-2">
-        <FaSpinner className="w-7 h-7 animate-spin text-[#0d6efd] mx-auto" />
+        <FaSpinner className="w-7 h-7 animate-spin text-[#772B91] mx-auto" />
         <p className="text-xs font-bold text-slate-500">
           আপনার পরীক্ষার ফলাফল লোড হচ্ছে...
         </p>
@@ -125,7 +125,7 @@ export default function StudentResultsPage() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-xs font-bold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-bold cursor-pointer"
             >
               <FaPrint className="w-3.5 h-3.5" />
               <span>মার্কশিট প্রিন্ট করুন</span>
@@ -144,7 +144,7 @@ export default function StudentResultsPage() {
           </p>
           <Link
             href="/quiz"
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0d6efd] text-white text-xs font-bold"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#772B91] text-white text-xs font-bold"
           >
             অনলাইন কুইজ দিন <FaArrowRight className="w-3 h-3" />
           </Link>
@@ -162,7 +162,7 @@ export default function StudentResultsPage() {
               >
                 <div className="space-y-2">
                   <div className="flex items-start justify-between gap-2">
-                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-blue-50 text-[#0d6efd] border border-blue-200">
+                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-blue-50 text-[#772B91] border border-blue-200">
                       শ্রেণি {r.classGrade} • রোল {r.rollNumber}
                     </span>
                     <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
@@ -176,14 +176,14 @@ export default function StudentResultsPage() {
                     <span>
                       প্রাপ্ত নম্বর: {r.obtainedMarks} / {r.totalMarks}
                     </span>
-                    <span className="text-[#0d6efd]">({pct}%)</span>
+                    <span className="text-[#772B91]">({pct}%)</span>
                   </div>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => openMarksheet(r)}
-                  className="w-full py-2.5 px-4 rounded-xl bg-[#0A1E3C] hover:bg-[#0d6efd] text-white text-xs font-bold transition cursor-pointer"
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#0A1E3C] hover:bg-[#772B91] text-white text-xs font-bold transition cursor-pointer"
                 >
                   ডিজিটাল মার্কশিট দেখুন ও প্রিন্ট করুন
                 </button>

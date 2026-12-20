@@ -475,7 +475,7 @@ export default function AdminEnvSettingsCard({
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-blue-700 disabled:opacity-60 text-white text-xs font-black shadow-sm transition cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#772B91] hover:bg-blue-700 disabled:opacity-60 text-white text-xs font-black shadow-sm transition cursor-pointer"
               >
                 <FaFloppyDisk className="w-3.5 h-3.5" />
                 <span>{saving ? "সেভ হচ্ছে..." : "API সেটিংস সেভ করুন"}</span>

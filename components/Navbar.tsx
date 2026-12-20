@@ -408,7 +408,7 @@ const NAVBAR_TOOL_CARDS = [
     title: "ছবি ও স্বাক্ষর রিসাইজার",
     desc: "300×300 ছবি ও 300×80 স্বাক্ষর + KB কমপ্রেস",
     icon: FaImage,
-    iconBg: "from-[#0d6efd] to-[#1E3A8A]",
+    iconBg: "from-[#772B91] to-[#1E3A8A]",
   },
   {
     href: "/tools/pdf-utility",
@@ -1456,7 +1456,7 @@ export default function Navbar() {
     <>
       {/* Top Header Bar - Animated Entrance & Exit (No Red Border Line) */}
       <div
-        className={`hidden sm:block bg-[#0d6efd] text-white text-xs px-4 overflow-hidden transition-all duration-300 ease-in-out shadow-xs ${
+        className={`hidden sm:block bg-[#772B91] text-white text-xs px-4 overflow-hidden transition-all duration-300 ease-in-out shadow-xs ${
           isScrolled
             ? "max-h-0 opacity-0 -translate-y-full py-0 pointer-events-none"
             : "max-h-16 opacity-100 translate-y-0 py-2 pointer-events-auto"
@@ -1540,7 +1540,7 @@ export default function Navbar() {
                           onClick={() => setToolsMenuOpen((prev) => !prev)}
                           className={`px-3 py-2 rounded-sm text-sm font-semibold transition-all flex items-center gap-1.5 relative whitespace-nowrap ${
                             active
-                              ? "bg-[#0d6efd] text-white shadow-sm font-bold"
+                              ? "bg-[#772B91] text-white shadow-sm font-bold"
                               : "text-black hover:text-[#C8102E] hover:bg-red-50/50"
                           }`}
                         >
@@ -1565,7 +1565,7 @@ export default function Navbar() {
                                 নীলফামারী ক্যাডেট একাডেমি স্মার্ট ইউটিলিটি টুলস
                                 (২২টি ফ্রি টুল)
                               </span>
-                              <span className="text-[10px] font-extrabold text-[#0d6efd] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
+                              <span className="text-[10px] font-extrabold text-[#772B91] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
                                 ১০০% ফ্রি
                               </span>
                             </div>
@@ -1590,7 +1590,7 @@ export default function Navbar() {
                                         : "opacity-0 scale-75 -rotate-6 translate-y-2"
                                     } ${
                                       isCur
-                                        ? "bg-blue-50 border-[#0d6efd] ring-1 ring-[#0d6efd]/30 shadow-xs"
+                                        ? "bg-blue-50 border-[#772B91] ring-1 ring-[#772B91]/30 shadow-xs"
                                         : "bg-slate-50/90 hover:bg-gradient-to-br hover:from-blue-50/90 hover:via-white hover:to-indigo-50/60 border-slate-200/90 hover:border-blue-300 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-6px_rgba(13,110,253,0.22)]"
                                     }`}
                                   >
@@ -1610,7 +1610,7 @@ export default function Navbar() {
                                     </div>
                                     <div className="flex-1 min-w-0">
                                       <div className="flex items-center justify-between gap-1">
-                                        <h4 className="text-xs font-black text-slate-900 group-hover:text-[#0d6efd] transition-colors truncate">
+                                        <h4 className="text-xs font-black text-slate-900 group-hover:text-[#772B91] transition-colors truncate">
                                           {tc.title}
                                         </h4>
                                         <FaChevronRight className="w-2.5 h-2.5 text-blue-600 opacity-0 -translate-x-1 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-200 shrink-0" />
@@ -1643,7 +1643,7 @@ export default function Navbar() {
                           onClick={() => setAboutMenuOpen((prev) => !prev)}
                           className={`px-3 py-2 rounded-sm text-sm font-semibold transition-all flex items-center gap-1.5 relative whitespace-nowrap ${
                             active
-                              ? "bg-[#0d6efd] text-white shadow-sm font-bold"
+                              ? "bg-[#772B91] text-white shadow-sm font-bold"
                               : "text-black hover:text-[#C8102E] hover:bg-red-50/50"
                           }`}
                         >
@@ -1687,12 +1687,12 @@ export default function Navbar() {
                                     : "bg-slate-50 hover:bg-blue-50/60 border-slate-200/90 hover:border-blue-300 hover:shadow-sm"
                                 }`}
                               >
-                                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#0d6efd] to-[#1E3A8A] text-white flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#772B91] to-[#1E3A8A] text-white flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
                                   <FaBuildingColumns className="w-5 h-5 text-cyan-300" />
                                 </div>
                                 <div className="flex-1 min-w-0">
                                   <div className="flex items-center justify-between">
-                                    <h4 className="text-sm font-black text-slate-900 group-hover:text-[#0d6efd] transition-colors">
+                                    <h4 className="text-sm font-black text-slate-900 group-hover:text-[#772B91] transition-colors">
                                       নীলফামারী ক্যাডেট একাডেমি সম্পর্কে
                                     </h4>
                                     <span className="text-[11px] font-bold text-blue-600 group-hover:text-blue-700 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
@@ -1749,7 +1749,7 @@ export default function Navbar() {
                       href={link.href}
                       className={`px-3 py-2 rounded-sm text-sm font-semibold transition-all flex items-center gap-1.5 relative whitespace-nowrap ${
                         active
-                          ? "bg-[#0d6efd] text-white shadow-sm font-bold"
+                          ? "bg-[#772B91] text-white shadow-sm font-bold"
                           : "text-black hover:text-[#C8102E] hover:bg-red-50/50"
                       }`}
                     >
@@ -1825,7 +1825,7 @@ export default function Navbar() {
                       className={`w-6 h-6 rounded-full flex items-center justify-center transition-all shrink-0 cursor-pointer ${
                         isVoiceListening
                           ? "bg-red-500 text-white animate-pulse shadow-xs"
-                          : "text-slate-400 hover:text-[#0d6efd] hover:bg-blue-50"
+                          : "text-slate-400 hover:text-[#772B91] hover:bg-blue-50"
                       }`}
                     >
                       <FiMic className="w-3.5 h-3.5" />
@@ -1835,7 +1835,7 @@ export default function Navbar() {
                   {/* Integrated Search Action Button */}
                   <button
                     type="submit"
-                    className="h-full px-3 bg-[#0d6efd] group-focus-within:bg-[#0d6efd] hover:bg-[#0d6efd] text-white group-focus-within:text-white hover:text-white flex items-center justify-center transition-colors border-l border-slate-200/90 cursor-pointer shrink-0"
+                    className="h-full px-3 bg-[#772B91] group-focus-within:bg-[#772B91] hover:bg-[#772B91] text-white group-focus-within:text-white hover:text-white flex items-center justify-center transition-colors border-l border-slate-200/90 cursor-pointer shrink-0"
                     aria-label="অনুসন্ধান"
                     title="অনুসন্ধান করুন"
                   >
@@ -1886,7 +1886,7 @@ export default function Navbar() {
                                   toast.success(`🎙️ ${label} ওপেন করা হয়েছে`);
                                   router.push(href);
                                 }}
-                                className="px-2.5 py-1 rounded-lg bg-[#0d6efd] hover:bg-[#0b5ed7] text-white font-bold text-[11px] cursor-pointer transition"
+                                className="px-2.5 py-1 rounded-lg bg-[#772B91] hover:bg-[#5e2173] text-white font-bold text-[11px] cursor-pointer transition"
                               >
                                 → {voiceFeedback.suggestedLabel} যান
                               </button>
@@ -1985,8 +1985,8 @@ export default function Navbar() {
                 }}
                 className={`lg:hidden p-2 rounded-xl transition flex items-center justify-center cursor-pointer ${
                   mobileSearchOpen
-                    ? "bg-[#0d6efd] text-white shadow-xs"
-                    : "text-slate-700 hover:text-[#0d6efd] hover:bg-blue-50/70"
+                    ? "bg-[#772B91] text-white shadow-xs"
+                    : "text-slate-700 hover:text-[#772B91] hover:bg-blue-50/70"
                 }`}
                 aria-label="সার্চ বক্স খুলুন"
                 title="খুঁজুন"
@@ -2001,10 +2001,10 @@ export default function Navbar() {
                 aria-label="অফিশিয়াল নোটিশ বোর্ড"
                 title="নোটিশ বোর্ড"
               >
-                <FaBell className="w-5 h-5 text-[#0d6efd]" />
+                <FaBell className="w-5 h-5 text-[#772B91]" />
                 <span className="absolute top-1.5 right-1.5 flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0d6efd] opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0d6efd]"></span>
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#772B91] opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#772B91]"></span>
                 </span>
               </Link>
 
@@ -2063,13 +2063,13 @@ export default function Navbar() {
                 <div className="hidden lg:flex items-center gap-2 xl:gap-3 shrink-0">
                   <Link
                     href="/login"
-                    className="px-2.5 py-2 text-xs xl:text-sm font-bold text-slate-900 hover:text-[#0d6efd] transition-colors whitespace-nowrap"
+                    className="px-2.5 py-2 text-xs xl:text-sm font-bold text-slate-900 hover:text-[#772B91] transition-colors whitespace-nowrap"
                   >
                     লগ ইন
                   </Link>
                   <Link
                     href="/admission"
-                    className="inline-flex items-center justify-center rounded-full bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white font-black px-4 xl:px-5 py-2 text-xs xl:text-sm shadow-xs hover:shadow-sm transition-all duration-200 active:scale-95 whitespace-nowrap"
+                    className="inline-flex items-center justify-center rounded-full bg-[#772B91] hover:bg-[#5e2173] text-white font-black px-4 xl:px-5 py-2 text-xs xl:text-sm shadow-xs hover:shadow-sm transition-all duration-200 active:scale-95 whitespace-nowrap"
                   >
                     অনলাইন ভর্তি
                   </Link>
@@ -2123,7 +2123,7 @@ export default function Navbar() {
                           onClick={() => setMobileToolsOpen((prev) => !prev)}
                           className={`w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${
                             active
-                              ? "bg-[#0d6efd] text-white font-bold shadow-xs"
+                              ? "bg-[#772B91] text-white font-bold shadow-xs"
                               : "text-slate-700 hover:bg-slate-100"
                           }`}
                         >
@@ -2157,7 +2157,7 @@ export default function Navbar() {
                                     }}
                                     className={`group p-2 rounded-xl border transition-all duration-200 flex items-start gap-2 ${
                                       isCur
-                                        ? "bg-blue-50 border-[#0d6efd] ring-1 ring-[#0d6efd]/30"
+                                        ? "bg-blue-50 border-[#772B91] ring-1 ring-[#772B91]/30"
                                         : "bg-slate-50 hover:bg-blue-50/60 border-slate-200/90 hover:border-blue-300"
                                     }`}
                                   >
@@ -2167,7 +2167,7 @@ export default function Navbar() {
                                       <TIcon className="w-3.5 h-3.5" />
                                     </div>
                                     <div className="flex-1 min-w-0">
-                                      <h4 className="text-[11px] font-black text-slate-900 leading-tight line-clamp-2 group-hover:text-[#0d6efd] transition-colors">
+                                      <h4 className="text-[11px] font-black text-slate-900 leading-tight line-clamp-2 group-hover:text-[#772B91] transition-colors">
                                         {tc.title}
                                       </h4>
                                       <p className="text-[10px] text-slate-600 font-medium truncate mt-0.5">
@@ -2192,7 +2192,7 @@ export default function Navbar() {
                           onClick={() => setMobileAboutOpen((prev) => !prev)}
                           className={`w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${
                             active
-                              ? "bg-[#0d6efd] text-white font-bold shadow-xs"
+                              ? "bg-[#772B91] text-white font-bold shadow-xs"
                               : "text-slate-700 hover:bg-slate-100"
                           }`}
                         >
@@ -2223,7 +2223,7 @@ export default function Navbar() {
                                     : "bg-slate-50 border-slate-200 text-slate-800 hover:border-slate-300"
                                 }`}
                               >
-                                <div className="w-7 h-7 rounded-lg bg-[#0d6efd] text-cyan-300 flex items-center justify-center mb-1.5 shadow-2xs">
+                                <div className="w-7 h-7 rounded-lg bg-[#772B91] text-cyan-300 flex items-center justify-center mb-1.5 shadow-2xs">
                                   <FaBuildingColumns className="w-3.5 h-3.5" />
                                 </div>
                                 <div className="text-xs font-bold leading-tight">
@@ -2243,7 +2243,7 @@ export default function Navbar() {
                                     : "bg-slate-50 border-slate-200 text-slate-800 hover:border-slate-300"
                                 }`}
                               >
-                                <div className="w-7 h-7 rounded-lg bg-[#0d6efd] text-amber-200 flex items-center justify-center mb-1.5 shadow-2xs">
+                                <div className="w-7 h-7 rounded-lg bg-[#772B91] text-amber-200 flex items-center justify-center mb-1.5 shadow-2xs">
                                   <FaUserTie className="w-3.5 h-3.5" />
                                 </div>
                                 <div className="text-xs font-bold leading-tight">
@@ -2267,7 +2267,7 @@ export default function Navbar() {
                       onClick={() => setMobileOpen(false)}
                       className={`flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${
                         active
-                          ? "bg-[#0d6efd] text-white font-bold shadow-xs"
+                          ? "bg-[#772B91] text-white font-bold shadow-xs"
                           : "text-slate-700 hover:bg-slate-100"
                       }`}
                     >
@@ -2506,7 +2506,7 @@ export default function Navbar() {
                       className={`w-8 h-8 rounded-full flex items-center justify-center transition shrink-0 cursor-pointer ${
                         isVoiceListening
                           ? "bg-red-500 text-white animate-pulse shadow-xs"
-                          : "text-slate-500 hover:text-[#0d6efd] hover:bg-blue-50"
+                          : "text-slate-500 hover:text-[#772B91] hover:bg-blue-50"
                       }`}
                     >
                       <FiMic className="w-4 h-4" />
@@ -2514,7 +2514,7 @@ export default function Navbar() {
                   </div>
                   <button
                     type="submit"
-                    className="h-full px-4 bg-[#0d6efd] hover:bg-[#0b5ed7] text-white flex items-center justify-center border-l border-slate-200 transition-colors shrink-0 cursor-pointer"
+                    className="h-full px-4 bg-[#772B91] hover:bg-[#5e2173] text-white flex items-center justify-center border-l border-slate-200 transition-colors shrink-0 cursor-pointer"
                     aria-label="অনুসন্ধান"
                   >
                     <CiSearch className="text-lg font-bold" />
@@ -2562,7 +2562,7 @@ export default function Navbar() {
                             toast.success(`🎙️ ${label} ওপেন করা হয়েছে`);
                             router.push(href);
                           }}
-                          className="px-2.5 py-1 rounded-lg bg-[#0d6efd] hover:bg-[#0b5ed7] text-white font-bold text-[11px] cursor-pointer transition"
+                          className="px-2.5 py-1 rounded-lg bg-[#772B91] hover:bg-[#5e2173] text-white font-bold text-[11px] cursor-pointer transition"
                         >
                           → {voiceFeedback.suggestedLabel} যান
                         </button>

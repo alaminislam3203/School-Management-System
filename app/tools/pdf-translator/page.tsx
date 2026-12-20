@@ -127,7 +127,7 @@ export default function PdfTranslatorPage() {
               type="button"
               onClick={() => fileRef.current?.click()}
               disabled={extracting}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#0d6efd] text-xs font-bold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#772B91] text-xs font-bold cursor-pointer"
             >
               <FaUpload className="w-3 h-3" />
               <span>{extracting ? "পড়া হচ্ছে..." : "PDF আপলোড"}</span>
@@ -146,13 +146,13 @@ export default function PdfTranslatorPage() {
             value={sourceText}
             onChange={(e) => setSourceText(e.target.value)}
             placeholder="PDF আপলোড করুন অথবা এখানে লেখা পেস্ট করুন..."
-            className="w-full p-3.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:border-[#0d6efd]"
+            className="w-full p-3.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:border-[#772B91]"
           />
 
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-slate-800 text-white text-xs sm:text-sm font-black cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#772B91] hover:bg-slate-800 text-white text-xs sm:text-sm font-black cursor-pointer disabled:opacity-60"
           >
             {loading ? <FaSpinner className="w-3.5 h-3.5 animate-spin" /> : <FaLanguage className="w-4 h-4" />}
             <span>{loading ? "অনুবাদ হচ্ছে..." : "অনুবাদ করুন"}</span>

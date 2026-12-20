@@ -451,7 +451,7 @@ export default function TeacherBatchFeesPage() {
           <button
             type="button"
             onClick={() => setIsAddStudentOpen(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#051e36] hover:bg-[#0d6efd] text-white text-xs font-bold shadow-xs transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#051e36] hover:bg-[#772B91] text-white text-xs font-bold shadow-xs transition cursor-pointer"
           >
             <FaPlus className="w-3.5 h-3.5" />
             <span>নতুন শিক্ষার্থী</span>
@@ -668,7 +668,7 @@ export default function TeacherBatchFeesPage() {
                                   setPrintMode("receipt");
                                   setActiveReceipt(payment);
                                 }}
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#051e36] hover:bg-[#0d6efd] text-white text-[11px] font-bold transition cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#051e36] hover:bg-[#772B91] text-white text-[11px] font-bold transition cursor-pointer"
                               >
                                 <FaReceipt className="w-3 h-3" />
                                 <span>রিসিট প্রিন্ট</span>
@@ -1103,7 +1103,7 @@ export default function TeacherBatchFeesPage() {
                 <button
                   type="button"
                   onClick={handlePrintReceipt}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#051e36] hover:bg-[#0d6efd] text-white text-xs font-bold cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#051e36] hover:bg-[#772B91] text-white text-xs font-bold cursor-pointer"
                 >
                   <FaPrint className="w-3.5 h-3.5" />
                   <span>প্রিন্ট / PDF</span>

@@ -141,7 +141,7 @@ export default function McqGeneratorPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-slate-800 text-white text-xs sm:text-sm font-black cursor-pointer disabled:opacity-60"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#772B91] hover:bg-slate-800 text-white text-xs sm:text-sm font-black cursor-pointer disabled:opacity-60"
           >
             {loading ? <FaSpinner className="w-3.5 h-3.5 animate-spin" /> : <FaWandMagicSparkles className="w-3.5 h-3.5" />}
             <span>{loading ? "তৈরি হচ্ছে..." : "তৈরি করুন"}</span>

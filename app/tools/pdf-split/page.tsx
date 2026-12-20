@@ -83,7 +83,7 @@ export default function PdfSplitPage() {
       </div>
 
       <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-5">
-        <div className="border-2 border-dashed border-slate-200 hover:border-[#0d6efd] rounded-xl p-6 text-center bg-slate-50/50 cursor-pointer">
+        <div className="border-2 border-dashed border-slate-200 hover:border-[#772B91] rounded-xl p-6 text-center bg-slate-50/50 cursor-pointer">
           <input
             type="file"
             accept=".pdf,application/pdf"
@@ -92,7 +92,7 @@ export default function PdfSplitPage() {
             onChange={(e) => void onFilePick(e.target.files?.[0])}
           />
           <label htmlFor="split-pdf-input" className="cursor-pointer block">
-            <FaUpload className="w-8 h-8 text-[#0d6efd] mx-auto mb-2" />
+            <FaUpload className="w-8 h-8 text-[#772B91] mx-auto mb-2" />
             <span className="text-xs sm:text-sm font-bold text-slate-700 block">
               {file ? `${file.name} (মোট ${pageCount} পৃষ্ঠা)` : "PDF ফাইল নির্বাচন করুন"}
             </span>
@@ -117,7 +117,7 @@ export default function PdfSplitPage() {
             type="button"
             disabled={!file || working}
             onClick={handleSplit}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-xs sm:text-sm font-black cursor-pointer disabled:opacity-50"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs sm:text-sm font-black cursor-pointer disabled:opacity-50"
           >
             {working ? <FaSpinner className="animate-spin" /> : <FaScissors />}
             <span>Split ও ডাউনলোড</span>

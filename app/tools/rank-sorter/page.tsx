@@ -116,7 +116,7 @@ export default function RankSorterPage() {
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <div>
               <h2 className="text-sm sm:text-base font-black text-slate-900 flex items-center gap-1.5">
-                <FaListOl className="text-[#0d6efd]" />
+                <FaListOl className="text-[#772B91]" />
                 <span>{title}</span>
               </h2>
               <p className="text-[11px] text-slate-500">
@@ -126,7 +126,7 @@ export default function RankSorterPage() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="no-print inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-xs font-bold cursor-pointer"
+              className="no-print inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-bold cursor-pointer"
             >
               <FaPrint /> প্রিন্ট
             </button>
@@ -146,7 +146,7 @@ export default function RankSorterPage() {
               <tbody className="divide-y divide-slate-100">
                 {ranked.map((r, i) => (
                   <tr key={`${r.name}-${i}`} className="hover:bg-slate-50">
-                    <td className="px-3 py-2 font-black text-[#0d6efd]">#{i + 1}</td>
+                    <td className="px-3 py-2 font-black text-[#772B91]">#{i + 1}</td>
                     <td className="px-3 py-2 font-bold text-slate-800">{r.name}</td>
                     <td className="px-3 py-2 text-center font-black">{r.score}</td>
                     <td className="px-3 py-2 text-center">{r.pct}%</td>

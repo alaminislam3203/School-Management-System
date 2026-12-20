@@ -80,7 +80,7 @@ export default function UnitConverterPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
         <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
           <h2 className="text-sm font-black text-slate-800 flex items-center gap-2">
-            <FaFlask className="text-[#0d6efd]" /> সায়েন্টিফিক ইউনিট কনভার্টার
+            <FaFlask className="text-[#772B91]" /> সায়েন্টিফিক ইউনিট কনভার্টার
           </h2>
 
           <div className="flex flex-wrap gap-1.5">
@@ -117,7 +117,7 @@ export default function UnitConverterPage() {
                 className="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs"
               >
                 <span className="font-bold text-slate-600">{item.label}</span>
-                <span className="font-black text-[#0d6efd] text-sm">{item.out}</span>
+                <span className="font-black text-[#772B91] text-sm">{item.out}</span>
               </div>
             ))}
           </div>

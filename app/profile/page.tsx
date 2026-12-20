@@ -106,7 +106,7 @@ export default function ProfilePage() {
                 <h1 className="text-xl sm:text-2xl font-black text-white">
                   {session.user.name}
                 </h1>
-                <span className="bg-[#0d6efd] text-white text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                <span className="bg-[#772B91] text-white text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider">
                   {session.user.role === "ADMIN" ? "অ্যাডমিন" : "শিক্ষার্থী"}
                 </span>
               </div>

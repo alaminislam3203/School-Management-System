@@ -108,14 +108,14 @@ export default function AiToolWorkbench({
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder={placeholder}
-            className="w-full p-3.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:border-[#0d6efd]"
+            className="w-full p-3.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:border-[#772B91]"
           />
 
           <div className="flex flex-wrap gap-2">
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-slate-800 text-white text-xs sm:text-sm font-black cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#772B91] hover:bg-slate-800 text-white text-xs sm:text-sm font-black cursor-pointer disabled:opacity-60"
             >
               {loading ? (
                 <FaSpinner className="w-3.5 h-3.5 animate-spin" />
@@ -153,7 +153,7 @@ export default function AiToolWorkbench({
                       setPrompt(ex);
                       handleRun(undefined, ex);
                     }}
-                    className="text-left text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-[#0d6efd] border border-slate-200 cursor-pointer"
+                    className="text-left text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-[#772B91] border border-slate-200 cursor-pointer"
                   >
                     {ex}
                   </button>
@@ -180,7 +180,7 @@ export default function AiToolWorkbench({
 
           {loading ? (
             <div className="py-14 flex flex-col items-center justify-center gap-2 text-slate-500">
-              <FaSpinner className="w-6 h-6 animate-spin text-[#0d6efd]" />
+              <FaSpinner className="w-6 h-6 animate-spin text-[#772B91]" />
               <span className="text-xs font-bold">সমাধান তৈরি হচ্ছে...</span>
             </div>
           ) : result ? (

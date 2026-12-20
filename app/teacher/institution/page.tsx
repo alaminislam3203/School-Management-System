@@ -270,7 +270,7 @@ export default function TeacherInstitutionPage() {
           <button
             type="submit"
             disabled={saving}
-            className="px-6 py-2.5 bg-[#0d6efd] hover:bg-slate-800 disabled:opacity-50 text-white rounded-xl font-black text-xs sm:text-sm flex items-center gap-2 transition-colors shadow-md cursor-pointer"
+            className="px-6 py-2.5 bg-[#772B91] hover:bg-slate-800 disabled:opacity-50 text-white rounded-xl font-black text-xs sm:text-sm flex items-center gap-2 transition-colors shadow-md cursor-pointer"
           >
             <FaFloppyDisk className="w-3.5 h-3.5" />
             <span>{saving ? "আপডেট হচ্ছে..." : "তথ্য সংরক্ষণ করুন"}</span>

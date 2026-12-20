@@ -150,7 +150,7 @@ export default async function TeacherLayout({
             {/* Quick Action: Create Question */}
             <Link
               href="/teacher/new-question"
-              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-[#0d6efd] text-white text-xs font-bold transition-colors shadow-xs"
+              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-[#772B91] text-white text-xs font-bold transition-colors shadow-xs"
             >
               <FaSquarePlus className="w-3.5 h-3.5" />
               <span>প্রশ্ন তৈরি</span>
@@ -159,7 +159,7 @@ export default async function TeacherLayout({
             {/* Quick Action: OMR Maker */}
             <Link
               href="/teacher/omr"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0d6efd] hover:bg-slate-800 text-white text-xs font-bold transition-colors shadow-xs"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#772B91] hover:bg-slate-800 text-white text-xs font-bold transition-colors shadow-xs"
             >
               <FaListUl className="w-3.5 h-3.5" />
               <span>OMR তৈরি</span>

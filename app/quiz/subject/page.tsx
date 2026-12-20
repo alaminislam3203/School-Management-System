@@ -1200,7 +1200,7 @@ function SubjectDetailsContent() {
                     message: "আপনি কি পরীক্ষা বাতিল করে ফিরে যেতে চান?",
                     confirmText: "হ্যাঁ, বাতিল করুন",
                     cancelText: "না, পরীক্ষা দিন",
-                    confirmButtonClass: "bg-[#0d6efd] hover:bg-[#A50D26]",
+                    confirmButtonClass: "bg-[#772B91] hover:bg-[#A50D26]",
                     onConfirm: () => {
                       setIsTestActive(false);
                       setActiveExam(null);
@@ -1235,7 +1235,7 @@ function SubjectDetailsContent() {
                   message: "আপনি কি পরীক্ষা বাতিল করে ফিরে যেতে চান?",
                   confirmText: "হ্যাঁ, বাতিল করুন",
                   cancelText: "না, পরীক্ষা দিন",
-                  confirmButtonClass: "bg-[#0d6efd] hover:bg-[#A50D26]",
+                  confirmButtonClass: "bg-[#772B91] hover:bg-[#A50D26]",
                   onConfirm: () => {
                     setIsTestActive(false);
                     setActiveExam(null);
@@ -1261,7 +1261,7 @@ function SubjectDetailsContent() {
           <div className="relative z-10 flex items-center justify-between gap-3 sm:gap-6">
             <div className="space-y-2 sm:space-y-3 max-w-2xl min-w-0">
               <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-                <span className="px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-[#0d6efd] text-white text-[10px] sm:text-xs font-black shadow-xs">
+                <span className="px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-[#772B91] text-white text-[10px] sm:text-xs font-black shadow-xs">
                   {toBengaliClass(selectedClass)} শ্রেণি
                 </span>
                 <span className="px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/10 backdrop-blur-xs text-white text-[10px] sm:text-xs font-bold border border-white/20">
@@ -1381,7 +1381,7 @@ function SubjectDetailsContent() {
                         message: "আপনি কি পরীক্ষা বাতিল করে ফিরে যেতে চান?",
                         confirmText: "হ্যাঁ, বাতিল করুন",
                         cancelText: "না, চালিয়ে যান",
-                        confirmButtonClass: "bg-[#0d6efd] hover:bg-[#A50D26]",
+                        confirmButtonClass: "bg-[#772B91] hover:bg-[#A50D26]",
                         onConfirm: () => {
                           setIsTestActive(false);
                           setActiveExam(null);
@@ -1460,7 +1460,7 @@ function SubjectDetailsContent() {
                   <button
                     type="button"
                     onClick={() => launchExam(activeExam)}
-                    className="px-1.5 py-2 sm:px-5 sm:py-2.5 rounded-lg sm:rounded-xl bg-[#0d6efd] hover:bg-[#A50D26] text-white font-black text-[10px] sm:text-xs shadow-md transition active:scale-95 flex items-center justify-center gap-1 sm:gap-2 cursor-pointer"
+                    className="px-1.5 py-2 sm:px-5 sm:py-2.5 rounded-lg sm:rounded-xl bg-[#772B91] hover:bg-[#A50D26] text-white font-black text-[10px] sm:text-xs shadow-md transition active:scale-95 flex items-center justify-center gap-1 sm:gap-2 cursor-pointer"
                   >
                     <FaRotateRight className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 shrink-0" />
                     <span className="truncate">পুনরায় টেস্ট</span>
@@ -1704,7 +1704,7 @@ function SubjectDetailsContent() {
                 <button
                   type="button"
                   onClick={() => handleSubmitQuiz(false)}
-                  className="px-6 py-3 rounded-2xl bg-[#0d6efd] hover:bg-[#A50D26] text-white font-black text-xs shadow-lg transition active:scale-95 flex items-center gap-2 cursor-pointer"
+                  className="px-6 py-3 rounded-2xl bg-[#772B91] hover:bg-[#A50D26] text-white font-black text-xs shadow-lg transition active:scale-95 flex items-center gap-2 cursor-pointer"
                 >
                   <FaCheck className="w-3.5 h-3.5" />
                   <span>উত্তরপত্র জমা দিন</span>
@@ -1811,7 +1811,7 @@ function SubjectDetailsContent() {
                 onClick={() => setFilterType("paid")}
                 className={`flex-1 sm:flex-initial px-2 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-black transition cursor-pointer flex items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap ${
                   filterType === "paid"
-                    ? "bg-[#0d6efd] text-white shadow-xs"
+                    ? "bg-[#772B91] text-white shadow-xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -2111,7 +2111,7 @@ function SubjectDetailsContent() {
 
                                     router.push(payUrl);
                                   }}
-                                  className="px-2.5 py-1.5 rounded-xl text-xs font-black bg-[#0d6efd] hover:bg-[#A50D26] text-white transition cursor-pointer flex items-center gap-1 shadow-xs active:scale-95"
+                                  className="px-2.5 py-1.5 rounded-xl text-xs font-black bg-[#772B91] hover:bg-[#A50D26] text-white transition cursor-pointer flex items-center gap-1 shadow-xs active:scale-95"
                                 >
                                   <FaLock className="w-2.5 h-2.5 text-amber-300" />
                                   <span>
@@ -2380,7 +2380,7 @@ function SubjectDetailsContent() {
                           className={`w-full py-2 sm:py-2.5 rounded-xl text-white font-black text-[11px] sm:text-xs transition active:scale-95 flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer shadow-xs ${
                             exam.isPaid
                               ? "bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800"
-                              : "bg-[#0A1E3C] group-hover:bg-[#0d6efd]"
+                              : "bg-[#0A1E3C] group-hover:bg-[#772B91]"
                           }`}
                         >
                           <FaPlay className="w-2.5 sm:w-3 h-2.5 sm:h-3" />
@@ -2452,7 +2452,7 @@ function SubjectDetailsContent() {
                 <button
                   type="button"
                   onClick={handleVerifyAccessCode}
-                  className="w-1/2 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-[#A50D26] text-white font-black text-xs transition active:scale-95 cursor-pointer shadow-md"
+                  className="w-1/2 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#A50D26] text-white font-black text-xs transition active:scale-95 cursor-pointer shadow-md"
                 >
                   যাচাই ও শুরু
                 </button>
@@ -2874,7 +2874,7 @@ function SubjectDetailsContent() {
                   <button
                     type="submit"
                     disabled={submittingPayment}
-                    className="w-full py-3 rounded-2xl bg-[#0d6efd] hover:bg-[#A50D26] text-white font-black text-xs shadow-lg transition active:scale-95 cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-60"
+                    className="w-full py-3 rounded-2xl bg-[#772B91] hover:bg-[#A50D26] text-white font-black text-xs shadow-lg transition active:scale-95 cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-60"
                   >
                     {submittingPayment ? (
                       <>

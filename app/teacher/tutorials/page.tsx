@@ -229,7 +229,7 @@ export default function TeacherTutorialsPage() {
                         onClick={() => handleSelectArticle(item.id)}
                         className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                           isActive
-                            ? "bg-blue-50 text-[#0d6efd] border border-blue-200 shadow-2xs"
+                            ? "bg-blue-50 text-[#772B91] border border-blue-200 shadow-2xs"
                             : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
                         }`}
                       >
@@ -321,7 +321,7 @@ export default function TeacherTutorialsPage() {
             <div className="flex items-center gap-1.5 text-xs font-bold text-slate-500">
               <span>{activeArticle.categoryLabel}</span>
               <FaChevronRight className="w-2.5 h-2.5 text-slate-400" />
-              <span className="text-[#0d6efd]">{activeArticle.title}</span>
+              <span className="text-[#772B91]">{activeArticle.title}</span>
             </div>
 
             <button
@@ -354,7 +354,7 @@ export default function TeacherTutorialsPage() {
           </div>
 
           {/* Callout Quote Box */}
-          <div className="border-l-4 border-[#0d6efd] bg-blue-50/60 rounded-r-2xl px-4 py-3.5 text-xs sm:text-sm text-slate-700 italic leading-relaxed">
+          <div className="border-l-4 border-[#772B91] bg-blue-50/60 rounded-r-2xl px-4 py-3.5 text-xs sm:text-sm text-slate-700 italic leading-relaxed">
             {activeArticle.callout}
           </div>
 
@@ -366,7 +366,7 @@ export default function TeacherTutorialsPage() {
             <ul className="space-y-2 text-xs sm:text-sm text-slate-700 font-medium">
               {activeArticle.learnPoints.map((pt, i) => (
                 <li key={i} className="flex items-start gap-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#0d6efd] mt-2 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#772B91] mt-2 shrink-0" />
                   <span>{pt}</span>
                 </li>
               ))}
@@ -377,7 +377,7 @@ export default function TeacherTutorialsPage() {
           {activeArticle.usageTable && activeArticle.usageTable.length > 0 && (
             <div className="space-y-3 border-t border-slate-100 pt-5">
               <h3 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
-                <FaBullseye className="w-4 h-4 text-[#0d6efd]" />
+                <FaBullseye className="w-4 h-4 text-[#772B91]" />
                 <span>কোথায় কাজে লাগবে?</span>
               </h3>
               <div className="overflow-x-auto rounded-2xl border border-slate-200">
@@ -451,7 +451,7 @@ export default function TeacherTutorialsPage() {
                 className="space-y-3 scroll-mt-6"
               >
                 <h3 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
-                  <FaPenToSquare className="w-4 h-4 text-[#0d6efd]" />
+                  <FaPenToSquare className="w-4 h-4 text-[#772B91]" />
                   <span>{step.title}</span>
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
@@ -516,7 +516,7 @@ export default function TeacherTutorialsPage() {
               className="space-y-3 border-t border-slate-100 pt-5 scroll-mt-6"
             >
               <h3 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
-                <FaCircleQuestion className="w-4 h-4 text-[#0d6efd]" />
+                <FaCircleQuestion className="w-4 h-4 text-[#772B91]" />
                 <span>সাধারণ জিজ্ঞাসা (FAQ)</span>
               </h3>
               <div className="space-y-2.5">
@@ -541,7 +541,7 @@ export default function TeacherTutorialsPage() {
           <div className="pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <Link
               href={activeArticle.ctaHref}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-xs font-black shadow-xs transition"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-black shadow-xs transition"
             >
               <span>{activeArticle.ctaLabel}</span>
               <FaArrowRight className="w-3.5 h-3.5" />
@@ -592,7 +592,7 @@ export default function TeacherTutorialsPage() {
                   onClick={() => scrollToSection(item.id)}
                   className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs flex items-start gap-2 transition cursor-pointer ${
                     isCur
-                      ? "bg-blue-50 text-[#0d6efd] font-black"
+                      ? "bg-blue-50 text-[#772B91] font-black"
                       : "text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-semibold"
                   }`}
                 >
@@ -625,7 +625,7 @@ export default function TeacherTutorialsPage() {
           <div className="pt-3 border-t border-slate-100 space-y-2">
             <Link
               href="/contact-us?tab=feedback"
-              className="flex items-center gap-1.5 text-[11px] font-bold text-slate-500 hover:text-[#0d6efd] transition"
+              className="flex items-center gap-1.5 text-[11px] font-bold text-slate-500 hover:text-[#772B91] transition"
             >
               <span>কোনো প্রশ্ন আছে ? আমাদের মতামত দিন।</span>
               <FaArrowUpRightFromSquare className="w-2.5 h-2.5" />

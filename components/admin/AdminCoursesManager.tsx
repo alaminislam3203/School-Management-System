@@ -318,7 +318,7 @@ export default function AdminCoursesManager() {
       <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-blue-50 text-[#0d6efd]">
+            <span className="p-2 rounded-xl bg-blue-50 text-[#772B91]">
               <FaGraduationCap className="w-5 h-5" />
             </span>
             <h2 className="text-xl sm:text-2xl font-black text-[#0A1E3C]">
@@ -345,7 +345,7 @@ export default function AdminCoursesManager() {
           <button
             type="button"
             onClick={openAddModal}
-            className="inline-flex items-center gap-2 bg-[#0d6efd] hover:bg-[#0b5ed7] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition shadow-xs cursor-pointer"
+            className="inline-flex items-center gap-2 bg-[#772B91] hover:bg-[#5e2173] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition shadow-xs cursor-pointer"
           >
             <FaPlus className="w-3.5 h-3.5" />
             <span>নতুন কোর্স যোগ করুন</span>
@@ -381,7 +381,7 @@ export default function AdminCoursesManager() {
           <div className="text-xs font-semibold text-blue-800">
             হোমপেজে প্রদর্শিত
           </div>
-          <div className="text-2xl font-black text-[#0d6efd] mt-1">
+          <div className="text-2xl font-black text-[#772B91] mt-1">
             {homeCount}টি
           </div>
         </div>
@@ -396,7 +396,7 @@ export default function AdminCoursesManager() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="কোর্সের নাম বা শিক্ষক দিয়ে খুঁজুন..."
-            className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0d6efd] bg-slate-50/50"
+            className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#772B91] bg-slate-50/50"
           />
         </div>
 
@@ -404,7 +404,7 @@ export default function AdminCoursesManager() {
           <select
             value={filterCategory}
             onChange={(e) => setFilterCategory(e.target.value)}
-            className="text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-200 bg-white font-medium text-slate-700 focus:outline-hidden focus:border-[#0d6efd]"
+            className="text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-200 bg-white font-medium text-slate-700 focus:outline-hidden focus:border-[#772B91]"
           >
             <option value="all">সকল ক্যাটাগরি</option>
             {COURSE_CATEGORIES.filter((c) => c !== "সকল কোর্স").map((cat) => (
@@ -417,7 +417,7 @@ export default function AdminCoursesManager() {
           <select
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
-            className="text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-200 bg-white font-medium text-slate-700 focus:outline-hidden focus:border-[#0d6efd]"
+            className="text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-200 bg-white font-medium text-slate-700 focus:outline-hidden focus:border-[#772B91]"
           >
             <option value="all">সকল স্ট্যাটাস</option>
             <option value="active">ভর্তি চলছে (Active)</option>
@@ -537,7 +537,7 @@ export default function AdminCoursesManager() {
                           onClick={() => handleToggleHome(course)}
                           className={`text-xs font-bold px-2 py-1 rounded cursor-pointer transition ${
                             course.featuredOnHome
-                              ? "bg-blue-50 text-[#0d6efd] hover:bg-blue-100"
+                              ? "bg-blue-50 text-[#772B91] hover:bg-blue-100"
                               : "bg-slate-100 text-slate-400 hover:bg-slate-200"
                           }`}
                         >
@@ -589,7 +589,7 @@ export default function AdminCoursesManager() {
             className="bg-white rounded-2xl sm:rounded-3xl max-w-2xl w-full overflow-hidden border border-slate-200 shadow-2xl animate-in zoom-in-95 duration-200 my-8"
           >
             {/* Modal Header */}
-            <div className="bg-gradient-to-r from-[#0A1E3C] to-[#0d6efd] text-white p-4 sm:p-5 flex items-center justify-between">
+            <div className="bg-gradient-to-r from-[#0A1E3C] to-[#772B91] text-white p-4 sm:p-5 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <FaGraduationCap className="w-5 h-5 text-amber-300" />
                 <h3 className="text-base sm:text-lg font-black">
@@ -623,7 +623,7 @@ export default function AdminCoursesManager() {
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="উদা: Graphic Design করে Freelancing"
-                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0d6efd]"
+                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#772B91]"
                   />
                 </div>
 
@@ -634,7 +634,7 @@ export default function AdminCoursesManager() {
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0d6efd] bg-white"
+                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#772B91] bg-white"
                   >
                     {COURSE_CATEGORIES.filter((c) => c !== "সকল কোর্স").map(
                       (cat) => (
@@ -654,7 +654,7 @@ export default function AdminCoursesManager() {
                   <select
                     value={badge}
                     onChange={(e) => setBadge(e.target.value)}
-                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0d6efd] bg-white"
+                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#772B91] bg-white"
                   >
                     <option value="">কোনো ব্যাজ নেই</option>
                     <option value="POPULAR">POPULAR (হলুদ ব্যাজ)</option>
@@ -673,7 +673,7 @@ export default function AdminCoursesManager() {
                     value={subtitle}
                     onChange={(e) => setSubtitle(e.target.value)}
                     placeholder="কার্ডের শিরোনামের নিচে ১-২ লাইনের সংক্ষেপ"
-                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0d6efd]"
+                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#772B91]"
                   />
                 </div>
 
@@ -688,7 +688,7 @@ export default function AdminCoursesManager() {
                       value={imageUrl}
                       onChange={(e) => setImageUrl(e.target.value)}
                       placeholder="https://..."
-                      className="flex-1 text-xs sm:text-sm px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0d6efd]"
+                      className="flex-1 text-xs sm:text-sm px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#772B91]"
                     />
                     <input
                       type="file"
@@ -728,7 +728,7 @@ export default function AdminCoursesManager() {
                     required
                     value={price}
                     onChange={(e) => setPrice(Number(e.target.value))}
-                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0d6efd] font-bold text-emerald-600"
+                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#772B91] font-bold text-emerald-600"
                   />
                 </div>
 
@@ -740,7 +740,7 @@ export default function AdminCoursesManager() {
                     type="number"
                     value={originalPrice}
                     onChange={(e) => setOriginalPrice(Number(e.target.value))}
-                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0d6efd]"
+                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#772B91]"
                   />
                 </div>
 
@@ -767,7 +767,7 @@ export default function AdminCoursesManager() {
                   <select
                     value={status}
                     onChange={(e) => setStatus(e.target.value as any)}
-                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0d6efd] bg-white font-bold"
+                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#772B91] bg-white font-bold"
                   >
                     <option value="active">
                       ভর্তি চলছে (Active - ভর্তি বাটন শো করবে)
@@ -787,7 +787,7 @@ export default function AdminCoursesManager() {
                     value={duration}
                     onChange={(e) => setDuration(e.target.value)}
                     placeholder="উদা: ৩ মাস • ৪০+ লাইভ ক্লাস"
-                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0d6efd]"
+                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#772B91]"
                   />
                 </div>
 
@@ -800,7 +800,7 @@ export default function AdminCoursesManager() {
                     value={instructors}
                     onChange={(e) => setInstructors(e.target.value)}
                     placeholder="উদা: মোঃ সুজন হোসেন "
-                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0d6efd]"
+                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#772B91]"
                   />
                 </div>
 
@@ -813,7 +813,7 @@ export default function AdminCoursesManager() {
                     value={totalEnrolled}
                     onChange={(e) => setTotalEnrolled(e.target.value)}
                     placeholder="উদা: ৮৫০+ শিক্ষার্থী"
-                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0d6efd]"
+                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#772B91]"
                   />
                 </div>
 
@@ -826,7 +826,7 @@ export default function AdminCoursesManager() {
                     value={enrollLink}
                     onChange={(e) => setEnrollLink(e.target.value)}
                     placeholder="https://... (ফাঁকা রাখলে ডিফল্ট ভর্তি পপআপ ওপেন হবে)"
-                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0d6efd]"
+                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#772B91]"
                   />
                 </div>
 
@@ -839,7 +839,7 @@ export default function AdminCoursesManager() {
                     value={featuresText}
                     onChange={(e) => setFeaturesText(e.target.value)}
                     placeholder="লাইভ ক্লাস রেকর্ডিং&#10;সাপ্তাহিক মডেল টেস্ট&#10;নীলফামারী ক্যাডেট একাডেমি প্রিমিয়াম শিট"
-                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0d6efd]"
+                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#772B91]"
                   />
                 </div>
 
@@ -851,7 +851,7 @@ export default function AdminCoursesManager() {
                     type="number"
                     value={displayOrder}
                     onChange={(e) => setDisplayOrder(Number(e.target.value))}
-                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0d6efd]"
+                    className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#772B91]"
                   />
                 </div>
 
@@ -861,7 +861,7 @@ export default function AdminCoursesManager() {
                     id="featuredOnHome"
                     checked={featuredOnHome}
                     onChange={(e) => setFeaturedOnHome(e.target.checked)}
-                    className="w-4 h-4 rounded text-[#0d6efd] focus:ring-[#0d6efd]"
+                    className="w-4 h-4 rounded text-[#772B91] focus:ring-[#772B91]"
                   />
                   <label
                     htmlFor="featuredOnHome"
@@ -884,7 +884,7 @@ export default function AdminCoursesManager() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#0d6efd] hover:bg-[#0b5ed7] text-white transition shadow-xs cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#772B91] hover:bg-[#5e2173] text-white transition shadow-xs cursor-pointer disabled:opacity-50"
                 >
                   {saving
                     ? "সংরক্ষণ হচ্ছে..."

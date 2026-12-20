@@ -32,7 +32,7 @@ export default function ModelTestShowcaseSection() {
 
           <Link
             href="/quiz"
-            className="inline-flex items-center gap-1 sm:gap-2 px-2.5 py-1.5 sm:px-6 sm:py-3.5 bg-[#0d6efd]  hover:bg-[#A50D26] text-white font-black text-[10px] sm:text-sm rounded-lg sm:rounded-2xl shadow-sm sm:shadow-lg transition transform hover:-translate-y-0.5 active:scale-95 shrink-0 whitespace-nowrap"
+            className="inline-flex items-center gap-1 sm:gap-2 px-2.5 py-1.5 sm:px-6 sm:py-3.5 bg-[#772B91]  hover:bg-[#A50D26] text-white font-black text-[10px] sm:text-sm rounded-lg sm:rounded-2xl shadow-sm sm:shadow-lg transition transform hover:-translate-y-0.5 active:scale-95 shrink-0 whitespace-nowrap"
           >
             <span>সবগুলো টেস্ট দেখুন</span>
             <FaArrowRight className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />

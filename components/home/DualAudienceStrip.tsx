@@ -101,7 +101,7 @@ export default function DualAudienceStrip() {
         <div className="flex flex-wrap items-center gap-2 relative z-10 pt-1">
           <Link
             href="/teacher/register"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0d6efd] hover:bg-[#0b5ed7] text-white text-xs font-bold shadow-xs transition"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold shadow-xs transition"
           >
             <span>ফ্রি ট্রায়াল শুরু করুন</span>
             <FaArrowRight className="w-3 h-3" />
@@ -110,7 +110,7 @@ export default function DualAudienceStrip() {
             href="/teacher"
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition"
           >
-            <FaTv className="w-3 h-3 text-[#0d6efd]" />
+            <FaTv className="w-3 h-3 text-[#772B91]" />
             <span>টিচার প্যানেল</span>
           </Link>
           <Link

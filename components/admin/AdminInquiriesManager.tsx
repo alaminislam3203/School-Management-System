@@ -453,7 +453,7 @@ export default function AdminInquiriesManager({
           onClick={() => setActiveBox("inbox")}
           className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${
             activeBox === "inbox"
-              ? "bg-[#0d6efd] text-white shadow-sm"
+              ? "bg-[#772B91] text-white shadow-sm"
               : "text-slate-600 hover:bg-slate-100"
           }`}
         >
@@ -496,8 +496,8 @@ export default function AdminInquiriesManager({
           <p className="text-2xl font-black text-rose-600 mt-1">{counts.NEW}</p>
         </div>
         <div className="bg-white rounded-2xl border border-blue-200 p-4 shadow-2xs">
-          <p className="text-[11px] font-bold text-[#0d6efd]">উত্তর প্রদত্ত</p>
-          <p className="text-2xl font-black text-[#0d6efd] mt-1">
+          <p className="text-[11px] font-bold text-[#772B91]">উত্তর প্রদত্ত</p>
+          <p className="text-2xl font-black text-[#772B91] mt-1">
             {counts.REPLIED}
           </p>
         </div>
@@ -518,7 +518,7 @@ export default function AdminInquiriesManager({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="নাম, ইমেইল, রেফারেন্স ID বা বার্তা খুঁজুন..."
-            className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white transition"
+            className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#772B91] focus:bg-white transition"
           />
         </div>
 
@@ -570,7 +570,7 @@ export default function AdminInquiriesManager({
       {/* Inquiries List */}
       {loading ? (
         <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-2">
-          <FaClock className="w-7 h-7 text-[#0d6efd] animate-spin mx-auto" />
+          <FaClock className="w-7 h-7 text-[#772B91] animate-spin mx-auto" />
           <p className="text-xs font-bold text-slate-500">
             ইনকোয়ারি ও যোগাযোগ বার্তা লোড হচ্ছে...
           </p>
@@ -653,7 +653,7 @@ export default function AdminInquiriesManager({
                       </span>
                       <a
                         href={`mailto:${item.email}`}
-                        className="inline-flex items-center gap-1 font-mono text-[11px] text-[#0d6efd] hover:underline"
+                        className="inline-flex items-center gap-1 font-mono text-[11px] text-[#772B91] hover:underline"
                       >
                         <FaEnvelope className="w-3 h-3" />
                         {item.email}
@@ -678,7 +678,7 @@ export default function AdminInquiriesManager({
                         setReplyTarget(item);
                         setReplyText(item.adminReply || "");
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0d6efd] hover:bg-[#0b5ed7] text-white text-xs font-bold transition cursor-pointer shadow-2xs"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold transition cursor-pointer shadow-2xs"
                     >
                       <FaReply className="w-3 h-3" />
                       <span>ইমেইলে উত্তর দিন</span>
@@ -716,7 +716,7 @@ export default function AdminInquiriesManager({
                 {/* Existing Admin Reply Preview */}
                 {item.adminReply && (
                   <div className="p-3 rounded-xl bg-blue-50/70 border border-blue-200 text-xs text-slate-700 space-y-1">
-                    <p className="font-black text-[#0d6efd] text-[11px]">
+                    <p className="font-black text-[#772B91] text-[11px]">
                       আপনার প্রদত্ত উত্তর:
                     </p>
                     <p className="whitespace-pre-line">{item.adminReply}</p>
@@ -780,14 +780,14 @@ export default function AdminInquiriesManager({
                 value={emailSearch}
                 onChange={(e) => setEmailSearch(e.target.value)}
                 placeholder="প্রেরক, বিষয় বা বার্তা খুঁজুন..."
-                className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+                className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#772B91] focus:bg-white"
               />
             </div>
           </div>
 
           {inboxLoading ? (
             <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-2">
-              <FaClock className="w-7 h-7 text-[#0d6efd] animate-spin mx-auto" />
+              <FaClock className="w-7 h-7 text-[#772B91] animate-spin mx-auto" />
               <p className="text-xs font-bold text-slate-500">
                 Gmail থেকে Nilphamari Cadet Academy ইমেইল লোড হচ্ছে...
               </p>
@@ -818,7 +818,7 @@ export default function AdminInquiriesManager({
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-50 text-[#0d6efd] border border-blue-200">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-50 text-[#772B91] border border-blue-200">
                             {mail.matchReason}
                           </span>
                           {!mail.seen && (
@@ -854,7 +854,7 @@ export default function AdminInquiriesManager({
                             setInboxReplyTarget(mail);
                             setInboxReplyText("");
                           }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0d6efd] hover:bg-[#0b5ed7] text-white text-xs font-bold cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold cursor-pointer"
                         >
                           <FaReply className="w-3 h-3" />
                           <span>উত্তর দিন</span>
@@ -927,7 +927,7 @@ export default function AdminInquiriesManager({
                 value={emailSearch}
                 onChange={(e) => setEmailSearch(e.target.value)}
                 placeholder="প্রাপক বা বিষয় খুঁজুন..."
-                className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#0d6efd] focus:bg-white"
+                className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#772B91] focus:bg-white"
               />
             </div>
           </div>
@@ -1052,7 +1052,7 @@ export default function AdminInquiriesManager({
                 value={inboxReplyText}
                 onChange={(e) => setInboxReplyText(e.target.value)}
                 placeholder="আপনার উত্তর লিখুন..."
-                className="w-full p-3 rounded-xl border border-slate-300 bg-white focus:border-[#0d6efd] focus:outline-none text-sm resize-none"
+                className="w-full p-3 rounded-xl border border-slate-300 bg-white focus:border-[#772B91] focus:outline-none text-sm resize-none"
               />
             </div>
 
@@ -1067,7 +1067,7 @@ export default function AdminInquiriesManager({
               <button
                 type="submit"
                 disabled={sendingReply || !inboxReplyText.trim()}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-[#0b5ed7] text-white text-xs font-bold cursor-pointer disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold cursor-pointer disabled:opacity-60"
               >
                 <FaPaperPlane className="w-3 h-3" />
                 <span>{sendingReply ? "পাঠানো হচ্ছে..." : "উত্তর পাঠান"}</span>
@@ -1162,7 +1162,7 @@ export default function AdminInquiriesManager({
                 value={replyText}
                 onChange={(e) => setReplyText(e.target.value)}
                 placeholder="প্রিয় শিক্ষার্থী/শিক্ষক, আপনার বার্তার জন্য ধন্যবাদ..."
-                className="w-full p-3 rounded-xl border border-slate-300 bg-white focus:border-[#0d6efd] focus:outline-none text-sm resize-none"
+                className="w-full p-3 rounded-xl border border-slate-300 bg-white focus:border-[#772B91] focus:outline-none text-sm resize-none"
               />
             </div>
 
@@ -1177,7 +1177,7 @@ export default function AdminInquiriesManager({
               <button
                 type="submit"
                 disabled={sendingReply || !replyText.trim()}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-[#0b5ed7] text-white text-xs font-bold cursor-pointer disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold cursor-pointer disabled:opacity-60"
               >
                 <FaPaperPlane className="w-3 h-3" />
                 <span>{sendingReply ? "পাঠানো হচ্ছে..." : "উত্তর পাঠান"}</span>

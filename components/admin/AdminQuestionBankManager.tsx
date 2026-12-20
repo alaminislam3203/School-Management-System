@@ -425,7 +425,7 @@ export default function AdminQuestionBankManager() {
 
           {/* Multi-file JSON Dropzone */}
           <div className="p-5 rounded-2xl border-2 border-dashed border-blue-300 bg-blue-50/40 text-center space-y-2">
-            <FaFileCode className="w-8 h-8 text-[#0d6efd] mx-auto" />
+            <FaFileCode className="w-8 h-8 text-[#772B91] mx-auto" />
             <div className="text-xs font-black text-slate-800">
               একসাথে একাধিক JSON ফাইল সিলেক্ট করুন (Bulk Upload)
             </div>
@@ -496,7 +496,7 @@ export default function AdminQuestionBankManager() {
             <button
               type="submit"
               disabled={uploading}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-[#0A1E3C] text-white text-xs font-black shadow-sm transition cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-black shadow-sm transition cursor-pointer disabled:opacity-60"
             >
               <FaCloudArrowUp className="w-4 h-4" />
               <span>{uploading ? "আপলোড হচ্ছে..." : "প্রশ্নব্যাংকে বাল্ক আপলোড করুন"}</span>
@@ -509,7 +509,7 @@ export default function AdminQuestionBankManager() {
       <div className="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h3 className="text-sm font-black text-slate-800 flex items-center gap-2">
-            <FaLayerGroup className="w-4 h-4 text-[#0d6efd]" />
+            <FaLayerGroup className="w-4 h-4 text-[#772B91]" />
             <span>আপলোডকৃত প্রশ্নব্যাংক সেট ({visibleSets.length}টি)</span>
           </h3>
           <div className="flex flex-wrap gap-1.5">

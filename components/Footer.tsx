@@ -451,7 +451,7 @@ export default function Footer() {
                   }}
                   aria-label="Helpline Call"
                   title={`কল করুন (${toBnDigits(phoneClean)})`}
-                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-rose-50 text-[#C8102E] hover:bg-[#0d6efd] hover:text-white flex items-center justify-center transition-all duration-200 border border-rose-100 shadow-2xs cursor-pointer hover:scale-105 hover:shadow-md"
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-rose-50 text-[#C8102E] hover:bg-[#772B91] hover:text-white flex items-center justify-center transition-all duration-200 border border-rose-100 shadow-2xs cursor-pointer hover:scale-105 hover:shadow-md"
                 >
                   <FaPhone className="w-4 h-4" />
                 </a>

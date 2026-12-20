@@ -91,8 +91,8 @@ export default function CoursesPage() {
           1. BRANDED HERO HEADER (Matches Image 3)
       ───────────────────────────────────────────────────────────── */}
       <div className="text-center max-w-3xl mx-auto space-y-3 pt-4 sm:pt-8 px-4">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-[#0d6efd] text-xs font-bold border border-blue-200">
-          <FaGraduationCap className="w-3.5 h-3.5 text-[#0d6efd]" />
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-[#772B91] text-xs font-bold border border-blue-200">
+          <FaGraduationCap className="w-3.5 h-3.5 text-[#772B91]" />
           <span>নীলফামারী ক্যাডেট একাডেমি একাডেমি • অফিশিয়াল কোর্স প্ল্যাটফর্ম</span>
         </div>
 
@@ -108,7 +108,7 @@ export default function CoursesPage() {
 
         {/* Search Bar (Matches Image 3) */}
         <div className="pt-2 max-w-xl mx-auto">
-          <div className="relative flex items-center bg-white rounded-full border-2 border-slate-200/90 hover:border-[#0d6efd] focus-within:border-[#0d6efd] shadow-xs focus-within:shadow-md transition-all overflow-hidden p-1 sm:p-1.5">
+          <div className="relative flex items-center bg-white rounded-full border-2 border-slate-200/90 hover:border-[#772B91] focus-within:border-[#772B91] shadow-xs focus-within:shadow-md transition-all overflow-hidden p-1 sm:p-1.5">
             <input
               type="text"
               value={searchQuery}
@@ -127,7 +127,7 @@ export default function CoursesPage() {
             )}
             <button
               type="button"
-              className="bg-[#0d6efd] hover:bg-[#0d6efd] text-white w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition shadow-xs cursor-pointer shrink-0"
+              className="bg-[#772B91] hover:bg-[#772B91] text-white w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition shadow-xs cursor-pointer shrink-0"
               aria-label="Search"
             >
               <FaMagnifyingGlass className="w-3.5 sm:w-4 h-3.5 sm:h-4" />
@@ -149,7 +149,7 @@ export default function CoursesPage() {
                 }}
                 className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   isActive
-                    ? "bg-[#0d6efd] text-white shadow-xs"
+                    ? "bg-[#772B91] text-white shadow-xs"
                     : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
                 }`}
               >
@@ -200,7 +200,7 @@ export default function CoursesPage() {
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="text-xs font-bold text-[#0d6efd] hover:underline"
+                  className="text-xs font-bold text-[#772B91] hover:underline"
                 >
                   সার্চ মুছুন
                 </button>
@@ -223,7 +223,7 @@ export default function CoursesPage() {
                     setSearchQuery("");
                     setSelectedCategory("সকল কোর্স");
                   }}
-                  className="bg-[#0d6efd] text-white font-bold text-xs px-4 py-2 rounded-xl transition hover:bg-[#0b5ed7]"
+                  className="bg-[#772B91] text-white font-bold text-xs px-4 py-2 rounded-xl transition hover:bg-[#5e2173]"
                 >
                   সকল কোর্স দেখুন
                 </button>
@@ -242,7 +242,7 @@ export default function CoursesPage() {
       {/* ─────────────────────────────────────────────────────────────
           3. HELPLINE & ADMISSION CONTACT CTA
       ───────────────────────────────────────────────────────────── */}
-      <div className="bg-gradient-to-r from-[#0A1E3C] via-[#0b2447] to-[#0d6efd] rounded-2xl sm:rounded-3xl p-6 sm:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
+      <div className="bg-gradient-to-r from-[#0A1E3C] via-[#0b2447] to-[#772B91] rounded-2xl sm:rounded-3xl p-6 sm:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
         <div className="space-y-1.5 text-center md:text-left">
           <span className="text-xs font-bold uppercase tracking-wider text-amber-300 bg-white/10 px-2.5 py-0.5 rounded">
             ভর্তি হেল্পলাইন
@@ -270,7 +270,7 @@ export default function CoursesPage() {
             href="tel:01723464173"
             className="inline-flex items-center justify-center gap-2 bg-white text-[#0A1E3C] hover:bg-slate-100 font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition shadow-xs"
           >
-            <FaPhoneVolume className="w-4 h-4 text-[#0d6efd]" />
+            <FaPhoneVolume className="w-4 h-4 text-[#772B91]" />
             <span>০১৭১২-৫৯২৫১৯</span>
           </a>
         </div>
@@ -319,7 +319,7 @@ function CategorySliderSection({
       {/* Category Section Header (Matches Image 1) */}
       <div className="flex items-center justify-between border-b border-slate-200/90 pb-3">
         <div className="flex items-center gap-2">
-          <div className="w-1.5 h-5 bg-[#0d6efd] rounded-full" />
+          <div className="w-1.5 h-5 bg-[#772B91] rounded-full" />
           <h2 className="text-xl sm:text-2xl font-black text-[#0A1E3C] tracking-tight">
             {title}
           </h2>
@@ -349,7 +349,7 @@ function CategorySliderSection({
           <button
             type="button"
             onClick={() => onSelectCategory(title)}
-            className="inline-flex items-center gap-1 border border-slate-300 hover:border-[#0d6efd] bg-white hover:bg-blue-50 text-slate-700 hover:text-[#0d6efd] text-xs font-bold px-3 py-1.5 rounded-full transition cursor-pointer"
+            className="inline-flex items-center gap-1 border border-slate-300 hover:border-[#772B91] bg-white hover:bg-blue-50 text-slate-700 hover:text-[#772B91] text-xs font-bold px-3 py-1.5 rounded-full transition cursor-pointer"
           >
             <span>View All</span>
           </button>

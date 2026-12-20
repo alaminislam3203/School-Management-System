@@ -82,7 +82,7 @@ export default function CourseCard({ course, onEnroll }: CourseCardProps) {
         {/* Card Body */}
         <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
           <div className="space-y-1.5">
-            <h3 className="text-base sm:text-lg font-black text-[#0A1E3C] line-clamp-2 leading-snug group-hover:text-[#0d6efd] transition-colors">
+            <h3 className="text-base sm:text-lg font-black text-[#0A1E3C] line-clamp-2 leading-snug group-hover:text-[#772B91] transition-colors">
               {course.title}
             </h3>
             <p className="text-xs sm:text-sm text-slate-500 line-clamp-2 leading-relaxed">
@@ -127,7 +127,7 @@ export default function CourseCard({ course, onEnroll }: CourseCardProps) {
               <button
                 type="button"
                 onClick={handleEnrollClick}
-                className="w-full bg-[#0d6efd] hover:bg-[#0b5ed7] text-white font-bold py-2.5 px-4 rounded-xl text-xs sm:text-sm transition-all duration-200 shadow-xs hover:shadow-md active:scale-98 cursor-pointer flex items-center justify-center gap-1.5"
+                className="w-full bg-[#772B91] hover:bg-[#5e2173] text-white font-bold py-2.5 px-4 rounded-xl text-xs sm:text-sm transition-all duration-200 shadow-xs hover:shadow-md active:scale-98 cursor-pointer flex items-center justify-center gap-1.5"
               >
                 <span>কোর্সটিতে ভর্তি হোন</span>
               </button>

@@ -68,7 +68,7 @@ export default async function StudentLayout({
           <div className="flex items-center gap-2 sm:gap-3">
             <Link
               href="/quiz"
-              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0A1E3C] hover:bg-[#0d6efd] text-white text-xs font-bold transition-colors shadow-xs"
+              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0A1E3C] hover:bg-[#772B91] text-white text-xs font-bold transition-colors shadow-xs"
             >
               <FaBookOpen className="w-3.5 h-3.5" />
               <span>কুইজ দিন</span>
@@ -76,7 +76,7 @@ export default async function StudentLayout({
 
             <Link
               href="/student/results"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0d6efd] hover:bg-slate-800 text-white text-xs font-bold transition-colors shadow-xs"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#772B91] hover:bg-slate-800 text-white text-xs font-bold transition-colors shadow-xs"
             >
               <FaAward className="w-3.5 h-3.5" />
               <span>ফলাফল</span>

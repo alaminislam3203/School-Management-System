@@ -76,7 +76,7 @@ export default function StudentOverviewPage() {
   if (loading) {
     return (
       <div className="py-24 text-center space-y-2">
-        <FaSpinner className="w-7 h-7 animate-spin text-[#0d6efd] mx-auto" />
+        <FaSpinner className="w-7 h-7 animate-spin text-[#772B91] mx-auto" />
         <p className="text-xs font-bold text-slate-500">
           স্টুডেন্ট ড্যাশবোর্ড লোড হচ্ছে...
         </p>
@@ -92,7 +92,7 @@ export default function StudentOverviewPage() {
         </p>
         <Link
           href="/login?callbackUrl=/student"
-          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0d6efd] text-white text-xs font-bold"
+          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#772B91] text-white text-xs font-bold"
         >
           লগইন করুন <FaArrowRight className="w-3 h-3" />
         </Link>
@@ -154,7 +154,7 @@ export default function StudentOverviewPage() {
         >
           <div className="flex items-center justify-between text-slate-500 text-xs font-bold">
             <span>মোট পরীক্ষা</span>
-            <FaAward className="text-[#0d6efd]" />
+            <FaAward className="text-[#772B91]" />
           </div>
           <p className="text-2xl font-black text-slate-900 mt-1.5">
             {data.stats.totalExams}টি
@@ -186,7 +186,7 @@ export default function StudentOverviewPage() {
             <span>উপস্থিতির হার</span>
             <FaCalendarCheck className="text-sky-600" />
           </div>
-          <p className="text-2xl font-black text-[#0d6efd] mt-1.5">
+          <p className="text-2xl font-black text-[#772B91] mt-1.5">
             {data.stats.attendancePercent}%
           </p>
           <p className="text-[11px] text-slate-500 mt-0.5">
@@ -260,7 +260,7 @@ export default function StudentOverviewPage() {
                       className={`h-full rounded-full ${
                         isWeak
                           ? "bg-gradient-to-r from-rose-500 to-amber-500"
-                          : "bg-gradient-to-r from-[#0d6efd] to-emerald-500"
+                          : "bg-gradient-to-r from-[#772B91] to-emerald-500"
                       }`}
                       style={{ width: `${sub.averagePercent}%` }}
                     />
@@ -289,7 +289,7 @@ export default function StudentOverviewPage() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <Link
           href="/student/mistakes"
-          className="bg-white rounded-2xl border border-slate-200 p-4 hover:border-[#0d6efd] transition flex items-center justify-between gap-3"
+          className="bg-white rounded-2xl border border-slate-200 p-4 hover:border-[#772B91] transition flex items-center justify-between gap-3"
         >
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
@@ -305,10 +305,10 @@ export default function StudentOverviewPage() {
 
         <Link
           href="/student/my-notes"
-          className="bg-white rounded-2xl border border-slate-200 p-4 hover:border-[#0d6efd] transition flex items-center justify-between gap-3"
+          className="bg-white rounded-2xl border border-slate-200 p-4 hover:border-[#772B91] transition flex items-center justify-between gap-3"
         >
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-blue-50 text-[#0d6efd] flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-blue-50 text-[#772B91] flex items-center justify-center shrink-0">
               <FaFilePdf className="w-4 h-4" />
             </div>
             <div>
@@ -321,7 +321,7 @@ export default function StudentOverviewPage() {
 
         <Link
           href="/student/leaderboard"
-          className="bg-white rounded-2xl border border-slate-200 p-4 hover:border-[#0d6efd] transition flex items-center justify-between gap-3"
+          className="bg-white rounded-2xl border border-slate-200 p-4 hover:border-[#772B91] transition flex items-center justify-between gap-3"
         >
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">

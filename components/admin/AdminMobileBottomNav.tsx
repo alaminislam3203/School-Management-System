@@ -103,7 +103,7 @@ export default function AdminMobileBottomNav({
                 >
                   {/* Active Top Glow Line */}
                   {active && (
-                    <span className="absolute -top-1 w-6 h-[3px] bg-[#0d6efd] rounded-full shadow-[0_0_8px_rgba(200,16,46,0.6)] animate-in fade-in zoom-in-75 duration-150" />
+                    <span className="absolute -top-1 w-6 h-[3px] bg-[#772B91] rounded-full shadow-[0_0_8px_rgba(200,16,46,0.6)] animate-in fade-in zoom-in-75 duration-150" />
                   )}
 
                   <div className="relative flex items-center justify-center">
@@ -115,7 +115,7 @@ export default function AdminMobileBottomNav({
 
                     {/* Notification Badge */}
                     {item.badge > 0 && (
-                      <span className="absolute -top-1.5 -right-2.5 min-w-[17px] h-4 px-1 rounded-full text-[9px] font-black text-white bg-[#0d6efd] flex items-center justify-center shadow-xs animate-pulse ring-1 ring-white">
+                      <span className="absolute -top-1.5 -right-2.5 min-w-[17px] h-4 px-1 rounded-full text-[9px] font-black text-white bg-[#772B91] flex items-center justify-center shadow-xs animate-pulse ring-1 ring-white">
                         {item.badge > 99 ? "99+" : item.badge}
                       </span>
                     )}
@@ -141,7 +141,7 @@ export default function AdminMobileBottomNav({
                 {totalPending > 0 &&
                   activeTab !== "purchases" &&
                   activeTab !== "coachingFees" && (
-                    <span className="absolute -top-1 -right-1.5 w-2.5 h-2.5 rounded-full bg-[#0d6efd] animate-pulse ring-2 ring-white" />
+                    <span className="absolute -top-1 -right-1.5 w-2.5 h-2.5 rounded-full bg-[#772B91] animate-pulse ring-2 ring-white" />
                   )}
               </div>
               <span className="text-[10px] mt-1 truncate max-w-full leading-tight tracking-tight">

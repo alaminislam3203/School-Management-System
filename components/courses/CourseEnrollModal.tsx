@@ -72,7 +72,7 @@ export default function CourseEnrollModal({
         className="bg-white rounded-2xl sm:rounded-3xl max-w-lg w-full overflow-hidden border border-slate-200 shadow-2xl animate-in zoom-in-95 duration-200 my-8"
       >
         {/* Modal Header */}
-        <div className="bg-gradient-to-r from-[#0A1E3C] to-[#0d6efd] text-white p-4 sm:p-5 relative flex items-center justify-between">
+        <div className="bg-gradient-to-r from-[#0A1E3C] to-[#772B91] text-white p-4 sm:p-5 relative flex items-center justify-between">
           <div>
             <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded text-amber-300">
               {course.category}
@@ -153,7 +153,7 @@ export default function CourseEnrollModal({
               {/* Payment Instruction */}
               <div className="bg-blue-50/70 border border-blue-200 rounded-xl p-3.5 space-y-2 text-xs sm:text-sm text-slate-700">
                 <div className="flex items-center gap-1.5 font-bold text-[#0A1E3C]">
-                  <FaShieldHalved className="w-3.5 h-3.5 text-[#0d6efd]" />
+                  <FaShieldHalved className="w-3.5 h-3.5 text-[#772B91]" />
                   <span>বিকাশ / নগদ পেমেন্ট নির্দেশিকা (Send Money)</span>
                 </div>
                 <p className="text-xs leading-relaxed text-slate-600">
@@ -165,7 +165,7 @@ export default function CourseEnrollModal({
                   <button
                     type="button"
                     onClick={() => copyNumber(bKashNumber)}
-                    className="inline-flex items-center gap-1 text-xs text-[#0d6efd] hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs text-[#772B91] hover:underline cursor-pointer"
                   >
                     <FaCopy className="w-3 h-3" />
                     <span>কপি</span>
@@ -185,7 +185,7 @@ export default function CourseEnrollModal({
                 </button>
                 <a
                   href={`tel:${helplineNumber}`}
-                  className="flex items-center justify-center gap-1.5 bg-[#0A1E3C] hover:bg-[#0d6efd] text-white font-bold py-2.5 px-3 rounded-xl text-xs transition cursor-pointer text-center"
+                  className="flex items-center justify-center gap-1.5 bg-[#0A1E3C] hover:bg-[#772B91] text-white font-bold py-2.5 px-3 rounded-xl text-xs transition cursor-pointer text-center"
                 >
                   <FaPhoneVolume className="w-3.5 h-3.5 text-amber-400" />
                   <span>কল দিয়ে ভর্তি</span>
@@ -212,7 +212,7 @@ export default function CourseEnrollModal({
                     value={studentName}
                     onChange={(e) => setStudentName(e.target.value)}
                     placeholder="আপনার পূর্ণ নাম লিখুন"
-                    className="w-full text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0d6efd] transition"
+                    className="w-full text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#772B91] transition"
                   />
                 </div>
 
@@ -226,7 +226,7 @@ export default function CourseEnrollModal({
                     value={studentPhone}
                     onChange={(e) => setStudentPhone(e.target.value)}
                     placeholder="০১XXXXXXXXX"
-                    className="w-full text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0d6efd] transition"
+                    className="w-full text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#772B91] transition"
                   />
                 </div>
 
@@ -239,7 +239,7 @@ export default function CourseEnrollModal({
                     value={institution}
                     onChange={(e) => setInstitution(e.target.value)}
                     placeholder="আপনার শিক্ষাপ্রতিষ্ঠানের নাম"
-                    className="w-full text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0d6efd] transition"
+                    className="w-full text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#772B91] transition"
                   />
                 </div>
 
@@ -252,13 +252,13 @@ export default function CourseEnrollModal({
                     value={trxId}
                     onChange={(e) => setTrxId(e.target.value)}
                     placeholder="উদা: BKL892DXN2"
-                    className="w-full text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0d6efd] transition font-mono"
+                    className="w-full text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#772B91] transition font-mono"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full bg-[#0d6efd] hover:bg-[#0b5ed7] text-white font-bold py-3 rounded-xl text-sm transition shadow-sm hover:shadow-md cursor-pointer mt-2"
+                  className="w-full bg-[#772B91] hover:bg-[#5e2173] text-white font-bold py-3 rounded-xl text-sm transition shadow-sm hover:shadow-md cursor-pointer mt-2"
                 >
                   ভর্তি কনফার্ম করুন (৳{course.price})
                 </button>

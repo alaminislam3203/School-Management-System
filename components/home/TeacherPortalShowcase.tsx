@@ -144,7 +144,7 @@ export default function TeacherPortalShowcase() {
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <Link
             href="/teacher/register"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0d6efd] hover:bg-[#0b5ed7] text-white font-black text-xs sm:text-sm shadow-sm transition cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white font-black text-xs sm:text-sm shadow-sm transition cursor-pointer"
           >
             <span>ফ্রি ট্রায়াল শুরু করুন</span>
             <FaArrowRight className="w-3.5 h-3.5" />
@@ -166,7 +166,7 @@ export default function TeacherPortalShowcase() {
             <Link
               key={tool.title}
               href={tool.href}
-              className="group rounded-xl sm:rounded-2xl bg-slate-50/70 hover:bg-white border border-slate-200/80 hover:border-[#0d6efd]/40 hover:shadow-md p-3.5 sm:p-5 transition-all duration-200 flex flex-col justify-between gap-2.5 sm:gap-4 hover:-translate-y-0.5"
+              className="group rounded-xl sm:rounded-2xl bg-slate-50/70 hover:bg-white border border-slate-200/80 hover:border-[#772B91]/40 hover:shadow-md p-3.5 sm:p-5 transition-all duration-200 flex flex-col justify-between gap-2.5 sm:gap-4 hover:-translate-y-0.5"
             >
               <div className="space-y-2 sm:space-y-3">
                 <div className="flex items-center justify-between gap-1.5 sm:gap-2">
@@ -180,7 +180,7 @@ export default function TeacherPortalShowcase() {
                   </span>
                 </div>
 
-                <h3 className="text-xs sm:text-base font-black text-[#0A1E3C] group-hover:text-[#0d6efd] transition-colors leading-snug">
+                <h3 className="text-xs sm:text-base font-black text-[#0A1E3C] group-hover:text-[#772B91] transition-colors leading-snug">
                   {tool.title}
                 </h3>
                 <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed line-clamp-3 sm:line-clamp-none">
@@ -205,7 +205,7 @@ export default function TeacherPortalShowcase() {
           </h3>
           <Link
             href="/teacher/omr/tutorial"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0d6efd] hover:underline transition shrink-0"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#772B91] hover:underline transition shrink-0"
           >
             <FaCirclePlay className="w-3.5 h-3.5" />
             <span>OMR ব্যবহারের টিউটোরিয়াল দেখুন</span>
@@ -224,7 +224,7 @@ export default function TeacherPortalShowcase() {
                 onClick={() => setCurrentStep(idx)}
                 className={`flex items-center gap-2 p-2.5 sm:p-3 rounded-xl border text-left transition-all cursor-pointer ${
                   isActive
-                    ? "bg-white border-[#0d6efd] shadow-xs ring-2 ring-[#0d6efd]/15"
+                    ? "bg-white border-[#772B91] shadow-xs ring-2 ring-[#772B91]/15"
                     : isCompleted
                       ? "bg-emerald-50/70 border-emerald-300 text-emerald-800"
                       : "bg-white/60 border-slate-200 text-slate-500 hover:bg-white"
@@ -233,7 +233,7 @@ export default function TeacherPortalShowcase() {
                 <span
                   className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg font-black text-[11px] sm:text-xs flex items-center justify-center shrink-0 transition ${
                     isActive
-                      ? "bg-[#0d6efd] text-white"
+                      ? "bg-[#772B91] text-white"
                       : isCompleted
                         ? "bg-emerald-600 text-white"
                         : "bg-slate-100 text-slate-600"
@@ -265,7 +265,7 @@ export default function TeacherPortalShowcase() {
             </div>
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-blue-50 text-[#0d6efd] border border-blue-200">
+                <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-blue-50 text-[#772B91] border border-blue-200">
                   ধাপ {stepData.step} / ০৩
                 </span>
               </div>
@@ -296,7 +296,7 @@ export default function TeacherPortalShowcase() {
                 onClick={() =>
                   setCurrentStep((s) => Math.min(THREE_STEPS.length - 1, s + 1))
                 }
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0d6efd] hover:bg-[#0b5ed7] text-white text-xs sm:text-sm font-black shadow-xs transition active:scale-95 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white text-xs sm:text-sm font-black shadow-xs transition active:scale-95 cursor-pointer"
               >
                 <span>পরবর্তী</span>
                 <FaArrowRight className="w-3 h-3" />
@@ -327,7 +327,7 @@ export default function TeacherPortalShowcase() {
           </div>
           <Link
             href="/teacher/subscription"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0d6efd] hover:underline shrink-0"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#772B91] hover:underline shrink-0"
           >
             <span>সকল প্যাকেজ ও বিস্তারিত</span>
             <FaArrowRight className="w-3 h-3" />
@@ -481,7 +481,7 @@ export default function TeacherPortalShowcase() {
             <div className="pt-6">
               <Link
                 href={`/payment?scope=teacher_subscription&plan=YEARLY&returnUrl=${encodeURIComponent("/")}`}
-                className="w-full py-2.5 rounded-xl bg-[#0d6efd] hover:bg-slate-800 text-white font-black text-xs transition-colors shadow-md flex items-center justify-center gap-1.5"
+                className="w-full py-2.5 rounded-xl bg-[#772B91] hover:bg-slate-800 text-white font-black text-xs transition-colors shadow-md flex items-center justify-center gap-1.5"
               >
                 <span>বার্ষিক প্ল্যান নিন (৳২৯৯)</span>
                 <FaArrowRight className="w-3 h-3" />

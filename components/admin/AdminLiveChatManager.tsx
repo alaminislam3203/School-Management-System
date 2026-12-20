@@ -839,7 +839,7 @@ export default function AdminLiveChatManager({
                       </span>
                       <Info
                         size={14}
-                        className="text-[#0d6efd] shrink-0 group-hover:scale-110 transition"
+                        className="text-[#772B91] shrink-0 group-hover:scale-110 transition"
                       />
                     </div>
                     <div className="hidden sm:flex items-center gap-1.5 text-[11px] text-slate-500 truncate mt-0.5">
@@ -850,7 +850,7 @@ export default function AdminLiveChatManager({
                         <span>{selectedSession.visitorEmail} •</span>
                       )}
                     </div>
-                    <div className="sm:hidden text-[10.5px] font-semibold text-[#0d6efd] truncate">
+                    <div className="sm:hidden text-[10.5px] font-semibold text-[#772B91] truncate">
                       বিস্তারিত দেখতে ট্যাপ করুন
                     </div>
                   </button>
@@ -864,7 +864,7 @@ export default function AdminLiveChatManager({
                     title="Click to view visitor details"
                     className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-[#051e36] hover:bg-slate-100 cursor-pointer"
                   >
-                    <Info size={13} className="text-[#0d6efd]" /> Details
+                    <Info size={13} className="text-[#772B91]" /> Details
                   </button>
 
                   {selectedSession.mode === "ai" ? (
@@ -1120,7 +1120,7 @@ export default function AdminLiveChatManager({
                     {selectedSession.visitorEmail ? (
                       <a
                         href={`mailto:${selectedSession.visitorEmail}`}
-                        className="text-xs sm:text-sm font-bold text-[#0d6efd] hover:underline break-all"
+                        className="text-xs sm:text-sm font-bold text-[#772B91] hover:underline break-all"
                       >
                         {selectedSession.visitorEmail}
                       </a>
@@ -1135,7 +1135,7 @@ export default function AdminLiveChatManager({
                     <div className="flex items-center gap-1.5 shrink-0">
                       <a
                         href={`mailto:${selectedSession.visitorEmail}`}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-50 text-[#0d6efd] border border-blue-200 text-xs font-bold hover:bg-[#0d6efd] hover:text-white transition"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-50 text-[#772B91] border border-blue-200 text-xs font-bold hover:bg-[#772B91] hover:text-white transition"
                       >
                         <Mail size={12} /> Send Email
                       </a>
@@ -1215,7 +1215,7 @@ export default function AdminLiveChatManager({
               {/* Section 2: Visitor Intelligence & Telemetry */}
               <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-3">
                 <div className="text-xs font-black text-[#0F2C59] uppercase tracking-wider flex items-center gap-1.5">
-                  <Globe size={14} className="text-[#0d6efd]" /> Visitor
+                  <Globe size={14} className="text-[#772B91]" /> Visitor
                   Intelligence & Telemetry
                 </div>
 
@@ -1295,7 +1295,7 @@ export default function AdminLiveChatManager({
                       href={`https://www.google.com/maps?q=${visitorIntel.lat},${visitorIntel.lon}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-bold text-[#0d6efd] hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-bold text-[#772B91] hover:underline"
                     >
                       Map দেখুন <ExternalLink size={12} />
                     </a>

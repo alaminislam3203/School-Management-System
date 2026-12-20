@@ -116,6 +116,22 @@ export default function AdminSchoolFeesManager() {
     }
   };
 
+  const generateMonthlyInvoices = async () => {
+    const t = toast.loading(`${month} মাসের বেতন ইনভয়েস তৈরি হচ্ছে...`);
+    const res = await fetch("/api/school/fees", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "generate_monthly_fees", month, defaultAmount: 1000 }),
+    });
+    const data = await res.json();
+    if (res.ok) {
+      toast.success(`${data.createdCount} জন শিক্ষার্থীর মাসিক বিল তৈরি হয়েছে!`, { id: t });
+      fetchAll();
+    } else {
+      toast.error(data.error || "ব্যর্থ", { id: t });
+    }
+  };
+
   const sendDueReminders = async () => {
     const t = toast.loading("বকেয়া SMS পাঠানো হচ্ছে...");
     const res = await fetch("/api/school/fees", {
@@ -174,6 +190,9 @@ export default function AdminSchoolFeesManager() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <button onClick={generateMonthlyInvoices} className="px-3 py-2 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold flex items-center gap-1">
+            <FaPlus /> মাসিক বিল জেনারেট
+          </button>
           <button onClick={sendDueReminders} className="px-3 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold flex items-center gap-1">
             <FaBell /> বকেয়া Reminder SMS
           </button>

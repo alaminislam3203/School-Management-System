@@ -789,32 +789,11 @@ export default function AdminSidebar({
           icon: FaUsersGear,
           keywords: "users roles security 2fa",
         },
-        {
-          id: "teachers",
-          label: "শিক্ষক ও প্রতিষ্ঠান প্যানেল",
-          shortLabel: "শিক্ষক প্যানেল",
-          icon: FaBuildingColumns,
-          keywords: "teachers portal institution plan",
-        },
       ],
     },
     {
       title: "একাডেমিক ও মূল্যায়ন",
       items: [
-        {
-          id: "courses",
-          label: "কোর্স ও অনলাইন ব্যাচ",
-          shortLabel: "কোর্সসমূহ",
-          icon: FaGraduationCap,
-          keywords: "courses batch online",
-        },
-        {
-          id: "students",
-          label: "শিক্ষার্থী তালিকা ও ভর্তি",
-          shortLabel: "শিক্ষার্থী",
-          icon: FaUserGroup,
-          keywords: "students admission roll",
-        },
         {
           id: "attendance",
           label: "দৈনিক হাজিরা শিট",
@@ -853,40 +832,11 @@ export default function AdminSidebar({
           badge: "Bulk",
           keywords: "question bank bulk upload board medical university",
         },
-        {
-          id: "addPdf",
-          label: "পিডিএফ শিট ও কার্ড",
-          shortLabel: "PDF শিট",
-          icon: FaFilePdf,
-          badge: pdfCount && pdfCount > 0 ? pdfCount : undefined,
-          keywords: "pdf sheet notes",
-        },
       ],
     },
     {
-      title: "পেমেন্ট ও কমিউনিকেশন",
+      title: "কমিউনিকেশন ও অ্যানালিটিক্স",
       items: [
-        {
-          id: "purchases",
-          label: "শিট পেমেন্ট যাচাই",
-          shortLabel: "শিট পেমেন্ট",
-          icon: TbCashBanknote,
-          badge: pendingCount > 0 ? pendingCount : undefined,
-          isAlertBadge: true,
-          keywords: "payments purchase orders",
-        },
-        {
-          id: "coachingFees",
-          label: "কোচিং মাসিক ফি (৳১২০০)",
-          shortLabel: "কোচিং ফি",
-          icon: TbCashBanknote,
-          badge:
-            feePendingCount && feePendingCount > 0
-              ? feePendingCount
-              : undefined,
-          isAlertBadge: feePendingCount !== undefined && feePendingCount > 0,
-          keywords: "coaching fees receipt",
-        },
         {
           id: "sms",
           label: "বাল্ক এসএমএস সেন্টার",
@@ -931,13 +881,6 @@ export default function AdminSidebar({
           shortLabel: "সার্চ অ্যানালিটিক্স",
           icon: FaMagnifyingGlassChart,
           keywords: "search analytics demand report",
-        },
-        {
-          id: "reminders",
-          label: "অটো ট্রায়াল ও ডিউ রিমাইন্ডার",
-          shortLabel: "অটো রিমাইন্ডার",
-          icon: FaPaperPlane,
-          keywords: "trial due reminder email alert",
         },
       ],
     },

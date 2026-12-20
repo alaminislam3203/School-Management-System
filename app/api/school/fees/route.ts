@@ -145,6 +145,48 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ invoice }, { status: 201 });
     }
 
+    if (action === "generate_monthly_fees") {
+      const targetMonth = body.month || new Date().toISOString().slice(0, 7);
+      const defaultAmount = Number(body.defaultAmount || 1000);
+      const activeStudents = await prisma.schoolStudent.findMany({
+        where: { status: "ACTIVE" },
+      });
+      const structures = await prisma.schoolFeeStructure.findMany({
+        where: { feeType: "TUITION" },
+      });
+
+      let createdCount = 0;
+      for (const st of activeStudents) {
+        const exists = await prisma.schoolFeeInvoice.findFirst({
+          where: { studentId: st.id, month: targetMonth, feeType: "TUITION" },
+        });
+        if (exists) continue;
+        const matchedStruct = structures.find((s) => s.classGrade === st.classGrade);
+        const amount = matchedStruct ? matchedStruct.amount : defaultAmount;
+        const discount = Number(st.scholarship || 0);
+        const netAmount = Math.max(0, amount - discount);
+        const receiptNo = `INV-${targetMonth.replace("-", "")}-${Math.floor(1000 + Math.random() * 9000)}`;
+        await prisma.schoolFeeInvoice.create({
+          data: {
+            receiptNo,
+            studentId: st.id,
+            academicYear: st.academicYear,
+            month: targetMonth,
+            feeType: "TUITION",
+            title: `মাসিক বেতন (${targetMonth})`,
+            amount,
+            discount,
+            netAmount,
+            paidAmount: 0,
+            dueAmount: netAmount,
+            status: netAmount === 0 ? "PAID" : "UNPAID",
+          },
+        });
+        createdCount++;
+      }
+      return NextResponse.json({ success: true, createdCount });
+    }
+
     if (action === "send_due_reminders") {
       const dues = await prisma.schoolFeeInvoice.findMany({
         where: { status: { in: ["UNPAID", "PARTIAL"] }, dueAmount: { gt: 0 } },

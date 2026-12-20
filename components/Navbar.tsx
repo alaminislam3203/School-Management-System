@@ -2442,11 +2442,11 @@ export default function Navbar() {
                       লগ ইন
                     </Link>
                     <Link
-                      href="/teacher/register"
+                      href="/admission"
                       onClick={() => setMobileOpen(false)}
-                      className="flex-1 flex items-center justify-center px-4 py-2.5 rounded-full text-sm font-black text-slate-950 bg-[#facc15] hover:bg-[#772B91] transition-colors shadow-xs"
+                      className="flex-1 flex items-center justify-center px-4 py-2.5 rounded-full text-sm font-black text-white bg-[#772B91] hover:bg-[#5e2173] transition-colors shadow-xs"
                     >
-                      ফ্রি শুরু করুন
+                      অনলাইন ভর্তি
                     </Link>
                   </div>
                 )}

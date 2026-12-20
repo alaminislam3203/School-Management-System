@@ -61,6 +61,11 @@ export const ADMIN_TAB_META: Record<AdminTab, RouteMeta> = {
   reminders: { title: "Auto Trial & Due Reminders", category: "Automation" },
   appearance: { title: "Theme & Font Studio", category: "Design" },
   settings: { title: "Admin Settings", category: "System" },
+  schoolAdmission: { title: "Online Admission", category: "School ERP" },
+  schoolStudents: { title: "Students, ID & Certificates", category: "School ERP" },
+  schoolTeachers: { title: "Teachers, Attendance & Payroll", category: "School ERP" },
+  schoolExams: { title: "Exams, Seat Plan & Marksheet", category: "School ERP" },
+  schoolFees: { title: "Fees, Receipts & Ledger", category: "School ERP" },
 };
 
 interface AdminTopNavProps {

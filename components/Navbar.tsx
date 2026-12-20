@@ -340,7 +340,7 @@ interface NavLinkItem {
 }
 
 const navLinks: NavLinkItem[] = [
-  { href: "/admission", label: "অনলাইন ভর্তি", badge: "নতুন" },
+  { href: "/admission", label: "অনলাইন ভর্তি" },
   {
     href: "/about",
     label: "আমাদের সম্পর্কে",

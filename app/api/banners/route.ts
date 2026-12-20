@@ -147,7 +147,7 @@ export async function POST(req: Request) {
     }
 
     const body = await req.json();
-    const title = (body.title || 'শিক্ষানোভা একাডেমি ব্যানার').trim();
+    const title = (body.title || 'নীলফামারী ক্যাডেট একাডেমি ব্যানার').trim();
     const imageUrl = (body.imageUrl || '').trim();
     const linkUrl = (body.linkUrl || '').trim();
     const displayOrder = Number(body.displayOrder) || 1;
@@ -219,7 +219,7 @@ export async function PATCH(req: Request) {
 
     const body = await req.json();
     const id = (body.id || '').trim();
-    const title = (body.title || 'শিক্ষানোভা একাডেমি ব্যানার').trim();
+    const title = (body.title || 'নীলফামারী ক্যাডেট একাডেমি ব্যানার').trim();
     const imageUrl = (body.imageUrl || '').trim();
     const linkUrl = (body.linkUrl || '').trim();
     const displayOrder = Number(body.displayOrder) || 1;

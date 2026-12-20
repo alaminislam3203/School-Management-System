@@ -33,7 +33,7 @@ export function welcomeUserTemplate({
       প্রিয় <strong>${safeName}</strong>,
     </p>
     <p style="margin:0 0 22px;font-size:14.5px;color:#334155;line-height:1.7;">
-      <strong>শিক্ষানোভা একাডেমি (Shikkha Nova)</strong>-তে আপনাকে স্বাগতম! আপনার ${
+      <strong>নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)</strong>-তে আপনাকে স্বাগতম! আপনার ${
         isTeacher ? "শিক্ষক" : "শিক্ষার্থী"
       } অ্যাকাউন্ট (<span style="color:#0F2C59;font-weight:700;">${safeEmail}</span>) সফলভাবে চালু হয়েছে।
     </p>
@@ -61,12 +61,12 @@ export function welcomeUserTemplate({
   `;
 
   return renderBrandCardEmail({
-    title: "শিক্ষানোভা একাডেমিতে স্বাগতম!",
+    title: "নীলফামারী ক্যাডেট একাডেমিতে স্বাগতম!",
     badgeText: isTeacher ? "Teacher Account Active" : "Student Account Active",
     badgeBg: "#ecfdf5",
     badgeBorder: "#a7f3d0",
     badgeColor: "#059669",
-    subtitle: "আপনার শিক্ষানোভা পোর্টাল এখন ব্যবহারের জন্য সম্পূর্ণ প্রস্তুত।",
+    subtitle: "আপনার নীলফামারী ক্যাডেট একাডেমি পোর্টাল এখন ব্যবহারের জন্য সম্পূর্ণ প্রস্তুত।",
     bodyHtml,
     ctaPrimary: {
       label: isTeacher ? "শিক্ষক ড্যাশবোর্ডে যান" : "আমার অ্যাকাউন্ট দেখুন",
@@ -108,7 +108,7 @@ export function passwordChangedTemplate({
       প্রিয় <strong>${safeName}</strong>,
     </p>
     <p style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.7;">
-      আপনার শিক্ষানোভা অ্যাকাউন্ট (<span style="font-family:'Courier New',Courier,monospace;color:#0F2C59;font-weight:700;">${safeEmail}</span>)-এর পাসওয়ার্ড সফলভাবে ${
+      আপনার নীলফামারী ক্যাডেট একাডেমি অ্যাকাউন্ট (<span style="font-family:'Courier New',Courier,monospace;color:#0F2C59;font-weight:700;">${safeEmail}</span>)-এর পাসওয়ার্ড সফলভাবে ${
         method === "reset" ? "রিসেট" : "পরিবর্তন"
       } করা হয়েছে।
     </p>
@@ -180,7 +180,7 @@ export function profileUpdatedTemplate({
       প্রিয় <strong>${safeName}</strong>,
     </p>
     <p style="margin:0 0 18px;font-size:14px;color:#334155;line-height:1.7;">
-      আপনার শিক্ষানোভা অ্যাকাউন্ট (<span style="color:#0F2C59;font-weight:700;">${safeEmail}</span>)-এর প্রোফাইল তথ্য সফলভাবে হালনাগাদ করা হয়েছে।
+      আপনার নীলফামারী ক্যাডেট একাডেমি অ্যাকাউন্ট (<span style="color:#0F2C59;font-weight:700;">${safeEmail}</span>)-এর প্রোফাইল তথ্য সফলভাবে হালনাগাদ করা হয়েছে।
     </p>
 
     <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:18px 20px;">
@@ -387,7 +387,7 @@ export function paymentStatusUpdateTemplate({
       </tr>
       <tr>
         <td style="background-color:#f8fafc;border-top:1px solid #e2e8f0;padding:10px 18px;font-size:11.5px;color:#64748b;text-align:center;">
-          শিক্ষানোভা একাডেমি ডিজিটাল রসিদ • হেল্পলাইন: ০১৭১২৫৯২৫১৯
+          নীলফামারী ক্যাডেট একাডেমি ডিজিটাল রসিদ • হেল্পলাইন: ০১৭১২৫৯২৫১৯
         </td>
       </tr>
     </table>
@@ -399,7 +399,7 @@ export function paymentStatusUpdateTemplate({
     badgeBg,
     badgeBorder,
     badgeColor,
-    subtitle: "শিক্ষানোভা একাডেমি অফিশিয়াল পেমেন্ট রসিদ ও স্ট্যাটাস আপডেট।",
+    subtitle: "নীলফামারী ক্যাডেট একাডেমি অফিশিয়াল পেমেন্ট রসিদ ও স্ট্যাটাস আপডেট।",
     bodyHtml,
     ctaPrimary: {
       label: actionLabel,
@@ -499,7 +499,7 @@ export function adminActivityAlertTemplate({
 
   const bodyHtml = `
     <p style="margin:0 0 16px;font-size:14px;color:#334155;line-height:1.65;">
-      শিক্ষানোভা পোর্টালে একটি নতুন অ্যাক্টিভিটি সম্পন্ন হয়েছে:
+      নীলফামারী ক্যাডেট একাডেমি পোর্টালে একটি নতুন অ্যাক্টিভিটি সম্পন্ন হয়েছে:
     </p>
     <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:18px 20px;">
       <tr><td>${rowsHtml}</td></tr>
@@ -524,11 +524,11 @@ export function adminActivityAlertTemplate({
 }
 
 /**
- * 7. LIVE CHAT TEAM REPLY EMAIL (Shikkha Nova Support Team -> Visitor)
+ * 7. LIVE CHAT TEAM REPLY EMAIL (Nilphamari Cadet Academy Support Team -> Visitor)
  */
 export function liveChatReplyTemplate({
   visitorName = "শিক্ষার্থী",
-  agentName = "Shikkha Nova Support",
+  agentName = "Nilphamari Cadet Academy Support",
   replyMessage = "",
   chatUrl = "/",
   useCid = true,
@@ -547,7 +547,7 @@ export function liveChatReplyTemplate({
       আসসালামু আলাইকুম <strong>${escapeHtml(visitorName || "শিক্ষার্থী")}</strong>,
     </p>
     <p style="margin:0 0 18px;font-size:14px;color:#334155;line-height:1.7;">
-      শিক্ষানোভা একাডেমির লাইভ সাপোর্ট থেকে <strong>${escapeHtml(agentName)}</strong> আপনার বার্তার উত্তর দিয়েছেন:
+      নীলফামারী ক্যাডেট একাডেমির লাইভ সাপোর্ট থেকে <strong>${escapeHtml(agentName)}</strong> আপনার বার্তার উত্তর দিয়েছেন:
     </p>
 
     <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background-color:#f8fafc;border-left:4px solid #C8102E;border-radius:14px;padding:18px 20px;margin-bottom:18px;">
@@ -569,7 +569,7 @@ export function liveChatReplyTemplate({
     badgeBg: "#ecfdf5",
     badgeBorder: "#a7f3d0",
     badgeColor: "#059669",
-    subtitle: "শিক্ষানোভা একাডেমি সাপোর্ট টিম",
+    subtitle: "নীলফামারী ক্যাডেট একাডেমি সাপোর্ট টিম",
     bodyHtml,
     ctaPrimary: {
       label: "ওয়েবসাইটে ফিরে চ্যাট করুন",
@@ -611,7 +611,7 @@ export function roleUpdatedEmailTemplate({
       প্রিয় <strong>${escapeHtml(name)}</strong>,
     </p>
     <p style="margin:0 0 18px;font-size:14px;color:#334155;line-height:1.7;">
-      শিক্ষানোভা একাডেমির অ্যাডমিন আপনার অ্যাকাউন্টের রোল পরিবর্তন করে <strong style="color:#0F2C59;">${roleLabel}</strong> হিসেবে আপডেট করেছেন।
+      নীলফামারী ক্যাডেট একাডেমির অ্যাডমিন আপনার অ্যাকাউন্টের রোল পরিবর্তন করে <strong style="color:#0F2C59;">${roleLabel}</strong> হিসেবে আপডেট করেছেন।
     </p>
     <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:16px 20px;">
       <tr>
@@ -629,7 +629,7 @@ export function roleUpdatedEmailTemplate({
     badgeBg: "#eff6ff",
     badgeBorder: "#bfdbfe",
     badgeColor: "#1d4ed8",
-    subtitle: "শিক্ষানোভা একাডেমি অ্যাকাউন্ট ম্যানেজমেন্ট",
+    subtitle: "নীলফামারী ক্যাডেট একাডেমি অ্যাকাউন্ট ম্যানেজমেন্ট",
     bodyHtml,
     ctaPrimary: {
       label: "ড্যাশবোর্ডে প্রবেশ করুন",

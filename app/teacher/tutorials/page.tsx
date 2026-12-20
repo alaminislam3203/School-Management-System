@@ -257,7 +257,7 @@ export default function TeacherTutorialsPage() {
             </div>
             <div>
               <h1 className="text-sm sm:text-base font-black text-slate-900">
-                শিক্ষা নোভা গাইড ও টিউটোরিয়াল
+                নীলফামারী ক্যাডেট একাডেমি গাইড ও টিউটোরিয়াল
               </h1>
               <p className="text-[11px] text-slate-500 font-medium">
                 টিচার প্যানেলের প্রতিটি ফিচার ব্যবহারের ধাপে ধাপে নির্দেশিকা

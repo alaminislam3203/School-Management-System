@@ -60,7 +60,7 @@ export async function POST(request: Request) {
         where: { email: adminEnvEmail },
         update: {},
         create: {
-          name: "শিক্ষানোভা অ্যাডমিন (Shikkha Nova Admin)",
+          name: "নীলফামারী ক্যাডেট একাডেমি অ্যাডমিন (Nilphamari Cadet Academy Admin)",
           email: adminEnvEmail,
           password: "master_admin_placeholder",
           role: "ADMIN",
@@ -98,15 +98,15 @@ export async function POST(request: Request) {
 
     const delivery = await sendBrandEmail({
       to: emailTrimmed,
-      subject: `${code} হলো আপনার শিক্ষানোভা পাসওয়ার্ড রিসেট ভেরিফিকেশন কোড`,
-      text: `প্রিয় ${recipientName},\n\nআপনার শিক্ষানোভা অ্যাকাউন্টের পাসওয়ার্ড রিসেট কোড: ${code}\n\nএই কোডটি ২ মিনিট পর মেয়াদোত্তীর্ণ হবে।\n\nআপনি এই রিকোয়েস্ট না করে থাকলে ইমেইলটি এড়িয়ে যান।`,
+      subject: `${code} হলো আপনার নীলফামারী ক্যাডেট একাডেমি পাসওয়ার্ড রিসেট ভেরিফিকেশন কোড`,
+      text: `প্রিয় ${recipientName},\n\nআপনার নীলফামারী ক্যাডেট একাডেমি অ্যাকাউন্টের পাসওয়ার্ড রিসেট কোড: ${code}\n\nএই কোডটি ২ মিনিট পর মেয়াদোত্তীর্ণ হবে।\n\nআপনি এই রিকোয়েস্ট না করে থাকলে ইমেইলটি এড়িয়ে যান।`,
       buildHtml: (useCid) =>
         renderOtpSecurityEmail({
           title: "পাসওয়ার্ড রিসেট ভেরিফিকেশন",
           badgeText: "Account Recovery",
           recipientName,
           introText:
-            "আপনার শিক্ষানোভা অ্যাকাউন্টের পাসওয়ার্ড রিসেট করার অনুরোধ পাওয়া গেছে। পাসওয়ার্ড পরিবর্তন সম্পন্ন করতে নিচের ৬ ডিজিটের ভেরিফিকেশন কোডটি ব্যবহার করুন:",
+            "আপনার নীলফামারী ক্যাডেট একাডেমি অ্যাকাউন্টের পাসওয়ার্ড রিসেট করার অনুরোধ পাওয়া গেছে। পাসওয়ার্ড পরিবর্তন সম্পন্ন করতে নিচের ৬ ডিজিটের ভেরিফিকেশন কোডটি ব্যবহার করুন:",
           code,
           expiryMinutes: 2,
           footerWarning:

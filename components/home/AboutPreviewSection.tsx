@@ -78,7 +78,7 @@ export default function AboutPreviewSection() {
           <div className="pt-2">
             <Link
               href="/about"
-              aria-label="শিক্ষা নোভা পরিবার সম্পর্কে আরও বিস্তারিত পড়ুন"
+              aria-label="নীলফামারী ক্যাডেট একাডেমি পরিবার সম্পর্কে আরও বিস্তারিত পড়ুন"
               className="inline-flex items-center gap-2 bg-[#0d6efd] hover:bg-[#A50D26] text-white font-bold text-xs sm:text-sm px-6 py-2.5 rounded-lg shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 active:translate-y-0"
             >
               <span>{about.ctaLabel || "আরও পড়ুন"}</span>

@@ -60,7 +60,7 @@ export default async function StudentLayout({
                 {session?.user?.name || "শিক্ষার্থী ড্যাশবোর্ড"}
               </h2>
               <span className="text-[10px] text-slate-500 font-medium">
-                {classGrade ? `শ্রেণি ${classGrade}` : "শিক্ষানোভা একাডেমি"}
+                {classGrade ? `শ্রেণি ${classGrade}` : "নীলফামারী ক্যাডেট একাডেমি"}
               </span>
             </div>
           </div>

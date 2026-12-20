@@ -1,9 +1,9 @@
 import RouteJsonLd from "@/components/common/RouteJsonLd";
 import { buildRouteMetadata } from "@/lib/seoConfig";
 
-const TITLE = "কোচিং মাসিক ফি পরিশোধ ও ডিজিটাল মানি রসিদ (Shikkha Nova Pay Fee)";
+const TITLE = "কোচিং মাসিক ফি পরিশোধ ও ডিজিটাল মানি রসিদ (Nilphamari Cadet Academy Pay Fee)";
 const DESCRIPTION =
-  "শিক্ষানোভা একাডেমি অনলাইন ফি পেমেন্ট পোর্টাল। বিকাশ, নগদ, রকেট ও উপায়ের মাধ্যমে নিরাপদে মাসিক কোচিং ফি প্রদান করুন এবং QR কোডসহ ডিজিটাল মানি রসিদ সংগ্রহ করুন।";
+  "নীলফামারী ক্যাডেট একাডেমি অনলাইন ফি পেমেন্ট পোর্টাল। বিকাশ, নগদ, রকেট ও উপায়ের মাধ্যমে নিরাপদে মাসিক কোচিং ফি প্রদান করুন এবং QR কোডসহ ডিজিটাল মানি রসিদ সংগ্রহ করুন।";
 
 export const metadata = buildRouteMetadata({
   title: TITLE,
@@ -17,7 +17,7 @@ export const metadata = buildRouteMetadata({
     "নগদ ফি প্রদান",
     "মানি রসিদ ডাউনলোড",
   ],
-  ogAlt: "শিক্ষানোভা কোচিং ফি পেমেন্ট",
+  ogAlt: "নীলফামারী ক্যাডেট একাডেমি কোচিং ফি পেমেন্ট",
 });
 
 export default function PayFeeLayout({ children }: { children: React.ReactNode }) {

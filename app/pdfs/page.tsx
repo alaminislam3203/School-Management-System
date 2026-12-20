@@ -249,7 +249,7 @@ export default function PdfsPage() {
 
   return (
     <div className="space-y-5 sm:space-y-8">
-      {/* Printed Books Cross-Link to Shikkha Nova Shop */}
+      {/* Printed Books Cross-Link to Nilphamari Cadet Academy Shop */}
       <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xs">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-[#0F2C59] text-white flex items-center justify-center shrink-0">

@@ -206,7 +206,7 @@ export default function StudentLeaderboardPage() {
             </Link>
             <div className="hidden sm:block">
               <p className="text-[11px] font-bold text-sky-300 uppercase tracking-wider">
-                শিক্ষা নোভা মেধাতালিকা
+                নীলফামারী ক্যাডেট একাডেমি মেধাতালিকা
               </p>
               <p className="text-[11px] text-slate-300">
                 মোট অংশগ্রহণকারী: {filteredList.length} জন

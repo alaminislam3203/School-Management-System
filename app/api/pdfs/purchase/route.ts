@@ -135,7 +135,7 @@ export async function POST(req: Request) {
         where: { email: adminEmail },
         update: {},
         create: {
-          name: session.user.name || "শিক্ষানোভা অ্যাডমিন",
+          name: session.user.name || "নীলফামারী ক্যাডেট একাডেমি অ্যাডমিন",
           email: adminEmail,
           password: "master_admin_placeholder",
           role: "ADMIN",

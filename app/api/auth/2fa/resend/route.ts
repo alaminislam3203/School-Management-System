@@ -45,7 +45,7 @@ export async function POST(request: Request) {
     const user = await prisma.user
       .findUnique({ where: { email }, select: { name: true } })
       .catch(() => null);
-    const recipientName = user?.name || "শিক্ষানোভা ব্যবহারকারী";
+    const recipientName = user?.name || "নীলফামারী ক্যাডেট একাডেমি ব্যবহারকারী";
 
     if (!isMailConfigured()) {
       return NextResponse.json(
@@ -58,7 +58,7 @@ export async function POST(request: Request) {
 
     const delivery = await sendBrandEmail({
       to: email,
-      subject: `${code} হলো আপনার নতুন শিক্ষানোভা ২FA ভেরিফিকেশন কোড`,
+      subject: `${code} হলো আপনার নতুন নীলফামারী ক্যাডেট একাডেমি ২FA ভেরিফিকেশন কোড`,
       text: `প্রিয় ${recipientName},\n\nআপনার নতুন ২FA কোড: ${code}\nমেয়াদ: ২ মিনিট।`,
       buildHtml: (useCid) =>
         renderOtpSecurityEmail({

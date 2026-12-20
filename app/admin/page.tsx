@@ -1387,7 +1387,7 @@ export default function AdminPage() {
                 <div className="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
                   <div>
                     <h3 className="text-base font-black text-slate-800">
-                      শিক্ষানোভা একাডেমি তথ্য
+                      নীলফামারী ক্যাডেট একাডেমি তথ্য
                     </h3>
                     <p className="text-xs text-slate-500">
                       প্রতিষ্ঠানের সার্বিক অফিশিয়াল বিবরণ
@@ -1400,7 +1400,7 @@ export default function AdminPage() {
                         প্রতিষ্ঠানের নাম
                       </span>
                       <p className="font-black text-slate-800 text-base">
-                        শিক্ষানোভা (shikkhanova)
+                        নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)
                       </p>
                       <p className="text-xs text-nova-600 font-bold">
                         "শিখবো, জিতবো"
@@ -1731,7 +1731,7 @@ export default function AdminPage() {
             {/* Footer */}
             <div className="px-5 py-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
               <span>যেকোনো অপশনে ক্লিক করলেই সাথে সাথে সেই পেজে চলে যাবে</span>
-              <span className="font-mono">Shikkha Nova ERP</span>
+              <span className="font-mono">Nilphamari Cadet Academy ERP</span>
             </div>
           </div>
         </div>

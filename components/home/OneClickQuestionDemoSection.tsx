@@ -333,7 +333,7 @@ export default function OneClickQuestionDemoSection() {
               {/* Question Paper Header */}
               <div className="text-center space-y-0.5 mb-3">
                 <h4 className="text-sm sm:text-base font-black text-slate-900">
-                  শিক্ষানোভা একাডেমি
+                  নীলফামারী ক্যাডেট একাডেমি
                 </h4>
                 <p className="text-[11px] sm:text-xs font-semibold text-slate-700">
                   শ্রেণিঃ ৬ষ্ঠ

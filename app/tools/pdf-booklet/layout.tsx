@@ -16,7 +16,7 @@ export const metadata: Metadata = buildRouteMetadata({
     "বুকলেট পিডিএফ তৈরি",
     "ল্যান্ডস্কেপ বুকলেট কনভার্টার",
   ],
-  ogAlt: "শিক্ষানোভা PDF বুকলেট ও ল্যান্ডস্কেপ টুল",
+  ogAlt: "নীলফামারী ক্যাডেট একাডেমি PDF বুকলেট ও ল্যান্ডস্কেপ টুল",
 });
 
 export default function ToolsPdfBookletLayout({

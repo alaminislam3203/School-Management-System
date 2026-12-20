@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = "https://shikkhanova.com";
-export const SITE_NAME = "শিক্ষানোভা (Shikkha Nova)";
+export const SITE_NAME = "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)";
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 
 export const BRAND_KEYWORDS: string[] = [
@@ -21,11 +21,11 @@ export const BRAND_KEYWORDS: string[] = [
   "shikkhanova register",
   "shikkhanova contact",
   "shikkhanova result",
-  "শিক্ষানোভা",
-  "শিক্ষা নোভা",
-  "শিক্ষানোভা একাডেমি",
-  "শিক্ষানোভা কোচিং",
-  "শিক্ষানোভা নীলফামারী",
+  "নীলফামারী ক্যাডেট একাডেমি",
+  "নীলফামারী ক্যাডেট একাডেমি",
+  "নীলফামারী ক্যাডেট একাডেমি",
+  "নীলফামারী ক্যাডেট একাডেমি কোচিং",
+  "নীলফামারী ক্যাডেট একাডেমি নীলফামারী",
   "shikkha nova nilphamari",
   "জুম্মাপাড়া নীলফামারী কোচিং",
   "মোঃ রবিউল ইসলাম",
@@ -91,9 +91,9 @@ const SHOP_PUBLISHERS = [
 export const SHOP_KEYWORDS: string[] = Array.from(
   new Set([
     // Brand & Misspellings
-    "Shikkha Nova Shop",
+    "Nilphamari Cadet Academy Shop",
     "Shikkhanova Shop",
-    "Shikkha Nova Products",
+    "Nilphamari Cadet Academy Products",
     "Shikkhanova Products",
     "shop.shikkhanova.com",
     "shikkha nova book shop",
@@ -104,13 +104,13 @@ export const SHOP_KEYWORDS: string[] = Array.from(
     "sikkhanova shop",
     "shikhanova shop",
     "shikkha-nova-shop",
-    "শিক্ষানোভা শপ",
-    "শিক্ষা নোভা শপ",
-    "শিক্ষানোভা প্রোডাক্টস",
-    "শিক্ষানোভা বুক স্টোর",
-    "শিক্ষানোভা অনলাইন শপ",
-    "শিক্ষানোভা বইয়ের দোকান",
-    "শিক্ষানোভা ই-বুক",
+    "নীলফামারী ক্যাডেট একাডেমি শপ",
+    "নীলফামারী ক্যাডেট একাডেমি শপ",
+    "নীলফামারী ক্যাডেট একাডেমি প্রোডাক্টস",
+    "নীলফামারী ক্যাডেট একাডেমি বুক স্টোর",
+    "নীলফামারী ক্যাডেট একাডেমি অনলাইন শপ",
+    "নীলফামারী ক্যাডেট একাডেমি বইয়ের দোকান",
+    "নীলফামারী ক্যাডেট একাডেমি ই-বুক",
     // Lowest Price & Best Deal Book Searches
     "সবচেয়ে কম দামে বই কোথায় পাবো",
     "সবচেয়ে কম দামে বই কোথায় পাওয়া যায়",
@@ -195,7 +195,7 @@ export const SHOP_KEYWORDS: string[] = Array.from(
     "অরিজিনাল বই ও নকল বই চেনার উপায়",
     "ঢাকার বাইরে কুরিয়ারে বই আসতে কত দিন লাগে",
     "বিকাশ নগদে পেমেন্ট করে কম দামে বই কেনার ওয়েবসাইট",
-    "রকমারি নাকি শিক্ষানোভা শপ",
+    "রকমারি নাকি নীলফামারী ক্যাডেট একাডেমি শপ",
     "rokomari alternative bangladesh",
     "wafilife alternative bd",
     "পাঞ্জেরী নাকি লেকচার গাইড কোনটা ভালো",
@@ -446,7 +446,7 @@ export function buildRouteBreadcrumbJsonLd({
           {
             "@type": "ListItem",
             position: 1,
-            name: "হোম (Shikkha Nova)",
+            name: "হোম (Nilphamari Cadet Academy)",
             item: SITE_URL,
           },
           {

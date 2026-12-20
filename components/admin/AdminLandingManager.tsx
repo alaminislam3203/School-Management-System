@@ -803,7 +803,7 @@ export default function AdminLandingManager() {
               <FaLightbulb className="w-4 h-4 text-amber-500" />
               <div>
                 <h3 className="text-sm font-black text-[#0A1E3C]">
-                  কেন শিক্ষানোভা (Why Choose Us কার্ডসমূহ)
+                  কেন নীলফামারী ক্যাডেট একাডেমি (Why Choose Us কার্ডসমূহ)
                 </h3>
                 <p className="text-xs text-slate-500">
                   হোমপেজের বিশেষত্ব কার্ডগুলো সরাসরি এডিট বা নতুন কার্ড যুক্ত করুন।

@@ -785,7 +785,7 @@ export default function AdminCoursesManager() {
                     rows={3}
                     value={featuresText}
                     onChange={(e) => setFeaturesText(e.target.value)}
-                    placeholder="লাইভ ক্লাস রেকর্ডিং&#10;সাপ্তাহিক মডেল টেস্ট&#10;শিক্ষা নোভা প্রিমিয়াম শিট"
+                    placeholder="লাইভ ক্লাস রেকর্ডিং&#10;সাপ্তাহিক মডেল টেস্ট&#10;নীলফামারী ক্যাডেট একাডেমি প্রিমিয়াম শিট"
                     className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0d6efd]"
                   />
                 </div>

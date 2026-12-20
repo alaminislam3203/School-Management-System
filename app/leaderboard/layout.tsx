@@ -1,9 +1,9 @@
 import RouteJsonLd from "@/components/common/RouteJsonLd";
 import { buildRouteMetadata } from "@/lib/seoConfig";
 
-const TITLE = "কুইজ লিডারবোর্ড ও মেধা তালিকা (Shikkha Nova Leaderboard)";
+const TITLE = "কুইজ লিডারবোর্ড ও মেধা তালিকা (Nilphamari Cadet Academy Leaderboard)";
 const DESCRIPTION =
-  "শিক্ষানোভা অনলাইন কুইজ লিডারবোর্ড ও মেধা তালিকা। বিষয়ভিত্তিক ও শ্রেণিভিত্তিক কুইজ পরীক্ষায় শীর্ষ স্থান অর্জনকারী শিক্ষার্থীদের স্কোর, মেডেল ও র‍্যাঙ্কিং দেখুন।";
+  "নীলফামারী ক্যাডেট একাডেমি অনলাইন কুইজ লিডারবোর্ড ও মেধা তালিকা। বিষয়ভিত্তিক ও শ্রেণিভিত্তিক কুইজ পরীক্ষায় শীর্ষ স্থান অর্জনকারী শিক্ষার্থীদের স্কোর, মেডেল ও র‍্যাঙ্কিং দেখুন।";
 
 export const metadata = buildRouteMetadata({
   title: TITLE,
@@ -16,7 +16,7 @@ export const metadata = buildRouteMetadata({
     "মেধা তালিকা",
     "শীর্ষ শিক্ষার্থী",
   ],
-  ogAlt: "শিক্ষানোভা কুইজ লিডারবোর্ড",
+  ogAlt: "নীলফামারী ক্যাডেট একাডেমি কুইজ লিডারবোর্ড",
 });
 
 export default function LeaderboardLayout({

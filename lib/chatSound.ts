@@ -1,5 +1,5 @@
 /**
- * Zero-dependency Web Audio synthesizer for Shikkha Nova Live Chat sounds.
+ * Zero-dependency Web Audio synthesizer for Nilphamari Cadet Academy Live Chat sounds.
  * - playVisitorMessageSound(): Gentle chime for incoming admin / AI reply
  * - playAdminAlertSound(): Double chime for admin incoming visitor message
  * - playUrgentAdminRing(): Triple alert ring when visitor clicks "Live Team"

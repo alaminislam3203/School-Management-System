@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "শিক্ষানোভা",
-    short_name: "শিক্ষানোভা",
+    name: "নীলফামারী ক্যাডেট একাডেমি",
+    short_name: "নীলফামারী ক্যাডেট একাডেমি",
     description:
       "শ্রেণি ৪–১২ অনলাইন মডেল টেস্ট, PDF নোট, স্মার্ট টিচার পোর্টাল ও ২২টি ফ্রি শিক্ষা টুলস।",
     start_url: "/",
@@ -43,7 +43,7 @@ export default function manifest(): MetadataRoute.Manifest {
         sizes: "1200x630",
         type: "image/png",
         form_factor: "wide",
-        label: "শিক্ষানোভা — ড্যাশবোর্ড ও শিক্ষা টুলস",
+        label: "নীলফামারী ক্যাডেট একাডেমি — ড্যাশবোর্ড ও শিক্ষা টুলস",
       },
       {
         src: "/banners/banner1.png",
@@ -57,7 +57,7 @@ export default function manifest(): MetadataRoute.Manifest {
         sizes: "540x960",
         type: "image/png",
         form_factor: "narrow",
-        label: "শিক্ষানোভা মোবাইল অ্যাপ অভিজ্ঞতা",
+        label: "নীলফামারী ক্যাডেট একাডেমি মোবাইল অ্যাপ অভিজ্ঞতা",
       },
     ] as unknown as MetadataRoute.Manifest["screenshots"],
   };

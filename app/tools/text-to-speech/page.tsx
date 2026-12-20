@@ -66,7 +66,7 @@ function pcm16Base64ToPlayableUrl(
 
 export default function TextToSpeechPage() {
   const [text, setText] = useState(
-    "শিক্ষানোভা একাডেমিতে স্বাগতম। নিয়মিত অনুশীলন এবং স্মার্ট পড়াশোনাই সাফল্যের চাবিকাঠি।"
+    "নীলফামারী ক্যাডেট একাডেমিতে স্বাগতম। নিয়মিত অনুশীলন এবং স্মার্ট পড়াশোনাই সাফল্যের চাবিকাঠি।"
   );
   const [lang, setLang] = useState<"bn-BD" | "en-US">("bn-BD");
   const [gender, setGender] = useState<"female" | "male">("female");

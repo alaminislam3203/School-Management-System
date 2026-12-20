@@ -18,7 +18,7 @@ export const metadata: Metadata = buildRouteMetadata({
     "স্বাক্ষর রিসাইজ ৩০০x৮০",
     "ভর্তি ফর্ম ছবি রিসাইজার",
   ],
-  ogAlt: "শিক্ষানোভা ছবি ও স্বাক্ষর রিসাইজার টুল",
+  ogAlt: "নীলফামারী ক্যাডেট একাডেমি ছবি ও স্বাক্ষর রিসাইজার টুল",
 });
 
 export default function PhotoResizerLayout({

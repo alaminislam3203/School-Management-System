@@ -163,7 +163,7 @@ export default function AdminBannersManager() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           id: editingId || undefined,
-          title: formData.title.trim() || "শিক্ষানোভা একাডেমি অফিশিয়াল ব্যানার",
+          title: formData.title.trim() || "নীলফামারী ক্যাডেট একাডেমি অফিশিয়াল ব্যানার",
           imageUrl: formData.imageUrl.trim(),
           linkUrl: formData.linkUrl.trim(),
           displayOrder: Number(formData.displayOrder) || 1,

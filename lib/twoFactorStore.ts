@@ -67,7 +67,7 @@ export async function getUserSecurityState(email: string): Promise<{
 export async function setUserTwoFactorEnabled(
   email: string,
   enabled: boolean,
-  fallbackName = "শিক্ষানোভা ইউজার",
+  fallbackName = "নীলফামারী ক্যাডেট একাডেমি ইউজার",
   fallbackRole: "ADMIN" | "TEACHER" | "STUDENT" = "STUDENT"
 ): Promise<void> {
   await ensureUserSecurityTables();

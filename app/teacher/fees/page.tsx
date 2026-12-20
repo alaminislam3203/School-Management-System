@@ -328,7 +328,7 @@ export default function TeacherBatchFeesPage() {
 
   const handleSendWhatsAppReceipt = (payment: TeacherBatchFee) => {
     const targetPhone = payment.guardianPhone || payment.phone;
-    const instTitle = institution?.institutionName || "শিক্ষানোভা একাডেমি";
+    const instTitle = institution?.institutionName || "নীলফামারী ক্যাডেট একাডেমি";
     const paidDate = new Date(payment.paidAt).toLocaleDateString("bn-BD", {
       day: "numeric",
       month: "long",
@@ -358,7 +358,7 @@ export default function TeacherBatchFeesPage() {
 
   const handleSendWhatsAppDueReminder = (stu: TeacherBatchStudent) => {
     const targetPhone = stu.guardianPhone || stu.phone;
-    const instTitle = institution?.institutionName || "শিক্ষানোভা একাডেমি";
+    const instTitle = institution?.institutionName || "নীলফামারী ক্যাডেট একাডেমি";
     const msg = [
       `আসসালামু আলাইকুম,`,
       `*${instTitle}* থেকে জানানো যাচ্ছে যে, আপনার সন্তান/শিক্ষার্থী *${stu.name}* (${stu.batchName})-এর *${monthLabel}* মাসের বেতন *৳${toBn(stu.monthlyFee)}* বকেয়া রয়েছে।`,
@@ -740,7 +740,7 @@ export default function TeacherBatchFeesPage() {
       <div id="due-list-print" className="hidden print:block p-6 bg-white text-slate-900">
         <div className="text-center border-b-2 border-slate-800 pb-3 mb-4">
           <h2 className="text-xl font-black">
-            {institution?.institutionName || "শিক্ষানোভা একাডেমি"}
+            {institution?.institutionName || "নীলফামারী ক্যাডেট একাডেমি"}
           </h2>
           <p className="text-xs text-slate-600">
             {institution?.address || ""} • বকেয়া বেতন তালিকা ({monthLabel})
@@ -1015,7 +1015,7 @@ export default function TeacherBatchFeesPage() {
                   ডিজিটাল মানি রিসিট
                 </span>
                 <h3 className="text-lg font-black text-[#051e36]">
-                  {institution?.institutionName || "শিক্ষানোভা একাডেমি"}
+                  {institution?.institutionName || "নীলফামারী ক্যাডেট একাডেমি"}
                 </h3>
                 {institution?.address && (
                   <p className="text-[11px] text-slate-500">{institution.address}</p>

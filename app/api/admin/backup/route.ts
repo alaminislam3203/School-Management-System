@@ -41,7 +41,7 @@ export async function GET() {
     const backupData = {
       version: '1.0',
       exportedAt: new Date().toISOString(),
-      platform: 'Shikkha Nova Academy ERP',
+      platform: 'Nilphamari Cadet Academy ERP',
       stats: {
         totalUsers: users.length,
         totalPdfs: pdfs.length,

@@ -2,7 +2,7 @@ import { buildRouteMetadata } from "@/lib/seoConfig";
 
 export const metadata = buildRouteMetadata({
   title: "অফিশিয়াল পেমেন্ট ও আনলক সেন্টার",
-  description: "শিক্ষানোভা নিরাপদ পেমেন্ট চেকআউট ও ভেরিফিকেশন গেটওয়ে।",
+  description: "নীলফামারী ক্যাডেট একাডেমি নিরাপদ পেমেন্ট চেকআউট ও ভেরিফিকেশন গেটওয়ে।",
   path: "/payment",
   noIndex: true,
 });

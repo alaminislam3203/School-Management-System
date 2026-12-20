@@ -775,7 +775,7 @@ export default function QuestionStudio({
           fileName: getPdfFileTitle(),
           paperSize,
           institutionName:
-            institutionName || institution?.institutionName || "শিক্ষা নোভা",
+            institutionName || institution?.institutionName || "নীলফামারী ক্যাডেট একাডেমি",
           institutionColor,
           headerFontSize,
           addressText,
@@ -911,7 +911,7 @@ export default function QuestionStudio({
     }
     const smartboardPayload = {
       title: initialSubject || "মডেল টেস্ট",
-      author: institution?.institutionName || "শিক্ষা নোভা",
+      author: institution?.institutionName || "নীলফামারী ক্যাডেট একাডেমি",
       subject: initialSubject,
       classGrade: initialClassGrade,
       chapter: initialChapter,

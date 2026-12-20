@@ -26,7 +26,7 @@ export default function Logo({
     <div className={`relative inline-flex items-center group select-none ${className}`}>
       <img
         src="/logo.svg"
-        alt="শিক্ষা নোভা - শিখবো, জিতবো"
+        alt="নীলফামারী ক্যাডেট একাডেমি - শিখবো, জিতবো"
         width={125}
         height={39}
         decoding="async"

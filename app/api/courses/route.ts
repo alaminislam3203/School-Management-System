@@ -115,7 +115,7 @@ export async function POST(req: Request) {
       discountAmount,
       status: body.status === 'closed' ? 'closed' : 'active',
       enrollLink: (body.enrollLink || '').trim(),
-      instructors: (body.instructors || 'শিক্ষা নোভা শিক্ষক মণ্ডলী').trim(),
+      instructors: (body.instructors || 'নীলফামারী ক্যাডেট একাডেমি শিক্ষক মণ্ডলী').trim(),
       totalEnrolled: (body.totalEnrolled || '').trim(),
       duration: (body.duration || '').trim(),
       features: Array.isArray(body.features)

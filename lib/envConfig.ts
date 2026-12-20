@@ -75,7 +75,7 @@ export const MANAGED_ENV_KEYS: ManagedEnvKeyDef[] = [
     label: "Resend From Email",
     group: "email",
     secret: false,
-    placeholder: "Shikkha Nova <onboarding@resend.dev>",
+    placeholder: "Nilphamari Cadet Academy <onboarding@resend.dev>",
   },
 
   // SMS Gateway

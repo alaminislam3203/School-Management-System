@@ -332,7 +332,7 @@ export default function AdminGalleryManager() {
                   onChange={(e) =>
                     setForm({ ...form, subtitle: e.target.value })
                   }
-                  placeholder="যেমন: ৯ম ও ১০ম শ্রেণির বিজ্ঞান ব্যাচ • জুম্মাপাড়া, নীলফামারী সদর"
+                  placeholder="যেমন: ৯ম ও ১০ম শ্রেণির বিজ্ঞান ব্যাচ • আনন্দবাবুর পুল, নীলফামারী সদর"
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold focus:border-[#C8102E] focus:ring-2 focus:ring-[#C8102E]/20 focus:outline-none"
                 />
               </div>

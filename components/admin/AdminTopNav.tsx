@@ -972,7 +972,7 @@ export default function AdminTopNav({
             </div>
 
             <div className="pt-2 text-center text-[10px] text-slate-400">
-              Shikkha Nova ERP Console • Press Esc to close
+              Nilphamari Cadet Academy ERP Console • Press Esc to close
             </div>
           </div>
         </div>

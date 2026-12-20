@@ -84,7 +84,7 @@ const SHOP_URL =
 const INSTANT_SITE_INDEX = [
   {
     id: "page-shop",
-    title: "শিক্ষানোভা শপ — বই ও শিক্ষা সামগ্রী (Shikkha Nova Shop)",
+    title: "নীলফামারী ক্যাডেট একাডেমি শপ — বই ও শিক্ষা সামগ্রী (Nilphamari Cadet Academy Shop)",
     subtitle:
       "একাডেমিক বই, খাতা, স্টেশনারি, ক্যালকুলেটর ও শিক্ষা উপকরণ অর্ডার করুন",
     categoryLabel: "শপ",
@@ -95,7 +95,7 @@ const INSTANT_SITE_INDEX = [
   },
   {
     id: "page-courses",
-    title: "শিক্ষা নোভা কোর্স ও অনলাইন ব্যাচ (Courses)",
+    title: "নীলফামারী ক্যাডেট একাডেমি কোর্স ও অনলাইন ব্যাচ (Courses)",
     subtitle:
       "স্কিলস ডেভেলপমেন্ট, এইচএসসি ও এসএসসি স্পেশাল ব্যাচ ও এডমিশন প্রস্তুতি",
     categoryLabel: "কোর্স",
@@ -106,26 +106,26 @@ const INSTANT_SITE_INDEX = [
   },
   {
     id: "page-home",
-    title: "হোম পেইজ (শিক্ষানোভা একাডেমি)",
+    title: "হোম পেইজ (নীলফামারী ক্যাডেট একাডেমি)",
     subtitle:
       "চতুর্থ থেকে দ্বাদশ শ্রেণির ডিজিটাল শিক্ষা ব্যবস্থাপনা • নীলফামারী সদর",
     categoryLabel: "পেইজ",
     href: "/",
-    keywords: "home হোম শিক্ষানোভা একাডেমি স্লোগান শিখবো জিতবো",
+    keywords: "home হোম নীলফামারী ক্যাডেট একাডেমি স্লোগান শিখবো জিতবো",
   },
   {
     id: "page-about",
-    title: "শিক্ষা নোভা সম্পর্কে (আমাদের সম্পর্কে)",
+    title: "নীলফামারী ক্যাডেট একাডেমি সম্পর্কে (আমাদের সম্পর্কে)",
     subtitle:
-      "লক্ষ্য, রূপকল্প ও একাডেমিক বৈশিষ্ট্যসমূহ • জুম্মাপাড়া, নীলফামারী সদর",
+      "লক্ষ্য, রূপকল্প ও একাডেমিক বৈশিষ্ট্যসমূহ • আনন্দবাবুর পুল, নীলফামারী সদর",
     categoryLabel: "আমাদের সম্পর্কে",
     href: "/about",
-    keywords: "about আমাদের সম্পর্কে শিক্ষা নোভা সম্পর্কে লক্ষ্য উদ্দেশ্য",
+    keywords: "about আমাদের সম্পর্কে নীলফামারী ক্যাডেট একাডেমি সম্পর্কে লক্ষ্য উদ্দেশ্য",
   },
   {
     id: "page-chairman",
     title: "চেয়ারম্যানের বার্তা (রবিউল ইসলাম)",
-    subtitle: "শিক্ষা নোভা একাডেমির চেয়ারম্যান ও পরিচালকের শুভেচ্ছা বার্তা",
+    subtitle: "নীলফামারী ক্যাডেট একাডেমি একাডেমির চেয়ারম্যান ও পরিচালকের শুভেচ্ছা বার্তা",
     categoryLabel: "আমাদের সম্পর্কে",
     href: "/chairman-message",
     keywords:
@@ -141,7 +141,7 @@ const INSTANT_SITE_INDEX = [
   },
   {
     id: "page-gallery",
-    title: "ফটো গ্যালারি (শিক্ষা নোভা একাডেমি)",
+    title: "ফটো গ্যালারি (নীলফামারী ক্যাডেট একাডেমি একাডেমি)",
     subtitle: "ক্লাসরুম পাঠদান, পরীক্ষা ও পুরস্কার বিতরণী অনুষ্ঠানের ছবিসমূহ",
     categoryLabel: "গ্যালারি",
     href: "/gallery",
@@ -310,7 +310,7 @@ const INSTANT_SITE_INDEX = [
     id: "page-privacy-policy",
     title: "গোপনীয়তা নীতিমালা (Privacy Policy)",
     subtitle:
-      "শিক্ষানোভা একাডেমির অফিশিয়াল ডাটা নিরাপত্তা ও গোপনীয়তা নির্দেশিকা",
+      "নীলফামারী ক্যাডেট একাডেমির অফিশিয়াল ডাটা নিরাপত্তা ও গোপনীয়তা নির্দেশিকা",
     categoryLabel: "নীতিমালা",
     href: "/privacy-policy",
     keywords: "privacy policy গোপনীয়তা নীতিমালা নিরাপত্তা শর্ত ডাটা প্রটেকশন",
@@ -343,7 +343,7 @@ const navLinks: NavLinkItem[] = [
     href: "/about",
     label: "আমাদের সম্পর্কে",
     children: [
-      { href: "/about", label: "শিক্ষা নোভা সম্পর্কে" },
+      { href: "/about", label: "নীলফামারী ক্যাডেট একাডেমি সম্পর্কে" },
       { href: "/chairman-message", label: "চেয়ারম্যানের বার্তা" },
     ],
   },
@@ -1470,7 +1470,7 @@ export default function Navbar() {
           <div className="flex items-center gap-4 flex-wrap justify-center sm:justify-start">
             <span className="inline-flex items-center gap-1.5 font-medium text-slate-100">
               <FaLocationDot className="text-[#EF5350]" />
-              জুম্মাপাড়া, নীলফামারী সদর
+              আনন্দবাবুর পুল, নীলফামারী সদর
             </span>
             <span className="hidden md:inline text-slate-500">|</span>
             <a
@@ -1566,7 +1566,7 @@ export default function Navbar() {
                           <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-[0_24px_60px_rgba(10,30,60,0.22)] border border-slate-200/90 p-3.5 space-y-2.5">
                             <div className="px-2 pt-0.5 pb-2 border-b border-slate-100 flex items-center justify-between">
                               <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                                শিক্ষা নোভা স্মার্ট ইউটিলিটি টুলস (২২টি ফ্রি
+                                নীলফামারী ক্যাডেট একাডেমি স্মার্ট ইউটিলিটি টুলস (২২টি ফ্রি
                                 টুল)
                               </span>
                               <span className="text-[10px] font-extrabold text-[#0d6efd] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
@@ -1681,7 +1681,7 @@ export default function Navbar() {
 
                             {/* The 2 Cards */}
                             <div className="space-y-2">
-                              {/* Card 1: শিক্ষা নোভা সম্পর্কে */}
+                              {/* Card 1: নীলফামারী ক্যাডেট একাডেমি সম্পর্কে */}
                               <Link
                                 href="/about"
                                 onClick={() => setAboutMenuOpen(false)}
@@ -1697,7 +1697,7 @@ export default function Navbar() {
                                 <div className="flex-1 min-w-0">
                                   <div className="flex items-center justify-between">
                                     <h4 className="text-sm font-black text-slate-900 group-hover:text-[#0d6efd] transition-colors">
-                                      শিক্ষা নোভা সম্পর্কে
+                                      নীলফামারী ক্যাডেট একাডেমি সম্পর্কে
                                     </h4>
                                     <span className="text-[11px] font-bold text-blue-600 group-hover:text-blue-700 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
                                       বিস্তারিত{" "}
@@ -2241,7 +2241,7 @@ export default function Navbar() {
                                   <FaBuildingColumns className="w-3.5 h-3.5" />
                                 </div>
                                 <div className="text-xs font-bold leading-tight">
-                                  শিক্ষা নোভা সম্পর্কে
+                                  নীলফামারী ক্যাডেট একাডেমি সম্পর্কে
                                 </div>
                                 <div className="text-[10px] text-slate-500 mt-0.5 line-clamp-1">
                                   লক্ষ্য ও রূপকল্প
@@ -2311,7 +2311,7 @@ export default function Navbar() {
                 >
                   <div className="flex items-center gap-2.5">
                     <FaCartShopping className="w-4 h-4 text-[#C8102E]" />
-                    <span>শিক্ষানোভা শপ</span>
+                    <span>নীলফামারী ক্যাডেট একাডেমি শপ</span>
                   </div>
                   <span className="text-[10px] bg-[#C8102E] text-white px-2 py-0.5 rounded-full font-bold">
                     নতুন

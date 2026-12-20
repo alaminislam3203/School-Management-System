@@ -147,7 +147,7 @@ export default function PdfPreviewModal({
 
                 <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
                   {pdf.description ||
-                    `${toBengaliClass(pdf.classGrade)} শ্রেণির ${pdf.subject} বিষয়ের জন্য শিক্ষানোভা একাডেমির বিশেষ অধ্যায়ভিত্তিক সাজেশন ও লেকচার শিট।`}
+                    `${toBengaliClass(pdf.classGrade)} শ্রেণির ${pdf.subject} বিষয়ের জন্য নীলফামারী ক্যাডেট একাডেমির বিশেষ অধ্যায়ভিত্তিক সাজেশন ও লেকচার শিট।`}
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-xs">
@@ -179,7 +179,7 @@ export default function PdfPreviewModal({
                 <div className="border-b-2 border-[#0A1E3C] pb-3 mb-4 flex items-center justify-between gap-3">
                   <div>
                     <p className="text-[10px] font-black uppercase tracking-wider text-[#C8102E]">
-                      শিক্ষানোভা একাডেমি • স্পেশাল হ্যান্ডনোট
+                      নীলফামারী ক্যাডেট একাডেমি • স্পেশাল হ্যান্ডনোট
                     </p>
                     <h4 className="text-sm sm:text-base font-black text-[#0A1E3C]">
                       {pdf.title}

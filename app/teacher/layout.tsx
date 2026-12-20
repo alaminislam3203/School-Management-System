@@ -27,7 +27,7 @@ export const metadata = buildRouteMetadata({
     "বাংলাদেশের শিক্ষক, স্কুল ও কোচিং সেন্টারের জন্য ১ ক্লিকে NCTB প্রশ্নপত্র তৈরি (Question Studio), A4 OMR শিট মেকার ও মোবাইল ক্যামেরা OMR স্ক্যানার, ক্লাসরুম স্মার্টবোর্ড ও লোগো ওয়াটারমার্ক PDF টুলস। ৩ মাস (৯০ দিন) ফ্রি ট্রায়াল — হেল্পলাইন ০১৭১২৫৯২৫১৯।",
   path: "/teacher",
   keywords: TEACHER_GLOBAL_KEYWORDS,
-  ogAlt: "শিক্ষানোভা স্মার্ট টিচার পোর্টাল ও OMR স্ক্যানার",
+  ogAlt: "নীলফামারী ক্যাডেট একাডেমি স্মার্ট টিচার পোর্টাল ও OMR স্ক্যানার",
 });
 
 const teacherPortalJsonLd = {
@@ -37,7 +37,7 @@ const teacherPortalJsonLd = {
       "@type": "WebPage",
       "@id": "https://shikkhanova.com/teacher#webpage",
       url: "https://shikkhanova.com/teacher",
-      name: "শিক্ষানোভা স্মার্ট টিচার পোর্টাল ও OMR মূল্যায়ন",
+      name: "নীলফামারী ক্যাডেট একাডেমি স্মার্ট টিচার পোর্টাল ও OMR মূল্যায়ন",
       inLanguage: "bn-BD",
       isPartOf: { "@id": "https://shikkhanova.com/#website" },
       about: { "@id": "https://shikkhanova.com/#teacher-software" },
@@ -47,7 +47,7 @@ const teacherPortalJsonLd = {
       mainEntity: [
         {
           "@type": "Question",
-          name: "শিক্ষানোভা টিচার পোর্টালে ১ ক্লিকে কীভাবে প্রশ্ন তৈরি করা যায়?",
+          name: "নীলফামারী ক্যাডেট একাডেমি টিচার পোর্টালে ১ ক্লিকে কীভাবে প্রশ্ন তৈরি করা যায়?",
           acceptedAnswer: {
             "@type": "Answer",
             text: "৪র্থ থেকে ১২শ শ্রেণির NCTB অধ্যায়ভিত্তিক প্রশ্নব্যাংক বা নিজস্ব ডেটাবেজ থেকে প্রশ্ন সিলেক্ট করে এক ক্লিকেই প্রিন্ট-রেডি প্রশ্নপত্র, উত্তরপত্র ও QR কোড তৈরি করা যায়।",

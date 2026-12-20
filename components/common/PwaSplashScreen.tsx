@@ -97,7 +97,7 @@ export default function PwaSplashScreen() {
           >
             <img
               src="/icon-192.png"
-              alt="শিক্ষানোভা"
+              alt="নীলফামারী ক্যাডেট একাডেমি"
               className="h-full w-full object-contain"
             />
           </div>

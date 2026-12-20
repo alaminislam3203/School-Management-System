@@ -152,7 +152,7 @@ export default function TeacherStudentsPage() {
   const handleShareLink = async () => {
     const shareTitle = institutionName
       ? `${institutionName} - শিক্ষার্থী আমন্ত্রণ`
-      : "শিক্ষা নোভা - প্রতিষ্ঠানে যোগদানের আমন্ত্রণ";
+      : "নীলফামারী ক্যাডেট একাডেমি - প্রতিষ্ঠানে যোগদানের আমন্ত্রণ";
     const shareText = `${
       institutionName ? `"${institutionName}"` : "আমাদের প্রতিষ্ঠানে"
     } যুক্ত হতে নিচের লিংকে ক্লিক করে আবেদন করুন:`;

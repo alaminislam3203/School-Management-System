@@ -423,7 +423,7 @@ function JoinInstituteContent() {
         <p className="text-center text-xs text-slate-400">
           Powered by{" "}
           <Link href="/" className="font-bold text-[#051e36] hover:underline">
-            শিক্ষা নোভা
+            নীলফামারী ক্যাডেট একাডেমি
           </Link>
         </p>
       </div>

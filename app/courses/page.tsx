@@ -93,15 +93,15 @@ export default function CoursesPage() {
       <div className="text-center max-w-3xl mx-auto space-y-3 pt-4 sm:pt-8 px-4">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-[#0d6efd] text-xs font-bold border border-blue-200">
           <FaGraduationCap className="w-3.5 h-3.5 text-[#0d6efd]" />
-          <span>শিক্ষা নোভা একাডেমি • অফিশিয়াল কোর্স প্ল্যাটফর্ম</span>
+          <span>নীলফামারী ক্যাডেট একাডেমি একাডেমি • অফিশিয়াল কোর্স প্ল্যাটফর্ম</span>
         </div>
 
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#C8102E] tracking-tight">
-          শিক্ষা নোভা <span className="text-[#0A1E3C]">কোর্স</span>
+          নীলফামারী ক্যাডেট একাডেমি <span className="text-[#0A1E3C]">কোর্স</span>
         </h1>
 
         <p className="text-xs sm:text-sm md:text-base text-slate-600 font-medium leading-relaxed max-w-2xl mx-auto">
-          শিক্ষা নোভার সব কোর্সে সর্বোচ্চ ডিসকাউন্ট পেতে নিচের ক্যাটাগরিগুলো
+          নীলফামারী ক্যাডেট একাডেমির সব কোর্সে সর্বোচ্চ ডিসকাউন্ট পেতে নিচের ক্যাটাগরিগুলো
           থেকে আপনার পছন্দের কোর্সটি বেছে নিন। এটি মূলত ডিসকাউন্টের জন্য শিক্ষা
           নোভা অনুমোদিত অফিশিয়াল কোর্স প্ল্যাটফর্ম। ধন্যবাদ! ❤️
         </p>

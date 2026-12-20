@@ -46,7 +46,7 @@ export default function PrivacyPolicyPage() {
               গোপনীয়তা নীতিমালা (Privacy Policy)
             </h1>
             <p className="text-[11px] sm:text-xs md:text-sm text-slate-200 max-w-2xl leading-relaxed sm:leading-relaxed">
-              শিক্ষানোভা একাডেমিতে শিক্ষার্থী ও অভিভাবকদের তথ্যের গোপনীয়তা ও
+              নীলফামারী ক্যাডেট একাডেমিতে শিক্ষার্থী ও অভিভাবকদের তথ্যের গোপনীয়তা ও
               নিরাপত্তা বজায় রাখা আমাদের সর্বোচ্চ অগ্রাধিকার। আমাদের ওয়েবসাইট ও
               ডিজিটাল সেবা ব্যবহারের ক্ষেত্রে আপনার তথ্যের সুরক্ষা নিশ্চিত করতে
               এই নীতিমালা কার্যকর।
@@ -70,7 +70,7 @@ export default function PrivacyPolicyPage() {
               </h2>
             </div>
             <p>
-              শিক্ষানোভা প্ল্যাটফর্মে রেজিস্ট্রেশন, কুইজ পরীক্ষায় অংশগ্রহণ,
+              নীলফামারী ক্যাডেট একাডেমি প্ল্যাটফর্মে রেজিস্ট্রেশন, কুইজ পরীক্ষায় অংশগ্রহণ,
               রেজাল্ট অনুসন্ধান অথবা ডিজিটাল শিট কেনার সময় আমরা নিচের তথ্যগুলো
               সংগ্রহ করতে পারি:
             </p>
@@ -140,7 +140,7 @@ export default function PrivacyPolicyPage() {
             <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80 text-amber-950 space-y-2">
               <p className="font-bold">গুরুত্বপূর্ণ আর্থিক নিরাপত্তা ঘোষণা:</p>
               <p className="text-xs sm:text-sm leading-relaxed">
-                শিক্ষানোভা কখনোই আপনার বিকাশ, নগদ, রকেট বা উপায় অ্যাকাউন্টের পিন
+                নীলফামারী ক্যাডেট একাডেমি কখনোই আপনার বিকাশ, নগদ, রকেট বা উপায় অ্যাকাউন্টের পিন
                 (PIN), ওটিপি (OTP) বা কোনো পাসওয়ার্ড জানতে চায় না বা সংরক্ষণ করে
                 না। আপনি শুধুমাত্র নির্ধারিত হেল্পলাইন নম্বরে সেন্ড মানি বা
                 পেমেন্ট করে প্রাপ্ত Transaction ID (TrxID) দিয়ে প্যাকেজ আনলক
@@ -210,7 +210,7 @@ export default function PrivacyPolicyPage() {
               ৭. নীতিমালার পরিবর্তন ও পরিমার্জন
             </h2>
             <p>
-              শিক্ষা নোভা কর্তৃপক্ষ প্রয়োজনে যেকোনো সময় এই গোপনীয়তা নীতিমালায়
+              নীলফামারী ক্যাডেট একাডেমি কর্তৃপক্ষ প্রয়োজনে যেকোনো সময় এই গোপনীয়তা নীতিমালায়
               পরিবর্তন বা পরিমার্জন করার অধিকার সংরক্ষণ করে। নীতিমালায় কোনো
               পরিবর্তন আনা হলে তা এই পেইজে নোটিশ আকারে জানানো হবে।
             </p>
@@ -238,7 +238,7 @@ export default function PrivacyPolicyPage() {
               </a>
               <div className="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200">
                 <FaLocationDot className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                <span className="truncate">জুম্মাপাড়া, নীলফামারী সদর</span>
+                <span className="truncate">আনন্দবাবুর পুল, নীলফামারী সদর</span>
               </div>
             </div>
           </div>

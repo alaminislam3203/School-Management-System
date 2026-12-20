@@ -49,11 +49,11 @@ export async function POST(request: Request) {
     const adminPassword = process.env.ADMIN_PASSWORD;
 
     let isValidCredentials = false;
-    let recipientName = "শিক্ষানোভা ব্যবহারকারী";
+    let recipientName = "নীলফামারী ক্যাডেট একাডেমি ব্যবহারকারী";
 
     if (adminPassword && email === adminEmail && password === adminPassword) {
       isValidCredentials = true;
-      recipientName = "শিক্ষানোভা অ্যাডমিন";
+      recipientName = "নীলফামারী ক্যাডেট একাডেমি অ্যাডমিন";
     } else {
       const user = await prisma.user.findUnique({
         where: { email },
@@ -115,8 +115,8 @@ export async function POST(request: Request) {
 
     const delivery = await sendBrandEmail({
       to: email,
-      subject: `${code} হলো আপনার শিক্ষানোভা ২FA লগইন ভেরিফিকেশন কোড`,
-      text: `প্রিয় ${recipientName},\n\nআপনার শিক্ষানোভা লগইন ২FA কোড: ${code}\nএই কোডটি ২ মিনিট পর্যন্ত কার্যকর থাকবে।`,
+      subject: `${code} হলো আপনার নীলফামারী ক্যাডেট একাডেমি ২FA লগইন ভেরিফিকেশন কোড`,
+      text: `প্রিয় ${recipientName},\n\nআপনার নীলফামারী ক্যাডেট একাডেমি লগইন ২FA কোড: ${code}\nএই কোডটি ২ মিনিট পর্যন্ত কার্যকর থাকবে।`,
       buildHtml: (useCid) =>
         renderOtpSecurityEmail({
           title: "টু-ফ্যাক্টর লগইন ভেরিফিকেশন (2FA)",

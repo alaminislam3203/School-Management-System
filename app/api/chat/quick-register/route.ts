@@ -85,7 +85,7 @@ export async function POST(req: Request) {
 
     sendBrandEmail({
       to: newUser.email,
-      subject: "শিক্ষানোভা একাডেমিতে স্বাগতম! আপনার স্টুডেন্ট অ্যাকাউন্ট তৈরি হয়েছে",
+      subject: "নীলফামারী ক্যাডেট একাডেমিতে স্বাগতম! আপনার স্টুডেন্ট অ্যাকাউন্ট তৈরি হয়েছে",
       text: `প্রিয় ${newUser.name},\n\nAI চ্যাটের মাধ্যমে আপনার স্টুডেন্ট অ্যাকাউন্ট তৈরি হয়েছে। আপনি যেকোনো সময় প্রোফাইল (/account) থেকে আপনার তথ্য ও পাসওয়ার্ড আপডেট করতে পারবেন।`,
       buildHtml: (useCid) =>
         welcomeUserTemplate({

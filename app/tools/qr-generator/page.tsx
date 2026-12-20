@@ -40,7 +40,7 @@ const PRESETS = [
   },
   {
     id: "navy",
-    name: "Shikkha Nova Navy",
+    name: "Nilphamari Cadet Academy Navy",
     fg: "#0A1E3C",
     bg: "#ffffff",
     frame: "bottom_banner" as FrameStyle,
@@ -72,7 +72,7 @@ const PRESETS = [
     bg: "#ffffff",
     frame: "top_bottom" as FrameStyle,
     frameColor: "#059669",
-    frameText: "শিক্ষা নোভা",
+    frameText: "নীলফামারী ক্যাডেট একাডেমি",
   },
 ];
 

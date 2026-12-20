@@ -153,7 +153,7 @@ export const DEFAULT_COURSES: CourseItem[] = [
     discountPercent: 20,
     discountAmount: 1000,
     status: "closed",
-    instructors: "শিক্ষা নোভা এক্সপার্ট শিক্ষক মণ্ডলী",
+    instructors: "নীলফামারী ক্যাডেট একাডেমি এক্সপার্ট শিক্ষক মণ্ডলী",
     totalEnrolled: "৫০০+ শিক্ষার্থী",
     duration: "৬ মাস • ১০০+ লাইভ ক্লাস",
     features: [
@@ -186,7 +186,7 @@ export const DEFAULT_COURSES: CourseItem[] = [
     features: [
       "অধ্যায়ভিত্তিক সৃজনশীল (CQ) সমাধান",
       "টাইমার যুক্ত বোর্ড স্ট্যান্ডার্ড MCQ টেস্ট",
-      "শিক্ষা নোভা প্রিমিয়াম প্রিন্টেড হ্যান্ডনোট",
+      "নীলফামারী ক্যাডেট একাডেমি প্রিমিয়াম প্রিন্টেড হ্যান্ডনোট",
       "ওয়ান-টু-ওয়ান ডাউট সলভিং কেয়ার",
     ],
     displayOrder: 6,
@@ -234,7 +234,7 @@ export const DEFAULT_COURSES: CourseItem[] = [
     discountPercent: 25,
     discountAmount: 500,
     status: "active",
-    instructors: "শিক্ষা নোভা জুনিয়র উইং শিক্ষক",
+    instructors: "নীলফামারী ক্যাডেট একাডেমি জুনিয়র উইং শিক্ষক",
     totalEnrolled: "৪৫০+ শিক্ষার্থী",
     duration: "মাসিক সাবস্ক্রিপশন",
     features: [

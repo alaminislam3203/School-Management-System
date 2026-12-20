@@ -457,7 +457,7 @@ export default function AdminAppearanceManager() {
                       className="text-xs text-slate-600"
                       style={{ fontFamily: `'${font.family}', sans-serif` }}
                     >
-                      শিক্ষানোভা একাডেমি — কাস্টম ফন্ট প্রিভিউ
+                      নীলফামারী ক্যাডেট একাডেমি — কাস্টম ফন্ট প্রিভিউ
                     </p>
                   </button>
                 );
@@ -491,7 +491,7 @@ export default function AdminAppearanceManager() {
                       className="text-xs text-slate-500 mt-1"
                       style={{ fontFamily: font.cssValue }}
                     >
-                      Shikkha Nova 2026
+                      Nilphamari Cadet Academy 2026
                     </p>
                   </button>
                 );
@@ -612,13 +612,13 @@ export default function AdminAppearanceManager() {
                 ১০০% ডিজিটাল শিক্ষা প্ল্যাটফর্ম
               </span>
               <h4 className="text-base sm:text-lg font-black">
-                শিক্ষানোভা একাডেমি ও টিচার পোর্টাল
+                নীলফামারী ক্যাডেট একাডেমি ও টিচার পোর্টাল
               </h4>
               <p
                 className="text-xs opacity-90"
                 style={{ fontFamily: previewEnFont }}
               >
-                Shikkha Nova • Smart OMR & Question Studio
+                Nilphamari Cadet Academy • Smart OMR & Question Studio
               </p>
             </div>
 
@@ -646,10 +646,10 @@ export default function AdminAppearanceManager() {
                   ফন্ট ওয়েট ও স্টাইল প্রিভিউ
                 </p>
                 <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] text-slate-700">
-                  <span className="font-light">হালকা (300) — শিক্ষানোভা</span>
-                  <span className="font-normal">সাধারণ (400) — শিক্ষানোভা</span>
-                  <span className="font-semibold">সেমি-বোল্ড (600) — শিক্ষানোভা</span>
-                  <span className="font-bold">বোল্ড (700) — শিক্ষানোভা</span>
+                  <span className="font-light">হালকা (300) — নীলফামারী ক্যাডেট একাডেমি</span>
+                  <span className="font-normal">সাধারণ (400) — নীলফামারী ক্যাডেট একাডেমি</span>
+                  <span className="font-semibold">সেমি-বোল্ড (600) — নীলফামারী ক্যাডেট একাডেমি</span>
+                  <span className="font-bold">বোল্ড (700) — নীলফামারী ক্যাডেট একাডেমি</span>
                   <span className="italic col-span-2 text-slate-600">
                     ইটালিক স্টাইল — আধুনিক ডিজিটাল শিক্ষা প্ল্যাটফর্ম
                   </span>

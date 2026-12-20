@@ -6,7 +6,7 @@ import { FaCertificate, FaPrint } from "react-icons/fa6";
 import AllToolsPillBar from "@/components/tools/AllToolsPillBar";
 
 export default function CertificateMakerPage() {
-  const [institution, setInstitution] = useState("শিক্ষানোভা একাডেমি");
+  const [institution, setInstitution] = useState("নীলফামারী ক্যাডেট একাডেমি");
   const [address, setAddress] = useState("জুম্মাপাড়া, নীলফামারী");
   const [studentName, setStudentName] = useState("তানভীর আহমেদ");
   const [fatherName, setFatherName] = useState("মোঃ আব্দুল করিম");

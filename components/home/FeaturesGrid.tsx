@@ -168,7 +168,7 @@ export default function FeaturesGrid() {
           </div>
 
           <p className="text-xs sm:text-sm text-slate-500 max-w-xl mx-auto pt-1 font-medium">
-            শিক্ষার্থী, অভিভাবক ও শিক্ষকদের জন্য শিক্ষা নোভা একাডেমির আধুনিক ও
+            শিক্ষার্থী, অভিভাবক ও শিক্ষকদের জন্য নীলফামারী ক্যাডেট একাডেমি একাডেমির আধুনিক ও
             প্রযুক্তিনির্ভর সকল সেবাসমূহ
           </p>
         </div>

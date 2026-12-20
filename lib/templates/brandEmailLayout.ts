@@ -18,8 +18,8 @@ export const getSiteUrl = (): string => {
 };
 
 const SITE_URL = getSiteUrl();
-const BRAND_NAME = "Shikkha Nova Academy";
-const BRAND_NAME_BN = "শিক্ষানোভা একাডেমি (Shikkha Nova)";
+const BRAND_NAME = "Nilphamari Cadet Academy";
+const BRAND_NAME_BN = "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)";
 const SUPPORT_EMAIL =
   process.env.NEXT_PUBLIC_EMAIL ||
   process.env.ADMIN_EMAIL ||
@@ -78,7 +78,7 @@ export function isMailConfigured(): boolean {
 }
 
 /**
- * Clean White-Background Security & OTP Email Template (MerxoDev structure + Shikkha Nova Theme)
+ * Clean White-Background Security & OTP Email Template (MerxoDev structure + Nilphamari Cadet Academy Theme)
  * Uses email-client-safe fonts matching MerxoDev:
  * - Body: 'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif
  * - OTP Code: 'Courier New',Courier,monospace
@@ -120,7 +120,7 @@ export function renderOtpSecurityEmail({
       <td align="center">
         <table width="580" cellpadding="0" cellspacing="0" style="max-width:580px;width:100%;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;box-shadow:0 12px 36px rgba(10,30,60,0.08);">
 
-          <!-- Top Shikkha Nova Accent Bar -->
+          <!-- Top Nilphamari Cadet Academy Accent Bar -->
           <tr>
             <td style="height:6px;background:linear-gradient(90deg,#051e36 0%,#0F2C59 55%,#C8102E 100%);"></td>
           </tr>
@@ -206,7 +206,7 @@ export function renderOtpSecurityEmail({
                 © ${year} ${BRAND_NAME_BN}. সর্বস্বত্ব সংরক্ষিত।
               </p>
               <p style="margin:0;font-size:11.5px;color:#64748b;">
-                জুম্মাপাড়া, নীলফামারী সদর • <a href="${siteUrl}" style="color:#0F2C59;text-decoration:none;font-weight:700;">shikkhanova.com</a> • হেল্পলাইন: ${SUPPORT_PHONE}
+                আনন্দবাবুর পুল, নীলফামারী সদর • <a href="${siteUrl}" style="color:#0F2C59;text-decoration:none;font-weight:700;">shikkhanova.com</a> • হেল্পলাইন: ${SUPPORT_PHONE}
               </p>
             </td>
           </tr>
@@ -220,10 +220,10 @@ export function renderOtpSecurityEmail({
 }
 
 /**
- * Universal White-Background Brand Shell for all Shikkha Nova Emails
+ * Universal White-Background Brand Shell for all Nilphamari Cadet Academy Emails
  */
 export function renderBrandCardEmail({
-  title = "শিক্ষানোভা আপডেট",
+  title = "নীলফামারী ক্যাডেট একাডেমি আপডেট",
   badgeText = "Official Notification",
   badgeBg = "#f0f4fa",
   badgeBorder = "#bdd0eb",
@@ -263,7 +263,7 @@ export function renderBrandCardEmail({
       <td align="center">
         <table width="620" cellpadding="0" cellspacing="0" role="presentation" style="max-width:620px;width:100%;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:24px;overflow:hidden;box-shadow:0 16px 40px rgba(10,30,60,0.08);">
 
-          <!-- Top Shikkha Nova Brand Accent Bar -->
+          <!-- Top Nilphamari Cadet Academy Brand Accent Bar -->
           <tr>
             <td style="height:6px;background:linear-gradient(90deg,#051e36 0%,#0F2C59 52%,#C8102E 100%);"></td>
           </tr>
@@ -356,7 +356,7 @@ export function renderBrandCardEmail({
                 © ${year} ${BRAND_NAME_BN}. সর্বস্বত্ব সংরক্ষিত।
               </p>
               <p style="margin:0;font-size:11.5px;color:#64748b;">
-                জুম্মাপাড়া, নীলফামারী সদর • <a href="${siteUrl}" style="color:#0F2C59;text-decoration:none;font-weight:700;">shikkhanova.com</a> • <a href="mailto:${SUPPORT_EMAIL}" style="color:#C8102E;text-decoration:none;font-weight:600;">${SUPPORT_EMAIL}</a>
+                আনন্দবাবুর পুল, নীলফামারী সদর • <a href="${siteUrl}" style="color:#0F2C59;text-decoration:none;font-weight:700;">shikkhanova.com</a> • <a href="mailto:${SUPPORT_EMAIL}" style="color:#C8102E;text-decoration:none;font-weight:600;">${SUPPORT_EMAIL}</a>
               </p>
             </td>
           </tr>

@@ -18,7 +18,7 @@ export const metadata: Metadata = buildRouteMetadata({
     "এইচএসসি জিপিএ হিসাব",
     "৪র্থ বিষয় জিপিএ হিসাব",
   ],
-  ogAlt: "শিক্ষানোভা SSC / HSC / দাখিল GPA ক্যালকুলেটর",
+  ogAlt: "নীলফামারী ক্যাডেট একাডেমি SSC / HSC / দাখিল GPA ক্যালকুলেটর",
 });
 
 export default function GpaCalculatorLayout({

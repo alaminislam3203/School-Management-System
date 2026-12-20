@@ -18,7 +18,7 @@ export const metadata: Metadata = buildRouteMetadata({
     "পিডিএফ মার্জ",
     "পিডিএফ সাইজ কমানো",
   ],
-  ogAlt: "শিক্ষানোভা Image to PDF, Merge ও Compress টুল",
+  ogAlt: "নীলফামারী ক্যাডেট একাডেমি Image to PDF, Merge ও Compress টুল",
 });
 
 export default function PdfUtilityLayout({

@@ -322,7 +322,7 @@ export default function AdminQuizResultsTab({ initialExamId }: AdminQuizResultsT
       <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
         {/* Printable Header */}
         <div className="hidden print:block p-6 border-b border-slate-200 text-center space-y-1">
-          <h1 className="text-xl font-black text-slate-900">শিক্ষানোভা ডিজিটাল মডেল টেস্ট</h1>
+          <h1 className="text-xl font-black text-slate-900">নীলফামারী ক্যাডেট একাডেমি ডিজিটাল মডেল টেস্ট</h1>
           <p className="text-xs text-slate-600">শিক্ষার্থীদের মেধা মূল্যায়ন ও ফলাফল বিবরণী</p>
           <div className="text-[10px] text-slate-400 pt-1">
             মুদ্রণ তারিখ: {new Date().toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric" })}

@@ -401,7 +401,7 @@ export const SMS_TEMPLATES = {
     rollNumber: number;
     date: string;
   }) =>
-    `অভিভাবক মহোদয়, আপনার সন্তান ${opts.studentName} (শ্রেণি: ${opts.classGrade}ম, রোল: ${opts.rollNumber}) আজ ${opts.date} কোচিং ক্লাসে অনুপস্থিত ছিল। — শিক্ষানোভা একাডেমি`,
+    `অভিভাবক মহোদয়, আপনার সন্তান ${opts.studentName} (শ্রেণি: ${opts.classGrade}ম, রোল: ${opts.rollNumber}) আজ ${opts.date} কোচিং ক্লাসে অনুপস্থিত ছিল। — নীলফামারী ক্যাডেট একাডেমি`,
 
   examResult: (opts: {
     studentName: string;
@@ -419,7 +419,7 @@ export const SMS_TEMPLATES = {
     amount: number | string;
     trxId: string;
   }) =>
-    `প্রিয় ${opts.studentName}, আপনার ৳${opts.amount} পেমেন্ট (TrxID: ${opts.trxId}) অনুমোদিত হয়েছে। "${opts.itemTitle}" আনলক করা হয়েছে। ধন্যবাদ — শিক্ষানোভা একাডেমি`,
+    `প্রিয় ${opts.studentName}, আপনার ৳${opts.amount} পেমেন্ট (TrxID: ${opts.trxId}) অনুমোদিত হয়েছে। "${opts.itemTitle}" আনলক করা হয়েছে। ধন্যবাদ — নীলফামারী ক্যাডেট একাডেমি`,
 
   feeReminder: (opts: {
     studentName: string;
@@ -427,8 +427,8 @@ export const SMS_TEMPLATES = {
     dueDate: string;
     amount?: number | string;
   }) =>
-    `সম্মানিত অভিভাবক, ${opts.studentName}-এর ${opts.month} মাসের মাসিক টিউশন ফি ${opts.amount ? "৳" + opts.amount + " " : ""}বকেয়া রয়েছে। অনুগ্রহ করে ${opts.dueDate}-এর মধ্যে পরিশোধ করুন (shikkhanova.com/pay-fee)। হেল্পলাইন: 01723464173 — শিক্ষানোভা একাডেমি`,
+    `সম্মানিত অভিভাবক, ${opts.studentName}-এর ${opts.month} মাসের মাসিক টিউশন ফি ${opts.amount ? "৳" + opts.amount + " " : ""}বকেয়া রয়েছে। অনুগ্রহ করে ${opts.dueDate}-এর মধ্যে পরিশোধ করুন (shikkhanova.com/pay-fee)। হেল্পলাইন: 01723464173 — নীলফামারী ক্যাডেট একাডেমি`,
 
   announcement: (opts: { title: string; details: string }) =>
-    `জরুরি বিজ্ঞপ্তি: ${opts.title}। ${opts.details} — পরিচালক, শিক্ষানোভা একাডেমি`,
+    `জরুরি বিজ্ঞপ্তি: ${opts.title}। ${opts.details} — পরিচালক, নীলফামারী ক্যাডেট একাডেমি`,
 };

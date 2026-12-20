@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "শিক্ষানোভা (Shikkha Nova) — শিখবো, জিতবো";
+export const alt = "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy) — শিখবো, জিতবো";
 export const size = {
   width: 1200,
   height: 630,
@@ -69,7 +69,7 @@ export default async function Image() {
                   letterSpacing: "-0.5px",
                 }}
               >
-                শিক্ষানোভা
+                নীলফামারী ক্যাডেট একাডেমি
               </span>
               <span
                 style={{
@@ -160,7 +160,7 @@ export default async function Image() {
               fontWeight: 500,
             }}
           >
-            জুম্মাপাড়া, নীলফামারী সদর | হেল্পলাইন: ০১৭১২৫৯২৫১৯
+            আনন্দবাবুর পুল, নীলফামারী সদর | হেল্পলাইন: ০১৭১২৫৯২৫১৯
           </p>
         </div>
 

@@ -98,7 +98,7 @@ export default function WhyChooseUsSection() {
           <span>আমাদের স্বাতন্ত্র্য ও বিশেষত্ব</span>
         </div>
         <h2 className="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight">
-          কেন <span className="text-[#0F2C59]">শিক্ষানোভা</span> শিক্ষার্থী, অভিভাবক ও শিক্ষকদের প্রথম পছন্দ?
+          কেন <span className="text-[#0F2C59]">নীলফামারী ক্যাডেট একাডেমি</span> শিক্ষার্থী, অভিভাবক ও শিক্ষকদের প্রথম পছন্দ?
         </h2>
         <p className="text-xs sm:text-sm text-slate-500 font-medium">
           আধুনিক কোচিং ব্যবস্থাপনা এবং শিক্ষক-প্রতিষ্ঠানের জন্য স্মার্ট ডিজিটাল টুলসের সমন্বয়ে গড়া এক পূর্ণাঙ্গ প্ল্যাটফর্ম।

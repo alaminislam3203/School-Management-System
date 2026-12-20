@@ -15,11 +15,11 @@ import { NCTB_CLASSES, NCTB_SUBJECT_DATABASE } from "@/lib/nctbSubjects";
 import fs from "fs";
 import path from "path";
 
-const SITE_NAME = "শিক্ষানোভা একাডেমি (Shikkha Nova Academy)";
+const SITE_NAME = "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)";
 const CONTACT_PHONE = "01723464173";
 const WHATSAPP_NUM = "8801723464173";
 const CONTACT_EMAIL = "ncasn2019@gmail.com";
-const LOCATION = "জুম্মাপাড়া, নীলফামারী সদর, নীলফামারী";
+const LOCATION = "আনন্দবাবুর পুল, নীলফামারী সদর, নীলফামারী";
 const DIRECTOR = "মোঃ রবিউল ইসলাম (প্রতিষ্ঠাতা ও পরিচালক)";
 
 export interface ChatActionButton {
@@ -261,7 +261,7 @@ export async function getLiveKnowledge(): Promise<LiveKnowledgeSnapshot> {
           .slice(0, 8)
           .map((v) => `- Class ${v.classGrade} (${v.subject}): ${v.title}`)
           .join("\n")
-      : "- Video lessons for Class 4–12 on Shikkha Nova.";
+      : "- Video lessons for Class 4–12 on Nilphamari Cadet Academy.";
 
   const promptSummary = `
 PLATFORM STATISTICS:
@@ -417,9 +417,9 @@ CORE BEHAVIOR RULES (HIGHEST PRIORITY):
    - If the user says "১ লাইনে বলো" / "সংক্ষেপে" / "short": give a short, crisp answer.
    - If the user says "বিস্তারিত বলো" / "উদাহরণসহ বোঝাও" / "গল্প/রচনা/অ্যাপ্লিকেশন/কোড লিখে দাও": write a complete, thorough, well-structured response.
    - If the user asks to reply in Banglish, English, Shuddho Bangla, or funny/friendly tone: match their exact requested style!
-2. ANSWER EVERYTHING: You are a full general + academic AI assistant. Answer ANY question (Class 4–12 NCTB Math, Physics, Chemistry, Biology, ICT, English Grammar, Bangla Sahitya, essays, coding, general knowledge, brainstorming, creative writing) directly and naturally without forcing Shikkha Nova promotions unless relevant.
+2. ANSWER EVERYTHING: You are a full general + academic AI assistant. Answer ANY question (Class 4–12 NCTB Math, Physics, Chemistry, Biology, ICT, English Grammar, Bangla Sahitya, essays, coding, general knowledge, brainstorming, creative writing) directly and naturally without forcing Nilphamari Cadet Academy promotions unless relevant.
 3. ${defaultLangNote}
-4. SHIKKHA NOVA KNOWLEDGE: When the user asks about Shikkha Nova coaching, courses, fees, PDFs, quizzes, results, notices, or the Teacher Portal (Question Studio, OMR Generator/Scanner, Smartboard, PDF Tools), use ONLY the verified live academy facts below.
+4. SHIKKHA NOVA KNOWLEDGE: When the user asks about Nilphamari Cadet Academy coaching, courses, fees, PDFs, quizzes, results, notices, or the Teacher Portal (Question Studio, OMR Generator/Scanner, Smartboard, PDF Tools), use ONLY the verified live academy facts below.
 5. NEVER output raw URL slash paths like "/pay-fee", "/register", "/pdfs", "/quiz", "/results", "/courses", "/teacher" inside your reply text.${voiceRules}
 
 VERIFIED ACADEMY FACTS (Use only when relevant to the question):
@@ -749,7 +749,7 @@ async function callExternalLLM({
   providerErrors: string[];
 }> {
   const isAcademyQuery =
-    /shikkha|শিক্ষানোভা|কোর্স|course|pdf|শিট|quiz|কুইজ|fee|ফি|omr|teacher|টিচার|রুটিন|নোটিশ|notice|ভর্তি|admission|result|রেজাল্ট|রবিউল|যোগাযোগ/i.test(
+    /shikkha|নীলফামারী ক্যাডেট একাডেমি|কোর্স|course|pdf|শিট|quiz|কুইজ|fee|ফি|omr|teacher|টিচার|রুটিন|নোটিশ|notice|ভর্তি|admission|result|রেজাল্ট|রবিউল|যোগাযোগ/i.test(
       userMessage,
     );
   const systemPrompt = buildSystemPrompt(
@@ -1404,7 +1404,7 @@ function generateFullKnowledgeBuiltInReply(
   ) {
     if (wantsShort) {
       return isBn
-        ? `আসসালামু আলাইকুম! আমি **Nova AI** — শিক্ষানোভা একাডেমির সহকারী। পড়াশোনা, কোর্স, PDF, কুইজ, রেজাল্ট বা টিচার পোর্টাল সম্পর্কে যা জানতে চান সরাসরি জিজ্ঞাসা করুন!`
+        ? `আসসালামু আলাইকুম! আমি **Nova AI** — নীলফামারী ক্যাডেট একাডেমির সহকারী। পড়াশোনা, কোর্স, PDF, কুইজ, রেজাল্ট বা টিচার পোর্টাল সম্পর্কে যা জানতে চান সরাসরি জিজ্ঞাসা করুন!`
         : `Hello! I'm **Nova AI** for ${SITE_NAME}. Ask me anything about studies, courses, PDFs, quizzes, results, or teacher tools!`;
     }
     return isBn
@@ -1439,8 +1439,8 @@ function generateFullKnowledgeBuiltInReply(
     )
   ) {
     return isBn
-      ? `**শিক্ষানোভা শিক্ষক পোর্টাল ও ডিজিটাল টুলস:**\n• **শিক্ষক রেজিস্ট্রেশন ও ট্রায়াল:** প্রতিষ্ঠানের নামে রেজিস্ট্রেশন ও অ্যাডমিন অ্যাপ্রুভালের পর **৩ মাস (৯০ দিন) ফ্রি ট্রায়াল** সুবিধা পাবেন।\n• **১ ক্লিকে প্রশ্ন তৈরি (Question Studio):** ৪র্থ থেকে ১২শ শ্রেণির সকল বিষয়ে স্বয়ংক্রিয় ও কাস্টম প্রশ্নপত্র তৈরি ও QR কোড শেয়ার করা যায়।\n• **OMR শীট মেকার ও মূল্যায়ন:** ২০ থেকে ১০০ প্রশ্নের A4 OMR ফর্ম (বাংলা/ইংরেজি বাবল, ১০টি কালার থিম, সেট কোড) প্রিন্ট এবং ক্যামেরা/ছবি আপলোড করে স্বয়ংক্রিয় খাতা মূল্যায়ন করা যায়।\n• **PDF Tools:** প্রতিষ্ঠানের ওয়াটারমার্ক/পাসওয়ার্ড দিয়ে **PDF Protect** এবং A4 ফোল্ড-রেডি **PDF to Booklet** তৈরি করা যায়।\n• **স্মার্টবোর্ড:** ক্লাসরুমে টাইমার ও ড্রয়িং টুলসহ MCQ প্রেজেন্টেশন সুবিধা।\n\nসরাসরি ব্যবহার করতে নিচের বাটনগুলোতে ক্লিক করুন:`
-      : `**Shikkha Nova Teacher Portal & Tools:**\n• **90-Day Free Trial** after institution approval\n• **NCTB Question Studio (Class 4–12)** with printable papers & QR sharing\n• **A4 OMR Generator (20–100 MCQs)** + Answer Token & Camera/Image Evaluator\n• **PDF Tools:** Institution Watermark/Password Protect & Duplex Booklet Maker\n• **Classroom Smartboard:** Live timer & drawing annotations\n\nClick the buttons below to open Teacher Portal, OMR Maker, or PDF Tools directly!`;
+      ? `**নীলফামারী ক্যাডেট একাডেমি শিক্ষক পোর্টাল ও ডিজিটাল টুলস:**\n• **শিক্ষক রেজিস্ট্রেশন ও ট্রায়াল:** প্রতিষ্ঠানের নামে রেজিস্ট্রেশন ও অ্যাডমিন অ্যাপ্রুভালের পর **৩ মাস (৯০ দিন) ফ্রি ট্রায়াল** সুবিধা পাবেন।\n• **১ ক্লিকে প্রশ্ন তৈরি (Question Studio):** ৪র্থ থেকে ১২শ শ্রেণির সকল বিষয়ে স্বয়ংক্রিয় ও কাস্টম প্রশ্নপত্র তৈরি ও QR কোড শেয়ার করা যায়।\n• **OMR শীট মেকার ও মূল্যায়ন:** ২০ থেকে ১০০ প্রশ্নের A4 OMR ফর্ম (বাংলা/ইংরেজি বাবল, ১০টি কালার থিম, সেট কোড) প্রিন্ট এবং ক্যামেরা/ছবি আপলোড করে স্বয়ংক্রিয় খাতা মূল্যায়ন করা যায়।\n• **PDF Tools:** প্রতিষ্ঠানের ওয়াটারমার্ক/পাসওয়ার্ড দিয়ে **PDF Protect** এবং A4 ফোল্ড-রেডি **PDF to Booklet** তৈরি করা যায়।\n• **স্মার্টবোর্ড:** ক্লাসরুমে টাইমার ও ড্রয়িং টুলসহ MCQ প্রেজেন্টেশন সুবিধা।\n\nসরাসরি ব্যবহার করতে নিচের বাটনগুলোতে ক্লিক করুন:`
+      : `**Nilphamari Cadet Academy Teacher Portal & Tools:**\n• **90-Day Free Trial** after institution approval\n• **NCTB Question Studio (Class 4–12)** with printable papers & QR sharing\n• **A4 OMR Generator (20–100 MCQs)** + Answer Token & Camera/Image Evaluator\n• **PDF Tools:** Institution Watermark/Password Protect & Duplex Booklet Maker\n• **Classroom Smartboard:** Live timer & drawing annotations\n\nClick the buttons below to open Teacher Portal, OMR Maker, or PDF Tools directly!`;
   }
 
   // 4. Courses / Batches / Skills & IT
@@ -1489,8 +1489,8 @@ function generateFullKnowledgeBuiltInReply(
       .join("\n");
 
     return isBn
-      ? `**শিক্ষানোভা জনপ্রিয় কোর্স ও ব্যাচ তালিকা (মোট ${knowledge.courses.length}টি):**\n\n${formatted}\n\nযে কোনো কোর্সে ভর্তি হতে নিচের **"সকল কোর্স দেখুন"** বাটনে ক্লিক করুন অথবা হেল্পলাইন **${CONTACT_PHONE}** নম্বরে কল করুন।`
-      : `**Shikkha Nova Courses (${knowledge.courses.length} available):**\n\n${formatted}\n\nClick **Browse All Courses** below to enroll or call **${CONTACT_PHONE}**.`;
+      ? `**নীলফামারী ক্যাডেট একাডেমি জনপ্রিয় কোর্স ও ব্যাচ তালিকা (মোট ${knowledge.courses.length}টি):**\n\n${formatted}\n\nযে কোনো কোর্সে ভর্তি হতে নিচের **"সকল কোর্স দেখুন"** বাটনে ক্লিক করুন অথবা হেল্পলাইন **${CONTACT_PHONE}** নম্বরে কল করুন।`
+      : `**Nilphamari Cadet Academy Courses (${knowledge.courses.length} available):**\n\n${formatted}\n\nClick **Browse All Courses** below to enroll or call **${CONTACT_PHONE}**.`;
   }
 
   // 5. PDF Study Sheets (searches live DB by class or keyword!)
@@ -1671,8 +1671,8 @@ function generateFullKnowledgeBuiltInReply(
     )
   ) {
     return isBn
-      ? `**শিক্ষানোভা একাডেমি — পরিচিতি ও যোগাযোগ:**\n• **প্রতিষ্ঠাতা ও পরিচালক:** ${DIRECTOR}\n• **ফোন / WhatsApp হেল্পলাইন:** **${CONTACT_PHONE}**\n• **ইমেইল:** **${CONTACT_EMAIL}**\n• **ঠিকানা:** ${LOCATION}\n• **অফিস সময়:** শনিবার – বৃহস্পতিবার (সকাল ৮:০০ – রাত ৮:০০)\n\nসরাসরি চ্যাটে আমাদের টিম মেম্বারের সাথে কথা বলতে চাইলে উপরের **"Live Team-এর সাথে কথা বলুন"** বাটনে ক্লিক করুন অথবা নিচের বাটন ব্যবহার করুন:`
-      : `**Shikkha Nova Academy Info & Support:**\n• **Founder & Director:** ${DIRECTOR}\n• **Phone / WhatsApp:** **${CONTACT_PHONE}**\n• **Email:** **${CONTACT_EMAIL}**\n• **Address:** ${LOCATION}\n• **Hours:** Saturday – Thursday, 8:00 AM – 8:00 PM\n\nClick **"Live Team"** above for live human support right here!`;
+      ? `**নীলফামারী ক্যাডেট একাডেমি — পরিচিতি ও যোগাযোগ:**\n• **প্রতিষ্ঠাতা ও পরিচালক:** ${DIRECTOR}\n• **ফোন / WhatsApp হেল্পলাইন:** **${CONTACT_PHONE}**\n• **ইমেইল:** **${CONTACT_EMAIL}**\n• **ঠিকানা:** ${LOCATION}\n• **অফিস সময়:** শনিবার – বৃহস্পতিবার (সকাল ৮:০০ – রাত ৮:০০)\n\nসরাসরি চ্যাটে আমাদের টিম মেম্বারের সাথে কথা বলতে চাইলে উপরের **"Live Team-এর সাথে কথা বলুন"** বাটনে ক্লিক করুন অথবা নিচের বাটন ব্যবহার করুন:`
+      : `**Nilphamari Cadet Academy Info & Support:**\n• **Founder & Director:** ${DIRECTOR}\n• **Phone / WhatsApp:** **${CONTACT_PHONE}**\n• **Email:** **${CONTACT_EMAIL}**\n• **Address:** ${LOCATION}\n• **Hours:** Saturday – Thursday, 8:00 AM – 8:00 PM\n\nClick **"Live Team"** above for live human support right here!`;
   }
 
   // 13. Live Knowledge Search across FAQs, PDFs, Courses & Notices for any other custom query!
@@ -1731,13 +1731,13 @@ function generateFullKnowledgeBuiltInReply(
   // Natural, friendly public fallback (never expose API key/quota/limit errors to visitors)
   if (llmFailureContext?.hasExternalKeys) {
     return isBn
-      ? `আপনার প্রশ্নটি পেয়েছি: **"${userMessage.trim()}"**।\n\nএই মুহূর্তে অনেক শিক্ষার্থী একসাথে প্রশ্ন করায় বিস্তারিত উত্তর প্রস্তুত হতে একটু সময় লাগছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন—অথবা শিক্ষানোভার কোর্স, শ্রেণি ৪–১২ বিষয় ও অধ্যায়, PDF শিট, অনলাইন কুইজ, ফলাফল বা গাণিতিক হিসাব সম্পর্কে সরাসরি জিজ্ঞাসা করলে আমি সাথে সাথেই সাহায্য করতে পারব!`
-      : `I received your question: **"${userMessage.trim()}"**.\n\nOur assistant is currently handling high student traffic, so detailed AI analysis may take a moment. Please try again shortly, or ask me directly about Shikkha Nova courses, Class 4–12 subjects, PDF sheets, online quizzes, or math calculations!`;
+      ? `আপনার প্রশ্নটি পেয়েছি: **"${userMessage.trim()}"**।\n\nএই মুহূর্তে অনেক শিক্ষার্থী একসাথে প্রশ্ন করায় বিস্তারিত উত্তর প্রস্তুত হতে একটু সময় লাগছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন—অথবা নীলফামারী ক্যাডেট একাডেমির কোর্স, শ্রেণি ৪–১২ বিষয় ও অধ্যায়, PDF শিট, অনলাইন কুইজ, ফলাফল বা গাণিতিক হিসাব সম্পর্কে সরাসরি জিজ্ঞাসা করলে আমি সাথে সাথেই সাহায্য করতে পারব!`
+      : `I received your question: **"${userMessage.trim()}"**.\n\nOur assistant is currently handling high student traffic, so detailed AI analysis may take a moment. Please try again shortly, or ask me directly about Nilphamari Cadet Academy courses, Class 4–12 subjects, PDF sheets, online quizzes, or math calculations!`;
   }
 
   return isBn
-    ? `আপনার প্রশ্নটি পেয়েছি: **"${userMessage.trim()}"**।\n\nআমি এখন **শিক্ষানোভার কোর্স, শ্রেণি ৪–১২ NCTB বিষয় ও অধ্যায়, PDF শিট, অনলাইন কুইজ, রেজাল্ট, ফি, টিচার OMR পোর্টাল এবং গাণিতিক হিসাব** সম্পর্কে সাথে সাথেই সাহায্য করতে পারি। অনুগ্রহ করে এই বিষয়গুলোর মধ্য থেকে যেকোনো প্রশ্ন লিখুন, অথবা সরাসরি আমাদের টিমের সাথে কথা বলতে **"লাইভ সাপোর্ট"** বাটনে ক্লিক করুন!`
-    : `I received your question: **"${userMessage.trim()}"**.\n\nI can immediately help you with **Shikkha Nova courses, Class 4–12 NCTB subjects, PDF sheets, online quizzes, results, fees, Teacher OMR portal, and math calculations**. Feel free to ask about any of these topics or switch to Live Support!`;
+    ? `আপনার প্রশ্নটি পেয়েছি: **"${userMessage.trim()}"**।\n\nআমি এখন **নীলফামারী ক্যাডেট একাডেমির কোর্স, শ্রেণি ৪–১২ NCTB বিষয় ও অধ্যায়, PDF শিট, অনলাইন কুইজ, রেজাল্ট, ফি, টিচার OMR পোর্টাল এবং গাণিতিক হিসাব** সম্পর্কে সাথে সাথেই সাহায্য করতে পারি। অনুগ্রহ করে এই বিষয়গুলোর মধ্য থেকে যেকোনো প্রশ্ন লিখুন, অথবা সরাসরি আমাদের টিমের সাথে কথা বলতে **"লাইভ সাপোর্ট"** বাটনে ক্লিক করুন!`
+    : `I received your question: **"${userMessage.trim()}"**.\n\nI can immediately help you with **Nilphamari Cadet Academy courses, Class 4–12 NCTB subjects, PDF sheets, online quizzes, results, fees, Teacher OMR portal, and math calculations**. Feel free to ask about any of these topics or switch to Live Support!`;
 }
 
 export async function generateAiResponse({

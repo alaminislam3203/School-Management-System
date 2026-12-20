@@ -239,7 +239,7 @@ export default function MyQuestionsPage() {
     const qs = Array.isArray(paper.questions) ? paper.questions : [];
     const payload = {
       title: paper.title || paper.subject,
-      author: paper.institutionName || institutionName || "শিক্ষা নোভা",
+      author: paper.institutionName || institutionName || "নীলফামারী ক্যাডেট একাডেমি",
       subject: paper.subject,
       className: paper.className,
       classGrade: paper.classGrade,

@@ -577,7 +577,7 @@ function buildPrintableHtml(routine: TeacherRoutine, siteOrigin: string): string
         <div class="sig-box">${escapeHtml(routine.leftSignatureLabel)}</div>
         <div class="sig-box">${escapeHtml(routine.rightSignatureLabel)}</div>
       </div>
-      <div class="footer-brand">Prepared with Shikkha Nova Smart Teacher Portal</div>
+      <div class="footer-brand">Prepared with Nilphamari Cadet Academy Smart Teacher Portal</div>
     </div>
   </div>
 </body>
@@ -601,12 +601,12 @@ export default function TeacherRoutineMakerPage() {
     title: "বার্ষিক পরীক্ষা ২০২৬ — সময়সূচি (রুটিন)",
     subtitle: "শিক্ষাবর্ষ ২০২৬",
     classLabel: "৯ম-১০ম শ্রেণি (SSC)",
-    institutionName: "শিক্ষানোভা মডেল একাডেমি",
+    institutionName: "নীলফামারী ক্যাডেট একাডেমি মডেল একাডেমি",
     institutionAddress: "ঢাকা, বাংলাদেশ",
     institutionLogo: "",
     themeColor: "#0f2c59",
     orientation: "PORTRAIT",
-    watermarkText: "শিক্ষানোভা মডেল একাডেমি",
+    watermarkText: "নীলফামারী ক্যাডেট একাডেমি মডেল একাডেমি",
     showDateColumn: true,
     showCodeColumn: true,
     examRows: createInitialExamRows(todayIso),
@@ -2140,7 +2140,7 @@ export default function TeacherRoutineMakerPage() {
                   </div>
                 </div>
                 <p className="text-center text-[9.5px] text-slate-400 mt-3">
-                  Prepared with Shikkha Nova Smart Teacher Portal
+                  Prepared with Nilphamari Cadet Academy Smart Teacher Portal
                 </p>
               </div>
             </div>

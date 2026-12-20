@@ -63,7 +63,7 @@ export async function POST(request: Request) {
     };
 
     const email = session.user.email.toLowerCase().trim();
-    const recipientName = session.user.name || "শিক্ষানোভা ব্যবহারকারী";
+    const recipientName = session.user.name || "নীলফামারী ক্যাডেট একাডেমি ব্যবহারকারী";
     const userRole = (
       session.user.role === "ADMIN" || session.user.role === "TEACHER"
         ? session.user.role
@@ -84,7 +84,7 @@ export async function POST(request: Request) {
       const code = await issueTwoFactorToken(email, 2);
       const delivery = await sendBrandEmail({
         to: email,
-        subject: `${code} হলো আপনার শিক্ষানোভা ২FA চালু করার ভেরিফিকেশন কোড`,
+        subject: `${code} হলো আপনার নীলফামারী ক্যাডেট একাডেমি ২FA চালু করার ভেরিফিকেশন কোড`,
         text: `প্রিয় ${recipientName},\n\nআপনার ২FA সক্রিয় করার কোড: ${code}\nমেয়াদ: ২ মিনিট।`,
         buildHtml: (useCid) =>
           renderOtpSecurityEmail({

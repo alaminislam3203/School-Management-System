@@ -108,8 +108,8 @@ export async function protectAndWatermarkPdf(
   }
 
   pdfDoc.setTitle(file.name.replace(/\.pdf$/i, ""));
-  pdfDoc.setCreator(wmText || "Shikkha Nova PDF Protect");
-  pdfDoc.setProducer("Shikkha Nova Academy");
+  pdfDoc.setCreator(wmText || "Nilphamari Cadet Academy PDF Protect");
+  pdfDoc.setProducer("Nilphamari Cadet Academy");
 
   const cleanPassword = (options.password || "").trim();
   const savedBytes = await pdfDoc.save({ useObjectStreams: false });
@@ -273,7 +273,7 @@ export async function convertPdfToBooklet(
   }
 
   outDoc.setTitle(`${file.name.replace(/\.pdf$/i, "")} (Booklet)`);
-  outDoc.setProducer("Shikkha Nova PDF Booklet Maker");
+  outDoc.setProducer("Nilphamari Cadet Academy PDF Booklet Maker");
 
   const savedBytes = await outDoc.save();
   return {

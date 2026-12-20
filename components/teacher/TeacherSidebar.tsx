@@ -726,20 +726,20 @@ export default function TeacherSidebar({
             href="/"
             onClick={() => setMobileOpen(false)}
             className="flex items-center gap-2.5 no-underline min-w-0 flex-1 overflow-hidden"
-            title="শিক্ষা নোভা শিক্ষক প্যানেল"
+            title="নীলফামারী ক্যাডেট একাডেমি শিক্ষক প্যানেল"
           >
             {/* icon.png Brand Icon in white rounded box */}
             <div className="w-8 h-8 rounded-lg bg-white border border-slate-200/90 shadow-2xs flex items-center justify-center shrink-0 overflow-hidden p-1">
               <img
                 src="/icon.png"
-                alt="শিক্ষা নোভা"
+                alt="নীলফামারী ক্যাডেট একাডেমি"
                 className="w-full h-full object-contain"
               />
             </div>
 
             <div className="flex flex-col min-w-0">
               <span className="text-[13.5px] font-black text-white tracking-tight leading-tight truncate">
-                শিক্ষা নোভা
+                নীলফামারী ক্যাডেট একাডেমি
               </span>
               <span className="text-[9.5px] font-bold text-yellow-400 tracking-wider uppercase leading-none mt-0.5">
                 শিক্ষক প্যানেল

@@ -152,8 +152,8 @@ export async function POST(req: Request) {
         senderName: "System",
         content:
           session.language === "en"
-            ? "Connecting you with the Shikkha Nova Live Support Team! Our advisor will reply right here shortly. Feel free to leave your phone number or question."
-            : "আপনাকে শিক্ষানোভা লাইভ সাপোর্ট টিমের সাথে সংযুক্ত করা হচ্ছে! আমাদের টিম মেম্বার শীঘ্রই এখানে উত্তর দেবেন। আপনার প্রশ্ন বা মোবাইল নম্বর লিখে রাখুন।",
+            ? "Connecting you with the Nilphamari Cadet Academy Live Support Team! Our advisor will reply right here shortly. Feel free to leave your phone number or question."
+            : "আপনাকে নীলফামারী ক্যাডেট একাডেমি লাইভ সাপোর্ট টিমের সাথে সংযুক্ত করা হচ্ছে! আমাদের টিম মেম্বার শীঘ্রই এখানে উত্তর দেবেন। আপনার প্রশ্ন বা মোবাইল নম্বর লিখে রাখুন।",
       });
 
       return NextResponse.json({

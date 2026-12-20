@@ -1,9 +1,9 @@
 import RouteJsonLd from "@/components/common/RouteJsonLd";
 import { buildRouteMetadata } from "@/lib/seoConfig";
 
-const TITLE = "গোপনীয়তা নীতিমালা (Privacy Policy — Shikkha Nova)";
+const TITLE = "গোপনীয়তা নীতিমালা (Privacy Policy — Nilphamari Cadet Academy)";
 const DESCRIPTION =
-  "শিক্ষানোভা প্ল্যাটফর্ম ব্যবহারকারীদের ব্যক্তিগত তথ্যের সুরক্ষা, নিরাপত্তা ও প্রাতিষ্ঠানিক গোপনীয়তা নিশ্চিতকরণ নীতিমালা ও নির্দেশিকা।";
+  "নীলফামারী ক্যাডেট একাডেমি প্ল্যাটফর্ম ব্যবহারকারীদের ব্যক্তিগত তথ্যের সুরক্ষা, নিরাপত্তা ও প্রাতিষ্ঠানিক গোপনীয়তা নিশ্চিতকরণ নীতিমালা ও নির্দেশিকা।";
 
 export const metadata = buildRouteMetadata({
   title: TITLE,
@@ -15,7 +15,7 @@ export const metadata = buildRouteMetadata({
     "গোপনীয়তা নীতিমালা",
     "ডাটা নিরাপত্তা",
   ],
-  ogAlt: "গোপনীয়তা নীতিমালা — শিক্ষানোভা",
+  ogAlt: "গোপনীয়তা নীতিমালা — নীলফামারী ক্যাডেট একাডেমি",
 });
 
 export default function PrivacyPolicyLayout({

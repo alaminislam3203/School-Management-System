@@ -86,7 +86,7 @@ interface VisitorIntel {
 }
 
 const CANNED_REPLIES = [
-  "আসসালামু আলাইকুম! শিক্ষানোভা একাডেমি থেকে বলছি, আপনাকে কীভাবে সাহায্য করতে পারি?",
+  "আসসালামু আলাইকুম! নীলফামারী ক্যাডেট একাডেমি থেকে বলছি, আপনাকে কীভাবে সাহায্য করতে পারি?",
   "ব্যাচ ভর্তি বা মাসিক ফি সম্পর্কে বিস্তারিত জানতে কল করুন: 01723464173 অথবা /pay-fee ভিজিট করুন।",
   "আপনার প্রদত্ত TrxID আমরা যাচাই করছি—খুব শীঘ্রই কনফার্মেশন পাবেন।",
   "ফ্রি ও প্রিমিয়াম পিডিএফ শিট দেখতে /pdfs পেজ এবং MCQ প্র্যাকটিস করতে /quiz ভিজিট করুন।",
@@ -1010,7 +1010,7 @@ export default function AdminLiveChatManager({
         </div>
       </div>
 
-      {/* FULLSCREEN VISITOR & SESSION DETAILS VIEW (MerxoDev style in Shikkha Nova Theme — works on Desktop & Mobile!) */}
+      {/* FULLSCREEN VISITOR & SESSION DETAILS VIEW (MerxoDev style in Nilphamari Cadet Academy Theme — works on Desktop & Mobile!) */}
       {showVisitorInfoModal && selectedSession && (
         <div className="fixed inset-0 z-[120] bg-slate-100 text-slate-900 flex flex-col overflow-hidden animate-in fade-in duration-150">
           {/* Sticky Top Bar */}

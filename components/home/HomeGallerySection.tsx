@@ -128,7 +128,7 @@ const CURATED_GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: "hg-12",
     title: "সফলভাবে উত্তীর্ণ শিক্ষার্থীদের সংবর্ধনা ও গ্র্যান্ড রিইউনিয়ন",
-    subtitle: "শিক্ষা নোভা একাডেমির কৃতী সন্তানদের উৎসবমুখর পুনর্মিলনী",
+    subtitle: "নীলফামারী ক্যাডেট একাডেমি একাডেমির কৃতী সন্তানদের উৎসবমুখর পুনর্মিলনী",
     categoryLabel: "গ্র্যান্ড রিইউনিয়ন",
     date: "মে ২০২৬",
     imageUrl:
@@ -180,7 +180,7 @@ export default function HomeGallerySection() {
         </div>
 
         <p className="text-xs sm:text-sm md:text-base text-slate-600 font-medium leading-relaxed">
-          শিক্ষা নোভা একাডেমির ক্লাসরুম পাঠদান, মডেল টেস্ট পরীক্ষা ও কৃতি
+          নীলফামারী ক্যাডেট একাডেমি একাডেমির ক্লাসরুম পাঠদান, মডেল টেস্ট পরীক্ষা ও কৃতি
           শিক্ষার্থী সংবর্ধনা অনুষ্ঠানের স্মরণীয় মুহূর্তসমূহ
         </p>
       </div>

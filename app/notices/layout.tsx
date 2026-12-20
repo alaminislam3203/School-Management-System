@@ -1,9 +1,9 @@
 import RouteJsonLd from "@/components/common/RouteJsonLd";
 import { buildRouteMetadata } from "@/lib/seoConfig";
 
-const TITLE = "নোটিশ বোর্ড ও পরীক্ষার রুটিন (Shikkha Nova Notices)";
+const TITLE = "নোটিশ বোর্ড ও পরীক্ষার রুটিন (Nilphamari Cadet Academy Notices)";
 const DESCRIPTION =
-  "শিক্ষানোভা একাডেমির অফিসিয়াল নোটিশ বোর্ড। কোচিং ক্লাসের সময়সূচি, সাপ্তাহিক ছুটি, মডেল টেস্ট পরীক্ষার রুটিন ও ভর্তি সংক্রান্ত সকল জরুরি ঘোষণা দেখুন।";
+  "নীলফামারী ক্যাডেট একাডেমির অফিসিয়াল নোটিশ বোর্ড। কোচিং ক্লাসের সময়সূচি, সাপ্তাহিক ছুটি, মডেল টেস্ট পরীক্ষার রুটিন ও ভর্তি সংক্রান্ত সকল জরুরি ঘোষণা দেখুন।";
 
 export const metadata = buildRouteMetadata({
   title: TITLE,
@@ -13,11 +13,11 @@ export const metadata = buildRouteMetadata({
     "shikkhanova notice",
     "notice board shikkha nova",
     "নোটিশ বোর্ড",
-    "শিক্ষানোভা নোটিশ",
+    "নীলফামারী ক্যাডেট একাডেমি নোটিশ",
     "কোচিং পরীক্ষার রুটিন",
     "ছুটির নোটিশ",
   ],
-  ogAlt: "শিক্ষানোভা নোটিশ বোর্ড",
+  ogAlt: "নীলফামারী ক্যাডেট একাডেমি নোটিশ বোর্ড",
 });
 
 export default function NoticesLayout({ children }: { children: React.ReactNode }) {

@@ -273,7 +273,7 @@ export default function PayFeePage() {
           </div>
 
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-snug">
-            শিক্ষানোভা একাডেমি — মাসিক কোচিং ফি
+            নীলফামারী ক্যাডেট একাডেমি — মাসিক কোচিং ফি
           </h1>
           <p className="text-xs sm:text-sm lg:text-base text-slate-200 font-medium max-w-3xl leading-relaxed">
             চতুর্থ থেকে দ্বাদশ শ্রেণির শিক্ষার্থীদের মাসিক কোচিং ফি বিকাশ, নগদ,
@@ -344,7 +344,7 @@ export default function PayFeePage() {
                     <FaCopy className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-slate-400 group-hover/num:text-[#C8102E] opacity-75 shrink-0" />
                   </div>
                   <div className="text-[10px] sm:text-[11px] text-slate-500 font-medium truncate mt-0.5 flex items-center gap-1">
-                    <span>শিক্ষা নোভা ({method.name})</span>
+                    <span>নীলফামারী ক্যাডেট একাডেমি ({method.name})</span>
                     <span className="text-[9px] text-[#C8102E] font-bold opacity-80 group-hover/num:opacity-100 transition-opacity">
                       • ট্যাপে কপি
                     </span>
@@ -841,7 +841,7 @@ export default function PayFeePage() {
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 text-xs">
                 <div className="text-center pb-2 border-b border-slate-200 space-y-0.5">
                   <h3 className="font-black text-base text-slate-800">
-                    শিক্ষানোভা একাডেমি
+                    নীলফামারী ক্যাডেট একাডেমি
                   </h3>
                   <p className="text-[10px] text-slate-500">
                     মাসিক কোচিং ফি পরিশোধ রসিদ

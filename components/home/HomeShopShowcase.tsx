@@ -121,7 +121,7 @@ export default function HomeShopShowcase() {
         <div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0F2C59]/10 text-[#0F2C59] text-[11px] font-extrabold tracking-wide mb-1.5">
             <HiSparkles className="text-[#C8102E] w-3.5 h-3.5" />
-            <span>Shikkha Nova Shop</span>
+            <span>Nilphamari Cadet Academy Shop</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-black text-[#0A1E3C]">
             ট্রেন্ডিং পণ্য

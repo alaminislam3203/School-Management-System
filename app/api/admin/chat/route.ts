@@ -161,7 +161,7 @@ export async function POST(req: Request) {
           ).replace(/\/$/, "");
           await sendBrandEmail({
             to: targetSession.visitorEmail,
-            subject: `শিক্ষানোভা লাইভ সাপোর্ট থেকে উত্তর — ${auth.admin.name}`,
+            subject: `নীলফামারী ক্যাডেট একাডেমি লাইভ সাপোর্ট থেকে উত্তর — ${auth.admin.name}`,
             buildHtml: (useCid) =>
               liveChatReplyTemplate({
                 visitorName: targetSession.visitorName || "শিক্ষার্থী",
@@ -196,7 +196,7 @@ export async function POST(req: Request) {
         senderName: "System",
         content:
           nextMode === "live"
-            ? `${auth.admin.name} (শিক্ষানোভা সাপোর্ট টিম) লাইভ চ্যাটে যুক্ত হয়েছেন।`
+            ? `${auth.admin.name} (নীলফামারী ক্যাডেট একাডেমি সাপোর্ট টিম) লাইভ চ্যাটে যুক্ত হয়েছেন।`
             : "Nova AI সহায়তা পুনরায় সক্রিয় করা হয়েছে।",
       });
 

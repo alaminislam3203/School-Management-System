@@ -84,7 +84,7 @@ export async function GET(req: Request) {
     if (!formatted.some((u) => u.isMainAdmin)) {
       formatted.unshift({
         id: "admin-master-id",
-        name: "শিক্ষানোভা মাস্টার অ্যাডমিন",
+        name: "নীলফামারী ক্যাডেট একাডেমি মাস্টার অ্যাডমিন",
         email: mainAdminEmail,
         image: null,
         phone: "01723464173",

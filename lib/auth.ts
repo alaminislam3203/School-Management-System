@@ -100,7 +100,7 @@ export const authOptions: NextAuthOptions = {
 
           return {
             id: "admin-master-id",
-            name: "শিক্ষানোভা অ্যাডমিন (shikkhanova Admin)",
+            name: "নীলফামারী ক্যাডেট একাডেমি অ্যাডমিন (shikkhanova Admin)",
             email: adminEmail,
             role: "ADMIN" as Role,
             classGrade: null,
@@ -218,7 +218,7 @@ export const authOptions: NextAuthOptions = {
           .trim();
         if (email === adminEmail) {
           token.id = "admin-master-id";
-          token.name = "শিক্ষানোভা অ্যাডমিন (shikkhanova Admin)";
+          token.name = "নীলফামারী ক্যাডেট একাডেমি অ্যাডমিন (shikkhanova Admin)";
           token.role = "ADMIN" as Role;
           token.classGrade = null;
           token.rollNumber = null;

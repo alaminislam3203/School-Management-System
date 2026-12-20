@@ -37,12 +37,12 @@ export default function RecoveryShell({
 
   return (
     <div className="-mx-4 sm:-mx-6 lg:-mx-8 -mt-6 sm:-mt-8 -mb-24 lg:-mb-8 px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-24 lg:pb-12 min-h-[calc(100vh-4rem)] bg-gradient-to-b from-[#eef3f9] via-[#f6f8fc] to-[#ffffff] relative overflow-hidden">
-      {/* Subtle Ambient Shikkha Nova Glows */}
+      {/* Subtle Ambient Nilphamari Cadet Academy Glows */}
       <div className="pointer-events-none absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-[#0F2C59]/[0.06] blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 -right-24 w-[420px] h-[420px] rounded-full bg-[#C8102E]/[0.05] blur-3xl" />
 
       <div className="max-w-7xl mx-auto relative z-10 flex flex-col lg:flex-row items-stretch gap-8 lg:gap-10 py-4 sm:py-8">
-        {/* Left Showcase Panel (Desktop) — Shikkha Nova Academic Navy Theme */}
+        {/* Left Showcase Panel (Desktop) — Nilphamari Cadet Academy Academic Navy Theme */}
         <div className="hidden lg:flex lg:flex-1 flex-col justify-between rounded-3xl p-10 xl:p-12 bg-gradient-to-br from-[#051e36] via-[#092d50] to-[#0f3f6c] text-white shadow-[0_18px_42px_rgba(5,30,54,0.22)] border border-white/15 relative overflow-hidden">
           <div className="pointer-events-none absolute -right-14 -top-14 w-64 h-64 bg-sky-400/15 rounded-full blur-3xl" />
           <div className="pointer-events-none absolute -left-14 -bottom-14 w-56 h-56 bg-[#C8102E]/15 rounded-full blur-3xl" />
@@ -50,7 +50,7 @@ export default function RecoveryShell({
           <div className="relative z-10 space-y-6 my-auto">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/10 text-sky-200 border border-white/15 tracking-wide">
               <FiShield className="text-emerald-300" />
-              <span>শিক্ষানোভা অ্যাকাউন্ট সিকিউরিটি ও রিকভারি</span>
+              <span>নীলফামারী ক্যাডেট একাডেমি অ্যাকাউন্ট সিকিউরিটি ও রিকভারি</span>
             </div>
 
             <h1 className="text-3xl xl:text-4xl font-black tracking-tight leading-snug text-white">
@@ -73,7 +73,7 @@ export default function RecoveryShell({
                 {
                   icon: FiMail,
                   title: "তাৎক্ষণিক ইমেইল ডেলিভারি",
-                  desc: "নিবন্ধিত ইমেইলে সরাসরি শিক্ষানোভার অফিসিয়াল ব্র্যান্ডেড OTP ও আপডেট।",
+                  desc: "নিবন্ধিত ইমেইলে সরাসরি নীলফামারী ক্যাডেট একাডেমির অফিসিয়াল ব্র্যান্ডেড OTP ও আপডেট।",
                 },
                 {
                   icon: FiZap,
@@ -115,7 +115,7 @@ export default function RecoveryShell({
 
           <div className="relative z-10 flex items-center justify-between text-xs text-sky-200/70 border-t border-white/15 pt-5 mt-6">
             <span suppressHydrationWarning>
-              © {new Date().getFullYear()} শিক্ষানোভা একাডেমি (Shikkha Nova)
+              © {new Date().getFullYear()} নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)
             </span>
             <Link href="/contact-us" className="hover:text-white transition-colors font-semibold">
               হেল্প ও সাপোর্ট
@@ -155,7 +155,7 @@ export default function RecoveryShell({
               </div>
             </div>
 
-            {/* Shikkha Nova Step Icon Visual */}
+            {/* Nilphamari Cadet Academy Step Icon Visual */}
             <div className="flex items-center justify-center mb-5">
               <div
                 className={`w-14 h-14 rounded-2xl flex items-center justify-center shadow-sm border ${

@@ -6,8 +6,8 @@ import {
   clearAllSentEmailLogs,
 } from "@/lib/emailLogStore";
 import {
-  fetchShikkhaNovaInboxEmails,
-  deleteShikkhaNovaInboxEmails,
+  fetchNilphamari Cadet AcademyInboxEmails,
+  deleteNilphamari Cadet AcademyInboxEmails,
 } from "@/lib/gmailInbox";
 import {
   sendBrandEmail,
@@ -35,7 +35,7 @@ export async function GET(req: Request) {
     const box = (searchParams.get("box") || "sent").toLowerCase();
 
     if (box === "inbox") {
-      const result = await fetchShikkhaNovaInboxEmails(60);
+      const result = await fetchNilphamari Cadet AcademyInboxEmails(60);
       return NextResponse.json({
         success: !result.error,
         configured: result.configured,
@@ -106,7 +106,7 @@ export async function POST(req: Request) {
             </div>
           `,
           ctaPrimary: {
-            label: "শিক্ষানোভা ওয়েবসাইট ভিজিট করুন",
+            label: "নীলফামারী ক্যাডেট একাডেমি ওয়েবসাইট ভিজিট করুন",
             url: siteUrl,
           },
         });
@@ -141,7 +141,7 @@ export async function DELETE(req: Request) {
 
     if (box === "inbox") {
       if (deleteAll) {
-        const res = await deleteShikkhaNovaInboxEmails();
+        const res = await deleteNilphamari Cadet AcademyInboxEmails();
         if (res.error) {
           return NextResponse.json(
             { success: false, error: res.error },
@@ -153,8 +153,8 @@ export async function DELETE(req: Request) {
           deletedCount: res.deletedCount,
           message:
             res.deletedCount > 0
-              ? `Shikkha Nova সম্পর্কিত ${res.deletedCount}টি ইনবক্স ইমেইল ডিলিট করা হয়েছে।`
-              : "ডিলিট করার মতো কোনো Shikkha Nova ইনবক্স ইমেইল নেই।",
+              ? `Nilphamari Cadet Academy সম্পর্কিত ${res.deletedCount}টি ইনবক্স ইমেইল ডিলিট করা হয়েছে।`
+              : "ডিলিট করার মতো কোনো Nilphamari Cadet Academy ইনবক্স ইমেইল নেই।",
         });
       }
 
@@ -165,7 +165,7 @@ export async function DELETE(req: Request) {
           { status: 400 }
         );
       }
-      const res = await deleteShikkhaNovaInboxEmails([uid]);
+      const res = await deleteNilphamari Cadet AcademyInboxEmails([uid]);
       if (res.error) {
         return NextResponse.json(
           { success: false, error: res.error },

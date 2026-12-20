@@ -1,9 +1,9 @@
 {
-  "name": "shikkha-nova",
+  "name": "nilphamari-cadet-academy",
   "version": "1.0.0",
   "private": true,
   "homepage": "https://shikkhanova.com",
-  "description": "শিক্ষানোভা (shikkhanova) - Premium Next.js Educational Platform (Classes 4-12)",
+  "description": "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy) - ডিজিটাল স্কুল ম্যানেজমেন্ট সিস্টেম",
   "scripts": {
     "dev": "next dev --turbo",
     "dev:webpack": "next dev",

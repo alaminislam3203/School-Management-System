@@ -93,8 +93,8 @@ export async function PATCH(req: Request) {
     if (replyMessage && target.email) {
       await sendBrandEmail({
         to: target.email,
-        subject: `উত্তর (${target.id}): ${target.subject} — শিক্ষানোভা একাডেমি`,
-        text: `প্রিয় ${target.name},\n\nআপনার বার্তার ("${target.subject}") উত্তর:\n${replyMessage}\n\nধন্যবাদান্তে,\nশিক্ষানোভা একাডেমি (০১৭১২৫৯২৫১৯)`,
+        subject: `উত্তর (${target.id}): ${target.subject} — নীলফামারী ক্যাডেট একাডেমি`,
+        text: `প্রিয় ${target.name},\n\nআপনার বার্তার ("${target.subject}") উত্তর:\n${replyMessage}\n\nধন্যবাদান্তে,\nনীলফামারী ক্যাডেট একাডেমি (০১৭১২৫৯২৫১৯)`,
         buildHtml: (useCid) => {
           const { siteUrl } = getBrandImageUrls(useCid);
           return renderBrandCardEmail({

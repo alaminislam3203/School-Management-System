@@ -111,7 +111,7 @@ export default function ProfilePage() {
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-blue-200">
-                শিক্ষানোভা একাডেমি • জুম্মাপাড়া, নীলফামারী সদর
+                নীলফামারী ক্যাডেট একাডেমি • আনন্দবাবুর পুল, নীলফামারী সদর
               </p>
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1 text-xs text-slate-300">
                 {session.user.classGrade && (
@@ -274,7 +274,7 @@ export default function ProfilePage() {
               কোচিং প্রতিষ্ঠান
             </span>
             <p className="font-bold text-slate-800 text-xs sm:text-sm">
-              শিক্ষানোভা একাডেমি (Shikkha Nova)
+              নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)
             </p>
           </div>
         </div>

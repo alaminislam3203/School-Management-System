@@ -69,7 +69,7 @@ export async function POST(req: Request) {
           ip,
           reason:
             blockedRows[0].reason ||
-            "Access restricted by Shikkha Nova Security Firewall.",
+            "Access restricted by Nilphamari Cadet Academy Security Firewall.",
         },
         { status: 403 }
       );

@@ -15,7 +15,7 @@ export interface VoiceNavTarget {
 export const PUBLIC_AND_STUDENT_NAV_TARGETS: VoiceNavTarget[] = [
   {
     id: "pub-home",
-    title: "হোম পেইজ (শিক্ষানোভা একাডেমি)",
+    title: "হোম পেইজ (নীলফামারী ক্যাডেট একাডেমি)",
     shortLabel: "হোম পেইজ",
     subtitle: "মূল পাতা ও একাডেমি ওভারভিউ",
     categoryLabel: "পেইজ",
@@ -584,13 +584,13 @@ export const PUBLIC_AND_STUDENT_NAV_TARGETS: VoiceNavTarget[] = [
   },
   {
     id: "pub-about",
-    title: "শিক্ষা নোভা সম্পর্কে",
+    title: "নীলফামারী ক্যাডেট একাডেমি সম্পর্কে",
     shortLabel: "আমাদের সম্পর্কে",
     subtitle: "লক্ষ্য, রূপকল্প ও একাডেমিক বৈশিষ্ট্য",
     categoryLabel: "পরিচিতি",
     href: "/about",
     scope: "PUBLIC",
-    aliases: ["আমাদের সম্পর্কে", "শিক্ষা নোভা সম্পর্কে", "পরিচিতি", "about", "about us"],
+    aliases: ["আমাদের সম্পর্কে", "নীলফামারী ক্যাডেট একাডেমি সম্পর্কে", "পরিচিতি", "about", "about us"],
   },
   {
     id: "pub-chairman",
@@ -1076,12 +1076,12 @@ export const ADMIN_NAV_TARGETS: VoiceNavTarget[] = [
     id: "adm-inquiries",
     title: "ইনকোয়ারি, ইনবক্স ও পাঠানো ইমেইল",
     shortLabel: "ইনকোয়ারি ও ইমেইল",
-    subtitle: "শিক্ষা নোভা ইনবক্স, পাঠানো ইমেইল ও যোগাযোগ মেসেজসমূহ",
+    subtitle: "নীলফামারী ক্যাডেট একাডেমি ইনবক্স, পাঠানো ইমেইল ও যোগাযোগ মেসেজসমূহ",
     categoryLabel: "অ্যাডমিন প্যানেল",
     href: "/admin?tab=inquiries",
     badge: "Admin",
     scope: "ADMIN",
-    aliases: ["ইনকোয়ারি", "ইনকোয়ারি ইনবক্স", "ইনকোয়ারি ও যোগাযোগ", "ইমেইল ইনবক্স", "পাঠানো ইমেইল", "ইমেইল", "শিক্ষা নোভা ইমেইল", "ইমেইল ডিলিট", "কন্টাক্ট মেসেজ", "জিজ্ঞাসা মেসেজ", "inquiries", "inquiry", "inbox", "sent email", "email"],
+    aliases: ["ইনকোয়ারি", "ইনকোয়ারি ইনবক্স", "ইনকোয়ারি ও যোগাযোগ", "ইমেইল ইনবক্স", "পাঠানো ইমেইল", "ইমেইল", "নীলফামারী ক্যাডেট একাডেমি ইমেইল", "ইমেইল ডিলিট", "কন্টাক্ট মেসেজ", "জিজ্ঞাসা মেসেজ", "inquiries", "inquiry", "inbox", "sent email", "email"],
   },
   {
     id: "adm-visitors",

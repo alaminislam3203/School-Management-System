@@ -25,7 +25,7 @@ export async function getAdminIdentity(): Promise<AdminIdentity | null> {
 
     return {
       email: session.user.email,
-      name: session.user.name || "Shikkha Nova Team",
+      name: session.user.name || "Nilphamari Cadet Academy",
       image: session.user.image || null,
       role: session.user.role || "ADMIN",
     };

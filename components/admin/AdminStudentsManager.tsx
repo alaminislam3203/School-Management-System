@@ -1369,7 +1369,7 @@ export default function AdminStudentsManager() {
                   style={{ backgroundColor: "#0A1E3C", color: "#ffffff" }}
                 >
                   <h2 className="text-sm font-black tracking-wide uppercase">
-                    শিক্ষানোভা একাডেমি
+                    নীলফামারী ক্যাডেট একাডেমি
                   </h2>
                   <p className="text-[9px] text-amber-300 font-bold uppercase tracking-wider">
                     STUDENT IDENTITY CARD

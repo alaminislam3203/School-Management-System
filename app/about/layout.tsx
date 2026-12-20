@@ -1,9 +1,9 @@
 import RouteJsonLd from "@/components/common/RouteJsonLd";
 import { buildRouteMetadata } from "@/lib/seoConfig";
 
-const TITLE = "আমাদের সম্পর্কে (About Shikkha Nova) — একাডেমি পরিচিতি ও ঠিকানা";
+const TITLE = "আমাদের সম্পর্কে (About Nilphamari Cadet Academy) — একাডেমি পরিচিতি ও ঠিকানা";
 const DESCRIPTION =
-  "শিক্ষানোভা একাডেমি (জুম্মাপাড়া, নীলফামারী সদর) এর একাডেমিক রূপকল্প, লক্ষ্য, পাঠদান পদ্ধতি, স্মার্ট টিচার পোর্টাল ও আধুনিক কোচিং ব্যবস্থার বিস্তারিত পরিচিতি।";
+  "নীলফামারী ক্যাডেট একাডেমি (আনন্দবাবুর পুল, নীলফামারী সদর) এর একাডেমিক রূপকল্প, লক্ষ্য, পাঠদান পদ্ধতি, স্মার্ট টিচার পোর্টাল ও আধুনিক কোচিং ব্যবস্থার বিস্তারিত পরিচিতি।";
 
 export const metadata = buildRouteMetadata({
   title: TITLE,
@@ -12,14 +12,14 @@ export const metadata = buildRouteMetadata({
   keywords: [
     "shikkhanova about",
     "about shikkha nova",
-    "শিক্ষানোভা সম্পর্কে",
+    "নীলফামারী ক্যাডেট একাডেমি সম্পর্কে",
     "একাডেমি পরিচিতি",
     "নীলফামারী কোচিং সেন্টার",
     "জুম্মাপাড়া নীলফামারী",
     "মোঃ রবিউল ইসলাম",
     "shikkha nova academy history",
   ],
-  ogAlt: "শিক্ষানোভা একাডেমি পরিচিতি",
+  ogAlt: "নীলফামারী ক্যাডেট একাডেমি পরিচিতি",
 });
 
 export default function AboutLayout({ children }: { children: React.ReactNode }) {

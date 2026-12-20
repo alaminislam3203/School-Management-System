@@ -99,7 +99,7 @@ export default function Footer() {
           >
             <img
               src="/banners/footer-banner.webp"
-              alt="ভর্তি চলছে • শিক্ষা নোভা একাডেমি • হেল্পলাইন: ০১৭১২৫৯২৫১৯"
+              alt="ভর্তি চলছে • নীলফামারী ক্যাডেট একাডেমি একাডেমি • হেল্পলাইন: ০১৭১২৫৯২৫১৯"
               loading="lazy"
               decoding="async"
               className="w-full h-auto object-cover group-hover:scale-[1.01] transition-transform duration-300"
@@ -341,7 +341,7 @@ export default function Footer() {
                     className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                   >
                     <span className="font-bold text-[#C8102E]">
-                      শিক্ষানোভা শপ (বই ও শিক্ষা সামগ্রী)
+                      নীলফামারী ক্যাডেট একাডেমি শপ (বই ও শিক্ষা সামগ্রী)
                     </span>
                   </a>
                 </li>
@@ -630,7 +630,7 @@ export default function Footer() {
             <div>
               © {new Date().getFullYear()}{" "}
               <strong className="text-[#0A1E3C] font-bold">
-                শিক্ষানোভা (shikkhanova)
+                নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)
               </strong>{" "}
               একাডেমি — সর্বস্বত্ব সংরক্ষিত।
             </div>

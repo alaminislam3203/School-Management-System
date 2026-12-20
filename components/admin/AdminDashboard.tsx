@@ -446,7 +446,7 @@ export default function AdminDashboard({
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <h2 className="text-sm sm:text-xl font-black text-slate-900 truncate">
-                শিক্ষানোভা কন্ট্রোল সেন্টার ও ড্যাশবোর্ড
+                নীলফামারী ক্যাডেট একাডেমি কন্ট্রোল সেন্টার ও ড্যাশবোর্ড
               </h2>
               <span className="inline-flex items-center gap-1.5 text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-yellow-700 border border-emerald-200 shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />

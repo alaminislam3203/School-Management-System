@@ -168,7 +168,7 @@ export default function PwaInstallPrompt() {
             <div className="w-14 h-14 rounded-2xl bg-white p-1.5 shadow-lg shrink-0 flex items-center justify-center">
               <img
                 src="/icon-192.png"
-                alt="Shikkha Nova App Icon"
+                alt="Nilphamari Cadet Academy App Icon"
                 className="w-full h-full object-contain rounded-xl"
               />
             </div>
@@ -178,7 +178,7 @@ export default function PwaInstallPrompt() {
                 <span>Mobile and Desktop App</span>
               </div>
               <h3 className="text-base sm:text-lg font-black leading-tight">
-                শিক্ষানোভা অ্যাপ
+                নীলফামারী ক্যাডেট একাডেমি অ্যাপ
               </h3>
               <p className="text-[11px] text-blue-100/90 font-medium">
                 সরাসরি হোম স্ক্রিনে ইনস্টল করুন — ১০০% ফ্রি ও নিরাপদ

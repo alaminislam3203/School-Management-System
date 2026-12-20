@@ -11,7 +11,7 @@ export interface BannerItem {
 export const DEFAULT_BANNERS: BannerItem[] = [
   {
     id: 'banner-1794223243604',
-    title: 'শিক্ষা নোভা একটি কোচিং সেন্টার নয়, এটি একটি আয়োজন সফল শিক্ষা পরিবার — রবিউল ইসলাম',
+    title: 'নীলফামারী ক্যাডেট একাডেমি একটি কোচিং সেন্টার নয়, এটি একটি আয়োজন সফল শিক্ষা পরিবার — রবিউল ইসলাম',
     imageUrl: '/banners/banner1.webp',
     linkUrl: '/chairman-message',
     displayOrder: 1,
@@ -20,7 +20,7 @@ export const DEFAULT_BANNERS: BannerItem[] = [
   },
   {
     id: 'banner-1794223360069',
-    title: 'শিক্ষানোভা — A+ পাওয়ার সেরা প্রস্তুতি (৪র্থ থেকে দ্বাদশ শ্রেণি)',
+    title: 'নীলফামারী ক্যাডেট একাডেমি — A+ পাওয়ার সেরা প্রস্তুতি (৪র্থ থেকে দ্বাদশ শ্রেণি)',
     imageUrl: '/banners/banner2.webp',
     linkUrl: '/pdfs',
     displayOrder: 2,

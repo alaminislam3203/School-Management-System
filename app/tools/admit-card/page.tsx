@@ -6,7 +6,7 @@ import { FaIdCard, FaPrint } from "react-icons/fa6";
 import AllToolsPillBar from "@/components/tools/AllToolsPillBar";
 
 export default function AdmitCardPage() {
-  const [institution, setInstitution] = useState("শিক্ষানোভা একাডেমি");
+  const [institution, setInstitution] = useState("নীলফামারী ক্যাডেট একাডেমি");
   const [examTitle, setExamTitle] = useState("বার্ষিক মূল্যায়ন পরীক্ষা ২০২৬");
   const [className, setClassName] = useState("১০ম শ্রেণি (বিজ্ঞান)");
   const [examDate, setExamDate] = useState("১৫ ডিসেম্বর ২০২৬ • সকাল ১০:০০টা");

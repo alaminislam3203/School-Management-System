@@ -45,7 +45,7 @@ export default function CourseEnrollModal({
 
   const handleWhatsAppEnroll = () => {
     const text = encodeURIComponent(
-      `আসসালামু আলাইকুম, আমি শিক্ষা নোভার "${course.title}" কোর্সে ভর্তি হতে আগ্রহী।\nকোর্স ফি: ৳${course.price}\nআমার নাম: ${studentName || "শিক্ষার্থী"}\nমোবাইল: ${studentPhone || ""}`,
+      `আসসালামু আলাইকুম, আমি নীলফামারী ক্যাডেট একাডেমির "${course.title}" কোর্সে ভর্তি হতে আগ্রহী।\nকোর্স ফি: ৳${course.price}\nআমার নাম: ${studentName || "শিক্ষার্থী"}\nমোবাইল: ${studentPhone || ""}`,
     );
     window.open(`https://wa.me/8801723464173?text=${text}`, "_blank");
   };

@@ -605,7 +605,7 @@ export default function AIChatbot() {
               senderName: "Nova AI",
               senderRole: "AI Academic Assistant",
               content:
-                "আসসালামু আলাইকুম! **শিক্ষানোভা একাডেমি**-তে স্বাগতম। আমি আপনার ওয়েবসাইটের সকল কোর্স, ৪র্থ–১২শ শ্রেণির পিডিএফ শিট, অনলাইন কুইজ, পরীক্ষার রেজাল্ট, ফি পরিশোধ ও টিচার টুলস সম্পর্কে সবকিছু জানি—যেকোনো প্রশ্ন করুন অথবা নিচের বাটন ব্যবহার করুন:",
+                "আসসালামু আলাইকুম! **নীলফামারী ক্যাডেট একাডেমি**-তে স্বাগতম। আমি আপনার ওয়েবসাইটের সকল কোর্স, ৪র্থ–১২শ শ্রেণির পিডিএফ শিট, অনলাইন কুইজ, পরীক্ষার রেজাল্ট, ফি পরিশোধ ও টিচার টুলস সম্পর্কে সবকিছু জানি—যেকোনো প্রশ্ন করুন অথবা নিচের বাটন ব্যবহার করুন:",
               metadata: { actions: WELCOME_ACTIONS },
               createdAt: new Date().toISOString(),
             },
@@ -2736,7 +2736,7 @@ export default function AIChatbot() {
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
               <span className="text-xs font-extrabold text-[#051e36]">
-                {proactivePreview?.senderName || "শিক্ষানোভা সাপোর্ট টিম"}
+                {proactivePreview?.senderName || "নীলফামারী ক্যাডেট একাডেমি সাপোর্ট টিম"}
               </span>
             </div>
             <button
@@ -2766,7 +2766,7 @@ export default function AIChatbot() {
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0F2C59] text-white text-[10.5px] font-bold">
                   <ShieldCheck size={12} />
-                  <span>শিক্ষানোভা AI অ্যাকাউন্ট</span>
+                  <span>নীলফামারী ক্যাডেট একাডেমি AI অ্যাকাউন্ট</span>
                 </span>
                 <button
                   type="button"
@@ -3083,13 +3083,13 @@ export default function AIChatbot() {
               </div>
             </div>
           )}
-          {/* Header — Shikkha Nova Deep Navy + Signature Crimson */}
+          {/* Header — Nilphamari Cadet Academy Deep Navy + Signature Crimson */}
           <div className="bg-gradient-to-r from-[#051e36] via-[#0A1E3C] to-[#0F2C59] text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="relative w-10 h-10 rounded-xl p-1 shadow-sm shrink-0 flex items-center justify-center">
                 <img
                   src="/icon.png"
-                  alt="Shikkha Nova"
+                  alt="Nilphamari Cadet Academy"
                   className="w-full h-full object-contain"
                 />
                 <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#051e36]" />
@@ -3097,7 +3097,7 @@ export default function AIChatbot() {
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
                   <h3 className="text-sm font-extrabold tracking-tight truncate">
-                    {mode === "live" ? "শিক্ষানোভা লাইভ টিম" : "Nova AI সহায়ক"}
+                    {mode === "live" ? "নীলফামারী ক্যাডেট একাডেমি লাইভ টিম" : "Nova AI সহায়ক"}
                   </h3>
                   <span
                     className={`px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider ${
@@ -4026,7 +4026,7 @@ export default function AIChatbot() {
         </div>
       )}
 
-      {/* Floating Launcher Button (Matches droplet speech-bubble icon in Shikkha Nova theme; icon-only on mobile & desktop scroll) */}
+      {/* Floating Launcher Button (Matches droplet speech-bubble icon in Nilphamari Cadet Academy theme; icon-only on mobile & desktop scroll) */}
       <button
         type="button"
         onClick={() => {
@@ -4041,7 +4041,7 @@ export default function AIChatbot() {
         className={`group relative items-center justify-center rounded-tl-[28px] rounded-tr-[28px] rounded-bl-[28px] rounded-br-[10px] bg-gradient-to-br from-[#051e36] via-[#0F2C59] to-[#C8102E] text-white shadow-[0_12px_30px_-4px_rgba(200,16,46,0.42)] hover:shadow-[0_16px_38px_-4px_rgba(5,30,54,0.55)] hover:-translate-y-0.5 transition-all duration-300 ease-out border border-white/15 h-[54px] ${
           isOpen ? "hidden sm:inline-flex" : "inline-flex"
         } ${isScrolled ? "w-[54px] p-0" : "w-[54px] sm:w-auto p-0 sm:px-4"}`}
-        aria-label="Open Shikkha Nova Live Chat & AI"
+        aria-label="Open Nilphamari Cadet Academy Live Chat & AI"
       >
         <div className="relative flex items-center justify-center w-[54px] h-[54px] sm:w-9 sm:h-9 shrink-0">
           {isOpen ? (

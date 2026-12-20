@@ -213,7 +213,7 @@ export default function SmartboardPage() {
   const [currentSlideIdx, setCurrentSlideIdx] = useState<number>(0);
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false);
   const [paperTitle, setPaperTitle] = useState<string>("স্মার্টবোর্ড");
-  const [authorBrand, setAuthorBrand] = useState<string>("শিক্ষা নোভা");
+  const [authorBrand, setAuthorBrand] = useState<string>("নীলফামারী ক্যাডেট একাডেমি");
 
   // Modals & Popovers
   const [showLoadModal, setShowLoadModal] = useState<boolean>(false);

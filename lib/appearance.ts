@@ -61,7 +61,7 @@ export const DEFAULT_APPEARANCE: SiteAppearanceSettings = {
 export const THEME_PRESETS: ThemePresetOption[] = [
   {
     id: "default",
-    name: "শিক্ষানোভা ক্লাসিক (ডিফল্ট)",
+    name: "নীলফামারী ক্যাডেট একাডেমি ক্লাসিক (ডিফল্ট)",
     subtitle: "নেভি ব্লু, ক্রিমসন রেড ও ইলেকট্রিক ব্লু",
     primaryColor: "#0A1E3C",
     secondaryColor: "#0F2C59",
@@ -132,25 +132,25 @@ export const BUILTIN_BANGLA_FONTS = [
     id: "hind-siliguri",
     label: "Hind Siliguri (ডিফল্ট বাংলা ফন্ট)",
     cssValue: "var(--font-hind-siliguri)",
-    previewSample: "শিক্ষানোভা একাডেমি — আধুনিক ডিজিটাল শিক্ষা",
+    previewSample: "নীলফামারী ক্যাডেট একাডেমি — আধুনিক ডিজিটাল শিক্ষা",
   },
   {
     id: "li-ador-noirrit",
     label: "Li Ador Noirrit (লিপিঘর আদর নৈঋত)",
     cssValue: "var(--font-li-ador-noirrit), var(--font-hind-siliguri)",
-    previewSample: "শিক্ষানোভা একাডেমি — আদর নৈঋত ফন্ট প্রিভিউ",
+    previewSample: "নীলফামারী ক্যাডেট একাডেমি — আদর নৈঋত ফন্ট প্রিভিউ",
   },
   {
     id: "noto-sans-bengali",
     label: "Noto Sans Bengali (গুগল নোটো স্যান্স)",
     cssValue: "'Noto Sans Bengali', var(--font-hind-siliguri)",
-    previewSample: "শিক্ষানোভা একাডেমি — পরিচ্ছন্ন আধুনিক বাংলা",
+    previewSample: "নীলফামারী ক্যাডেট একাডেমি — পরিচ্ছন্ন আধুনিক বাংলা",
   },
   {
     id: "noto-serif-bengali",
     label: "Noto Serif Bengali (ক্লাসিক ছাপা ফন্ট)",
     cssValue: "'Noto Serif Bengali', var(--font-hind-siliguri)",
-    previewSample: "শিক্ষানোভা একাডেমি — বই ও পরীক্ষার আদর্শ ফন্ট",
+    previewSample: "নীলফামারী ক্যাডেট একাডেমি — বই ও পরীক্ষার আদর্শ ফন্ট",
   },
 ];
 

@@ -1,9 +1,9 @@
 import RouteJsonLd from "@/components/common/RouteJsonLd";
 import { buildRouteMetadata, STUDENT_COACHING_KEYWORDS } from "@/lib/seoConfig";
 
-const TITLE = "পিডিএফ হ্যান্ডনোট, লেকচার শিট ও সাজেশন (Shikkha Nova PDFs — শ্রেণি ৪–১২)";
+const TITLE = "পিডিএফ হ্যান্ডনোট, লেকচার শিট ও সাজেশন (Nilphamari Cadet Academy PDFs — শ্রেণি ৪–১২)";
 const DESCRIPTION =
-  "শিক্ষানোভা শিট ও হ্যান্ডনোট সেন্টার। ৪র্থ থেকে দ্বাদশ (HSC) শ্রেণির সকল বিষয়ের সেরা শিক্ষকদের তৈরি স্পেশাল ফাইনাল সাজেশন, অধ্যায়ভিত্তিক লেকচার শিট ও রঙিন হ্যান্ডনোট PDF ডাউনলোড করুন।";
+  "নীলফামারী ক্যাডেট একাডেমি শিট ও হ্যান্ডনোট সেন্টার। ৪র্থ থেকে দ্বাদশ (HSC) শ্রেণির সকল বিষয়ের সেরা শিক্ষকদের তৈরি স্পেশাল ফাইনাল সাজেশন, অধ্যায়ভিত্তিক লেকচার শিট ও রঙিন হ্যান্ডনোট PDF ডাউনলোড করুন।";
 
 export const metadata = buildRouteMetadata({
   title: TITLE,
@@ -15,10 +15,10 @@ export const metadata = buildRouteMetadata({
     "shikkhanova handnotes",
     "পিডিএফ হ্যান্ডনোট",
     "লেকচার শিট ডাউনলোড",
-    "শিক্ষানোভা শিট",
+    "নীলফামারী ক্যাডেট একাডেমি শিট",
     ...STUDENT_COACHING_KEYWORDS.slice(0, 10),
   ],
-  ogAlt: "শিক্ষানোভা পিডিএফ হ্যান্ডনোট ও শিট",
+  ogAlt: "নীলফামারী ক্যাডেট একাডেমি পিডিএফ হ্যান্ডনোট ও শিট",
 });
 
 export default function PdfsLayout({ children }: { children: React.ReactNode }) {

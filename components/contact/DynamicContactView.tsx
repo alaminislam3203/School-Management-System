@@ -148,7 +148,7 @@ export default function DynamicContactView({
   const displayEmail = contact.email || "shikkhanova@gmail.com";
   const displayAddress =
     contact.address ||
-    "Shikkha Nova Coaching, Sadar - জুম্মাপাড়া, Nilphamari 5300";
+    "Nilphamari Cadet Academy Coaching, Sadar - জুম্মাপাড়া, Nilphamari 5300";
   const displayHours = contact.hours || "প্রতিদিন সকাল ৮টা – রাত ৯টা";
   const displayMapUrl =
     contact.mapUrl && contact.mapUrl.startsWith("http")
@@ -174,7 +174,7 @@ export default function DynamicContactView({
       icon: FiMapPin,
       title: "ক্যাম্পাস ও ঠিকানা",
       content: displayAddress,
-      description: "শিক্ষানোভা একাডেমি",
+      description: "নীলফামারী ক্যাডেট একাডেমি",
       href: displayMapUrl,
     },
     {
@@ -603,7 +603,7 @@ export default function DynamicContactView({
             <div className="relative z-10 space-y-6">
               <div>
                 <span className="text-xs uppercase tracking-widest text-blue-200 font-bold">
-                  শিক্ষানোভা একাডেমি ও টিচার হাব
+                  নীলফামারী ক্যাডেট একাডেমি ও টিচার হাব
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-black mt-1 leading-tight">
                   আমরা সবসময় পাশে
@@ -723,7 +723,7 @@ export default function DynamicContactView({
                 আমাদের অবস্থান মানচিত্র
               </h4>
               <p className="text-xs text-slate-500">
-                Shikkha Nova Coaching, Sadar - জুম্মাপাড়া, Nilphamari 5300
+                Nilphamari Cadet Academy Coaching, Sadar - জুম্মাপাড়া, Nilphamari 5300
               </p>
             </div>
             <a
@@ -737,7 +737,7 @@ export default function DynamicContactView({
           </div>
           <div className="relative h-[240px] sm:h-[300px] md:h-[350px]">
             <iframe
-              title="Shikkha Nova Coaching, Sadar - জুম্মাপাড়া, Nilphamari 5300"
+              title="Nilphamari Cadet Academy Coaching, Sadar - জুম্মাপাড়া, Nilphamari 5300"
               src="https://www.google.com/maps?q=Shikkha+Nova+Coaching,+Sadar+-+%E0%A6%9C%E0%A7%81%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%BE%E0%A6%AA%E0%A6%BE%E0%A7%9C%E0%A6%BE,+Nilphamari+5300&output=embed"
               className="w-full h-full grayscale-25 opacity-90 hover:grayscale-0 hover:opacity-100 transition-all duration-500"
               style={{ border: 0 }}

@@ -114,7 +114,7 @@ export async function POST(req: Request) {
 
     const snapshot: PublicQuestionPaperSnapshot = {
       shareId,
-      institutionName: String(body?.institutionName || "শিক্ষা নোভা").trim(),
+      institutionName: String(body?.institutionName || "নীলফামারী ক্যাডেট একাডেমি").trim(),
       institutionColor: String(body?.institutionColor || "#0f172a"),
       headerFontSize: Number(body?.headerFontSize) || 19,
       addressText: body?.addressText ? String(body.addressText) : "",

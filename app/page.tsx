@@ -88,7 +88,7 @@ export default function HomePage() {
       {/* 5.5. Popular Skills & Academic Courses Showcase */}
       <HomeCoursesSection />
 
-      {/* 5.6. Shikkha Nova Shop (Books, Stationery & Study Gear) */}
+      {/* 5.6. Nilphamari Cadet Academy Shop (Books, Stationery & Study Gear) */}
       <HomeShopShowcase />
 
       {/* 5.8. Dedicated Teacher & Institution Smart Portal Showcase */}

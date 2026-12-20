@@ -83,7 +83,7 @@ export default function PhotoGalleryPage() {
             </div>
 
             <h1 className="text-lg sm:text-3xl md:text-4xl font-black tracking-tight leading-snug sm:leading-tight">
-              শিক্ষা নোভা একাডেমির মুহূর্তসমূহ
+              নীলফামারী ক্যাডেট একাডেমি একাডেমির মুহূর্তসমূহ
             </h1>
             <p className="text-[11px] sm:text-sm text-slate-200 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">
               আমাদের ক্লাসরুম পাঠদান, সাপ্তাহিক ও মাসিক পরীক্ষা, কৃতি শিক্ষার্থী

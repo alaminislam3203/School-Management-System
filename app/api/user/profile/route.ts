@@ -143,7 +143,7 @@ export async function PATCH(req: Request) {
             image: body.image || undefined,
           },
           create: {
-            name: name || session.user.name || "শিক্ষানোভা অ্যাডমিন",
+            name: name || session.user.name || "নীলফামারী ক্যাডেট একাডেমি অ্যাডমিন",
             email: session.user.email || "ncasn2019@gmail.com",
             password: "master_admin_placeholder",
             role: "ADMIN",
@@ -286,8 +286,8 @@ export async function PATCH(req: Request) {
       if (newPassword) {
         sendBrandEmail({
           to: updated.email,
-          subject: "আপনার শিক্ষানোভা অ্যাকাউন্টের পাসওয়ার্ড পরিবর্তন হয়েছে",
-          text: `প্রিয় ${updated.name},\n\nআপনার শিক্ষানোভা অ্যাকাউন্টের পাসওয়ার্ড সফলভাবে পরিবর্তন করা হয়েছে।`,
+          subject: "আপনার নীলফামারী ক্যাডেট একাডেমি অ্যাকাউন্টের পাসওয়ার্ড পরিবর্তন হয়েছে",
+          text: `প্রিয় ${updated.name},\n\nআপনার নীলফামারী ক্যাডেট একাডেমি অ্যাকাউন্টের পাসওয়ার্ড সফলভাবে পরিবর্তন করা হয়েছে।`,
           buildHtml: (useCid) =>
             passwordChangedTemplate({
               name: updated.name,
@@ -307,8 +307,8 @@ export async function PATCH(req: Request) {
 
         sendBrandEmail({
           to: updated.email,
-          subject: "আপনার শিক্ষানোভা প্রোফাইল তথ্য আপডেট হয়েছে",
-          text: `প্রিয় ${updated.name},\n\nআপনার শিক্ষানোভা অ্যাকাউন্টের প্রোফাইল তথ্য সফলভাবে হালনাগাদ করা হয়েছে।`,
+          subject: "আপনার নীলফামারী ক্যাডেট একাডেমি প্রোফাইল তথ্য আপডেট হয়েছে",
+          text: `প্রিয় ${updated.name},\n\nআপনার নীলফামারী ক্যাডেট একাডেমি অ্যাকাউন্টের প্রোফাইল তথ্য সফলভাবে হালনাগাদ করা হয়েছে।`,
           buildHtml: (useCid) =>
             profileUpdatedTemplate({
               name: updated.name,

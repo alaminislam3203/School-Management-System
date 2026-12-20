@@ -467,7 +467,7 @@ export default function AdminTeachersManager() {
         </div>
       )}
 
-      {/* Custom Shikkha Nova Confirm Modal for Suspend */}
+      {/* Custom Nilphamari Cadet Academy Confirm Modal for Suspend */}
       {confirmSuspendInst && (
         <div
           className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4"

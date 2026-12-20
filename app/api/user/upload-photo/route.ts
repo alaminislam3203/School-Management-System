@@ -102,7 +102,7 @@ export async function POST(req: Request) {
           where: { email: userEmail },
           update: { image: finalImageUrl },
           create: {
-            name: session.user.name || "শিক্ষানোভা অ্যাডমিন",
+            name: session.user.name || "নীলফামারী ক্যাডেট একাডেমি অ্যাডমিন",
             email: userEmail,
             password: "master_admin_placeholder",
             role: "ADMIN",

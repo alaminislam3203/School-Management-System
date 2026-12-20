@@ -16,7 +16,7 @@ export const metadata: Metadata = buildRouteMetadata({
     "পিডিএফ পাসওয়ার্ড প্রোটেক্ট",
     "পিডিএফ ওয়াটারমার্ক",
   ],
-  ogAlt: "শিক্ষানোভা PDF পাসওয়ার্ড ও ওয়াটারমার্ক টুল",
+  ogAlt: "নীলফামারী ক্যাডেট একাডেমি PDF পাসওয়ার্ড ও ওয়াটারমার্ক টুল",
 });
 
 export default function ToolsPdfProtectLayout({

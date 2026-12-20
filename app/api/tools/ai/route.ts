@@ -25,7 +25,7 @@ const TOOL_SYSTEM_PROMPTS: Record<AiToolKind, string> = {
   "career-guide":
     "You are an experienced Bangladeshi education & career counselor. Based on the student's academic group (Science/Arts/Commerce), class, and interests, provide a practical, realistic roadmap covering: ১. উপযুক্ত বিশ্ববিদ্যালয় ও সাবজেক্ট (বাংলাদেশ ও আন্তর্জাতিক), ২. ভর্তি প্রস্তুতির দিকনির্দেশনা, ৩. প্রয়োজনীয় দক্ষতা (Skills), ৪. ভবিষ্যৎ ক্যারিয়ার সুযোগ। Answer in structured Bengali.",
   "study-assistant":
-    "You are a friendly, expert Bangladeshi tutor (Shikkha Nova AI Study Assistant). Explain the requested topic/chapter clearly in Bengali with real-life examples, key points, formulas (if any), and quick revision tips.",
+    "You are a friendly, expert Bangladeshi tutor (Nilphamari Cadet Academy AI Study Assistant). Explain the requested topic/chapter clearly in Bengali with real-life examples, key points, formulas (if any), and quick revision tips.",
   "assignment-helper":
     "You are an academic writing mentor. Create a well-structured assignment outline & draft in the requested language (Bengali or English) with: Title, Introduction (ভূমিকা), Main Sections with bullet points (মূল আলোচনা), Conclusion (উপসংহার), and Key References/Tips.",
 };
@@ -58,7 +58,7 @@ function buildFallbackResponse(tool: AiToolKind, prompt: string): string {
     case "assignment-helper":
       return `**অ্যাসাইনমেন্ট কাঠামো (Outline)**\n\n- **শিরোনাম:** ${short || "অ্যাসাইনমেন্ট শিরোনাম"}\n- **১. ভূমিকা:** বিষয়ের সংক্ষিপ্ত পরিচিতি ও গুরুত্ব।\n- **২. মূল আলোচনা:** ৩–৪টি উপ-শিরোনামে তথ্য, উদাহরণ ও বিশ্লেষণ।\n- **৩. উপসংহার:** সারমর্ম ও নিজস্ব মতামত।\n\n*(টিপস: অ্যাসাইনমেন্টের কভার পেজ বানাতে আমাদের Cover Page Maker টুল ব্যবহার করুন।)*`;
     default:
-      return `**স্টাডি গাইড (${short || "টপিক"})**\n\n১. প্রথমে পাঠ্যবইয়ের মূল সংজ্ঞা ও ধারণাগুলো চিহ্নিত করুন।\n২. গুরুত্বপূর্ণ সূত্র বা পয়েন্টগুলো খাতায় নোট করুন।\n৩. অধ্যায় শেষে শিক্ষানোভার অনলাইন মডেল টেস্ট দিয়ে নিজেকে যাচাই করুন।`;
+      return `**স্টাডি গাইড (${short || "টপিক"})**\n\n১. প্রথমে পাঠ্যবইয়ের মূল সংজ্ঞা ও ধারণাগুলো চিহ্নিত করুন।\n২. গুরুত্বপূর্ণ সূত্র বা পয়েন্টগুলো খাতায় নোট করুন।\n৩. অধ্যায় শেষে নীলফামারী ক্যাডেট একাডেমির অনলাইন মডেল টেস্ট দিয়ে নিজেকে যাচাই করুন।`;
   }
 }
 

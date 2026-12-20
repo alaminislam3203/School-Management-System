@@ -227,8 +227,8 @@ export default function HeroSection() {
     <div className="flex flex-col gap-4 sm:gap-5" suppressHydrationWarning>
       {/* Primary H1 Heading for Googlebot & AI Search Crawlers */}
       <h1 className="sr-only">
-        শিক্ষানোভা (Shikkha Nova) — শ্রেণি ৪-১২ শিক্ষা ও অনলাইন কোচিং
-        প্ল্যাটফর্ম | জুম্মাপাড়া, নীলফামারী সদর
+        নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy) — শ্রেণি ৪-১২ শিক্ষা ও অনলাইন কোচিং
+        প্ল্যাটফর্ম | আনন্দবাবুর পুল, নীলফামারী সদর
       </h1>
       {/* 2. Smooth Vertical Swipe-Up Pinned Notice Board (Shown right after Hero Banner) */}
       <div
@@ -268,7 +268,7 @@ export default function HeroSection() {
                     <span className="hidden xs:inline">নোটিশ</span>
                   </span>
                   <span className="text-xs sm:text-sm font-semibold text-slate-600 truncate">
-                    শিক্ষা নোভা একাডেমির অফিসিয়াল নোটিশ বোর্ডে স্বাগতম
+                    নীলফামারী ক্যাডেট একাডেমি একাডেমির অফিসিয়াল নোটিশ বোর্ডে স্বাগতম
                   </span>
                 </Link>
               </div>
@@ -394,7 +394,7 @@ export default function HeroSection() {
                   <source srcSet={desktopSrc} type="image/webp" />
                   <img
                     src={desktopSrc}
-                    alt={banner.title || "শিক্ষানোভা ব্যানার"}
+                    alt={banner.title || "নীলফামারী ক্যাডেট একাডেমি ব্যানার"}
                     draggable={false}
                     loading={isFirst ? "eager" : "lazy"}
                     // @ts-expect-error React 18 / HTML fetchPriority

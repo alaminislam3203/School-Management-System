@@ -637,7 +637,7 @@ export default function TeacherDashboardPage() {
 
       {/* 2. MIDDLE GRID: Impact Analytics & Affiliate Card matching Screenshot 4 */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        {/* Left Column (7 cols): শিক্ষা নোভার ইমপ্যাক্ট (Dynamic) */}
+        {/* Left Column (7 cols): নীলফামারী ক্যাডেট একাডেমির ইমপ্যাক্ট (Dynamic) */}
         <div className="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-2xs space-y-4">
           {/* Header */}
           <div className="flex items-center justify-between pb-3 border-b border-slate-100 gap-2">
@@ -645,7 +645,7 @@ export default function TeacherDashboardPage() {
               <div className="flex items-center gap-2">
                 <span className="text-rose-500 text-lg leading-none">🚀</span>
                 <h2 className="text-sm sm:text-base font-black text-slate-800">
-                  শিক্ষা নোভার ইমপ্যাক্ট
+                  নীলফামারী ক্যাডেট একাডেমির ইমপ্যাক্ট
                 </h2>
               </div>
               <p className="text-xs text-slate-500 font-medium mt-0.5">
@@ -811,7 +811,7 @@ export default function TeacherDashboardPage() {
 
                     <a
                       href={`https://wa.me/?text=${encodeURIComponent(
-                        `শিক্ষানোভা টিচার পোর্টালে যুক্ত হয়ে স্মার্ট প্রশ্নপত্র ও পরীক্ষা পরিচালনা করুন! আমার রেফারেল লিংক: ${getReferralUrl(
+                        `নীলফামারী ক্যাডেট একাডেমি টিচার পোর্টালে যুক্ত হয়ে স্মার্ট প্রশ্নপত্র ও পরীক্ষা পরিচালনা করুন! আমার রেফারেল লিংক: ${getReferralUrl(
                           affiliate.referralCode
                         )}`
                       )}`}
@@ -828,7 +828,7 @@ export default function TeacherDashboardPage() {
             ) : (
               <div className="space-y-3.5">
                 <p className="text-xs text-slate-200 leading-relaxed">
-                  সহকর্মী শিক্ষক বা কোচিং সেন্টারকে শিক্ষানোভায় রেফার করুন — প্রতিটি সাবস্ক্রিপশনে পাবেন <strong className="text-emerald-300">২০% নিশ্চিত কমিশন</strong>।
+                  সহকর্মী শিক্ষক বা কোচিং সেন্টারকে নীলফামারী ক্যাডেট একাডেমিয় রেফার করুন — প্রতিটি সাবস্ক্রিপশনে পাবেন <strong className="text-emerald-300">২০% নিশ্চিত কমিশন</strong>।
                 </p>
 
                 <button

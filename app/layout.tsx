@@ -131,7 +131,7 @@ export async function generateViewport(): Promise<Viewport> {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://shikkhanova.com"),
-  applicationName: "শিক্ষানোভা (Shikkha Nova)",
+  applicationName: "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)",
   alternates: {
     canonical: "https://shikkhanova.com",
     languages: {
@@ -141,11 +141,11 @@ export const metadata: Metadata = {
   },
   title: {
     default:
-      "শিক্ষানোভা (Shikkha Nova) — শ্রেণি ৪-১২ কোচিং, অনলাইন MCQ, ১-ক্লিক প্রশ্ন তৈরি ও OMR স্ক্যানার",
-    template: "%s | শিক্ষানোভা (Shikkha Nova)",
+      "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy) — শ্রেণি ৪-১২ কোচিং, অনলাইন MCQ, ১-ক্লিক প্রশ্ন তৈরি ও OMR স্ক্যানার",
+    template: "%s | নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)",
   },
   description:
-    "শিক্ষানোভা (Shikkha Nova) — ৪র্থ থেকে দ্বাদশ শ্রেণির অনলাইন MCQ মডেল টেস্ট, হ্যান্ডনোট ও কোচিং রেজাল্ট পোর্টাল এবং বাংলাদেশের শিক্ষক ও প্রতিষ্ঠানের জন্য ১ ক্লিকে প্রশ্ন তৈরি (Question Studio), A4 OMR শিট মেকার ও ক্যামেরা স্ক্যানার, স্মার্টবোর্ড ও PDF টুলস (৯০ দিন ফ্রি ট্রায়াল)। হেল্পলাইন: ০১৭১২৫৯২৫১৯।",
+    "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy) — ৪র্থ থেকে দ্বাদশ শ্রেণির অনলাইন MCQ মডেল টেস্ট, হ্যান্ডনোট ও কোচিং রেজাল্ট পোর্টাল এবং বাংলাদেশের শিক্ষক ও প্রতিষ্ঠানের জন্য ১ ক্লিকে প্রশ্ন তৈরি (Question Studio), A4 OMR শিট মেকার ও ক্যামেরা স্ক্যানার, স্মার্টবোর্ড ও PDF টুলস (৯০ দিন ফ্রি ট্রায়াল)। হেল্পলাইন: ০১৭১২৫৯২৫১৯।",
   keywords: Array.from(
     new Set([
       ...BRAND_KEYWORDS,
@@ -161,7 +161,7 @@ export const metadata: Metadata = {
     },
   ],
   creator: "মোঃ রবিউল ইসলাম",
-  publisher: "শিক্ষানোভা একাডেমি (Shikkha Nova Academy)",
+  publisher: "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)",
   category: "Education",
   classification:
     "Educational Institution, Online MCQ Examination & Coaching Management System",
@@ -176,17 +176,17 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title:
-      "শিক্ষানোভা (Shikkha Nova) — শ্রেণি ৪-১২ কোচিং, ১-ক্লিক প্রশ্ন তৈরি ও OMR স্ক্যানার",
+      "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy) — শ্রেণি ৪-১২ কোচিং, ১-ক্লিক প্রশ্ন তৈরি ও OMR স্ক্যানার",
     description:
       "৪র্থ থেকে দ্বাদশ শ্রেণির অনলাইন MCQ মডেল টেস্ট, প্রিমিয়াম হ্যান্ডনোট ও রেজাল্টের পাশাপাশি শিক্ষক ও কোচিংয়ের জন্য ১-ক্লিক প্রশ্ন তৈরি, স্মার্ট OMR স্ক্যানার, স্মার্টবোর্ড ও PDF টুলস (৩ মাস ফ্রি ট্রায়াল)।",
     url: "https://shikkhanova.com",
-    siteName: "শিক্ষানোভা (Shikkha Nova)",
+    siteName: "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)",
     images: [
       {
         url: "https://shikkhanova.com/og-image.png",
         width: 1200,
         height: 630,
-        alt: "শিক্ষানোভা (Shikkha Nova) — শিক্ষার্থী কোচিং ও স্মার্ট টিচার পোর্টাল",
+        alt: "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy) — শিক্ষার্থী কোচিং ও স্মার্ট টিচার পোর্টাল",
       },
     ],
     locale: "bn_BD",
@@ -196,7 +196,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title:
-      "শিক্ষানোভা (Shikkha Nova) — প্রশ্ন তৈরি, OMR স্ক্যানার ও অনলাইন কোচিং",
+      "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy) — প্রশ্ন তৈরি, OMR স্ক্যানার ও অনলাইন কোচিং",
     description:
       "১ ক্লিকে প্রশ্ন তৈরি, ক্যামেরা OMR চেকার, স্মার্টবোর্ড ও ৪র্থ-১২শ শ্রেণির অনলাইন MCQ, শিট ও রেজাল্ট প্ল্যাটফর্ম।",
     images: ["https://shikkhanova.com/og-image.png"],
@@ -221,10 +221,10 @@ const organizationJsonLd = {
     {
       "@type": "EducationalOrganization",
       "@id": "https://shikkhanova.com/#organization",
-      name: "শিক্ষানোভা একাডেমি (Shikkha Nova)",
+      name: "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)",
       alternateName: [
-        "Shikkha Nova",
-        "ShikkhaNova",
+        "Nilphamari Cadet Academy",
+        "Nilphamari Cadet Academy",
         "shikkhanova.com",
         "Sikha Nova",
         "Sikhanova",
@@ -235,19 +235,19 @@ const organizationJsonLd = {
         "Shikha Nova",
         "Shikhanova",
         "shikhanova.com",
-        "শিক্ষা নোভা",
-        "শিক্ষানোভা",
-        "শিক্ষানোভা.কম",
-        "Shikkha Nova Academy",
-        "Shikkha Nova Coaching",
-        "শিক্ষানোভা একাডেমি",
-        "শিক্ষানোভা কোচিং",
+        "নীলফামারী ক্যাডেট একাডেমি",
+        "নীলফামারী ক্যাডেট একাডেমি",
+        "নীলফামারী ক্যাডেট একাডেমি.কম",
+        "Nilphamari Cadet Academy",
+        "Nilphamari Cadet Academy Coaching",
+        "নীলফামারী ক্যাডেট একাডেমি",
+        "নীলফামারী ক্যাডেট একাডেমি কোচিং",
       ],
       url: "https://shikkhanova.com",
       logo: {
         "@type": "ImageObject",
         url: "https://shikkhanova.com/logo.png",
-        caption: "শিক্ষানোভা লোগো",
+        caption: "নীলফামারী ক্যাডেট একাডেমি লোগো",
       },
       image: "https://shikkhanova.com/og-image.png",
       description:
@@ -276,14 +276,14 @@ const organizationJsonLd = {
     {
       "@type": "LocalBusiness",
       "@id": "https://shikkhanova.com/#localbusiness",
-      name: "শিক্ষানোভা কোচিং একাডেমি",
+      name: "নীলফামারী ক্যাডেট একাডেমি কোচিং একাডেমি",
       alternateName: [
-        "Shikkha Nova",
+        "Nilphamari Cadet Academy",
         "Sikha Nova",
         "Sikkha Nova",
         "Shikha Nova",
-        "শিক্ষা নোভা",
-        "শিক্ষানোভা",
+        "নীলফামারী ক্যাডেট একাডেমি",
+        "নীলফামারী ক্যাডেট একাডেমি",
       ],
       url: "https://shikkhanova.com",
       telephone: "01723464173",
@@ -291,7 +291,7 @@ const organizationJsonLd = {
       image: "https://shikkhanova.com/og-image.png",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "জুম্মাপাড়া, নীলফামারী সদর",
+        streetAddress: "আনন্দবাবুর পুল, নীলফামারী সদর",
         addressLocality: "নীলফামারী",
         addressRegion: "রংপুর",
         postalCode: "5300",
@@ -322,10 +322,10 @@ const organizationJsonLd = {
       "@type": "WebSite",
       "@id": "https://shikkhanova.com/#website",
       url: "https://shikkhanova.com",
-      name: "শিক্ষানোভা (Shikkha Nova)",
+      name: "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)",
       alternateName: [
-        "Shikkha Nova",
-        "ShikkhaNova",
+        "Nilphamari Cadet Academy",
+        "Nilphamari Cadet Academy",
         "shikkhanova.com",
         "Sikha Nova",
         "Sikhanova",
@@ -336,9 +336,9 @@ const organizationJsonLd = {
         "Shikha Nova",
         "Shikhanova",
         "shikhanova.com",
-        "শিক্ষা নোভা",
-        "শিক্ষানোভা",
-        "শিক্ষানোভা.কম",
+        "নীলফামারী ক্যাডেট একাডেমি",
+        "নীলফামারী ক্যাডেট একাডেমি",
+        "নীলফামারী ক্যাডেট একাডেমি.কম",
       ],
       publisher: {
         "@id": "https://shikkhanova.com/#organization",
@@ -413,10 +413,10 @@ const organizationJsonLd = {
     {
       "@type": "SoftwareApplication",
       "@id": "https://shikkhanova.com/#teacher-software",
-      name: "শিক্ষানোভা স্মার্ট টিচার পোর্টাল (Question Studio & OMR Scanner)",
+      name: "নীলফামারী ক্যাডেট একাডেমি স্মার্ট টিচার পোর্টাল (Question Studio & OMR Scanner)",
       alternateName: [
-        "Shikkha Nova Teacher Portal",
-        "Shikkha Nova OMR Evaluator",
+        "Nilphamari Cadet Academy Teacher Portal",
+        "Nilphamari Cadet Academy OMR Evaluator",
         "Bangla Proshno Toiri Software",
         "১ ক্লিকে প্রশ্ন তৈরির সফটওয়্যার",
       ],
@@ -464,7 +464,7 @@ const organizationJsonLd = {
     {
       "@type": "ItemList",
       "@id": "https://shikkhanova.com/#sitelinks",
-      name: "শিক্ষানোভা প্রধান সেবাসমূহ ও পোর্টাল (Sitelinks)",
+      name: "নীলফামারী ক্যাডেট একাডেমি প্রধান সেবাসমূহ ও পোর্টাল (Sitelinks)",
       itemListElement: [
         {
           "@type": "SiteNavigationElement",
@@ -525,9 +525,9 @@ const organizationJsonLd = {
         {
           "@type": "SiteNavigationElement",
           position: 8,
-          name: "যোগাযোগ করুন (Contact Shikkha Nova)",
+          name: "যোগাযোগ করুন (Contact Nilphamari Cadet Academy)",
           description:
-            "ঠিকানা: জুম্মাপাড়া, নীলফামারী সদর — হেল্পলাইন ০১৭১২৫৯২৫১৯, হোয়াটসঅ্যাপ ও সরাসরি বার্তা",
+            "ঠিকানা: আনন্দবাবুর পুল, নীলফামারী সদর — হেল্পলাইন ০১৭১২৫৯২৫১৯, হোয়াটসঅ্যাপ ও সরাসরি বার্তা",
           url: "https://shikkhanova.com/contact-us",
         },
       ],
@@ -579,7 +579,7 @@ export default async function RootLayout({
           name="apple-mobile-web-app-status-bar-style"
           content="black-translucent"
         />
-        <meta name="apple-mobile-web-app-title" content="শিক্ষানোভা" />
+        <meta name="apple-mobile-web-app-title" content="নীলফামারী ক্যাডেট একাডেমি" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <style
           id="sn-appearance-style"

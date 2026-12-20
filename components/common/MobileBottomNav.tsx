@@ -200,7 +200,7 @@ export default function MobileBottomNav() {
               href={SHOP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="শিক্ষানোভা শপ — বই ও শিক্ষা সামগ্রী"
+              aria-label="নীলফামারী ক্যাডেট একাডেমি শপ — বই ও শিক্ষা সামগ্রী"
               className="w-14 h-14 rounded-full bg-gradient-to-tr from-[#9B0D23] via-[#C8102E] to-[#E5254A] text-white flex items-center justify-center border-4 border-white shadow-[0_8px_20px_rgba(200,16,46,0.38)] active:scale-95 hover:scale-105 transition-all duration-200"
             >
               <FaCartShopping className="w-6 h-6 drop-shadow-xs" />
@@ -453,8 +453,8 @@ export default function MobileBottomNav() {
                     {effectiveRole === "ADMIN"
                       ? "অ্যাডমিন কন্ট্রোল পোর্টাল"
                       : effectiveRole === "TEACHER"
-                        ? "শিক্ষানোভা শিক্ষক পোর্টাল"
-                        : "শিক্ষানোভা শিক্ষার্থী পোর্টাল"}
+                        ? "নীলফামারী ক্যাডেট একাডেমি শিক্ষক পোর্টাল"
+                        : "নীলফামারী ক্যাডেট একাডেমি শিক্ষার্থী পোর্টাল"}
                   </p>
                 </div>
               </div>

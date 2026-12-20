@@ -6,7 +6,7 @@ import { FaPrint, FaFileLines, FaArrowRight } from "react-icons/fa6";
 import AllToolsPillBar from "@/components/tools/AllToolsPillBar";
 
 export default function CoverPageMakerPage() {
-  const [institution, setInstitution] = useState("শিক্ষানোভা একাডেমি");
+  const [institution, setInstitution] = useState("নীলফামারী ক্যাডেট একাডেমি");
   const [docType, setDocType] = useState("অ্যাসাইনমেন্ট (Assignment)");
   const [subject, setSubject] = useState("পদার্থবিজ্ঞান");
   const [topic, setTopic] = useState("গতি ও বলের সূত্রাবলি বিশ্লেষণ");

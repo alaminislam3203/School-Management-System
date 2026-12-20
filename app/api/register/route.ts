@@ -109,8 +109,8 @@ export async function POST(req: Request) {
     // Send Welcome Email & Admin Notification (non-blocking)
     sendBrandEmail({
       to: newUser.email,
-      subject: 'শিক্ষানোভা একাডেমিতে স্বাগতম! আপনার অ্যাকাউন্ট তৈরি হয়েছে',
-      text: `প্রিয় ${newUser.name},\n\nশিক্ষানোভা একাডেমিতে আপনার অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে।`,
+      subject: 'নীলফামারী ক্যাডেট একাডেমিতে স্বাগতম! আপনার অ্যাকাউন্ট তৈরি হয়েছে',
+      text: `প্রিয় ${newUser.name},\n\nনীলফামারী ক্যাডেট একাডেমিতে আপনার অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে।`,
       buildHtml: (useCid) =>
         welcomeUserTemplate({
           name: newUser.name,

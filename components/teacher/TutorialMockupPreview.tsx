@@ -34,7 +34,7 @@ export default function TutorialMockupPreview({
           <div className="md:col-span-7 border border-slate-200 rounded-lg p-3 space-y-2 text-[11px] bg-white">
             <div className="text-center border-b border-slate-200 pb-1.5">
               <div className="font-black text-slate-900">
-                শিক্ষানোভা — ১ ক্লিকে প্রশ্ন তৈরী!
+                নীলফামারী ক্যাডেট একাডেমি — ১ ক্লিকে প্রশ্ন তৈরী!
               </div>
               <div className="text-[10px] text-slate-600">
                 ষষ্ঠ শ্রেণি • বাংলা ১ম পত্র • পূর্ণমান: ৭০

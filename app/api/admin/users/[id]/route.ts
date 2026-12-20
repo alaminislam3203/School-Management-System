@@ -141,7 +141,7 @@ async function updateUserHandler(
     if (body.role && nextRole !== existing.role) {
       sendBrandEmail({
         to: existing.email,
-        subject: `শিক্ষানোভা অ্যাকাউন্ট রোল আপডেট: ${nextRole}`,
+        subject: `নীলফামারী ক্যাডেট একাডেমি অ্যাকাউন্ট রোল আপডেট: ${nextRole}`,
         buildHtml: (useCid) =>
           roleUpdatedEmailTemplate({
             name: nextName,

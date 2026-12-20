@@ -91,8 +91,8 @@ export async function POST(request: Request) {
     // Send confirmation update email (non-blocking)
     sendBrandEmail({
       to: emailTrimmed,
-      subject: "আপনার শিক্ষানোভা অ্যাকাউন্টের পাসওয়ার্ড সফলভাবে রিসেট হয়েছে",
-      text: `প্রিয় ${user.name},\n\nআপনার শিক্ষানোভা অ্যাকাউন্টের পাসওয়ার্ড সফলভাবে রিসেট করা হয়েছে। এখন নতুন পাসওয়ার্ড দিয়ে লগইন করতে পারবেন।`,
+      subject: "আপনার নীলফামারী ক্যাডেট একাডেমি অ্যাকাউন্টের পাসওয়ার্ড সফলভাবে রিসেট হয়েছে",
+      text: `প্রিয় ${user.name},\n\nআপনার নীলফামারী ক্যাডেট একাডেমি অ্যাকাউন্টের পাসওয়ার্ড সফলভাবে রিসেট করা হয়েছে। এখন নতুন পাসওয়ার্ড দিয়ে লগইন করতে পারবেন।`,
       buildHtml: (useCid) =>
         passwordChangedTemplate({
           name: user.name,

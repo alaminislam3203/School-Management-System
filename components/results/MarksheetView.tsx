@@ -379,7 +379,7 @@ export default function MarksheetView({ result }: MarksheetViewProps) {
               </div>
 
               <p className="text-xs text-slate-600 font-semibold leading-tight">
-                জুম্মাপাড়া, নীলফামারী সদর, নীলফামারী
+                আনন্দবাবুর পুল, নীলফামারী সদর, নীলফামারী
               </p>
 
               <p className="text-xs text-slate-600 font-semibold leading-tight">
@@ -784,7 +784,7 @@ export default function MarksheetView({ result }: MarksheetViewProps) {
                 সেন্টার প্রধান / পরিচালক
               </p>
               <p className="text-[10px] text-slate-500 font-normal">
-                শিক্ষানোভা একাডেমি, নীলফামারী সদর
+                নীলফামারী ক্যাডেট একাডেমি, নীলফামারী সদর
               </p>
             </div>
           </div>

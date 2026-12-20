@@ -244,7 +244,7 @@ export default function TeacherRegisterPage() {
           <Logo size="md" />
         </div>
 
-        {/* Merxo-Hub style container with Shikkha Nova Theme matching /register */}
+        {/* Merxo-Hub style container with Nilphamari Cadet Academy Theme matching /register */}
         <div className="max-w-[550px] lg:max-w-4xl mx-auto overflow-hidden bg-white rounded-2xl shadow-xl border border-slate-200/90">
           {/* Card Header matching /register */}
           <div className="px-6 pt-4 text-center">

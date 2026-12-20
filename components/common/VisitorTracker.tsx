@@ -156,7 +156,7 @@ export default function VisitorTracker() {
             <span className="text-[#C8102E] font-mono font-semibold">
               {blockedInfo.ip || "Unknown"}
             </span>
-            ) শিক্ষানোভা সিকিউরিটি ফায়ারওয়াল দ্বারা ব্লক করা হয়েছে।
+            ) নীলফামারী ক্যাডেট একাডেমি সিকিউরিটি ফায়ারওয়াল দ্বারা ব্লক করা হয়েছে।
           </p>
           {blockedInfo.reason && (
             <div className="bg-red-50 border border-red-200 rounded-xl p-3 text-xs text-[#9e0b22] mb-5">

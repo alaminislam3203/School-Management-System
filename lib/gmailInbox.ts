@@ -21,8 +21,8 @@ export interface ShikkhaInboxEmail {
 const SHIKKHA_KEYWORDS = [
   "shikkha nova",
   "shikkhanova",
-  "শিক্ষানোভা",
-  "শিক্ষা নোভা",
+  "নীলফামারী ক্যাডেট একাডেমি",
+  "নীলফামারী ক্যাডেট একাডেমি",
   "ইনকোয়ারি",
   "ইনকোয়ারি",
   "নতুন ইনকোয়ারি",
@@ -85,7 +85,7 @@ async function getKnownShikkhaContext(): Promise<{
   return { knownEmails, sentSubjects };
 }
 
-function classifyShikkhaNovaEmail(
+function classifyNilphamari Cadet AcademyEmail(
   subject: string,
   textBody: string,
   fromEmail: string,
@@ -132,7 +132,7 @@ function createImapClient(user: string, pass: string) {
   });
 }
 
-export async function fetchShikkhaNovaInboxEmails(
+export async function fetchNilphamari Cadet AcademyInboxEmails(
   maxScan = 50
 ): Promise<{
   configured: boolean;
@@ -189,7 +189,7 @@ export async function fetchShikkhaNovaInboxEmails(
             .replace(/\r\n/g, "\n")
             .trim();
 
-          const matchReason = classifyShikkhaNovaEmail(
+          const matchReason = classifyNilphamari Cadet AcademyEmail(
             subject,
             textBody,
             fromEmail,
@@ -246,7 +246,7 @@ export async function fetchShikkhaNovaInboxEmails(
   }
 }
 
-export async function deleteShikkhaNovaInboxEmails(
+export async function deleteNilphamari Cadet AcademyInboxEmails(
   targetUids?: number[]
 ): Promise<{ deletedCount: number; error?: string }> {
   const creds = getGmailCredentials();
@@ -259,8 +259,8 @@ export async function deleteShikkhaNovaInboxEmails(
     : [];
 
   if (!targetUids) {
-    // Only delete emails that match Shikkha Nova filter — never touch personal emails
-    const fetched = await fetchShikkhaNovaInboxEmails(80);
+    // Only delete emails that match Nilphamari Cadet Academy filter — never touch personal emails
+    const fetched = await fetchNilphamari Cadet AcademyInboxEmails(80);
     if (fetched.error) {
       return { deletedCount: 0, error: fetched.error };
     }

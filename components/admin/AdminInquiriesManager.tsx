@@ -275,7 +275,7 @@ export default function AdminInquiriesManager({
           return;
         }
         setInboxEmails([]);
-        toast.success(data.message || "Shikkha Nova ইনবক্স ইমেইল ডিলিট হয়েছে");
+        toast.success(data.message || "Nilphamari Cadet Academy ইনবক্স ইমেইল ডিলিট হয়েছে");
       } else if (deleteAllConfirmBox === "sent") {
         const res = await fetch("/api/admin/emails?box=sent&all=true", {
           method: "DELETE",
@@ -433,7 +433,7 @@ export default function AdminInquiriesManager({
 
   return (
     <div className="space-y-5">
-      {/* Top Sub-Tabs: Website Inquiries | Shikkha Nova Inbox | Sent Emails */}
+      {/* Top Sub-Tabs: Website Inquiries | Nilphamari Cadet Academy Inbox | Sent Emails */}
       <div className="bg-white rounded-2xl border border-slate-200 p-2 flex flex-wrap items-center gap-2 shadow-2xs">
         <button
           type="button"
@@ -459,7 +459,7 @@ export default function AdminInquiriesManager({
         >
           <FaInbox className="w-3.5 h-3.5" />
           <span>
-            ইমেইল ইনবক্স (Shikkha Nova)
+            ইমেইল ইনবক্স (Nilphamari Cadet Academy)
             {inboxEmails.length > 0 ? ` (${inboxEmails.length})` : ""}
           </span>
         </button>
@@ -736,11 +736,11 @@ export default function AdminInquiriesManager({
           <div className="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <p className="text-xs font-black text-[#0A1E3C]">
-                Shikkha Nova সম্পর্কিত ইনবক্স ইমেইল{" "}
+                Nilphamari Cadet Academy সম্পর্কিত ইনবক্স ইমেইল{" "}
                 {inboxMeta.gmailUser ? `(${inboxMeta.gmailUser})` : ""}
               </p>
               <p className="text-[11px] text-slate-600 mt-0.5">
-                আপনার ব্যক্তিগত ইমেইল বাদ দিয়ে শুধুমাত্র Shikkha Nova কীওয়ার্ড, নিবন্ধিত ইউজার ও ইনকোয়ারির উত্তরগুলোই এখানে দেখানো হচ্ছে
+                আপনার ব্যক্তিগত ইমেইল বাদ দিয়ে শুধুমাত্র Nilphamari Cadet Academy কীওয়ার্ড, নিবন্ধিত ইউজার ও ইনকোয়ারির উত্তরগুলোই এখানে দেখানো হচ্ছে
                 {inboxMeta.scannedCount
                   ? ` (সর্বশেষ ${inboxMeta.scannedCount}টি ইমেইল স্ক্যান করা হয়েছে)`
                   : ""}
@@ -789,7 +789,7 @@ export default function AdminInquiriesManager({
             <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-2">
               <FaClock className="w-7 h-7 text-[#0d6efd] animate-spin mx-auto" />
               <p className="text-xs font-bold text-slate-500">
-                Gmail থেকে Shikkha Nova ইমেইল লোড হচ্ছে...
+                Gmail থেকে Nilphamari Cadet Academy ইমেইল লোড হচ্ছে...
               </p>
             </div>
           ) : inboxError ? (
@@ -803,7 +803,7 @@ export default function AdminInquiriesManager({
             <div className="bg-white rounded-3xl border border-dashed border-slate-300 p-12 text-center space-y-2">
               <FaInbox className="w-8 h-8 text-slate-300 mx-auto" />
               <p className="text-sm font-black text-slate-700">
-                Shikkha Nova সম্পর্কিত কোনো ইনবক্স ইমেইল পাওয়া যায়নি
+                Nilphamari Cadet Academy সম্পর্কিত কোনো ইনবক্স ইমেইল পাওয়া যায়নি
               </p>
             </div>
           ) : (
@@ -888,7 +888,7 @@ export default function AdminInquiriesManager({
           <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <p className="text-xs font-black text-emerald-950">
-                Shikkha Nova থেকে পাঠানো ইমেইলসমূহ (Sent Log)
+                Nilphamari Cadet Academy থেকে পাঠানো ইমেইলসমূহ (Sent Log)
               </p>
               <p className="text-[11px] text-emerald-800 mt-0.5">
                 শুধুমাত্র এই ওয়েবসাইট থেকে পাঠানো ইমেইলগুলো (ইনকোয়ারি রিপ্লাই, OTP/2FA, রসিদ, কুইজ/PDF নোটিফিকেশন) এখানে সংরক্ষিত থাকে।
@@ -1094,7 +1094,7 @@ export default function AdminInquiriesManager({
               {deleteAllConfirmBox === "inquiries"
                 ? "সব ওয়েবসাইট ইনকোয়ারি বার্তা স্থায়ীভাবে মুছে যাবে।"
                 : deleteAllConfirmBox === "inbox"
-                  ? "ইনবক্সে থাকা শুধুমাত্র Shikkha Nova সম্পর্কিত সব ইমেইল Gmail Trash-এ পাঠানো হবে। আপনার ব্যক্তিগত ইমেইল অক্ষত থাকবে।"
+                  ? "ইনবক্সে থাকা শুধুমাত্র Nilphamari Cadet Academy সম্পর্কিত সব ইমেইল Gmail Trash-এ পাঠানো হবে। আপনার ব্যক্তিগত ইমেইল অক্ষত থাকবে।"
                   : "সিস্টেমে সংরক্ষিত সব পাঠানো ইমেইল (Sent Log) স্থায়ীভাবে মুছে যাবে।"}
             </p>
             <div className="flex items-center justify-end gap-2">

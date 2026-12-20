@@ -1,9 +1,9 @@
 import RouteJsonLd from "@/components/common/RouteJsonLd";
 import { buildRouteMetadata, STUDENT_COACHING_KEYWORDS } from "@/lib/seoConfig";
 
-const TITLE = "কোর্স ও অনলাইন ব্যাচ (Shikkha Nova Courses) — SSC, HSC ও স্কিলস";
+const TITLE = "কোর্স ও অনলাইন ব্যাচ (Nilphamari Cadet Academy Courses) — SSC, HSC ও স্কিলস";
 const DESCRIPTION =
-  "শিক্ষানোভা কোর্সসমূহ — ৪র্থ থেকে দ্বাদশ শ্রেণির একাডেমিক ব্যাচ, এসএসসি ও এইচএসসি স্পেশাল কোর্স, অ্যাডমিশন প্রস্তুতি এবং স্কিলস ও আইটি প্রোগ্রামে সহজেই ভর্তি হোন।";
+  "নীলফামারী ক্যাডেট একাডেমি কোর্সসমূহ — ৪র্থ থেকে দ্বাদশ শ্রেণির একাডেমিক ব্যাচ, এসএসসি ও এইচএসসি স্পেশাল কোর্স, অ্যাডমিশন প্রস্তুতি এবং স্কিলস ও আইটি প্রোগ্রামে সহজেই ভর্তি হোন।";
 
 export const metadata = buildRouteMetadata({
   title: TITLE,
@@ -18,7 +18,7 @@ export const metadata = buildRouteMetadata({
     "online batch nilphamari",
     ...STUDENT_COACHING_KEYWORDS.slice(0, 8),
   ],
-  ogAlt: "শিক্ষানোভা কোর্স ও অনলাইন ব্যাচ",
+  ogAlt: "নীলফামারী ক্যাডেট একাডেমি কোর্স ও অনলাইন ব্যাচ",
 });
 
 export default function CoursesLayout({

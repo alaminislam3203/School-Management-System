@@ -159,19 +159,19 @@ export async function POST(req: Request) {
     for (const target of targets.slice(0, 30)) {
       const subject =
         target.kind === "TRIAL"
-          ? "শিক্ষা নোভা টিচার প্যানেল — ফ্রি ট্রায়াল মেয়াদ রিমাইন্ডার"
-          : "শিক্ষা নোভা — বকেয়া ফি / পেমেন্ট রিমাইন্ডার";
+          ? "নীলফামারী ক্যাডেট একাডেমি টিচার প্যানেল — ফ্রি ট্রায়াল মেয়াদ রিমাইন্ডার"
+          : "নীলফামারী ক্যাডেট একাডেমি — বকেয়া ফি / পেমেন্ট রিমাইন্ডার";
 
       const htmlBody =
         target.kind === "TRIAL"
           ? `
             <p style="margin:0 0 12px 0;">প্রিয় <strong>${target.name}</strong>,</p>
-            <p style="margin:0 0 12px 0;">শিক্ষা নোভা স্মার্ট টিচার প্যানেল ব্যবহার করার জন্য ধন্যবাদ। আপনার ৩ মাসের ফ্রি ট্রায়াল সম্পর্কে আপডেট: <strong>${target.detail}</strong>।</p>
+            <p style="margin:0 0 12px 0;">নীলফামারী ক্যাডেট একাডেমি স্মার্ট টিচার প্যানেল ব্যবহার করার জন্য ধন্যবাদ। আপনার ৩ মাসের ফ্রি ট্রায়াল সম্পর্কে আপডেট: <strong>${target.detail}</strong>।</p>
             <p style="margin:0 0 16px 0;">নিরবচ্ছিন্নভাবে প্রশ্ন তৈরি, OMR স্ক্যানার এবং পিডিএফ টুলস ব্যবহার চালিয়ে যেতে অনুগ্রহ করে আপনার টিচার সাবস্ক্রিপশন প্ল্যান আপগ্রেড করুন।</p>
           `
           : `
             <p style="margin:0 0 12px 0;">প্রিয় <strong>${target.name}</strong>,</p>
-            <p style="margin:0 0 12px 0;">আপনার শিক্ষা নোভা অ্যাকাউন্টে নিচের বকেয়া/পেমেন্টটি রয়েছে:</p>
+            <p style="margin:0 0 12px 0;">আপনার নীলফামারী ক্যাডেট একাডেমি অ্যাকাউন্টে নিচের বকেয়া/পেমেন্টটি রয়েছে:</p>
             <p style="margin:0 0 16px 0; padding:10px 14px; background:#fef3c7; border-radius:8px; font-weight:bold;">${target.detail}</p>
             <p style="margin:0;">অনুগ্রহ করে দ্রুত পেমেন্ট সম্পন্ন করে আপনার সেবা সচল রাখুন।</p>
           `;
@@ -186,7 +186,7 @@ export async function POST(req: Request) {
             useCid,
             badgeText: target.kind === "TRIAL" ? "SUBSCRIPTION REMINDER" : "FEE DUE ALERT",
             title: subject,
-            subtitle: "শিক্ষা নোভা অটো রিমাইন্ডার সিস্টেম",
+            subtitle: "নীলফামারী ক্যাডেট একাডেমি অটো রিমাইন্ডার সিস্টেম",
             bodyHtml: htmlBody,
             ctaPrimary: {
               label: target.kind === "TRIAL" ? "সাবস্ক্রিপশন দেখুন" : "পেমেন্ট সম্পন্ন করুন",

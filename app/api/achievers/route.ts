@@ -133,7 +133,7 @@ export async function GET(req: Request) {
           classGrade: grade,
           classLabel: r.classLabel || BENGALI_CLASS_LABELS[grade] || `${grade}ম শ্রেণি`,
           achievement: r.examTitle || r.achievement || 'গোল্ডেন A+',
-          institution: r.schoolName || r.institution || 'শিক্ষানোভা একাডেমি',
+          institution: r.schoolName || r.institution || 'নীলফামারী ক্যাডেট একাডেমি',
           photoUrl: r.photoUrl,
           badge: r.badge || r.rank || r.result || (r.isFeatured ? 'সেরা সাফল্য' : 'কৃতি শিক্ষার্থী'),
           year: r.year || '২০২৬',

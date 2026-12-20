@@ -109,8 +109,8 @@ export async function POST(req: Request) {
     // 2. Confirmation Auto-Reply to Sender (non-blocking)
     sendBrandEmail({
       to: email,
-      subject: `আপনার বার্তা পৌঁছেছে (${inquiry.id}) — শিক্ষানোভা একাডেমি`,
-      text: `প্রিয় ${name}, শিক্ষানোভা একাডেমিতে বার্তা পাঠানোর জন্য ধন্যবাদ। আপনার রেফারেন্স আইডি: ${inquiry.id}। আমাদের টিম দ্রুত উত্তর দেবে। জরুরি প্রয়োজনে: ০১৭১২৫৯২৫১৯।`,
+      subject: `আপনার বার্তা পৌঁছেছে (${inquiry.id}) — নীলফামারী ক্যাডেট একাডেমি`,
+      text: `প্রিয় ${name}, নীলফামারী ক্যাডেট একাডেমিতে বার্তা পাঠানোর জন্য ধন্যবাদ। আপনার রেফারেন্স আইডি: ${inquiry.id}। আমাদের টিম দ্রুত উত্তর দেবে। জরুরি প্রয়োজনে: ০১৭১২৫৯২৫১৯।`,
       buildHtml: (useCid) => {
         const { siteUrl } = getBrandImageUrls(useCid);
         return renderBrandCardEmail({
@@ -123,7 +123,7 @@ export async function POST(req: Request) {
               প্রিয় <strong>${escapeHtml(name)}</strong>,
             </p>
             <p style="margin:0 0 18px;font-size:14px;color:#334155;line-height:1.7;">
-              শিক্ষানোভা একাডেমিতে যোগাযোগ করার জন্য ধন্যবাদ। আপনার জিজ্ঞাসা (<strong>${escapeHtml(
+              নীলফামারী ক্যাডেট একাডেমিতে যোগাযোগ করার জন্য ধন্যবাদ। আপনার জিজ্ঞাসা (<strong>${escapeHtml(
                 inquiry.reasonLabel
               )}</strong>) আমাদের অ্যাডমিন ও শিক্ষক প্যানেলের ইনবক্সে জমা হয়েছে। খুব শীঘ্রই আমাদের টিম আপনার ইমেইল বা ফোনে উত্তর দেবে।
             </p>
@@ -136,7 +136,7 @@ export async function POST(req: Request) {
             </p>
           `,
           ctaPrimary: {
-            label: "শিক্ষানোভা হোমপেজ দেখুন",
+            label: "নীলফামারী ক্যাডেট একাডেমি হোমপেজ দেখুন",
             url: `${siteUrl}/`,
           },
         });

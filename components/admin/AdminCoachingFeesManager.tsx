@@ -423,7 +423,7 @@ export default function AdminCoachingFeesManager({
         {/* Printable Header */}
         <div className="hidden print:block p-6 border-b border-slate-200 text-center space-y-1">
           <h1 className="text-xl font-black text-slate-900">
-            শিক্ষানোভা একাডেমি
+            নীলফামারী ক্যাডেট একাডেমি
           </h1>
           <p className="text-xs text-slate-600">
             মাসিক কোচিং ফি কালেকশন রিপোর্ট
@@ -886,7 +886,7 @@ export default function AdminCoachingFeesManager({
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 text-xs">
               <div className="text-center pb-2 border-b border-slate-200 space-y-0.5">
                 <h3 className="font-black text-base text-slate-800">
-                  শিক্ষানোভা একাডেমি
+                  নীলফামারী ক্যাডেট একাডেমি
                 </h3>
                 <p className="text-[10px] text-slate-500">
                   মাসিক কোচিং ফি পরিশোধের রসিদ

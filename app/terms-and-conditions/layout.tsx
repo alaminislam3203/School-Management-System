@@ -1,9 +1,9 @@
 import RouteJsonLd from "@/components/common/RouteJsonLd";
 import { buildRouteMetadata } from "@/lib/seoConfig";
 
-const TITLE = "ব্যবহারের নিয়মাবলী ও শর্তাবলী (Terms & Conditions — Shikkha Nova)";
+const TITLE = "ব্যবহারের নিয়মাবলী ও শর্তাবলী (Terms & Conditions — Nilphamari Cadet Academy)";
 const DESCRIPTION =
-  "শিক্ষানোভা অনলাইন পোর্টাল, টিচার প্ল্যান, শিট ক্রয়, ফি পরিশোধ ও কুইজ সেবা ব্যবহারের প্রাতিষ্ঠানিক নিয়মাবলী ও নীতিমালা।";
+  "নীলফামারী ক্যাডেট একাডেমি অনলাইন পোর্টাল, টিচার প্ল্যান, শিট ক্রয়, ফি পরিশোধ ও কুইজ সেবা ব্যবহারের প্রাতিষ্ঠানিক নিয়মাবলী ও নীতিমালা।";
 
 export const metadata = buildRouteMetadata({
   title: TITLE,
@@ -15,7 +15,7 @@ export const metadata = buildRouteMetadata({
     "শর্তাবলী",
     "ব্যবহারের নিয়মাবলী",
   ],
-  ogAlt: "ব্যবহারের শর্তাবলী — শিক্ষানোভা",
+  ogAlt: "ব্যবহারের শর্তাবলী — নীলফামারী ক্যাডেট একাডেমি",
 });
 
 export default function TermsAndConditionsLayout({

@@ -82,7 +82,7 @@ export default function NoticesPage() {
               সকল নোটিশ ও একাডেমিক বিজ্ঞপ্তি
             </h1>
             <p className="text-[11px] sm:text-sm text-slate-200 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">
-              শিক্ষা নোভা একাডেমির চতুর্থ থেকে দ্বাদশ শ্রেণির ক্লাস রুটিন,
+              নীলফামারী ক্যাডেট একাডেমি একাডেমির চতুর্থ থেকে দ্বাদশ শ্রেণির ক্লাস রুটিন,
               পরীক্ষার সময়সূচি, ফলাফল ও জরুরি বিজ্ঞপ্তিসমূহ নিয়মিত এখানে আপডেট
               করা হয়।
             </p>
@@ -110,7 +110,7 @@ export default function NoticesPage() {
               </p>
             </div>
             <p className="text-[10px] sm:text-[11px] text-emerald-300 flex items-center gap-1 font-semibold">
-              <FaCircleCheck /> জুম্মাপাড়া, নীলফামারী সদর
+              <FaCircleCheck /> আনন্দবাবুর পুল, নীলফামারী সদর
             </p>
           </div>
         </div>
@@ -266,7 +266,7 @@ export default function NoticesPage() {
               <div className="text-xs text-slate-500">
                 আদেশক্রমে:{" "}
                 <strong className="text-[#0A1E3C]">
-                  পরিচালক, শিক্ষা নোভা একাডেমি
+                  পরিচালক, নীলফামারী ক্যাডেট একাডেমি একাডেমি
                 </strong>
               </div>
 

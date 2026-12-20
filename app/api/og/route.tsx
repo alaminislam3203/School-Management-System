@@ -14,14 +14,14 @@ interface FeaturePreset {
 const FEATURE_PRESETS: Record<string, FeaturePreset> = {
   "/": {
     badge: "BANGLADESH SMART EDTECH",
-    title: "শিক্ষানোভা (Shikkha Nova)",
+    title: "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)",
     subtitle: "শ্রেণি ৪–১২ অনলাইন পরীক্ষা, PDF নোট, স্মার্ট টিচার পোর্টাল ও ২২টি ফ্রি টুল",
     accent: "#C8102E",
     pills: ["অনলাইন কুইজ", "টিচার পোর্টাল", "OMR স্ক্যানার", "২২+ ফ্রি টুলস"],
   },
   "/teacher": {
     badge: "SMART TEACHER PORTAL",
-    title: "শিক্ষানোভা টিচার ড্যাশবোর্ড",
+    title: "নীলফামারী ক্যাডেট একাডেমি টিচার ড্যাশবোর্ড",
     subtitle: "১ ক্লিকে প্রশ্ন তৈরী, স্মার্টবোর্ড, প্রশ্নব্যাংক, OMR ও কোচিং ম্যানেজমেন্ট",
     accent: "#0d6efd",
     pills: ["১ ক্লিকে প্রশ্ন", "OMR মূল্যায়ন", "ব্যাচ ও বেতন", "পার্সোনাল ডেটাবেজ"],
@@ -159,12 +159,12 @@ function resolvePreset(req: NextRequest): FeaturePreset {
 
   return {
     badge: preset?.badge || (pathParam.startsWith("/teacher") ? "SHIKKHA NOVA TEACHER" : pathParam.startsWith("/tools") ? "SHIKKHA NOVA TOOLS" : "SHIKKHA NOVA ACADEMY"),
-    title: customTitle ? customTitle.slice(0, 72) : preset?.title || "শিক্ষানোভা (Shikkha Nova)",
+    title: customTitle ? customTitle.slice(0, 72) : preset?.title || "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)",
     subtitle: customSubtitle
       ? customSubtitle.slice(0, 120)
       : preset?.subtitle || "বাংলাদেশের স্মার্ট ডিজিটাল শিক্ষা ও শিক্ষক পোর্টাল",
     accent: preset?.accent || (pathParam.startsWith("/tools") ? "#0d6efd" : "#C8102E"),
-    pills: preset?.pills || ["শিক্ষানোভা", "অনলাইন পরীক্ষা", "টিচার পোর্টাল", "ফ্রি টুলস"],
+    pills: preset?.pills || ["নীলফামারী ক্যাডেট একাডেমি", "অনলাইন পরীক্ষা", "টিচার পোর্টাল", "ফ্রি টুলস"],
   };
 }
 
@@ -215,7 +215,7 @@ export async function GET(req: NextRequest) {
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
               <span style={{ fontSize: "30px", fontWeight: 900, color: "#ffffff" }}>
-                শিক্ষানোভা (Shikkha Nova)
+                নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)
               </span>
               <span style={{ fontSize: "15px", fontWeight: 700, color: "#93C5FD" }}>
                 shikkhanova.com

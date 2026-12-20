@@ -739,7 +739,7 @@ export default function StudentAccountPage() {
                       institutionName: e.target.value,
                     })
                   }
-                  placeholder="যেমন: শিক্ষানোভা কোচিং সেন্টার"
+                  placeholder="যেমন: নীলফামারী ক্যাডেট একাডেমি কোচিং সেন্টার"
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
                 />
               </div>

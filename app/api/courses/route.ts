@@ -10,7 +10,7 @@ const DATA_FILE = path.join(process.cwd(), 'data', 'courses.json');
 async function checkIsAdmin(): Promise<boolean> {
   try {
     const session = await getServerSession(authOptions);
-    const adminEmail = (process.env.ADMIN_EMAIL || 'robiulnil101@gmail.com').toLowerCase().trim();
+    const adminEmail = (process.env.ADMIN_EMAIL || 'ncasn2019@gmail.com').toLowerCase().trim();
     const userRole = String(session?.user?.role || '').toUpperCase().trim();
     const userEmail = String(session?.user?.email || '').toLowerCase().trim();
     return userRole === 'ADMIN' || userEmail === adminEmail;

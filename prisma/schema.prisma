@@ -299,6 +299,354 @@ model ChatMessage {
   @@index([sessionId, createdAt])
 }
 
+// ==========================================
+// SCHOOL MANAGEMENT SYSTEM (5 MODULES / 62 FEATURES)
+// ==========================================
+
+enum AdmissionStatus {
+  PENDING
+  WAITLIST
+  APPROVED
+  REJECTED
+}
+
+enum StudentStatus {
+  ACTIVE
+  INACTIVE
+  TC_ISSUED
+  GRADUATED
+}
+
+enum CertificateType {
+  TESTIMONIAL
+  TC
+}
+
+enum LeaveStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum FeeInvoiceStatus {
+  UNPAID
+  PARTIAL
+  PAID
+}
+
+model AdmissionApplication {
+  id              String          @id @default(cuid())
+  applicationNo   String          @unique
+  academicYear    String          @default("2026")
+  studentName     String
+  studentNameBn   String?
+  gender          String          @default("Male")
+  dateOfBirth     String?
+  bloodGroup      String?
+  religion        String?
+  applyingClass   Int
+  previousSchool  String?
+  photoUrl        String?
+  documentUrls    Json?
+  fatherName      String?
+  motherName      String?
+  guardianName    String
+  guardianPhone   String
+  guardianEmail   String?
+  guardianNid     String?
+  address         String?
+  status          AdmissionStatus @default(PENDING)
+  feeAmount       Float           @default(500)
+  feePaid         Boolean         @default(false)
+  paymentMethod   String?
+  trxId           String?
+  receiptNo       String?
+  examRoll        String?
+  examDate        String?
+  examVenue       String?
+  obtainedMarks   Float?
+  totalMarks      Float?          @default(100)
+  meritPosition   Int?
+  admissionResult String          @default("PENDING") // PENDING, PASSED, FAILED
+  remarks         String?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  @@index([applyingClass, status])
+  @@index([guardianPhone])
+}
+
+model SchoolStudent {
+  id            String               @id @default(cuid())
+  studentId     String               @unique
+  userId        String?
+  academicYear  String               @default("2026")
+  classGrade    Int
+  section       String               @default("A")
+  shift         String               @default("Morning")
+  group         String               @default("General")
+  rollNumber    Int
+  name          String
+  nameBn        String?
+  photoUrl      String?
+  gender        String               @default("Male")
+  dateOfBirth   String?
+  bloodGroup    String?
+  religion      String?
+  fatherName    String?
+  motherName    String?
+  guardianName  String?
+  guardianPhone String
+  guardianEmail String?
+  guardianNid   String?
+  address       String?
+  documents     Json?
+  status        StudentStatus        @default(ACTIVE)
+  scholarship   Float                @default(0)
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+
+  certificates  StudentCertificate[]
+  examMarks     SchoolExamMark[]
+  feeInvoices   SchoolFeeInvoice[]
+
+  @@index([academicYear, classGrade, section])
+  @@index([status])
+}
+
+model StudentCertificate {
+  id            String          @id @default(cuid())
+  certificateNo String          @unique
+  type          CertificateType
+  studentId     String
+  student       SchoolStudent   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  issueDate     String
+  academicYear  String          @default("2026")
+  leavingReason String?
+  conduct       String?         @default("Satisfactory")
+  remarks       String?
+  issuedBy      String?
+  createdAt     DateTime        @default(now())
+
+  @@index([studentId, type])
+}
+
+model SchoolTeacher {
+  id              String              @id @default(cuid())
+  teacherId       String              @unique
+  userId          String?
+  name            String
+  nameBn          String?
+  designation     String              @default("Assistant Teacher")
+  department      String?
+  qualification   String?
+  phone           String
+  email           String?
+  photoUrl        String?
+  nid             String?
+  joiningDate     String?
+  basicSalary     Float               @default(0)
+  status          String              @default("ACTIVE")
+  subjects        String[]            @default([])
+  assignedClasses String[]            @default([])
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+
+  attendances     TeacherAttendance[]
+  leaves          TeacherLeave[]
+  salaries        TeacherSalary[]
+  assignments     TeacherAssignment[]
+
+  @@index([status])
+}
+
+model TeacherAssignment {
+  id           String        @id @default(cuid())
+  teacherId    String
+  teacher      SchoolTeacher @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  academicYear String        @default("2026")
+  classGrade   Int
+  section      String        @default("A")
+  subject      String
+  dayOfWeek    String?
+  startTime    String?
+  endTime      String?
+  roomNo       String?
+  createdAt    DateTime      @default(now())
+
+  @@index([teacherId])
+  @@index([classGrade, section])
+}
+
+model TeacherAttendance {
+  id        String        @id @default(cuid())
+  teacherId String
+  teacher   SchoolTeacher @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  date      String        // YYYY-MM-DD
+  status    String        @default("PRESENT") // PRESENT, ABSENT, LATE, LEAVE
+  checkIn   String?
+  checkOut  String?
+  remarks   String?
+  createdAt DateTime      @default(now())
+
+  @@unique([teacherId, date])
+  @@index([date])
+}
+
+model TeacherLeave {
+  id         String        @id @default(cuid())
+  teacherId  String
+  teacher    SchoolTeacher @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  leaveType  String        @default("CASUAL") // CASUAL, MEDICAL, EARNED, OTHER
+  startDate  String
+  endDate    String
+  reason     String
+  status     LeaveStatus   @default(PENDING)
+  reviewedBy String?
+  reviewNote String?
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@index([teacherId, status])
+}
+
+model TeacherSalary {
+  id            String        @id @default(cuid())
+  teacherId     String
+  teacher       SchoolTeacher @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  month         String        // YYYY-MM
+  basicSalary   Float
+  allowance     Float         @default(0)
+  deduction     Float         @default(0)
+  netSalary     Float
+  status        String        @default("UNPAID") // UNPAID, PAID
+  paidDate      String?
+  paymentMethod String?       @default("BANK")
+  payslipNo     String?
+  remarks       String?
+  createdAt     DateTime      @default(now())
+
+  @@unique([teacherId, month])
+  @@index([month, status])
+}
+
+model SchoolExam {
+  id           String              @id @default(cuid())
+  title        String
+  academicYear String              @default("2026")
+  examType     String              @default("HALF_YEARLY") // HALF_YEARLY, ANNUAL, MODEL_TEST, CLASS_TEST
+  classGrade   Int
+  section      String              @default("ALL")
+  startDate    String?
+  endDate      String?
+  isPublished  Boolean             @default(false)
+  routine      Json?               // [{subject, date, startTime, endTime, room}]
+  seatPlan     Json?               // [{room, capacity, startRoll, endRoll}]
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+
+  subjects     SchoolExamSubject[]
+  marks        SchoolExamMark[]
+
+  @@index([academicYear, classGrade])
+}
+
+model SchoolExamSubject {
+  id                 String     @id @default(cuid())
+  examId             String
+  exam               SchoolExam @relation(fields: [examId], references: [id], onDelete: Cascade)
+  subjectName        String
+  fullMarks          Float      @default(100)
+  passMarks          Float      @default(33)
+  mcqFullMarks       Float      @default(30)
+  writtenFullMarks   Float      @default(70)
+  practicalFullMarks Float      @default(0)
+
+  @@unique([examId, subjectName])
+}
+
+model SchoolExamMark {
+  id                 String        @id @default(cuid())
+  examId             String
+  exam               SchoolExam    @relation(fields: [examId], references: [id], onDelete: Cascade)
+  studentId          String
+  student            SchoolStudent @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  subjectName        String
+  mcqMarks           Float         @default(0)
+  writtenMarks       Float         @default(0)
+  practicalMarks     Float         @default(0)
+  totalObtained      Float         @default(0)
+  fullMarks          Float         @default(100)
+  passMarks          Float         @default(33)
+  grade              String        @default("F")
+  gpa                Float         @default(0)
+  isAbsent           Boolean       @default(false)
+  wrongQuestionNotes Json?
+  enteredBy          String?
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  @@unique([examId, studentId, subjectName])
+  @@index([examId, studentId])
+}
+
+model SchoolFeeStructure {
+  id           String   @id @default(cuid())
+  academicYear String   @default("2026")
+  classGrade   Int
+  feeType      String   // ADMISSION, TUITION, EXAM, SESSION, OTHER
+  title        String
+  amount       Float
+  isMonthly    Boolean  @default(false)
+  dueDay       Int      @default(10)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([academicYear, classGrade])
+}
+
+model SchoolFeeInvoice {
+  id            String           @id @default(cuid())
+  receiptNo     String           @unique
+  studentId     String
+  student       SchoolStudent    @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  academicYear  String           @default("2026")
+  month         String?          // YYYY-MM
+  feeType       String
+  title         String
+  amount        Float
+  discount      Float            @default(0)
+  netAmount     Float
+  paidAmount    Float            @default(0)
+  dueAmount     Float            @default(0)
+  status        FeeInvoiceStatus @default(UNPAID)
+  paymentMethod String?
+  trxId         String?
+  paidAt        DateTime?
+  collectedBy   String?
+  smsSent       Boolean          @default(false)
+  remarks       String?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  @@index([studentId, status])
+  @@index([academicYear, month])
+}
+
+model SchoolExpense {
+  id          String   @id @default(cuid())
+  title       String
+  category    String   @default("OTHER") // SALARY, UTILITY, MAINTENANCE, EQUIPMENT, OTHER
+  amount      Float
+  date        String   // YYYY-MM-DD
+  description String?
+  recordedBy  String?
+  createdAt   DateTime @default(now())
+
+  @@index([date, category])
+}
+
+
 
 
 

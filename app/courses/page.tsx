@@ -258,7 +258,7 @@ export default function CoursesPage() {
 
         <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0">
           <a
-            href="https://wa.me/8801712592519?text=Hello%20Shikkha%20Nova,%20I%20want%20to%20know%20about%20courses"
+            href="https://wa.me/8801723464173?text=Hello%20Shikkha%20Nova,%20I%20want%20to%20know%20about%20courses"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition shadow-xs"
@@ -267,7 +267,7 @@ export default function CoursesPage() {
             <span>হোয়াটসঅ্যাপে যোগাযোগ</span>
           </a>
           <a
-            href="tel:01712592519"
+            href="tel:01723464173"
             className="inline-flex items-center justify-center gap-2 bg-white text-[#0A1E3C] hover:bg-slate-100 font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition shadow-xs"
           >
             <FaPhoneVolume className="w-4 h-4 text-[#0d6efd]" />

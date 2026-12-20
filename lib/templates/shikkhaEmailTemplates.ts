@@ -117,7 +117,9 @@ export function passwordChangedTemplate({
       <tr>
         <td style="font-size:13px;color:#475569;line-height:1.7;">
           <div><strong>কার্যক্রম:</strong> ${
-            method === "reset" ? "OTP ভেরিফিকেশনের মাধ্যমে পাসওয়ার্ড রিসেট" : "অ্যাকাউন্ট সেটিংস থেকে পাসওয়ার্ড পরিবর্তন"
+            method === "reset"
+              ? "OTP ভেরিফিকেশনের মাধ্যমে পাসওয়ার্ড রিসেট"
+              : "অ্যাকাউন্ট সেটিংস থেকে পাসওয়ার্ড পরিবর্তন"
           }</div>
           <div><strong>সময়:</strong> ${escapeHtml(nowStr)}</div>
           <div><strong>স্ট্যাটাস:</strong> <span style="color:#059669;font-weight:700;">সুরক্ষিত ও সম্পন্ন</span></div>
@@ -247,7 +249,8 @@ export function paymentStatusUpdateTemplate({
   const safeCategory = escapeHtml(category);
   const safeTrx = escapeHtml(trxId || "N/A");
   const safeReceipt = escapeHtml(
-    receiptNo || (trxId ? `SN-${trxId}` : `SN-${Date.now().toString().slice(-6)}`)
+    receiptNo ||
+      (trxId ? `SN-${trxId}` : `SN-${Date.now().toString().slice(-6)}`),
   );
   const safeMethod = escapeHtml(paymentMethod);
   const safePhone = escapeHtml(senderPhone);
@@ -257,38 +260,46 @@ export function paymentStatusUpdateTemplate({
       timeZone: "Asia/Dhaka",
       dateStyle: "medium",
       timeStyle: "short",
-    }
+    },
   );
 
   const isApproved = status === "APPROVED";
   const isRejected = status === "REJECTED";
 
   const badgeBg = isApproved ? "#ecfdf5" : isRejected ? "#fef2f2" : "#fffbeb";
-  const badgeBorder = isApproved ? "#a7f3d0" : isRejected ? "#fecaca" : "#fde68a";
-  const badgeColor = isApproved ? "#059669" : isRejected ? "#C8102E" : "#b45309";
+  const badgeBorder = isApproved
+    ? "#a7f3d0"
+    : isRejected
+      ? "#fecaca"
+      : "#fde68a";
+  const badgeColor = isApproved
+    ? "#059669"
+    : isRejected
+      ? "#C8102E"
+      : "#b45309";
   const badgeText = isApproved
     ? "PAID • VERIFIED RECEIPT"
     : isRejected
-    ? "PAYMENT REJECTED"
-    : "PAYMENT PENDING";
+      ? "PAYMENT REJECTED"
+      : "PAYMENT PENDING";
 
   const title = isApproved
     ? "পেমেন্ট রসিদ (অনুমোদিত)"
     : isRejected
-    ? "পেমেন্ট রিকোয়েস্ট বাতিল হয়েছে"
-    : "পেমেন্ট রিসিভড রসিদ (যাচাই চলছে)";
+      ? "পেমেন্ট রিকোয়েস্ট বাতিল হয়েছে"
+      : "পেমেন্ট রিসিভড রসিদ (যাচাই চলছে)";
 
   const statusTextBn = isApproved
     ? "পরিশোধিত ও অনুমোদিত ✅"
     : isRejected
-    ? "বাতিলকৃত ❌"
-    : "অপেক্ষমাণ (যাচাই চলছে) ⏳";
+      ? "বাতিলকৃত ❌"
+      : "অপেক্ষমাণ (যাচাই চলছে) ⏳";
 
   const statusLine = isApproved
     ? "আপনার পেমেন্টটি যাচাই করে সফলভাবে অনুমোদন দেওয়া হয়েছে। নিচে আপনার ডিজিটাল পেমেন্ট রসিদ সংযুক্ত করা হলো:"
     : isRejected
-    ? "দুঃখিত, আপনার প্রদত্ত ট্রানজ্যাকশন তথ্য যাচাইয়ে অমিল পাওয়া গেছে। সঠিক TrxID দিয়ে পুনরায় চেষ্টা করুন অথবা হেল্পলাইনে যোগাযোগ করুন।"
-    : "আপনার পেমেন্ট রিকোয়েস্টটি সফলভাবে গ্রহণ করা হয়েছে। অ্যাডমিন TrxID যাচাই করে দ্রুত অনুমোদন দেবেন।";
+      ? "দুঃখিত, আপনার প্রদত্ত ট্রানজ্যাকশন তথ্য যাচাইয়ে অমিল পাওয়া গেছে। সঠিক TrxID দিয়ে পুনরায় চেষ্টা করুন অথবা হেল্পলাইনে যোগাযোগ করুন।"
+      : "আপনার পেমেন্ট রিকোয়েস্টটি সফলভাবে গ্রহণ করা হয়েছে। অ্যাডমিন TrxID যাচাই করে দ্রুত অনুমোদন দেবেন।";
 
   const bodyHtml = `
     <p style="margin:0 0 10px;font-size:15.5px;color:#0f172a;">
@@ -396,8 +407,8 @@ export function paymentStatusUpdateTemplate({
       bg: isApproved
         ? "linear-gradient(135deg,#059669 0%,#0d9488 100%)"
         : isRejected
-        ? "linear-gradient(135deg,#C8102E 0%,#9e0b22 100%)"
-        : undefined,
+          ? "linear-gradient(135deg,#C8102E 0%,#9e0b22 100%)"
+          : undefined,
     },
     useCid,
   });
@@ -482,7 +493,7 @@ export function adminActivityAlertTemplate({
   const rowsHtml = summaryLines
     .map(
       (line) =>
-        `<div style="padding:4px 0;font-size:13.5px;color:#1e293b;"><strong>${escapeHtml(line.label)}:</strong> ${escapeHtml(line.value)}</div>`
+        `<div style="padding:4px 0;font-size:13.5px;color:#1e293b;"><strong>${escapeHtml(line.label)}:</strong> ${escapeHtml(line.value)}</div>`,
     )
     .join("");
 
@@ -548,7 +559,7 @@ export function liveChatReplyTemplate({
     </table>
 
     <p style="margin:0;font-size:13px;color:#64748b;line-height:1.6;">
-      সরাসরি ওয়েবসাইটে ফিরে গিয়ে লাইভ চ্যাট চালিয়ে যেতে নিচের বাটনে ক্লিক করুন অথবা জরুরি প্রয়োজনে কল করুন: <strong>01712592519</strong>।
+      সরাসরি ওয়েবসাইটে ফিরে গিয়ে লাইভ চ্যাট চালিয়ে যেতে নিচের বাটনে ক্লিক করুন অথবা জরুরি প্রয়োজনে কল করুন: <strong>01723464173</strong>।
     </p>
   `;
 
@@ -586,14 +597,14 @@ export function roleUpdatedEmailTemplate({
     cleanRole === "ADMIN"
       ? "অ্যাডমিন (Admin)"
       : cleanRole === "TEACHER"
-      ? "শিক্ষক (Teacher)"
-      : "শিক্ষার্থী (Student)";
+        ? "শিক্ষক (Teacher)"
+        : "শিক্ষার্থী (Student)";
   const actionUrl =
     cleanRole === "ADMIN"
       ? "/admin"
       : cleanRole === "TEACHER"
-      ? "/teacher"
-      : "/account";
+        ? "/teacher"
+        : "/account";
 
   const bodyHtml = `
     <p style="margin:0 0 12px;font-size:15.5px;color:#0f172a;">

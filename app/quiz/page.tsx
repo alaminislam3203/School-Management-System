@@ -97,7 +97,7 @@ const QUIZ_PAYMENT_GATEWAYS: QuizPaymentGatewayOption[] = [
     name: "বিকাশ",
     englishName: "bKash",
     badge: "বিকাশ পার্সোনাল",
-    number: "01712592519",
+    number: "01723464173",
     logo: "/assets/images/bkash.png",
     borderColor: "border-[#E2136E]",
     activeBg: "bg-pink-50/90",
@@ -109,7 +109,7 @@ const QUIZ_PAYMENT_GATEWAYS: QuizPaymentGatewayOption[] = [
     name: "নগদ",
     englishName: "Nagad",
     badge: "নগদ পার্সোনাল",
-    number: "01712592519",
+    number: "01723464173",
     logo: "/assets/images/nagad.png",
     borderColor: "border-[#F7941D]",
     activeBg: "bg-orange-50/90",
@@ -121,7 +121,7 @@ const QUIZ_PAYMENT_GATEWAYS: QuizPaymentGatewayOption[] = [
     name: "রকেট",
     englishName: "Rocket",
     badge: "রকেট পার্সোনাল",
-    number: "01712592519",
+    number: "01723464173",
     logo: "/assets/images/rocket.png",
     borderColor: "border-[#8C3494]",
     activeBg: "bg-purple-50/90",
@@ -133,7 +133,7 @@ const QUIZ_PAYMENT_GATEWAYS: QuizPaymentGatewayOption[] = [
     name: "উপায়",
     englishName: "Upay",
     badge: "উপায় পার্সোনাল",
-    number: "01712592519",
+    number: "01723464173",
     logo: "/assets/images/upay.png",
     borderColor: "border-[#005696]",
     activeBg: "bg-blue-50/90",
@@ -2986,7 +2986,7 @@ export default function QuizPage() {
               <div className="pt-2 text-center text-xs text-slate-500 border-t border-slate-100 flex items-center justify-center gap-1.5">
                 <span>যেকোনো প্রয়োজনে কল করুন:</span>
                 <a
-                  href="tel:01712592519"
+                  href="tel:01723464173"
                   className="font-bold text-[#C8102E] hover:underline flex items-center gap-1"
                 >
                   <FaPhone className="w-2.5 h-2.5" />

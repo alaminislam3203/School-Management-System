@@ -114,7 +114,7 @@ export default function AdminPage() {
   // Client-side Admin Security Guard
   useEffect(() => {
     if (status === "loading") return;
-    const adminEmail = "robiulnil101@gmail.com";
+    const adminEmail = "ncasn2019@gmail.com";
     const userRole = String(session?.user?.role || "")
       .toUpperCase()
       .trim();
@@ -423,9 +423,9 @@ export default function AdminPage() {
   // Admin Profile State (Synced with DB & Cloudinary)
   const [adminProfile, setAdminProfile] = useState<AdminProfileInfo>({
     name: "রবিউল ইসলাম (পরিচালক)",
-    email: "robiulnil101@gmail.com",
+    email: "ncasn2019@gmail.com",
     image: "",
-    phone: "01712592519",
+    phone: "01723464173",
   });
   const [academyLanding, setAcademyLanding] = useState<LandingContent>(
     DEFAULT_LANDING_CONTENT,
@@ -533,9 +533,9 @@ export default function AdminPage() {
       if (data.user) {
         setAdminProfile({
           name: data.user.name || "রবিউল ইসলাম (পরিচালক)",
-          email: data.user.email || "robiulnil101@gmail.com",
+          email: data.user.email || "ncasn2019@gmail.com",
           image: data.user.image || session?.user?.image || "",
-          phone: data.user.phone || "01712592519",
+          phone: data.user.phone || "01723464173",
         });
       }
     } catch {}
@@ -756,7 +756,7 @@ export default function AdminPage() {
     0,
   );
 
-  const adminEmail = "robiulnil101@gmail.com";
+  const adminEmail = "ncasn2019@gmail.com";
   const userRole = String(session?.user?.role || "")
     .toUpperCase()
     .trim();
@@ -1037,7 +1037,8 @@ export default function AdminPage() {
                 </div>
                 <div className="space-y-0.5">
                   <div className="text-xs sm:text-sm font-black text-rose-900">
-                    AI চ্যাট API Key লিমিট / এরর অ্যালার্ট ({aiApiAlerts.length}টি)
+                    AI চ্যাট API Key লিমিট / এরর অ্যালার্ট ({aiApiAlerts.length}
+                    টি)
                   </div>
                   <p className="text-xs font-semibold text-rose-800">
                     {aiApiAlerts[0]?.message}
@@ -1052,7 +1053,10 @@ export default function AdminPage() {
                     setTimeout(() => {
                       document
                         .getElementById("admin-env-settings-card")
-                        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                        ?.scrollIntoView({
+                          behavior: "smooth",
+                          block: "start",
+                        });
                     }, 120);
                   }}
                   className="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-black transition cursor-pointer shadow-xs"
@@ -1394,7 +1398,8 @@ export default function AdminPage() {
                         {academyLanding.contact.address}
                       </p>
                       <p className="text-[11px] font-bold text-slate-500">
-                        {academyLanding.contact.tradeLicense || "Trade License : 06891"}
+                        {academyLanding.contact.tradeLicense ||
+                          "Trade License : 06891"}
                       </p>
                     </div>
 

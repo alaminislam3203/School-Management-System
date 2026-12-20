@@ -139,12 +139,12 @@ export default function DynamicContactView({
   ];
 
   const cleanPhone =
-    (contact.helpline || "01712592519").replace(/\D/g, "") || "01712592519";
+    (contact.helpline || "01723464173").replace(/\D/g, "") || "01723464173";
   const cleanWhatsapp =
-    (contact.whatsapp || contact.helpline || "01712592519").replace(
+    (contact.whatsapp || contact.helpline || "01723464173").replace(
       /\D/g,
       "",
-    ) || "01712592519";
+    ) || "01723464173";
   const displayEmail = contact.email || "shikkhanova@gmail.com";
   const displayAddress =
     contact.address ||

@@ -1,19 +1,19 @@
-import { NextAuthOptions } from 'next-auth';
-import CredentialsProvider from 'next-auth/providers/credentials';
-import GoogleProvider from 'next-auth/providers/google';
-import bcrypt from 'bcryptjs';
-import crypto from 'crypto';
-import { cookies } from 'next/headers';
-import prisma from './prisma';
-import { Role } from '@prisma/client';
+import { NextAuthOptions } from "next-auth";
+import CredentialsProvider from "next-auth/providers/credentials";
+import GoogleProvider from "next-auth/providers/google";
+import bcrypt from "bcryptjs";
+import crypto from "crypto";
+import { cookies } from "next/headers";
+import prisma from "./prisma";
+import { Role } from "@prisma/client";
 import {
   getUserSecurityState,
   verifyAndConsumeTwoFactorToken,
-} from './twoFactorStore';
+} from "./twoFactorStore";
 
 export const authOptions: NextAuthOptions = {
   session: {
-    strategy: 'jwt',
+    strategy: "jwt",
     maxAge: 7 * 24 * 60 * 60, // 7 days session lifetime
     updateAge: 24 * 60 * 60, // automatically refresh session token every 24 hours
   },
@@ -23,19 +23,19 @@ export const authOptions: NextAuthOptions = {
   cookies: {
     sessionToken: {
       name:
-        process.env.NODE_ENV === 'production'
-          ? '__Secure-next-auth.session-token'
-          : 'next-auth.session-token',
+        process.env.NODE_ENV === "production"
+          ? "__Secure-next-auth.session-token"
+          : "next-auth.session-token",
       options: {
         httpOnly: true,
-        sameSite: 'lax',
-        path: '/',
-        secure: process.env.NODE_ENV === 'production',
+        sameSite: "lax",
+        path: "/",
+        secure: process.env.NODE_ENV === "production",
       },
     },
   },
   pages: {
-    signIn: '/login',
+    signIn: "/login",
   },
   providers: [
     ...(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
@@ -47,48 +47,65 @@ export const authOptions: NextAuthOptions = {
         ]
       : []),
     CredentialsProvider({
-      name: 'Credentials',
+      name: "Credentials",
       credentials: {
-        email: { label: 'Email', type: 'email', placeholder: 'robiulnil101@gmail.com' },
-        password: { label: 'Password', type: 'password' },
-        twoFactorCode: { label: '2FA Code', type: 'text' },
+        email: {
+          label: "Email",
+          type: "email",
+          placeholder: "ncasn2019@gmail.com",
+        },
+        password: { label: "Password", type: "password" },
+        twoFactorCode: { label: "2FA Code", type: "text" },
       },
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) {
-          throw new Error('দয়া করে ইমেইল এবং পাসওয়ার্ড প্রদান করুন');
+          throw new Error("দয়া করে ইমেইল এবং পাসওয়ার্ড প্রদান করুন");
         }
 
         const email = credentials.email.trim().toLowerCase();
         const password = credentials.password;
-        const twoFactorCode = String((credentials as Record<string, unknown>).twoFactorCode || '').trim();
+        const twoFactorCode = String(
+          (credentials as Record<string, unknown>).twoFactorCode || "",
+        ).trim();
 
         // 1. Check Master Admin Credentials strictly from Environment Variables
-        const adminEmail = (process.env.ADMIN_EMAIL || 'robiulnil101@gmail.com').toLowerCase().trim();
+        const adminEmail = (process.env.ADMIN_EMAIL || "ncasn2019@gmail.com")
+          .toLowerCase()
+          .trim();
         const adminPassword = process.env.ADMIN_PASSWORD;
 
-        if (adminPassword && email === adminEmail && password === adminPassword) {
+        if (
+          adminPassword &&
+          email === adminEmail &&
+          password === adminPassword
+        ) {
           const adminSec = await getUserSecurityState(adminEmail);
           if (adminSec.twoFactorEnabled) {
-            const otpValid = await verifyAndConsumeTwoFactorToken(adminEmail, twoFactorCode);
+            const otpValid = await verifyAndConsumeTwoFactorToken(
+              adminEmail,
+              twoFactorCode,
+            );
             if (!otpValid) {
-              throw new Error('২FA ভেরিফিকেশন কোড ভুল অথবা মেয়াদ শেষ হয়েছে');
+              throw new Error("২FA ভেরিফিকেশন কোড ভুল অথবা মেয়াদ শেষ হয়েছে");
             }
           }
 
           let adminImage: string | null = null;
           try {
-            const dbAdmin = await prisma.user.findUnique({ where: { email: adminEmail } });
+            const dbAdmin = await prisma.user.findUnique({
+              where: { email: adminEmail },
+            });
             if (dbAdmin?.image) adminImage = dbAdmin.image;
           } catch {}
 
           return {
-            id: 'admin-master-id',
-            name: 'শিক্ষানোভা অ্যাডমিন (shikkhanova Admin)',
+            id: "admin-master-id",
+            name: "শিক্ষানোভা অ্যাডমিন (shikkhanova Admin)",
             email: adminEmail,
-            role: 'ADMIN' as Role,
+            role: "ADMIN" as Role,
             classGrade: null,
             rollNumber: null,
-            phone: '01712592519',
+            phone: "01723464173",
             image: adminImage,
           };
         }
@@ -100,23 +117,28 @@ export const authOptions: NextAuthOptions = {
           });
 
           if (!user) {
-            throw new Error('এই ইমেইলে কোনো অ্যাকাউন্ট পাওয়া যায়নি');
+            throw new Error("এই ইমেইলে কোনো অ্যাকাউন্ট পাওয়া যায়নি");
           }
 
           const userSec = await getUserSecurityState(email);
           if (!userSec.isActive) {
-            throw new Error('আপনার অ্যাকাউন্টটি সাময়িকভাবে স্থগিত করা হয়েছে। অ্যাডমিনের সাথে যোগাযোগ করুন');
+            throw new Error(
+              "আপনার অ্যাকাউন্টটি সাময়িকভাবে স্থগিত করা হয়েছে। অ্যাডমিনের সাথে যোগাযোগ করুন",
+            );
           }
 
           const isValid = await bcrypt.compare(password, user.password);
           if (!isValid) {
-            throw new Error('ভুল পাসওয়ার্ড! আবার চেষ্টা করুন');
+            throw new Error("ভুল পাসওয়ার্ড! আবার চেষ্টা করুন");
           }
 
           if (userSec.twoFactorEnabled) {
-            const otpValid = await verifyAndConsumeTwoFactorToken(email, twoFactorCode);
+            const otpValid = await verifyAndConsumeTwoFactorToken(
+              email,
+              twoFactorCode,
+            );
             if (!otpValid) {
-              throw new Error('২FA ভেরিফিকেশন কোড ভুল অথবা মেয়াদ শেষ হয়েছে');
+              throw new Error("২FA ভেরিফিকেশন কোড ভুল অথবা মেয়াদ শেষ হয়েছে");
             }
           }
 
@@ -131,19 +153,19 @@ export const authOptions: NextAuthOptions = {
             image: user.image,
           };
         } catch (error: any) {
-          console.error('Auth error:', error);
-          throw new Error(error.message || 'অথেনটিকেশন সমস্যা হয়েছে');
+          console.error("Auth error:", error);
+          throw new Error(error.message || "অথেনটিকেশন সমস্যা হয়েছে");
         }
       },
     }),
   ],
   callbacks: {
     async signIn({ user, account }) {
-      if (account?.provider !== 'google') return true;
+      if (account?.provider !== "google") return true;
       const email = user?.email?.trim().toLowerCase();
       if (!email) return false;
 
-      const adminEmail = (process.env.ADMIN_EMAIL || 'robiulnil101@gmail.com')
+      const adminEmail = (process.env.ADMIN_EMAIL || "ncasn2019@gmail.com")
         .toLowerCase()
         .trim();
       if (email === adminEmail) return true;
@@ -151,7 +173,7 @@ export const authOptions: NextAuthOptions = {
       try {
         const userSec = await getUserSecurityState(email);
         if (!userSec.isActive) {
-          return '/login?error=AccountSuspended';
+          return "/login?error=AccountSuspended";
         }
 
         const existing = await prisma.user.findUnique({ where: { email } });
@@ -159,18 +181,15 @@ export const authOptions: NextAuthOptions = {
           let intendedRole: Role = Role.STUDENT;
           try {
             const cookieStore = await cookies();
-            if (cookieStore.get('sn_oauth_role')?.value === 'TEACHER') {
+            if (cookieStore.get("sn_oauth_role")?.value === "TEACHER") {
               intendedRole = Role.TEACHER;
             }
           } catch {}
 
-          const randomPasswordHash = await bcrypt.hash(
-            crypto.randomUUID(),
-            10
-          );
+          const randomPasswordHash = await bcrypt.hash(crypto.randomUUID(), 10);
           await prisma.user.create({
             data: {
-              name: user.name?.trim() || email.split('@')[0],
+              name: user.name?.trim() || email.split("@")[0],
               email,
               password: randomPasswordHash,
               image: user.image || null,
@@ -187,23 +206,23 @@ export const authOptions: NextAuthOptions = {
         }
         return true;
       } catch (err) {
-        console.error('Google signIn error:', err);
+        console.error("Google signIn error:", err);
         return false;
       }
     },
     async jwt({ token, user, account, trigger, session }) {
-      if (account?.provider === 'google' && user?.email) {
+      if (account?.provider === "google" && user?.email) {
         const email = user.email.trim().toLowerCase();
-        const adminEmail = (process.env.ADMIN_EMAIL || 'robiulnil101@gmail.com')
+        const adminEmail = (process.env.ADMIN_EMAIL || "ncasn2019@gmail.com")
           .toLowerCase()
           .trim();
         if (email === adminEmail) {
-          token.id = 'admin-master-id';
-          token.name = 'শিক্ষানোভা অ্যাডমিন (shikkhanova Admin)';
-          token.role = 'ADMIN' as Role;
+          token.id = "admin-master-id";
+          token.name = "শিক্ষানোভা অ্যাডমিন (shikkhanova Admin)";
+          token.role = "ADMIN" as Role;
           token.classGrade = null;
           token.rollNumber = null;
-          token.phone = '01712592519';
+          token.phone = "01723464173";
           if (user.image) token.picture = user.image;
           return token;
         }
@@ -229,14 +248,16 @@ export const authOptions: NextAuthOptions = {
         token.phone = (user as any).phone;
         token.picture = (user as any).image;
       }
-      if (trigger === 'update' && session?.user) {
+      if (trigger === "update" && session?.user) {
         if (session.user.image) token.picture = session.user.image;
         if (session.user.name) token.name = session.user.name;
         if (session.user.phone !== undefined) token.phone = session.user.phone;
-        if (session.user.classGrade !== undefined) token.classGrade = session.user.classGrade;
-        if (session.user.rollNumber !== undefined) token.rollNumber = session.user.rollNumber;
+        if (session.user.classGrade !== undefined)
+          token.classGrade = session.user.classGrade;
+        if (session.user.rollNumber !== undefined)
+          token.rollNumber = session.user.rollNumber;
       }
-      if (!user && token.id && token.id !== 'admin-master-id') {
+      if (!user && token.id && token.id !== "admin-master-id") {
         try {
           const fresh = await prisma.user.findUnique({
             where: { id: token.id as string },
@@ -263,6 +284,7 @@ export const authOptions: NextAuthOptions = {
       return session;
     },
   },
-  secret: process.env.NEXTAUTH_SECRET || 'shikkhanova-super-secret-jwt-key-2026-rabiul20',
+  secret:
+    process.env.NEXTAUTH_SECRET ||
+    "shikkhanova-super-secret-jwt-key-2026-rabiul20",
 };
-

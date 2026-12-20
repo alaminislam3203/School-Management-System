@@ -7,7 +7,11 @@ import { getEffectiveEnvBatch } from "@/lib/envConfig";
 
 export const getSiteUrl = (): string => {
   const envUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXTAUTH_URL;
-  if (envUrl && !envUrl.includes("localhost") && !envUrl.includes("127.0.0.1")) {
+  if (
+    envUrl &&
+    !envUrl.includes("localhost") &&
+    !envUrl.includes("127.0.0.1")
+  ) {
     return envUrl.replace(/\/$/, "");
   }
   return "https://shikkhanova.com";
@@ -19,8 +23,8 @@ const BRAND_NAME_BN = "শিক্ষানোভা একাডেমি (Shi
 const SUPPORT_EMAIL =
   process.env.NEXT_PUBLIC_EMAIL ||
   process.env.ADMIN_EMAIL ||
-  "robiulnil101@gmail.com";
-const SUPPORT_PHONE = process.env.NEXT_PUBLIC_PHONE || "01712592519";
+  "ncasn2019@gmail.com";
+const SUPPORT_PHONE = process.env.NEXT_PUBLIC_PHONE || "01723464173";
 
 export interface EmailAttachment {
   filename: string;
@@ -69,7 +73,7 @@ export function getBrandImageUrls(useCid = true) {
 export function isMailConfigured(): boolean {
   return Boolean(
     (process.env.GMAIL_USER && process.env.GMAIL_PASS) ||
-      process.env.RESEND_API_KEY
+    process.env.RESEND_API_KEY,
   );
 }
 
@@ -381,7 +385,11 @@ export async function sendBrandEmail({
   buildHtml: (useCid: boolean) => string;
   text?: string;
   replyTo?: string | null;
-}): Promise<{ sent: boolean; provider?: "nodemailer" | "resend"; error?: string }> {
+}): Promise<{
+  sent: boolean;
+  provider?: "nodemailer" | "resend";
+  error?: string;
+}> {
   if (!to || typeof buildHtml !== "function") {
     return { sent: false, error: "Invalid recipient or template" };
   }
@@ -443,8 +451,7 @@ export async function sendBrandEmail({
     try {
       const resend = new Resend(resendApiKey);
       const fromSender =
-        resendFromEmail ||
-        `${BRAND_NAME} <onboarding@resend.dev>`;
+        resendFromEmail || `${BRAND_NAME} <onboarding@resend.dev>`;
       const res = await resend.emails.send({
         from: fromSender,
         to,
@@ -457,7 +464,8 @@ export async function sendBrandEmail({
         addSentEmailLog({
           to: toStr,
           subject,
-          textPreview: (text || "").replace(/\s+/g, " ").slice(0, 240) || subject,
+          textPreview:
+            (text || "").replace(/\s+/g, " ").slice(0, 240) || subject,
           replyTo: replyTo || null,
           provider: "resend",
           status: "sent",
@@ -466,7 +474,8 @@ export async function sendBrandEmail({
       }
       lastError = res.error.message || "Resend delivery failed";
     } catch (resendErr: unknown) {
-      const msg = resendErr instanceof Error ? resendErr.message : String(resendErr);
+      const msg =
+        resendErr instanceof Error ? resendErr.message : String(resendErr);
       lastError = msg;
       console.warn("sendBrandEmail Resend warning:", msg);
     }

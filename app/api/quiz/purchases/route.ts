@@ -209,7 +209,7 @@ export async function POST(req: Request) {
 
     // Handle master admin or unsynced session id
     if (studentId === 'admin-master-id' || !studentId) {
-      const adminEmail = (session.user.email || 'robiulnil101@gmail.com').toLowerCase();
+      const adminEmail = (session.user.email || 'ncasn2019@gmail.com').toLowerCase();
       const userRecord = await prisma.user.upsert({
         where: { email: adminEmail },
         update: {},

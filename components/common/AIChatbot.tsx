@@ -181,14 +181,17 @@ function splitSpeechChunks(text: string, maxLen = 140): string[] {
 
 function pcm16Base64ToArrayBuffer(
   base64Data: string,
-  mimeType = "audio/L16;rate=24000"
+  mimeType = "audio/L16;rate=24000",
 ): { buffer: ArrayBuffer; isWav: boolean } {
   const binary = atob(base64Data);
   const bytes = new Uint8Array(binary.length);
   for (let i = 0; i < binary.length; i++) {
     bytes[i] = binary.charCodeAt(i);
   }
-  if (/mp3|mpeg|wav|ogg|webm|aac|mp4/i.test(mimeType) && !/L16|pcm/i.test(mimeType)) {
+  if (
+    /mp3|mpeg|wav|ogg|webm|aac|mp4/i.test(mimeType) &&
+    !/L16|pcm/i.test(mimeType)
+  ) {
     return { buffer: bytes.buffer, isWav: false };
   }
   const rateMatch = mimeType.match(/rate=(\d+)/i);
@@ -220,7 +223,7 @@ function pcm16Base64ToArrayBuffer(
 
 function pcm16Base64ToPlayableUrl(
   base64Data: string,
-  mimeType = "audio/L16;rate=24000"
+  mimeType = "audio/L16;rate=24000",
 ): { url: string; revoke: boolean } {
   const { buffer, isWav } = pcm16Base64ToArrayBuffer(base64Data, mimeType);
   const cleanMime = isWav
@@ -251,7 +254,7 @@ function stripMarkdownForSpeech(text = ""): string {
 function downsampleFloat32ToInt16Base64(
   input: Float32Array,
   fromRate: number,
-  toRate = 16000
+  toRate = 16000,
 ): string {
   let samples = input;
   if (fromRate > toRate) {
@@ -340,7 +343,7 @@ export default function AIChatbot() {
   // Real-time AI Voice Call States
   const [inCall, setInCall] = useState(false);
   const [callEngine, setCallEngine] = useState<"gemini-live" | "voice-loop">(
-    "voice-loop"
+    "voice-loop",
   );
   const [callStage, setCallStage] = useState<
     "connecting" | "listening" | "thinking" | "speaking" | "muted"
@@ -348,7 +351,7 @@ export default function AIChatbot() {
   const [callMuted, setCallMuted] = useState(false);
   const [callLang, setCallLang] = useState<"bn" | "en">("bn");
   const [callVoiceGender, setCallVoiceGender] = useState<"female" | "male">(
-    "female"
+    "female",
   );
   const [callDurationSec, setCallDurationSec] = useState(0);
   const [callUserCaption, setCallUserCaption] = useState("");
@@ -403,7 +406,7 @@ export default function AIChatbot() {
         | { type: "send"; customText?: string }
         | { type: "attach" }
         | { type: "voice_call" }
-        | { type: "dictation" }
+        | { type: "dictation" },
     ): boolean => {
       if (isChatAuthenticated) return true;
       setPendingGateAction(action);
@@ -411,7 +414,7 @@ export default function AIChatbot() {
       setShowAuthGate(true);
       return false;
     },
-    [isChatAuthenticated]
+    [isChatAuthenticated],
   );
 
   // Voice Call Lifecycle Refs
@@ -427,7 +430,7 @@ export default function AIChatbot() {
     callStageRef.current = callStage;
   }, [callStage]);
   const recognitionRef = useRef<{ stop: () => void; abort: () => void } | null>(
-    null
+    null,
   );
   const mediaStreamRef = useRef<MediaStream | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
@@ -442,7 +445,9 @@ export default function AIChatbot() {
   const voicePlaybackCtxRef = useRef<AudioContext | null>(null);
   const speechTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const silenceDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const speechKeepAliveRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const speechKeepAliveRef = useRef<ReturnType<typeof setInterval> | null>(
+    null,
+  );
   const thinkingTurnIdRef = useRef(0);
   const thinkingDelayTimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
   const thinkingActivePlayRef = useRef<{
@@ -456,15 +461,18 @@ export default function AIChatbot() {
     Map<string, Promise<{ audioBase64: string; mimeType?: string } | null>>
   >(new Map());
   const dictationActiveRef = useRef(false);
-  const dictationRecRef = useRef<{ stop: () => void; abort: () => void } | null>(
-    null
-  );
+  const dictationRecRef = useRef<{
+    stop: () => void;
+    abort: () => void;
+  } | null>(null);
   const dictationRecorderRef = useRef<MediaRecorder | null>(null);
   const dictationStreamRef = useRef<MediaStream | null>(null);
   const dictationChunksRef = useRef<Blob[]>([]);
-  const dictationSilenceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const dictationSilenceRef = useRef<ReturnType<typeof setTimeout> | null>(
+    null,
+  );
   const handleSendRef = useRef<(customText?: string) => Promise<void>>(
-    async () => {}
+    async () => {},
   );
   const attachMenuRef = useRef<HTMLDivElement | null>(null);
   const cameraInputRef = useRef<HTMLInputElement | null>(null);
@@ -929,7 +937,7 @@ export default function AIChatbot() {
     async (
       text: string,
       lang: "bn" | "en",
-      gender: "female" | "male"
+      gender: "female" | "male",
     ): Promise<{ audioBase64: string; mimeType?: string } | null> => {
       const key = `${lang}:${gender}:${text}`;
       const hit = thinkingClipCacheRef.current.get(key);
@@ -974,7 +982,7 @@ export default function AIChatbot() {
       thinkingClipPendingRef.current.set(key, reqPromise);
       return reqPromise;
     },
-    []
+    [],
   );
 
   const prefetchThinkingClips = useCallback(
@@ -982,11 +990,11 @@ export default function AIChatbot() {
       const phrases = THINKING_PHRASES[lang];
       void Promise.allSettled(
         [phrases.immediate, ...phrases.delays].map((txt) =>
-          fetchCachedThinkingClip(txt, lang, gender)
-        )
+          fetchCachedThinkingClip(txt, lang, gender),
+        ),
       );
     },
-    [fetchCachedThinkingClip]
+    [fetchCachedThinkingClip],
   );
 
   const playThinkingClipForTurn = useCallback(
@@ -994,7 +1002,7 @@ export default function AIChatbot() {
       text: string,
       lang: "bn" | "en",
       gender: "female" | "male",
-      turnId: number
+      turnId: number,
     ) => {
       const clip = await fetchCachedThinkingClip(text, lang, gender);
       if (
@@ -1037,7 +1045,7 @@ export default function AIChatbot() {
           if ((ctx.state as string) === "running") {
             const { buffer } = pcm16Base64ToArrayBuffer(
               clip.audioBase64,
-              clip.mimeType
+              clip.mimeType,
             );
             const decoded = await ctx.decodeAudioData(buffer.slice(0));
             if (
@@ -1080,7 +1088,7 @@ export default function AIChatbot() {
             src.onended = cleanup;
             fallbackTimer = setTimeout(
               cleanup,
-              Math.ceil(decoded.duration * 1000) + 500
+              Math.ceil(decoded.duration * 1000) + 500,
             );
             src.start(0);
             return;
@@ -1094,7 +1102,7 @@ export default function AIChatbot() {
       try {
         const { url, revoke } = pcm16Base64ToPlayableUrl(
           clip.audioBase64,
-          clip.mimeType
+          clip.mimeType,
         );
         const audio = new Audio(url);
         audio.volume = 0.96;
@@ -1134,7 +1142,7 @@ export default function AIChatbot() {
         // Ignore if playback failed
       }
     },
-    [fetchCachedThinkingClip]
+    [fetchCachedThinkingClip],
   );
 
   const stopListeningInputs = useCallback(() => {
@@ -1203,12 +1211,12 @@ export default function AIChatbot() {
   const speakAndContinueRef = useRef<
     (
       text: string,
-      preloadedTts?: { audioBase64: string; mimeType?: string } | null
+      preloadedTts?: { audioBase64: string; mimeType?: string } | null,
     ) => void
   >(() => {});
 
   const processVoiceTurnRef = useRef<(spokenText: string) => Promise<void>>(
-    async () => {}
+    async () => {},
   );
 
   const startSpeechRecognitionLoop = useCallback(() => {
@@ -1221,12 +1229,14 @@ export default function AIChatbot() {
         interimResults: boolean;
         continuous: boolean;
         maxAlternatives: number;
-        onresult: ((ev: {
-          results: ArrayLike<{
-            isFinal: boolean;
-            0: { transcript: string };
-          }>;
-        }) => void) | null;
+        onresult:
+          | ((ev: {
+              results: ArrayLike<{
+                isFinal: boolean;
+                0: { transcript: string };
+              }>;
+            }) => void)
+          | null;
         onerror: ((ev: { error?: string }) => void) | null;
         onend: (() => void) | null;
         start: () => void;
@@ -1238,12 +1248,14 @@ export default function AIChatbot() {
         interimResults: boolean;
         continuous: boolean;
         maxAlternatives: number;
-        onresult: ((ev: {
-          results: ArrayLike<{
-            isFinal: boolean;
-            0: { transcript: string };
-          }>;
-        }) => void) | null;
+        onresult:
+          | ((ev: {
+              results: ArrayLike<{
+                isFinal: boolean;
+                0: { transcript: string };
+              }>;
+            }) => void)
+          | null;
         onerror: ((ev: { error?: string }) => void) | null;
         onend: (() => void) | null;
         start: () => void;
@@ -1255,7 +1267,9 @@ export default function AIChatbot() {
     const SpeechCtor = win.SpeechRecognition || win.webkitSpeechRecognition;
     if (!SpeechCtor) {
       setCallStage("listening");
-      setCallError("কথা বলতে নিচের মাইক বাটনে ট্যাপ করুন (অটো-স্পিচ এই ব্রাউজারে সাপোর্টেড নয়)।");
+      setCallError(
+        "কথা বলতে নিচের মাইক বাটনে ট্যাপ করুন (অটো-স্পিচ এই ব্রাউজারে সাপোর্টেড নয়)।",
+      );
       return;
     }
 
@@ -1305,7 +1319,8 @@ export default function AIChatbot() {
         }
 
         // Superfast silence submit (~380ms after last spoken word)
-        if (silenceDebounceRef.current) clearTimeout(silenceDebounceRef.current);
+        if (silenceDebounceRef.current)
+          clearTimeout(silenceDebounceRef.current);
         silenceDebounceRef.current = setTimeout(() => {
           if (
             callActiveRef.current &&
@@ -1320,7 +1335,9 @@ export default function AIChatbot() {
       rec.onerror = (ev) => {
         if (!callActiveRef.current) return;
         if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
-          setCallError("মাইক্রোফোন অনুমতি দেওয়া হয়নি। অনুগ্রহ করে ব্রাউজারে Mic Allow করুন।");
+          setCallError(
+            "মাইক্রোফোন অনুমতি দেওয়া হয়নি। অনুগ্রহ করে ব্রাউজারে Mic Allow করুন।",
+          );
           setCallMuted(true);
           callMutedRef.current = true;
           setCallStage("muted");
@@ -1390,7 +1407,7 @@ export default function AIChatbot() {
 
     const playDecodedAudioBuffer = async (
       audioBase64: string,
-      mimeType?: string
+      mimeType?: string,
     ): Promise<boolean> => {
       // 1. Prefer pre-unlocked AudioContext when running cleanly
       try {
@@ -1435,7 +1452,7 @@ export default function AIChatbot() {
               speechTimerRef.current = null;
             }
             activePlaySourcesRef.current = activePlaySourcesRef.current.filter(
-              (s) => s !== src
+              (s) => s !== src,
             );
             if (activePlaySourcesRef.current.length === 0) {
               resumeListening();
@@ -1445,7 +1462,7 @@ export default function AIChatbot() {
           src.onended = finishSource;
           speechTimerRef.current = setTimeout(
             finishSource,
-            Math.ceil(decoded.duration * 1000) + 1400
+            Math.ceil(decoded.duration * 1000) + 1400,
           );
           src.start(0);
           return true;
@@ -1490,11 +1507,16 @@ export default function AIChatbot() {
         audio.onended = finishAudio;
         audio.onerror = finishAudio;
         audio.onloadedmetadata = () => {
-          if (!settled && audio && Number.isFinite(audio.duration) && audio.duration > 0) {
+          if (
+            !settled &&
+            audio &&
+            Number.isFinite(audio.duration) &&
+            audio.duration > 0
+          ) {
             if (speechTimerRef.current) clearTimeout(speechTimerRef.current);
             speechTimerRef.current = setTimeout(
               finishAudio,
-              Math.ceil(audio.duration * 1000) + 1800
+              Math.ceil(audio.duration * 1000) + 1800,
             );
           }
         };
@@ -1521,7 +1543,7 @@ export default function AIChatbot() {
 
     const playServerTtsAudio = async (
       clean: string,
-      lang: "bn" | "en"
+      lang: "bn" | "en",
     ): Promise<boolean> => {
       try {
         const res = await fetch("/api/chat/voice", {
@@ -1543,7 +1565,7 @@ export default function AIChatbot() {
         if (data.success && data.audioBase64) {
           const played = await playDecodedAudioBuffer(
             data.audioBase64,
-            data.mimeType
+            data.mimeType,
           );
           if (played) return true;
         }
@@ -1555,7 +1577,7 @@ export default function AIChatbot() {
 
     speakAndContinueRef.current = (
       rawText: string,
-      preloadedTts?: { audioBase64: string; mimeType?: string } | null
+      preloadedTts?: { audioBase64: string; mimeType?: string } | null,
     ) => {
       if (!callActiveRef.current) return;
       stopAiAudioPlayback();
@@ -1579,8 +1601,7 @@ export default function AIChatbot() {
 
         const liveVoices = window.speechSynthesis.getVoices() || [];
         if (liveVoices.length > 0) voicesRef.current = liveVoices;
-        const voices =
-          liveVoices.length > 0 ? liveVoices : voicesRef.current;
+        const voices = liveVoices.length > 0 ? liveVoices : voicesRef.current;
 
         const bnVoice =
           voices.find((v) => /bn-BD|bn_BD/i.test(v.lang)) ||
@@ -1657,10 +1678,7 @@ export default function AIChatbot() {
         };
 
         // Desktop Chrome drops speak() if called <120ms after cancel()
-        if (
-          window.speechSynthesis.speaking ||
-          window.speechSynthesis.pending
-        ) {
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
           window.speechSynthesis.cancel();
           speechTimerRef.current = setTimeout(startBrowserSpeak, 130);
         } else {
@@ -1673,10 +1691,13 @@ export default function AIChatbot() {
         void (async () => {
           const ok = await playDecodedAudioBuffer(
             preloadedTts.audioBase64,
-            preloadedTts.mimeType
+            preloadedTts.mimeType,
           );
           if (!ok) {
-            const rescued = await playServerTtsAudio(clean, hasBn ? "bn" : "en");
+            const rescued = await playServerTtsAudio(
+              clean,
+              hasBn ? "bn" : "en",
+            );
             if (!rescued) triggerBrowserBackup();
           }
         })();
@@ -1715,7 +1736,7 @@ export default function AIChatbot() {
             phrases.immediate,
             activeLang,
             activeGender,
-            myTurnId
+            myTurnId,
           );
         }
       }, 180);
@@ -1731,7 +1752,7 @@ export default function AIChatbot() {
             phrases.delays[0],
             activeLang,
             activeGender,
-            myTurnId
+            myTurnId,
           );
         }
       }, 2400);
@@ -1747,12 +1768,16 @@ export default function AIChatbot() {
             phrases.delays[1],
             activeLang,
             activeGender,
-            myTurnId
+            myTurnId,
           );
         }
       }, 4800);
 
-      thinkingDelayTimersRef.current = [immediateTimer, delayTimer1, delayTimer2];
+      thinkingDelayTimersRef.current = [
+        immediateTimer,
+        delayTimer1,
+        delayTimer2,
+      ];
 
       const waitAndClearThinkingAudio = async () => {
         for (const t of thinkingDelayTimersRef.current) clearTimeout(t);
@@ -1802,7 +1827,8 @@ export default function AIChatbot() {
 
         if (!res.ok || !data.replyMessage) {
           speakAndContinueRef.current(
-            data.error || "দুঃখিত, এই মুহূর্তে উত্তর দিতে সমস্যা হয়েছে। আবার বলুন।"
+            data.error ||
+              "দুঃখিত, এই মুহূর্তে উত্তর দিতে সমস্যা হয়েছে। আবার বলুন।",
           );
           return;
         }
@@ -1820,12 +1846,14 @@ export default function AIChatbot() {
 
         speakAndContinueRef.current(
           data.replyMessage.content,
-          data.ttsAudio || null
+          data.ttsAudio || null,
         );
       } catch {
         await waitAndClearThinkingAudio();
         if (callActiveRef.current && thinkingTurnIdRef.current === myTurnId) {
-          speakAndContinueRef.current("নেটওয়ার্ক সমস্যা হয়েছে, অনুগ্রহ করে আবার বলুন।");
+          speakAndContinueRef.current(
+            "নেটওয়ার্ক সমস্যা হয়েছে, অনুগ্রহ করে আবার বলুন।",
+          );
         }
       }
     };
@@ -1848,7 +1876,10 @@ export default function AIChatbot() {
       SpeechRecognition?: unknown;
       webkitSpeechRecognition?: unknown;
     };
-    if ((win.SpeechRecognition || win.webkitSpeechRecognition) && mediaStreamRef.current) {
+    if (
+      (win.SpeechRecognition || win.webkitSpeechRecognition) &&
+      mediaStreamRef.current
+    ) {
       mediaStreamRef.current.getTracks().forEach((t) => t.stop());
       mediaStreamRef.current = null;
     }
@@ -1856,7 +1887,7 @@ export default function AIChatbot() {
     setCallAiCaption(
       callLangRef.current === "en"
         ? "Connected! Ask me anything now."
-        : "সংযুক্ত হয়েছে — এখনই কথা বলুন!"
+        : "সংযুক্ত হয়েছে — এখনই কথা বলুন!",
     );
     // Start listening IMMEDIATELY without blocking behind a slow intro TTS
     startSpeechRecognitionLoop();
@@ -1889,8 +1920,7 @@ export default function AIChatbot() {
       });
       return { stream, errorMsg: "" };
     } catch (err) {
-      const errName =
-        err instanceof Error ? err.name : String(err || "");
+      const errName = err instanceof Error ? err.name : String(err || "");
       if (/NotFound|DevicesNotFound/i.test(errName)) {
         return {
           stream: null,
@@ -1960,7 +1990,7 @@ export default function AIChatbot() {
       webkitSpeechRecognition?: unknown;
     };
     const hasWebSpeech = Boolean(
-      win.SpeechRecognition || win.webkitSpeechRecognition
+      win.SpeechRecognition || win.webkitSpeechRecognition,
     );
 
     // Only open raw getUserMedia stream if browser lacks Web Speech API (saves ~400ms mic open/close lag & prevents voice mismatch)
@@ -1983,7 +2013,7 @@ export default function AIChatbot() {
       }
     } else if (!window.isSecureContext) {
       setCallError(
-        "নিরাপদ কানেকশন (HTTPS বা localhost) ছাড়া ব্রাউজার মাইক্রোফোন চালু করতে দেয় না।"
+        "নিরাপদ কানেকশন (HTTPS বা localhost) ছাড়া ব্রাউজার মাইক্রোফোন চালু করতে দেয় না।",
       );
       setCallMuted(true);
       callMutedRef.current = true;
@@ -2058,7 +2088,7 @@ export default function AIChatbot() {
       webkitSpeechRecognition?: unknown;
     };
     const hasWebSpeech = Boolean(
-      win.SpeechRecognition || win.webkitSpeechRecognition
+      win.SpeechRecognition || win.webkitSpeechRecognition,
     );
 
     if (callMutedRef.current || (!hasWebSpeech && !mediaStreamRef.current)) {
@@ -2066,7 +2096,11 @@ export default function AIChatbot() {
       return;
     }
 
-    if (callEngine === "voice-loop" && !hasWebSpeech && mediaStreamRef.current) {
+    if (
+      callEngine === "voice-loop" &&
+      !hasWebSpeech &&
+      mediaStreamRef.current
+    ) {
       // Push-to-talk MediaRecorder fallback for Firefox / Safari
       if (!manualRecording) {
         try {
@@ -2077,7 +2111,10 @@ export default function AIChatbot() {
           };
           mr.onstop = async () => {
             setManualRecording(false);
-            if (!callActiveRef.current || recordedChunksRef.current.length === 0)
+            if (
+              !callActiveRef.current ||
+              recordedChunksRef.current.length === 0
+            )
               return;
             setCallStage("thinking");
             const blob = new Blob(recordedChunksRef.current, {
@@ -2158,7 +2195,9 @@ export default function AIChatbot() {
     if (!requireChatAuthOrRun({ type: "dictation" })) return;
 
     if (typeof window === "undefined" || !window.isSecureContext) {
-      setDictationError("নিরাপদ কানেকশন (HTTPS বা localhost) ছাড়া মাইক কাজ করবে না।");
+      setDictationError(
+        "নিরাপদ কানেকশন (HTTPS বা localhost) ছাড়া মাইক কাজ করবে না।",
+      );
       return;
     }
 
@@ -2168,12 +2207,14 @@ export default function AIChatbot() {
         interimResults: boolean;
         continuous: boolean;
         maxAlternatives: number;
-        onresult: ((ev: {
-          results: ArrayLike<{
-            isFinal: boolean;
-            0: { transcript: string };
-          }>;
-        }) => void) | null;
+        onresult:
+          | ((ev: {
+              results: ArrayLike<{
+                isFinal: boolean;
+                0: { transcript: string };
+              }>;
+            }) => void)
+          | null;
         onerror: ((ev: { error?: string }) => void) | null;
         onend: (() => void) | null;
         start: () => void;
@@ -2185,12 +2226,14 @@ export default function AIChatbot() {
         interimResults: boolean;
         continuous: boolean;
         maxAlternatives: number;
-        onresult: ((ev: {
-          results: ArrayLike<{
-            isFinal: boolean;
-            0: { transcript: string };
-          }>;
-        }) => void) | null;
+        onresult:
+          | ((ev: {
+              results: ArrayLike<{
+                isFinal: boolean;
+                0: { transcript: string };
+              }>;
+            }) => void)
+          | null;
         onerror: ((ev: { error?: string }) => void) | null;
         onend: (() => void) | null;
         start: () => void;
@@ -2263,11 +2306,18 @@ export default function AIChatbot() {
         };
 
         rec.onerror = (ev) => {
-          if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+          if (
+            ev.error === "not-allowed" ||
+            ev.error === "service-not-allowed"
+          ) {
             setDictationError(
-              "মাইক্রোফোন অনুমতি দেওয়া হয়নি—অ্যাড্রেস বারের 🔒 আইকন থেকে Mic Allow করুন।"
+              "মাইক্রোফোন অনুমতি দেওয়া হয়নি—অ্যাড্রেস বারের 🔒 আইকন থেকে Mic Allow করুন।",
             );
-          } else if (ev.error && ev.error !== "aborted" && ev.error !== "no-speech") {
+          } else if (
+            ev.error &&
+            ev.error !== "aborted" &&
+            ev.error !== "no-speech"
+          ) {
             setDictationError("কথা শুনতে সমস্যা হয়েছে, আবার চেষ্টা করুন।");
           }
           stopVoiceDictation();
@@ -2300,7 +2350,11 @@ export default function AIChatbot() {
     }
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
-        audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true },
+        audio: {
+          channelCount: 1,
+          echoCancellation: true,
+          noiseSuppression: true,
+        },
       });
       dictationStreamRef.current = stream;
       dictationChunksRef.current = [];
@@ -2427,8 +2481,8 @@ export default function AIChatbot() {
       prev.map((m) =>
         m.id === msg.id
           ? { ...m, content: clean, metadata: { ...m.metadata, edited: true } }
-          : m
-      )
+          : m,
+      ),
     );
     try {
       await fetch("/api/chat", {
@@ -2451,8 +2505,8 @@ export default function AIChatbot() {
       prev.map((m) =>
         m.id === msg.id
           ? { ...m, metadata: { ...m.metadata, hiddenForVisitor: true } }
-          : m
-      )
+          : m,
+      ),
     );
     try {
       await fetch("/api/chat", {
@@ -2482,8 +2536,8 @@ export default function AIChatbot() {
                 unsent: true,
               },
             }
-          : m
-      )
+          : m,
+      ),
     );
     try {
       await fetch("/api/chat", {
@@ -2500,7 +2554,7 @@ export default function AIChatbot() {
 
   const handleAttachmentFilesSelected = async (
     e: React.ChangeEvent<HTMLInputElement>,
-    forceKind?: "image" | "file"
+    forceKind?: "image" | "file",
   ) => {
     const fileList = e.target.files;
     setShowAttachMenu(false);
@@ -2516,7 +2570,9 @@ export default function AIChatbot() {
     }
 
     if (files.length > remaining) {
-      setAttachNotice(`সর্বোচ্চ ৩টি নেওয়া হয়েছে (আরও ${files.length - remaining}টি বাদ দেওয়া হয়েছে)।`);
+      setAttachNotice(
+        `সর্বোচ্চ ৩টি নেওয়া হয়েছে (আরও ${files.length - remaining}টি বাদ দেওয়া হয়েছে)।`,
+      );
     } else {
       setAttachNotice("");
     }
@@ -2529,8 +2585,7 @@ export default function AIChatbot() {
         setAttachNotice(`"${file.name}" ৫ MB-এর বেশি হওয়ায় যুক্ত করা যায়নি।`);
         continue;
       }
-      const isImg =
-        forceKind === "image" || file.type.startsWith("image/");
+      const isImg = forceKind === "image" || file.type.startsWith("image/");
       try {
         const dataUrl = isImg
           ? await compressImageFileToDataUrl(file)
@@ -2547,7 +2602,9 @@ export default function AIChatbot() {
           id: `att_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
           kind: isImg ? "image" : "file",
           name: file.name || (isImg ? "photo.jpg" : "document"),
-          mimeType: isImg ? "image/jpeg" : file.type || "application/octet-stream",
+          mimeType: isImg
+            ? "image/jpeg"
+            : file.type || "application/octet-stream",
           dataUrl,
           sizeLabel: formatBytesLabel(file.size),
           textPreview,
@@ -2560,7 +2617,7 @@ export default function AIChatbot() {
 
     if (nextItems.length > 0) {
       setPendingAttachments((prev) =>
-        [...prev, ...nextItems].slice(0, MAX_CHAT_ATTACHMENTS)
+        [...prev, ...nextItems].slice(0, MAX_CHAT_ATTACHMENTS),
       );
     }
   };
@@ -2730,7 +2787,8 @@ export default function AIChatbot() {
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between text-[11px] font-bold text-slate-500">
                       <span className="text-[#0F2C59]">
-                        ধাপ {authStep === 1 ? "১" : authStep === 2 ? "২" : "৩"}/৩
+                        ধাপ {authStep === 1 ? "১" : authStep === 2 ? "২" : "৩"}
+                        /৩
                       </span>
                       <span>
                         {authStep === 1
@@ -2770,7 +2828,9 @@ export default function AIChatbot() {
 
                       if (authStep === 2) {
                         if (gatePhone.replace(/\D/g, "").length < 10) {
-                          setGateError("সঠিক মোবাইল নম্বর দিন (কমপক্ষে ১০ সংখ্যা)।");
+                          setGateError(
+                            "সঠিক মোবাইল নম্বর দিন (কমপক্ষে ১০ সংখ্যা)।",
+                          );
                           return;
                         }
                         setAuthStep(3);
@@ -2797,33 +2857,38 @@ export default function AIChatbot() {
                             password: gatePassword,
                           });
                           if (!loginRes?.ok) {
-                            setGateError("পাসওয়ার্ড সঠিক নয়! আবার চেষ্টা করুন।");
+                            setGateError(
+                              "পাসওয়ার্ড সঠিক নয়! আবার চেষ্টা করুন।",
+                            );
                             setGateSubmitting(false);
                             return;
                           }
                         } else {
-                          const regRes = await fetch("/api/chat/quick-register", {
-                            method: "POST",
-                            headers: { "Content-Type": "application/json" },
-                            body: JSON.stringify({
-                              name: gateName.trim(),
-                              phone: gatePhone.trim(),
-                              email: cleanEmail,
-                            }),
-                          });
+                          const regRes = await fetch(
+                            "/api/chat/quick-register",
+                            {
+                              method: "POST",
+                              headers: { "Content-Type": "application/json" },
+                              body: JSON.stringify({
+                                name: gateName.trim(),
+                                phone: gatePhone.trim(),
+                                email: cleanEmail,
+                              }),
+                            },
+                          );
                           const regData = await regRes.json();
                           if (regRes.status === 409 && regData.exists) {
                             setGateNeedsPassword(true);
                             setGateError(
                               regData.error ||
-                                "এই ইমেইলে অ্যাকাউন্ট আছে—পাসওয়ার্ড দিয়ে লগইন করুন।"
+                                "এই ইমেইলে অ্যাকাউন্ট আছে—পাসওয়ার্ড দিয়ে লগইন করুন।",
                             );
                             setGateSubmitting(false);
                             return;
                           }
                           if (!regRes.ok) {
                             setGateError(
-                              regData.error || "অ্যাকাউন্ট তৈরি করা যায়নি।"
+                              regData.error || "অ্যাকাউন্ট তৈরি করা যায়নি।",
                             );
                             setGateSubmitting(false);
                             return;
@@ -2835,7 +2900,9 @@ export default function AIChatbot() {
                             password: regData.tempPassword,
                           });
                           if (!loginRes?.ok) {
-                            setGateError("অটো লগইন সম্পন্ন হয়নি, আবার চেষ্টা করুন।");
+                            setGateError(
+                              "অটো লগইন সম্পন্ন হয়নি, আবার চেষ্টা করুন।",
+                            );
                             setGateSubmitting(false);
                             return;
                           }
@@ -2860,7 +2927,9 @@ export default function AIChatbot() {
                           }, 80);
                         }
                       } catch {
-                        setGateError("নেটওয়ার্ক সমস্যা হয়েছে, আবার চেষ্টা করুন।");
+                        setGateError(
+                          "নেটওয়ার্ক সমস্যা হয়েছে, আবার চেষ্টা করুন।",
+                        );
                       } finally {
                         setGateSubmitting(false);
                       }
@@ -2898,7 +2967,8 @@ export default function AIChatbot() {
                           আপনার মোবাইল নম্বর দিন
                         </h4>
                         <p className="text-xs text-slate-500">
-                          ধন্যবাদ {gateName.trim()}! এবার আপনার মোবাইল নম্বর লিখুন।
+                          ধন্যবাদ {gateName.trim()}! এবার আপনার মোবাইল নম্বর
+                          লিখুন।
                         </p>
                         <div className="relative">
                           <Phone
@@ -2923,7 +2993,8 @@ export default function AIChatbot() {
                           আপনার জিমেইল / ইমেইল দিন
                         </h4>
                         <p className="text-xs text-slate-500">
-                          এই ইমেইলে একটি স্টুডেন্ট অ্যাকাউন্ট তৈরি হবে (পরে প্রোফাইল থেকে আপডেট করতে পারবেন)।
+                          এই ইমেইলে একটি স্টুডেন্ট অ্যাকাউন্ট তৈরি হবে (পরে
+                          প্রোফাইল থেকে আপডেট করতে পারবেন)।
                         </p>
                         <div className="relative">
                           <Mail
@@ -2936,7 +3007,8 @@ export default function AIChatbot() {
                             value={gateEmail}
                             onChange={(e) => {
                               setGateEmail(e.target.value);
-                              if (gateNeedsPassword) setGateNeedsPassword(false);
+                              if (gateNeedsPassword)
+                                setGateNeedsPassword(false);
                             }}
                             placeholder="example@gmail.com"
                             className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#0F2C59]"
@@ -3114,7 +3186,9 @@ export default function AIChatbot() {
                     title="কণ্ঠ পরিবর্তন করুন (নবনীতা / প্রদীপ)"
                   >
                     <Volume2 size={11} />
-                    <span>{callVoiceGender === "female" ? "নবনীতা" : "প্রদীপ"}</span>
+                    <span>
+                      {callVoiceGender === "female" ? "নবনীতা" : "প্রদীপ"}
+                    </span>
                   </button>
                   <button
                     type="button"
@@ -3235,667 +3309,718 @@ export default function AIChatbot() {
             </div>
           ) : (
             <>
-
-          {/* Mode / Action Sub-bar */}
-          <div className="bg-slate-50 border-b border-slate-200/80 px-3.5 py-2 flex items-center justify-between gap-2 shrink-0">
-            {mode === "ai" ? (
-              <button
-                type="button"
-                onClick={handleRequestHuman}
-                disabled={isSending}
-                className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#C8102E]/10 text-[#C8102E] hover:bg-[#C8102E] hover:text-white transition"
-              >
-                <UserCheck size={13} /> Live Team-এর সাথে কথা বলুন
-              </button>
-            ) : (
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                Live Support Mode সক্রিয়
-              </span>
-            )}
-            <a
-              href="tel:01712592519"
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0F2C59] hover:text-[#C8102E] transition"
-            >
-              <PhoneCall size={12} /> 01712592519
-            </a>
-          </div>
-
-          {/* Messages Body */}
-          <div className="flex-1 overflow-y-auto px-3.5 py-3.5 space-y-3 bg-slate-50/70">
-            {messages.map((msg) => {
-              if (msg.metadata?.hiddenForVisitor) return null;
-              const isVisitor = msg.sender === "visitor";
-              const isSystem = msg.sender === "system";
-              const isUnsent = Boolean(msg.metadata?.unsent);
-              const displayText =
-                streamingMsgId === msg.id ? streamedText : msg.content;
-
-              if (isSystem) {
-                return (
-                  <div key={msg.id} className="flex justify-center my-1">
-                    <span className="text-[11px] text-center bg-blue-50 border border-blue-200 text-[#0F2C59] px-3 py-1.5 rounded-xl font-medium">
-                      {msg.content}
-                    </span>
-                  </div>
-                );
-              }
-
-              const msgCreatedMs = msg.createdAt
-                ? new Date(msg.createdAt).getTime()
-                : Date.now();
-              const isMsgExpired =
-                Boolean(msg.metadata?.attachmentsExpired) ||
-                (Number.isFinite(msgCreatedMs) &&
-                  Date.now() - msgCreatedMs >= CHAT_ATTACHMENT_TTL_MS);
-              const validAttachments = isMsgExpired
-                ? []
-                : (msg.metadata?.attachments || []).filter(
-                    (a) => !a.expiresAt || a.expiresAt > Date.now()
-                  );
-              const imageAttachments = validAttachments.filter(
-                (a) => a.kind === "image"
-              );
-              const fileAttachments = validAttachments.filter(
-                (a) => a.kind !== "image"
-              );
-              const isAutoAttachmentPrompt =
-                validAttachments.length > 0 &&
-                displayText.trim() ===
-                  "সংযুক্ত ছবি/ফাইল বিশ্লেষণ করে বুঝিয়ে বলুন।";
-              const showTextBubble =
-                isUnsent ||
-                editingMsgId === msg.id ||
-                isMsgExpired ||
-                fileAttachments.length > 0 ||
-                (!isAutoAttachmentPrompt && Boolean(displayText.trim()));
-
-              const bubbleNode = (
-                <div
-                  className={`max-w-[85%] flex flex-col gap-1.5 ${
-                    isVisitor ? "items-end" : "items-start"
-                  }`}
+              {/* Mode / Action Sub-bar */}
+              <div className="bg-slate-50 border-b border-slate-200/80 px-3.5 py-2 flex items-center justify-between gap-2 shrink-0">
+                {mode === "ai" ? (
+                  <button
+                    type="button"
+                    onClick={handleRequestHuman}
+                    disabled={isSending}
+                    className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#C8102E]/10 text-[#C8102E] hover:bg-[#C8102E] hover:text-white transition"
+                  >
+                    <UserCheck size={13} /> Live Team-এর সাথে কথা বলুন
+                  </button>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                    Live Support Mode সক্রিয়
+                  </span>
+                )}
+                <a
+                  href="tel:01723464173"
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0F2C59] hover:text-[#C8102E] transition"
                 >
-                  {/* Sent Images — Zero background behind images */}
-                  {!isUnsent && imageAttachments.length > 0 && (
-                    <div
-                      className={`grid gap-1.5 ${
-                        imageAttachments.length === 1
-                          ? "grid-cols-1"
-                          : "grid-cols-2"
-                      }`}
-                    >
-                      {imageAttachments.map((att) => (
-                        <button
-                          key={att.id}
-                          type="button"
-                          onClick={() =>
-                            setPreviewImage({
-                              url: att.dataUrl,
-                              name: att.name || "image.jpg",
-                            })
-                          }
-                          className={`block rounded-2xl overflow-hidden group/img animate-in fade-in zoom-in-95 duration-200 cursor-pointer ${
-                            imageAttachments.length === 1
-                              ? "w-28 h-24 sm:w-32 sm:h-28"
-                              : "w-24 h-20"
-                          }`}
-                          title="বড় করে দেখতে ক্লিক করুন"
-                        >
-                          <img
-                            src={att.dataUrl}
-                            alt={att.name}
-                            className="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-300"
-                          />
-                        </button>
-                      ))}
-                    </div>
-                  )}
+                  <PhoneCall size={12} /> 01723464173
+                </a>
+              </div>
 
-                  {showTextBubble && (
+              {/* Messages Body */}
+              <div className="flex-1 overflow-y-auto px-3.5 py-3.5 space-y-3 bg-slate-50/70">
+                {messages.map((msg) => {
+                  if (msg.metadata?.hiddenForVisitor) return null;
+                  const isVisitor = msg.sender === "visitor";
+                  const isSystem = msg.sender === "system";
+                  const isUnsent = Boolean(msg.metadata?.unsent);
+                  const displayText =
+                    streamingMsgId === msg.id ? streamedText : msg.content;
+
+                  if (isSystem) {
+                    return (
+                      <div key={msg.id} className="flex justify-center my-1">
+                        <span className="text-[11px] text-center bg-blue-50 border border-blue-200 text-[#0F2C59] px-3 py-1.5 rounded-xl font-medium">
+                          {msg.content}
+                        </span>
+                      </div>
+                    );
+                  }
+
+                  const msgCreatedMs = msg.createdAt
+                    ? new Date(msg.createdAt).getTime()
+                    : Date.now();
+                  const isMsgExpired =
+                    Boolean(msg.metadata?.attachmentsExpired) ||
+                    (Number.isFinite(msgCreatedMs) &&
+                      Date.now() - msgCreatedMs >= CHAT_ATTACHMENT_TTL_MS);
+                  const validAttachments = isMsgExpired
+                    ? []
+                    : (msg.metadata?.attachments || []).filter(
+                        (a) => !a.expiresAt || a.expiresAt > Date.now(),
+                      );
+                  const imageAttachments = validAttachments.filter(
+                    (a) => a.kind === "image",
+                  );
+                  const fileAttachments = validAttachments.filter(
+                    (a) => a.kind !== "image",
+                  );
+                  const isAutoAttachmentPrompt =
+                    validAttachments.length > 0 &&
+                    displayText.trim() ===
+                      "সংযুক্ত ছবি/ফাইল বিশ্লেষণ করে বুঝিয়ে বলুন।";
+                  const showTextBubble =
+                    isUnsent ||
+                    editingMsgId === msg.id ||
+                    isMsgExpired ||
+                    fileAttachments.length > 0 ||
+                    (!isAutoAttachmentPrompt && Boolean(displayText.trim()));
+
+                  const bubbleNode = (
                     <div
-                      className={`rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed whitespace-pre-wrap shadow-xs ${
-                        isVisitor
-                          ? isUnsent
-                            ? "bg-slate-100 border border-slate-200 text-slate-500 italic rounded-br-sm"
-                            : "bg-gradient-to-br from-[#051e36] to-[#0F2C59] text-white rounded-br-sm"
-                          : msg.sender === "admin"
-                            ? "bg-emerald-50 border border-emerald-200 text-slate-800 rounded-bl-sm"
-                            : "bg-white border border-slate-200/90 text-slate-800 rounded-bl-sm"
+                      className={`max-w-[85%] flex flex-col gap-1.5 ${
+                        isVisitor ? "items-end" : "items-start"
                       }`}
                     >
-                      {isUnsent ? (
-                        <span className="inline-flex items-center gap-1.5 text-[12px]">
-                          <Undo2 size={12} className="shrink-0" />
-                          <span>আপনি একটি মেসেজ আনসেন্ড করেছেন</span>
-                        </span>
-                      ) : editingMsgId === msg.id ? (
-                        <div className="space-y-2 min-w-[180px]">
-                          <input
-                            type="text"
-                            value={editingMsgText}
-                            onChange={(e) => setEditingMsgText(e.target.value)}
-                            onKeyDown={(e) => {
-                              if (e.key === "Enter") {
-                                e.preventDefault();
-                                void handleEditMessageSave(msg);
-                              } else if (e.key === "Escape") {
-                                setEditingMsgId(null);
+                      {/* Sent Images — Zero background behind images */}
+                      {!isUnsent && imageAttachments.length > 0 && (
+                        <div
+                          className={`grid gap-1.5 ${
+                            imageAttachments.length === 1
+                              ? "grid-cols-1"
+                              : "grid-cols-2"
+                          }`}
+                        >
+                          {imageAttachments.map((att) => (
+                            <button
+                              key={att.id}
+                              type="button"
+                              onClick={() =>
+                                setPreviewImage({
+                                  url: att.dataUrl,
+                                  name: att.name || "image.jpg",
+                                })
                               }
-                            }}
-                            autoFocus
-                            className="w-full rounded-lg bg-white text-slate-900 px-2.5 py-1.5 text-xs focus:outline-none"
-                          />
-                          <div className="flex items-center justify-end gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() => setEditingMsgId(null)}
-                              className="px-2 py-1 rounded-md bg-white/15 hover:bg-white/25 text-white text-[10.5px] font-semibold cursor-pointer"
+                              className={`block rounded-2xl overflow-hidden group/img animate-in fade-in zoom-in-95 duration-200 cursor-pointer ${
+                                imageAttachments.length === 1
+                                  ? "w-28 h-24 sm:w-32 sm:h-28"
+                                  : "w-24 h-20"
+                              }`}
+                              title="বড় করে দেখতে ক্লিক করুন"
                             >
-                              বাতিল
+                              <img
+                                src={att.dataUrl}
+                                alt={att.name}
+                                className="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-300"
+                              />
                             </button>
-                            <button
-                              type="button"
-                              onClick={() => void handleEditMessageSave(msg)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-500 hover:bg-emerald-600 text-white text-[10.5px] font-bold cursor-pointer"
-                            >
-                              <Check size={11} />
-                              <span>সেভ</span>
-                            </button>
-                          </div>
+                          ))}
                         </div>
-                      ) : (
-                        <>
-                          {fileAttachments.length > 0 && (
-                            <div className="mb-2 grid gap-1.5 grid-cols-1">
-                              {fileAttachments.map((att) => (
-                                <a
-                                  key={att.id}
-                                  href={att.dataUrl}
-                                  download={att.name}
-                                  className={`flex items-center gap-2 px-2.5 py-2 rounded-xl border text-[11px] font-semibold transition ${
+                      )}
+
+                      {showTextBubble && (
+                        <div
+                          className={`rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed whitespace-pre-wrap shadow-xs ${
+                            isVisitor
+                              ? isUnsent
+                                ? "bg-slate-100 border border-slate-200 text-slate-500 italic rounded-br-sm"
+                                : "bg-gradient-to-br from-[#051e36] to-[#0F2C59] text-white rounded-br-sm"
+                              : msg.sender === "admin"
+                                ? "bg-emerald-50 border border-emerald-200 text-slate-800 rounded-bl-sm"
+                                : "bg-white border border-slate-200/90 text-slate-800 rounded-bl-sm"
+                          }`}
+                        >
+                          {isUnsent ? (
+                            <span className="inline-flex items-center gap-1.5 text-[12px]">
+                              <Undo2 size={12} className="shrink-0" />
+                              <span>আপনি একটি মেসেজ আনসেন্ড করেছেন</span>
+                            </span>
+                          ) : editingMsgId === msg.id ? (
+                            <div className="space-y-2 min-w-[180px]">
+                              <input
+                                type="text"
+                                value={editingMsgText}
+                                onChange={(e) =>
+                                  setEditingMsgText(e.target.value)
+                                }
+                                onKeyDown={(e) => {
+                                  if (e.key === "Enter") {
+                                    e.preventDefault();
+                                    void handleEditMessageSave(msg);
+                                  } else if (e.key === "Escape") {
+                                    setEditingMsgId(null);
+                                  }
+                                }}
+                                autoFocus
+                                className="w-full rounded-lg bg-white text-slate-900 px-2.5 py-1.5 text-xs focus:outline-none"
+                              />
+                              <div className="flex items-center justify-end gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => setEditingMsgId(null)}
+                                  className="px-2 py-1 rounded-md bg-white/15 hover:bg-white/25 text-white text-[10.5px] font-semibold cursor-pointer"
+                                >
+                                  বাতিল
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    void handleEditMessageSave(msg)
+                                  }
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-500 hover:bg-emerald-600 text-white text-[10.5px] font-bold cursor-pointer"
+                                >
+                                  <Check size={11} />
+                                  <span>সেভ</span>
+                                </button>
+                              </div>
+                            </div>
+                          ) : (
+                            <>
+                              {fileAttachments.length > 0 && (
+                                <div className="mb-2 grid gap-1.5 grid-cols-1">
+                                  {fileAttachments.map((att) => (
+                                    <a
+                                      key={att.id}
+                                      href={att.dataUrl}
+                                      download={att.name}
+                                      className={`flex items-center gap-2 px-2.5 py-2 rounded-xl border text-[11px] font-semibold transition ${
+                                        isVisitor
+                                          ? "bg-white/10 border-white/20 text-white hover:bg-white/20"
+                                          : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
+                                      }`}
+                                    >
+                                      <FileText
+                                        size={14}
+                                        className="shrink-0"
+                                      />
+                                      <span className="truncate">
+                                        {att.name}
+                                      </span>
+                                    </a>
+                                  ))}
+                                </div>
+                              )}
+
+                              {isMsgExpired && (
+                                <div
+                                  className={`mb-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-medium ${
                                     isVisitor
-                                      ? "bg-white/10 border-white/20 text-white hover:bg-white/20"
-                                      : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
+                                      ? "bg-white/10 text-slate-200"
+                                      : "bg-slate-100 text-slate-500"
                                   }`}
                                 >
-                                  <FileText size={14} className="shrink-0" />
-                                  <span className="truncate">{att.name}</span>
-                                </a>
-                              ))}
-                            </div>
-                          )}
-
-                          {isMsgExpired && (
-                            <div
-                              className={`mb-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-medium ${
-                                isVisitor
-                                  ? "bg-white/10 text-slate-200"
-                                  : "bg-slate-100 text-slate-500"
-                              }`}
-                            >
-                              <Clock size={10} />
-                              <span>১২ ঘণ্টা পর ছবি/ফাইল অটো-ডিলিট হয়েছে</span>
-                            </div>
-                          )}
-
-                          {(!isAutoAttachmentPrompt && displayText.trim()) && (
-                            <div>
-                              {isVisitor
-                                ? displayText
-                                : formatTextClean(displayText)}
-                              {msg.metadata?.edited && (
-                                <span className="ml-1.5 text-[9.5px] opacity-70">
-                                  (edited)
-                                </span>
+                                  <Clock size={10} />
+                                  <span>
+                                    ১২ ঘণ্টা পর ছবি/ফাইল অটো-ডিলিট হয়েছে
+                                  </span>
+                                </div>
                               )}
-                            </div>
+
+                              {!isAutoAttachmentPrompt &&
+                                displayText.trim() && (
+                                  <div>
+                                    {isVisitor
+                                      ? displayText
+                                      : formatTextClean(displayText)}
+                                    {msg.metadata?.edited && (
+                                      <span className="ml-1.5 text-[9.5px] opacity-70">
+                                        (edited)
+                                      </span>
+                                    )}
+                                  </div>
+                                )}
+                            </>
                           )}
-                        </>
+                        </div>
                       )}
                     </div>
-                  )}
-                </div>
-              );
+                  );
 
-              return (
-                <div
-                  key={msg.id}
-                  className={`flex flex-col ${
-                    isVisitor ? "items-end" : "items-start"
-                  }`}
-                >
-                  {!isVisitor && (
-                    <span className="text-[10px] font-bold text-slate-500 mb-1 px-1 flex items-center gap-1">
-                      {msg.sender === "admin" ? (
-                        <>
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                          {msg.senderName || "Support Team"}
-                        </>
-                      ) : (
-                        <>
-                          <Sparkles size={10} className="text-[#C8102E]" />
-                          Nova AI
-                        </>
+                  return (
+                    <div
+                      key={msg.id}
+                      className={`flex flex-col ${
+                        isVisitor ? "items-end" : "items-start"
+                      }`}
+                    >
+                      {!isVisitor && (
+                        <span className="text-[10px] font-bold text-slate-500 mb-1 px-1 flex items-center gap-1">
+                          {msg.sender === "admin" ? (
+                            <>
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                              {msg.senderName || "Support Team"}
+                            </>
+                          ) : (
+                            <>
+                              <Sparkles size={10} className="text-[#C8102E]" />
+                              Nova AI
+                            </>
+                          )}
+                        </span>
                       )}
-                    </span>
-                  )}
 
-                  {isVisitor ? (
-                    <div className="w-full flex items-center justify-end gap-1.5 group/msg">
-                      {/* 3-dot Menu on the LEFT side of visitor message/image */}
-                      <div className="relative shrink-0" data-msg-menu="true">
+                      {isVisitor ? (
+                        <div className="w-full flex items-center justify-end gap-1.5 group/msg">
+                          {/* 3-dot Menu on the LEFT side of visitor message/image */}
+                          <div
+                            className="relative shrink-0"
+                            data-msg-menu="true"
+                          >
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setOpenMsgMenuId((prev) =>
+                                  prev === msg.id ? null : msg.id,
+                                )
+                              }
+                              aria-label="Message options"
+                              className={`w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-200/80 transition cursor-pointer ${
+                                openMsgMenuId === msg.id
+                                  ? "opacity-100 bg-slate-200/80 text-slate-700"
+                                  : "opacity-80 sm:opacity-0 sm:group-hover/msg:opacity-100"
+                              }`}
+                            >
+                              <MoreVertical size={14} />
+                            </button>
+
+                            {openMsgMenuId === msg.id && (
+                              <div className="absolute right-0 bottom-8 w-40 bg-white rounded-xl shadow-[0_12px_32px_-6px_rgba(15,44,89,0.28)] border border-slate-200 p-1 z-40 animate-in fade-in zoom-in-95 duration-150 origin-bottom-right">
+                                {!isUnsent && (
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setOpenMsgMenuId(null);
+                                      setEditingMsgId(msg.id);
+                                      setEditingMsgText(msg.content || "");
+                                    }}
+                                    className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 text-slate-700 text-xs font-semibold text-left transition cursor-pointer"
+                                  >
+                                    <Pencil
+                                      size={12}
+                                      className="text-[#0F2C59]"
+                                    />
+                                    <span>Edit</span>
+                                  </button>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={() => void handleRemoveForMe(msg)}
+                                  className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 text-slate-700 text-xs font-semibold text-left transition cursor-pointer"
+                                >
+                                  <Trash2
+                                    size={12}
+                                    className="text-amber-600"
+                                  />
+                                  <span>Remove for me</span>
+                                </button>
+                                {!isUnsent && (
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      void handleUnsendMessage(msg)
+                                    }
+                                    className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-red-50 text-red-600 text-xs font-semibold text-left transition cursor-pointer"
+                                  >
+                                    <Undo2 size={12} />
+                                    <span>Unsend</span>
+                                  </button>
+                                )}
+                              </div>
+                            )}
+                          </div>
+
+                          {bubbleNode}
+                        </div>
+                      ) : (
+                        bubbleNode
+                      )}
+
+                      {/* Per-Message Interactive Navigation Buttons (instead of raw /path text) */}
+                      {!isVisitor &&
+                        streamingMsgId !== msg.id &&
+                        Array.isArray(msg.metadata?.actions) &&
+                        msg.metadata.actions.length > 0 && (
+                          <div className="flex flex-wrap gap-1.5 mt-2 max-w-[90%]">
+                            {msg.metadata.actions.map((act, aIdx) => (
+                              <Link
+                                key={aIdx}
+                                href={act.href}
+                                onClick={() => setIsOpen(false)}
+                                className="inline-flex items-center gap-1.5 text-[11.5px] font-bold px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#051e36] to-[#0F2C59] hover:from-[#0F2C59] hover:to-[#C8102E] text-white transition-all shadow-xs"
+                              >
+                                <span>{act.label}</span>
+                                <ArrowUpRight size={12} />
+                              </Link>
+                            ))}
+                          </div>
+                        )}
+                    </div>
+                  );
+                })}
+
+                {isTyping && (
+                  <div className="flex items-start gap-2">
+                    <div className="bg-white border border-slate-200 rounded-2xl rounded-bl-sm px-3.5 py-2.5 flex items-center gap-1.5 shadow-xs">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#0F2C59] animate-bounce" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#C8102E] animate-bounce [animation-delay:0.15s]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#0d6efd] animate-bounce [animation-delay:0.3s]" />
+                    </div>
+                  </div>
+                )}
+
+                <div ref={messagesEndRef} />
+              </div>
+
+              {/* Quick Prompt Chips */}
+              {mode === "ai" && suggestions.length > 0 && (
+                <div className="px-3 py-2 bg-white border-t border-slate-100 flex gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+                  {suggestions.map((s, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => handleSend(s)}
+                      disabled={isSending}
+                      className="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 hover:bg-[#051e36] hover:text-white text-slate-700 transition border border-slate-200/80"
+                    >
+                      {s}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {/* Voice Dictation Hint / Error */}
+              {dictationError && (
+                <div className="px-3 py-1.5 bg-amber-50 border-t border-amber-100 text-[11px] font-medium text-amber-800 flex items-center justify-between gap-2 shrink-0">
+                  <span className="truncate">{dictationError}</span>
+                  <button
+                    type="button"
+                    onClick={() => setDictationError("")}
+                    className="text-amber-600 hover:text-amber-900 shrink-0 cursor-pointer"
+                    aria-label="Dismiss error"
+                  >
+                    <X size={12} />
+                  </button>
+                </div>
+              )}
+
+              {/* Attachment Notice (Max 3 / Size Error) */}
+              {attachNotice && (
+                <div className="px-3 py-1.5 bg-amber-50 border-t border-amber-100 text-[11px] font-medium text-amber-800 flex items-center justify-between gap-2 shrink-0 animate-in fade-in slide-in-from-bottom-1 duration-200">
+                  <span className="truncate">{attachNotice}</span>
+                  <button
+                    type="button"
+                    onClick={() => setAttachNotice("")}
+                    className="text-amber-600 hover:text-amber-900 shrink-0 cursor-pointer"
+                    aria-label="Dismiss attachment notice"
+                  >
+                    <X size={12} />
+                  </button>
+                </div>
+              )}
+
+              {/* Animated Pending Attachments Preview Strip (Max 3, 12h auto-delete) */}
+              {pendingAttachments.length > 0 && (
+                <div className="px-3 py-2 bg-slate-50/90 border-t border-slate-100 shrink-0 animate-in fade-in slide-in-from-bottom-2 duration-200">
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className="text-[10.5px] font-bold text-[#0F2C59] flex items-center gap-1">
+                      <span>সংযুক্ত ফাইল ({pendingAttachments.length}/৩)</span>
+                    </span>
+                    <span className="text-[10px] text-slate-500 inline-flex items-center gap-1">
+                      <Clock size={10} /> ১২ ঘণ্টা পর অটো-ডিলিট
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                    {pendingAttachments.map((att) => (
+                      <div
+                        key={att.id}
+                        className="relative shrink-0 group animate-in fade-in zoom-in-95 duration-200"
+                      >
+                        {att.kind === "image" ? (
+                          <div className="w-14 h-14 rounded-xl overflow-hidden border border-slate-200 bg-white shadow-2xs">
+                            <img
+                              src={att.dataUrl}
+                              alt={att.name}
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                        ) : (
+                          <div className="h-14 max-w-[135px] px-2.5 rounded-xl border border-slate-200 bg-white shadow-2xs flex items-center gap-2">
+                            <div className="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                              <FileText size={14} />
+                            </div>
+                            <div className="min-w-0">
+                              <p className="text-[10.5px] font-bold text-slate-800 truncate">
+                                {att.name}
+                              </p>
+                              {att.sizeLabel && (
+                                <p className="text-[9.5px] text-slate-400">
+                                  {att.sizeLabel}
+                                </p>
+                              )}
+                            </div>
+                          </div>
+                        )}
                         <button
                           type="button"
                           onClick={() =>
-                            setOpenMsgMenuId((prev) =>
-                              prev === msg.id ? null : msg.id
+                            setPendingAttachments((prev) =>
+                              prev.filter((item) => item.id !== att.id),
                             )
                           }
-                          aria-label="Message options"
-                          className={`w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-200/80 transition cursor-pointer ${
-                            openMsgMenuId === msg.id
-                              ? "opacity-100 bg-slate-200/80 text-slate-700"
-                              : "opacity-80 sm:opacity-0 sm:group-hover/msg:opacity-100"
-                          }`}
+                          aria-label={`Remove ${att.name}`}
+                          className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-slate-900 hover:bg-red-600 text-white flex items-center justify-center shadow-sm transition-colors cursor-pointer"
                         >
-                          <MoreVertical size={14} />
+                          <X size={11} />
                         </button>
-
-                        {openMsgMenuId === msg.id && (
-                          <div className="absolute right-0 bottom-8 w-40 bg-white rounded-xl shadow-[0_12px_32px_-6px_rgba(15,44,89,0.28)] border border-slate-200 p-1 z-40 animate-in fade-in zoom-in-95 duration-150 origin-bottom-right">
-                            {!isUnsent && (
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setOpenMsgMenuId(null);
-                                  setEditingMsgId(msg.id);
-                                  setEditingMsgText(msg.content || "");
-                                }}
-                                className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 text-slate-700 text-xs font-semibold text-left transition cursor-pointer"
-                              >
-                                <Pencil size={12} className="text-[#0F2C59]" />
-                                <span>Edit</span>
-                              </button>
-                            )}
-                            <button
-                              type="button"
-                              onClick={() => void handleRemoveForMe(msg)}
-                              className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 text-slate-700 text-xs font-semibold text-left transition cursor-pointer"
-                            >
-                              <Trash2 size={12} className="text-amber-600" />
-                              <span>Remove for me</span>
-                            </button>
-                            {!isUnsent && (
-                              <button
-                                type="button"
-                                onClick={() => void handleUnsendMessage(msg)}
-                                className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-red-50 text-red-600 text-xs font-semibold text-left transition cursor-pointer"
-                              >
-                                <Undo2 size={12} />
-                                <span>Unsend</span>
-                              </button>
-                            )}
-                          </div>
-                        )}
                       </div>
-
-                      {bubbleNode}
-                    </div>
-                  ) : (
-                    bubbleNode
-                  )}
-
-                  {/* Per-Message Interactive Navigation Buttons (instead of raw /path text) */}
-                  {!isVisitor &&
-                    streamingMsgId !== msg.id &&
-                    Array.isArray(msg.metadata?.actions) &&
-                    msg.metadata.actions.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5 mt-2 max-w-[90%]">
-                        {msg.metadata.actions.map((act, aIdx) => (
-                          <Link
-                            key={aIdx}
-                            href={act.href}
-                            onClick={() => setIsOpen(false)}
-                            className="inline-flex items-center gap-1.5 text-[11.5px] font-bold px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#051e36] to-[#0F2C59] hover:from-[#0F2C59] hover:to-[#C8102E] text-white transition-all shadow-xs"
-                          >
-                            <span>{act.label}</span>
-                            <ArrowUpRight size={12} />
-                          </Link>
-                        ))}
-                      </div>
-                    )}
+                    ))}
+                  </div>
                 </div>
-              );
-            })}
+              )}
 
-            {isTyping && (
-              <div className="flex items-start gap-2">
-                <div className="bg-white border border-slate-200 rounded-2xl rounded-bl-sm px-3.5 py-2.5 flex items-center gap-1.5 shadow-xs">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#0F2C59] animate-bounce" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#C8102E] animate-bounce [animation-delay:0.15s]" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#0d6efd] animate-bounce [animation-delay:0.3s]" />
-                </div>
-              </div>
-            )}
-
-            <div ref={messagesEndRef} />
-          </div>
-
-          {/* Quick Prompt Chips */}
-          {mode === "ai" && suggestions.length > 0 && (
-            <div className="px-3 py-2 bg-white border-t border-slate-100 flex gap-1.5 overflow-x-auto no-scrollbar shrink-0">
-              {suggestions.map((s, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => handleSend(s)}
-                  disabled={isSending}
-                  className="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 hover:bg-[#051e36] hover:text-white text-slate-700 transition border border-slate-200/80"
-                >
-                  {s}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {/* Voice Dictation Hint / Error */}
-          {dictationError && (
-            <div className="px-3 py-1.5 bg-amber-50 border-t border-amber-100 text-[11px] font-medium text-amber-800 flex items-center justify-between gap-2 shrink-0">
-              <span className="truncate">{dictationError}</span>
-              <button
-                type="button"
-                onClick={() => setDictationError("")}
-                className="text-amber-600 hover:text-amber-900 shrink-0 cursor-pointer"
-                aria-label="Dismiss error"
-              >
-                <X size={12} />
-              </button>
-            </div>
-          )}
-
-          {/* Attachment Notice (Max 3 / Size Error) */}
-          {attachNotice && (
-            <div className="px-3 py-1.5 bg-amber-50 border-t border-amber-100 text-[11px] font-medium text-amber-800 flex items-center justify-between gap-2 shrink-0 animate-in fade-in slide-in-from-bottom-1 duration-200">
-              <span className="truncate">{attachNotice}</span>
-              <button
-                type="button"
-                onClick={() => setAttachNotice("")}
-                className="text-amber-600 hover:text-amber-900 shrink-0 cursor-pointer"
-                aria-label="Dismiss attachment notice"
-              >
-                <X size={12} />
-              </button>
-            </div>
-          )}
-
-          {/* Animated Pending Attachments Preview Strip (Max 3, 12h auto-delete) */}
-          {pendingAttachments.length > 0 && (
-            <div className="px-3 py-2 bg-slate-50/90 border-t border-slate-100 shrink-0 animate-in fade-in slide-in-from-bottom-2 duration-200">
-              <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[10.5px] font-bold text-[#0F2C59] flex items-center gap-1">
-                  <span>সংযুক্ত ফাইল ({pendingAttachments.length}/৩)</span>
-                </span>
-                <span className="text-[10px] text-slate-500 inline-flex items-center gap-1">
-                  <Clock size={10} /> ১২ ঘণ্টা পর অটো-ডিলিট
-                </span>
-              </div>
-              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-                {pendingAttachments.map((att) => (
-                  <div
-                    key={att.id}
-                    className="relative shrink-0 group animate-in fade-in zoom-in-95 duration-200"
-                  >
-                    {att.kind === "image" ? (
-                      <div className="w-14 h-14 rounded-xl overflow-hidden border border-slate-200 bg-white shadow-2xs">
-                        <img
-                          src={att.dataUrl}
-                          alt={att.name}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                    ) : (
-                      <div className="h-14 max-w-[135px] px-2.5 rounded-xl border border-slate-200 bg-white shadow-2xs flex items-center gap-2">
-                        <div className="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-                          <FileText size={14} />
-                        </div>
-                        <div className="min-w-0">
-                          <p className="text-[10.5px] font-bold text-slate-800 truncate">
-                            {att.name}
-                          </p>
-                          {att.sizeLabel && (
-                            <p className="text-[9.5px] text-slate-400">
-                              {att.sizeLabel}
-                            </p>
-                          )}
-                        </div>
-                      </div>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setPendingAttachments((prev) =>
-                          prev.filter((item) => item.id !== att.id)
-                        )
-                      }
-                      aria-label={`Remove ${att.name}`}
-                      className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-slate-900 hover:bg-red-600 text-white flex items-center justify-center shadow-sm transition-colors cursor-pointer"
-                    >
-                      <X size={11} />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Hidden File Inputs for Camera, Photos, and Files */}
-          <input
-            ref={cameraInputRef}
-            type="file"
-            accept="image/*"
-            capture="environment"
-            className="hidden"
-            onChange={(e) => void handleAttachmentFilesSelected(e, "image")}
-          />
-          <input
-            ref={photosInputRef}
-            type="file"
-            accept="image/*"
-            multiple
-            className="hidden"
-            onChange={(e) => void handleAttachmentFilesSelected(e, "image")}
-          />
-          <input
-            ref={filesInputRef}
-            type="file"
-            accept=".pdf,.txt,.csv,.md,.doc,.docx,.json,image/*"
-            multiple
-            className="hidden"
-            onChange={(e) => void handleAttachmentFilesSelected(e)}
-          />
-
-          {/* Input Bar */}
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (isDictating) stopVoiceDictation();
-              handleSend();
-            }}
-            className="relative px-2.5 py-2.5 bg-white border-t border-slate-100 flex items-center gap-2 shrink-0"
-          >
-            {/* + Attachment Button + Animated Popup (Camera, Photos, Files) */}
-            <div className="relative shrink-0" ref={attachMenuRef}>
-              <div
-                className={`absolute bottom-12 left-0 w-52 bg-white rounded-2xl shadow-[0_14px_40px_-8px_rgba(15,44,89,0.28)] border border-slate-200 p-1.5 z-40 origin-bottom-left transition-all duration-200 ease-out ${
-                  showAttachMenu
-                    ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
-                    : "opacity-0 scale-90 translate-y-2 pointer-events-none"
-                }`}
-                aria-hidden={!showAttachMenu}
-              >
-                <div className="px-2.5 py-1 flex items-center justify-between text-[10px] font-bold text-slate-400 border-b border-slate-100 mb-1">
-                  <span>যুক্ত করুন (সর্বোচ্চ ৩টি)</span>
-                  <span className="text-[9.5px] text-emerald-600">১২ঘণ্টা মেয়াদ</span>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => cameraInputRef.current?.click()}
-                  className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-sky-50/90 text-left transition-all group/item cursor-pointer"
-                >
-                  <span className="w-8 h-8 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
-                    <Camera size={16} />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-xs font-bold text-slate-800 leading-tight">
-                      Camera
-                    </p>
-                    <p className="text-[10px] text-slate-500">
-                      সরাসরি ছবি তুলুন
-                    </p>
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => photosInputRef.current?.click()}
-                  className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-emerald-50/90 text-left transition-all group/item cursor-pointer"
-                >
-                  <span className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
-                    <ImageIcon size={16} />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-xs font-bold text-slate-800 leading-tight">
-                      Photos
-                    </p>
-                    <p className="text-[10px] text-slate-500">
-                      গ্যালারি থেকে ছবি
-                    </p>
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => filesInputRef.current?.click()}
-                  className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-amber-50/90 text-left transition-all group/item cursor-pointer"
-                >
-                  <span className="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
-                    <FileText size={16} />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-xs font-bold text-slate-800 leading-tight">
-                      Files
-                    </p>
-                    <p className="text-[10px] text-slate-500">
-                      PDF বা ডকুমেন্ট ফাইল
-                    </p>
-                  </div>
-                </button>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => {
-                  if (!requireChatAuthOrRun({ type: "attach" })) return;
-                  setShowAttachMenu((v) => !v);
-                }}
-                title="ছবি বা ফাইল যুক্ত করুন"
-                aria-label="Add camera, photos, or files"
-                aria-expanded={showAttachMenu}
-                className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer ${
-                  showAttachMenu
-                    ? "bg-[#0F2C59] text-white shadow-sm"
-                    : "bg-slate-100 hover:bg-slate-200/80 text-slate-700"
-                }`}
-              >
-                <Plus
-                  size={18}
-                  strokeWidth={2}
-                  className={`transition-transform duration-200 ${
-                    showAttachMenu ? "rotate-45" : "rotate-0"
-                  }`}
-                />
-              </button>
-            </div>
-
-            <div className="flex-1 min-w-0 flex items-center gap-1 rounded-full bg-slate-100 focus-within:bg-white border border-slate-200/80 focus-within:ring-2 focus-within:ring-[#0F2C59]/20 pl-3.5 pr-1.5 py-1 transition-all">
+              {/* Hidden File Inputs for Camera, Photos, and Files */}
               <input
-                ref={inputRef}
-                type="text"
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                placeholder={isDictating ? "শুনছি... কথা বলুন" : animatedPlaceholder}
-                className="flex-1 min-w-0 bg-transparent text-xs sm:text-[13px] py-1.5 text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                ref={cameraInputRef}
+                type="file"
+                accept="image/*"
+                capture="environment"
+                className="hidden"
+                onChange={(e) => void handleAttachmentFilesSelected(e, "image")}
+              />
+              <input
+                ref={photosInputRef}
+                type="file"
+                accept="image/*"
+                multiple
+                className="hidden"
+                onChange={(e) => void handleAttachmentFilesSelected(e, "image")}
+              />
+              <input
+                ref={filesInputRef}
+                type="file"
+                accept=".pdf,.txt,.csv,.md,.doc,.docx,.json,image/*"
+                multiple
+                className="hidden"
+                onChange={(e) => void handleAttachmentFilesSelected(e)}
               />
 
-              {((!input.trim() && pendingAttachments.length === 0) || isDictating) && (
-                <button
-                  type="button"
-                  onClick={toggleVoiceDictation}
-                  disabled={isSending}
-                  title={
-                    isDictating
-                      ? "কথা বলা থামিয়ে উত্তর নিন"
-                      : "মুখে বলে লিখে উত্তর পান"
-                  }
-                  aria-label={
-                    isDictating ? "Stop voice dictation" : "Voice dictation"
-                  }
-                  className={`w-8 h-8 rounded-full flex items-center justify-center transition shrink-0 cursor-pointer disabled:opacity-40 ${
-                    isDictating
-                      ? "bg-red-500 text-white animate-pulse shadow-sm"
-                      : "text-slate-500 hover:text-slate-800 hover:bg-slate-200/70"
-                  }`}
-                >
-                  <Mic size={16} />
-                </button>
-              )}
-
-              {mode === "ai" &&
-              !input.trim() &&
-              pendingAttachments.length === 0 &&
-              !isDictating ? (
-                <button
-                  type="button"
-                  onClick={startVoiceCall}
-                  title="Nova AI-কে রিয়েল-টাইম ভয়েস কল করুন"
-                  aria-label="Start Nova AI Voice Call"
-                  className="w-8 h-8 rounded-full bg-slate-950 hover:bg-slate-800 text-white flex items-center justify-center shadow-sm transition hover:scale-[1.03] shrink-0 cursor-pointer"
-                >
-                  <svg
-                    viewBox="0 0 20 20"
-                    className="w-4 h-4"
-                    fill="currentColor"
-                    aria-hidden="true"
+              {/* Input Bar */}
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (isDictating) stopVoiceDictation();
+                  handleSend();
+                }}
+                className="relative px-2.5 py-2.5 bg-white border-t border-slate-100 flex items-center gap-2 shrink-0"
+              >
+                {/* + Attachment Button + Animated Popup (Camera, Photos, Files) */}
+                <div className="relative shrink-0" ref={attachMenuRef}>
+                  <div
+                    className={`absolute bottom-12 left-0 w-52 bg-white rounded-2xl shadow-[0_14px_40px_-8px_rgba(15,44,89,0.28)] border border-slate-200 p-1.5 z-40 origin-bottom-left transition-all duration-200 ease-out ${
+                      showAttachMenu
+                        ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
+                        : "opacity-0 scale-90 translate-y-2 pointer-events-none"
+                    }`}
+                    aria-hidden={!showAttachMenu}
                   >
-                    <rect x="2.2" y="7.5" width="2.2" height="5" rx="1.1" />
-                    <rect x="5.6" y="4.5" width="2.2" height="11" rx="1.1" />
-                    <rect x="9.0" y="2.5" width="2.2" height="15" rx="1.1" />
-                    <rect x="12.4" y="5.5" width="2.2" height="9" rx="1.1" />
-                    <rect x="15.8" y="7.5" width="2.2" height="5" rx="1.1" />
-                  </svg>
-                </button>
-              ) : (
-                <button
-                  type="submit"
-                  disabled={
-                    (!input.trim() && pendingAttachments.length === 0) ||
-                    isSending
-                  }
-                  title="পাঠান"
-                  aria-label="Send message"
-                  className="w-8 h-8 rounded-full bg-slate-950 hover:bg-slate-800 text-white flex items-center justify-center shadow-sm disabled:opacity-35 transition shrink-0 cursor-pointer"
-                >
-                  {isSending ? (
-                    <Loader2 size={14} className="animate-spin" />
-                  ) : (
-                    <Send size={14} />
+                    <div className="px-2.5 py-1 flex items-center justify-between text-[10px] font-bold text-slate-400 border-b border-slate-100 mb-1">
+                      <span>যুক্ত করুন (সর্বোচ্চ ৩টি)</span>
+                      <span className="text-[9.5px] text-emerald-600">
+                        ১২ঘণ্টা মেয়াদ
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => cameraInputRef.current?.click()}
+                      className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-sky-50/90 text-left transition-all group/item cursor-pointer"
+                    >
+                      <span className="w-8 h-8 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
+                        <Camera size={16} />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-slate-800 leading-tight">
+                          Camera
+                        </p>
+                        <p className="text-[10px] text-slate-500">
+                          সরাসরি ছবি তুলুন
+                        </p>
+                      </div>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => photosInputRef.current?.click()}
+                      className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-emerald-50/90 text-left transition-all group/item cursor-pointer"
+                    >
+                      <span className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
+                        <ImageIcon size={16} />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-slate-800 leading-tight">
+                          Photos
+                        </p>
+                        <p className="text-[10px] text-slate-500">
+                          গ্যালারি থেকে ছবি
+                        </p>
+                      </div>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => filesInputRef.current?.click()}
+                      className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-amber-50/90 text-left transition-all group/item cursor-pointer"
+                    >
+                      <span className="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
+                        <FileText size={16} />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-slate-800 leading-tight">
+                          Files
+                        </p>
+                        <p className="text-[10px] text-slate-500">
+                          PDF বা ডকুমেন্ট ফাইল
+                        </p>
+                      </div>
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!requireChatAuthOrRun({ type: "attach" })) return;
+                      setShowAttachMenu((v) => !v);
+                    }}
+                    title="ছবি বা ফাইল যুক্ত করুন"
+                    aria-label="Add camera, photos, or files"
+                    aria-expanded={showAttachMenu}
+                    className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer ${
+                      showAttachMenu
+                        ? "bg-[#0F2C59] text-white shadow-sm"
+                        : "bg-slate-100 hover:bg-slate-200/80 text-slate-700"
+                    }`}
+                  >
+                    <Plus
+                      size={18}
+                      strokeWidth={2}
+                      className={`transition-transform duration-200 ${
+                        showAttachMenu ? "rotate-45" : "rotate-0"
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                <div className="flex-1 min-w-0 flex items-center gap-1 rounded-full bg-slate-100 focus-within:bg-white border border-slate-200/80 focus-within:ring-2 focus-within:ring-[#0F2C59]/20 pl-3.5 pr-1.5 py-1 transition-all">
+                  <input
+                    ref={inputRef}
+                    type="text"
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    placeholder={
+                      isDictating ? "শুনছি... কথা বলুন" : animatedPlaceholder
+                    }
+                    className="flex-1 min-w-0 bg-transparent text-xs sm:text-[13px] py-1.5 text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                  />
+
+                  {((!input.trim() && pendingAttachments.length === 0) ||
+                    isDictating) && (
+                    <button
+                      type="button"
+                      onClick={toggleVoiceDictation}
+                      disabled={isSending}
+                      title={
+                        isDictating
+                          ? "কথা বলা থামিয়ে উত্তর নিন"
+                          : "মুখে বলে লিখে উত্তর পান"
+                      }
+                      aria-label={
+                        isDictating ? "Stop voice dictation" : "Voice dictation"
+                      }
+                      className={`w-8 h-8 rounded-full flex items-center justify-center transition shrink-0 cursor-pointer disabled:opacity-40 ${
+                        isDictating
+                          ? "bg-red-500 text-white animate-pulse shadow-sm"
+                          : "text-slate-500 hover:text-slate-800 hover:bg-slate-200/70"
+                      }`}
+                    >
+                      <Mic size={16} />
+                    </button>
                   )}
-                </button>
-              )}
-            </div>
-          </form>
+
+                  {mode === "ai" &&
+                  !input.trim() &&
+                  pendingAttachments.length === 0 &&
+                  !isDictating ? (
+                    <button
+                      type="button"
+                      onClick={startVoiceCall}
+                      title="Nova AI-কে রিয়েল-টাইম ভয়েস কল করুন"
+                      aria-label="Start Nova AI Voice Call"
+                      className="w-8 h-8 rounded-full bg-slate-950 hover:bg-slate-800 text-white flex items-center justify-center shadow-sm transition hover:scale-[1.03] shrink-0 cursor-pointer"
+                    >
+                      <svg
+                        viewBox="0 0 20 20"
+                        className="w-4 h-4"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <rect x="2.2" y="7.5" width="2.2" height="5" rx="1.1" />
+                        <rect
+                          x="5.6"
+                          y="4.5"
+                          width="2.2"
+                          height="11"
+                          rx="1.1"
+                        />
+                        <rect
+                          x="9.0"
+                          y="2.5"
+                          width="2.2"
+                          height="15"
+                          rx="1.1"
+                        />
+                        <rect
+                          x="12.4"
+                          y="5.5"
+                          width="2.2"
+                          height="9"
+                          rx="1.1"
+                        />
+                        <rect
+                          x="15.8"
+                          y="7.5"
+                          width="2.2"
+                          height="5"
+                          rx="1.1"
+                        />
+                      </svg>
+                    </button>
+                  ) : (
+                    <button
+                      type="submit"
+                      disabled={
+                        (!input.trim() && pendingAttachments.length === 0) ||
+                        isSending
+                      }
+                      title="পাঠান"
+                      aria-label="Send message"
+                      className="w-8 h-8 rounded-full bg-slate-950 hover:bg-slate-800 text-white flex items-center justify-center shadow-sm disabled:opacity-35 transition shrink-0 cursor-pointer"
+                    >
+                      {isSending ? (
+                        <Loader2 size={14} className="animate-spin" />
+                      ) : (
+                        <Send size={14} />
+                      )}
+                    </button>
+                  )}
+                </div>
+              </form>
             </>
           )}
         </div>

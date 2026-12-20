@@ -2712,7 +2712,7 @@ function SubjectDetailsContent() {
                       type="button"
                       onClick={() => {
                         setSelectedPaymentGateway("bkash");
-                        copyNumber("01712592519", "bKash");
+                        copyNumber("01723464173", "bKash");
                       }}
                       className={`p-2.5 rounded-xl bg-pink-50 border text-left hover:bg-pink-100 transition cursor-pointer flex items-center justify-between ${
                         selectedPaymentGateway.toLowerCase() === "bkash"
@@ -2730,7 +2730,7 @@ function SubjectDetailsContent() {
                           )}
                         </div>
                         <div className="font-mono text-slate-800 font-bold text-xs mt-0.5">
-                          01712592519
+                          01723464173
                         </div>
                       </div>
                       <FaCopy className="w-3 h-3 text-pink-600" />
@@ -2740,7 +2740,7 @@ function SubjectDetailsContent() {
                       type="button"
                       onClick={() => {
                         setSelectedPaymentGateway("nagad");
-                        copyNumber("01712592519", "Nagad");
+                        copyNumber("01723464173", "Nagad");
                       }}
                       className={`p-2.5 rounded-xl bg-amber-50 border text-left hover:bg-amber-100 transition cursor-pointer flex items-center justify-between ${
                         selectedPaymentGateway.toLowerCase() === "nagad"
@@ -2758,7 +2758,7 @@ function SubjectDetailsContent() {
                           )}
                         </div>
                         <div className="font-mono text-slate-800 font-bold text-xs mt-0.5">
-                          01712592519
+                          01723464173
                         </div>
                       </div>
                       <FaCopy className="w-3 h-3 text-amber-700" />
@@ -2768,7 +2768,7 @@ function SubjectDetailsContent() {
                       type="button"
                       onClick={() => {
                         setSelectedPaymentGateway("rocket");
-                        copyNumber("017125925194", "Rocket");
+                        copyNumber("017234641734", "Rocket");
                       }}
                       className={`p-2.5 rounded-xl bg-purple-50 border text-left hover:bg-purple-100 transition cursor-pointer flex items-center justify-between ${
                         selectedPaymentGateway.toLowerCase() === "rocket"
@@ -2787,7 +2787,7 @@ function SubjectDetailsContent() {
                           )}
                         </div>
                         <div className="font-mono text-slate-800 font-bold text-xs mt-0.5">
-                          017125925194
+                          017234641734
                         </div>
                       </div>
                       <FaCopy className="w-3 h-3 text-purple-600" />
@@ -2797,7 +2797,7 @@ function SubjectDetailsContent() {
                       type="button"
                       onClick={() => {
                         setSelectedPaymentGateway("upay");
-                        copyNumber("01712592519", "Upay");
+                        copyNumber("01723464173", "Upay");
                       }}
                       className={`p-2.5 rounded-xl bg-blue-50 border text-left hover:bg-blue-100 transition cursor-pointer flex items-center justify-between ${
                         selectedPaymentGateway.toLowerCase() === "upay"
@@ -2815,7 +2815,7 @@ function SubjectDetailsContent() {
                           )}
                         </div>
                         <div className="font-mono text-slate-800 font-bold text-xs mt-0.5">
-                          01712592519
+                          01723464173
                         </div>
                       </div>
                       <FaCopy className="w-3 h-3 text-blue-600" />
@@ -2905,8 +2905,8 @@ function SubjectDetailsContent() {
                 <div className="text-center text-xs text-slate-500 pt-1 flex items-center justify-center gap-1.5">
                   <span>যেকোনো প্রয়োজনে কল করুন:</span>
                   <a
-                    href="tel:01712592519"
-                    onClick={() => copyNumber("01712592519", "হেল্পলাইন")}
+                    href="tel:01723464173"
+                    onClick={() => copyNumber("01723464173", "হেল্পলাইন")}
                     className="font-bold text-[#C8102E] hover:underline flex items-center gap-1"
                   >
                     <FaPhone className="w-2.5 h-2.5" />

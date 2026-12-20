@@ -28,7 +28,7 @@ export async function POST(request: Request) {
         {
           status: 429,
           headers: { "Retry-After": String(rateCheck.retryAfter) },
-        }
+        },
       );
     }
 
@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     if (!email || typeof email !== "string" || !email.includes("@")) {
       return NextResponse.json(
         { error: "অনুগ্রহ করে একটি সঠিক ইমেইল ঠিকানা প্রদান করুন।" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -51,9 +51,7 @@ export async function POST(request: Request) {
     });
 
     // Ensure Master Admin email is also recoverable if present in env
-    const adminEnvEmail = (
-      process.env.ADMIN_EMAIL || "shikkhanova@gmail.com"
-    )
+    const adminEnvEmail = (process.env.ADMIN_EMAIL || "shikkhanova@gmail.com")
       .toLowerCase()
       .trim();
 
@@ -66,7 +64,7 @@ export async function POST(request: Request) {
           email: adminEnvEmail,
           password: "master_admin_placeholder",
           role: "ADMIN",
-          phone: process.env.NEXT_PUBLIC_PHONE || "01712592519",
+          phone: process.env.NEXT_PUBLIC_PHONE || "01723464173",
         },
         select: { id: true, name: true, email: true },
       });
@@ -75,7 +73,7 @@ export async function POST(request: Request) {
     if (!user) {
       return NextResponse.json(
         { error: "এই ইমেইল ঠিকানায় কোনো নিবন্ধিত অ্যাকাউন্ট পাওয়া যায়নি।" },
-        { status: 404 }
+        { status: 404 },
       );
     }
 
@@ -85,7 +83,7 @@ export async function POST(request: Request) {
           error:
             "ইমেইল সার্ভিস এখনো কনফিগার করা হয়নি। অনুগ্রহ করে .env ফাইলে GMAIL_USER ও GMAIL_PASS (অথবা RESEND_API_KEY) সেট করুন।",
         },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
@@ -124,15 +122,19 @@ export async function POST(request: Request) {
             delivery.error ||
             "ভেরিফিকেশন কোড পাঠাতে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
         },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
     return NextResponse.json({
-      message: "আপনার ইমেইল ঠিকানায় ৬ ডিজিটের একটি ভেরিফিকেশন কোড পাঠানো হয়েছে।",
+      message:
+        "আপনার ইমেইল ঠিকানায় ৬ ডিজিটের একটি ভেরিফিকেশন কোড পাঠানো হয়েছে।",
     });
   } catch (error: unknown) {
-    const msg = error instanceof Error ? error.message : "Failed to send verification code.";
+    const msg =
+      error instanceof Error
+        ? error.message
+        : "Failed to send verification code.";
     console.error("Error sending reset code:", error);
     return NextResponse.json({ error: msg }, { status: 500 });
   }

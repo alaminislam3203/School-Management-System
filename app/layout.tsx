@@ -252,7 +252,7 @@ const organizationJsonLd = {
       image: "https://shikkhanova.com/og-image.png",
       description:
         "৪র্থ থেকে দ্বাদশ (HSC) শ্রেণি পর্যন্ত ডিজিটাল শিক্ষা, অনলাইন কুইজ, মডেল টেস্ট, লেকচার শিট ও পরীক্ষার ফলাফল ব্যবস্থাপনা একাডেমি।",
-      telephone: "01712592519",
+      telephone: "01723464173",
       email: "shikkhanova@gmail.com",
       address: {
         "@type": "PostalAddress",
@@ -286,7 +286,7 @@ const organizationJsonLd = {
         "শিক্ষানোভা",
       ],
       url: "https://shikkhanova.com",
-      telephone: "01712592519",
+      telephone: "01723464173",
       priceRange: "৳1200",
       image: "https://shikkhanova.com/og-image.png",
       address: {
@@ -575,7 +575,10 @@ export default async function RootLayout({
           content={appearance.accentColor}
         />
         <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta
+          name="apple-mobile-web-app-status-bar-style"
+          content="black-translucent"
+        />
         <meta name="apple-mobile-web-app-title" content="শিক্ষানোভা" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <style

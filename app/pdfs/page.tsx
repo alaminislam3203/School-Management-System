@@ -260,7 +260,8 @@ export default function PdfsPage() {
               প্রিন্টেড বই, গাইড ও শিক্ষা সামগ্রী খুঁজছেন?
             </h4>
             <p className="text-xs text-slate-600">
-              সারা দেশে হোম ডেলিভারিসহ আমাদের অফিশিয়াল শপ থেকে সরাসরি অর্ডার করুন।
+              সারা দেশে হোম ডেলিভারিসহ আমাদের অফিশিয়াল শপ থেকে সরাসরি অর্ডার
+              করুন।
             </p>
           </div>
         </div>
@@ -328,13 +329,13 @@ export default function PdfsPage() {
 
         <div className="rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border border-slate-200/80 bg-white">
           <a
-            href="tel:01712592519"
+            href="tel:01723464173"
             aria-label="বিকাশ, নগদ, রকেট বা উপায় নম্বরে ফি পাঠাতে কল করুন ০১৭১২৫৯২৫১৯"
             className="block w-full group"
           >
             <img
               src="/banners/pdf-page-banner.webp"
-              alt="চতুর্থ থেকে দ্বাদশ শ্রেণির স্মার্ট হ্যান্ডনোট ও এক্সক্লুসিভ সাজেশন • বিকাশ, নগদ, রকেট, উপায়: 01712592519"
+              alt="চতুর্থ থেকে দ্বাদশ শ্রেণির স্মার্ট হ্যান্ডনোট ও এক্সক্লুসিভ সাজেশন • বিকাশ, নগদ, রকেট, উপায়: 01723464173"
               className="w-full h-auto object-cover group-hover:scale-[1.005] transition-transform duration-300"
             />
           </a>
@@ -351,7 +352,7 @@ export default function PdfsPage() {
               <p className="text-[11px] text-slate-300 font-medium">
                 সেন্ড মানি করার পার্সোনাল নম্বর:{" "}
                 <strong className="text-amber-300 font-mono font-black text-xs sm:text-sm">
-                  01712592519
+                  01723464173
                 </strong>
               </p>
             </div>

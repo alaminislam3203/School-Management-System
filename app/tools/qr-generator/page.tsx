@@ -82,7 +82,7 @@ function drawRoundedRect(
   y: number,
   w: number,
   h: number,
-  r: number
+  r: number,
 ) {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
@@ -139,8 +139,8 @@ async function composeQrImage(opts: {
     frameStyle === "none"
       ? qrSize
       : frameStyle === "top_bottom"
-      ? qrSize + pad * 2 + bannerHeight
-      : qrSize + pad + bannerHeight + Math.round(pad * 0.6);
+        ? qrSize + pad * 2 + bannerHeight
+        : qrSize + pad + bannerHeight + Math.round(pad * 0.6);
 
   const out = document.createElement("canvas");
   out.width = totalW;
@@ -179,7 +179,7 @@ async function composeQrImage(opts: {
     ctx.fillText(
       (frameText || "SCAN ME").slice(0, 22),
       totalW / 2,
-      banY + banH / 2
+      banY + banH / 2,
     );
   } else if (frameStyle === "rounded_card") {
     drawRoundedRect(ctx, 6, 6, totalW - 12, totalH - 12, 36);
@@ -198,7 +198,7 @@ async function composeQrImage(opts: {
     ctx.fillText(
       (frameText || "SCAN ME").slice(0, 22),
       totalW / 2,
-      qrY + qrSize + bannerHeight * 0.52
+      qrY + qrSize + bannerHeight * 0.52,
     );
   } else if (frameStyle === "top_bottom") {
     ctx.fillStyle = frameColor;
@@ -207,7 +207,7 @@ async function composeQrImage(opts: {
       0,
       totalH - Math.round(bannerHeight * 0.75),
       totalW,
-      Math.round(bannerHeight * 0.75)
+      Math.round(bannerHeight * 0.75),
     );
 
     qrX = pad;
@@ -221,7 +221,7 @@ async function composeQrImage(opts: {
     ctx.fillText(
       (frameText || "SCAN ME").slice(0, 22),
       totalW / 2,
-      totalH - Math.round(bannerHeight * 0.37)
+      totalH - Math.round(bannerHeight * 0.37),
     );
   } else {
     ctx.drawImage(qrCanvas, 0, 0);
@@ -478,7 +478,11 @@ export default function QrGeneratorPage() {
     setOpenAccordion((prev) => (prev === key ? null : key));
   };
 
-  const TABS: { id: QrTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+  const TABS: {
+    id: QrTab;
+    label: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }[] = [
     { id: "url", label: "URL", icon: FaLink },
     { id: "text", label: "Text", icon: FaFileLines },
     { id: "email", label: "Email", icon: FaEnvelope },
@@ -493,7 +497,9 @@ export default function QrGeneratorPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 text-xs font-bold text-slate-500 mb-1">
-            <Link href="/" className="hover:text-slate-800">হোম</Link>
+            <Link href="/" className="hover:text-slate-800">
+              হোম
+            </Link>
             <span>/</span>
             <span>টুলস</span>
             <span>/</span>
@@ -503,7 +509,8 @@ export default function QrGeneratorPage() {
             QR Code জেনারেটর
           </h1>
           <p className="text-xs text-slate-500 font-medium">
-            URL, Text, Email, SMS, WiFi ও V-Card-এর জন্য ফ্রেম, রঙ ও লোগোসহ কাস্টম QR Code তৈরি করুন।
+            URL, Text, Email, SMS, WiFi ও V-Card-এর জন্য ফ্রেম, রঙ ও লোগোসহ
+            কাস্টম QR Code তৈরি করুন।
           </p>
         </div>
 
@@ -598,7 +605,7 @@ export default function QrGeneratorPage() {
                   type="tel"
                   value={smsPhone}
                   onChange={(e) => setSmsPhone(e.target.value)}
-                  placeholder="মোবাইল নম্বর (যেমন: 01712592519)"
+                  placeholder="মোবাইল নম্বর (যেমন: 01723464173)"
                   className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium"
                 />
                 <textarea
@@ -737,7 +744,10 @@ export default function QrGeneratorPage() {
                     <div className="grid grid-cols-2 gap-1.5">
                       {[
                         { id: "none" as const, label: "No Frame" },
-                        { id: "bottom_banner" as const, label: "Bottom Banner" },
+                        {
+                          id: "bottom_banner" as const,
+                          label: "Bottom Banner",
+                        },
                         { id: "rounded_card" as const, label: "Rounded Card" },
                         { id: "top_bottom" as const, label: "Top & Bottom" },
                       ].map((f) => (
@@ -798,21 +808,25 @@ export default function QrGeneratorPage() {
                         QR Dots Color
                       </span>
                       <div className="flex items-center gap-1.5">
-                        {["#000000", "#0A1E3C", "#0d6efd", "#C8102E", "#059669"].map(
-                          (c) => (
-                            <button
-                              key={c}
-                              type="button"
-                              onClick={() => setFgColor(c)}
-                              className={`w-5 h-5 rounded-full border cursor-pointer ${
-                                fgColor === c
-                                  ? "ring-2 ring-amber-400 border-white"
-                                  : "border-slate-300"
-                              }`}
-                              style={{ backgroundColor: c }}
-                            />
-                          )
-                        )}
+                        {[
+                          "#000000",
+                          "#0A1E3C",
+                          "#0d6efd",
+                          "#C8102E",
+                          "#059669",
+                        ].map((c) => (
+                          <button
+                            key={c}
+                            type="button"
+                            onClick={() => setFgColor(c)}
+                            className={`w-5 h-5 rounded-full border cursor-pointer ${
+                              fgColor === c
+                                ? "ring-2 ring-amber-400 border-white"
+                                : "border-slate-300"
+                            }`}
+                            style={{ backgroundColor: c }}
+                          />
+                        ))}
                         <input
                           type="color"
                           value={fgColor}
@@ -1038,9 +1052,12 @@ export default function QrGeneratorPage() {
             <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 font-black text-xs">
               ১
             </span>
-            <h3 className="text-sm font-black text-slate-800">তথ্য নির্বাচন করুন</h3>
+            <h3 className="text-sm font-black text-slate-800">
+              তথ্য নির্বাচন করুন
+            </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              বাম পাশের ট্যাব থেকে <strong>URL, Text, Email, SMS, WiFi</strong> অথবা <strong>V-Card</strong> বেছে নিয়ে প্রয়োজনীয় তথ্য লিখুন।
+              বাম পাশের ট্যাব থেকে <strong>URL, Text, Email, SMS, WiFi</strong>{" "}
+              অথবা <strong>V-Card</strong> বেছে নিয়ে প্রয়োজনীয় তথ্য লিখুন।
             </p>
           </div>
 
@@ -1048,9 +1065,12 @@ export default function QrGeneratorPage() {
             <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 font-black text-xs">
               ২
             </span>
-            <h3 className="text-sm font-black text-slate-800">Frames, Colors ও Logo সাজান</h3>
+            <h3 className="text-sm font-black text-slate-800">
+              Frames, Colors ও Logo সাজান
+            </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              ডান পাশের <strong>Frames, Colors, Logo</strong> এবং <strong>Presets</strong> অপশন থেকে আপনার পছন্দমতো ডিজাইন সেট করুন।
+              ডান পাশের <strong>Frames, Colors, Logo</strong> এবং{" "}
+              <strong>Presets</strong> অপশন থেকে আপনার পছন্দমতো ডিজাইন সেট করুন।
             </p>
           </div>
 
@@ -1058,9 +1078,13 @@ export default function QrGeneratorPage() {
             <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 font-black text-xs">
               ৩
             </span>
-            <h3 className="text-sm font-black text-slate-800">PNG বা SVG ডাউনলোড</h3>
+            <h3 className="text-sm font-black text-slate-800">
+              PNG বা SVG ডাউনলোড
+            </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              নিচের <strong>Download</strong> বাটনে ক্লিক করে <strong>HD PNG (1024px)</strong> বা <strong>SVG</strong> ফরম্যাটে ডাউনলোড করুন।
+              নিচের <strong>Download</strong> বাটনে ক্লিক করে{" "}
+              <strong>HD PNG (1024px)</strong> বা <strong>SVG</strong> ফরম্যাটে
+              ডাউনলোড করুন।
             </p>
           </div>
         </div>
@@ -1068,7 +1092,10 @@ export default function QrGeneratorPage() {
         <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 flex items-start gap-3">
           <FaLightbulb className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
           <p className="text-xs text-emerald-900 leading-relaxed">
-            <strong>টিপস:</strong> প্রশ্নপত্র বা লেকচার শিটে প্রিন্টের জন্য <strong>Frames → Bottom Banner</strong> দিয়ে <em>&quot;SCAN ME&quot;</em> লিখুন এবং <strong>HD PNG (1024px)</strong> ডাউনলোড করুন।
+            <strong>টিপস:</strong> প্রশ্নপত্র বা লেকচার শিটে প্রিন্টের জন্য{" "}
+            <strong>Frames → Bottom Banner</strong> দিয়ে{" "}
+            <em>&quot;SCAN ME&quot;</em> লিখুন এবং{" "}
+            <strong>HD PNG (1024px)</strong> ডাউনলোড করুন।
           </p>
         </div>
       </div>

@@ -26,10 +26,10 @@ import {
 } from "react-icons/fa6";
 import { TbCashBanknote } from "react-icons/tb";
 
-const BKASH_NUMBER = "01712592519";
-const NAGAD_NUMBER = "01712592519";
-const ROCKET_NUMBER = "01712592519";
-const UPAY_NUMBER = "01712592519";
+const BKASH_NUMBER = "01723464173";
+const NAGAD_NUMBER = "01723464173";
+const ROCKET_NUMBER = "01723464173";
+const UPAY_NUMBER = "01723464173";
 const DEFAULT_FEE_AMOUNT = 1200;
 
 const PAYMENT_METHODS_CONFIG = [
@@ -254,8 +254,8 @@ export default function PayFeePage() {
             <FaPhone className="w-3 h-3 text-[#C8102E]" />
             <span>হেল্পলাইন:</span>
             <a
-              href="tel:01712592519"
-              onClick={() => handleCopyNumber("01712592519", "হেল্পলাইন")}
+              href="tel:01723464173"
+              onClick={() => handleCopyNumber("01723464173", "হেল্পলাইন")}
               className="text-[#C8102E] font-black hover:underline cursor-pointer flex items-center gap-1 group/call"
               title="কল করতে ও নম্বর কপি করতে ক্লিক করুন"
             >
@@ -793,9 +793,9 @@ export default function PayFeePage() {
                   পরিচালক হেল্পলাইন:
                 </span>
                 <a
-                  href="tel:01712592519"
+                  href="tel:01723464173"
                   onClick={() =>
-                    handleCopyNumber("01712592519", "পরিচালক হেল্পলাইন")
+                    handleCopyNumber("01723464173", "পরিচালক হেল্পলাইন")
                   }
                   className="font-mono text-sm font-black text-emerald-400 hover:text-emerald-300 flex items-center gap-1.5 cursor-pointer group/call"
                   title="কল করতে ও নম্বর কপি করতে ক্লিক করুন"

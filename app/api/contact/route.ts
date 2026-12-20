@@ -85,7 +85,7 @@ export async function POST(req: Request) {
     const adminEmail =
       process.env.ADMIN_EMAIL ||
       process.env.GMAIL_USER ||
-      "robiulnil101@gmail.com";
+      "ncasn2019@gmail.com";
     sendBrandEmail({
       to: adminEmail,
       replyTo: email,

@@ -33,9 +33,7 @@ export async function GET(req: Request) {
     const roleFilter = (searchParams.get("role") || "ALL").toUpperCase();
     const statusFilter = (searchParams.get("status") || "ALL").toUpperCase();
 
-    const mainAdminEmail = (
-      process.env.ADMIN_EMAIL || "robiulnil101@gmail.com"
-    )
+    const mainAdminEmail = (process.env.ADMIN_EMAIL || "ncasn2019@gmail.com")
       .toLowerCase()
       .trim();
 
@@ -89,7 +87,7 @@ export async function GET(req: Request) {
         name: "শিক্ষানোভা মাস্টার অ্যাডমিন",
         email: mainAdminEmail,
         image: null,
-        phone: "01712592519",
+        phone: "01723464173",
         role: "ADMIN",
         classGrade: null,
         rollNumber: null,
@@ -107,9 +105,7 @@ export async function GET(req: Request) {
     formatted.sort((a, b) => {
       if (a.isMainAdmin && !b.isMainAdmin) return -1;
       if (!a.isMainAdmin && b.isMainAdmin) return 1;
-      return (
-        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-      );
+      return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
     });
 
     const stats = {
@@ -137,7 +133,7 @@ export async function GET(req: Request) {
     console.error("[/api/admin/users GET] error:", err);
     return NextResponse.json(
       { error: "ব্যবহারকারীর তালিকা লোড করা যায়নি" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -160,7 +156,9 @@ export async function POST(req: Request) {
     };
 
     const name = String(body.name || "").trim();
-    const email = String(body.email || "").trim().toLowerCase();
+    const email = String(body.email || "")
+      .trim()
+      .toLowerCase();
     const password = String(body.password || "");
     const rawRole = String(body.role || "STUDENT").toUpperCase();
     const role: "ADMIN" | "TEACHER" | "STUDENT" =
@@ -169,14 +167,14 @@ export async function POST(req: Request) {
     if (!name || !email || !email.includes("@")) {
       return NextResponse.json(
         { error: "সঠিক নাম ও ইমেইল ঠিকানা প্রদান করুন" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     if (password.length < 6) {
       return NextResponse.json(
         { error: "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -184,7 +182,7 @@ export async function POST(req: Request) {
     if (existing) {
       return NextResponse.json(
         { error: "এই ইমেইল দিয়ে ইতিমধ্যেই একটি অ্যাকাউন্ট রয়েছে" },
-        { status: 409 }
+        { status: 409 },
       );
     }
 
@@ -213,13 +211,13 @@ export async function POST(req: Request) {
         message: "নতুন ব্যবহারকারী সফলভাবে তৈরি হয়েছে",
         user: { id, name, email, role, phone, classGrade, rollNumber },
       },
-      { status: 201 }
+      { status: 201 },
     );
   } catch (err) {
     console.error("[/api/admin/users POST] error:", err);
     return NextResponse.json(
       { error: "ব্যবহারকারী তৈরি করতে সমস্যা হয়েছে" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

@@ -14,7 +14,7 @@ export async function getAdminIdentity(): Promise<AdminIdentity | null> {
     const session = await getServerSession(authOptions);
     if (!session?.user?.email) return null;
 
-    const adminEmail = (process.env.ADMIN_EMAIL || "robiulnil101@gmail.com")
+    const adminEmail = (process.env.ADMIN_EMAIL || "ncasn2019@gmail.com")
       .toLowerCase()
       .trim();
     const userEmail = session.user.email.toLowerCase().trim();

@@ -29,7 +29,7 @@ async function updateUserHandler(
     };
 
     const mainAdminEmail = (
-      process.env.ADMIN_EMAIL || "robiulnil101@gmail.com"
+      process.env.ADMIN_EMAIL || "ncasn2019@gmail.com"
     )
       .toLowerCase()
       .trim();
@@ -189,7 +189,7 @@ export async function DELETE(
     await ensureUserSecurityTables();
     const { id } = context.params;
     const mainAdminEmail = (
-      process.env.ADMIN_EMAIL || "robiulnil101@gmail.com"
+      process.env.ADMIN_EMAIL || "ncasn2019@gmail.com"
     )
       .toLowerCase()
       .trim();

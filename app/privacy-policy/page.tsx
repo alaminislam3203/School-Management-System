@@ -223,7 +223,7 @@ export default function PrivacyPolicyPage() {
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-semibold text-slate-700">
               <a
-                href="tel:01712592519"
+                href="tel:01723464173"
                 className="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-[#C8102E] transition"
               >
                 <FaPhone className="w-3.5 h-3.5 text-[#C8102E]" />

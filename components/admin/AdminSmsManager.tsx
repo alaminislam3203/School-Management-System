@@ -75,7 +75,7 @@ export default function AdminSmsManager() {
   const [sendingFee, setSendingFee] = useState<boolean>(false);
 
   // Test SMS State
-  const [testNumber, setTestNumber] = useState<string>("01712592519");
+  const [testNumber, setTestNumber] = useState<string>("01723464173");
   const [testMessage, setTestMessage] = useState<string>(
     "শিক্ষানোভা একাডেমি থেকে এটি একটি টেস্ট এসএমএস। বাল্ক এসএমএস সিস্টেম সফলভাবে সক্রিয় আছে!",
   );
@@ -176,7 +176,7 @@ export default function AdminSmsManager() {
     setFeeCustomMessage(
       `সম্মানিত অভিভাবক, আপনার সন্তানের ${feeMonth} মাসের অ্যাকাডেমিক কোচিং ফি ${
         feeAmount ? "৳" + feeAmount + " " : ""
-      }বকেয়া রয়েছে। অনুগ্রহ করে ${feeDueDate}-এর মধ্যে পরিশোধ করার জন্য অনুরোধ করা হলো। হেল্পলাইন: 01712592519 — শিক্ষানোভা একাডেমি`,
+      }বকেয়া রয়েছে। অনুগ্রহ করে ${feeDueDate}-এর মধ্যে পরিশোধ করার জন্য অনুরোধ করা হলো। হেল্পলাইন: 01723464173 — শিক্ষানোভা একাডেমি`,
     );
   }, [feeMonth, feeDueDate, feeAmount]);
 
@@ -856,7 +856,7 @@ export default function AdminSmsManager() {
               type="text"
               value={extraNumbers}
               onChange={(e) => setExtraNumbers(e.target.value)}
-              placeholder="যেমন: 01712592519, 01811223344"
+              placeholder="যেমন: 01723464173, 01811223344"
               className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-xs text-slate-800 focus:outline-none focus:border-[#0F2C59]"
             />
           </div>
@@ -929,7 +929,7 @@ export default function AdminSmsManager() {
                 rows={2}
                 value={directNumbers}
                 onChange={(e) => setDirectNumbers(e.target.value)}
-                placeholder="01712592519, 01899887766, 01911223344"
+                placeholder="01723464173, 01899887766, 01911223344"
                 className="w-full p-3.5 rounded-2xl border border-slate-200 bg-slate-50/50 text-sm font-mono text-slate-800 focus:outline-none focus:border-[#0F2C59]"
               />
             </div>

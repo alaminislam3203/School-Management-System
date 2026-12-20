@@ -4,7 +4,10 @@ import React from "react";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import { FaCircleCheck, FaLocationDot, FaPhone, FaCopy } from "react-icons/fa6";
-import { RevealText, GradientShimmerText } from "@/components/common/MotionText";
+import {
+  RevealText,
+  GradientShimmerText,
+} from "@/components/common/MotionText";
 
 // Decorative Section Header Component matching the reference editorial style
 function EditorialHeading({
@@ -555,10 +558,10 @@ export default function AboutPage() {
                 নীলফামারী সদর
               </span>
               <a
-                href="tel:01712592519"
+                href="tel:01723464173"
                 onClick={() => {
-                  navigator.clipboard?.writeText("01712592519");
-                  toast.success("হেল্পলাইন নম্বর (01712592519) কপি হয়েছে!");
+                  navigator.clipboard?.writeText("01723464173");
+                  toast.success("হেল্পলাইন নম্বর (01723464173) কপি হয়েছে!");
                 }}
                 className="inline-flex items-center gap-1.5 hover:text-white transition cursor-pointer"
                 title="কল ও কপি করুন"

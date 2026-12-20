@@ -61,7 +61,7 @@ export async function GET() {
 export async function POST(req: Request) {
   try {
     const session = await getServerSession(authOptions);
-    const adminEmail = 'robiulnil101@gmail.com';
+    const adminEmail = 'ncasn2019@gmail.com';
     const userRole = String(session?.user?.role || '').toUpperCase().trim();
     const userEmail = String(session?.user?.email || '').toLowerCase().trim();
     if (userRole !== 'ADMIN' && userEmail !== adminEmail) {

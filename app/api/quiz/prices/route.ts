@@ -18,7 +18,7 @@ export async function GET() {
 export async function POST(req: Request) {
   try {
     const session = await getServerSession(authOptions);
-    const adminEmail = (process.env.ADMIN_EMAIL || 'robiulnil101@gmail.com').toLowerCase().trim();
+    const adminEmail = (process.env.ADMIN_EMAIL || 'ncasn2019@gmail.com').toLowerCase().trim();
     const userRole = String(session?.user?.role || '').toUpperCase().trim();
     const userEmail = String(session?.user?.email || '').toLowerCase().trim();
     const isAdmin = userRole === 'ADMIN' || userEmail === adminEmail;

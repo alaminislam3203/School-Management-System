@@ -1,0 +1,538 @@
+"use client";
+
+import React, { useState, useEffect, useCallback } from "react";
+import toast from "react-hot-toast";
+import {
+  FaUserPlus,
+  FaCheck,
+  FaClock,
+  FaXmark,
+  FaPrint,
+  FaCommentSms,
+  FaRankingStar,
+  FaTrash,
+  FaMagnifyingGlass,
+} from "react-icons/fa6";
+
+interface AdmissionApp {
+  id: string;
+  applicationNo: string;
+  academicYear: string;
+  studentName: string;
+  studentNameBn?: string | null;
+  gender: string;
+  applyingClass: number;
+  guardianName: string;
+  guardianPhone: string;
+  guardianEmail?: string | null;
+  status: "PENDING" | "WAITLIST" | "APPROVED" | "REJECTED";
+  feeAmount: number;
+  feePaid: boolean;
+  paymentMethod?: string | null;
+  trxId?: string | null;
+  receiptNo?: string | null;
+  examRoll?: string | null;
+  examDate?: string | null;
+  examVenue?: string | null;
+  obtainedMarks?: number | null;
+  totalMarks?: number | null;
+  meritPosition?: number | null;
+  admissionResult: string;
+  createdAt: string;
+}
+
+export default function AdminAdmissionManager() {
+  const [apps, setApps] = useState<AdmissionApp[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [statusFilter, setStatusFilter] = useState("ALL");
+  const [classFilter, setClassFilter] = useState("ALL");
+  const [search, setSearch] = useState("");
+  const [smsModal, setSmsModal] = useState(false);
+  const [smsMessage, setSmsMessage] = useState(
+    "প্রিয় অভিভাবক, আপনার সন্তানের ভর্তি সংক্রান্ত আপডেট ও পরীক্ষার তারিখ জানতে আমাদের ওয়েবসাইট ভিজিট করুন।"
+  );
+  const [editingMarks, setEditingMarks] = useState<{
+    id: string;
+    marks: string;
+    examDate: string;
+    examVenue: string;
+  } | null>(null);
+
+  const fetchApps = useCallback(async () => {
+    setLoading(true);
+    try {
+      const params = new URLSearchParams();
+      if (statusFilter !== "ALL") params.set("status", statusFilter);
+      if (classFilter !== "ALL") params.set("classGrade", classFilter);
+      if (search.trim()) params.set("q", search.trim());
+      const res = await fetch(`/api/school/admissions?${params.toString()}`);
+      const data = await res.json();
+      if (res.ok) setApps(data.applications || []);
+      else toast.error(data.error || "ডেটা লোড করা যায়নি");
+    } catch {
+      toast.error("নেটওয়ার্ক সমস্যা");
+    } finally {
+      setLoading(false);
+    }
+  }, [statusFilter, classFilter, search]);
+
+  useEffect(() => {
+    fetchApps();
+  }, [fetchApps]);
+
+  const updateStatus = async (
+    id: string,
+    status: AdmissionApp["status"],
+    autoEnroll = false
+  ) => {
+    const t = toast.loading("আপডেট হচ্ছে...");
+    try {
+      const res = await fetch("/api/school/admissions", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, status, autoEnroll, sendSms: true }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        toast.success(
+          data.enrolledStudent
+            ? `অনুমোদিত ও শিক্ষার্থী হিসেবে যুক্ত (ID: ${data.enrolledStudent.studentId})`
+            : `স্ট্যাটাস ${status} করা হয়েছে ও SMS পাঠানো হয়েছে`,
+          { id: t }
+        );
+        fetchApps();
+      } else {
+        toast.error(data.error || "আপডেট ব্যর্থ", { id: t });
+      }
+    } catch {
+      toast.error("সার্ভার ত্রুটি", { id: t });
+    }
+  };
+
+  const toggleFeePaid = async (app: AdmissionApp) => {
+    try {
+      const res = await fetch("/api/school/admissions", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: app.id, feePaid: !app.feePaid }),
+      });
+      if (res.ok) {
+        toast.success("পেমেন্ট স্ট্যাটাস আপডেট হয়েছে");
+        fetchApps();
+      }
+    } catch {
+      toast.error("আপডেট ব্যর্থ");
+    }
+  };
+
+  const saveMarksAndSchedule = async () => {
+    if (!editingMarks) return;
+    try {
+      const res = await fetch("/api/school/admissions", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: editingMarks.id,
+          obtainedMarks: editingMarks.marks,
+          examDate: editingMarks.examDate,
+          examVenue: editingMarks.examVenue,
+        }),
+      });
+      if (res.ok) {
+        toast.success("নম্বর ও পরীক্ষার তথ্য সংরক্ষিত হয়েছে");
+        setEditingMarks(null);
+        fetchApps();
+      }
+    } catch {
+      toast.error("সংরক্ষণ ব্যর্থ");
+    }
+  };
+
+  const generateMeritList = async () => {
+    if (classFilter === "ALL") {
+      toast.error("মেধাতালিকা তৈরি করতে নির্দিষ্ট একটি শ্রেণি সিলেক্ট করুন");
+      return;
+    }
+    const t = toast.loading("মেধাতালিকা তৈরি হচ্ছে...");
+    try {
+      const res = await fetch("/api/school/admissions", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "generate_merit",
+          applyingClass: Number(classFilter),
+        }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        toast.success(`${data.count} জন আবেদনকারীর মেধাতালিকা প্রকাশিত হয়েছে`, {
+          id: t,
+        });
+        fetchApps();
+      } else {
+        toast.error(data.error || "ব্যর্থ হয়েছে", { id: t });
+      }
+    } catch {
+      toast.error("ত্রুটি হয়েছে", { id: t });
+    }
+  };
+
+  const sendBulkNotification = async () => {
+    const phones = apps.map((a) => a.guardianPhone).filter(Boolean);
+    if (phones.length === 0) {
+      toast.error("কোনো প্রাপক নম্বর পাওয়া যায়নি");
+      return;
+    }
+    const t = toast.loading(`${phones.length} জনে SMS পাঠানো হচ্ছে...`);
+    try {
+      const res = await fetch("/api/school/admissions", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "bulk_sms",
+          phones,
+          message: smsMessage,
+        }),
+      });
+      if (res.ok) {
+        toast.success("বাল্ক SMS পাঠানো হয়েছে!", { id: t });
+        setSmsModal(false);
+      } else {
+        toast.error("SMS পাঠানো যায়নি", { id: t });
+      }
+    } catch {
+      toast.error("নেটওয়ার্ক ত্রুটি", { id: t });
+    }
+  };
+
+  const deleteApp = async (id: string) => {
+    if (!confirm("আপনি কি এই আবেদনটি মুছে ফেলতে চান?")) return;
+    const res = await fetch(`/api/school/admissions?id=${id}`, {
+      method: "DELETE",
+    });
+    if (res.ok) {
+      toast.success("আবেদন মুছে ফেলা হয়েছে");
+      fetchApps();
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <FaUserPlus className="text-emerald-600" /> অনলাইন ভর্তি ব্যবস্থাপনা (Admission)
+          </h2>
+          <p className="text-sm text-slate-500">
+            আবেদন যাচাই, অনুমোদন, ওয়েটিং লিস্ট, ভর্তি পরীক্ষা, মেধাতালিকা ও বাল্ক SMS
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <a
+            href="/admission"
+            target="_blank"
+            className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-semibold hover:bg-slate-200"
+          >
+            পাবলিক ভর্তি পোর্টাল ↗
+          </a>
+          <button
+            onClick={generateMeritList}
+            className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold flex items-center gap-2 hover:bg-indigo-700"
+          >
+            <FaRankingStar /> মেধাতালিকা তৈরি
+          </button>
+          <button
+            onClick={() => setSmsModal(true)}
+            className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold flex items-center gap-2 hover:bg-emerald-700"
+          >
+            <FaCommentSms /> বাল্ক SMS ({apps.length})
+          </button>
+        </div>
+      </div>
+
+      {/* Filters */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <div className="relative">
+          <FaMagnifyingGlass className="absolute left-3 top-3.5 text-slate-400 text-sm" />
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="নাম, আবেদন নং বা মোবাইল..."
+            className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+          />
+        </div>
+        <select
+          value={classFilter}
+          onChange={(e) => setClassFilter(e.target.value)}
+          className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+        >
+          <option value="ALL">সকল শ্রেণি</option>
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((c) => (
+            <option key={c} value={c}>
+              শ্রেণি {c}
+            </option>
+          ))}
+        </select>
+        <select
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value)}
+          className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+        >
+          <option value="ALL">সকল স্ট্যাটাস</option>
+          <option value="PENDING">অপেক্ষমাণ (Pending)</option>
+          <option value="WAITLIST">ওয়েটিং লিস্ট</option>
+          <option value="APPROVED">অনুমোদিত (Approved)</option>
+          <option value="REJECTED">বাতিল (Rejected)</option>
+        </select>
+        <button
+          onClick={fetchApps}
+          className="px-4 py-2 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white text-sm font-semibold"
+        >
+          রিফ্রেশ করুন
+        </button>
+      </div>
+
+      {/* Table */}
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto">
+        <table className="w-full text-sm text-left">
+          <thead className="bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300">
+            <tr>
+              <th className="p-3">আবেদন নং / রোল</th>
+              <th className="p-3">শিক্ষার্থীর নাম</th>
+              <th className="p-3">শ্রেণি</th>
+              <th className="p-3">অভিভাবক ও মোবাইল</th>
+              <th className="p-3">ভর্তি ফি</th>
+              <th className="p-3">পরীক্ষার নম্বর / মেধা</th>
+              <th className="p-3">স্ট্যাটাস</th>
+              <th className="p-3 text-right">অ্যাকশন</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            {loading ? (
+              <tr>
+                <td colSpan={8} className="p-8 text-center text-slate-400">
+                  লোড হচ্ছে...
+                </td>
+              </tr>
+            ) : apps.length === 0 ? (
+              <tr>
+                <td colSpan={8} className="p-8 text-center text-slate-400">
+                  কোনো আবেদন পাওয়া যায়নি
+                </td>
+              </tr>
+            ) : (
+              apps.map((app) => (
+                <tr key={app.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td className="p-3">
+                    <div className="font-bold text-slate-900 dark:text-white">
+                      {app.applicationNo}
+                    </div>
+                    <div className="text-xs text-slate-500">
+                      রোল: {app.examRoll || "—"}
+                    </div>
+                  </td>
+                  <td className="p-3 font-medium">
+                    {app.studentName}
+                    {app.studentNameBn && (
+                      <div className="text-xs text-slate-500">{app.studentNameBn}</div>
+                    )}
+                  </td>
+                  <td className="p-3">শ্রেণি {app.applyingClass}</td>
+                  <td className="p-3">
+                    <div>{app.guardianName}</div>
+                    <div className="text-xs text-slate-500">{app.guardianPhone}</div>
+                  </td>
+                  <td className="p-3">
+                    <button
+                      onClick={() => toggleFeePaid(app)}
+                      className={`px-2.5 py-1 rounded-full text-xs font-bold ${
+                        app.feePaid
+                          ? "bg-emerald-100 text-emerald-700"
+                          : "bg-amber-100 text-amber-700"
+                      }`}
+                    >
+                      {app.feePaid ? `পরিশোধিত (${app.feeAmount}৳)` : `বকেয়া (${app.feeAmount}৳)`}
+                    </button>
+                    {app.trxId && (
+                      <div className="text-[11px] text-slate-400 mt-0.5">
+                        Trx: {app.trxId}
+                      </div>
+                    )}
+                  </td>
+                  <td className="p-3">
+                    <button
+                      onClick={() =>
+                        setEditingMarks({
+                          id: app.id,
+                          marks: app.obtainedMarks?.toString() || "",
+                          examDate: app.examDate || "",
+                          examVenue: app.examVenue || "",
+                        })
+                      }
+                      className="text-left hover:underline"
+                    >
+                      <div className="font-semibold">
+                        {app.obtainedMarks !== null && app.obtainedMarks !== undefined
+                          ? `${app.obtainedMarks}/${app.totalMarks || 100}`
+                          : "নম্বর দিন"}
+                      </div>
+                      <div className="text-xs text-indigo-600">
+                        {app.meritPosition
+                          ? `মেধাক্রম: ${app.meritPosition} (${app.admissionResult})`
+                          : app.admissionResult}
+                      </div>
+                    </button>
+                  </td>
+                  <td className="p-3">
+                    <span
+                      className={`px-2.5 py-1 rounded-full text-xs font-bold ${
+                        app.status === "APPROVED"
+                          ? "bg-emerald-100 text-emerald-700"
+                          : app.status === "WAITLIST"
+                          ? "bg-amber-100 text-amber-700"
+                          : app.status === "REJECTED"
+                          ? "bg-rose-100 text-rose-700"
+                          : "bg-slate-100 text-slate-700"
+                      }`}
+                    >
+                      {app.status}
+                    </span>
+                  </td>
+                  <td className="p-3">
+                    <div className="flex items-center justify-end gap-1.5">
+                      <button
+                        title="অনুমোদন ও শিক্ষার্থী হিসেবে ভর্তি করুন"
+                        onClick={() => updateStatus(app.id, "APPROVED", true)}
+                        className="p-2 rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-100"
+                      >
+                        <FaCheck />
+                      </button>
+                      <button
+                        title="ওয়েটিং লিস্ট"
+                        onClick={() => updateStatus(app.id, "WAITLIST", false)}
+                        className="p-2 rounded-lg bg-amber-50 text-amber-600 hover:bg-amber-100"
+                      >
+                        <FaClock />
+                      </button>
+                      <button
+                        title="বাতিল করুন"
+                        onClick={() => updateStatus(app.id, "REJECTED", false)}
+                        className="p-2 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100"
+                      >
+                        <FaXmark />
+                      </button>
+                      <a
+                        title="অ্যাডমিট কার্ড / রিসিট"
+                        href={`/admission?lookup=${app.applicationNo}`}
+                        target="_blank"
+                        className="p-2 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      >
+                        <FaPrint />
+                      </a>
+                      <button
+                        title="মুছে ফেলুন"
+                        onClick={() => deleteApp(app.id)}
+                        className="p-2 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100"
+                      >
+                        <FaTrash />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Marks & Exam Modal */}
+      {editingMarks && (
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 space-y-4">
+            <h3 className="text-lg font-bold">ভর্তি পরীক্ষার তথ্য ও নম্বর</h3>
+            <div>
+              <label className="text-xs font-semibold text-slate-500">প্রাপ্ত নম্বর</label>
+              <input
+                type="number"
+                value={editingMarks.marks}
+                onChange={(e) =>
+                  setEditingMarks({ ...editingMarks, marks: e.target.value })
+                }
+                className="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-semibold text-slate-500">পরীক্ষার তারিখ</label>
+              <input
+                type="date"
+                value={editingMarks.examDate}
+                onChange={(e) =>
+                  setEditingMarks({ ...editingMarks, examDate: e.target.value })
+                }
+                className="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-semibold text-slate-500">পরীক্ষার কেন্দ্র/রুম</label>
+              <input
+                type="text"
+                value={editingMarks.examVenue}
+                onChange={(e) =>
+                  setEditingMarks({ ...editingMarks, examVenue: e.target.value })
+                }
+                placeholder="যেমন: মূল ভবন, রুম ১০১"
+                className="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"
+              />
+            </div>
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                onClick={() => setEditingMarks(null)}
+                className="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold"
+              >
+                বাতিল
+              </button>
+              <button
+                onClick={saveMarksAndSchedule}
+                className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold"
+              >
+                সংরক্ষণ করুন
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Bulk SMS Modal */}
+      {smsModal && (
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 space-y-4">
+            <h3 className="text-lg font-bold">আবেদনকারীদের বাল্ক SMS পাঠান</h3>
+            <p className="text-xs text-slate-500">
+              বর্তমান ফিল্টার অনুযায়ী {apps.length} জন অভিভাবকের নম্বরে SMS যাবে।
+            </p>
+            <textarea
+              rows={4}
+              value={smsMessage}
+              onChange={(e) => setSmsMessage(e.target.value)}
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+            />
+            <div className="flex justify-end gap-2">
+              <button
+                onClick={() => setSmsModal(false)}
+                className="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold"
+              >
+                বন্ধ করুন
+              </button>
+              <button
+                onClick={sendBulkNotification}
+                className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold"
+              >
+                SMS পাঠান
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

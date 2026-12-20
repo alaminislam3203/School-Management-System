@@ -11,7 +11,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'লগইন করা আবশ্যক' }, { status: 401 });
     }
 
-    const adminEmail = (process.env.ADMIN_EMAIL || 'robiulnil101@gmail.com').toLowerCase().trim();
+    const adminEmail = (process.env.ADMIN_EMAIL || 'ncasn2019@gmail.com').toLowerCase().trim();
     const userRole = String(session.user.role || '').toUpperCase().trim();
     const userEmail = String(session.user.email || '').toLowerCase().trim();
     const isAuthorized = userRole === 'ADMIN' || userRole === 'TEACHER' || userEmail === adminEmail;

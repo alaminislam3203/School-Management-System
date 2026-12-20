@@ -1,28 +1,28 @@
-import { NextResponse } from 'next/server';
-import prisma from '@/lib/prisma';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
-import { PaymentMethod, PaymentStatus } from '@prisma/client';
-import { sendBrandEmail } from '@/lib/templates/brandEmailLayout';
+import { NextResponse } from "next/server";
+import prisma from "@/lib/prisma";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import { PaymentMethod, PaymentStatus } from "@prisma/client";
+import { sendBrandEmail } from "@/lib/templates/brandEmailLayout";
 import {
   paymentStatusUpdateTemplate,
   adminActivityAlertTemplate,
-} from '@/lib/templates/shikkhaEmailTemplates';
+} from "@/lib/templates/shikkhaEmailTemplates";
 
 export async function GET(req: Request) {
   try {
     const { searchParams } = new URL(req.url);
-    const trxId = searchParams.get('trxId')?.trim().toUpperCase();
+    const trxId = searchParams.get("trxId")?.trim().toUpperCase();
 
     if (!trxId) {
-      return NextResponse.json({ error: 'TrxID প্রদান করুন' }, { status: 400 });
+      return NextResponse.json({ error: "TrxID প্রদান করুন" }, { status: 400 });
     }
 
     const session = await getServerSession(authOptions);
     if (!session?.user) {
       return NextResponse.json(
-        { error: 'পেমেন্ট স্ট্যাটাস দেখতে অনুগ্রহ করে প্রথমে লগইন করুন' },
-        { status: 401 }
+        { error: "পেমেন্ট স্ট্যাটাস দেখতে অনুগ্রহ করে প্রথমে লগইন করুন" },
+        { status: 401 },
       );
     }
 
@@ -50,20 +50,21 @@ export async function GET(req: Request) {
 
     if (!purchase) {
       return NextResponse.json(
-        { error: 'এই TrxID দিয়ে কোনো পেমেন্ট রেকর্ড পাওয়া যায়নি' },
-        { status: 404 }
+        { error: "এই TrxID দিয়ে কোনো পেমেন্ট রেকর্ড পাওয়া যায়নি" },
+        { status: 404 },
       );
     }
 
     // Only the purchaser or Admin can view their purchase
     if (
-      session.user.role !== 'ADMIN' &&
+      session.user.role !== "ADMIN" &&
       purchase.studentId !== session.user.id &&
-      purchase.student?.email?.toLowerCase() !== session.user.email?.toLowerCase()
+      purchase.student?.email?.toLowerCase() !==
+        session.user.email?.toLowerCase()
     ) {
       return NextResponse.json(
-        { error: 'এই ট্রানজ্যাকশনটি আপনার অ্যাকাউন্টের সাথে যুক্ত নয়।' },
-        { status: 403 }
+        { error: "এই ট্রানজ্যাকশনটি আপনার অ্যাকাউন্টের সাথে যুক্ত নয়।" },
+        { status: 403 },
       );
     }
 
@@ -86,8 +87,11 @@ export async function POST(req: Request) {
     const session = await getServerSession(authOptions);
     if (!session?.user?.id) {
       return NextResponse.json(
-        { error: 'পিডিএফ সংগ্রহ করতে অবশ্যই লগইন থাকতে হবে। অনুগ্রহ করে লগইন করুন।' },
-        { status: 401 }
+        {
+          error:
+            "পিডিএফ সংগ্রহ করতে অবশ্যই লগইন থাকতে হবে। অনুগ্রহ করে লগইন করুন।",
+        },
+        { status: 401 },
       );
     }
 
@@ -96,8 +100,11 @@ export async function POST(req: Request) {
 
     if (!pdfId || !paymentMethod || !senderPhone || !trxId) {
       return NextResponse.json(
-        { error: 'সবগুলো তথ্য সঠিকভাবে পূরণ করুন (পিডিএফ, মেথড, ফোন নম্বর এবং TrxID)' },
-        { status: 400 }
+        {
+          error:
+            "সবগুলো তথ্য সঠিকভাবে পূরণ করুন (পিডিএফ, মেথড, ফোন নম্বর এবং TrxID)",
+        },
+        { status: 400 },
       );
     }
 
@@ -110,41 +117,45 @@ export async function POST(req: Request) {
 
     if (existingTrx) {
       return NextResponse.json(
-        { error: 'এই ট্রানজ্যাকশন আইডি (TrxID) দিয়ে ইতোমধ্যে সাবমিট করা হয়েছে' },
-        { status: 400 }
+        {
+          error: "এই ট্রানজ্যাকশন আইডি (TrxID) দিয়ে ইতোমধ্যে সাবমিট করা হয়েছে",
+        },
+        { status: 400 },
       );
     }
 
     let studentId = session.user.id;
 
     // If Master Admin is testing purchase, resolve or create DB record by email
-    if (studentId === 'admin-master-id') {
-      const adminEmail = (session.user.email || 'robiulnil101@gmail.com').toLowerCase();
+    if (studentId === "admin-master-id") {
+      const adminEmail = (
+        session.user.email || "ncasn2019@gmail.com"
+      ).toLowerCase();
       const adminUser = await prisma.user.upsert({
         where: { email: adminEmail },
         update: {},
         create: {
-          name: session.user.name || 'শিক্ষানোভা অ্যাডমিন',
+          name: session.user.name || "শিক্ষানোভা অ্যাডমিন",
           email: adminEmail,
-          password: 'master_admin_placeholder',
-          role: 'ADMIN',
-          phone: senderPhone || '01712592519',
+          password: "master_admin_placeholder",
+          role: "ADMIN",
+          phone: senderPhone || "01723464173",
         },
       });
       studentId = adminUser.id;
     }
 
-    const methodStr = String(paymentMethod || '').toUpperCase();
-    const isNagad = methodStr === 'NAGAD';
-    const isRocket = methodStr === 'ROCKET';
-    const isUpay = methodStr === 'UPAY';
-    const note = isRocket ? 'Method: ROCKET' : isUpay ? 'Method: UPAY' : null;
+    const methodStr = String(paymentMethod || "").toUpperCase();
+    const isNagad = methodStr === "NAGAD";
+    const isRocket = methodStr === "ROCKET";
+    const isUpay = methodStr === "UPAY";
+    const note = isRocket ? "Method: ROCKET" : isUpay ? "Method: UPAY" : null;
 
     const purchase = await prisma.pdfPurchase.create({
       data: {
         studentId,
         pdfId,
-        amount: parseFloat(amount || '50'),
+        amount: parseFloat(amount || "50"),
         paymentMethod: isNagad ? PaymentMethod.NAGAD : PaymentMethod.BKASH,
         senderPhone,
         trxId: cleanTrx,
@@ -158,30 +169,30 @@ export async function POST(req: Request) {
 
     // Notify student & admin via email (non-blocking)
     if (session.user.email) {
-      const isQuizPkg = pdfId.startsWith('quiz_');
-      const isTeacherSub = pdfId.startsWith('teacher_sub_');
-      const isCourse = pdfId.startsWith('course_');
+      const isQuizPkg = pdfId.startsWith("quiz_");
+      const isTeacherSub = pdfId.startsWith("teacher_sub_");
+      const isCourse = pdfId.startsWith("course_");
       const category = isTeacherSub
-        ? 'টিচার সাবস্ক্রিপশন'
+        ? "টিচার সাবস্ক্রিপশন"
         : isCourse
-        ? 'কোর্স এনরোলমেন্ট'
-        : isQuizPkg
-        ? 'কুইজ ও মডেল টেস্ট'
-        : 'পিডিএফ শিট';
+          ? "কোর্স এনরোলমেন্ট"
+          : isQuizPkg
+            ? "কুইজ ও মডেল টেস্ট"
+            : "পিডিএফ শিট";
       const actionUrl = isTeacherSub
-        ? '/teacher/subscription'
+        ? "/teacher/subscription"
         : isCourse
-        ? '/courses'
-        : isQuizPkg
-        ? '/quiz'
-        : '/my-notes';
+          ? "/courses"
+          : isQuizPkg
+            ? "/quiz"
+            : "/my-notes";
       const actionLabel = isTeacherSub
-        ? 'টিচার সাবস্ক্রিপশনে যান'
+        ? "টিচার সাবস্ক্রিপশনে যান"
         : isCourse
-        ? 'কোর্স পেজে যান'
-        : isQuizPkg
-        ? 'কুইজ পেজে যান'
-        : 'আমার নোটস দেখুন';
+          ? "কোর্স পেজে যান"
+          : isQuizPkg
+            ? "কুইজ পেজে যান"
+            : "আমার নোটস দেখুন";
 
       sendBrandEmail({
         to: session.user.email,
@@ -189,14 +200,14 @@ export async function POST(req: Request) {
         text: `আপনার ${category} পেমেন্ট রিকোয়েস্ট (TrxID: ${purchase.trxId}) জমা হয়েছে।`,
         buildHtml: (useCid) =>
           paymentStatusUpdateTemplate({
-            recipientName: session.user.name || 'শিক্ষার্থী',
+            recipientName: session.user.name || "শিক্ষার্থী",
             itemTitle: purchase.pdf?.title || category,
             category,
             amount: purchase.amount,
             trxId: purchase.trxId,
-            paymentMethod: methodStr || 'BKASH',
+            paymentMethod: methodStr || "BKASH",
             senderPhone,
-            status: 'PENDING',
+            status: "PENDING",
             actionUrl,
             actionLabel,
             useCid,
@@ -212,28 +223,34 @@ export async function POST(req: Request) {
         text: `নতুন পিডিএফ পেমেন্ট জমা হয়েছে। TrxID: ${cleanTrx}, Amount: ৳${purchase.amount}`,
         buildHtml: (useCid) =>
           adminActivityAlertTemplate({
-            subjectTitle: 'নতুন পিডিএফ পেমেন্ট রিকোয়েস্ট',
+            subjectTitle: "নতুন পিডিএফ পেমেন্ট রিকোয়েস্ট",
             summaryLines: [
-              { label: 'শিক্ষার্থী', value: session.user.name || 'শিক্ষার্থী' },
-              { label: 'ইমেইল', value: session.user.email || '-' },
-              { label: 'শিট', value: purchase.pdf?.title || pdfId },
-              { label: 'পরিমাণ', value: `৳${purchase.amount}` },
-              { label: 'মাধ্যম ও TrxID', value: `${methodStr || 'BKASH'} (${cleanTrx})` },
+              { label: "শিক্ষার্থী", value: session.user.name || "শিক্ষার্থী" },
+              { label: "ইমেইল", value: session.user.email || "-" },
+              { label: "শিট", value: purchase.pdf?.title || pdfId },
+              { label: "পরিমাণ", value: `৳${purchase.amount}` },
+              {
+                label: "মাধ্যম ও TrxID",
+                value: `${methodStr || "BKASH"} (${cleanTrx})`,
+              },
             ],
-            actionUrl: '/admin?tab=purchases',
+            actionUrl: "/admin?tab=purchases",
             useCid,
           }),
       }).catch(() => {});
     }
 
     return NextResponse.json({
-      message: 'পেমেন্ট রিকোয়েস্ট সফলভাবে জমা হয়েছে! অ্যাডমিন যাচাই করার পর পিডিএফ আনলক হবে।',
+      message:
+        "পেমেন্ট রিকোয়েস্ট সফলভাবে জমা হয়েছে! অ্যাডমিন যাচাই করার পর পিডিএফ আনলক হবে।",
       purchaseId: purchase.id,
       trxId: purchase.trxId,
     });
   } catch (error: any) {
-    console.error('Purchase error:', error);
-    return NextResponse.json({ error: error.message || 'পেমেন্ট সাবমিট করতে সমস্যা হয়েছে' }, { status: 500 });
+    console.error("Purchase error:", error);
+    return NextResponse.json(
+      { error: error.message || "পেমেন্ট সাবমিট করতে সমস্যা হয়েছে" },
+      { status: 500 },
+    );
   }
 }
-

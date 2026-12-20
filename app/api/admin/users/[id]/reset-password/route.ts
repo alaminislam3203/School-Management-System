@@ -23,7 +23,7 @@ export async function POST(
     }
 
     const mainAdminEmail = (
-      process.env.ADMIN_EMAIL || "robiulnil101@gmail.com"
+      process.env.ADMIN_EMAIL || "ncasn2019@gmail.com"
     )
       .toLowerCase()
       .trim();

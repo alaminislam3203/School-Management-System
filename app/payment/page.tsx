@@ -56,7 +56,7 @@ const PAYMENT_GATEWAYS: PaymentGatewayItem[] = [
     id: "BKASH",
     name: "bKash (বিকাশ)",
     type: "Personal (Send Money)",
-    number: "01712592519",
+    number: "01723464173",
     logo: "/assets/images/bkash.png",
     badge: "সবচেয়ে জনপ্রিয়",
     color: "#E2136E",
@@ -70,7 +70,7 @@ const PAYMENT_GATEWAYS: PaymentGatewayItem[] = [
     id: "NAGAD",
     name: "Nagad (নগদ)",
     type: "Personal (Send Money)",
-    number: "01712592519",
+    number: "01723464173",
     logo: "/assets/images/nagad.png",
     badge: "দ্রুততম",
     color: "#F7941D",
@@ -84,7 +84,7 @@ const PAYMENT_GATEWAYS: PaymentGatewayItem[] = [
     id: "ROCKET",
     name: "Rocket (রকেট)",
     type: "Personal (Send Money)",
-    number: "01712592519",
+    number: "01723464173",
     logo: "/assets/images/rocket.png",
     badge: "সহজ পেমেন্ট",
     color: "#8C3494",
@@ -98,7 +98,7 @@ const PAYMENT_GATEWAYS: PaymentGatewayItem[] = [
     id: "UPAY",
     name: "Upay (উপায়)",
     type: "Personal (Send Money)",
-    number: "01712592519",
+    number: "01723464173",
     logo: "/assets/images/upay.png",
     badge: "ইউসিবি উপায়",
     color: "#00AEEF",
@@ -216,7 +216,9 @@ function PaymentContent() {
         if (!active) return;
 
         if (!res.ok || !data?.success || !data?.payment) {
-          setResolveError(data?.error || "অকার্যকর বা মেয়াদোত্তীর্ণ পেমেন্ট লিংক।");
+          setResolveError(
+            data?.error || "অকার্যকর বা মেয়াদোত্তীর্ণ পেমেন্ট লিংক।",
+          );
           return;
         }
 
@@ -374,7 +376,10 @@ function PaymentContent() {
     }
   };
 
-  if (status === "loading" || (resolvingPayment && !paymentAmount && !resolveError)) {
+  if (
+    status === "loading" ||
+    (resolvingPayment && !paymentAmount && !resolveError)
+  ) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
         <div className="text-center space-y-3">
@@ -504,84 +509,84 @@ function PaymentContent() {
               {packageScope !== "all_classes" &&
                 packageScope !== "teacher_subscription" &&
                 packageScope !== "course" && (
-                <div className="space-y-3 pt-1">
-                  <div>
-                    <label className="text-xs font-bold text-slate-700 block mb-1.5">
-                      শ্রেণি পরিবর্তন করুন (প্রয়োজনে):
-                    </label>
-                    <div className="grid grid-cols-5 sm:grid-cols-9 gap-1.5">
-                      {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((cls) => (
-                        <button
-                          key={cls}
-                          type="button"
-                          onClick={() => setTargetClass(cls)}
-                          className={`py-1.5 rounded-xl text-xs font-black transition border cursor-pointer ${
-                            targetClass === cls
-                              ? "bg-[#0d6efd] text-white border-[#C8102E] shadow-xs"
-                              : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
-                          }`}
-                        >
-                          {toBengaliClass(cls)}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {packageScope === "single_subject" &&
-                    availableSubjects.length > 0 && (
-                      <div>
-                        <label className="text-xs font-bold text-slate-700 block mb-1.5">
-                          বিষয় নির্বাচন করুন:
-                        </label>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-52 overflow-y-auto pr-1">
-                          {availableSubjects.map((sub) => {
-                            const isSel = targetSubject === sub.name;
-                            return (
-                              <button
-                                key={`${sub.name}-${sub.code || ""}`}
-                                type="button"
-                                onClick={() => setTargetSubject(sub.name)}
-                                className={`p-2 rounded-xl text-left text-xs font-bold transition border flex items-center justify-between gap-2 cursor-pointer ${
-                                  isSel
-                                    ? "bg-[#0A1E3C] text-white border-[#0A1E3C] shadow-xs"
-                                    : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
-                                }`}
-                              >
-                                <div className="flex items-center gap-2.5 min-w-0">
-                                  <SubjectIconBadge
-                                    subjectName={sub.name}
-                                    size="md"
-                                  />
-                                  <div className="min-w-0">
-                                    <span className="truncate block">
-                                      {sub.name}
-                                    </span>
-                                    {sub.code && (
-                                      <span
-                                        className={`text-[10px] font-semibold block ${
-                                          isSel
-                                            ? "text-slate-300"
-                                            : "text-slate-500"
-                                        }`}
-                                      >
-                                        বিষয় কোড: {toBengaliNumber(sub.code)}
-                                      </span>
-                                    )}
-                                  </div>
-                                </div>
-                                {isSel && (
-                                  <span className="w-4 h-4 rounded-md bg-emerald-500 text-white flex items-center justify-center shrink-0">
-                                    <FaCheck className="w-2.5 h-2.5" />
-                                  </span>
-                                )}
-                              </button>
-                            );
-                          })}
-                        </div>
+                  <div className="space-y-3 pt-1">
+                    <div>
+                      <label className="text-xs font-bold text-slate-700 block mb-1.5">
+                        শ্রেণি পরিবর্তন করুন (প্রয়োজনে):
+                      </label>
+                      <div className="grid grid-cols-5 sm:grid-cols-9 gap-1.5">
+                        {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((cls) => (
+                          <button
+                            key={cls}
+                            type="button"
+                            onClick={() => setTargetClass(cls)}
+                            className={`py-1.5 rounded-xl text-xs font-black transition border cursor-pointer ${
+                              targetClass === cls
+                                ? "bg-[#0d6efd] text-white border-[#C8102E] shadow-xs"
+                                : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                            }`}
+                          >
+                            {toBengaliClass(cls)}
+                          </button>
+                        ))}
                       </div>
-                    )}
-                </div>
-              )}
+                    </div>
+
+                    {packageScope === "single_subject" &&
+                      availableSubjects.length > 0 && (
+                        <div>
+                          <label className="text-xs font-bold text-slate-700 block mb-1.5">
+                            বিষয় নির্বাচন করুন:
+                          </label>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-52 overflow-y-auto pr-1">
+                            {availableSubjects.map((sub) => {
+                              const isSel = targetSubject === sub.name;
+                              return (
+                                <button
+                                  key={`${sub.name}-${sub.code || ""}`}
+                                  type="button"
+                                  onClick={() => setTargetSubject(sub.name)}
+                                  className={`p-2 rounded-xl text-left text-xs font-bold transition border flex items-center justify-between gap-2 cursor-pointer ${
+                                    isSel
+                                      ? "bg-[#0A1E3C] text-white border-[#0A1E3C] shadow-xs"
+                                      : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                                  }`}
+                                >
+                                  <div className="flex items-center gap-2.5 min-w-0">
+                                    <SubjectIconBadge
+                                      subjectName={sub.name}
+                                      size="md"
+                                    />
+                                    <div className="min-w-0">
+                                      <span className="truncate block">
+                                        {sub.name}
+                                      </span>
+                                      {sub.code && (
+                                        <span
+                                          className={`text-[10px] font-semibold block ${
+                                            isSel
+                                              ? "text-slate-300"
+                                              : "text-slate-500"
+                                          }`}
+                                        >
+                                          বিষয় কোড: {toBengaliNumber(sub.code)}
+                                        </span>
+                                      )}
+                                    </div>
+                                  </div>
+                                  {isSel && (
+                                    <span className="w-4 h-4 rounded-md bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                                      <FaCheck className="w-2.5 h-2.5" />
+                                    </span>
+                                  )}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+                  </div>
+                )}
             </div>
 
             {/* Step 1: Select Payment Gateway */}
@@ -860,7 +865,7 @@ function PaymentContent() {
                     হেল্পলাইন নম্বর:
                   </span>
                   <span className="font-mono font-black text-slate-900">
-                    01712592519
+                    01723464173
                   </span>
                 </div>
                 <div className="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl border border-slate-200 text-xs">

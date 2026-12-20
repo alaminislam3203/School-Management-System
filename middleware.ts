@@ -5,7 +5,7 @@ export default withAuth(
   function middleware(req) {
     const token = req.nextauth.token;
     const pathname = req.nextUrl.pathname;
-    const adminEmail = (process.env.ADMIN_EMAIL || 'robiulnil101@gmail.com').toLowerCase().trim();
+    const adminEmail = (process.env.ADMIN_EMAIL || 'ncasn2019@gmail.com').toLowerCase().trim();
     const userRole = String(token?.role || '').toUpperCase().trim();
     const userEmail = String(token?.email || '').toLowerCase().trim();
     const isAdmin = userRole === 'ADMIN' || userEmail === adminEmail;

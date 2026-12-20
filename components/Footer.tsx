@@ -70,15 +70,14 @@ export default function Footer() {
   }, []);
 
   const phoneClean =
-    (contact.helpline || "01712592519").replace(/\D/g, "") || "01712592519";
+    (contact.helpline || "01723464173").replace(/\D/g, "") || "01723464173";
   const whatsappClean =
-    (contact.whatsapp || contact.helpline || "01712592519").replace(
+    (contact.whatsapp || contact.helpline || "01723464173").replace(
       /\D/g,
       "",
-    ) || "01712592519";
+    ) || "01723464173";
   const emailClean =
-    (contact.email || "robiulnil101@gmail.com").trim() ||
-    "robiulnil101@gmail.com";
+    (contact.email || "ncasn2019@gmail.com").trim() || "ncasn2019@gmail.com";
 
   return (
     <footer className="bg-gradient-to-b from-slate-50 via-white to-slate-50 text-slate-700 pt-14 pb-28 lg:pb-12 border-t border-slate-200 relative overflow-hidden mt-auto">
@@ -333,7 +332,10 @@ export default function Footer() {
                 </li>
                 <li>
                   <a
-                    href={process.env.NEXT_PUBLIC_SHOP_URL || "https://shop.shikkhanova.com"}
+                    href={
+                      process.env.NEXT_PUBLIC_SHOP_URL ||
+                      "https://shop.shikkhanova.com"
+                    }
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"

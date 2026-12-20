@@ -1,8 +1,8 @@
-import prisma from '@/lib/prisma';
-import { getDbSetting, setDbSetting } from '@/lib/dbSettings';
-import { getEffectiveEnv, getEffectiveEnvBatch } from '@/lib/envConfig';
+import prisma from "@/lib/prisma";
+import { getDbSetting, setDbSetting } from "@/lib/dbSettings";
+import { getEffectiveEnv, getEffectiveEnvBatch } from "@/lib/envConfig";
 
-export const BULK_SMS_ENABLED_KEY = 'is_bulk_sms_enabled';
+export const BULK_SMS_ENABLED_KEY = "is_bulk_sms_enabled";
 
 /**
  * Checks if the Bulk SMS service is globally enabled in system settings
@@ -26,7 +26,7 @@ export interface SmsSendParams {
   numbers: string | string[];
   message: string;
   senderId?: string;
-  type?: 'attendance' | 'result' | 'payment' | 'fee' | 'broadcast' | 'custom';
+  type?: "attendance" | "result" | "payment" | "fee" | "broadcast" | "custom";
   metadata?: Record<string, any>;
 }
 
@@ -37,7 +37,7 @@ export interface SmsLogEntry {
   recipientCount: number;
   numbers: string[];
   message: string;
-  status: 'SENT' | 'FAILED' | 'MOCK_SENT';
+  status: "SENT" | "FAILED" | "MOCK_SENT";
   response: any;
   error?: string;
 }
@@ -45,7 +45,7 @@ export interface SmsLogEntry {
 export interface SmsBalanceResponse {
   success: boolean;
   balance: number | string;
-  status: 'active' | 'inactive' | 'mock';
+  status: "active" | "inactive" | "mock";
   message?: string;
 }
 
@@ -53,8 +53,8 @@ export interface SmsBalanceResponse {
 export function formatBdPhone(phone: string): string | null {
   if (!phone) return null;
   // Remove spaces, hyphens, plus signs
-  const cleaned = phone.replace(/[\s\-\+\(\)]/g, '');
-  
+  const cleaned = phone.replace(/[\s\-\+\(\)]/g, "");
+
   // If starts with 8801[3-9], verify 13 digits
   if (/^8801[3-9]\d{8}$/.test(cleaned)) {
     return cleaned;
@@ -89,7 +89,7 @@ async function ensureSmsLogTable(): Promise<void> {
     `);
     isSmsTableReady = true;
   } catch (err) {
-    console.error('ensureSmsLogTable error:', err);
+    console.error("ensureSmsLogTable error:", err);
   }
 }
 
@@ -101,7 +101,7 @@ export async function getSmsLogs(): Promise<SmsLogEntry[]> {
       `SELECT "id", "timestamp", "type", "recipientCount", "numbers", "message", "status", "response", "error"
        FROM "SmsLog"
        ORDER BY "timestamp" DESC
-       LIMIT 500`
+       LIMIT 500`,
     );
     if (Array.isArray(rows) && rows.length > 0) {
       return rows.map((r) => ({
@@ -112,14 +112,14 @@ export async function getSmsLogs(): Promise<SmsLogEntry[]> {
         type: r.type,
         recipientCount: Number(r.recipientCount || 0),
         numbers: Array.isArray(r.numbers) ? r.numbers : [],
-        message: r.message || '',
+        message: r.message || "",
         status: r.status,
         response: r.response,
         error: r.error || undefined,
       }));
     }
   } catch (err) {
-    console.error('Failed to read SMS logs from Database:', err);
+    console.error("Failed to read SMS logs from Database:", err);
   }
   return [];
 }
@@ -140,10 +140,10 @@ export async function appendSmsLog(entry: SmsLogEntry): Promise<void> {
       entry.message,
       entry.status,
       JSON.stringify(entry.response || {}),
-      entry.error || null
+      entry.error || null,
     );
   } catch (err) {
-    console.error('Failed to write SMS log to Database:', err);
+    console.error("Failed to write SMS log to Database:", err);
   }
 }
 
@@ -153,7 +153,7 @@ export async function clearSmsLogs(): Promise<void> {
     await ensureSmsLogTable();
     await prisma.$executeRawUnsafe(`TRUNCATE TABLE "SmsLog"`);
   } catch (err) {
-    console.error('Failed to clear SMS logs in Database:', err);
+    console.error("Failed to clear SMS logs in Database:", err);
   }
 }
 
@@ -161,42 +161,42 @@ export async function clearSmsLogs(): Promise<void> {
  * Check BulkSMSBD account balance
  */
 export async function checkSmsBalance(): Promise<SmsBalanceResponse> {
-  const apiKey = (await getEffectiveEnv('BULKSMSBD_API_KEY')) || '';
-  
-  if (!apiKey || apiKey === 'YOUR_BULKSMSBD_API_KEY') {
+  const apiKey = (await getEffectiveEnv("BULKSMSBD_API_KEY")) || "";
+
+  if (!apiKey || apiKey === "YOUR_BULKSMSBD_API_KEY") {
     return {
       success: true,
-      balance: 'কনফিগার করা হয়নি (Mock)',
-      status: 'mock',
-      message: 'আপনার .env ফাইলে BULKSMSBD_API_KEY বসান',
+      balance: "কনফিগার করা হয়নি (Mock)",
+      status: "mock",
+      message: "আপনার .env ফাইলে BULKSMSBD_API_KEY বসান",
     };
   }
 
   try {
     const url = `http://bulksmsbd.net/api/getBalanceApi?api_key=${encodeURIComponent(apiKey)}`;
-    const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+    const res = await fetch(url, { method: "GET", cache: "no-store" });
     const data = await res.json();
 
     if (data && (data.balance !== undefined || data.response_code === 202)) {
       return {
         success: true,
-        balance: data.balance ?? 'সক্রিয়',
-        status: 'active',
+        balance: data.balance ?? "সক্রিয়",
+        status: "active",
       };
     }
 
     return {
       success: false,
       balance: 0,
-      status: 'inactive',
-      message: data.error_message || 'ব্যালেন্স দেখতে পাওয়া যায়নি',
+      status: "inactive",
+      message: data.error_message || "ব্যালেন্স দেখতে পাওয়া যায়নি",
     };
   } catch (err: any) {
     return {
       success: false,
       balance: 0,
-      status: 'inactive',
-      message: err.message || 'নেটওয়ার্ক এরর',
+      status: "inactive",
+      message: err.message || "নেটওয়ার্ক এরর",
     };
   }
 }
@@ -211,14 +211,15 @@ export async function sendBulkSms(params: SmsSendParams): Promise<{
   logId?: string;
   response?: any;
 }> {
-  const { numbers, message, senderId, type = 'custom' } = params;
+  const { numbers, message, senderId, type = "custom" } = params;
 
   // Master Toggle: Check if Bulk SMS is globally enabled
   const isEnabled = await isBulkSmsEnabled();
   if (!isEnabled) {
     return {
       success: false,
-      message: 'বাল্ক এসএমএস সার্ভিস বর্তমানে অ্যাডমিন প্যানেল থেকে বন্ধ (OFF) রাখা হয়েছে। কোনো এসএমএস পাঠানো হয়নি।',
+      message:
+        "বাল্ক এসএমএস সার্ভিস বর্তমানে অ্যাডমিন প্যানেল থেকে বন্ধ (OFF) রাখা হয়েছে। কোনো এসএমএস পাঠানো হয়নি।",
       sentCount: 0,
     };
   }
@@ -243,7 +244,8 @@ export async function sendBulkSms(params: SmsSendParams): Promise<{
   if (validNumbers.length === 0) {
     return {
       success: false,
-      message: 'কোনো বৈধ বাংলাদেশি মোবাইল নম্বর পাওয়া যায়নি (যেমন: 017XXXXXXXX)',
+      message:
+        "কোনো বৈধ বাংলাদেশি মোবাইল নম্বর পাওয়া যায়নি (যেমন: 017XXXXXXXX)",
       sentCount: 0,
     };
   }
@@ -251,26 +253,26 @@ export async function sendBulkSms(params: SmsSendParams): Promise<{
   if (!message || !message.trim()) {
     return {
       success: false,
-      message: 'এসএমএস এর টেক্সট বার্তা খালি হতে পারবে না',
+      message: "এসএমএস এর টেক্সট বার্তা খালি হতে পারবে না",
       sentCount: 0,
     };
   }
 
   const smsEnv = await getEffectiveEnvBatch([
-    'BULKSMSBD_API_KEY',
-    'BULKSMSBD_SENDER_ID',
-    'BULKSMSBD_API_URL',
+    "BULKSMSBD_API_KEY",
+    "BULKSMSBD_SENDER_ID",
+    "BULKSMSBD_API_URL",
   ]);
-  const apiKey = smsEnv.BULKSMSBD_API_KEY || '';
+  const apiKey = smsEnv.BULKSMSBD_API_KEY || "";
   const resolvedSenderId =
-    senderId || smsEnv.BULKSMSBD_SENDER_ID || '8809617618999';
-  const apiUrl = smsEnv.BULKSMSBD_API_URL || 'http://bulksmsbd.net/api/smsapi';
+    senderId || smsEnv.BULKSMSBD_SENDER_ID || "8809617618999";
+  const apiUrl = smsEnv.BULKSMSBD_API_URL || "http://bulksmsbd.net/api/smsapi";
 
   const logId = `sms-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
-  const commaSeparatedNumbers = validNumbers.join(',');
+  const commaSeparatedNumbers = validNumbers.join(",");
 
   // If API key is not configured, simulate sending (Development/Demo Mode)
-  if (!apiKey || apiKey === 'YOUR_BULKSMSBD_API_KEY') {
+  if (!apiKey || apiKey === "YOUR_BULKSMSBD_API_KEY") {
     const mockEntry: SmsLogEntry = {
       id: logId,
       timestamp: new Date().toISOString(),
@@ -278,10 +280,11 @@ export async function sendBulkSms(params: SmsSendParams): Promise<{
       recipientCount: validNumbers.length,
       numbers: validNumbers,
       message,
-      status: 'MOCK_SENT',
+      status: "MOCK_SENT",
       response: {
         response_code: 202,
-        success_message: 'Mock: SMS logged successfully (Please add real BULKSMSBD_API_KEY in .env)',
+        success_message:
+          "Mock: SMS logged successfully (Please add real BULKSMSBD_API_KEY in .env)",
       },
     };
     await appendSmsLog(mockEntry);
@@ -298,19 +301,19 @@ export async function sendBulkSms(params: SmsSendParams): Promise<{
   // Real BulkSMSBD API Dispatch
   try {
     const formData = new URLSearchParams();
-    formData.append('api_key', apiKey);
-    formData.append('type', 'text');
-    formData.append('number', commaSeparatedNumbers);
-    formData.append('senderid', resolvedSenderId);
-    formData.append('message', message);
+    formData.append("api_key", apiKey);
+    formData.append("type", "text");
+    formData.append("number", commaSeparatedNumbers);
+    formData.append("senderid", resolvedSenderId);
+    formData.append("message", message);
 
     const res = await fetch(apiUrl, {
-      method: 'POST',
+      method: "POST",
       headers: {
-        'Content-Type': 'application/x-www-form-urlencoded',
+        "Content-Type": "application/x-www-form-urlencoded",
       },
       body: formData.toString(),
-      cache: 'no-store',
+      cache: "no-store",
     });
 
     const resData = await res.json().catch(async () => {
@@ -324,14 +327,20 @@ export async function sendBulkSms(params: SmsSendParams): Promise<{
       !resData?.error_message &&
       Boolean(resData?.success_message || resData?.message_id);
 
-    let friendlyError = resData?.error_message || 'BulkSMSBD থেকে এসএমএস পাঠাতে ব্যর্থ হয়েছে';
-    if (resData?.response_code === 1032 || String(resData?.error_message || '').toLowerCase().includes('not whitelisted')) {
-      friendlyError = `আপনার আইপি হোয়াইটলিস্ট করা নেই: ${resData?.error_message || ''}। BulkSMSBD ড্যাশবোর্ডে গিয়ে আপনার বর্তমান আইপি (Whitelist IP) যুক্ত করুন বা IP Checking Disable করুন।`;
+    let friendlyError =
+      resData?.error_message || "BulkSMSBD থেকে এসএমএস পাঠাতে ব্যর্থ হয়েছে";
+    if (
+      resData?.response_code === 1032 ||
+      String(resData?.error_message || "")
+        .toLowerCase()
+        .includes("not whitelisted")
+    ) {
+      friendlyError = `আপনার আইপি হোয়াইটলিস্ট করা নেই: ${resData?.error_message || ""}। BulkSMSBD ড্যাশবোর্ডে গিয়ে আপনার বর্তমান আইপি (Whitelist IP) যুক্ত করুন বা IP Checking Disable করুন।`;
     } else if (
       resData?.response_code === 1005 ||
       resData?.response_code === 1002 ||
-      String(resData?.error_message || '').includes('is_masking') ||
-      String(resData?.error_message || '').includes('sender id is disabled')
+      String(resData?.error_message || "").includes("is_masking") ||
+      String(resData?.error_message || "").includes("sender id is disabled")
     ) {
       friendlyError = `ভুল Sender ID: আপনার অ্যাকাউন্টে এই Sender ID ('${resolvedSenderId}') বরাদ্দকৃত বা সক্রিয় নয়। BulkSMSBD ড্যাশবোর্ডের বাম পাশের "Sender ID" মেনু থেকে আপনার অনুমোদিত আসল Sender ID কপি করে .env ফাইলে BULKSMSBD_SENDER_ID তে বসান।`;
     }
@@ -343,7 +352,7 @@ export async function sendBulkSms(params: SmsSendParams): Promise<{
       recipientCount: validNumbers.length,
       numbers: validNumbers,
       message,
-      status: isSuccess ? 'SENT' : 'FAILED',
+      status: isSuccess ? "SENT" : "FAILED",
       response: resData,
       error: isSuccess ? undefined : friendlyError,
     };
@@ -366,9 +375,9 @@ export async function sendBulkSms(params: SmsSendParams): Promise<{
       recipientCount: validNumbers.length,
       numbers: validNumbers,
       message,
-      status: 'FAILED',
+      status: "FAILED",
       response: null,
-      error: err.message || 'Network dispatch failure',
+      error: err.message || "Network dispatch failure",
     };
     await appendSmsLog(logEntry);
 
@@ -418,9 +427,8 @@ export const SMS_TEMPLATES = {
     dueDate: string;
     amount?: number | string;
   }) =>
-    `সম্মানিত অভিভাবক, ${opts.studentName}-এর ${opts.month} মাসের মাসিক টিউশন ফি ${opts.amount ? '৳' + opts.amount + ' ' : ''}বকেয়া রয়েছে। অনুগ্রহ করে ${opts.dueDate}-এর মধ্যে পরিশোধ করুন (shikkhanova.com/pay-fee)। হেল্পলাইন: 01712592519 — শিক্ষানোভা একাডেমি`,
+    `সম্মানিত অভিভাবক, ${opts.studentName}-এর ${opts.month} মাসের মাসিক টিউশন ফি ${opts.amount ? "৳" + opts.amount + " " : ""}বকেয়া রয়েছে। অনুগ্রহ করে ${opts.dueDate}-এর মধ্যে পরিশোধ করুন (shikkhanova.com/pay-fee)। হেল্পলাইন: 01723464173 — শিক্ষানোভা একাডেমি`,
 
   announcement: (opts: { title: string; details: string }) =>
     `জরুরি বিজ্ঞপ্তি: ${opts.title}। ${opts.details} — পরিচালক, শিক্ষানোভা একাডেমি`,
 };
-

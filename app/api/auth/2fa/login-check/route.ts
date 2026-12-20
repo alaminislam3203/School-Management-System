@@ -43,7 +43,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const adminEmail = (process.env.ADMIN_EMAIL || "robiulnil101@gmail.com")
+    const adminEmail = (process.env.ADMIN_EMAIL || "ncasn2019@gmail.com")
       .toLowerCase()
       .trim();
     const adminPassword = process.env.ADMIN_PASSWORD;

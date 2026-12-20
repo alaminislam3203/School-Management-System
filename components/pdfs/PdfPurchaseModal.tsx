@@ -250,7 +250,7 @@ export default function PdfPurchaseModal({
                 টাকা পাঠানোর পার্সোনাল নম্বর:
               </span>
               <span className="font-mono font-black text-xs text-[#0F2C59] bg-white px-2.5 py-0.5 rounded-lg border border-slate-300/80 shadow-xs">
-                01712592519
+                01723464173
               </span>
             </div>
             <p>

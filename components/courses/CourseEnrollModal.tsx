@@ -33,8 +33,8 @@ export default function CourseEnrollModal({
 
   if (!course) return null;
 
-  const bKashNumber = "01712592519";
-  const helplineNumber = "01712592519";
+  const bKashNumber = "01723464173";
+  const helplineNumber = "01723464173";
 
   const copyNumber = (num: string) => {
     if (navigator?.clipboard) {
@@ -47,7 +47,7 @@ export default function CourseEnrollModal({
     const text = encodeURIComponent(
       `আসসালামু আলাইকুম, আমি শিক্ষা নোভার "${course.title}" কোর্সে ভর্তি হতে আগ্রহী।\nকোর্স ফি: ৳${course.price}\nআমার নাম: ${studentName || "শিক্ষার্থী"}\nমোবাইল: ${studentPhone || ""}`,
     );
-    window.open(`https://wa.me/8801712592519?text=${text}`, "_blank");
+    window.open(`https://wa.me/8801723464173?text=${text}`, "_blank");
   };
 
   const handleSubmitEnrollment = (e: React.FormEvent) => {

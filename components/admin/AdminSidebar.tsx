@@ -477,19 +477,21 @@ const ADMIN_TAB_VOICE_ALIASES: Record<AdminTab, string[]> = {
 };
 
 function normalizePhoneticKey(str: string): string {
-  return String(str || "")
-    .toLowerCase()
-    .replace(/[.,?!।;:'"()[\]{}\-_/\\]+/g, " ")
-    // Unify common Bengali phonetic spelling variants from SpeechRecognition
-    .replace(/ী/g, "ি")
-    .replace(/ূ/g, "ু")
-    .replace(/ণ/g, "ন")
-    .replace(/[শষ]/g, "স")
-    .replace(/[ড়ঢ়]/g, "র")
-    .replace(/ঁ/g, "")
-    .replace(/ং/g, "ঙ")
-    .replace(/\s+/g, " ")
-    .trim();
+  return (
+    String(str || "")
+      .toLowerCase()
+      .replace(/[.,?!।;:'"()[\]{}\-_/\\]+/g, " ")
+      // Unify common Bengali phonetic spelling variants from SpeechRecognition
+      .replace(/ী/g, "ি")
+      .replace(/ূ/g, "ু")
+      .replace(/ণ/g, "ন")
+      .replace(/[শষ]/g, "স")
+      .replace(/[ড়ঢ়]/g, "র")
+      .replace(/ঁ/g, "")
+      .replace(/ং/g, "ঙ")
+      .replace(/\s+/g, " ")
+      .trim()
+  );
 }
 
 const VOICE_FILLER_PHRASES = [
@@ -573,7 +575,7 @@ function diceBigramSimilarity(a: string, b: string): number {
 
 function matchSpokenToAdminTab(
   spokenRaw: string,
-  items: MenuItem[]
+  items: MenuItem[],
 ): {
   best: MenuItem | null;
   bestScore: number;
@@ -622,14 +624,15 @@ function matchSpokenToAdminTab(
                 (ct) =>
                   ct === qt ||
                   (qt.length >= 3 && (ct.includes(qt) || qt.includes(ct))) ||
-                  diceBigramSimilarity(qt, ct) >= 0.72
+                  diceBigramSimilarity(qt, ct) >= 0.72,
               )
             ) {
               matchedTokens++;
             }
           }
           if (matchedTokens > 0) {
-            const ratio = matchedTokens / Math.max(qTokens.length, candTokens.length);
+            const ratio =
+              matchedTokens / Math.max(qTokens.length, candTokens.length);
             maxScore = Math.max(maxScore, Math.round(44 + ratio * 42));
           }
         }
@@ -682,7 +685,7 @@ export default function AdminSidebar({
 
   const voiceActiveRef = useRef(false);
   const voiceRecRef = useRef<{ stop: () => void; abort: () => void } | null>(
-    null
+    null,
   );
   const voiceRecorderRef = useRef<MediaRecorder | null>(null);
   const voiceStreamRef = useRef<MediaStream | null>(null);
@@ -715,7 +718,7 @@ export default function AdminSidebar({
   const displayName =
     adminProfile?.name || session?.user?.name || "রবিউল ইসলাম (পরিচালক)";
   const displayEmail =
-    adminProfile?.email || session?.user?.email || "robiulnil101@gmail.com";
+    adminProfile?.email || session?.user?.email || "ncasn2019@gmail.com";
   const displayImage = adminProfile?.image || session?.user?.image || "";
 
   const menuGroups: MenuGroup[] = [
@@ -828,7 +831,9 @@ export default function AdminSidebar({
           shortLabel: "কোচিং ফি",
           icon: TbCashBanknote,
           badge:
-            feePendingCount && feePendingCount > 0 ? feePendingCount : undefined,
+            feePendingCount && feePendingCount > 0
+              ? feePendingCount
+              : undefined,
           isAlertBadge: feePendingCount !== undefined && feePendingCount > 0,
           keywords: "coaching fees receipt",
         },
@@ -854,7 +859,8 @@ export default function AdminSidebar({
           label: "ইনকোয়ারি ও যোগাযোগ",
           shortLabel: "ইনকোয়ারি",
           icon: FaInbox,
-          badge: inquiriesCount && inquiriesCount > 0 ? inquiriesCount : undefined,
+          badge:
+            inquiriesCount && inquiriesCount > 0 ? inquiriesCount : undefined,
           isAlertBadge: inquiriesCount !== undefined && inquiriesCount > 0,
           keywords: "contact inquiry message",
         },
@@ -988,7 +994,7 @@ export default function AdminSidebar({
 
       const { best, bestScore } = matchSpokenToAdminTab(
         trimmed,
-        allMenuItemsRef.current
+        allMenuItemsRef.current,
       );
 
       if (best && bestScore >= 46) {
@@ -1020,7 +1026,7 @@ export default function AdminSidebar({
       });
       scheduleFeedbackClear(7000);
     },
-    [isOpen, onClose, scheduleFeedbackClear, setActiveTab]
+    [isOpen, onClose, scheduleFeedbackClear, setActiveTab],
   );
 
   const toggleVoiceNavigation = useCallback(async () => {
@@ -1068,12 +1074,14 @@ export default function AdminSidebar({
         interimResults: boolean;
         continuous: boolean;
         maxAlternatives: number;
-        onresult: ((ev: {
-          results: ArrayLike<{
-            isFinal: boolean;
-            0: { transcript: string };
-          }>;
-        }) => void) | null;
+        onresult:
+          | ((ev: {
+              results: ArrayLike<{
+                isFinal: boolean;
+                0: { transcript: string };
+              }>;
+            }) => void)
+          | null;
         onerror: ((ev: { error?: string }) => void) | null;
         onend: (() => void) | null;
         start: () => void;
@@ -1085,12 +1093,14 @@ export default function AdminSidebar({
         interimResults: boolean;
         continuous: boolean;
         maxAlternatives: number;
-        onresult: ((ev: {
-          results: ArrayLike<{
-            isFinal: boolean;
-            0: { transcript: string };
-          }>;
-        }) => void) | null;
+        onresult:
+          | ((ev: {
+              results: ArrayLike<{
+                isFinal: boolean;
+                0: { transcript: string };
+              }>;
+            }) => void)
+          | null;
         onerror: ((ev: { error?: string }) => void) | null;
         onend: (() => void) | null;
         start: () => void;
@@ -1167,7 +1177,10 @@ export default function AdminSidebar({
         rec.onerror = (ev) => {
           finalized = true;
           stopVoiceNav();
-          if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+          if (
+            ev.error === "not-allowed" ||
+            ev.error === "service-not-allowed"
+          ) {
             setVoiceFeedback({
               type: "error",
               text: "মাইক্রোফোন অনুমতি দেওয়া হয়নি—ব্রাউজারে Mic Allow করুন।",
@@ -1222,7 +1235,11 @@ export default function AdminSidebar({
 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
-        audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true },
+        audio: {
+          channelCount: 1,
+          echoCancellation: true,
+          noiseSuppression: true,
+        },
       });
       voiceStreamRef.current = stream;
       const chunks: Blob[] = [];
@@ -1332,7 +1349,7 @@ export default function AdminSidebar({
           item.shortLabel.toLowerCase().includes(normalizedQuery) ||
           (item.keywords || "").toLowerCase().includes(normalizedQuery) ||
           (ADMIN_TAB_VOICE_ALIASES[item.id] || []).some((alias) =>
-            alias.toLowerCase().includes(normalizedQuery)
+            alias.toLowerCase().includes(normalizedQuery),
           ),
       ),
     }))
@@ -1448,7 +1465,9 @@ export default function AdminSidebar({
                   value={menuQuery}
                   onChange={(e) => setMenuQuery(e.target.value)}
                   placeholder={
-                    isVoiceListening ? "শুনছি... ট্যাবের নাম বলুন" : "মেন্যু খুঁজুন বা বলুন..."
+                    isVoiceListening
+                      ? "শুনছি... ট্যাবের নাম বলুন"
+                      : "মেন্যু খুঁজুন বা বলুন..."
                   }
                   className="w-full bg-white/10 hover:bg-white/15 focus:bg-white/15 text-white placeholder:text-slate-400 text-[12px] pl-8 pr-[74px] py-1.5 rounded-lg border border-white/10 focus:border-blue-400/60 outline-none transition"
                 />
@@ -1561,7 +1580,9 @@ export default function AdminSidebar({
                 {!isCollapsed ? (
                   <p
                     className={`px-2.5 text-[10px] font-black uppercase tracking-wider text-blue-200/70 ${
-                      groupIdx === 0 ? "pt-0.5 pb-1" : "pt-3 pb-1 border-t border-white/10 mt-2"
+                      groupIdx === 0
+                        ? "pt-0.5 pb-1"
+                        : "pt-3 pb-1 border-t border-white/10 mt-2"
                     }`}
                   >
                     {group.title}

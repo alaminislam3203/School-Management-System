@@ -92,7 +92,7 @@ export default function VisitorTracker() {
             if (lastProactiveMsgRef.current !== sig) {
               lastProactiveMsgRef.current = sig;
               window.dispatchEvent(
-                new CustomEvent("shikkhanova:proactive-chat", { detail: pc })
+                new CustomEvent("shikkhanova:proactive-chat", { detail: pc }),
               );
             }
           }
@@ -108,7 +108,10 @@ export default function VisitorTracker() {
     if (lastTrackedPathRef.current !== pathname) {
       lastTrackedPathRef.current = pathname;
       const w = window as unknown as {
-        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+        requestIdleCallback?: (
+          cb: () => void,
+          opts?: { timeout: number },
+        ) => number;
         cancelIdleCallback?: (id: number) => void;
       };
       if (typeof w.requestIdleCallback === "function") {
@@ -162,13 +165,13 @@ export default function VisitorTracker() {
           )}
           <div className="flex flex-col sm:flex-row gap-2.5 justify-center text-xs">
             <a
-              href="tel:01712592519"
+              href="tel:01723464173"
               className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#051e36] text-white font-semibold hover:bg-[#0F2C59] transition"
             >
-              <PhoneCall size={14} /> 01712592519
+              <PhoneCall size={14} /> 01723464173
             </a>
             <a
-              href="mailto:robiulnil101@gmail.com"
+              href="mailto:ncasn2019@gmail.com"
               className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 text-slate-800 font-semibold hover:bg-slate-200 transition"
             >
               <Mail size={14} /> সাপোর্টে ইমেইল করুন

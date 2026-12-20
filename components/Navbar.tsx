@@ -1474,10 +1474,10 @@ export default function Navbar() {
             </span>
             <span className="hidden md:inline text-slate-500">|</span>
             <a
-              href="tel:01712592519"
+              href="tel:01723464173"
               onClick={() => {
-                navigator.clipboard?.writeText("01712592519");
-                toast.success("হেল্পলাইন নম্বর (01712592519) কপি হয়েছে!");
+                navigator.clipboard?.writeText("01723464173");
+                toast.success("হেল্পলাইন নম্বর (01723464173) কপি হয়েছে!");
               }}
               className="inline-flex items-center gap-1.5 text-white hover:text-red-300 transition font-bn-normal font-bold cursor-pointer"
               title="কল করতে ও নম্বর কপি করতে ক্লিক করুন"

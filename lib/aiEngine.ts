@@ -16,9 +16,9 @@ import fs from "fs";
 import path from "path";
 
 const SITE_NAME = "শিক্ষানোভা একাডেমি (Shikkha Nova Academy)";
-const CONTACT_PHONE = "01712592519";
-const WHATSAPP_NUM = "8801712592519";
-const CONTACT_EMAIL = "robiulnil101@gmail.com";
+const CONTACT_PHONE = "01723464173";
+const WHATSAPP_NUM = "8801723464173";
+const CONTACT_EMAIL = "ncasn2019@gmail.com";
 const LOCATION = "জুম্মাপাড়া, নীলফামারী সদর, নীলফামারী";
 const DIRECTOR = "মোঃ রবিউল ইসলাম (প্রতিষ্ঠাতা ও পরিচালক)";
 
@@ -154,9 +154,9 @@ export async function getLiveKnowledge(): Promise<LiveKnowledgeSnapshot> {
       })
       .catch(() => []),
     prisma
-      .$queryRawUnsafe<NoticeRow[]>(
-        `SELECT "title", "categoryLabel", "date", "summary", "content", "targetClass" FROM "Notice" ORDER BY "isPinned" DESC, "createdAt" DESC LIMIT 8`
-      )
+      .$queryRawUnsafe<
+        NoticeRow[]
+      >(`SELECT "title", "categoryLabel", "date", "summary", "content", "targetClass" FROM "Notice" ORDER BY "isPinned" DESC, "createdAt" DESC LIMIT 8`)
       .catch(() => [] as NoticeRow[]),
     Promise.resolve([] as AchieverRow[]),
   ]);
@@ -196,7 +196,7 @@ export async function getLiveKnowledge(): Promise<LiveKnowledgeSnapshot> {
         title: String((p as { title?: string }).title || "Quiz Package"),
         price: Number((p as { price?: number }).price || 50),
         originalPrice: Number(
-          (p as { originalPrice?: number }).originalPrice || 0
+          (p as { originalPrice?: number }).originalPrice || 0,
         ),
       }))
     : DEFAULT_QUIZ_PACKAGES.map((p) => ({
@@ -207,13 +207,13 @@ export async function getLiveKnowledge(): Promise<LiveKnowledgeSnapshot> {
 
   const quizPrices = {
     subjectPrice: Number(
-      (rawPrices as { subjectPrice?: number }).subjectPrice || 50
+      (rawPrices as { subjectPrice?: number }).subjectPrice || 50,
     ),
     chapterPrice: Number(
-      (rawPrices as { chapterPrice?: number }).chapterPrice || 30
+      (rawPrices as { chapterPrice?: number }).chapterPrice || 30,
     ),
     hscPrice: Number(
-      (rawPrices as { classes?: Record<string, number> }).classes?.["11"] || 60
+      (rawPrices as { classes?: Record<string, number> }).classes?.["11"] || 60,
     ),
   };
 
@@ -225,7 +225,7 @@ export async function getLiveKnowledge(): Promise<LiveKnowledgeSnapshot> {
           c.originalPrice ? ` (was ${c.originalPrice})` : ""
         } | Duration: ${c.duration} | Status: ${
           c.status === "closed" ? "Admission Closed" : "Admission Open"
-        }`
+        }`,
     )
     .join("\n");
 
@@ -237,7 +237,7 @@ export async function getLiveKnowledge(): Promise<LiveKnowledgeSnapshot> {
             (p) =>
               `- Class ${p.classGrade} (${p.subject}): ${p.title} [${
                 p.isFree ? "Free" : `৳${p.price}`
-              }]`
+              }]`,
           )
           .join("\n")
       : "- Class 4–12 chapter-wise free & paid PDF sheets available in PDF Sheets section.";
@@ -250,7 +250,7 @@ export async function getLiveKnowledge(): Promise<LiveKnowledgeSnapshot> {
             (n) =>
               `- ${n.title} (${n.date || "Recent"}): ${
                 n.summary || n.content?.slice(0, 90) || ""
-              }`
+              }`,
           )
           .join("\n")
       : "- Latest notices available on the Notice Board.";
@@ -316,7 +316,7 @@ export function detectLanguage(text = ""): "bn" | "banglish" | "en" {
   if (/[\u0980-\u09FF]/.test(t)) return "bn";
   if (
     /\b(kemon|koto|taka|ki|kobe|kivabe|lagbe|chai|hobe|parbo|vai|bhaiya|apu|sir|korbo|den|amake|amar|tumi|apni|sheet|vorti|borti|porikkha|result|class|batch|coaching|notice|course|video|omr|teacher)\b/i.test(
-      t
+      t,
     )
   ) {
     return "banglish";
@@ -394,17 +394,17 @@ export function buildSystemPrompt(
   customInstructions: string,
   liveSummary: string,
   pageUrl = "/",
-  voiceMode = false
+  voiceMode = false,
 ): string {
   const defaultLangNote = voiceMode
     ? lang === "en"
       ? "Speak in natural, warm conversational English."
       : "Speak 100% in natural, easy Bengali script (বাংলা হরফ). NEVER write Bengali words in English/Latin letters (Banglish), because the voice engine will mispronounce them!"
     : lang === "en"
-    ? "Match the user's language (English)."
-    : lang === "banglish"
-    ? "The user typed in Banglish. Reply in easy Bengali OR natural Banglish if the user asks for Banglish."
-    : "Match the user's language (Bengali / বাংলা).";
+      ? "Match the user's language (English)."
+      : lang === "banglish"
+        ? "The user typed in Banglish. Reply in easy Bengali OR natural Banglish if the user asks for Banglish."
+        : "Match the user's language (Bengali / বাংলা).";
 
   const voiceRules = voiceMode
     ? `\nVOICE CALL MODE ACTIVE (CRITICAL — REAL HUMAN PHONE CONVERSATION):\n- You are speaking live on a phone call like a warm, caring, professional Bangladeshi mentor — NOT reading an article or textbook.\n- Pause & breathe naturally like a real human: start naturally when fitting (e.g., "জি, ...", "হ্যাঁ, দেখুন, ...", "আসলে, ...", "সহজভাবে বললে, ...") and break thoughts into short, clear spoken sentences separated by commas (,), ellipses (...), and dari (।).\n- Keep replies concise and conversational (1–3 natural sentences) unless the user asks for a detailed explanation.\n- ZERO MISPRONUNCIATION RULES: NEVER use markdown (**, *, #, -, bullets, emojis, URLs). Write currency as "১২০০ টাকা" (not ৳1200), ranges as "চতুর্থ থেকে দ্বাদশ শ্রেণি" (not ৪র্থ–১২শ), phone numbers spaced in small groups ("০১৭, ১২, ৫৯, ২৫, ১৯"), and acronyms in Bengali script when speaking Bengali ("এসএসসি", "এইচএসসি", "এমসিকিউ", "ওএমআর", "পিডিএফ", "জিপিএ ফাইভ").`
@@ -444,20 +444,25 @@ ${
 function buildConversationTurns(
   messages: ChatMessageRecord[],
   userMessage: string,
-  maxHistory = 18
+  maxHistory = 18,
 ): Array<{ role: "user" | "assistant"; content: string }> {
   const filtered = (messages || [])
-    .filter((m) => m.sender === "visitor" || m.sender === "ai" || m.sender === "admin")
+    .filter(
+      (m) =>
+        m.sender === "visitor" || m.sender === "ai" || m.sender === "admin",
+    )
     .slice(-maxHistory);
 
   const turns: Array<{ role: "user" | "assistant"; content: string }> = [];
   for (const m of filtered) {
-    const role: "user" | "assistant" = m.sender === "visitor" ? "user" : "assistant";
+    const role: "user" | "assistant" =
+      m.sender === "visitor" ? "user" : "assistant";
     const text = String(m.content || "").trim();
     if (!text) continue;
 
     if (turns.length > 0 && turns[turns.length - 1].role === role) {
-      turns[turns.length - 1].content = `${turns[turns.length - 1].content}\n${text}`;
+      turns[turns.length - 1].content =
+        `${turns[turns.length - 1].content}\n${text}`;
     } else {
       turns.push({ role, content: text });
     }
@@ -474,7 +479,10 @@ function buildConversationTurns(
   return turns;
 }
 
-const discoveredModelsCache = new Map<string, { models: string[]; ts: number }>();
+const discoveredModelsCache = new Map<
+  string,
+  { models: string[]; ts: number }
+>();
 const blockedProviderCache = new Map<string, number>();
 let lastWorkingRoute: {
   provider: "gemini" | "groq" | "openai";
@@ -494,7 +502,7 @@ function isProviderTemporarilyBlocked(provider: string, key: string): boolean {
 function markProviderBlocked(provider: string, key: string): void {
   blockedProviderCache.set(
     `${provider}:${key.slice(-6)}`,
-    Date.now() + BLOCKED_PROVIDER_TTL_MS
+    Date.now() + BLOCKED_PROVIDER_TTL_MS,
   );
 }
 
@@ -520,9 +528,9 @@ async function resolveGeminiModels(apiKey: string): Promise<string[]> {
   try {
     const res = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(
-        apiKey
+        apiKey,
       )}`,
-      { signal: AbortSignal.timeout(2500) }
+      { signal: AbortSignal.timeout(2500) },
     );
     if (res.ok) {
       const data = (await res.json()) as {
@@ -533,7 +541,9 @@ async function resolveGeminiModels(apiKey: string): Promise<string[]> {
           (m) =>
             m.name &&
             m.supportedGenerationMethods?.includes("generateContent") &&
-            !/embedding|imagen|veo|tts|audio|robotics|aqa|computer-use/i.test(m.name)
+            !/embedding|imagen|veo|tts|audio|robotics|aqa|computer-use/i.test(
+              m.name,
+            ),
         )
         .map((m) => m.name!.replace(/^models\//, ""));
 
@@ -541,11 +551,19 @@ async function resolveGeminiModels(apiKey: string): Promise<string[]> {
         const prioritized = [
           ...defaults.filter((d) => live.includes(d)),
           ...live
-            .filter((id) => !defaults.includes(id) && /flash|pro|gemma/i.test(id))
-            .sort((a, b) => (/flash/i.test(a) ? -1 : 1) - (/flash/i.test(b) ? -1 : 1)),
+            .filter(
+              (id) => !defaults.includes(id) && /flash|pro|gemma/i.test(id),
+            )
+            .sort(
+              (a, b) =>
+                (/flash/i.test(a) ? -1 : 1) - (/flash/i.test(b) ? -1 : 1),
+            ),
         ].slice(0, 3);
         if (prioritized.length > 0) {
-          discoveredModelsCache.set(cacheKey, { models: prioritized, ts: Date.now() });
+          discoveredModelsCache.set(cacheKey, {
+            models: prioritized,
+            ts: Date.now(),
+          });
           return prioritized;
         }
       }
@@ -580,7 +598,7 @@ async function resolveGroqModels(apiKey: string): Promise<string[]> {
         .filter(
           (id) =>
             Boolean(id) &&
-            !/whisper|guard|safeguard|tts|orpheus|playai/i.test(id)
+            !/whisper|guard|safeguard|tts|orpheus|playai/i.test(id),
         );
       if (live.length > 0) {
         const score = (id: string) => {
@@ -590,7 +608,9 @@ async function resolveGroqModels(apiKey: string): Promise<string[]> {
           if (/deepseek|gemma|mixtral|kimi/i.test(id)) return 4;
           return 5;
         };
-        const sorted = [...live].sort((a, b) => score(a) - score(b)).slice(0, 3);
+        const sorted = [...live]
+          .sort((a, b) => score(a) - score(b))
+          .slice(0, 3);
         discoveredModelsCache.set(cacheKey, { models: sorted, ts: Date.now() });
         return sorted;
       }
@@ -610,11 +630,11 @@ async function invokeGeminiSingle(
   model: string,
   systemPrompt: string,
   contents: { role: string; parts: GeminiContentPart[] }[],
-  maxTokens: number
+  maxTokens: number,
 ): Promise<{ text?: string; status: number }> {
   const res = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
-      apiKey
+      apiKey,
     )}`,
     {
       method: "POST",
@@ -625,16 +645,22 @@ async function invokeGeminiSingle(
         contents,
         generationConfig: { temperature: 0.75, maxOutputTokens: maxTokens },
       }),
-    }
+    },
   );
   if (res.ok) {
     const data = (await res.json()) as {
       candidates?: { content?: { parts?: { text?: string }[] } }[];
     };
-    return { text: data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim(), status: res.status };
+    return {
+      text: data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim(),
+      status: res.status,
+    };
   }
   const errTxt = await res.text().catch(() => "");
-  console.warn(`[NovaAI] Gemini ${model} HTTP ${res.status}:`, errTxt.slice(0, 180));
+  console.warn(
+    `[NovaAI] Gemini ${model} HTTP ${res.status}:`,
+    errTxt.slice(0, 180),
+  );
   return { status: res.status };
 }
 
@@ -646,7 +672,7 @@ async function invokeOpenAiCompatible(
   turns: Array<{ role: "user" | "assistant"; content: string }>,
   maxTokens: number,
   label: string,
-  imageAttachments: ChatAttachmentInput[] = []
+  imageAttachments: ChatAttachmentInput[] = [],
 ): Promise<{ text?: string; status: number }> {
   const formattedTurns = turns.map((t, idx) => {
     if (
@@ -687,10 +713,16 @@ async function invokeOpenAiCompatible(
     const data = (await res.json()) as {
       choices?: { message?: { content?: string } }[];
     };
-    return { text: data?.choices?.[0]?.message?.content?.trim(), status: res.status };
+    return {
+      text: data?.choices?.[0]?.message?.content?.trim(),
+      status: res.status,
+    };
   }
   const errTxt = await res.text().catch(() => "");
-  console.warn(`[NovaAI] ${label} ${model} HTTP ${res.status}:`, errTxt.slice(0, 180));
+  console.warn(
+    `[NovaAI] ${label} ${model} HTTP ${res.status}:`,
+    errTxt.slice(0, 180),
+  );
   return { status: res.status };
 }
 
@@ -718,14 +750,14 @@ async function callExternalLLM({
 }> {
   const isAcademyQuery =
     /shikkha|শিক্ষানোভা|কোর্স|course|pdf|শিট|quiz|কুইজ|fee|ফি|omr|teacher|টিচার|রুটিন|নোটিশ|notice|ভর্তি|admission|result|রেজাল্ট|রবিউল|যোগাযোগ/i.test(
-      userMessage
+      userMessage,
     );
   const systemPrompt = buildSystemPrompt(
     lang,
     config.customInstructions || "",
     voiceMode && !isAcademyQuery ? "" : liveSummary,
     pageUrl,
-    voiceMode
+    voiceMode,
   );
 
   const fileContextNotes = (attachments || [])
@@ -748,11 +780,12 @@ async function callExternalLLM({
   const turns = buildConversationTurns(
     messages,
     effectiveUserMessage,
-    voiceMode ? 6 : 18
+    voiceMode ? 6 : 18,
   );
-  const wantsLong = /বিস্তারিত|রচনা|essay|story|গল্প|code|program|কবিতা|লিখে দাও/i.test(
-    userMessage
-  );
+  const wantsLong =
+    /বিস্তারিত|রচনা|essay|story|গল্প|code|program|কবিতা|লিখে দাও/i.test(
+      userMessage,
+    );
   const maxTokens = wantsLong ? 1400 : voiceMode ? 220 : 1024;
   const openRouterKey = await getOpenRouterApiKeyAsync();
   const providerErrors: string[] = [];
@@ -763,13 +796,17 @@ async function callExternalLLM({
     return (isImage || isPdf) && /^data:[^;]+;base64,/i.test(a.dataUrl);
   });
   const imageOnlyAttachments = binaryAttachments.filter(
-    (a) => a.kind === "image" || /^image\//i.test(a.mimeType)
+    (a) => a.kind === "image" || /^image\//i.test(a.mimeType),
   );
 
-  const geminiContents: { role: string; parts: GeminiContentPart[] }[] = turns.map(
-    (h, idx) => {
+  const geminiContents: { role: string; parts: GeminiContentPart[] }[] =
+    turns.map((h, idx) => {
       const parts: GeminiContentPart[] = [{ text: h.content }];
-      if (idx === turns.length - 1 && h.role === "user" && binaryAttachments.length > 0) {
+      if (
+        idx === turns.length - 1 &&
+        h.role === "user" &&
+        binaryAttachments.length > 0
+      ) {
         for (const att of binaryAttachments.slice(0, 3)) {
           const match = att.dataUrl.match(/^data:([^;]+);base64,(.+)$/i);
           if (match) {
@@ -786,8 +823,7 @@ async function callExternalLLM({
         role: h.role === "assistant" ? "model" : "user",
         parts,
       };
-    }
-  );
+    });
 
   const preferFastGroqForVoice =
     voiceMode &&
@@ -819,7 +855,7 @@ async function callExternalLLM({
           lastWorkingRoute.model,
           systemPrompt,
           geminiContents,
-          maxTokens
+          maxTokens,
         );
         if (hit.text) {
           return {
@@ -839,11 +875,14 @@ async function callExternalLLM({
           systemPrompt,
           turns,
           maxTokens,
-          "Groq"
+          "Groq",
         );
         if (hit.text) {
           return {
-            result: { text: hit.text, provider: `groq-${lastWorkingRoute.model}` },
+            result: {
+              text: hit.text,
+              provider: `groq-${lastWorkingRoute.model}`,
+            },
             providerErrors,
           };
         }
@@ -859,11 +898,14 @@ async function callExternalLLM({
           systemPrompt,
           turns,
           maxTokens,
-          "OpenAI"
+          "OpenAI",
         );
         if (hit.text) {
           return {
-            result: { text: hit.text, provider: `openai-${lastWorkingRoute.model}` },
+            result: {
+              text: hit.text,
+              provider: `openai-${lastWorkingRoute.model}`,
+            },
             providerErrors,
           };
         }
@@ -876,19 +918,27 @@ async function callExternalLLM({
 
   const hasValidGeminiKey =
     Boolean(config.geminiApiKey) &&
-    (config.geminiApiKey!.startsWith("AIza") || config.geminiApiKey!.startsWith("AQ."));
+    (config.geminiApiKey!.startsWith("AIza") ||
+      config.geminiApiKey!.startsWith("AQ."));
 
   const providers: string[] = [];
   if (preferGeminiForVision) providers.push("gemini");
-  if (config.preferredModel === "gemini" && config.geminiApiKey && !providers.includes("gemini"))
+  if (
+    config.preferredModel === "gemini" &&
+    config.geminiApiKey &&
+    !providers.includes("gemini")
+  )
     providers.push("gemini");
   if (config.preferredModel === "groq" && config.groqApiKey)
     providers.push("groq");
-  if (config.preferredModel === "openai" && config.openaiApiKey && !providers.includes("openai"))
+  if (
+    config.preferredModel === "openai" &&
+    config.openaiApiKey &&
+    !providers.includes("openai")
+  )
     providers.push("openai");
 
-  if (config.groqApiKey && !providers.includes("groq"))
-    providers.push("groq");
+  if (config.groqApiKey && !providers.includes("groq")) providers.push("groq");
   if (hasValidGeminiKey && !providers.includes("gemini"))
     providers.push("gemini");
   if (config.openaiApiKey && !providers.includes("openai"))
@@ -915,7 +965,7 @@ async function callExternalLLM({
             systemPrompt,
             turns,
             maxTokens,
-            "Groq"
+            "Groq",
           );
           if (hit.text) {
             lastWorkingRoute = {
@@ -966,7 +1016,7 @@ async function callExternalLLM({
             model,
             systemPrompt,
             geminiContents,
-            maxTokens
+            maxTokens,
           );
           if (hit.text) {
             lastWorkingRoute = {
@@ -975,14 +1025,17 @@ async function callExternalLLM({
               keyTail: config.geminiApiKey.slice(-6),
               ts: Date.now(),
             };
-            return { result: { text: hit.text, provider: model }, providerErrors };
+            return {
+              result: { text: hit.text, provider: model },
+              providerErrors,
+            };
           }
           lastGeminiErr = `Gemini ${model} (HTTP ${hit.status})`;
 
           if (isAqKey && (hit.status === 401 || hit.status === 403)) {
             const vRes = await fetch(
               `https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent?key=${encodeURIComponent(
-                config.geminiApiKey
+                config.geminiApiKey,
               )}`,
               {
                 method: "POST",
@@ -991,17 +1044,24 @@ async function callExternalLLM({
                 body: JSON.stringify({
                   systemInstruction: { parts: [{ text: systemPrompt }] },
                   contents: geminiContents,
-                  generationConfig: { temperature: 0.75, maxOutputTokens: maxTokens },
+                  generationConfig: {
+                    temperature: 0.75,
+                    maxOutputTokens: maxTokens,
+                  },
                 }),
-              }
+              },
             );
             if (vRes.ok) {
               const vData = (await vRes.json()) as {
                 candidates?: { content?: { parts?: { text?: string }[] } }[];
               };
-              const vReply = vData?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+              const vReply =
+                vData?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
               if (vReply) {
-                return { result: { text: vReply, provider: model }, providerErrors };
+                return {
+                  result: { text: vReply, provider: model },
+                  providerErrors,
+                };
               }
             }
           }
@@ -1042,7 +1102,7 @@ async function callExternalLLM({
             systemPrompt,
             turns,
             maxTokens,
-            "OpenAI"
+            "OpenAI",
           );
           if (hit.text) {
             lastWorkingRoute = {
@@ -1086,7 +1146,7 @@ async function callExternalLLM({
           systemPrompt,
           turns,
           maxTokens,
-          "OpenRouter"
+          "OpenRouter",
         );
         if (hit.text) {
           return {
@@ -1115,7 +1175,7 @@ async function callExternalLLM({
 function tryEvaluateMathExpression(raw: string): string | null {
   const normalized = normalizeBengaliDigits(raw.trim());
   const pctMatch = normalized.match(
-    /(\d+(?:\.\d+)?)\s*(?:এর|of)\s*(\d+(?:\.\d+)?)\s*%/i
+    /(\d+(?:\.\d+)?)\s*(?:এর|of)\s*(\d+(?:\.\d+)?)\s*%/i,
   );
   if (pctMatch) {
     const base = Number(pctMatch[1]);
@@ -1127,7 +1187,7 @@ function tryEvaluateMathExpression(raw: string): string | null {
   }
 
   const exprMatch = normalized.match(
-    /(?:^|[^\d.])(\d+(?:\.\d+)?(?:\s*[+\-*/×÷^]\s*\d+(?:\.\d+)?)+)(?:[^\d.]|$)/
+    /(?:^|[^\d.])(\d+(?:\.\d+)?(?:\s*[+\-*/×÷^]\s*\d+(?:\.\d+)?)+)(?:[^\d.]|$)/,
   );
   if (!exprMatch) return null;
 
@@ -1180,7 +1240,7 @@ function tryEvaluateMathExpression(raw: string): string | null {
 function buildContextualActionsAndSuggestions(
   userMessage: string,
   replyText: string,
-  lang: "bn" | "banglish" | "en"
+  lang: "bn" | "banglish" | "en",
 ): { actions: ChatActionButton[]; suggestions: string[] } {
   const m = `${userMessage} ${replyText}`.toLowerCase();
   const isBn = lang === "bn" || lang === "banglish";
@@ -1191,7 +1251,11 @@ function buildContextualActionsAndSuggestions(
     }
   };
 
-  if (/course|কোর্স|ব্যাচ|freelanc|graphic|office|editing|admission|hsc 27|ssc 26|ভর্তি/.test(m)) {
+  if (
+    /course|কোর্স|ব্যাচ|freelanc|graphic|office|editing|admission|hsc 27|ssc 26|ভর্তি/.test(
+      m,
+    )
+  ) {
     pushAction(isBn ? "সকল কোর্স দেখুন" : "Browse All Courses", "/courses");
   }
   if (/pdf|sheet|শিট|নোট|লেকচার|সাজেশন|আমার শিট|note/.test(m)) {
@@ -1200,14 +1264,23 @@ function buildContextualActionsAndSuggestions(
   }
   if (/mcq|quiz|কুইজ|মডেল টেস্ট|model test|লিডারবোর্ড|leaderboard/.test(m)) {
     pushAction(isBn ? "অনলাইন কুইজ শুরু করুন" : "Start Online Quiz", "/quiz");
-    pushAction(isBn ? "বিষয়ভিত্তিক পরীক্ষা" : "Subject-Wise Quiz", "/quiz/subject");
+    pushAction(
+      isBn ? "বিষয়ভিত্তিক পরীক্ষা" : "Subject-Wise Quiz",
+      "/quiz/subject",
+    );
     pushAction(isBn ? "কুইজ লিডারবোর্ড" : "Quiz Leaderboard", "/leaderboard");
   }
   if (/result|রেজাল্ট|ফলাফল|marksheet|মার্কশিট|gpa|রোল/.test(m)) {
-    pushAction(isBn ? "রেজাল্ট ও মার্কশিট দেখুন" : "Check Exam Results", "/results");
+    pushAction(
+      isBn ? "রেজাল্ট ও মার্কশিট দেখুন" : "Check Exam Results",
+      "/results",
+    );
   }
   if (/fee|ফি|বেতন|payment|পেমেন্ট|bkash|nagad|rocket|upay|রসিদ|trx/.test(m)) {
-    pushAction(isBn ? "অনলাইনে ফি পরিশোধ করুন" : "Pay Coaching Fee", "/pay-fee");
+    pushAction(
+      isBn ? "অনলাইনে ফি পরিশোধ করুন" : "Pay Coaching Fee",
+      "/pay-fee",
+    );
   }
   if (/notice|নোটিশ|ঘোষণা|রুটিন|routine|ছুটি/.test(m)) {
     pushAction(isBn ? "নোটিশ বোর্ড দেখুন" : "View Notice Board", "/notices");
@@ -1215,20 +1288,44 @@ function buildContextualActionsAndSuggestions(
   if (/video|ভিডিও|youtube|ক্লাস রেকর্ড/.test(m)) {
     pushAction(isBn ? "ভিডিও ক্লাস দেখুন" : "Watch Video Lessons", "/videos");
   }
-  if (/teacher|শিক্ষক|omr|question|প্রশ্ন|smartboard|pdf-tools|protect|booklet|institution/.test(m)) {
+  if (
+    /teacher|শিক্ষক|omr|question|প্রশ্ন|smartboard|pdf-tools|protect|booklet|institution/.test(
+      m,
+    )
+  ) {
     pushAction(isBn ? "শিক্ষক পোর্টাল" : "Teacher Portal", "/teacher");
     pushAction(isBn ? "OMR শীট মেকার" : "OMR Sheet Maker", "/teacher/omr");
-    pushAction(isBn ? "PDF Protect ও Booklet" : "Teacher PDF Tools", "/teacher/pdf-tools");
+    pushAction(
+      isBn ? "PDF Protect ও Booklet" : "Teacher PDF Tools",
+      "/teacher/pdf-tools",
+    );
   }
   if (/register|রেজিস্ট্রেশন|নতুন অ্যাকাউন্ট|signup|join/.test(m)) {
-    pushAction(isBn ? "শিক্ষার্থী রেজিস্ট্রেশন" : "Student Registration", "/register");
-    pushAction(isBn ? "শিক্ষক রেজিস্ট্রেশন" : "Teacher Registration", "/teacher/register");
+    pushAction(
+      isBn ? "শিক্ষার্থী রেজিস্ট্রেশন" : "Student Registration",
+      "/register",
+    );
+    pushAction(
+      isBn ? "শিক্ষক রেজিস্ট্রেশন" : "Teacher Registration",
+      "/teacher/register",
+    );
   }
-  if (/login|লগইন|2fa|দুই স্তর|পাসওয়ার্ড|password|forgot|reset|অ্যাকাউন্ট|account/.test(m)) {
+  if (
+    /login|লগইন|2fa|দুই স্তর|পাসওয়ার্ড|password|forgot|reset|অ্যাকাউন্ট|account/.test(
+      m,
+    )
+  ) {
     pushAction(isBn ? "লগইন করুন" : "Login", "/login");
-    pushAction(isBn ? "পাসওয়ার্ড ও ২FA সেটিংস" : "Password & 2FA Settings", "/password");
+    pushAction(
+      isBn ? "পাসওয়ার্ড ও ২FA সেটিংস" : "Password & 2FA Settings",
+      "/password",
+    );
   }
-  if (/about|পরিচিতি|চেয়ারম্যান|রবিউল|gallery|গ্যালারি|contact|যোগাযোগ|ঠিকানা|হেল্পলাইন/.test(m)) {
+  if (
+    /about|পরিচিতি|চেয়ারম্যান|রবিউল|gallery|গ্যালারি|contact|যোগাযোগ|ঠিকানা|হেল্পলাইন/.test(
+      m,
+    )
+  ) {
     pushAction(isBn ? "যোগাযোগ ও ঠিকানা" : "Contact Us", "/contact-us");
     pushAction(isBn ? "আমাদের সম্পর্কে" : "About Us", "/about");
   }
@@ -1236,20 +1333,42 @@ function buildContextualActionsAndSuggestions(
   let suggestions: string[];
   if (/course|কোর্স|ব্যাচ/.test(m)) {
     suggestions = isBn
-      ? ["ফ্রি ও পেইড PDF শিট কী কী আছে?", "কোচিং মাসিক ফি কত?", "ভর্তি ও রেজিস্ট্রেশন কিভাবে করবো?"]
+      ? [
+          "ফ্রি ও পেইড PDF শিট কী কী আছে?",
+          "কোচিং মাসিক ফি কত?",
+          "ভর্তি ও রেজিস্ট্রেশন কিভাবে করবো?",
+        ]
       : ["Available PDF sheets?", "Monthly coaching fees?", "How to register?"];
   } else if (/pdf|sheet|শিট/.test(m)) {
     suggestions = isBn
-      ? ["অনলাইন MCQ কুইজ ও প্যাকেজ দাম", "কোর্সগুলোর তালিকা ও ফি", "রেজাল্ট কিভাবে দেখবো?"]
+      ? [
+          "অনলাইন MCQ কুইজ ও প্যাকেজ দাম",
+          "কোর্সগুলোর তালিকা ও ফি",
+          "রেজাল্ট কিভাবে দেখবো?",
+        ]
       : ["MCQ Quiz packages?", "View courses & fees", "How to check results?"];
   } else if (/quiz|mcq|কুইজ/.test(m)) {
     suggestions = isBn
-      ? ["টিচার OMR ও প্রশ্ন তৈরি টুলস", "পিডিএফ শিট দেখান", "কোচিং ফি পরিশোধ পদ্ধতি"]
+      ? [
+          "টিচার OMR ও প্রশ্ন তৈরি টুলস",
+          "পিডিএফ শিট দেখান",
+          "কোচিং ফি পরিশোধ পদ্ধতি",
+        ]
       : ["Teacher OMR tools", "Show PDF sheets", "Fee payment guide"];
   } else {
     suggestions = isBn
-      ? ["সকল কোর্স ও ফি তালিকা", "ক্লাস ৪–১২ পিডিএফ শিট ও কুইজ", "সর্বশেষ নোটিশ কী কী?", "শিক্ষক পোর্টাল ও OMR টুলস"]
-      : ["All courses & fees", "Class 4-12 PDFs & Quizzes", "Latest notices", "Teacher portal & OMR"];
+      ? [
+          "সকল কোর্স ও ফি তালিকা",
+          "ক্লাস ৪–১২ পিডিএফ শিট ও কুইজ",
+          "সর্বশেষ নোটিশ কী কী?",
+          "শিক্ষক পোর্টাল ও OMR টুলস",
+        ]
+      : [
+          "All courses & fees",
+          "Class 4-12 PDFs & Quizzes",
+          "Latest notices",
+          "Teacher portal & OMR",
+        ];
   }
 
   return { actions, suggestions };
@@ -1259,7 +1378,7 @@ function generateFullKnowledgeBuiltInReply(
   userMessage: string,
   lang: "bn" | "banglish" | "en",
   knowledge: LiveKnowledgeSnapshot,
-  llmFailureContext?: { hasExternalKeys: boolean; providerErrors: string[] }
+  llmFailureContext?: { hasExternalKeys: boolean; providerErrors: string[] },
 ): string {
   const m = userMessage.toLowerCase();
   const isBn = lang === "bn" || lang === "banglish";
@@ -1277,9 +1396,11 @@ function generateFullKnowledgeBuiltInReply(
   // 1. Greeting / Overview of full website
   if (
     /^(hi|hello|hey|salam|assalam|সালাম|হ্যালো|হাই|কেমন|kemon|good morning|good evening|আসসালামু)/i.test(
-      m.trim()
+      m.trim(),
     ) ||
-    /কি কি আছে|website somporke|ওয়েবসাইট সম্পর্কে|সব কিছু বলো|features|about website/i.test(m)
+    /কি কি আছে|website somporke|ওয়েবসাইট সম্পর্কে|সব কিছু বলো|features|about website/i.test(
+      m,
+    )
   ) {
     if (wantsShort) {
       return isBn
@@ -1301,7 +1422,7 @@ function generateFullKnowledgeBuiltInReply(
               (n, i) =>
                 `${i + 1}. **${n.title}**${n.date ? ` (${n.date})` : ""}${
                   n.summary ? `\n   — ${n.summary}` : ""
-                }`
+                }`,
             )
             .join("\n")
         : "• এই মুহূর্তে নতুন কোনো জরুরি পিন করা নোটিশ নেই, নিয়মিত নোটিশ বোর্ড দেখতে পারেন।";
@@ -1314,7 +1435,7 @@ function generateFullKnowledgeBuiltInReply(
   // 3. Teacher Portal, OMR & PDF Tools
   if (
     /teacher|শিক্ষক|omr|ওএমআর|question studio|প্রশ্ন|smartboard|স্মার্টবোর্ড|pdf-tools|pdf tool|protect|booklet|watermark/i.test(
-      m
+      m,
     )
   ) {
     return isBn
@@ -1323,10 +1444,16 @@ function generateFullKnowledgeBuiltInReply(
   }
 
   // 4. Courses / Batches / Skills & IT
-  if (/course|কোর্স|freelanc|graphic|office|photography|video|editing|ssc 26|hsc 27|admission batch|ব্যাচ/i.test(m)) {
+  if (
+    /course|কোর্স|freelanc|graphic|office|photography|video|editing|ssc 26|hsc 27|admission batch|ব্যাচ/i.test(
+      m,
+    )
+  ) {
     const matching = knowledge.courses.filter((c) => {
-      if (reqClass === 11 && /hsc|এইচএসসি/i.test(c.title + c.category)) return true;
-      if (reqClass === 9 && /ssc|এসএসসি/i.test(c.title + c.category)) return true;
+      if (reqClass === 11 && /hsc|এইচএসসি/i.test(c.title + c.category))
+        return true;
+      if (reqClass === 9 && /ssc|এসএসসি/i.test(c.title + c.category))
+        return true;
       if (
         reqClass &&
         reqClass >= 6 &&
@@ -1335,15 +1462,21 @@ function generateFullKnowledgeBuiltInReply(
       )
         return true;
       if (/graphic|গ্রাফিক/.test(m) && /graphic/i.test(c.title)) return true;
-      if (/office|অফিস|word|excel/.test(m) && /office/i.test(c.title)) return true;
+      if (/office|অফিস|word|excel/.test(m) && /office/i.test(c.title))
+        return true;
       if (/video|ভিডিও/.test(m) && /video/i.test(c.title)) return true;
       if (/photo|ফটোগ্রাফি/.test(m) && /photo/i.test(c.title)) return true;
-      if (/admission|ভর্তি পরীক্ষা|মেডিকেল|ভার্সিটি/.test(m) && /এডমিশন/i.test(c.category))
+      if (
+        /admission|ভর্তি পরীক্ষা|মেডিকেল|ভার্সিটি/.test(m) &&
+        /এডমিশন/i.test(c.category)
+      )
         return true;
       return false;
     });
 
-    const listToShow = (matching.length > 0 ? matching : knowledge.courses).slice(0, 6);
+    const listToShow = (
+      matching.length > 0 ? matching : knowledge.courses
+    ).slice(0, 6);
     const formatted = listToShow
       .map(
         (c, i) =>
@@ -1351,7 +1484,7 @@ function generateFullKnowledgeBuiltInReply(
             c.originalPrice ? ` (আগে ${c.originalPrice})` : ""
           } • মেয়াদ: ${c.duration} • অবস্থা: ${
             c.status === "closed" ? "ভর্তি আপাতত বন্ধ" : "ভর্তি চলছে"
-          }`
+          }`,
       )
       .join("\n");
 
@@ -1368,7 +1501,7 @@ function generateFullKnowledgeBuiltInReply(
       return words.some(
         (w) =>
           p.title.toLowerCase().includes(w) ||
-          p.subject.toLowerCase().includes(w)
+          p.subject.toLowerCase().includes(w),
       );
     });
 
@@ -1380,7 +1513,7 @@ function generateFullKnowledgeBuiltInReply(
               (p, i) =>
                 `${i + 1}. **${p.title}** — শ্রেণি ${p.classGrade} (${p.subject}) • **${
                   p.isFree ? "সম্পূর্ণ ফ্রি" : `৳${p.price}`
-                }**`
+                }**`,
             )
             .join("\n")
         : "• ৪র্থ থেকে ১২শ শ্রেণির প্রতিটি অধ্যায়ের ফ্রি ও প্রিমিয়াম PDF শিট রয়েছে।";
@@ -1393,13 +1526,17 @@ function generateFullKnowledgeBuiltInReply(
   }
 
   // 6. Online MCQ Quiz & Model Tests + Live Package Pricing
-  if (/mcq|quiz|কুইজ|মডেল টেস্ট|model test|লিডারবোর্ড|leaderboard|প্র্যাকটিস/i.test(m)) {
+  if (
+    /mcq|quiz|কুইজ|মডেল টেস্ট|model test|লিডারবোর্ড|leaderboard|প্র্যাকটিস/i.test(
+      m,
+    )
+  ) {
     const pkgText = knowledge.quizPackages
       .map(
         (p) =>
           `• **${p.title}:** ৳${p.price}${
             p.originalPrice ? ` (আগের মূল্য ৳${p.originalPrice})` : ""
-          }`
+          }`,
       )
       .join("\n");
 
@@ -1407,7 +1544,10 @@ function generateFullKnowledgeBuiltInReply(
       knowledge.customExams.length > 0
         ? `\n\n**চলমান বিশেষ পরীক্ষা:**\n${knowledge.customExams
             .slice(0, 3)
-            .map((e) => `• ${e.title}${e.classGrade ? ` (শ্রেণি ${e.classGrade})` : ""}`)
+            .map(
+              (e) =>
+                `• ${e.title}${e.classGrade ? ` (শ্রেণি ${e.classGrade})` : ""}`,
+            )
             .join("\n")}`
         : "";
 
@@ -1422,7 +1562,10 @@ function generateFullKnowledgeBuiltInReply(
       knowledge.achievers.length > 0
         ? `\n\n**আমাদের সাম্প্রতিক কৃতি শিক্ষার্থী:**\n${knowledge.achievers
             .slice(0, 3)
-            .map((a) => `• **${a.name}** — ${a.achievement} (${a.classLabel || "শিক্ষার্থী"})`)
+            .map(
+              (a) =>
+                `• **${a.name}** — ${a.achievement} (${a.classLabel || "শিক্ষার্থী"})`,
+            )
             .join("\n")}`
         : "";
 
@@ -1432,7 +1575,11 @@ function generateFullKnowledgeBuiltInReply(
   }
 
   // 8. Monthly Coaching Fee & Payment Guide
-  if (/fee|ফি|বেতন|taka|টাকা|payment|পেমেন্ট|bkash|nagad|rocket|upay|রসিদ|trx/i.test(m)) {
+  if (
+    /fee|ফি|বেতন|taka|টাকা|payment|পেমেন্ট|bkash|nagad|rocket|upay|রসিদ|trx/i.test(
+      m,
+    )
+  ) {
     return isBn
       ? `**কোচিং মাসিক ফি ও অনলাইন পেমেন্ট পদ্ধতি:**\n• সাধারণ মাসিক কোচিং ফি: **৳১,২০০ / মাস** (ক্লাস ও ব্যাচভেদে কাস্টমাইজযোগ্য)।\n• পেমেন্ট মাধ্যম: **বিকাশ (bKash), নগদ (Nagad), রকেট (Rocket) বা উপায় (Upay)**।\n• পার্সোনাল নম্বর: **${CONTACT_PHONE}**\n\n**কিভাবে পরিশোধ করবেন:**\n১. নিচের **"অনলাইনে ফি পরিশোধ করুন"** বাটনে ক্লিক করুন।\n২. **${CONTACT_PHONE}** নম্বরে Send Money করে শিক্ষার্থী তথ্য, মাস ও **TrxID** সাবমিট করুন।\n৩. অ্যাডমিন যাচাই করলেই **ইমেইল কনফার্মেশন** ও প্রিন্টযোগ্য **ডিজিটাল মানি রসিদ** পাবেন!`
       : `**Monthly Coaching Fee & Payment Guide:**\n• Standard monthly coaching fee: **৳1,200/month**.\n• Accepted methods: **bKash, Nagad, Rocket, Upay** (Personal: **${CONTACT_PHONE}**).\n• Submit your **TrxID** via the **Pay Coaching Fee** button below to get email verification & a printable digital receipt!`;
@@ -1442,14 +1589,14 @@ function generateFullKnowledgeBuiltInReply(
   if (
     reqClass !== null ||
     /subject|বিষয়|বই|nctb|class|শ্রেণি|অধ্যায়|chapter|৪র্থ|৫ম|৬ষ্ঠ|৭ম|৮ম|নবম|দশম|একাদশ|দ্বাদশ|ssc|hsc/i.test(
-      m
+      m,
     )
   ) {
     const rawCls = reqClass || 10;
     const mappedGrade = rawCls === 9 ? 10 : rawCls === 11 ? 12 : rawCls;
     const classMeta = NCTB_CLASSES.find((c) => c.grade === mappedGrade);
     const matchingSubjects = NCTB_SUBJECT_DATABASE.filter((s) =>
-      s.classGrades.includes(mappedGrade)
+      s.classGrades.includes(mappedGrade),
     );
 
     const subjList =
@@ -1464,7 +1611,7 @@ function generateFullKnowledgeBuiltInReply(
     const specificSubj = matchingSubjects.find((s) =>
       m
         .split(/\s+/)
-        .some((w) => w.length >= 2 && s.name.toLowerCase().includes(w))
+        .some((w) => w.length >= 2 && s.name.toLowerCase().includes(w)),
     );
     const chapterBlock =
       specificSubj && specificSubj.chapters.length > 0
@@ -1495,7 +1642,9 @@ function generateFullKnowledgeBuiltInReply(
       knowledge.videos.length > 0
         ? knowledge.videos
             .slice(0, 4)
-            .map((v) => `• **${v.title}** (শ্রেণি ${v.classGrade} • ${v.subject})`)
+            .map(
+              (v) => `• **${v.title}** (শ্রেণি ${v.classGrade} • ${v.subject})`,
+            )
             .join("\n")
         : "• ৪র্থ থেকে ১২শ শ্রেণির প্রতিটি অধ্যায়ের রেকর্ড করা YouTube ভিডিও ক্লাস রয়েছে (@shikkhanova)।";
 
@@ -1505,14 +1654,22 @@ function generateFullKnowledgeBuiltInReply(
   }
 
   // 11. Login, Registration, Password Reset & 2FA Security
-  if (/register|রেজিস্ট্রেশন|ভর্তি হতে|account|অ্যাকাউন্ট|login|লগইন|password|পাসওয়ার্ড|2fa|টু-ফ্যাক্টর/i.test(m)) {
+  if (
+    /register|রেজিস্ট্রেশন|ভর্তি হতে|account|অ্যাকাউন্ট|login|লগইন|password|পাসওয়ার্ড|2fa|টু-ফ্যাক্টর/i.test(
+      m,
+    )
+  ) {
     return isBn
       ? `**অ্যাকাউন্ট, রেজিস্ট্রেশন ও ২FA নিরাপত্তা গাইড:**\n• **শিক্ষার্থী রেজিস্ট্রেশন:** নাম, ইমেইল, ফোন, শ্রেণি (৪র্থ–১২শ) ও রোল দিয়ে সহজেই অ্যাকাউন্ট খুলতে পারবেন।\n• **শিক্ষক রেজিস্ট্রেশন:** শিক্ষকদের জন্য থাকছে **৩ মাস (৯০ দিন) ফ্রি ট্রায়াল**।\n• **টু-ফ্যাক্টর নিরাপত্তা (2FA):** লগইনের পর প্রোফাইল বা **পাসওয়ার্ড ও ২FA সেটিংস** থেকে ইমেইল OTP ভিত্তিক ২FA চালু/বন্ধ করতে পারবেন।\n• **পাসওয়ার্ড ভুলে গেলে:** লগইন পেজ থেকে ইমেইলে ৬ ডিজিটের কোড পাঠিয়ে রিসেট করা যায়।\n\nপ্রয়োজনীয় পেজে যেতে নিচের বাটনে ক্লিক করুন:`
       : `**Account, Registration & 2FA Security Guide:**\n• **Students** can register with Class (4–12) & Roll; **Teachers** receive a **90-day free trial**.\n• **2FA Email Security:** Toggle Two-Factor Authentication ON/OFF anytime inside **Password & 2FA Settings**.\n• Forgot password? Reset securely via a 6-digit email OTP.\n\nUse the buttons below to get started!`;
   }
 
   // 12. About / Chairman / Contact / Helpline / Live Human
-  if (/human|agent|admin|sir|call|phone|whatsapp|contact|নাম্বার|ফোন|কল|কথা|ঠিকানা|address|location|about|পরিচিতি|চেয়ারম্যান|রবিউল|সময়|open|খোলা/i.test(m)) {
+  if (
+    /human|agent|admin|sir|call|phone|whatsapp|contact|নাম্বার|ফোন|কল|কথা|ঠিকানা|address|location|about|পরিচিতি|চেয়ারম্যান|রবিউল|সময়|open|খোলা/i.test(
+      m,
+    )
+  ) {
     return isBn
       ? `**শিক্ষানোভা একাডেমি — পরিচিতি ও যোগাযোগ:**\n• **প্রতিষ্ঠাতা ও পরিচালক:** ${DIRECTOR}\n• **ফোন / WhatsApp হেল্পলাইন:** **${CONTACT_PHONE}**\n• **ইমেইল:** **${CONTACT_EMAIL}**\n• **ঠিকানা:** ${LOCATION}\n• **অফিস সময়:** শনিবার – বৃহস্পতিবার (সকাল ৮:০০ – রাত ৮:০০)\n\nসরাসরি চ্যাটে আমাদের টিম মেম্বারের সাথে কথা বলতে চাইলে উপরের **"Live Team-এর সাথে কথা বলুন"** বাটনে ক্লিক করুন অথবা নিচের বাটন ব্যবহার করুন:`
       : `**Shikkha Nova Academy Info & Support:**\n• **Founder & Director:** ${DIRECTOR}\n• **Phone / WhatsApp:** **${CONTACT_PHONE}**\n• **Email:** **${CONTACT_EMAIL}**\n• **Address:** ${LOCATION}\n• **Hours:** Saturday – Thursday, 8:00 AM – 8:00 PM\n\nClick **"Live Team"** above for live human support right here!`;
@@ -1521,7 +1678,7 @@ function generateFullKnowledgeBuiltInReply(
   // 13. Live Knowledge Search across FAQs, PDFs, Courses & Notices for any other custom query!
   const qWords = m.split(/[\s,?.!]+/).filter((w) => w.length >= 2);
   const faqMatch = knowledge.faqs.find((f) =>
-    qWords.some((w) => f.question.toLowerCase().includes(w))
+    qWords.some((w) => f.question.toLowerCase().includes(w)),
   );
   if (faqMatch) {
     return isBn
@@ -1534,14 +1691,15 @@ function generateFullKnowledgeBuiltInReply(
       (w) =>
         c.title.toLowerCase().includes(w) ||
         c.category.toLowerCase().includes(w) ||
-        c.description.toLowerCase().includes(w)
-    )
+        c.description.toLowerCase().includes(w),
+    ),
   );
   const pdfMatches = knowledge.pdfs.filter((p) =>
     qWords.some(
       (w) =>
-        p.title.toLowerCase().includes(w) || p.subject.toLowerCase().includes(w)
-    )
+        p.title.toLowerCase().includes(w) ||
+        p.subject.toLowerCase().includes(w),
+    ),
   );
 
   if (courseMatches.length > 0 || pdfMatches.length > 0) {
@@ -1551,7 +1709,7 @@ function generateFullKnowledgeBuiltInReply(
         `**সম্পর্কিত কোর্স:**\n${courseMatches
           .slice(0, 3)
           .map((c) => `• **${c.title}** — ফি: **${c.price}** (${c.duration})`)
-          .join("\n")}`
+          .join("\n")}`,
       );
     }
     if (pdfMatches.length > 0) {
@@ -1562,9 +1720,9 @@ function generateFullKnowledgeBuiltInReply(
             (p) =>
               `• **${p.title}** (শ্রেণি ${p.classGrade} • ${
                 p.isFree ? "ফ্রি" : `৳${p.price}`
-              })`
+              })`,
           )
-          .join("\n")}`
+          .join("\n")}`,
       );
     }
     return `${parts.join("\n\n")}\n\nনিচের বাটনে ক্লিক করে সরাসরি বিস্তারিত দেখতে পারবেন।`;
@@ -1603,9 +1761,9 @@ export async function generateAiResponse({
   ]);
   const hasExternalKeys = Boolean(
     config.geminiApiKey ||
-      config.groqApiKey ||
-      config.openaiApiKey ||
-      openRouterKey
+    config.groqApiKey ||
+    config.openaiApiKey ||
+    openRouterKey,
   );
 
   let rawReply: string | null = null;
@@ -1641,7 +1799,7 @@ export async function generateAiResponse({
   const { actions, suggestions } = buildContextualActionsAndSuggestions(
     userMessage,
     reply,
-    lang
+    lang,
   );
 
   return {
@@ -1671,7 +1829,9 @@ export async function generateToolAiText({
     getOpenRouterApiKeyAsync(),
   ]);
 
-  const turns = [{ role: "user" as const, content: userPrompt.slice(0, 12000) }];
+  const turns = [
+    { role: "user" as const, content: userPrompt.slice(0, 12000) },
+  ];
   const geminiContents: { role: string; parts: GeminiContentPart[] }[] = [
     { role: "user", parts: [{ text: userPrompt.slice(0, 12000) }] },
   ];
@@ -1686,7 +1846,7 @@ export async function generateToolAiText({
         model,
         systemPrompt,
         geminiContents,
-        maxTokens
+        maxTokens,
       );
       if (hit.text) {
         return { text: hit.text, provider: model };
@@ -1695,7 +1855,7 @@ export async function generateToolAiText({
         try {
           const vRes = await fetch(
             `https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent?key=${encodeURIComponent(
-              config.geminiApiKey
+              config.geminiApiKey,
             )}`,
             {
               method: "POST",
@@ -1704,15 +1864,19 @@ export async function generateToolAiText({
               body: JSON.stringify({
                 systemInstruction: { parts: [{ text: systemPrompt }] },
                 contents: geminiContents,
-                generationConfig: { temperature: 0.45, maxOutputTokens: maxTokens },
+                generationConfig: {
+                  temperature: 0.45,
+                  maxOutputTokens: maxTokens,
+                },
               }),
-            }
+            },
           );
           if (vRes.ok) {
             const vData = (await vRes.json()) as {
               candidates?: { content?: { parts?: { text?: string }[] } }[];
             };
-            const vReply = vData?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+            const vReply =
+              vData?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
             if (vReply) return { text: vReply, provider: model };
           }
         } catch {}
@@ -1740,7 +1904,7 @@ export async function generateToolAiText({
         systemPrompt,
         turns,
         maxTokens,
-        "Groq"
+        "Groq",
       );
       if (hit.text) {
         return { text: hit.text, provider: `groq-${model}` };
@@ -1766,7 +1930,7 @@ export async function generateToolAiText({
       systemPrompt,
       turns,
       maxTokens,
-      "OpenAI"
+      "OpenAI",
     );
     if (hit.text) {
       return { text: hit.text, provider: "openai-gpt-4o-mini" };
@@ -1787,7 +1951,7 @@ export async function generateToolAiText({
         systemPrompt,
         turns,
         maxTokens,
-        "OpenRouter"
+        "OpenRouter",
       );
       if (hit.text) {
         return { text: hit.text, provider: `openrouter-${model}` };

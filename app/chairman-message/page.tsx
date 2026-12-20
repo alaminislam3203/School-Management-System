@@ -288,7 +288,7 @@ export default function ChairmanMessagePage() {
               <div className="flex items-start gap-2.5">
                 <span className="w-1.5 h-1.5 bg-[#222222] mt-2 shrink-0 rounded-xs" />
                 <p>
-                  <strong>শিক্ষা উদ্যোক্তা ও সমাজসেবক</strong> - জুম্মাপাড়া,
+                  <strong>শিক্ষা উদ্যোক্তা ও সমাজসেবক</strong> - আনন্দবাবুর পুল,
                   নীলফামারী
                 </p>
               </div>

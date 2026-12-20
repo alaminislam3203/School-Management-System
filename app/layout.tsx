@@ -170,7 +170,9 @@ export const metadata: Metadata = {
       { url: "/favicon.ico", sizes: "any" },
       { url: "/icon.png", sizes: "512x512", type: "image/png" },
     ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
     shortcut: "/favicon.ico",
   },
   openGraph: {
@@ -255,7 +257,7 @@ const organizationJsonLd = {
       email: "shikkhanova@gmail.com",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "জুম্মাপাড়া",
+        streetAddress: "আনন্দবাবুর পুল",
         addressLocality: "নীলফামারী সদর",
         addressRegion: "রংপুর",
         postalCode: "5300",

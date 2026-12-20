@@ -560,7 +560,7 @@ export default function AboutPage() {
             </p>
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2 text-xs font-semibold text-slate-200">
               <span className="inline-flex items-center gap-1.5">
-                <FaLocationDot className="text-[#C8102E]" /> জুম্মাপাড়া,
+                <FaLocationDot className="text-[#C8102E]" /> আনন্দবাবুর পুল,
                 নীলফামারী সদর
               </span>
               <a

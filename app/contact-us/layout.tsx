@@ -17,7 +17,7 @@ export const metadata = buildRouteMetadata({
     "shikkhanova helpline",
     "shikkhanova address nilphamari",
     "নীলফামারী ক্যাডেট একাডেমি যোগাযোগ",
-    "জুম্মাপাড়া নীলফামারী ঠিকানা",
+    "আনন্দবাবুর পুল নীলফামারী ঠিকানা",
     "contact shikkha nova",
     "shikkhanova helpline 01723464173",
   ],

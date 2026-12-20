@@ -96,8 +96,8 @@ export default function PhotoGalleryPage() {
               <FaAward className="text-amber-300" /> স্লোগান: “শিখবো, জিতবো”
             </p>
             <p className="text-slate-200 flex items-center gap-1.5">
-              <FaLocationDot className="text-[#EF5350]" /> জুম্মাপাড়া,
-              নীলফামারী সদর
+              <FaLocationDot className="text-[#EF5350]" /> আনন্দবাবুর
+              পুল,নীলফামারী সদর
             </p>
           </div>
         </div>

@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
+import bcrypt from "bcryptjs";
 import prisma from "@/lib/prisma";
 import { requireAdmin } from "@/lib/adminAuth";
 import { sendBulkSms } from "@/lib/smsService";
-import { AdmissionStatus, Prisma } from "@prisma/client";
+import { AdmissionStatus, Prisma, Role } from "@prisma/client";
 
 function generateCode(prefix: string) {
   const yr = new Date().getFullYear();
@@ -322,6 +323,7 @@ export async function PATCH(req: NextRequest) {
     });
 
     let enrolledStudent = null;
+    let generatedPassword: string | null = null;
     if (autoEnroll && updated.status === "APPROVED") {
       const existingStudent = await prisma.schoolStudent.findFirst({
         where: {
@@ -334,13 +336,41 @@ export async function PATCH(req: NextRequest) {
         const count = await prisma.schoolStudent.count({
           where: { classGrade: updated.applyingClass, academicYear: updated.academicYear },
         });
+        const newStudentId = generateCode("STU");
+        const rollNo = count + 1;
+
+        // Auto-create Student Portal User account (Option B)
+        const plainPass = String(Math.floor(100000 + Math.random() * 900000));
+        const hashedPassword = await bcrypt.hash(plainPass, 10);
+        const candidateEmail = `${newStudentId.toLowerCase()}@student.ncasn.com`;
+        let studentUserId: string | null = null;
+        try {
+          const createdUser = await prisma.user.create({
+            data: {
+              name: updated.studentName,
+              email: candidateEmail,
+              password: hashedPassword,
+              phone: updated.guardianPhone,
+              image: updated.photoUrl,
+              role: Role.STUDENT,
+              classGrade: updated.applyingClass,
+              rollNumber: rollNo,
+            },
+          });
+          studentUserId = createdUser.id;
+          generatedPassword = plainPass;
+        } catch (userErr) {
+          console.error("Auto-create student user error:", userErr);
+        }
+
         enrolledStudent = await prisma.schoolStudent.create({
           data: {
-            studentId: generateCode("STU"),
+            studentId: newStudentId,
+            userId: studentUserId,
             academicYear: updated.academicYear,
             classGrade: updated.applyingClass,
             section: "A",
-            rollNumber: count + 1,
+            rollNumber: rollNo,
             name: updated.studentName,
             nameBn: updated.studentNameBn,
             photoUrl: updated.photoUrl,
@@ -365,7 +395,9 @@ export async function PATCH(req: NextRequest) {
       try {
         let msg = `আবেদন নং ${updated.applicationNo} (${updated.studentName}) এর স্ট্যাটাস: ${updated.status}।`;
         if (enrolledStudent) {
-          msg = `অভিনন্দন! ${updated.studentName} শ্রেণি ${enrolledStudent.classGrade}-এ ভর্তি অনুমোদিত হয়েছে। স্টুডেন্ট আইডি: ${enrolledStudent.studentId}, রোল: ${enrolledStudent.rollNumber}।`;
+          msg = generatedPassword
+            ? `অভিনন্দন! ${updated.studentName} শ্রেণি ${enrolledStudent.classGrade}-এ ভর্তি অনুমোদিত। লগইন ID: ${enrolledStudent.studentId}, পাসওয়ার্ড: ${generatedPassword}, রোল: ${enrolledStudent.rollNumber}।`
+            : `অভিনন্দন! ${updated.studentName} শ্রেণি ${enrolledStudent.classGrade}-এ ভর্তি অনুমোদিত হয়েছে। স্টুডেন্ট আইডি: ${enrolledStudent.studentId}, রোল: ${enrolledStudent.rollNumber}।`;
         }
         await sendBulkSms({
           numbers: updated.guardianPhone,

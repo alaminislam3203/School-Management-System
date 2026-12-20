@@ -33,14 +33,34 @@ export async function POST(request: Request) {
       email?: string;
       password?: string;
     };
-    const email = String(body.email || "").trim().toLowerCase();
+    const rawIdentifier = String(body.email || "").trim();
+    let email = rawIdentifier.toLowerCase();
     const password = String(body.password || "");
 
     if (!email || !password) {
       return NextResponse.json(
-        { error: "দয়া করে ইমেইল এবং পাসওয়ার্ড প্রদান করুন" },
+        { error: "দয়া করে ইমেইল/আইডি এবং পাসওয়ার্ড প্রদান করুন" },
         { status: 400 }
       );
+    }
+
+    if (!email.includes("@")) {
+      if (email.startsWith("stu-")) {
+        const stu = await prisma.schoolStudent.findUnique({
+          where: { studentId: rawIdentifier.toUpperCase() },
+        });
+        if (stu?.userId) {
+          const u = await prisma.user.findUnique({ where: { id: stu.userId } });
+          if (u?.email) email = u.email.toLowerCase();
+        } else if (stu) {
+          email = `${stu.studentId.toLowerCase()}@student.ncasn.com`;
+        }
+      } else {
+        const uByPhone = await prisma.user.findFirst({
+          where: { phone: rawIdentifier },
+        });
+        if (uByPhone?.email) email = uByPhone.email.toLowerCase();
+      }
     }
 
     const adminEmail = (process.env.ADMIN_EMAIL || "ncasn2019@gmail.com")

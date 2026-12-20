@@ -214,10 +214,15 @@ export async function reviewTeacherApprovalRequest(input: {
       institutionName: reqRow.institutionName,
       division: reqRow.division || "ঢাকা",
       district: reqRow.district || "ঢাকা",
+      upazila: "",
+      address: "",
+      officialPhone: reqRow.phone || "",
       isApproved: true,
       trialStartDate: new Date().toISOString(),
       trialEndDate: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString(),
       subscriptionPlan: "FREE_TRIAL",
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
     });
 
     // Notify user via email (non-blocking)

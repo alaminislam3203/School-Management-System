@@ -291,7 +291,7 @@ function streamEdgeTtsOverTls(ssml: string): Promise<Buffer> {
 
     socket.on("data", (chunk: Buffer) => {
       if (settled) return;
-      rxBuf = rxBuf.length === 0 ? chunk : Buffer.concat([rxBuf, chunk]);
+      rxBuf = rxBuf.length === 0 ? Buffer.from(chunk) : Buffer.concat([rxBuf, chunk] as any);
 
       if (!upgraded) {
         const hdrEnd = rxBuf.indexOf("\r\n\r\n");

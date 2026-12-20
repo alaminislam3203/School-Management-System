@@ -517,7 +517,7 @@ export async function updateVisitorChatMessage({
           metadata: { ...curMeta, hiddenForVisitor: true },
         };
       } else if (action === "unsend") {
-        const nextMeta = { ...curMeta, unsent: true };
+        const nextMeta: Record<string, any> = { ...curMeta, unsent: true };
         delete nextMeta.attachments;
         memList[idx] = {
           ...cur,

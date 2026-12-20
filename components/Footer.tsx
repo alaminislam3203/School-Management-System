@@ -201,14 +201,6 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/videos"
-                    className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
-                  >
-                    <span>ভিডিও ক্লাস</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link
                     href="/contact-us"
                     className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
                   >
@@ -274,12 +266,20 @@ export default function Footer() {
               <ul className="space-y-3 text-sm sm:text-base font-medium text-slate-700">
                 <li>
                   <Link
-                    href="/courses"
+                    href="/admission"
                     className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                   >
-                    <span className="font-bold text-[#0d6efd] group-hover:text-[#C8102E]">
-                      অনলাইন ও অফলাইন কোর্সসমূহ
+                    <span className="font-bold text-emerald-700 group-hover:text-[#C8102E]">
+                      অনলাইন ভর্তি আবেদন
                     </span>
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/results"
+                    className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
+                  >
+                    <span>পরীক্ষার ফলাফল ও মার্কশিট</span>
                   </Link>
                 </li>
                 <li>
@@ -292,18 +292,10 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/results"
+                    href="/notices"
                     className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                   >
-                    <span>কোচিং পরীক্ষার ফলাফল ও মার্কশিট</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/pdfs"
-                    className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
-                  >
-                    <span>অধ্যায়ভিত্তিক শিট ও রঙিন হ্যান্ডনোট</span>
+                    <span>একাডেমিক নোটিশ বোর্ড</span>
                   </Link>
                 </li>
                 <li>
@@ -311,15 +303,7 @@ export default function Footer() {
                     href="/about"
                     className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                   >
-                    <span>৪র্থ থেকে দ্বাদশ শ্রেণির ব্যাচসমূহ</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/pdfs"
-                    className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
-                  >
-                    <span>মডেল টেস্ট ও স্পেশাল সাজেশন</span>
+                    <span>একাডেমিক পরিচিতি ও তথ্য</span>
                   </Link>
                 </li>
                 <li>
@@ -331,55 +315,14 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <a
-                    href={
-                      process.env.NEXT_PUBLIC_SHOP_URL ||
-                      "https://shop.shikkhanova.com"
-                    }
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href="/login"
                     className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                   >
-                    <span className="font-bold text-[#C8102E]">
-                      নীলফামারী ক্যাডেট একাডেমি শপ (বই ও শিক্ষা সামগ্রী)
+                    <span className="font-bold text-[#0A1E3C]">
+                      শিক্ষক ও অ্যাডমিন লগইন
                     </span>
-                  </a>
-                </li>
-                <li className="pt-2 border-t border-slate-200/70">
-                  <p className="text-[11px] font-black uppercase tracking-wider text-yellow-500 mb-2">
-                    টিচার ও প্রতিষ্ঠান পোর্টাল
-                  </p>
-                  <div className="space-y-2.5 text-sm">
-                    <Link
-                      href="/teacher"
-                      className="hover:text-[#0d6efd] transition-colors flex items-center gap-2"
-                    >
-                      <span className="font-bold text-[#0A1E3C] hover:text-[#0d6efd]">
-                        টিচার ড্যাশবোর্ড ও প্রশ্ন স্টুডিও
-                      </span>
-                    </Link>
-                    <Link
-                      href="/teacher/register"
-                      className="hover:text-[#0d6efd] transition-colors flex items-center gap-2"
-                    >
-                      <span>টিচার ফ্রি রেজিস্ট্রেশন</span>
-                      <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-yellow-50 text-yellow-700 border border-yellow-200">
-                        ৩ মাস ফ্রি
-                      </span>
-                    </Link>
-                    <Link
-                      href="/teacher/omr"
-                      className="hover:text-[#0d6efd] transition-colors block"
-                    >
-                      OMR শীট মেকার ও স্ক্যানার
-                    </Link>
-                    <Link
-                      href="/teacher/pdf-tools"
-                      className="hover:text-[#0d6efd] transition-colors block"
-                    >
-                      প্রাতিষ্ঠানিক PDF ও Booklet টুলস
-                    </Link>
-                  </div>
+                  </Link>
                 </li>
               </ul>
             </div>

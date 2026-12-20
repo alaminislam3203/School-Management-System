@@ -340,21 +340,20 @@ interface NavLinkItem {
 }
 
 const navLinks: NavLinkItem[] = [
-  { href: "/courses", label: "কোর্সসমূহ" },
-  { href: "/teacher", label: "শিক্ষক কর্নার" },
+  { href: "/admission", label: "অনলাইন ভর্তি", badge: "নতুন" },
   {
     href: "/about",
     label: "আমাদের সম্পর্কে",
     children: [
       { href: "/about", label: "নীলফামারী ক্যাডেট একাডেমি সম্পর্কে" },
       { href: "/chairman-message", label: "চেয়ারম্যানের বার্তা" },
+      { href: "/gallery", label: "ফটো গ্যালারি" },
+      { href: "/contact-us", label: "যোগাযোগ করুন" },
     ],
   },
   { href: "/quiz", label: "মডেল টেস্ট", badge: "MCQ" },
   { href: "/notices", label: "নোটিশ" },
   { href: "/results", label: "রেজাল্ট" },
-  { href: "/pdfs", label: "শিট ও নোট" },
-  { href: "/pay-fee", label: "কোচিং ফি", badge: "৳১২০০", mobileOnly: true },
   {
     href: "/tools",
     label: "টুলস",
@@ -400,12 +399,6 @@ const navLinks: NavLinkItem[] = [
       },
       { href: "/tools/assignment-helper", label: "অ্যাসাইনমেন্ট হেল্পার" },
     ],
-  },
-  {
-    href: "/videos",
-    label: "ভিডিও ক্লাস",
-    icon: FaYoutube,
-    color: "text-red-500",
   },
 ];
 
@@ -1775,16 +1768,6 @@ export default function Navbar() {
                   );
                 })}
 
-              <a
-                href={SHOP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-3 py-2 rounded-sm text-sm font-bold text-[#0F2C59] hover:text-[#C8102E] hover:bg-red-50/50 transition-all flex items-center gap-1.5 whitespace-nowrap"
-              >
-                <FaCartShopping className="w-4 h-4 text-[#C8102E]" />
-                <span>শপ</span>
-              </a>
-
               {/* Global Website Search Box (Modern Sleek Pill with Integrated Voice & Search Actions) */}
               <div className="relative ml-2" ref={searchRef}>
                 <form
@@ -2085,10 +2068,10 @@ export default function Navbar() {
                     লগ ইন
                   </Link>
                   <Link
-                    href="/teacher/register"
+                    href="/admission"
                     className="inline-flex items-center justify-center rounded-full bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white font-black px-4 xl:px-5 py-2 text-xs xl:text-sm shadow-xs hover:shadow-sm transition-all duration-200 active:scale-95 whitespace-nowrap"
                   >
-                    ফ্রি শুরু করুন
+                    অনলাইন ভর্তি
                   </Link>
                 </div>
               ) : null}
@@ -2119,10 +2102,10 @@ export default function Navbar() {
             <div className="overflow-hidden">
               <div className="py-4 space-y-1.5 px-0.5">
                 {[
-                  ...navLinks.filter((l) => l.href === "/courses"),
+                  ...navLinks.filter((l) => l.href === "/admission"),
                   ...navLinks.filter((l) => l.href === "/tools"),
                   ...navLinks.filter(
-                    (l) => l.href !== "/courses" && l.href !== "/tools",
+                    (l) => l.href !== "/admission" && l.href !== "/tools",
                   ),
                 ].map((link) => {
                   const Icon = link.icon;
@@ -2304,22 +2287,6 @@ export default function Navbar() {
                     </Link>
                   );
                 })}
-
-                <a
-                  href={SHOP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-bold text-[#0F2C59] bg-red-50/60 hover:bg-red-50 transition-all"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <FaCartShopping className="w-4 h-4 text-[#C8102E]" />
-                    <span>নীলফামারী ক্যাডেট একাডেমি শপ</span>
-                  </div>
-                  <span className="text-[10px] bg-[#C8102E] text-white px-2 py-0.5 rounded-full font-bold">
-                    নতুন
-                  </span>
-                </a>
 
                 {mounted && session?.user && (
                   <div

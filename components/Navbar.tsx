@@ -347,6 +347,8 @@ const navLinks: NavLinkItem[] = [
     children: [
       { href: "/about", label: "নীলফামারী ক্যাডেট একাডেমি সম্পর্কে" },
       { href: "/chairman-message", label: "চেয়ারম্যানের বার্তা" },
+      { href: "/teachers", label: "শিক্ষক ও পরিচালনা পর্ষদ" },
+      { href: "/routine", label: "ক্লাস রুটিন ও ছুটি" },
       { href: "/gallery", label: "ফটো গ্যালারি" },
       { href: "/contact-us", label: "যোগাযোগ করুন" },
     ],

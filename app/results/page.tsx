@@ -14,6 +14,7 @@ import {
   FaClipboardList,
 } from 'react-icons/fa6';
 import MarksheetView from '@/components/results/MarksheetView';
+import SchoolResultLookup from '@/components/results/SchoolResultLookup';
 import { MarksheetData, SubjectMark } from '@/types';
 
 const EXAM_OPTIONS = [
@@ -134,6 +135,8 @@ export default function ResultsPage() {
 
   return (
     <div className="space-y-8">
+      <SchoolResultLookup />
+
       {/* Search Header */}
       <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4 no-print">
         <div className="flex items-center gap-3">
@@ -142,7 +145,7 @@ export default function ResultsPage() {
           </div>
           <div>
             <h1 className="text-2xl sm:text-3xl font-black text-brand-900">
-              কোচিং রেজাল্ট ও মার্কশিট (NCTB)
+              পূর্ববর্তী ও বোর্ড ফরম্যাট মার্কশিট (NCTB)
             </h1>
             <p className="text-xs sm:text-sm text-slate-500">
               পরীক্ষা, শ্রেণি ও রোল নম্বর দিয়ে তাৎক্ষণিক অফিশিয়াল গ্রেডশিট অনুসন্ধান করুন

@@ -191,12 +191,43 @@ export async function POST(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
-  const auth = await requireAdmin();
-  if (!auth.ok) return auth.response;
-
   try {
     const body = await req.json();
     const { action } = body;
+
+    // Public online fee payment by Application ID
+    if (action === "submit_payment") {
+      const { applicationNo, paymentMethod, trxId } = body;
+      if (!applicationNo || !trxId) {
+        return NextResponse.json(
+          { error: "আবেদন নম্বর ও Transaction ID আবশ্যক।" },
+          { status: 400 }
+        );
+      }
+      const existing = await prisma.admissionApplication.findUnique({
+        where: { applicationNo: String(applicationNo).trim() },
+      });
+      if (!existing) {
+        return NextResponse.json(
+          { error: "এই আবেদন নম্বরটি পাওয়া যায়নি।" },
+          { status: 404 }
+        );
+      }
+      const receiptNo = existing.receiptNo || generateCode("ARCP");
+      const updated = await prisma.admissionApplication.update({
+        where: { id: existing.id },
+        data: {
+          feePaid: true,
+          paymentMethod: paymentMethod || "BKASH",
+          trxId: String(trxId).trim(),
+          receiptNo,
+        },
+      });
+      return NextResponse.json({ application: updated });
+    }
+
+    const auth = await requireAdmin();
+    if (!auth.ok) return auth.response;
 
     // Bulk SMS to filtered applicants
     if (action === "bulk_sms") {

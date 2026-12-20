@@ -2,14 +2,11 @@
 
 import React, { useState, useEffect } from "react";
 import toast from "react-hot-toast";
+import AdmissionTopNav from "@/components/admission/AdmissionTopNav";
 import {
-  FaUserGraduate,
-  FaPrint,
-  FaMagnifyingGlass,
   FaCircleCheck,
-  FaTrophy,
-  FaIdCard,
   FaPaperPlane,
+  FaPrint,
 } from "react-icons/fa6";
 
 export default function OnlineAdmissionPage() {
@@ -198,52 +195,9 @@ export default function OnlineAdmissionPage() {
   return (
     <div className="min-h-screen bg-slate-50 py-8 px-4">
       <div className="max-w-6xl mx-auto space-y-6">
-        {/* Header */}
-        <div className="bg-gradient-to-r from-[#0A1E3C] to-[#132f5c] text-white p-6 md:p-8 rounded-2xl shadow-md">
-          <h1 className="text-2xl md:text-3xl font-extrabold flex items-center gap-3">
-            <FaUserGraduate className="text-amber-400" /> নীলফামারী ক্যাডেট একাডেমি — অনলাইন ভর্তি পোর্টাল
-          </h1>
-          <p className="text-slate-200 mt-1 text-sm">
-            অনলাইন আবেদনপত্র, ভর্তি ফি পরিশোধ, অটোমেটিক মানি রিসিট, অ্যাডমিট কার্ড ও ফলাফল
-          </p>
-          <div className="flex flex-wrap gap-2 mt-5 print:hidden">
-            <button
-              onClick={() => setTab("apply")}
-              className={`px-4 py-2 rounded-xl text-sm font-bold transition ${
-                tab === "apply"
-                  ? "bg-amber-400 text-slate-950"
-                  : "bg-white/10 text-white hover:bg-white/20"
-              }`}
-            >
-              অনলাইন আবেদনপত্র
-            </button>
-            <button
-              onClick={() => setTab("lookup")}
-              className={`px-4 py-2 rounded-xl text-sm font-bold transition ${
-                tab === "lookup"
-                  ? "bg-amber-400 text-slate-950"
-                  : "bg-white/10 text-white hover:bg-white/20"
-              }`}
-            >
-              অ্যাডমিট কার্ড ও মানি রিসিট
-            </button>
-            <button
-              onClick={() => {
-                setTab("merit");
-                loadMerit("ALL");
-              }}
-              className={`px-4 py-2 rounded-xl text-sm font-bold transition ${
-                tab === "merit"
-                  ? "bg-amber-400 text-slate-950"
-                  : "bg-white/10 text-white hover:bg-white/20"
-              }`}
-            >
-              ফলাফল ও মেধাতালিকা
-            </button>
-          </div>
-        </div>
+        <AdmissionTopNav />
 
-        {/* Tab 1: Apply */}
+        {/* Application Form */}
         {tab === "apply" && (
           <div className="bg-white rounded-2xl p-6 md:p-8 border border-slate-200 shadow-sm">
             {submittedApp ? (

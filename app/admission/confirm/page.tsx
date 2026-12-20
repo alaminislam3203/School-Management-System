@@ -40,13 +40,13 @@ export default function ConfirmApplicationPage() {
 
         <div className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-xs space-y-6">
           <div className="w-full bg-slate-100 border-y border-slate-200 py-3 px-4 text-center text-lg sm:text-xl font-bold text-[#772B91] rounded-lg">
-            Enter your Application ID
+            আপনার আবেদন নম্বর (Application ID) লিখুন
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="max-w-md">
               <label className="block text-sm font-bold text-slate-800">
-                Application ID <span className="text-rose-600">*</span>
+                আবেদন নম্বর <span className="text-rose-600">*</span>
               </label>
               <input
                 required
@@ -63,9 +63,9 @@ export default function ConfirmApplicationPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="px-6 py-2.5 rounded-lg bg-[#772B91] hover:bg-[#5e2173] text-white font-bold text-sm uppercase tracking-wide shadow-xs transition"
+                className="px-6 py-2.5 rounded-lg bg-[#772B91] hover:bg-[#5e2173] text-white font-bold text-sm shadow-xs transition"
               >
-                {loading ? "CHECKING..." : "SUBMIT"}
+                {loading ? "যাচাই হচ্ছে..." : "জমা দিন"}
               </button>
             </div>
           </form>

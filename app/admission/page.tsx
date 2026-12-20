@@ -26,7 +26,7 @@ export default function OnlineAdmissionPage() {
     fatherNid: "",
     motherName: "",
     motherNid: "",
-    nationality: "Bangladeshi",
+    nationality: "বাংলাদেশি",
     dateOfBirth: "",
     birthRegNo: "",
     gender: "Male",
@@ -241,7 +241,7 @@ export default function OnlineAdmissionPage() {
                 {/* 1. Student Information */}
                 <div className="space-y-5">
                   <div className={sectionHeaderClass}>অনলাইন আবেদনপত্র (শিক্ষার্থীর তথ্য)</div>
-                  <p className="text-xs font-bold text-rose-600">* Must be filled.</p>
+                  <p className="text-xs font-bold text-rose-600">* চিহ্নিত ঘরগুলো অবশ্যই পূরণ করতে হবে।</p>
 
                   <div className="max-w-md">
                     <label className={labelClass}>স্টুডেন্ট ইউনিক আইডি</label>
@@ -251,7 +251,7 @@ export default function OnlineAdmissionPage() {
                       className={inputClass}
                     />
                     <p className="text-xs text-rose-600 italic mt-1">
-                      *নোট [&quot;বেসরকারি বিদ্যালয়ে ভর্তির ইউজার আইডি (User_ID)&quot;]
+                      *নোট: বেসরকারি বিদ্যালয়ে ভর্তির ইউজার আইডি (যদি থাকে)
                     </p>
                   </div>
 
@@ -304,7 +304,7 @@ export default function OnlineAdmissionPage() {
 
                     <div>
                       <label className={labelClass}>
-                        পিতার জাতীয় পরিচয় নম্বর/Passport No. <span className="text-rose-600">*</span>
+                        পিতার জাতীয় পরিচয় নম্বর / পাসপোর্ট নং <span className="text-rose-600">*</span>
                       </label>
                       <input
                         required
@@ -326,7 +326,7 @@ export default function OnlineAdmissionPage() {
                     </div>
                     <div>
                       <label className={labelClass}>
-                        মাতার জাতীয় পরিচয় নম্বর/Passport No. <span className="text-rose-600">*</span>
+                        মাতার জাতীয় পরিচয় নম্বর / পাসপোর্ট নং <span className="text-rose-600">*</span>
                       </label>
                       <input
                         required
@@ -337,7 +337,7 @@ export default function OnlineAdmissionPage() {
                     </div>
                     <div>
                       <label className={labelClass}>
-                        Nationality <span className="text-rose-600">*</span>
+                        জাতীয়তা <span className="text-rose-600">*</span>
                       </label>
                       <input
                         required
@@ -381,7 +381,7 @@ export default function OnlineAdmissionPage() {
                             checked={form.gender === "Male"}
                             onChange={() => setForm({ ...form, gender: "Male" })}
                           />
-                          Male
+                          ছাত্র
                         </label>
                         <label className="inline-flex items-center gap-1.5 cursor-pointer">
                           <input
@@ -390,7 +390,7 @@ export default function OnlineAdmissionPage() {
                             checked={form.gender === "Female"}
                             onChange={() => setForm({ ...form, gender: "Female" })}
                           />
-                          Female
+                          ছাত্রী
                         </label>
                       </div>
                     </div>
@@ -405,10 +405,10 @@ export default function OnlineAdmissionPage() {
                         className={inputClass}
                       >
                         <option value="">-- অনুগ্রহ করে নির্বাচন করুন --</option>
-                        <option value="Islam">ইসলাম (Islam)</option>
-                        <option value="Hinduism">হিন্দু (Hinduism)</option>
-                        <option value="Christianity">খ্রিস্টান (Christianity)</option>
-                        <option value="Buddhism">বৌদ্ধ (Buddhism)</option>
+                        <option value="Islam">ইসলাম</option>
+                        <option value="Hinduism">হিন্দু</option>
+                        <option value="Christianity">খ্রিস্টান</option>
+                        <option value="Buddhism">বৌদ্ধ</option>
                         <option value="Other">অন্যান্য</option>
                       </select>
                     </div>
@@ -462,7 +462,7 @@ export default function OnlineAdmissionPage() {
                               })
                             }
                           />
-                          Same as বর্তমান ঠিকানা
+                          বর্তমান ঠিকানার অনুরূপ
                         </label>
                       </div>
                       <textarea
@@ -485,7 +485,7 @@ export default function OnlineAdmissionPage() {
                   <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
                     <div>
                       <label className={labelClass}>
-                        বছর / Session <span className="text-rose-600">*</span>
+                        শিক্ষাবর্ষ / সেশন <span className="text-rose-600">*</span>
                       </label>
                       <select
                         required
@@ -493,14 +493,14 @@ export default function OnlineAdmissionPage() {
                         onChange={(e) => setForm({ ...form, academicYear: e.target.value })}
                         className={inputClass}
                       >
-                        <option value="2025">২০২৫ (2025)</option>
-                        <option value="2026">২০২৬ (2026)</option>
-                        <option value="2027">২০২৭ (2027)</option>
+                        <option value="2025">২০২৫</option>
+                        <option value="2026">২০২৬</option>
+                        <option value="2027">২০২৭</option>
                       </select>
                     </div>
                     <div>
                       <label className={labelClass}>
-                        Class <span className="text-rose-600">*</span>
+                        শ্রেণি <span className="text-rose-600">*</span>
                       </label>
                       <select
                         required
@@ -511,7 +511,7 @@ export default function OnlineAdmissionPage() {
                         <option value="">-- অনুগ্রহ করে নির্বাচন করুন --</option>
                         {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((c) => (
                           <option key={c} value={c}>
-                            শ্রেণি {c} (Class {c})
+                            শ্রেণি {c}
                           </option>
                         ))}
                       </select>
@@ -527,13 +527,13 @@ export default function OnlineAdmissionPage() {
                         className={inputClass}
                       >
                         <option value="">-- অনুগ্রহ করে নির্বাচন করুন --</option>
-                        <option value="Morning">প্রভাতী (Morning)</option>
-                        <option value="Day">দিবা (Day)</option>
+                        <option value="Morning">প্রভাতী</option>
+                        <option value="Day">দিবা</option>
                       </select>
                     </div>
                     <div>
                       <label className={labelClass}>
-                        Group <span className="text-rose-600">*</span>
+                        বিভাগ / গ্রুপ <span className="text-rose-600">*</span>
                       </label>
                       <select
                         required
@@ -542,10 +542,10 @@ export default function OnlineAdmissionPage() {
                         className={inputClass}
                       >
                         <option value="">-- অনুগ্রহ করে নির্বাচন করুন --</option>
-                        <option value="General">সাধারণ (General)</option>
-                        <option value="Science">বিজ্ঞান (Science)</option>
-                        <option value="Humanities">মানবিক (Humanities)</option>
-                        <option value="Business">ব্যবসায় শিক্ষা (Business)</option>
+                        <option value="General">সাধারণ</option>
+                        <option value="Science">বিজ্ঞান</option>
+                        <option value="Humanities">মানবিক</option>
+                        <option value="Business">ব্যবসায় শিক্ষা</option>
                       </select>
                     </div>
                   </div>
@@ -591,7 +591,7 @@ export default function OnlineAdmissionPage() {
 
                 {/* 4. Quota Information */}
                 <div className="space-y-4">
-                  <div className={sectionHeaderClass}>Quota Information</div>
+                  <div className={sectionHeaderClass}>কোটা সংক্রান্ত তথ্য</div>
                   <div className="flex flex-wrap items-center gap-6 text-sm font-semibold text-slate-800">
                     <label className="inline-flex items-center gap-2 cursor-pointer">
                       <input
@@ -601,7 +601,7 @@ export default function OnlineAdmissionPage() {
                           setForm({ ...form, quotaFreedomFighter: e.target.checked })
                         }
                       />
-                      Freedom Fighters
+                      মুক্তিযোদ্ধা কোটা
                     </label>
                     <label className="inline-flex items-center gap-2 cursor-pointer">
                       <input
@@ -609,7 +609,7 @@ export default function OnlineAdmissionPage() {
                         checked={form.quotaDependent}
                         onChange={(e) => setForm({ ...form, quotaDependent: e.target.checked })}
                       />
-                      Dependent
+                      পোষ্য কোটা
                     </label>
                     <label className="inline-flex items-center gap-2 cursor-pointer">
                       <input
@@ -617,7 +617,7 @@ export default function OnlineAdmissionPage() {
                         checked={form.quotaDisability}
                         onChange={(e) => setForm({ ...form, quotaDisability: e.target.checked })}
                       />
-                      Disability
+                      প্রতিবন্ধী কোটা
                     </label>
                     <label className="inline-flex items-center gap-2 cursor-pointer">
                       <input
@@ -625,11 +625,11 @@ export default function OnlineAdmissionPage() {
                         checked={form.quotaOther}
                         onChange={(e) => setForm({ ...form, quotaOther: e.target.checked })}
                       />
-                      Other
+                      অন্যান্য
                     </label>
                     <input
                       disabled={!form.quotaOther}
-                      placeholder="Other Quota Name"
+                      placeholder="অন্যান্য কোটার নাম লিখুন"
                       value={form.quotaOtherName}
                       onChange={(e) => setForm({ ...form, quotaOtherName: e.target.value })}
                       className={`px-3 py-2 rounded-lg border border-slate-300 text-sm ${
@@ -643,11 +643,11 @@ export default function OnlineAdmissionPage() {
 
                 {/* 5. Covid-19 Vaccine Information */}
                 <div className="space-y-4">
-                  <div className={sectionHeaderClass}>Covid-19 Vaccine Information</div>
+                  <div className={sectionHeaderClass}>কোভিড-১৯ টিকা সংক্রান্ত তথ্য</div>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
                     <div>
                       <label className={labelClass}>
-                        Vaccinated? <span className="text-rose-600">*</span>
+                        টিকা নেওয়া হয়েছে কি? <span className="text-rose-600">*</span>
                       </label>
                       <select
                         required
@@ -656,13 +656,13 @@ export default function OnlineAdmissionPage() {
                         className={inputClass}
                       >
                         <option value="">-- অনুগ্রহ করে নির্বাচন করুন --</option>
-                        <option value="Yes">হ্যাঁ (Yes)</option>
-                        <option value="No">না (No)</option>
+                        <option value="Yes">হ্যাঁ</option>
+                        <option value="No">না</option>
                       </select>
                     </div>
                     <div>
                       <label className={labelClass}>
-                        Vaccine Name <span className="text-rose-600">*</span>
+                        টিকার নাম <span className="text-rose-600">*</span>
                       </label>
                       <select
                         required
@@ -671,15 +671,15 @@ export default function OnlineAdmissionPage() {
                         className={inputClass}
                       >
                         <option value="">-- অনুগ্রহ করে নির্বাচন করুন --</option>
-                        <option value="Pfizer">Pfizer</option>
-                        <option value="Moderna">Moderna</option>
-                        <option value="Sinopharm">Sinopharm</option>
-                        <option value="AstraZeneca">AstraZeneca</option>
-                        <option value="N/A">প্রযোজ্য নয় (N/A)</option>
+                        <option value="Pfizer">ফাইজার (Pfizer)</option>
+                        <option value="Moderna">মডার্না (Moderna)</option>
+                        <option value="Sinopharm">সিনোফার্ম (Sinopharm)</option>
+                        <option value="AstraZeneca">অ্যাস্ট্রাজেনেকা</option>
+                        <option value="N/A">প্রযোজ্য নয়</option>
                       </select>
                     </div>
                     <div>
-                      <label className={labelClass}>Vaccine Certificate</label>
+                      <label className={labelClass}>টিকা সনদ (যদি থাকে)</label>
                       <div className="mt-1.5 p-2 rounded-lg border border-slate-300 bg-white">
                         <input
                           type="file"
@@ -703,7 +703,7 @@ export default function OnlineAdmissionPage() {
                         শিক্ষার্থীর ছবি <span className="text-rose-600">*</span>
                       </label>
                       <p className="text-[11px] text-rose-600 mt-0.5">
-                        height:300px-width:300px OR height:570px-width:450px
+                        ছবির মাপ: ৩০০×৩০০ পিক্সেল অথবা ৫৭০×৪৫০ পিক্সেল
                       </p>
                       <div className="mt-1.5 p-2 rounded-lg border border-slate-300 bg-white">
                         <input
@@ -715,7 +715,7 @@ export default function OnlineAdmissionPage() {
                       </div>
                     </div>
                     <div>
-                      <label className={labelClass}>জন্ম নিবন্ধন/জাতীয় পরিচয় নম্বর</label>
+                      <label className={labelClass}>জন্ম নিবন্ধন / জাতীয় পরিচয়পত্র</label>
                       <div className="mt-1.5 p-2 rounded-lg border border-slate-300 bg-white">
                         <input
                           type="file"
@@ -726,7 +726,7 @@ export default function OnlineAdmissionPage() {
                       </div>
                     </div>
                     <div>
-                      <label className={labelClass}>Other Document</label>
+                      <label className={labelClass}>অন্যান্য ডকুমেন্ট</label>
                       <div className="mt-1.5 p-2 rounded-lg border border-slate-300 bg-white">
                         <input
                           type="file"
@@ -752,12 +752,12 @@ export default function OnlineAdmissionPage() {
                       onChange={(e) => setForm({ ...form, paymentMethod: e.target.value })}
                       className="px-3 py-2.5 rounded-lg border border-emerald-200 bg-white text-slate-900 text-sm"
                     >
-                      <option value="BKASH">bKash (বিকাশ)</option>
-                      <option value="NAGAD">Nagad (নগদ)</option>
+                      <option value="BKASH">বিকাশ (bKash)</option>
+                      <option value="NAGAD">নগদ (Nagad)</option>
                       <option value="CASH">অফিসে নগদ পরিশোধ</option>
                     </select>
                     <input
-                      placeholder="Transaction ID (TrxID) লিখুন"
+                      placeholder="ট্রানজেকশন আইডি (TrxID) লিখুন"
                       value={form.trxId}
                       onChange={(e) => setForm({ ...form, trxId: e.target.value })}
                       className="px-3 py-2.5 rounded-lg border border-emerald-200 bg-white text-slate-900 text-sm"

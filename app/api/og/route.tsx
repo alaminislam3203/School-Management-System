@@ -218,7 +218,7 @@ export async function GET(req: NextRequest) {
                 নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)
               </span>
               <span style={{ fontSize: "15px", fontWeight: 700, color: "#93C5FD" }}>
-                shikkhanova.com
+                www.ncasn.com
               </span>
             </div>
           </div>

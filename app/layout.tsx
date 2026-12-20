@@ -226,7 +226,7 @@ const organizationJsonLd = {
       alternateName: [
         "Nilphamari Cadet Academy",
         "Nilphamari Cadet Academy",
-        "shikkhanova.com",
+        "www.ncasn.com",
         "Sikha Nova",
         "Sikhanova",
         "sikhanova.com",
@@ -254,7 +254,7 @@ const organizationJsonLd = {
       description:
         "৪র্থ থেকে দ্বাদশ (HSC) শ্রেণি পর্যন্ত ডিজিটাল শিক্ষা, অনলাইন কুইজ, মডেল টেস্ট, লেকচার শিট ও পরীক্ষার ফলাফল ব্যবস্থাপনা একাডেমি।",
       telephone: "01723464173",
-      email: "shikkhanova@gmail.com",
+      email: "ncasn2019@gmail.com",
       address: {
         "@type": "PostalAddress",
         streetAddress: "আনন্দবাবুর পুল",
@@ -269,9 +269,9 @@ const organizationJsonLd = {
         jobTitle: "প্রতিষ্ঠাতা ও পরিচালক",
       },
       sameAs: [
-        "https://facebook.com/shikkhanova",
-        "https://youtube.com/@shikkhanova",
-        "https://shop.shikkhanova.com",
+        "https://facebook.com/ncasn2019",
+        "https://youtube.com/@ncasn2019",
+        "https://www.ncasn.com",
       ],
     },
     {
@@ -327,7 +327,7 @@ const organizationJsonLd = {
       alternateName: [
         "Nilphamari Cadet Academy",
         "Nilphamari Cadet Academy",
-        "shikkhanova.com",
+        "www.ncasn.com",
         "Sikha Nova",
         "Sikhanova",
         "sikhanova.com",

@@ -267,7 +267,7 @@ export default function PdfsPage() {
         </div>
         <a
           href={`${
-            process.env.NEXT_PUBLIC_SHOP_URL || "https://shop.shikkhanova.com"
+            process.env.NEXT_PUBLIC_SHOP_URL || "https://www.ncasn.com"
           }/products${
             selectedClass !== "all"
               ? `?classLevel=${encodeURIComponent(

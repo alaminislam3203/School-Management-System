@@ -424,7 +424,7 @@ export default function Footer() {
                   <FaFacebook className="w-5 h-5" />
                 </a>
                 <a
-                  href="https://youtube.com/@shikkhanova"
+                  href="https://youtube.com/@ncasn2019"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="YouTube"

@@ -42,7 +42,7 @@ import {
 import { HiSparkles } from "react-icons/hi2";
 
 const SHOP_URL =
-  process.env.NEXT_PUBLIC_SHOP_URL || "https://shop.shikkhanova.com";
+  process.env.NEXT_PUBLIC_SHOP_URL || "https://www.ncasn.com";
 
 interface LiveProfileState {
   name?: string;

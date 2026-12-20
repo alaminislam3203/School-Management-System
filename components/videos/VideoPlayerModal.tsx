@@ -36,7 +36,7 @@ export default function VideoPlayerModal({
         <div className="p-5 text-white space-y-1">
           <h3 className="text-base font-bold">{video.title}</h3>
           <p className="text-xs text-slate-400">
-            ইউটিউব চ্যানেল: <strong className="text-white">@shikkhanova</strong>
+            ইউটিউব চ্যানেল: <strong className="text-white">@ncasn2019</strong>
           </p>
         </div>
       </div>

@@ -231,11 +231,11 @@ export default function PrivacyPolicyPage() {
                 <span>০১৭২৩৪৬৪১৭৩</span>
               </a>
               <a
-                href="mailto:shikkhanova@gmail.com"
+                href="mailto:ncasn2019@gmail.com"
                 className="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-[#C8102E] transition truncate"
               >
                 <FaEnvelope className="w-3.5 h-3.5 text-blue-600" />
-                <span className="truncate">shikkhanova@gmail.com</span>
+                <span className="truncate">ncasn2019@gmail.com</span>
               </a>
               <div className="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200">
                 <FaLocationDot className="w-3.5 h-3.5 text-emerald-600 shrink-0" />

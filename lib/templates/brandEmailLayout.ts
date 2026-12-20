@@ -206,7 +206,7 @@ export function renderOtpSecurityEmail({
                 © ${year} ${BRAND_NAME_BN}. সর্বস্বত্ব সংরক্ষিত।
               </p>
               <p style="margin:0;font-size:11.5px;color:#64748b;">
-                আনন্দবাবুর পুল, নীলফামারী সদর • <a href="${siteUrl}" style="color:#0F2C59;text-decoration:none;font-weight:700;">shikkhanova.com</a> • হেল্পলাইন: ${SUPPORT_PHONE}
+                আনন্দবাবুর পুল, নীলফামারী সদর • <a href="${siteUrl}" style="color:#0F2C59;text-decoration:none;font-weight:700;">www.ncasn.com</a> • হেল্পলাইন: ${SUPPORT_PHONE}
               </p>
             </td>
           </tr>
@@ -356,7 +356,7 @@ export function renderBrandCardEmail({
                 © ${year} ${BRAND_NAME_BN}. সর্বস্বত্ব সংরক্ষিত।
               </p>
               <p style="margin:0;font-size:11.5px;color:#64748b;">
-                আনন্দবাবুর পুল, নীলফামারী সদর • <a href="${siteUrl}" style="color:#0F2C59;text-decoration:none;font-weight:700;">shikkhanova.com</a> • <a href="mailto:${SUPPORT_EMAIL}" style="color:#C8102E;text-decoration:none;font-weight:600;">${SUPPORT_EMAIL}</a>
+                আনন্দবাবুর পুল, নীলফামারী সদর • <a href="${siteUrl}" style="color:#0F2C59;text-decoration:none;font-weight:700;">www.ncasn.com</a> • <a href="mailto:${SUPPORT_EMAIL}" style="color:#C8102E;text-decoration:none;font-weight:600;">${SUPPORT_EMAIL}</a>
               </p>
             </td>
           </tr>

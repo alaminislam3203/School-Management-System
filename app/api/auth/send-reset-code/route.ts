@@ -51,7 +51,7 @@ export async function POST(request: Request) {
     });
 
     // Ensure Master Admin email is also recoverable if present in env
-    const adminEnvEmail = (process.env.ADMIN_EMAIL || "shikkhanova@gmail.com")
+    const adminEnvEmail = (process.env.ADMIN_EMAIL || "ncasn2019@gmail.com")
       .toLowerCase()
       .trim();
 

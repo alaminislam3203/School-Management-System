@@ -228,7 +228,7 @@ export function parseTrafficSource(
 
   if (!referrer) return "Direct";
   const r = referrer.toLowerCase();
-  if (r.includes("shikkhanova.com") || r.includes("localhost")) {
+  if (r.includes("www.ncasn.com") || r.includes("localhost")) {
     return "Internal";
   }
   if (r.includes("google.")) return "Google Search";

@@ -873,7 +873,7 @@ function PaymentContent() {
                     ইমেইল সাপোর্ট:
                   </span>
                   <span className="font-mono font-bold text-slate-900 text-[11px]">
-                    shikkhanova@gmail.com
+                    ncasn2019@gmail.com
                   </span>
                 </div>
               </div>

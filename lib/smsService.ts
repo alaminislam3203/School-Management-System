@@ -411,7 +411,7 @@ export const SMS_TEMPLATES = {
     gpa: number | string;
     grade: string;
   }) =>
-    `অভিনন্দন ${opts.studentName}! ${opts.examTitle}-এ তোমার প্রাপ্ত নম্বর ${opts.obtainedMarks}/${opts.totalMarks}, GPA: ${opts.gpa} (${opts.grade})। রেজাল্ট দেখুন: shikkhanova.com/results`,
+    `অভিনন্দন ${opts.studentName}! ${opts.examTitle}-এ তোমার প্রাপ্ত নম্বর ${opts.obtainedMarks}/${opts.totalMarks}, GPA: ${opts.gpa} (${opts.grade})। রেজাল্ট দেখুন: www.ncasn.com/results`,
 
   paymentConfirmation: (opts: {
     studentName: string;
@@ -427,7 +427,7 @@ export const SMS_TEMPLATES = {
     dueDate: string;
     amount?: number | string;
   }) =>
-    `সম্মানিত অভিভাবক, ${opts.studentName}-এর ${opts.month} মাসের মাসিক টিউশন ফি ${opts.amount ? "৳" + opts.amount + " " : ""}বকেয়া রয়েছে। অনুগ্রহ করে ${opts.dueDate}-এর মধ্যে পরিশোধ করুন (shikkhanova.com/pay-fee)। হেল্পলাইন: 01723464173 — নীলফামারী ক্যাডেট একাডেমি`,
+    `সম্মানিত অভিভাবক, ${opts.studentName}-এর ${opts.month} মাসের মাসিক টিউশন ফি ${opts.amount ? "৳" + opts.amount + " " : ""}বকেয়া রয়েছে। অনুগ্রহ করে ${opts.dueDate}-এর মধ্যে পরিশোধ করুন (www.ncasn.com/pay-fee)। হেল্পলাইন: 01723464173 — নীলফামারী ক্যাডেট একাডেমি`,
 
   announcement: (opts: { title: string; details: string }) =>
     `জরুরি বিজ্ঞপ্তি: ${opts.title}। ${opts.details} — পরিচালক, নীলফামারী ক্যাডেট একাডেমি`,

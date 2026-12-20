@@ -118,7 +118,7 @@ export default function VideosPage() {
                 ইউটিউব ভিডিও ক্লাস
               </h1>
               <span className="bg-black/30 text-white text-[10px] sm:text-xs px-2 py-0.5 rounded-full font-mono">
-                @shikkhanova
+                @ncasn2019
               </span>
             </div>
             <p className="text-[11px] sm:text-sm text-red-100 max-w-xl line-clamp-2 sm:line-clamp-none">
@@ -129,7 +129,7 @@ export default function VideosPage() {
         </div>
 
         <a
-          href="https://youtube.com/@shikkhanova"
+          href="https://youtube.com/@ncasn2019"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 sm:gap-2 bg-white text-red-700 hover:bg-red-50 font-bold px-3.5 py-2 sm:px-5 sm:py-3 rounded-xl sm:rounded-2xl text-[11px] sm:text-sm shadow-md transition flex-shrink-0 self-end sm:self-auto"

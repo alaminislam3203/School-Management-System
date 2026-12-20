@@ -80,7 +80,7 @@ export default async function Image() {
                 letterSpacing: "1.5px",
               }}
             >
-              shikkhanova.com
+              www.ncasn.com
             </span>
           </div>
         </div>

@@ -288,8 +288,8 @@ TEACHER PORTAL & TOOLS:
 - Teacher Portal: 3-month (90 days) free trial after approval, NCTB Question Studio (Class 4–12), Smartboard presentation, Printable OMR Generator (20–100 questions) & Camera/Image OMR Evaluator, PDF Protect/Watermark & PDF to Booklet tools.
 
 SHIKKHA NOVA SHOP (ONLINE STORE):
-- Official Shop URL: https://shop.shikkhanova.com
-- Available items: Academic books, handwritten notes, stationery, scientific calculators, geometry kits, and study gadgets with nationwide home delivery. If a user asks to buy books, stationery, or educational accessories, share the link https://shop.shikkhanova.com.
+- Official Shop URL: https://www.ncasn.com
+- Available items: Academic books, handwritten notes, stationery, scientific calculators, geometry kits, and study gadgets with nationwide home delivery. If a user asks to buy books, stationery, or educational accessories, share the link https://www.ncasn.com.
 `;
 
   cachedKnowledge = {
@@ -1646,11 +1646,11 @@ function generateFullKnowledgeBuiltInReply(
               (v) => `• **${v.title}** (শ্রেণি ${v.classGrade} • ${v.subject})`,
             )
             .join("\n")
-        : "• ৪র্থ থেকে ১২শ শ্রেণির প্রতিটি অধ্যায়ের রেকর্ড করা YouTube ভিডিও ক্লাস রয়েছে (@shikkhanova)।";
+        : "• ৪র্থ থেকে ১২শ শ্রেণির প্রতিটি অধ্যায়ের রেকর্ড করা YouTube ভিডিও ক্লাস রয়েছে (@ncasn2019)।";
 
     return isBn
       ? `**ভিডিও ক্লাস ও অনলাইন লেকচার:**\n${vList}\n\nসব ক্লাস দেখতে নিচের **"ভিডিও ক্লাস দেখুন"** বাটনে ক্লিক করুন।`
-      : `**Video Lessons (@shikkhanova):**\n${vList}\n\nClick **Watch Video Lessons** below!`;
+      : `**Video Lessons (@ncasn2019):**\n${vList}\n\nClick **Watch Video Lessons** below!`;
   }
 
   // 11. Login, Registration, Password Reset & 2FA Security

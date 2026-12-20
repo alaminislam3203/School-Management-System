@@ -145,7 +145,7 @@ export default function DynamicContactView({
       /\D/g,
       "",
     ) || "01723464173";
-  const displayEmail = contact.email || "shikkhanova@gmail.com";
+  const displayEmail = contact.email || "ncasn2019@gmail.com";
   const displayAddress =
     contact.address ||
     "Nilphamari Cadet Academy Coaching, Sadar - জুম্মাপাড়া, Nilphamari 5300";

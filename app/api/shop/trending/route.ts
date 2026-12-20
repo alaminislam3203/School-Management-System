@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 const SHOP_URL = (
-  process.env.NEXT_PUBLIC_SHOP_URL || "https://shop.shikkhanova.com"
+  process.env.NEXT_PUBLIC_SHOP_URL || "https://www.ncasn.com"
 ).replace(/\/$/, "");
 const COMPANY_ID =
   process.env.NEXT_PUBLIC_SHOP_COMPANY_ID || "COMP-000001";

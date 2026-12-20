@@ -91,7 +91,7 @@ function readLocalStudents(): StudentRecord[] {
   return DEFAULT_STUDENTS_SEED.map((s) => ({
     id: `std-c${s.classGrade}-r${s.rollNumber}`,
     name: s.name,
-    email: `c${s.classGrade}.roll${s.rollNumber}@shikkhanova.com`,
+    email: `c${s.classGrade}.roll${s.rollNumber}@www.ncasn.com`,
     phone: s.phone,
     classGrade: s.classGrade,
     rollNumber: s.rollNumber,
@@ -118,7 +118,7 @@ async function ensureSeedStudents() {
       const local = readLocalStudents();
       const hashedPassword = await bcrypt.hash('123456', 10);
       for (const s of local) {
-        const email = s.email || `c${s.classGrade}.roll${s.rollNumber}@shikkhanova.com`;
+        const email = s.email || `c${s.classGrade}.roll${s.rollNumber}@www.ncasn.com`;
         await prisma.user.upsert({
           where: { email },
           update: {
@@ -254,7 +254,7 @@ export async function POST(req: Request) {
 
     const email =
       rawEmail ||
-      `c${classGrade}.roll${rollNumber}.${Date.now().toString().slice(-4)}@shikkhanova.com`;
+      `c${classGrade}.roll${rollNumber}.${Date.now().toString().slice(-4)}@www.ncasn.com`;
 
     const hashedPassword = await bcrypt.hash(rawPassword, 10);
 
@@ -269,7 +269,7 @@ export async function POST(req: Request) {
     try {
       const existingEmail = await prisma.user.findUnique({ where: { email } });
       const finalEmail = existingEmail
-        ? `c${classGrade}.roll${rollNumber}.${Date.now().toString().slice(-5)}@shikkhanova.com`
+        ? `c${classGrade}.roll${rollNumber}.${Date.now().toString().slice(-5)}@www.ncasn.com`
         : email;
 
       const created = await prisma.user.create({

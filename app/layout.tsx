@@ -122,7 +122,10 @@ export async function generateViewport(): Promise<Viewport> {
     }
   } catch {}
   return {
-    themeColor: accent,
+    themeColor: [
+      { media: "(prefers-color-scheme: light)", color: accent },
+      { media: "(prefers-color-scheme: dark)", color: accent },
+    ],
     width: "device-width",
     initialScale: 1,
     viewportFit: "cover",
@@ -570,6 +573,7 @@ export default async function RootLayout({
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&display=swap"
         />
+        <meta name="theme-color" content={appearance.accentColor} />
         <meta name="msapplication-TileColor" content={appearance.accentColor} />
         <meta
           name="msapplication-navbutton-color"

@@ -194,17 +194,15 @@ export default function MobileBottomNav() {
           {/* Subtle curved white halo behind center elevated button */}
           <div className="absolute left-1/2 -translate-x-1/2 -top-5 w-16 h-16 rounded-full bg-white shadow-[0_-4px_15px_rgba(0,0,0,0.06)] -z-10" />
 
-          {/* Center Elevated Floating Shop Button */}
+          {/* Center Elevated Floating Admission Button */}
           <div className="absolute left-1/2 -translate-x-1/2 -top-6 z-20">
-            <a
-              href={SHOP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="নীলফামারী ক্যাডেট একাডেমি শপ — বই ও শিক্ষা সামগ্রী"
-              className="w-14 h-14 rounded-full bg-gradient-to-tr from-[#9B0D23] via-[#C8102E] to-[#E5254A] text-white flex items-center justify-center border-4 border-white shadow-[0_8px_20px_rgba(200,16,46,0.38)] active:scale-95 hover:scale-105 transition-all duration-200"
+            <Link
+              href="/admission"
+              aria-label="অনলাইন ভর্তি আবেদন — নীলফামারী ক্যাডেট একাডেমি"
+              className="w-14 h-14 rounded-full bg-gradient-to-tr from-[#5e2173] via-[#772B91] to-[#9333ea] text-white flex items-center justify-center border-4 border-white shadow-[0_8px_20px_rgba(119,43,145,0.38)] active:scale-95 hover:scale-105 transition-all duration-200"
             >
-              <FaCartShopping className="w-6 h-6 drop-shadow-xs" />
-            </a>
+              <FaGraduationCap className="w-6 h-6 drop-shadow-xs" />
+            </Link>
           </div>
 
           {/* Nav Container with rounded-t-3xl and 5 Slots in Bangla */}
@@ -240,52 +238,50 @@ export default function MobileBottomNav() {
                 </span>
               </Link>
 
-              {/* 2. টিচার (Teacher Portal) Slot */}
+              {/* 2. রেজাল্ট (Results) Slot */}
               <Link
-                href="/teacher"
-                aria-label="শিক্ষক প্যানেল"
+                href="/results"
+                aria-label="পরীক্ষার ফলাফল"
                 className={`flex flex-col items-center justify-center py-1 group transition-all duration-150 ${
-                  isTeacherActive
-                    ? "text-[#C8102E]"
-                    : "text-slate-600 hover:text-[#C8102E]"
+                  pathname.startsWith("/results")
+                    ? "text-[#772B91]"
+                    : "text-slate-600 hover:text-[#772B91]"
                 }`}
               >
                 <div
                   className={`w-9 h-7 flex items-center justify-center transition-transform ${
-                    isTeacherActive ? "scale-110" : "group-hover:scale-105"
+                    pathname.startsWith("/results") ? "scale-110" : "group-hover:scale-105"
                   }`}
                 >
-                  <FaChalkboardUser
+                  <FaAward
                     className={`w-5 h-5 transition-colors ${
-                      isTeacherActive
-                        ? "text-[#C8102E]"
-                        : "text-slate-600 group-hover:text-[#C8102E]"
+                      pathname.startsWith("/results")
+                        ? "text-[#772B91]"
+                        : "text-slate-600 group-hover:text-[#772B91]"
                     }`}
                   />
                 </div>
                 <span
                   className={`text-[11px] tracking-tight mt-0.5 leading-tight ${
-                    isTeacherActive
-                      ? "font-black text-[#C8102E]"
-                      : "font-semibold text-slate-600 group-hover:text-[#C8102E]"
+                    pathname.startsWith("/results")
+                      ? "font-black text-[#772B91]"
+                      : "font-semibold text-slate-600 group-hover:text-[#772B91]"
                   }`}
                 >
-                  টিচার
+                  রেজাল্ট
                 </span>
               </Link>
 
-              {/* 3. শপ (Shop) Slot - Elevated in Center */}
-              <a
-                href={SHOP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-col items-center justify-end group transition-all duration-150 text-slate-600 hover:text-[#C8102E]"
+              {/* 3. ভর্তি (Admission) Slot - Elevated in Center */}
+              <Link
+                href="/admission"
+                className="flex flex-col items-center justify-end group transition-all duration-150 text-slate-600 hover:text-[#772B91]"
               >
                 <div className="h-7 w-full pointer-events-none" />
-                <span className="text-[11px] tracking-tight mt-0.5 leading-tight font-bold text-slate-600 group-hover:text-[#C8102E]">
-                  শপ
+                <span className="text-[11px] tracking-tight mt-0.5 leading-tight font-bold text-[#772B91]">
+                  ভর্তি
                 </span>
-              </a>
+              </Link>
 
               {/* 4. মডেল টেস্ট (Model Test / Quiz) Slot */}
               <Link
@@ -860,20 +856,20 @@ export default function MobileBottomNav() {
                   </Link>
 
                   <Link
-                    href="/pdfs"
+                    href="/admission"
                     onClick={() => setIsMenuOpen(false)}
                     className="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition group"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#051e36] flex items-center justify-center shrink-0">
-                        <HiSparkles className="w-4 h-4" />
+                      <div className="w-8 h-8 rounded-xl bg-purple-50 text-[#772B91] flex items-center justify-center shrink-0">
+                        <FaGraduationCap className="w-4 h-4" />
                       </div>
                       <div>
-                        <p className="text-xs font-bold text-slate-800 group-hover:text-[#051e36] transition">
-                          নতুন হ্যান্ডনোট ও সাজেশন শপ
+                        <p className="text-xs font-bold text-slate-800 group-hover:text-[#772B91] transition">
+                          অনলাইন ভর্তি ও প্রবেশপত্র
                         </p>
                         <p className="text-[10px] text-slate-400">
-                          বিকাশ/নগদ পেমেন্টে নোট কিনুন
+                          ভর্তি আবেদন, ফি ও অ্যাডমিট কার্ড
                         </p>
                       </div>
                     </div>
@@ -991,24 +987,8 @@ export default function MobileBottomNav() {
                     <div className="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
                       <FaImages className="w-4 h-4" />
                     </div>
-                    <span className="text-xs font-bold text-slate-800 group-hover:text-[#C8102E] transition">
+                    <span className="text-xs font-bold text-slate-800 group-hover:text-[#772B91] transition">
                       ফটো গ্যালারি
-                    </span>
-                  </div>
-                  <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
-                </Link>
-
-                <Link
-                  href="/videos"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition group"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
-                      <FaVideo className="w-4 h-4" />
-                    </div>
-                    <span className="text-xs font-bold text-slate-800 group-hover:text-[#C8102E] transition">
-                      ভিডিও ক্লাস ও গাইডলাইন
                     </span>
                   </div>
                   <FaChevronRight className="w-3 h-3 text-slate-400 group-hover:translate-x-0.5 transition-transform" />

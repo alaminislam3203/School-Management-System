@@ -567,8 +567,44 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* National Anthem & National Helpline Section (Govt Assets) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+          <div className="space-y-2.5">
+            <h5 className="text-sm sm:text-base font-black text-[#772B91] flex items-center gap-2">
+              🇧🇩 জাতীয় সংগীত (আমার সোনার বাংলা)
+            </h5>
+            <audio
+              controls
+              preload="none"
+              className="w-full h-10 rounded-lg"
+            >
+              <source src="/assets/govt-assets/bd_national_anthem.mp3" type="audio/mpeg" />
+              আপনার ব্রাউজার অডিও প্লেয়ার সাপোর্ট করে না।
+            </audio>
+          </div>
+
+          <div className="flex flex-col sm:items-end space-y-1.5">
+            <h5 className="text-xs font-bold text-slate-600">
+              জাতীয় জরুরি হেল্পলাইন (National Helpline)
+            </h5>
+            <img
+              src="/assets/govt-assets/National-Helpline.jpg"
+              alt="জাতীয় জরুরি হেল্পলাইন — ৯৯৯, ৩৩৩, ১০৯, ১০৬"
+              loading="lazy"
+              className="w-full max-w-md h-auto rounded-xl border border-slate-200 object-contain"
+            />
+          </div>
+        </div>
+
+        {/* Classic Govt/School Footer Top Silhouette */}
+        <div
+          aria-hidden="true"
+          className="w-full h-12 sm:h-16 bg-repeat-x bg-bottom bg-contain opacity-90"
+          style={{ backgroundImage: "url('/assets/govt-assets/footer_top_bg.png')" }}
+        />
+
         {/* Bottom Copyright & Slogan Bar */}
-        <div className="pt-8 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm sm:text-base text-slate-600">
+        <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm sm:text-base text-slate-600">
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
             <div>
               © {new Date().getFullYear()}{" "}

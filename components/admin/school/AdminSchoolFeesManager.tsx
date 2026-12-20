@@ -163,7 +163,7 @@ export default function AdminSchoolFeesManager() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200">
         <div>
           <h2 className="text-xl font-bold flex items-center gap-2">
             <FaMoneyBillWave className="text-emerald-600" /> বেতন, ফি ও আয়-ব্যয় ব্যবস্থাপনা
@@ -179,7 +179,7 @@ export default function AdminSchoolFeesManager() {
           <button onClick={sendDailyUpdateSms} className="px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">
             দৈনিক কালেকশন SMS
           </button>
-          <button onClick={exportCsv} className="px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold flex items-center gap-1">
+          <button onClick={exportCsv} className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-bold flex items-center gap-1">
             <FaFileCsv /> Excel/CSV Export
           </button>
         </div>
@@ -187,26 +187,26 @@ export default function AdminSchoolFeesManager() {
 
       {/* Summary Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border">
+        <div className="bg-white p-4 rounded-2xl border">
           <div className="text-xs text-slate-500">আজকের কালেকশন</div>
           <div className="text-2xl font-extrabold text-emerald-600">{summary.dailyCollection} ৳</div>
         </div>
-        <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border">
+        <div className="bg-white p-4 rounded-2xl border">
           <div className="text-xs text-slate-500">মাসিক কালেকশন ({month})</div>
           <div className="text-2xl font-extrabold text-indigo-600">{summary.monthlyCollection} ৳</div>
         </div>
-        <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border">
+        <div className="bg-white p-4 rounded-2xl border">
           <div className="text-xs text-slate-500">মাসিক ব্যয়</div>
           <div className="text-2xl font-extrabold text-rose-600">{summary.monthlyExpense} ৳</div>
         </div>
-        <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border">
+        <div className="bg-white p-4 rounded-2xl border">
           <div className="text-xs text-slate-500">নিট ব্যালেন্স</div>
-          <div className="text-2xl font-extrabold text-slate-900 dark:text-white">{summary.netBalance} ৳</div>
+          <div className="text-2xl font-extrabold text-slate-900">{summary.netBalance} ৳</div>
         </div>
       </div>
 
       {/* Sub Tabs */}
-      <div className="flex gap-2 bg-white dark:bg-slate-900 p-2 rounded-2xl border">
+      <div className="flex gap-2 bg-white p-2 rounded-2xl border">
         {[
           { id: "collect", label: "ফি আদায় ও মানি রিসিট" },
           { id: "structures", label: "ফি স্ট্রাকচার" },
@@ -226,7 +226,7 @@ export default function AdminSchoolFeesManager() {
 
       {subTab === "collect" && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <form onSubmit={collectFee} className="bg-white dark:bg-slate-900 p-5 rounded-2xl border space-y-3">
+          <form onSubmit={collectFee} className="bg-white p-5 rounded-2xl border space-y-3">
             <h3 className="font-bold flex items-center gap-2"><FaReceipt className="text-emerald-600" /> নতুন ফি সংগ্রহ</h3>
             <select
               required
@@ -272,10 +272,10 @@ export default function AdminSchoolFeesManager() {
             </button>
           </form>
 
-          <div className="lg:col-span-2 bg-white dark:bg-slate-900 p-5 rounded-2xl border overflow-x-auto">
+          <div className="lg:col-span-2 bg-white p-5 rounded-2xl border overflow-x-auto">
             <h3 className="font-bold mb-3">সাম্প্রতিক ফি রিসিটসমূহ</h3>
-            <table className="w-full text-sm text-left">
-              <thead className="bg-slate-50 dark:bg-slate-800">
+            <table className="w-full text-sm text-left text-slate-800">
+              <thead className="bg-slate-100 text-slate-700">
                 <tr>
                   <th className="p-2">রিসিট নং</th>
                   <th className="p-2">শিক্ষার্থী</th>
@@ -312,7 +312,7 @@ export default function AdminSchoolFeesManager() {
 
       {subTab === "structures" && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <form onSubmit={addStructure} className="bg-white dark:bg-slate-900 p-5 rounded-2xl border space-y-3">
+          <form onSubmit={addStructure} className="bg-white p-5 rounded-2xl border space-y-3">
             <h3 className="font-bold flex items-center gap-2"><FaPlus /> নতুন ফি স্ট্রাকচার</h3>
             <select value={structForm.classGrade} onChange={(e) => setStructForm({ ...structForm, classGrade: e.target.value })} className="w-full px-3 py-2 rounded-xl border text-sm">
               {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((c) => <option key={c} value={c}>শ্রেণি {c}</option>)}
@@ -321,7 +321,7 @@ export default function AdminSchoolFeesManager() {
             <input required type="number" placeholder="টাকার পরিমাণ" value={structForm.amount} onChange={(e) => setStructForm({ ...structForm, amount: e.target.value })} className="w-full px-3 py-2 rounded-xl border text-sm" />
             <button type="submit" className="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold">সংরক্ষণ</button>
           </form>
-          <div className="lg:col-span-2 bg-white dark:bg-slate-900 p-5 rounded-2xl border">
+          <div className="lg:col-span-2 bg-white p-5 rounded-2xl border">
             <h3 className="font-bold mb-3">শ্রেণিভিত্তিক ফি তালিকা</h3>
             <div className="divide-y">
               {structures.map((st) => (
@@ -337,7 +337,7 @@ export default function AdminSchoolFeesManager() {
 
       {subTab === "ledger" && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <form onSubmit={addExpense} className="bg-white dark:bg-slate-900 p-5 rounded-2xl border space-y-3">
+          <form onSubmit={addExpense} className="bg-white p-5 rounded-2xl border space-y-3">
             <h3 className="font-bold flex items-center gap-2"><FaChartLine /> প্রতিষ্ঠানের ব্যয় এন্ট্রি</h3>
             <input required placeholder="ব্যয়ের বিবরণ" value={expenseForm.title} onChange={(e) => setExpenseForm({ ...expenseForm, title: e.target.value })} className="w-full px-3 py-2 rounded-xl border text-sm" />
             <select value={expenseForm.category} onChange={(e) => setExpenseForm({ ...expenseForm, category: e.target.value })} className="w-full px-3 py-2 rounded-xl border text-sm">
@@ -350,7 +350,7 @@ export default function AdminSchoolFeesManager() {
             <input type="date" value={expenseForm.date} onChange={(e) => setExpenseForm({ ...expenseForm, date: e.target.value })} className="w-full px-3 py-2 rounded-xl border text-sm" />
             <button type="submit" className="w-full py-2.5 rounded-xl bg-rose-600 text-white text-sm font-bold">ব্যয় যুক্ত করুন</button>
           </form>
-          <div className="lg:col-span-2 bg-white dark:bg-slate-900 p-5 rounded-2xl border">
+          <div className="lg:col-span-2 bg-white p-5 rounded-2xl border">
             <div className="flex justify-between items-center mb-3">
               <h3 className="font-bold">ব্যয়ের খতিয়ান</h3>
               <input type="month" value={month} onChange={(e) => setMonth(e.target.value)} className="px-3 py-1.5 rounded-xl border text-sm" />

@@ -169,7 +169,7 @@ export default function AdminSchoolTeachersManager() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200">
         <div>
           <h2 className="text-xl font-bold flex items-center gap-2">
             <FaChalkboardUser className="text-emerald-600" /> শিক্ষক ব্যবস্থাপনা ও পে-রোল (Teacher ERP)
@@ -187,7 +187,7 @@ export default function AdminSchoolTeachersManager() {
       </div>
 
       {/* Sub-navigation */}
-      <div className="flex flex-wrap gap-2 bg-white dark:bg-slate-900 p-2 rounded-2xl border border-slate-200 dark:border-slate-800">
+      <div className="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-slate-200">
         {[
           { id: "list", label: "শিক্ষক তালিকা ও ID কার্ড" },
           { id: "attendance", label: "শিক্ষকের হাজিরা" },
@@ -202,7 +202,7 @@ export default function AdminSchoolTeachersManager() {
             className={`px-4 py-2 rounded-xl text-xs font-bold ${
               subTab === t.id
                 ? "bg-emerald-600 text-white"
-                : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                : "text-slate-700 hover:bg-slate-100 hover:text-slate-900 hover:text-slate-900"
             }`}
           >
             {t.label}
@@ -212,9 +212,9 @@ export default function AdminSchoolTeachersManager() {
 
       {/* 1. List & ID Card */}
       {subTab === "list" && (
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto">
-          <table className="w-full text-sm text-left">
-            <thead className="bg-slate-50 dark:bg-slate-800/70">
+        <div className="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
+          <table className="w-full text-sm text-left text-slate-800">
+            <thead className="bg-slate-100 text-slate-700">
               <tr>
                 <th className="p-3">Teacher ID</th>
                 <th className="p-3">নাম ও পদবি</th>
@@ -223,7 +223,7 @@ export default function AdminSchoolTeachersManager() {
                 <th className="p-3 text-right">অ্যাকশন</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-slate-100">
               {teachers.map((t) => (
                 <tr key={t.id}>
                   <td className="p-3 font-bold text-emerald-700">{t.teacherId}</td>
@@ -262,7 +262,7 @@ export default function AdminSchoolTeachersManager() {
 
       {/* 2. Attendance */}
       {subTab === "attendance" && (
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+        <div className="bg-white p-5 rounded-2xl border border-slate-200 space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="font-bold flex items-center gap-2">
               <FaCalendarCheck className="text-emerald-600" /> দৈনিক হাজিরা
@@ -274,7 +274,7 @@ export default function AdminSchoolTeachersManager() {
               className="px-3 py-2 rounded-xl border text-sm"
             />
           </div>
-          <div className="divide-y divide-slate-100 dark:divide-slate-800">
+          <div className="divide-y divide-slate-100">
             {teachers.map((t) => {
               const att = attendances.find((a) => a.teacherId === t.id);
               return (
@@ -291,7 +291,7 @@ export default function AdminSchoolTeachersManager() {
                         className={`px-3 py-1.5 rounded-lg text-xs font-bold ${
                           att?.status === st
                             ? "bg-emerald-600 text-white"
-                            : "bg-slate-100 dark:bg-slate-800 text-slate-600"
+                            : "bg-slate-100 text-slate-600"
                         }`}
                       >
                         {st}
@@ -310,7 +310,7 @@ export default function AdminSchoolTeachersManager() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <form
             onSubmit={submitLeave}
-            className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3"
+            className="bg-white p-5 rounded-2xl border border-slate-200 space-y-3"
           >
             <h3 className="font-bold">ছুটির আবেদন এন্ট্রি</h3>
             <select
@@ -359,10 +359,10 @@ export default function AdminSchoolTeachersManager() {
             </button>
           </form>
 
-          <div className="lg:col-span-2 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+          <div className="lg:col-span-2 bg-white p-5 rounded-2xl border border-slate-200 space-y-3">
             <h3 className="font-bold">সকল ছুটির তালিকা</h3>
             {leaves.map((l) => (
-              <div key={l.id} className="p-3 rounded-xl border border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <div key={l.id} className="p-3 rounded-xl border border-slate-100 flex items-center justify-between">
                 <div>
                   <div className="font-semibold">{l.teacher?.name} ({l.leaveType})</div>
                   <div className="text-xs text-slate-500">{l.startDate} → {l.endDate} | {l.reason}</div>
@@ -387,7 +387,7 @@ export default function AdminSchoolTeachersManager() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <form
             onSubmit={addAssignment}
-            className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3"
+            className="bg-white p-5 rounded-2xl border border-slate-200 space-y-3"
           >
             <h3 className="font-bold">বিষয় ও ক্লাস রুটিন বরাদ্দ</h3>
             <select
@@ -453,10 +453,10 @@ export default function AdminSchoolTeachersManager() {
             </button>
           </form>
 
-          <div className="lg:col-span-2 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+          <div className="lg:col-span-2 bg-white p-5 rounded-2xl border border-slate-200">
             <h3 className="font-bold mb-3">পূর্ণাঙ্গ ক্লাস রুটিন</h3>
-            <table className="w-full text-sm text-left">
-              <thead className="bg-slate-50 dark:bg-slate-800">
+            <table className="w-full text-sm text-left text-slate-800">
+              <thead className="bg-slate-100 text-slate-700">
                 <tr>
                   <th className="p-2">দিন ও সময়</th>
                   <th className="p-2">শ্রেণি ও শাখা</th>
@@ -497,7 +497,7 @@ export default function AdminSchoolTeachersManager() {
 
       {/* 5. Salary & Payslip */}
       {subTab === "salary" && (
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+        <div className="bg-white p-5 rounded-2xl border border-slate-200 space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="font-bold flex items-center gap-2">
               <FaMoneyCheckDollar className="text-emerald-600" /> মাসিক বেতন ও পে-স্লিপ
@@ -509,8 +509,8 @@ export default function AdminSchoolTeachersManager() {
               className="px-3 py-2 rounded-xl border text-sm"
             />
           </div>
-          <table className="w-full text-sm text-left">
-            <thead className="bg-slate-50 dark:bg-slate-800">
+          <table className="w-full text-sm text-left text-slate-800">
+            <thead className="bg-slate-100 text-slate-700">
               <tr>
                 <th className="p-3">শিক্ষক</th>
                 <th className="p-3">মূল বেতন</th>
@@ -534,7 +534,7 @@ export default function AdminSchoolTeachersManager() {
                       {sal?.status === "PAID" ? (
                         <button
                           onClick={() => setPayslip({ ...sal, teacher: t })}
-                          className="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-bold inline-flex items-center gap-1"
+                          className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-bold inline-flex items-center gap-1"
                         >
                           <FaPrint /> বেতন স্লিপ
                         </button>
@@ -557,14 +557,14 @@ export default function AdminSchoolTeachersManager() {
 
       {/* 6. Performance */}
       {subTab === "performance" && (
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <div className="bg-white p-5 rounded-2xl border border-slate-200">
           <h3 className="font-bold mb-4">শিক্ষক পারফরম্যান্স ও ক্লাস লোড রিপোর্ট</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {teachers.map((t) => {
               const clsCount = assignments.filter((a) => a.teacherId === t.id).length;
               const leaveCount = leaves.filter((l) => l.teacherId === t.id && l.status === "APPROVED").length;
               return (
-                <div key={t.id} className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 space-y-1">
+                <div key={t.id} className="p-4 rounded-xl border border-slate-200 space-y-1">
                   <div className="font-bold">{t.name}</div>
                   <div className="text-xs text-slate-500">{t.designation}</div>
                   <div className="text-sm pt-2">সাপ্তাহিক ক্লাস বরাদ্দ: <strong>{clsCount} টি</strong></div>
@@ -579,7 +579,7 @@ export default function AdminSchoolTeachersManager() {
       {/* Add Teacher Modal */}
       {showAdd && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <form onSubmit={addTeacher} className="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 space-y-3">
+          <form onSubmit={addTeacher} className="bg-white rounded-2xl max-w-md w-full p-6 space-y-3">
             <h3 className="text-lg font-bold">নতুন শিক্ষক নিবন্ধন</h3>
             <input required placeholder="শিক্ষকের নাম *" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-3 py-2 rounded-xl border text-sm" />
             <input placeholder="পদবি (যেমন: সহকারী শিক্ষক)" value={form.designation} onChange={(e) => setForm({ ...form, designation: e.target.value })} className="w-full px-3 py-2 rounded-xl border text-sm" />

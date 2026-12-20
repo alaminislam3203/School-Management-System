@@ -186,7 +186,7 @@ export default function AdminSchoolExamsManager() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200">
         <div>
           <h2 className="text-xl font-bold flex items-center gap-2">
             <FaFileSignature className="text-emerald-600" /> পরীক্ষা, সিট প্ল্যান, অ্যাডমিট ও ফলাফল
@@ -206,7 +206,7 @@ export default function AdminSchoolExamsManager() {
       </div>
 
       {/* Exam selector */}
-      <div className="flex flex-wrap items-center gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+      <div className="flex flex-wrap items-center gap-3 bg-white p-4 rounded-2xl border border-slate-200">
         <select
           value={selectedExam?.id || ""}
           onChange={(e) => setSelectedExam(exams.find((x) => x.id === e.target.value))}
@@ -235,7 +235,7 @@ export default function AdminSchoolExamsManager() {
                 className={`px-3 py-2 rounded-xl text-xs font-bold ${
                   subTab === t.id
                     ? "bg-emerald-600 text-white"
-                    : "bg-slate-100 dark:bg-slate-800 text-slate-700"
+                    : "bg-slate-100 text-slate-700"
                 }`}
               >
                 {t.label}
@@ -246,7 +246,7 @@ export default function AdminSchoolExamsManager() {
       </div>
 
       {selectedExam && subTab === "setup" && (
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+        <div className="bg-white p-5 rounded-2xl border border-slate-200 space-y-4">
           <div className="flex justify-between items-center">
             <h3 className="font-bold">নির্ধারিত বিষয় ও পাশ নম্বর</h3>
             <button
@@ -260,8 +260,8 @@ export default function AdminSchoolExamsManager() {
               <FaTrash /> পরীক্ষা মুছুন
             </button>
           </div>
-          <table className="w-full text-sm text-left">
-            <thead className="bg-slate-50 dark:bg-slate-800">
+          <table className="w-full text-sm text-left text-slate-800">
+            <thead className="bg-slate-100 text-slate-700">
               <tr>
                 <th className="p-3">বিষয়</th>
                 <th className="p-3">পূর্ণমান</th>
@@ -282,7 +282,7 @@ export default function AdminSchoolExamsManager() {
       )}
 
       {selectedExam && subTab === "seatplan" && (
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+        <div className="bg-white p-5 rounded-2xl border border-slate-200 space-y-4">
           <div className="flex justify-between items-center print:hidden">
             <h3 className="font-bold flex items-center gap-2">
               <FaChair className="text-emerald-600" /> পরীক্ষার সিট প্ল্যান (রুম অনুযায়ী)
@@ -303,7 +303,7 @@ export default function AdminSchoolExamsManager() {
                 <div className="text-xs text-slate-500">রোল: {room.startRoll} → {room.endRoll}</div>
                 <div className="text-xs flex flex-wrap gap-1.5 pt-1">
                   {room.rolls?.map((r: string, i: number) => (
-                    <span key={i} className="px-2 py-0.5 rounded bg-slate-100 text-slate-800">{r}</span>
+                    <span key={i} className="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-900">{r}</span>
                   ))}
                 </div>
               </div>
@@ -314,7 +314,7 @@ export default function AdminSchoolExamsManager() {
 
       {selectedExam && subTab === "admit" && (
         <div className="space-y-4">
-          <div className="flex justify-between items-center bg-white dark:bg-slate-900 p-4 rounded-2xl border print:hidden">
+          <div className="flex justify-between items-center bg-white p-4 rounded-2xl border print:hidden">
             <h3 className="font-bold flex items-center gap-2">
               <FaIdCard className="text-emerald-600" /> পরীক্ষার অ্যাডমিট কার্ড ({classStudents.length} জন)
             </h3>
@@ -341,7 +341,7 @@ export default function AdminSchoolExamsManager() {
       )}
 
       {selectedExam && subTab === "marks" && (
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+        <div className="bg-white p-5 rounded-2xl border border-slate-200 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <span className="text-sm font-bold">বিষয়:</span>
@@ -359,8 +359,8 @@ export default function AdminSchoolExamsManager() {
               নম্বর সংরক্ষণ করুন
             </button>
           </div>
-          <table className="w-full text-sm text-left">
-            <thead className="bg-slate-50 dark:bg-slate-800">
+          <table className="w-full text-sm text-left text-slate-800">
+            <thead className="bg-slate-100 text-slate-700">
               <tr>
                 <th className="p-2">রোল</th>
                 <th className="p-2">নাম</th>
@@ -418,7 +418,7 @@ export default function AdminSchoolExamsManager() {
       )}
 
       {selectedExam && subTab === "merit" && (
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+        <div className="bg-white p-5 rounded-2xl border border-slate-200 space-y-4">
           <div className="flex flex-wrap justify-between items-center gap-3 print:hidden">
             <h3 className="font-bold flex items-center gap-2">
               <FaRankingStar className="text-amber-500" /> মেধাতালিকা ও মার্কশিট
@@ -438,8 +438,8 @@ export default function AdminSchoolExamsManager() {
               </button>
             </div>
           </div>
-          <table className="w-full text-sm text-left">
-            <thead className="bg-slate-50 dark:bg-slate-800">
+          <table className="w-full text-sm text-left text-slate-800">
+            <thead className="bg-slate-100 text-slate-700">
               <tr>
                 <th className="p-2">মেধাক্রম</th>
                 <th className="p-2">রোল</th>
@@ -466,7 +466,7 @@ export default function AdminSchoolExamsManager() {
                   <td className="p-2 text-right">
                     <button
                       onClick={() => setMarksheetStudent(row)}
-                      className="px-3 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-bold inline-flex items-center gap-1"
+                      className="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-bold inline-flex items-center gap-1"
                     >
                       <FaPrint /> মার্কশিট
                     </button>
@@ -481,7 +481,7 @@ export default function AdminSchoolExamsManager() {
       {/* Create Exam Modal */}
       {showCreate && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <form onSubmit={createExam} className="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-6 space-y-3">
+          <form onSubmit={createExam} className="bg-white rounded-2xl max-w-lg w-full p-6 space-y-3">
             <h3 className="text-lg font-bold">নতুন পরীক্ষা তৈরি করুন</h3>
             <input required placeholder="পরীক্ষার নাম" value={newExam.title} onChange={(e) => setNewExam({ ...newExam, title: e.target.value })} className="w-full px-3 py-2 rounded-xl border text-sm" />
             <div className="grid grid-cols-2 gap-2">

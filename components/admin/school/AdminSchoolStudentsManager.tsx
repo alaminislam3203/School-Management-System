@@ -273,7 +273,7 @@ export default function AdminSchoolStudentsManager() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200">
         <div>
           <h2 className="text-xl font-bold flex items-center gap-2">
             <FaUserGraduate className="text-emerald-600" /> শিক্ষার্থী, QR আইডি কার্ড ও সনদ ব্যবস্থাপনা
@@ -283,13 +283,13 @@ export default function AdminSchoolStudentsManager() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <label className="cursor-pointer px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold flex items-center gap-1.5">
+          <label className="cursor-pointer px-3 py-2 rounded-xl bg-slate-100 text-xs font-bold flex items-center gap-1.5">
             <FaFileCsv /> CSV Import
             <input type="file" accept=".csv" onChange={handleCsvImport} className="hidden" />
           </label>
           <button
             onClick={exportCsv}
-            className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold flex items-center gap-1.5"
+            className="px-3 py-2 rounded-xl bg-slate-100 text-xs font-bold flex items-center gap-1.5"
           >
             <FaFileCsv /> Excel/CSV Export
           </button>
@@ -309,20 +309,20 @@ export default function AdminSchoolStudentsManager() {
       </div>
 
       {/* Filters */}
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+      <div className="grid grid-cols-1 md:grid-cols-5 gap-3 bg-white p-4 rounded-2xl border border-slate-200">
         <div className="relative">
           <FaMagnifyingGlass className="absolute left-3 top-3 text-slate-400 text-sm" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="আইডি, নাম বা মোবাইল..."
-            className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+            className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm"
           />
         </div>
         <select
           value={yearFilter}
           onChange={(e) => setYearFilter(e.target.value)}
-          className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+          className="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm"
         >
           <option value="ALL">সকল শিক্ষাবর্ষ</option>
           <option value="2025">২০২৫</option>
@@ -332,7 +332,7 @@ export default function AdminSchoolStudentsManager() {
         <select
           value={classFilter}
           onChange={(e) => setClassFilter(e.target.value)}
-          className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+          className="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm"
         >
           <option value="ALL">সকল শ্রেণি</option>
           {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((c) => (
@@ -342,7 +342,7 @@ export default function AdminSchoolStudentsManager() {
         <select
           value={sectionFilter}
           onChange={(e) => setSectionFilter(e.target.value)}
-          className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+          className="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm"
         >
           <option value="ALL">সকল শাখা</option>
           <option value="A">শাখা A</option>
@@ -352,7 +352,7 @@ export default function AdminSchoolStudentsManager() {
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"
+          className="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm"
         >
           <option value="ALL">সকল স্ট্যাটাস</option>
           <option value="ACTIVE">Active</option>
@@ -362,9 +362,9 @@ export default function AdminSchoolStudentsManager() {
       </div>
 
       {/* Table */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto">
-        <table className="w-full text-sm text-left">
-          <thead className="bg-slate-50 dark:bg-slate-800/70">
+      <div className="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
+        <table className="w-full text-sm text-left text-slate-800">
+          <thead className="bg-slate-100 text-slate-700">
             <tr>
               <th className="p-3">
                 <input
@@ -383,14 +383,14 @@ export default function AdminSchoolStudentsManager() {
               <th className="p-3 text-right">আইডি কার্ড ও সনদ</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+          <tbody className="divide-y divide-slate-100">
             {loading ? (
               <tr><td colSpan={7} className="p-8 text-center text-slate-400">লোড হচ্ছে...</td></tr>
             ) : students.length === 0 ? (
               <tr><td colSpan={7} className="p-8 text-center text-slate-400">কোনো শিক্ষার্থী নেই</td></tr>
             ) : (
               students.map((s) => (
-                <tr key={s.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <tr key={s.id} className="hover:bg-slate-50">
                   <td className="p-3">
                     <input
                       type="checkbox"
@@ -477,7 +477,7 @@ export default function AdminSchoolStudentsManager() {
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 overflow-y-auto">
           <form
             onSubmit={handleRegister}
-            className="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full p-6 space-y-4"
+            className="bg-white rounded-2xl max-w-2xl w-full p-6 space-y-4"
           >
             <h3 className="text-lg font-bold">নতুন শিক্ষার্থী নিবন্ধন</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
@@ -486,18 +486,18 @@ export default function AdminSchoolStudentsManager() {
                 placeholder="শিক্ষার্থীর নাম (ইংরেজি) *"
                 value={newForm.name}
                 onChange={(e) => setNewForm({ ...newForm, name: e.target.value })}
-                className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700"
+                className="px-3 py-2 rounded-xl border border-slate-200"
               />
               <input
                 placeholder="শিক্ষার্থীর নাম (বাংলা)"
                 value={newForm.nameBn}
                 onChange={(e) => setNewForm({ ...newForm, nameBn: e.target.value })}
-                className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700"
+                className="px-3 py-2 rounded-xl border border-slate-200"
               />
               <select
                 value={newForm.classGrade}
                 onChange={(e) => setNewForm({ ...newForm, classGrade: e.target.value })}
-                className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700"
+                className="px-3 py-2 rounded-xl border border-slate-200"
               >
                 {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((c) => (
                   <option key={c} value={c}>শ্রেণি {c}</option>
@@ -508,48 +508,48 @@ export default function AdminSchoolStudentsManager() {
                   placeholder="শাখা (A/B)"
                   value={newForm.section}
                   onChange={(e) => setNewForm({ ...newForm, section: e.target.value })}
-                  className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700"
+                  className="px-3 py-2 rounded-xl border border-slate-200"
                 />
                 <input
                   type="number"
                   placeholder="রোল *"
                   value={newForm.rollNumber}
                   onChange={(e) => setNewForm({ ...newForm, rollNumber: e.target.value })}
-                  className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700"
+                  className="px-3 py-2 rounded-xl border border-slate-200"
                 />
               </div>
               <input
                 placeholder="পিতার নাম"
                 value={newForm.fatherName}
                 onChange={(e) => setNewForm({ ...newForm, fatherName: e.target.value })}
-                className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700"
+                className="px-3 py-2 rounded-xl border border-slate-200"
               />
               <input
                 required
                 placeholder="অভিভাবকের মোবাইল *"
                 value={newForm.guardianPhone}
                 onChange={(e) => setNewForm({ ...newForm, guardianPhone: e.target.value })}
-                className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700"
+                className="px-3 py-2 rounded-xl border border-slate-200"
               />
               <input
                 placeholder="রক্তের গ্রুপ"
                 value={newForm.bloodGroup}
                 onChange={(e) => setNewForm({ ...newForm, bloodGroup: e.target.value })}
-                className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700"
+                className="px-3 py-2 rounded-xl border border-slate-200"
               />
               <input
                 type="number"
                 placeholder="স্কলারশিপ/ছাড় (টাকা)"
                 value={newForm.scholarship}
                 onChange={(e) => setNewForm({ ...newForm, scholarship: e.target.value })}
-                className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700"
+                className="px-3 py-2 rounded-xl border border-slate-200"
               />
             </div>
             <div className="flex justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setShowAdd(false)}
-                className="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold"
+                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold"
               >
                 বাতিল
               </button>
@@ -567,14 +567,14 @@ export default function AdminSchoolStudentsManager() {
       {/* Promote Modal */}
       {promoteModal && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 space-y-4">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 space-y-4">
             <h3 className="text-lg font-bold">শিক্ষার্থী প্রমোশন ({selectedIds.length} জন)</h3>
             <select
               value={promoteTarget.targetClass}
               onChange={(e) =>
                 setPromoteTarget({ ...promoteTarget, targetClass: e.target.value })
               }
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700"
+              className="w-full px-3 py-2 rounded-xl border border-slate-200"
             >
               {[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((c) => (
                 <option key={c} value={c}>উত্তীর্ণ শ্রেণি {c}</option>
@@ -586,12 +586,12 @@ export default function AdminSchoolStudentsManager() {
               onChange={(e) =>
                 setPromoteTarget({ ...promoteTarget, targetAcademicYear: e.target.value })
               }
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700"
+              className="w-full px-3 py-2 rounded-xl border border-slate-200"
             />
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => setPromoteModal(false)}
-                className="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold"
+                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold"
               >
                 বাতিল
               </button>

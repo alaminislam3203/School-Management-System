@@ -113,7 +113,7 @@ export default function OnlineAdmissionPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 py-10 px-4">
+    <div className="min-h-screen bg-slate-50 py-10 px-4">
       <div className="max-w-5xl mx-auto space-y-6">
         <div className="bg-gradient-to-r from-emerald-700 to-teal-700 text-white p-6 md:p-8 rounded-3xl shadow-lg">
           <h1 className="text-2xl md:text-3xl font-extrabold flex items-center gap-3">
@@ -155,12 +155,12 @@ export default function OnlineAdmissionPage() {
 
         {/* Tab 1: Apply */}
         {tab === "apply" && (
-          <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 md:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div className="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm">
             {submittedApp ? (
               <div className="space-y-4 text-center py-6">
                 <FaCircleCheck className="text-5xl text-emerald-600 mx-auto" />
                 <h2 className="text-2xl font-bold">ভর্তি আবেদন সফল হয়েছে!</h2>
-                <p className="text-slate-600 dark:text-slate-300">
+                <p className="text-slate-600">
                   আবেদন নম্বর: <span className="font-bold text-emerald-700">{submittedApp.applicationNo}</span> |{" "}
                   ভর্তি পরীক্ষার রোল: <span className="font-bold">{submittedApp.examRoll}</span>
                 </p>
@@ -197,7 +197,7 @@ export default function OnlineAdmissionPage() {
                       required
                       value={form.studentName}
                       onChange={(e) => setForm({ ...form, studentName: e.target.value })}
-                      className="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"
+                      className="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50"
                     />
                   </div>
                   <div>
@@ -205,7 +205,7 @@ export default function OnlineAdmissionPage() {
                     <input
                       value={form.studentNameBn}
                       onChange={(e) => setForm({ ...form, studentNameBn: e.target.value })}
-                      className="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"
+                      className="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50"
                     />
                   </div>
                   <div>
@@ -213,7 +213,7 @@ export default function OnlineAdmissionPage() {
                     <select
                       value={form.applyingClass}
                       onChange={(e) => setForm({ ...form, applyingClass: e.target.value })}
-                      className="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"
+                      className="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50"
                     >
                       {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((c) => (
                         <option key={c} value={c}>শ্রেণি {c}</option>
@@ -225,7 +225,7 @@ export default function OnlineAdmissionPage() {
                     <select
                       value={form.gender}
                       onChange={(e) => setForm({ ...form, gender: e.target.value })}
-                      className="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"
+                      className="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50"
                     >
                       <option value="Male">ছাত্র (Male)</option>
                       <option value="Female">ছাত্রী (Female)</option>
@@ -237,7 +237,7 @@ export default function OnlineAdmissionPage() {
                       type="date"
                       value={form.dateOfBirth}
                       onChange={(e) => setForm({ ...form, dateOfBirth: e.target.value })}
-                      className="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"
+                      className="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50"
                     />
                   </div>
                   <div>
@@ -246,7 +246,7 @@ export default function OnlineAdmissionPage() {
                       placeholder="A+, O+, B+..."
                       value={form.bloodGroup}
                       onChange={(e) => setForm({ ...form, bloodGroup: e.target.value })}
-                      className="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"
+                      className="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50"
                     />
                   </div>
                   <div>
@@ -254,7 +254,7 @@ export default function OnlineAdmissionPage() {
                     <input
                       value={form.fatherName}
                       onChange={(e) => setForm({ ...form, fatherName: e.target.value })}
-                      className="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"
+                      className="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50"
                     />
                   </div>
                   <div>
@@ -262,7 +262,7 @@ export default function OnlineAdmissionPage() {
                     <input
                       value={form.motherName}
                       onChange={(e) => setForm({ ...form, motherName: e.target.value })}
-                      className="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"
+                      className="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50"
                     />
                   </div>
                   <div>
@@ -271,7 +271,7 @@ export default function OnlineAdmissionPage() {
                       required
                       value={form.guardianName}
                       onChange={(e) => setForm({ ...form, guardianName: e.target.value })}
-                      className="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"
+                      className="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50"
                     />
                   </div>
                   <div>
@@ -281,7 +281,7 @@ export default function OnlineAdmissionPage() {
                       placeholder="01XXXXXXXXX"
                       value={form.guardianPhone}
                       onChange={(e) => setForm({ ...form, guardianPhone: e.target.value })}
-                      className="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"
+                      className="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50"
                     />
                   </div>
                   <div>
@@ -289,7 +289,7 @@ export default function OnlineAdmissionPage() {
                     <input
                       value={form.previousSchool}
                       onChange={(e) => setForm({ ...form, previousSchool: e.target.value })}
-                      className="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"
+                      className="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50"
                     />
                   </div>
                   <div>
@@ -308,20 +308,20 @@ export default function OnlineAdmissionPage() {
                   <input
                     value={form.address}
                     onChange={(e) => setForm({ ...form, address: e.target.value })}
-                    className="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"
+                    className="w-full mt-1 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50"
                   />
                 </div>
 
                 {/* Online Fee Payment */}
-                <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 space-y-3">
-                  <h3 className="font-bold text-emerald-900 dark:text-emerald-200">
+                <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-3">
+                  <h3 className="font-bold text-emerald-900">
                     অনলাইন ভর্তি ফি পরিশোধ (৫০০ টাকা)
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <select
                       value={form.paymentMethod}
                       onChange={(e) => setForm({ ...form, paymentMethod: e.target.value })}
-                      className="px-3 py-2 rounded-xl border border-emerald-200 bg-white dark:bg-slate-800 text-sm"
+                      className="px-3 py-2 rounded-xl border border-emerald-200 bg-white text-sm"
                     >
                       <option value="BKASH">bKash (বিকাশ)</option>
                       <option value="NAGAD">Nagad (নগদ)</option>
@@ -331,7 +331,7 @@ export default function OnlineAdmissionPage() {
                       placeholder="Transaction ID (TrxID) লিখুন"
                       value={form.trxId}
                       onChange={(e) => setForm({ ...form, trxId: e.target.value })}
-                      className="px-3 py-2 rounded-xl border border-emerald-200 bg-white dark:bg-slate-800 text-sm"
+                      className="px-3 py-2 rounded-xl border border-emerald-200 bg-white text-sm"
                     />
                   </div>
                 </div>
@@ -351,12 +351,12 @@ export default function OnlineAdmissionPage() {
         {/* Tab 2: Admit Card & Money Receipt */}
         {tab === "lookup" && (
           <div className="space-y-6">
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 flex gap-3 print:hidden">
+            <div className="bg-white p-6 rounded-2xl border border-slate-200 flex gap-3 print:hidden">
               <input
                 value={lookupQuery}
                 onChange={(e) => setLookupQuery(e.target.value)}
                 placeholder="আবেদন নম্বর (যেমন ADM-2026-1234) অথবা অভিভাবকের মোবাইল নম্বর লিখুন..."
-                className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"
+                className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50"
               />
               <button
                 onClick={() => handleLookup()}
@@ -414,7 +414,7 @@ export default function OnlineAdmissionPage() {
 
         {/* Tab 3: Merit List */}
         {tab === "merit" && (
-          <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+          <div className="bg-white p-6 rounded-2xl border border-slate-200 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold flex items-center gap-2">
                 <FaTrophy className="text-amber-500" /> ভর্তি পরীক্ষার ফলাফল ও মেধাতালিকা
@@ -422,7 +422,7 @@ export default function OnlineAdmissionPage() {
               <select
                 value={meritClass}
                 onChange={(e) => loadMerit(e.target.value)}
-                className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm"
+                className="px-3 py-2 rounded-xl border border-slate-200 text-sm"
               >
                 <option value="ALL">সকল শ্রেণি</option>
                 {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((c) => (
@@ -430,8 +430,8 @@ export default function OnlineAdmissionPage() {
                 ))}
               </select>
             </div>
-            <table className="w-full text-sm text-left">
-              <thead className="bg-slate-50 dark:bg-slate-800">
+            <table className="w-full text-sm text-left text-slate-800">
+              <thead className="bg-slate-100 text-slate-700">
                 <tr>
                   <th className="p-3">মেধাক্রম</th>
                   <th className="p-3">আবেদন নং</th>
@@ -442,7 +442,7 @@ export default function OnlineAdmissionPage() {
                   <th className="p-3">ফলাফল</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-slate-100">
                 {meritList.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="p-6 text-center text-slate-400">

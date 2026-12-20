@@ -157,7 +157,7 @@ export async function POST(req: Request) {
       if (targetSession?.visitorEmail) {
         try {
           const siteUrl = (
-            process.env.NEXT_PUBLIC_SITE_URL || "https://shikkhanova.com"
+            process.env.NEXT_PUBLIC_SITE_URL || "https://www.ncasn.com"
           ).replace(/\/$/, "");
           await sendBrandEmail({
             to: targetSession.visitorEmail,

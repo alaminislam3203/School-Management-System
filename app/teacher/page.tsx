@@ -35,7 +35,9 @@ export default function TeacherDashboardPage() {
   );
   const [isOnboardingOpen, setIsOnboardingOpen] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [affiliate, setAffiliate] = useState<TeacherAffiliateProfile | null>(null);
+  const [affiliate, setAffiliate] = useState<TeacherAffiliateProfile | null>(
+    null,
+  );
   const [affiliateLoading, setAffiliateLoading] = useState(false);
   const [joiningAffiliate, setJoiningAffiliate] = useState(false);
   const [copiedRef, setCopiedRef] = useState(false);
@@ -140,7 +142,7 @@ export default function TeacherDashboardPage() {
     const origin =
       typeof window !== "undefined"
         ? window.location.origin
-        : "https://shikkhanova.com";
+        : "https://www.ncasn.com";
     return `${origin}/teacher?ref=${encodeURIComponent(code)}`;
   };
 
@@ -165,7 +167,8 @@ export default function TeacherDashboardPage() {
   };
 
   const formatMoneyBn = (bdt: number) => {
-    if (bdt >= 10000000) return `${toBn((bdt / 10000000).toFixed(2))} কোটি টাকা`;
+    if (bdt >= 10000000)
+      return `${toBn((bdt / 10000000).toFixed(2))} কোটি টাকা`;
     if (bdt >= 100000) return `${toBn((bdt / 100000).toFixed(2))} লাখ টাকা`;
     if (bdt >= 1000) return `${toBn((bdt / 1000).toFixed(2))} হাজার টাকা`;
     return `${toBn(Math.round(bdt))} টাকা`;
@@ -173,14 +176,14 @@ export default function TeacherDashboardPage() {
 
   const myHoursSaved = Math.max(
     2,
-    Math.round((myExamCount * 1.5 + (institution ? 6 : 2)) * 10) / 10
+    Math.round((myExamCount * 1.5 + (institution ? 6 : 2)) * 10) / 10,
   );
   const myMoneySaved = Math.round(myHoursSaved * 200 + myExamCount * 120);
 
   const activeHours =
-    impactScope === "all" ? impactData?.hoursSaved ?? 0 : myHoursSaved;
+    impactScope === "all" ? (impactData?.hoursSaved ?? 0) : myHoursSaved;
   const activeMoney =
-    impactScope === "all" ? impactData?.moneySaved ?? 0 : myMoneySaved;
+    impactScope === "all" ? (impactData?.moneySaved ?? 0) : myMoneySaved;
   const equivDays = activeHours / 24;
   const equivYears = equivDays / 365;
 
@@ -195,7 +198,7 @@ export default function TeacherDashboardPage() {
           setIsOnboardingOpen(false);
           if (typeof window !== "undefined") {
             window.dispatchEvent(
-              new CustomEvent("teacher-institution-updated", { detail: inst })
+              new CustomEvent("teacher-institution-updated", { detail: inst }),
             );
           }
           router.refresh();
@@ -609,23 +612,61 @@ export default function TeacherDashboardPage() {
                   stroke="#059669"
                   strokeWidth="1.8"
                 />
-                <path
-                  d="M9 19h30"
-                  stroke="#059669"
-                  strokeWidth="1.8"
-                />
+                <path d="M9 19h30" stroke="#059669" strokeWidth="1.8" />
                 <path
                   d="M17 8v6M31 8v6"
                   stroke="#059669"
                   strokeWidth="2"
                   strokeLinecap="round"
                 />
-                <rect x="14" y="23" width="6" height="4" rx="1" fill="#10b981" />
-                <rect x="22" y="23" width="6" height="4" rx="1" fill="#34d399" />
-                <rect x="30" y="23" width="5" height="4" rx="1" fill="#6ee7b7" />
-                <rect x="14" y="30" width="6" height="4" rx="1" fill="#6ee7b7" />
-                <rect x="22" y="30" width="6" height="4" rx="1" fill="#10b981" />
-                <rect x="30" y="30" width="5" height="4" rx="1" fill="#34d399" />
+                <rect
+                  x="14"
+                  y="23"
+                  width="6"
+                  height="4"
+                  rx="1"
+                  fill="#10b981"
+                />
+                <rect
+                  x="22"
+                  y="23"
+                  width="6"
+                  height="4"
+                  rx="1"
+                  fill="#34d399"
+                />
+                <rect
+                  x="30"
+                  y="23"
+                  width="5"
+                  height="4"
+                  rx="1"
+                  fill="#6ee7b7"
+                />
+                <rect
+                  x="14"
+                  y="30"
+                  width="6"
+                  height="4"
+                  rx="1"
+                  fill="#6ee7b7"
+                />
+                <rect
+                  x="22"
+                  y="30"
+                  width="6"
+                  height="4"
+                  rx="1"
+                  fill="#10b981"
+                />
+                <rect
+                  x="30"
+                  y="30"
+                  width="5"
+                  height="4"
+                  rx="1"
+                  fill="#34d399"
+                />
               </svg>
             </div>
             <span className="text-xs sm:text-[13px] font-bold text-slate-800 group-hover:text-emerald-700 transition-colors">
@@ -762,19 +803,25 @@ export default function TeacherDashboardPage() {
                 {/* Stats */}
                 <div className="grid grid-cols-3 gap-2">
                   <div className="rounded-xl bg-white/10 border border-white/10 p-2.5 text-center">
-                    <span className="text-[10px] text-slate-300 block">রেফারেল</span>
+                    <span className="text-[10px] text-slate-300 block">
+                      রেফারেল
+                    </span>
                     <strong className="text-sm font-black text-white">
                       {affiliate.referralsCount} জন
                     </strong>
                   </div>
                   <div className="rounded-xl bg-white/10 border border-white/10 p-2.5 text-center">
-                    <span className="text-[10px] text-slate-300 block">মোট আয়</span>
+                    <span className="text-[10px] text-slate-300 block">
+                      মোট আয়
+                    </span>
                     <strong className="text-sm font-black text-emerald-300">
                       ৳{affiliate.totalEarned}
                     </strong>
                   </div>
                   <div className="rounded-xl bg-white/10 border border-white/10 p-2.5 text-center">
-                    <span className="text-[10px] text-slate-300 block">স্ট্যাটাস</span>
+                    <span className="text-[10px] text-slate-300 block">
+                      স্ট্যাটাস
+                    </span>
                     <strong className="text-xs font-black text-sky-300">
                       সক্রিয়
                     </strong>
@@ -812,8 +859,8 @@ export default function TeacherDashboardPage() {
                     <a
                       href={`https://wa.me/?text=${encodeURIComponent(
                         `নীলফামারী ক্যাডেট একাডেমি টিচার পোর্টালে যুক্ত হয়ে স্মার্ট প্রশ্নপত্র ও পরীক্ষা পরিচালনা করুন! আমার রেফারেল লিংক: ${getReferralUrl(
-                          affiliate.referralCode
-                        )}`
+                          affiliate.referralCode,
+                        )}`,
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -828,7 +875,12 @@ export default function TeacherDashboardPage() {
             ) : (
               <div className="space-y-3.5">
                 <p className="text-xs text-slate-200 leading-relaxed">
-                  সহকর্মী শিক্ষক বা কোচিং সেন্টারকে নীলফামারী ক্যাডেট একাডেমিয় রেফার করুন — প্রতিটি সাবস্ক্রিপশনে পাবেন <strong className="text-emerald-300">২০% নিশ্চিত কমিশন</strong>।
+                  সহকর্মী শিক্ষক বা কোচিং সেন্টারকে নীলফামারী ক্যাডেট একাডেমিয়
+                  রেফার করুন — প্রতিটি সাবস্ক্রিপশনে পাবেন{" "}
+                  <strong className="text-emerald-300">
+                    ২০% নিশ্চিত কমিশন
+                  </strong>
+                  ।
                 </p>
 
                 <button
@@ -849,7 +901,9 @@ export default function TeacherDashboardPage() {
           </div>
 
           <div className="relative z-10 pt-3 mt-3 border-t border-white/10 flex items-center justify-between text-[11px]">
-            <span className="text-slate-300">ইনস্ট্যান্ট রেফারেল ট্র্যাকিং</span>
+            <span className="text-slate-300">
+              ইনস্ট্যান্ট রেফারেল ট্র্যাকিং
+            </span>
             <Link
               href="/teacher/subscription"
               className="inline-flex items-center gap-1 font-bold text-sky-300 hover:text-sky-200 transition-colors"

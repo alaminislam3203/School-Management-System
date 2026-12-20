@@ -14,7 +14,7 @@ export const getSiteUrl = (): string => {
   ) {
     return envUrl.replace(/\/$/, "");
   }
-  return "https://shikkhanova.com";
+  return "https://www.ncasn.com";
 };
 
 const SITE_URL = getSiteUrl();

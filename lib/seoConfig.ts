@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = "https://shikkhanova.com";
+export const SITE_URL = "https://www.ncasn.com";
 export const SITE_NAME = "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)";
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 

@@ -71,7 +71,7 @@ export default function TeacherStudentsPage() {
     type: "success" | "error";
     text: string;
   } | null>(null);
-  const [origin, setOrigin] = useState<string>("https://shikkhanova.com");
+  const [origin, setOrigin] = useState<string>("https://www.ncasn.com");
 
   useEffect(() => {
     if (typeof window !== "undefined" && window.location?.origin) {

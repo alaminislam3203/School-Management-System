@@ -356,7 +356,10 @@ export default function QuestionStudio({
       .map((n) => n.trim())
       .filter(Boolean);
     const codes: string[] = [];
-    const quizSubs = getSubjectsForClassAndGroup(initialClassGrade || 10, "all");
+    const quizSubs = getSubjectsForClassAndGroup(
+      initialClassGrade || 10,
+      "all",
+    );
     for (const name of names) {
       const lower = name.toLowerCase();
       const base = name.split("(")[0].trim().toLowerCase();
@@ -397,7 +400,7 @@ export default function QuestionStudio({
     }
     return id;
   });
-  const [qrOrigin, setQrOrigin] = useState<string>("https://shikkhanova.com");
+  const [qrOrigin, setQrOrigin] = useState<string>("https://www.ncasn.com");
 
   useEffect(() => {
     if (typeof window !== "undefined" && window.location?.origin) {
@@ -560,7 +563,9 @@ export default function QuestionStudio({
     { label: "ঘ", text: "", marks: 4 },
   ]);
   const [newMarks, setNewMarks] = useState<number>(2);
-  const [newOtherTag, setNewOtherTag] = useState<string>("সংক্ষিপ্ত / অন্যান্য");
+  const [newOtherTag, setNewOtherTag] = useState<string>(
+    "সংক্ষিপ্ত / অন্যান্য",
+  );
   const [newImageUrl, setNewImageUrl] = useState<string>("");
   const [newOptions, setNewOptions] = useState<string[]>(["", "", "", ""]);
   const [newAns, setNewAns] = useState<number>(0);
@@ -775,7 +780,9 @@ export default function QuestionStudio({
           fileName: getPdfFileTitle(),
           paperSize,
           institutionName:
-            institutionName || institution?.institutionName || "নীলফামারী ক্যাডেট একাডেমি",
+            institutionName ||
+            institution?.institutionName ||
+            "নীলফামারী ক্যাডেট একাডেমি",
           institutionColor,
           headerFontSize,
           addressText,
@@ -1069,12 +1076,13 @@ export default function QuestionStudio({
       questionType: newQuestionType,
       q: newQuestionText.trim(),
       context:
-        newQuestionType === "CREATIVE" ? newContext.trim() || undefined : undefined,
+        newQuestionType === "CREATIVE"
+          ? newContext.trim() || undefined
+          : undefined,
       imageUrl: newImageUrl || undefined,
       subQuestions: filteredSubs,
       marks: computedMarks,
-      opts:
-        newQuestionType === "MCQ" ? newOptions.map((o) => o.trim()) : [],
+      opts: newQuestionType === "MCQ" ? newOptions.map((o) => o.trim()) : [],
       ans: newQuestionType === "MCQ" ? newAns : 0,
       info:
         newQuestionType === "CREATIVE"
@@ -4578,7 +4586,8 @@ export default function QuestionStudio({
                   {newQuestionType === "OTHER" && (
                     <div className="space-y-1">
                       <label className="text-xs font-bold text-slate-700">
-                        প্রশ্নের ক্যাটাগরি (যেমন: শূন্যস্থান / সত্য-মিথ্যা / রচনামূলক)
+                        প্রশ্নের ক্যাটাগরি (যেমন: শূন্যস্থান / সত্য-মিথ্যা /
+                        রচনামূলক)
                       </label>
                       <input
                         type="text"
@@ -4629,7 +4638,9 @@ export default function QuestionStudio({
                     onChange={(e) => setSaveCustomToDb(e.target.checked)}
                     className="rounded text-emerald-600 accent-emerald-600 w-3.5 h-3.5 cursor-pointer"
                   />
-                  <span>ভবিষ্যতে ব্যবহারের জন্য প্রশ্ন ব্যাংকে সংরক্ষণ করুন</span>
+                  <span>
+                    ভবিষ্যতে ব্যবহারের জন্য প্রশ্ন ব্যাংকে সংরক্ষণ করুন
+                  </span>
                 </label>
               </div>
             </div>
@@ -5212,31 +5223,32 @@ function QuestionCard({
             </div>
           )}
 
-          {Array.isArray(qItem.subQuestions) && qItem.subQuestions.length > 0 && (
-            <div className="pl-5 space-y-1 text-xs font-serif text-slate-800">
-              {qItem.subQuestions.map((sq, sIdx) => (
-                <div
-                  key={sIdx}
-                  className="flex items-start justify-between gap-3"
-                >
-                  <div className="flex items-start gap-1.5">
-                    <span className="font-bold shrink-0">{sq.label}.</span>
-                    <span
-                      contentEditable={isEditMode}
-                      suppressContentEditableWarning
-                    >
-                      {sq.text}
-                    </span>
+          {Array.isArray(qItem.subQuestions) &&
+            qItem.subQuestions.length > 0 && (
+              <div className="pl-5 space-y-1 text-xs font-serif text-slate-800">
+                {qItem.subQuestions.map((sq, sIdx) => (
+                  <div
+                    key={sIdx}
+                    className="flex items-start justify-between gap-3"
+                  >
+                    <div className="flex items-start gap-1.5">
+                      <span className="font-bold shrink-0">{sq.label}.</span>
+                      <span
+                        contentEditable={isEditMode}
+                        suppressContentEditableWarning
+                      >
+                        {sq.text}
+                      </span>
+                    </div>
+                    {typeof sq.marks === "number" && (
+                      <span className="shrink-0 font-bold text-slate-700 font-sans">
+                        {toBnNum(sq.marks)}
+                      </span>
+                    )}
                   </div>
-                  {typeof sq.marks === "number" && (
-                    <span className="shrink-0 font-bold text-slate-700 font-sans">
-                      {toBnNum(sq.marks)}
-                    </span>
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
+                ))}
+              </div>
+            )}
         </div>
       ) : qType === "SHORT" || qType === "OTHER" ? (
         /* SHORT / OTHER RENDERING */
@@ -5311,10 +5323,7 @@ function QuestionCard({
           <div className="font-bold text-slate-900 leading-snug flex items-start justify-between gap-1">
             <div className="flex items-start gap-1">
               <span className="shrink-0">{qNum}।</span>
-              <span
-                contentEditable={isEditMode}
-                suppressContentEditableWarning
-              >
+              <span contentEditable={isEditMode} suppressContentEditableWarning>
                 {qItem.q}
               </span>
             </div>
@@ -5354,7 +5363,9 @@ function QuestionCard({
                     key={optIdx}
                     className="flex items-start gap-1 leading-tight"
                   >
-                    <span className="shrink-0">{renderOptionBullet(optIdx)}</span>
+                    <span className="shrink-0">
+                      {renderOptionBullet(optIdx)}
+                    </span>
                     <span
                       contentEditable={isEditMode}
                       suppressContentEditableWarning
@@ -5379,7 +5390,9 @@ function QuestionCard({
                     key={optIdx}
                     className="flex items-start gap-1 leading-tight"
                   >
-                    <span className="shrink-0">{renderOptionBullet(optIdx)}</span>
+                    <span className="shrink-0">
+                      {renderOptionBullet(optIdx)}
+                    </span>
                     <span
                       contentEditable={isEditMode}
                       suppressContentEditableWarning

@@ -4,7 +4,7 @@
 ## পরিচিতি ও সারসংক্ষেপ (About Nilphamari Cadet Academy)
 শিক্ষানোভা একাডেমি (Nilphamari Cadet Academy) বাংলাদেশের নীলফামারী জেলার একটি আধুনিক একাডেমি ও সর্বব্যাপী ডিজিটাল এড-টেক প্ল্যাটফর্ম। এটি একদিকে ৪র্থ থেকে দ্বাদশ (HSC) শ্রেণির শিক্ষার্থীদের অনলাইন MCQ মডেল টেস্ট, NCTB লেকচার শিট, কোর্স ও ফলাফল প্রদান করে; অন্যদিকে বাংলাদেশের সকল স্কুল, মাদ্রাসা, কলেজ ও কোচিং সেন্টারের শিক্ষকদের জন্য ১ ক্লিকে প্রশ্নপত্র তৈরি, A4 OMR শিট মেকার, মোবাইল ক্যামেরা OMR খাতা মূল্যায়ন, ক্লাসরুম স্মার্টবোর্ড ও ব্র্যান্ডেড PDF টুলস সরবরাহ করে।
 
-- **অফিসিয়াল ওয়েবসাইট:** https://shikkhanova.com
+- **অফিসিয়াল ওয়েবসাইট:** https://www.ncasn.com
 - **প্রতিষ্ঠাতা ও পরিচালক:** মোঃ সুজন হোসেন  (Md. Robiul Islam)
 - **হেল্পলাইন ও হোয়াটসঅ্যাপ:** ০১৭২৩৪৬৪১৭৩ (+8801723464173)
 - **অফিসিয়াল ইমেইল:** ncasn2019@gmail.com
@@ -14,27 +14,27 @@
 
 ## শিক্ষক ও প্রতিষ্ঠান স্মার্ট পোর্টাল (Smart Teacher Portal & SaaS Tools)
 বাংলাদেশের যেকোনো শিক্ষক, প্রাইভেট টিউটর, স্কুল বা কোচিং পরিচালক বিনামূল্যে রেজিস্ট্রেশন করে **টানা ৩ মাস (৯০ দিন) ফ্রি ট্রায়াল** সহ নিম্নলিখিত টুলস ব্যবহার করতে পারেন (পরবর্তীতে মাত্র ৳৪৯/মাস অথবা ৳২৯৯/বছর):
-- **টিচার ড্যাশবোর্ড ও ফ্রি রেজিস্ট্রেশন:** https://shikkhanova.com/teacher ও https://shikkhanova.com/teacher/register
-- **১ ক্লিকে প্রশ্ন তৈরি (1-Click Question Studio):** NCTB ৪র্থ-১২শ শ্রেণির অধ্যায়ভিত্তিক প্রশ্নব্যাংক ও নিজস্ব ডেটাবেজ থেকে প্রিন্ট-রেডি MCQ/সৃজনশীল প্রশ্নপত্র, উত্তরপত্র ও QR কোড তৈরি। (URL: https://shikkhanova.com/teacher/new-question)
-- **স্মার্ট A4 OMR শিট মেকার:** ২০ থেকে ১০০ প্রশ্নের বাংলা/ইংরেজি বাবল OMR শিট তৈরি ও প্রিন্ট। (URL: https://shikkhanova.com/teacher/omr)
-- **মোবাইল ক্যামেরা ও অটো OMR খাতা মূল্যায়ন (OMR Scanner):** ছবি তুলে বা আপলোড করে নেগেটিভ মার্কিংসহ অটোমেটিক খাতা চেক ও তাৎক্ষণিক মেধাতালিকা। (URL: https://shikkhanova.com/teacher/omr/evaluate)
-- **OMR টিউটোরিয়াল ও টোকেন:** https://shikkhanova.com/teacher/omr/tutorial ও https://shikkhanova.com/teacher/omr/tokens
-- **ক্লাসরুম স্মার্টবোর্ড (Smartboard):** বড় স্ক্রিন বা প্রজেক্টরে লাইভ MCQ স্লাইড, টাইমার ও ড্রয়িং টুলস নিয়ে ক্লাস পরিচালনা। (URL: https://shikkhanova.com/teacher/smartboard)
-- **প্রাতিষ্ঠানিক PDF Protect ও A4 Booklet টুলস:** কোচিং/স্কুলের নাম ও লোগোর ওয়াটারমার্ক, পাসওয়ার্ড লক ও A4 ডুপ্লেক্স বুকলেট তৈরি। (URL: https://shikkhanova.com/teacher/pdf-tools)
-- **অনলাইন পরীক্ষা, শিক্ষার্থী ও প্রতিষ্ঠান সেটআপ:** https://shikkhanova.com/teacher/exams ও https://shikkhanova.com/teacher/institution
-- **সাশ্রয়ী সাবস্ক্রিপশন প্ল্যান:** ৯০ দিন ফ্রি ট্রায়াল (৳০), মাসিক প্ল্যান (৳৪৯), বাৎসরিক প্রো প্ল্যান (৳২৯৯)। (URL: https://shikkhanova.com/teacher/subscription)
+- **টিচার ড্যাশবোর্ড ও ফ্রি রেজিস্ট্রেশন:** https://www.ncasn.com/teacher ও https://www.ncasn.com/teacher/register
+- **১ ক্লিকে প্রশ্ন তৈরি (1-Click Question Studio):** NCTB ৪র্থ-১২শ শ্রেণির অধ্যায়ভিত্তিক প্রশ্নব্যাংক ও নিজস্ব ডেটাবেজ থেকে প্রিন্ট-রেডি MCQ/সৃজনশীল প্রশ্নপত্র, উত্তরপত্র ও QR কোড তৈরি। (URL: https://www.ncasn.com/teacher/new-question)
+- **স্মার্ট A4 OMR শিট মেকার:** ২০ থেকে ১০০ প্রশ্নের বাংলা/ইংরেজি বাবল OMR শিট তৈরি ও প্রিন্ট। (URL: https://www.ncasn.com/teacher/omr)
+- **মোবাইল ক্যামেরা ও অটো OMR খাতা মূল্যায়ন (OMR Scanner):** ছবি তুলে বা আপলোড করে নেগেটিভ মার্কিংসহ অটোমেটিক খাতা চেক ও তাৎক্ষণিক মেধাতালিকা। (URL: https://www.ncasn.com/teacher/omr/evaluate)
+- **OMR টিউটোরিয়াল ও টোকেন:** https://www.ncasn.com/teacher/omr/tutorial ও https://www.ncasn.com/teacher/omr/tokens
+- **ক্লাসরুম স্মার্টবোর্ড (Smartboard):** বড় স্ক্রিন বা প্রজেক্টরে লাইভ MCQ স্লাইড, টাইমার ও ড্রয়িং টুলস নিয়ে ক্লাস পরিচালনা। (URL: https://www.ncasn.com/teacher/smartboard)
+- **প্রাতিষ্ঠানিক PDF Protect ও A4 Booklet টুলস:** কোচিং/স্কুলের নাম ও লোগোর ওয়াটারমার্ক, পাসওয়ার্ড লক ও A4 ডুপ্লেক্স বুকলেট তৈরি। (URL: https://www.ncasn.com/teacher/pdf-tools)
+- **অনলাইন পরীক্ষা, শিক্ষার্থী ও প্রতিষ্ঠান সেটআপ:** https://www.ncasn.com/teacher/exams ও https://www.ncasn.com/teacher/institution
+- **সাশ্রয়ী সাবস্ক্রিপশন প্ল্যান:** ৯০ দিন ফ্রি ট্রায়াল (৳০), মাসিক প্ল্যান (৳৪৯), বাৎসরিক প্রো প্ল্যান (৳২৯৯)। (URL: https://www.ncasn.com/teacher/subscription)
 
 ## শিক্ষার্থী ও কোচিং সেবাসমূহ (Student & Coaching Features — Class 4 to 12)
 1. **প্রাথমিক ও নিম্ন-মাধ্যমিক স্তর:** ৪র্থ শ্রেণি, ৫ম শ্রেণি, ৬ষ্ঠ শ্রেণি, ৭ম শ্রেণি ও ৮ম শ্রেণি।
 2. **মাধ্যমিক স্তর (SSC):** ৯ম ও ১০ম শ্রেণি — বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা বিভাগ।
 3. **উচ্চ মাধ্যমিক স্তর (HSC):** একাদশ ও দ্বাদশ শ্রেণি — বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা বিভাগ।
 
-- **অনলাইন MCQ মডেল টেস্ট ও কুইজ পরীক্ষা:** https://shikkhanova.com/quiz
-- **হ্যান্ডনোট ও লেকচার শিট সংগ্রহ:** https://shikkhanova.com/pdfs
-- **কোর্স ও অনলাইন ব্যাচসমূহ:** https://shikkhanova.com/courses
-- **কোচিং পরীক্ষার ফলাফল ও মেরিট লিস্ট:** https://shikkhanova.com/results
-- **অনলাইন কোচিং মাসিক ফি পেমেন্ট:** https://shikkhanova.com/pay-fee
-- **ভিডিও ক্লাস, নোটিশ ও যোগাযোগ:** https://shikkhanova.com/videos , https://shikkhanova.com/notices , https://shikkhanova.com/contact-us
+- **অনলাইন MCQ মডেল টেস্ট ও কুইজ পরীক্ষা:** https://www.ncasn.com/quiz
+- **হ্যান্ডনোট ও লেকচার শিট সংগ্রহ:** https://www.ncasn.com/pdfs
+- **কোর্স ও অনলাইন ব্যাচসমূহ:** https://www.ncasn.com/courses
+- **কোচিং পরীক্ষার ফলাফল ও মেরিট লিস্ট:** https://www.ncasn.com/results
+- **অনলাইন কোচিং মাসিক ফি পেমেন্ট:** https://www.ncasn.com/pay-fee
+- **ভিডিও ক্লাস, নোটিশ ও যোগাযোগ:** https://www.ncasn.com/videos , https://www.ncasn.com/notices , https://www.ncasn.com/contact-us
 
 ## সামাজিক মাধ্যম ও চ্যানেল (Social Links)
 - **Facebook:** https://facebook.com/shikkhanova

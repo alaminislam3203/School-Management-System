@@ -967,7 +967,7 @@ export default function PayFeePage() {
                   </div>
                   <div className="p-1 bg-white rounded-lg border border-slate-200 shrink-0 shadow-2xs">
                     <DynamicQRCode
-                      value={`https://shikkhanova.com/pay-fee?trx=${encodeURIComponent(submittedReceipt.trxId)}&id=${encodeURIComponent(submittedReceipt.id)}`}
+                      value={`https://www.ncasn.com/pay-fee?trx=${encodeURIComponent(submittedReceipt.trxId)}&id=${encodeURIComponent(submittedReceipt.id)}`}
                       size={56}
                       level="M"
                       fgColor="#0A1E3C"

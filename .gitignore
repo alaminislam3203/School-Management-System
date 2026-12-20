@@ -85,3 +85,5 @@ data/quiz-questions/*
 
 .vercel
 .env*
+
+.vercel

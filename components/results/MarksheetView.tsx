@@ -358,7 +358,7 @@ export default function MarksheetView({ result }: MarksheetViewProps) {
             <div className="w-[140px] flex flex-col items-start justify-center">
               <div className="p-1.5 rounded-lg border border-slate-200 bg-white shadow-2xs inline-flex flex-col items-center gap-0.5">
                 <DynamicQRCode
-                  value={`https://shikkhanova.com/results?class=${result.classGrade}&roll=${result.rollNumber}&exam=${encodeURIComponent(result.examTitle || "")}`}
+                  value={`https://www.ncasn.com/results?class=${result.classGrade}&roll=${result.rollNumber}&exam=${encodeURIComponent(result.examTitle || "")}`}
                   size={64}
                   level="M"
                   fgColor="#0A1E3C"

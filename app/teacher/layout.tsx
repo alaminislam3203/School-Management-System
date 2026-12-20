@@ -35,12 +35,12 @@ const teacherPortalJsonLd = {
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://shikkhanova.com/teacher#webpage",
-      url: "https://shikkhanova.com/teacher",
+      "@id": "https://www.ncasn.com/teacher#webpage",
+      url: "https://www.ncasn.com/teacher",
       name: "নীলফামারী ক্যাডেট একাডেমি স্মার্ট টিচার পোর্টাল ও OMR মূল্যায়ন",
       inLanguage: "bn-BD",
-      isPartOf: { "@id": "https://shikkhanova.com/#website" },
-      about: { "@id": "https://shikkhanova.com/#teacher-software" },
+      isPartOf: { "@id": "https://www.ncasn.com/#website" },
+      about: { "@id": "https://www.ncasn.com/#teacher-software" },
     },
     {
       "@type": "FAQPage",

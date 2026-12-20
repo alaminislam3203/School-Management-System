@@ -270,7 +270,7 @@ export default function QrGeneratorPage() {
   const [activeTab, setActiveTab] = useState<QrTab>("url");
 
   // Tab payloads
-  const [urlVal, setUrlVal] = useState("https://shikkhanova.com");
+  const [urlVal, setUrlVal] = useState("https://www.ncasn.com");
   const [textVal, setTextVal] = useState("");
   const [emailTo, setEmailTo] = useState("");
   const [emailSubject, setEmailSubject] = useState("");

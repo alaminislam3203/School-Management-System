@@ -114,8 +114,20 @@ const VERSION_SPECS_L: QRVersionSpec[] = [
   { version: 2, dataCodewords: 34, ecPerBlock: 10, blocks: 1, maxByteLen: 32 },
   { version: 3, dataCodewords: 55, ecPerBlock: 15, blocks: 1, maxByteLen: 53 },
   { version: 4, dataCodewords: 80, ecPerBlock: 20, blocks: 1, maxByteLen: 78 },
-  { version: 5, dataCodewords: 108, ecPerBlock: 26, blocks: 1, maxByteLen: 106 },
-  { version: 6, dataCodewords: 136, ecPerBlock: 18, blocks: 2, maxByteLen: 134 },
+  {
+    version: 5,
+    dataCodewords: 108,
+    ecPerBlock: 26,
+    blocks: 1,
+    maxByteLen: 106,
+  },
+  {
+    version: 6,
+    dataCodewords: 136,
+    ecPerBlock: 18,
+    blocks: 2,
+    maxByteLen: 134,
+  },
 ];
 
 export function generateQRMatrix(text: string): boolean[][] {
@@ -191,11 +203,11 @@ export function generateQRMatrix(text: string): boolean[][] {
 
   // 6. Initialize Matrix
   const matrix: (boolean | null)[][] = Array.from({ length: moduleCount }, () =>
-    Array(moduleCount).fill(null)
+    Array(moduleCount).fill(null),
   );
   const isFunctionModule: boolean[][] = Array.from(
     { length: moduleCount },
-    () => Array(moduleCount).fill(false)
+    () => Array(moduleCount).fill(false),
   );
 
   function placeFinder(row: number, col: number) {
@@ -319,7 +331,7 @@ export function generateQRMatrix(text: string): boolean[][] {
 export function downloadQRCodeSvgAsPng(
   svgEl: SVGSVGElement | null,
   fileName = "shikkhanova-qr.png",
-  exportSize = 600
+  exportSize = 600,
 ) {
   if (!svgEl) return;
   const svgData = new XMLSerializer().serializeToString(svgEl);
@@ -341,7 +353,7 @@ export function downloadQRCodeSvgAsPng(
     a.click();
   };
   img.src = `data:image/svg+xml;base64,${btoa(
-    unescape(encodeURIComponent(svgData))
+    unescape(encodeURIComponent(svgData)),
   )}`;
 }
 
@@ -363,9 +375,9 @@ export default function DynamicQRCode({
 
   const matrix = useMemo(() => {
     try {
-      return generateQRMatrix(value || "https://shikkhanova.com");
+      return generateQRMatrix(value || "https://www.ncasn.com");
     } catch {
-      return generateQRMatrix("https://shikkhanova.com");
+      return generateQRMatrix("https://www.ncasn.com");
     }
   }, [value]);
 

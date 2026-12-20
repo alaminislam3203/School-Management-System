@@ -130,13 +130,13 @@ export async function generateViewport(): Promise<Viewport> {
 }
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://shikkhanova.com"),
+  metadataBase: new URL("https://www.ncasn.com"),
   applicationName: "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)",
   alternates: {
-    canonical: "https://shikkhanova.com",
+    canonical: "https://www.ncasn.com",
     languages: {
-      "bn-BD": "https://shikkhanova.com",
-      "en-US": "https://shikkhanova.com",
+      "bn-BD": "https://www.ncasn.com",
+      "en-US": "https://www.ncasn.com",
     },
   },
   title: {
@@ -157,7 +157,7 @@ export const metadata: Metadata = {
   authors: [
     {
       name: "মোঃ সুজন হোসেন  (Md. Robiul Islam)",
-      url: "https://shikkhanova.com",
+      url: "https://www.ncasn.com",
     },
   ],
   creator: "মোঃ সুজন হোসেন ",
@@ -180,11 +180,11 @@ export const metadata: Metadata = {
       "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy) — শ্রেণি ৪-১২ কোচিং, ১-ক্লিক প্রশ্ন তৈরি ও OMR স্ক্যানার",
     description:
       "৪র্থ থেকে দ্বাদশ শ্রেণির অনলাইন MCQ মডেল টেস্ট, প্রিমিয়াম হ্যান্ডনোট ও রেজাল্টের পাশাপাশি শিক্ষক ও কোচিংয়ের জন্য ১-ক্লিক প্রশ্ন তৈরি, স্মার্ট OMR স্ক্যানার, স্মার্টবোর্ড ও PDF টুলস (৩ মাস ফ্রি ট্রায়াল)।",
-    url: "https://shikkhanova.com",
+    url: "https://www.ncasn.com",
     siteName: "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)",
     images: [
       {
-        url: "https://shikkhanova.com/og-image.png",
+        url: "https://www.ncasn.com/og-image.png",
         width: 1200,
         height: 630,
         alt: "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy) — শিক্ষার্থী কোচিং ও স্মার্ট টিচার পোর্টাল",
@@ -200,7 +200,7 @@ export const metadata: Metadata = {
       "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy) — প্রশ্ন তৈরি, OMR স্ক্যানার ও অনলাইন কোচিং",
     description:
       "১ ক্লিকে প্রশ্ন তৈরি, ক্যামেরা OMR চেকার, স্মার্টবোর্ড ও ৪র্থ-১২শ শ্রেণির অনলাইন MCQ, শিট ও রেজাল্ট প্ল্যাটফর্ম।",
-    images: ["https://shikkhanova.com/og-image.png"],
+    images: ["https://www.ncasn.com/og-image.png"],
   },
   robots: {
     index: true,
@@ -221,7 +221,7 @@ const organizationJsonLd = {
   "@graph": [
     {
       "@type": "EducationalOrganization",
-      "@id": "https://shikkhanova.com/#organization",
+      "@id": "https://www.ncasn.com/#organization",
       name: "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)",
       alternateName: [
         "Nilphamari Cadet Academy",
@@ -244,13 +244,13 @@ const organizationJsonLd = {
         "নীলফামারী ক্যাডেট একাডেমি",
         "নীলফামারী ক্যাডেট একাডেমি কোচিং",
       ],
-      url: "https://shikkhanova.com",
+      url: "https://www.ncasn.com",
       logo: {
         "@type": "ImageObject",
-        url: "https://shikkhanova.com/logo.png",
+        url: "https://www.ncasn.com/logo.png",
         caption: "নীলফামারী ক্যাডেট একাডেমি লোগো",
       },
-      image: "https://shikkhanova.com/og-image.png",
+      image: "https://www.ncasn.com/og-image.png",
       description:
         "৪র্থ থেকে দ্বাদশ (HSC) শ্রেণি পর্যন্ত ডিজিটাল শিক্ষা, অনলাইন কুইজ, মডেল টেস্ট, লেকচার শিট ও পরীক্ষার ফলাফল ব্যবস্থাপনা একাডেমি।",
       telephone: "01723464173",
@@ -276,7 +276,7 @@ const organizationJsonLd = {
     },
     {
       "@type": "LocalBusiness",
-      "@id": "https://shikkhanova.com/#localbusiness",
+      "@id": "https://www.ncasn.com/#localbusiness",
       name: "নীলফামারী ক্যাডেট একাডেমি কোচিং একাডেমি",
       alternateName: [
         "Nilphamari Cadet Academy",
@@ -286,10 +286,10 @@ const organizationJsonLd = {
         "নীলফামারী ক্যাডেট একাডেমি",
         "নীলফামারী ক্যাডেট একাডেমি",
       ],
-      url: "https://shikkhanova.com",
+      url: "https://www.ncasn.com",
       telephone: "01723464173",
       priceRange: "৳1200",
-      image: "https://shikkhanova.com/og-image.png",
+      image: "https://www.ncasn.com/og-image.png",
       address: {
         "@type": "PostalAddress",
         streetAddress: "আনন্দবাবুর পুল, নীলফামারী সদর",
@@ -321,8 +321,8 @@ const organizationJsonLd = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://shikkhanova.com/#website",
-      url: "https://shikkhanova.com",
+      "@id": "https://www.ncasn.com/#website",
+      url: "https://www.ncasn.com",
       name: "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)",
       alternateName: [
         "Nilphamari Cadet Academy",
@@ -342,78 +342,78 @@ const organizationJsonLd = {
         "নীলফামারী ক্যাডেট একাডেমি.কম",
       ],
       publisher: {
-        "@id": "https://shikkhanova.com/#organization",
+        "@id": "https://www.ncasn.com/#organization",
       },
       inLanguage: ["bn-BD", "en-US"],
       potentialAction: {
         "@type": "SearchAction",
-        target: "https://shikkhanova.com/quiz?search={search_term_string}",
+        target: "https://www.ncasn.com/quiz?search={search_term_string}",
         "query-input": "required name=search_term_string",
       },
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://shikkhanova.com/#breadcrumbs",
+      "@id": "https://www.ncasn.com/#breadcrumbs",
       itemListElement: [
         {
           "@type": "ListItem",
           position: 1,
           name: "হোম",
-          item: "https://shikkhanova.com",
+          item: "https://www.ncasn.com",
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "অনলাইন কুইজ ও MCQ",
-          item: "https://shikkhanova.com/quiz",
+          item: "https://www.ncasn.com/quiz",
         },
         {
           "@type": "ListItem",
           position: 3,
           name: "পিডিএফ হ্যান্ডনোট ও শিট",
-          item: "https://shikkhanova.com/pdfs",
+          item: "https://www.ncasn.com/pdfs",
         },
         {
           "@type": "ListItem",
           position: 4,
           name: "কোচিং পরীক্ষার ফলাফল",
-          item: "https://shikkhanova.com/results",
+          item: "https://www.ncasn.com/results",
         },
         {
           "@type": "ListItem",
           position: 5,
           name: "শিক্ষক পোর্টাল ও ১-ক্লিক প্রশ্ন তৈরি",
-          item: "https://shikkhanova.com/teacher",
+          item: "https://www.ncasn.com/teacher",
         },
         {
           "@type": "ListItem",
           position: 6,
           name: "OMR শিট মেকার ও ক্যামেরা স্ক্যানার",
-          item: "https://shikkhanova.com/teacher/omr",
+          item: "https://www.ncasn.com/teacher/omr",
         },
         {
           "@type": "ListItem",
           position: 7,
           name: "কোর্স ও অনলাইন ব্যাচ",
-          item: "https://shikkhanova.com/courses",
+          item: "https://www.ncasn.com/courses",
         },
         {
           "@type": "ListItem",
           position: 8,
           name: "আমাদের সম্পর্কে",
-          item: "https://shikkhanova.com/about",
+          item: "https://www.ncasn.com/about",
         },
         {
           "@type": "ListItem",
           position: 9,
           name: "যোগাযোগ করুন",
-          item: "https://shikkhanova.com/contact-us",
+          item: "https://www.ncasn.com/contact-us",
         },
       ],
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://shikkhanova.com/#teacher-software",
+      "@id": "https://www.ncasn.com/#teacher-software",
       name: "নীলফামারী ক্যাডেট একাডেমি স্মার্ট টিচার পোর্টাল (Question Studio & OMR Scanner)",
       alternateName: [
         "Nilphamari Cadet Academy Teacher Portal",
@@ -423,9 +423,9 @@ const organizationJsonLd = {
       ],
       applicationCategory: "EducationalApplication",
       operatingSystem: "Web, Android, iOS, Windows, macOS",
-      url: "https://shikkhanova.com/teacher",
+      url: "https://www.ncasn.com/teacher",
       publisher: {
-        "@id": "https://shikkhanova.com/#organization",
+        "@id": "https://www.ncasn.com/#organization",
       },
       inLanguage: ["bn-BD", "en-US"],
       description:
@@ -444,27 +444,27 @@ const organizationJsonLd = {
           name: "৩ মাস (৯০ দিন) ফ্রি ট্রায়াল",
           price: "0",
           priceCurrency: "BDT",
-          url: "https://shikkhanova.com/teacher/register",
+          url: "https://www.ncasn.com/teacher/register",
         },
         {
           "@type": "Offer",
           name: "মাসিক সাবস্ক্রিপশন প্ল্যান",
           price: "49",
           priceCurrency: "BDT",
-          url: "https://shikkhanova.com/teacher/subscription",
+          url: "https://www.ncasn.com/teacher/subscription",
         },
         {
           "@type": "Offer",
           name: "বাৎসরিক প্রো প্ল্যান",
           price: "299",
           priceCurrency: "BDT",
-          url: "https://shikkhanova.com/teacher/subscription",
+          url: "https://www.ncasn.com/teacher/subscription",
         },
       ],
     },
     {
       "@type": "ItemList",
-      "@id": "https://shikkhanova.com/#sitelinks",
+      "@id": "https://www.ncasn.com/#sitelinks",
       name: "নীলফামারী ক্যাডেট একাডেমি প্রধান সেবাসমূহ ও পোর্টাল (Sitelinks)",
       itemListElement: [
         {
@@ -473,7 +473,7 @@ const organizationJsonLd = {
           name: "টিচার পোর্টাল ও ১-ক্লিক প্রশ্ন তৈরি (Teacher Portal)",
           description:
             "১ ক্লিকে NCTB প্রশ্নপত্র তৈরি, স্মার্ট OMR মেকার ও ক্যামেরা স্ক্যানার — ৩ মাস ফ্রি ট্রায়াল",
-          url: "https://shikkhanova.com/teacher",
+          url: "https://www.ncasn.com/teacher",
         },
         {
           "@type": "SiteNavigationElement",
@@ -481,7 +481,7 @@ const organizationJsonLd = {
           name: "টিচার ফ্রি রেজিস্ট্রেশন (Teacher Register)",
           description:
             "স্কুল, কলেজ বা কোচিংয়ের জন্য ফ্রি টিচার অ্যাকাউন্ট তৈরি ও ৯০ দিন ফ্রি ট্রায়াল",
-          url: "https://shikkhanova.com/teacher/register",
+          url: "https://www.ncasn.com/teacher/register",
         },
         {
           "@type": "SiteNavigationElement",
@@ -489,7 +489,7 @@ const organizationJsonLd = {
           name: "OMR শিট মেকার ও ক্যামেরা স্ক্যানার (OMR Evaluator)",
           description:
             "A4 OMR শিট তৈরি করুন এবং মোবাইল ক্যামেরায় স্বয়ংক্রিয় খাতা চেক ও মেধাতালিকা পান",
-          url: "https://shikkhanova.com/teacher/omr",
+          url: "https://www.ncasn.com/teacher/omr",
         },
         {
           "@type": "SiteNavigationElement",
@@ -497,7 +497,7 @@ const organizationJsonLd = {
           name: "অনলাইন কুইজ ও মডেল টেস্ট (Online Quiz)",
           description:
             "৪র্থ থেকে ১২শ শ্রেণি এবং SSC/HSC বিষয়ভিত্তিক ফ্রি ও প্রিমিয়াম MCQ পরীক্ষা",
-          url: "https://shikkhanova.com/quiz",
+          url: "https://www.ncasn.com/quiz",
         },
         {
           "@type": "SiteNavigationElement",
@@ -505,7 +505,7 @@ const organizationJsonLd = {
           name: "কোর্স ও অনলাইন ব্যাচ (Courses)",
           description:
             "SSC, HSC, অ্যাডমিশন ও স্কিলস/আইটি কোর্সে সহজেই অনলাইন ভর্তি হোন",
-          url: "https://shikkhanova.com/courses",
+          url: "https://www.ncasn.com/courses",
         },
         {
           "@type": "SiteNavigationElement",
@@ -513,7 +513,7 @@ const organizationJsonLd = {
           name: "পরীক্ষার ফলাফল ও মার্কশিট (Results)",
           description:
             "শ্রেণি ও রোল নম্বর দিয়ে কোচিং পরীক্ষার ফলাফল, জিপিএ ও মেধাতালিকা অনুসন্ধান",
-          url: "https://shikkhanova.com/results",
+          url: "https://www.ncasn.com/results",
         },
         {
           "@type": "SiteNavigationElement",
@@ -521,7 +521,7 @@ const organizationJsonLd = {
           name: "পিডিএফ হ্যান্ডনোট ও শিট (PDF Handnotes)",
           description:
             "অধ্যায়ভিত্তিক রঙিন লেকচার শিট, নোট ও ফাইনাল সাজেশন ডাউনলোড",
-          url: "https://shikkhanova.com/pdfs",
+          url: "https://www.ncasn.com/pdfs",
         },
         {
           "@type": "SiteNavigationElement",
@@ -529,7 +529,7 @@ const organizationJsonLd = {
           name: "যোগাযোগ করুন (Contact Nilphamari Cadet Academy)",
           description:
             "ঠিকানা: আনন্দবাবুর পুল, নীলফামারী সদর — হেল্পলাইন ০১৭২৩৪৬৪১৭৩, হোয়াটসঅ্যাপ ও সরাসরি বার্তা",
-          url: "https://shikkhanova.com/contact-us",
+          url: "https://www.ncasn.com/contact-us",
         },
       ],
     },

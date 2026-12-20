@@ -6,8 +6,8 @@ import {
   clearAllSentEmailLogs,
 } from "@/lib/emailLogStore";
 import {
-  fetchNilphamari Cadet AcademyInboxEmails,
-  deleteNilphamari Cadet AcademyInboxEmails,
+  fetchAcademyInboxEmails,
+  deleteAcademyInboxEmails,
 } from "@/lib/gmailInbox";
 import {
   sendBrandEmail,
@@ -35,7 +35,7 @@ export async function GET(req: Request) {
     const box = (searchParams.get("box") || "sent").toLowerCase();
 
     if (box === "inbox") {
-      const result = await fetchNilphamari Cadet AcademyInboxEmails(60);
+      const result = await fetchAcademyInboxEmails(60);
       return NextResponse.json({
         success: !result.error,
         configured: result.configured,
@@ -141,7 +141,7 @@ export async function DELETE(req: Request) {
 
     if (box === "inbox") {
       if (deleteAll) {
-        const res = await deleteNilphamari Cadet AcademyInboxEmails();
+        const res = await deleteAcademyInboxEmails();
         if (res.error) {
           return NextResponse.json(
             { success: false, error: res.error },
@@ -165,7 +165,7 @@ export async function DELETE(req: Request) {
           { status: 400 }
         );
       }
-      const res = await deleteNilphamari Cadet AcademyInboxEmails([uid]);
+      const res = await deleteAcademyInboxEmails([uid]);
       if (res.error) {
         return NextResponse.json(
           { success: false, error: res.error },

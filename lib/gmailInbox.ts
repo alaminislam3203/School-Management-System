@@ -85,7 +85,7 @@ async function getKnownShikkhaContext(): Promise<{
   return { knownEmails, sentSubjects };
 }
 
-function classifyNilphamari Cadet AcademyEmail(
+function classifyAcademyEmail(
   subject: string,
   textBody: string,
   fromEmail: string,
@@ -132,7 +132,7 @@ function createImapClient(user: string, pass: string) {
   });
 }
 
-export async function fetchNilphamari Cadet AcademyInboxEmails(
+export async function fetchAcademyInboxEmails(
   maxScan = 50
 ): Promise<{
   configured: boolean;
@@ -189,7 +189,7 @@ export async function fetchNilphamari Cadet AcademyInboxEmails(
             .replace(/\r\n/g, "\n")
             .trim();
 
-          const matchReason = classifyNilphamari Cadet AcademyEmail(
+          const matchReason = classifyAcademyEmail(
             subject,
             textBody,
             fromEmail,
@@ -246,7 +246,7 @@ export async function fetchNilphamari Cadet AcademyInboxEmails(
   }
 }
 
-export async function deleteNilphamari Cadet AcademyInboxEmails(
+export async function deleteAcademyInboxEmails(
   targetUids?: number[]
 ): Promise<{ deletedCount: number; error?: string }> {
   const creds = getGmailCredentials();
@@ -260,7 +260,7 @@ export async function deleteNilphamari Cadet AcademyInboxEmails(
 
   if (!targetUids) {
     // Only delete emails that match Nilphamari Cadet Academy filter — never touch personal emails
-    const fetched = await fetchNilphamari Cadet AcademyInboxEmails(80);
+    const fetched = await fetchAcademyInboxEmails(80);
     if (fetched.error) {
       return { deletedCount: 0, error: fetched.error };
     }

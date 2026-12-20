@@ -14,7 +14,7 @@ export const BRAND_KEYWORDS: string[] = [
   "shikkhanova.com",
   "shikkha-nova",
   "shikkhanova website",
-  "shikkha nova academy",
+  "nilphamari cadet academy",
   "shikkha nova online coaching",
   "shikkhanova portal",
   "shikkhanova login",

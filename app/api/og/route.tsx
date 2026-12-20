@@ -158,7 +158,7 @@ function resolvePreset(req: NextRequest): FeaturePreset {
   if (preset && !customTitle) return preset;
 
   return {
-    badge: preset?.badge || (pathParam.startsWith("/teacher") ? "SHIKKHA NOVA TEACHER" : pathParam.startsWith("/tools") ? "SHIKKHA NOVA TOOLS" : "SHIKKHA NOVA ACADEMY"),
+    badge: preset?.badge || (pathParam.startsWith("/teacher") ? "NILPHAMARI CADET ACADEMY TOOLS" : "NILPHAMARI CADET ACADEMY"),
     title: customTitle ? customTitle.slice(0, 72) : preset?.title || "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)",
     subtitle: customSubtitle
       ? customSubtitle.slice(0, 120)

@@ -11,14 +11,14 @@ export const metadata = buildRouteMetadata({
   description: DESCRIPTION,
   path: "/about",
   keywords: [
-    "shikkhanova about",
-    "about shikkha nova",
+    "nilphamari cadet academy about",
+    "about nilphamari cadet academy",
     "নীলফামারী ক্যাডেট একাডেমি সম্পর্কে",
     "একাডেমি পরিচিতি",
     "নীলফামারী কোচিং সেন্টার",
     "আনন্দবাবুর পুল নীলফামারী",
     "মোঃ সুজন হোসেন ",
-    "shikkha nova academy history",
+    "nilphamari cadet academy history",
   ],
   ogAlt: "নীলফামারী ক্যাডেট একাডেমি পরিচিতি",
 });

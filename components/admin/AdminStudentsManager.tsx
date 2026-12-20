@@ -1469,7 +1469,7 @@ export default function AdminStudentsManager() {
                   className="bg-[#0d6efd] py-1 text-[9px] font-bold text-white tracking-wider"
                   style={{ backgroundColor: "#C8102E", color: "#ffffff" }}
                 >
-                  SHIKKHA NOVA ACADEMY • নীলফামারী
+                  NILPHAMARI CADET ACADEMY • নীলফামারী
                 </div>
               </div>
             </div>

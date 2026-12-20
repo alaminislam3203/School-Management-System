@@ -454,37 +454,15 @@ function LoginFormInner() {
               </>
             )}
 
-            {/* Registration Link */}
-            <div className="flex flex-col items-center justify-center gap-2 mt-4 text-sm text-gray-600">
-              <div className="flex items-center gap-1.5">
-                <p>অ্যাকাউন্ট নেই?</p>
-                <Link
-                  href="/register"
-                  className="text-[#C8102E] font-semibold hover:underline"
-                >
-                  শিক্ষার্থী রেজিস্ট্রেশন
-                </Link>
-              </div>
-              <div className="pt-3 border-t border-slate-100 w-full flex flex-wrap items-center justify-center gap-2">
-                <Link
-                  href="/admission"
-                  className="inline-flex items-center gap-1.5 text-xs text-white font-bold bg-[#772B91] hover:bg-[#5e2173] px-3.5 py-1.5 rounded-lg transition"
-                >
-                  নতুন ভর্তি আবেদন করুন
-                </Link>
-                <Link
-                  href="/admission/makePayment"
-                  className="inline-flex items-center gap-1.5 text-xs text-[#772B91] font-bold bg-purple-50 hover:bg-purple-100 px-3 py-1.5 rounded-lg border border-purple-200 transition"
-                >
-                  ভর্তি ফি পেমেন্ট
-                </Link>
-                <Link
-                  href="/admission/getAdmitCard"
-                  className="inline-flex items-center gap-1.5 text-xs text-slate-700 font-bold bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition"
-                >
-                  প্রবেশপত্র
-                </Link>
-              </div>
+            {/* Admission Link */}
+            <div className="flex items-center justify-center gap-1.5 mt-4 text-sm text-gray-600">
+              <p>অ্যাকাউন্ট নেই?</p>
+              <Link
+                href="/admission"
+                className="text-[#772B91] font-semibold hover:underline"
+              >
+                নতুন ভর্তি আবেদন করুন
+              </Link>
             </div>
           </div>
         </div>

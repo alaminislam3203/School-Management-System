@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import toast from "react-hot-toast";
+import SchoolPrintHeader, { SchoolPrintSignature } from "@/components/common/SchoolPrintHeader";
 import {
   FaChalkboardUser,
   FaPlus,
@@ -597,10 +598,8 @@ export default function AdminSchoolTeachersManager() {
       {/* Teacher ID Card Modal */}
       {idCardTeacher && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-          <div className="bg-white text-slate-900 rounded-2xl max-w-sm w-full p-6 space-y-4 border-2 border-indigo-700">
-            <div className="text-center border-b pb-2">
-              <h3 className="font-extrabold text-indigo-800">TEACHER IDENTITY CARD</h3>
-            </div>
+          <div className="bg-white text-slate-900 rounded-2xl max-w-sm w-full p-6 space-y-4 border-2 border-[#772B91]">
+            <SchoolPrintHeader documentTitle="TEACHER IDENTITY CARD" compact />
             <div className="space-y-1 text-sm">
               <div className="font-bold text-lg">{idCardTeacher.name}</div>
               <div>ID: <strong>{idCardTeacher.teacherId}</strong></div>
@@ -619,8 +618,8 @@ export default function AdminSchoolTeachersManager() {
       {/* Payslip Modal */}
       {payslip && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-          <div className="bg-white text-slate-900 rounded-2xl max-w-md w-full p-6 space-y-4 border">
-            <h3 className="text-center font-extrabold text-lg border-b pb-2">বেতন স্লিপ (PAYSLIP)</h3>
+          <div className="bg-white text-slate-900 rounded-2xl max-w-md w-full p-6 space-y-4 border-2 border-[#772B91]">
+            <SchoolPrintHeader documentTitle="বেতন স্লিপ (SALARY PAYSLIP)" compact />
             <div className="text-sm space-y-1.5">
               <div>স্লিপ নং: <strong>{payslip.payslipNo}</strong></div>
               <div>মাস: <strong>{payslip.month}</strong></div>
@@ -629,6 +628,7 @@ export default function AdminSchoolTeachersManager() {
               <div>নিট প্রদেয়: <strong className="text-emerald-700">{payslip.netSalary} টাকা</strong></div>
               <div>পরিশোধের তারিখ: <strong>{payslip.paidDate}</strong></div>
             </div>
+            <SchoolPrintSignature leftLabel="হিসাবরক্ষক" />
             <div className="flex justify-between print:hidden pt-2">
               <button onClick={() => setPayslip(null)} className="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold">বন্ধ করুন</button>
               <button onClick={() => window.print()} className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center gap-1"><FaPrint /> প্রিন্ট</button>

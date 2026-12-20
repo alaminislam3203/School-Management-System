@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import toast from "react-hot-toast";
 import QRCode from "qrcode";
+import SchoolPrintHeader, { SchoolPrintSignature } from "@/components/common/SchoolPrintHeader";
 import {
   FaUserGraduate,
   FaPlus,
@@ -609,11 +610,11 @@ export default function AdminSchoolStudentsManager() {
       {/* QR ID Card Modal */}
       {idCardStudent && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-          <div className="bg-white text-slate-900 rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-2xl border-2 border-emerald-600">
-            <div className="text-center border-b pb-3">
-              <h3 className="font-extrabold text-emerald-800 text-lg">STUDENT IDENTITY CARD</h3>
-              <p className="text-xs text-slate-500">শিক্ষাবর্ষ: {idCardStudent.academicYear}</p>
-            </div>
+          <div className="bg-white text-slate-900 rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-2xl border-2 border-[#772B91]">
+            <SchoolPrintHeader
+              documentTitle={`STUDENT IDENTITY CARD (${idCardStudent.academicYear})`}
+              compact
+            />
             <div className="flex items-center gap-4">
               <div className="w-20 h-24 bg-slate-100 rounded-xl border flex items-center justify-center text-xs text-slate-400 overflow-hidden">
                 {idCardStudent.photoUrl ? (
@@ -657,12 +658,14 @@ export default function AdminSchoolStudentsManager() {
       {/* Certificate (Testimonial / TC) Modal */}
       {certModal && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-          <div className="bg-white text-slate-900 rounded-2xl max-w-xl w-full p-8 space-y-5 shadow-2xl border-4 border-double border-emerald-700">
-            <h3 className="text-center text-xl font-extrabold text-emerald-900">
-              {certModal.type === "TC"
-                ? "TRANSFER CERTIFICATE (ছাড়পত্র)"
-                : "TESTIMONIAL (প্রশংসাপত্র)"}
-            </h3>
+          <div className="bg-white text-slate-900 rounded-2xl max-w-xl w-full p-8 space-y-5 shadow-2xl border-4 border-double border-[#772B91]">
+            <SchoolPrintHeader
+              documentTitle={
+                certModal.type === "TC"
+                  ? "TRANSFER CERTIFICATE (ছাড়পত্র)"
+                  : "TESTIMONIAL (প্রশংসাপত্র)"
+              }
+            />
 
             {!certModal.issued ? (
               <div className="space-y-4">
@@ -708,10 +711,7 @@ export default function AdminSchoolStudentsManager() {
                     ? ` অভিভাবকের আবেদনের প্রেক্ষিতে (${certModal.reason}) তাকে ছাড়পত্র প্রদান করা হলো।`
                     : " তার স্বভাব-চরিত্র উত্তম এবং সে প্রতিষ্ঠানের নিয়ম-শৃঙ্খলা মেনে চলে।"}
                 </p>
-                <div className="pt-8 flex justify-between text-xs font-bold">
-                  <span>শ্রেণি শিক্ষক</span>
-                  <span>প্রধান শিক্ষক</span>
-                </div>
+                <SchoolPrintSignature leftLabel="শ্রেণি শিক্ষক" />
                 <div className="flex justify-end gap-2 pt-3 print:hidden">
                   <button
                     onClick={() => setCertModal(null)}

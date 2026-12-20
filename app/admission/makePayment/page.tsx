@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import toast from "react-hot-toast";
 import AdmissionTopNav from "@/components/admission/AdmissionTopNav";
+import SchoolPrintHeader, { SchoolPrintSignature } from "@/components/common/SchoolPrintHeader";
 import { FaPrint, FaCircleCheck } from "react-icons/fa6";
 
 export default function MakePaymentPage() {
@@ -131,13 +132,17 @@ export default function MakePaymentPage() {
             </div>
 
             {app.feePaid ? (
-              <div className="p-5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-3">
+              <div className="p-6 rounded-xl bg-white border-2 border-[#772B91] space-y-4">
+                <SchoolPrintHeader
+                  documentTitle="ভর্তি ফি মানি রিসিট (ADMISSION MONEY RECEIPT)"
+                  subtitle={`রিসিট নং: ${app.receiptNo || "—"}`}
+                />
                 <div className="flex items-center gap-2 text-emerald-800 font-bold text-base">
                   <FaCircleCheck /> আপনার ভর্তি ফি পরিশোধিত হয়েছে!
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm text-slate-800">
                   <div>
-                    মানি রিসিট নং: <strong>{app.receiptNo || "—"}</strong>
+                    আবেদনকারী: <strong>{app.studentName}</strong>
                   </div>
                   <div>
                     মাধ্যম: <strong>{app.paymentMethod || "BKASH"}</strong>
@@ -146,6 +151,7 @@ export default function MakePaymentPage() {
                     Transaction ID: <strong>{app.trxId || "—"}</strong>
                   </div>
                 </div>
+                <SchoolPrintSignature leftLabel="হিসাবরক্ষক" />
                 <button
                   onClick={() => window.print()}
                   className="print:hidden mt-2 px-4 py-2 rounded-lg bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold inline-flex items-center gap-2"

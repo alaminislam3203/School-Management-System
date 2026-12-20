@@ -136,6 +136,7 @@ export default function StudentSidebar({
 
   const studyLinks = [
     { href: "/student", label: "ড্যাশবোর্ড ওভারভিউ", icon: FaTableCellsLarge },
+    { href: "/student/school-card", label: "স্কুল ID কার্ড, ফি ও ফলাফল", icon: FaGraduationCap },
     { href: "/student/syllabus", label: "সিলেবাস প্রগ্রেস ট্র্যাকার", icon: FaListCheck },
     { href: "/student/mistakes", label: "ভুল প্রশ্নের খাতা", icon: FaCircleExclamation },
     { href: "/student/results", label: "পরীক্ষার ফলাফল", icon: FaAward },

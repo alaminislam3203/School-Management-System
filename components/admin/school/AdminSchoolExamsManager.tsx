@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import toast from "react-hot-toast";
+import SchoolPrintHeader, { SchoolPrintSignature } from "@/components/common/SchoolPrintHeader";
 import {
   FaFileSignature,
   FaPlus,
@@ -324,16 +325,18 @@ export default function AdminSchoolExamsManager() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {classStudents.map((st) => (
-              <div key={st.id} className="bg-white text-slate-900 p-5 rounded-2xl border-2 border-slate-300 space-y-2 text-sm">
-                <div className="text-center font-extrabold text-emerald-800 border-b pb-2">
-                  ADMIT CARD — {selectedExam.title}
-                </div>
+              <div key={st.id} className="bg-white text-slate-900 p-5 rounded-2xl border-2 border-[#772B91] space-y-2 text-sm">
+                <SchoolPrintHeader
+                  documentTitle={`ADMIT CARD — ${selectedExam.title}`}
+                  compact
+                />
                 <div className="grid grid-cols-2 gap-2 text-xs pt-1">
                   <div>নাম: <strong>{st.name}</strong></div>
                   <div>আইডি: <strong>{st.studentId}</strong></div>
                   <div>শ্রেণি: <strong>{st.classGrade} ({st.section})</strong></div>
                   <div>রোল: <strong>{st.rollNumber}</strong></div>
                 </div>
+                <SchoolPrintSignature leftLabel="পরীক্ষা নিয়ন্ত্রক" />
               </div>
             ))}
           </div>
@@ -509,11 +512,11 @@ export default function AdminSchoolExamsManager() {
       {/* PDF Marksheet Modal */}
       {marksheetStudent && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-          <div className="bg-white text-slate-900 rounded-2xl max-w-2xl w-full p-8 space-y-4 border-4 border-double border-emerald-700">
-            <div className="text-center border-b pb-3">
-              <h3 className="text-xl font-extrabold text-emerald-900">ACADEMIC TRANSCRIPT / MARKSHEET</h3>
-              <p className="text-sm text-slate-600">{selectedExam?.title}</p>
-            </div>
+          <div className="bg-white text-slate-900 rounded-2xl max-w-2xl w-full p-8 space-y-4 border-4 border-double border-[#772B91]">
+            <SchoolPrintHeader
+              documentTitle="ACADEMIC TRANSCRIPT / MARKSHEET"
+              subtitle={selectedExam?.title}
+            />
             <div className="grid grid-cols-2 gap-2 text-sm">
               <div>নাম: <strong>{marksheetStudent.student.name}</strong></div>
               <div>আইডি: <strong>{marksheetStudent.student.studentId}</strong></div>
@@ -548,6 +551,7 @@ export default function AdminSchoolExamsManager() {
               <span>মোট নম্বর: {marksheetStudent.total} / {marksheetStudent.full}</span>
               <span>GPA: {marksheetStudent.gpa} ({marksheetStudent.failed ? "FAILED" : "PASSED"})</span>
             </div>
+            <SchoolPrintSignature leftLabel="শ্রেণি শিক্ষক" />
             <div className="flex justify-end gap-2 print:hidden pt-3">
               <button onClick={() => setMarksheetStudent(null)} className="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold">বন্ধ করুন</button>
               <button onClick={() => window.print()} className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center gap-1"><FaPrint /> PDF / প্রিন্ট</button>

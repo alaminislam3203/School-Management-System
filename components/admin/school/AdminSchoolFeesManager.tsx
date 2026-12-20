@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import toast from "react-hot-toast";
+import SchoolPrintHeader, { SchoolPrintSignature } from "@/components/common/SchoolPrintHeader";
 import {
   FaMoneyBillWave,
   FaReceipt,
@@ -373,8 +374,8 @@ export default function AdminSchoolFeesManager() {
       {/* Money Receipt Modal */}
       {receiptModal && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-          <div className="bg-white text-slate-900 rounded-2xl max-w-md w-full p-6 space-y-4 border-2 border-emerald-700">
-            <h3 className="text-center font-extrabold text-lg border-b pb-2">MONEY RECEIPT (মানি রিসিট)</h3>
+          <div className="bg-white text-slate-900 rounded-2xl max-w-md w-full p-6 space-y-4 border-2 border-[#772B91]">
+            <SchoolPrintHeader documentTitle="MONEY RECEIPT (মানি রিসিট)" compact />
             <div className="text-sm space-y-1.5">
               <div>রিসিট নং: <strong>{receiptModal.receiptNo}</strong></div>
               <div>শিক্ষার্থী: <strong>{receiptModal.student?.name} ({receiptModal.student?.studentId})</strong></div>
@@ -383,6 +384,7 @@ export default function AdminSchoolFeesManager() {
               <div>পরিশোধিত: <strong className="text-emerald-700">{receiptModal.paidAmount} টাকা</strong></div>
               <div>বকেয়া: <strong className="text-rose-600">{receiptModal.dueAmount} টাকা</strong></div>
             </div>
+            <SchoolPrintSignature leftLabel="হিসাবরক্ষক" />
             <div className="flex justify-between print:hidden pt-3">
               <button onClick={() => setReceiptModal(null)} className="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold">বন্ধ করুন</button>
               <button onClick={() => window.print()} className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center gap-1"><FaPrint /> প্রিন্ট / PDF</button>

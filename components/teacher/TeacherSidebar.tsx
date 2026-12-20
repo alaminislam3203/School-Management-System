@@ -240,6 +240,11 @@ export default function TeacherSidebar({
           icon: FaBuildingColumns,
         },
         {
+          name: "আমার হাজিরা, ছুটি ও বেতন",
+          href: "/teacher/my-hr",
+          icon: FaMoneyBillWave,
+        },
+        {
           name: "আমার সাবস্ক্রিপশন",
           href: "/teacher/subscription",
           icon: FaCalendarDays,

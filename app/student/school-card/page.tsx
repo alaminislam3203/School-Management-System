@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import QRCode from "qrcode";
+import SchoolPrintHeader, { SchoolPrintSignature } from "@/components/common/SchoolPrintHeader";
 import { FaIdCard, FaPrint, FaMoneyBillWave, FaAward } from "react-icons/fa6";
 
 export default function StudentSchoolCardPage() {
@@ -65,10 +66,10 @@ export default function StudentSchoolCardPage() {
 
       {/* QR ID Card */}
       <div className="bg-white rounded-2xl border-2 border-[#772B91] p-6 max-w-md space-y-4">
-        <div className="text-center border-b pb-2">
-          <h2 className="font-extrabold text-[#772B91]">NILPHAMARI CADET ACADEMY</h2>
-          <p className="text-xs text-slate-500">STUDENT ID CARD ({s.academicYear})</p>
-        </div>
+        <SchoolPrintHeader
+          documentTitle={`STUDENT ID CARD (${s.academicYear})`}
+          compact
+        />
         <div className="flex items-center gap-4 text-sm">
           <div className="flex-1 space-y-1">
             <div className="font-bold text-base">{s.name}</div>
@@ -79,6 +80,7 @@ export default function StudentSchoolCardPage() {
           </div>
           {qrUrl && <img src={qrUrl} alt="QR" className="w-24 h-24" />}
         </div>
+        <SchoolPrintSignature leftLabel="শ্রেণি শিক্ষক" />
       </div>
 
       {/* Fee Invoices */}

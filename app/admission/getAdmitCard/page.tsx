@@ -3,7 +3,8 @@
 import React, { useState } from "react";
 import toast from "react-hot-toast";
 import AdmissionTopNav from "@/components/admission/AdmissionTopNav";
-import { FaIdCard, FaPrint } from "react-icons/fa6";
+import SchoolPrintHeader, { SchoolPrintSignature } from "@/components/common/SchoolPrintHeader";
+import { FaPrint } from "react-icons/fa6";
 
 export default function GetAdmitCardPage() {
   const [appId, setAppId] = useState("");
@@ -73,19 +74,14 @@ export default function GetAdmitCardPage() {
 
         {app && (
           <div className="bg-white text-slate-900 p-8 rounded-2xl border-2 border-[#772B91] shadow-sm space-y-6">
-            <div className="flex justify-between items-start border-b pb-4">
-              <div>
-                <h2 className="text-xl font-extrabold flex items-center gap-2 text-[#772B91]">
-                  <FaIdCard /> নীলফামারী ক্যাডেট একাডেমি — ভর্তি পরীক্ষার প্রবেশপত্র
-                </h2>
-                <p className="text-sm text-slate-600 mt-1">
-                  Application ID: <strong>{app.applicationNo}</strong> | Exam Roll:{" "}
-                  <strong className="text-[#772B91]">{app.examRoll || "—"}</strong>
-                </p>
-              </div>
+            <SchoolPrintHeader
+              documentTitle="ভর্তি পরীক্ষার প্রবেশপত্র (ADMISSION ADMIT CARD)"
+              subtitle={`আবেদন নম্বর: ${app.applicationNo} | পরীক্ষার রোল: ${app.examRoll || "—"}`}
+            />
+            <div className="flex justify-end print:hidden -mt-4">
               <button
                 onClick={() => window.print()}
-                className="print:hidden px-4 py-2 rounded-lg bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold flex items-center gap-2"
+                className="px-4 py-2 rounded-lg bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold flex items-center gap-2"
               >
                 <FaPrint /> প্রিন্ট / PDF
               </button>
@@ -135,10 +131,7 @@ export default function GetAdmitCardPage() {
               </div>
             </div>
 
-            <div className="pt-8 flex justify-between text-xs font-bold text-slate-700 border-t">
-              <span>শিক্ষার্থীর স্বাক্ষর</span>
-              <span>অধ্যক্ষ / প্রধান শিক্ষক</span>
-            </div>
+            <SchoolPrintSignature leftLabel="শিক্ষার্থীর স্বাক্ষর" />
           </div>
         )}
       </div>

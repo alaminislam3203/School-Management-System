@@ -38,7 +38,7 @@ export default function RegisterPage() {
     rollNumber: "",
     religion: "ইসলাম",
     fourthSubject: "উচ্চতর গণিত",
-    schoolName: "",
+    schoolName: "Nilphamari Cadet Academy",
     fatherName: "",
     motherName: "",
     dateOfBirth: "",
@@ -231,13 +231,20 @@ export default function RegisterPage() {
         {/* Merxo-Hub style container with Nilphamari Cadet Academy Theme */}
         <div className="max-w-[550px] lg:max-w-4xl mx-auto overflow-hidden">
           {/* Card Header matching Merxo Hub */}
-          <div className="px-6 pt-2 text-center">
-            <div className="inline-block mb-3">
-              <span className="text-xs font-bold tracking-widest text-white px-4 py-2 rounded-full bg-[#0F2C59]">
+          <div className="px-6 pt-2 text-center space-y-3">
+            <div className="inline-block">
+              <span className="text-xs font-bold tracking-widest text-white px-4 py-2 rounded-full bg-[#772B91]">
                 রেজিস্ট্রেশন
               </span>
             </div>
-            <h2 className="text-3xl font-black text-[#0F2C59]">
+            <div className="p-3.5 rounded-xl bg-purple-50 border border-purple-200 text-xs sm:text-sm text-slate-800">
+              নতুন শিক্ষার্থী হিসেবে ভর্তি হতে চাইলে{" "}
+              <Link href="/admission" className="font-bold text-[#772B91] underline">
+                অনলাইন ভর্তি ফরমে আবেদন করুন
+              </Link>
+              । ভর্তি অনুমোদনের পর আপনার <strong>Student ID</strong> ও লগইন পাসওয়ার্ড অটোমেটিক SMS-এ পাঠানো হবে।
+            </div>
+            <h2 className="text-3xl font-black text-[#772B91]">
               শিক্ষার্থী নিবন্ধন
             </h2>
             <p className="text-sm text-gray-600 text-center mt-1">

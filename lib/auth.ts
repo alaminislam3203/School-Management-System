@@ -62,11 +62,34 @@ export const authOptions: NextAuthOptions = {
           throw new Error("দয়া করে ইমেইল এবং পাসওয়ার্ড প্রদান করুন");
         }
 
-        const email = credentials.email.trim().toLowerCase();
+        const rawIdentifier = credentials.email.trim();
+        let email = rawIdentifier.toLowerCase();
         const password = credentials.password;
         const twoFactorCode = String(
           (credentials as Record<string, unknown>).twoFactorCode || "",
         ).trim();
+
+        // Resolve Student ID (STU-...) or Phone Number to User email
+        if (!email.includes("@")) {
+          try {
+            if (email.startsWith("stu-")) {
+              const stu = await prisma.schoolStudent.findUnique({
+                where: { studentId: rawIdentifier.toUpperCase() },
+              });
+              if (stu?.userId) {
+                const u = await prisma.user.findUnique({ where: { id: stu.userId } });
+                if (u?.email) email = u.email.toLowerCase();
+              } else if (stu) {
+                email = `${stu.studentId.toLowerCase()}@student.ncasn.com`;
+              }
+            } else {
+              const uByPhone = await prisma.user.findFirst({
+                where: { phone: rawIdentifier },
+              });
+              if (uByPhone?.email) email = uByPhone.email.toLowerCase();
+            }
+          } catch {}
+        }
 
         // 1. Check Master Admin Credentials strictly from Environment Variables
         const adminEmail = (process.env.ADMIN_EMAIL || "ncasn2019@gmail.com")

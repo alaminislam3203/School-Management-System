@@ -31,11 +31,31 @@ function LoginFormInner() {
     }
   }, [status, router, callbackUrl]);
 
+  const [portalRole, setPortalRole] = useState<"STUDENT" | "TEACHER" | "ADMIN">("STUDENT");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [loading, setLoading] = useState(false);
+
+  const redirectByRole = async () => {
+    if (callbackUrl && callbackUrl !== "/") {
+      router.push(callbackUrl);
+      router.refresh();
+      return;
+    }
+    try {
+      const sRes = await fetch("/api/auth/session");
+      const sData = await sRes.json();
+      const r = String(sData?.user?.role || "").toUpperCase();
+      if (r === "ADMIN") router.push("/admin");
+      else if (r === "TEACHER") router.push("/teacher");
+      else router.push("/student");
+    } catch {
+      router.push("/");
+    }
+    router.refresh();
+  };
 
   // 2FA Step State
   const [is2FAStep, setIs2FAStep] = useState(false);
@@ -53,8 +73,7 @@ function LoginFormInner() {
   }, [resendCooldown]);
 
   const canSubmit = useMemo(() => {
-    const validEmail = /\S+@\S+\.\S+/.test(email);
-    return validEmail && password.length >= 6 && !loading;
+    return email.trim().length >= 3 && password.length >= 6 && !loading;
   }, [email, password, loading]);
 
   if (status === "authenticated") {
@@ -72,9 +91,9 @@ function LoginFormInner() {
     e.preventDefault();
     setLoading(true);
 
-    const cleanEmail = email.trim().toLowerCase();
-    if (!/\S+@\S+\.\S+/.test(cleanEmail)) {
-      toast.error("অনুগ্রহ করে সঠিক ইমেইল লিখুন");
+    const cleanEmail = email.trim();
+    if (cleanEmail.length < 3) {
+      toast.error("অনুগ্রহ করে ইমেইল, Student ID অথবা মোবাইল নম্বর লিখুন");
       setLoading(false);
       return;
     }
@@ -127,8 +146,7 @@ function LoginFormInner() {
         setLoading(false);
       } else {
         toast.success("স্বাগতম! লগইন সফল হয়েছে।");
-        router.push(callbackUrl);
-        router.refresh();
+        await redirectByRole();
       }
     } catch (err: any) {
       const msg = err?.message || "লগইন করতে সমস্যা হয়েছে";
@@ -163,8 +181,7 @@ function LoginFormInner() {
         setLoading(false);
       } else {
         toast.success("২FA ভেরিফিকেশন সফল! স্বাগতম।");
-        router.push(callbackUrl);
-        router.refresh();
+        await redirectByRole();
       }
     } catch {
       toast.error("যাচাই করতে সমস্যা হয়েছে");
@@ -249,11 +266,31 @@ function LoginFormInner() {
           {/* Card Header matching Merxo Hub structure */}
           <div className="px-6 pt-6 text-center">
             <div className="inline-block mb-3">
-              <span className="text-xs font-bold tracking-widest text-white px-4 py-2 rounded-full bg-[#0F2C59]">
-                স্বাগতম
+              <span className="text-xs font-bold tracking-widest text-white px-4 py-2 rounded-full bg-[#772B91]">
+                নীলফামারী ক্যাডেট একাডেমি পোর্টাল
               </span>
             </div>
-            <h2 className="text-3xl font-black text-[#0F2C59]">লগইন</h2>
+            <h2 className="text-3xl font-black text-[#772B91]">লগইন</h2>
+            <div className="grid grid-cols-3 gap-1.5 mt-4 p-1 rounded-xl bg-slate-100 border border-slate-200">
+              {[
+                { id: "STUDENT", label: "শিক্ষার্থী" },
+                { id: "TEACHER", label: "শিক্ষক" },
+                { id: "ADMIN", label: "অ্যাডমিন" },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setPortalRole(tab.id as any)}
+                  className={`py-2 rounded-lg text-xs font-bold transition ${
+                    portalRole === tab.id
+                      ? "bg-[#772B91] text-white shadow-xs"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  {tab.label} লগইন
+                </button>
+              ))}
+            </div>
             {callbackUrl && callbackUrl !== "/" && (
               <p className="text-sm text-gray-600 mt-2 font-mono">
                 রিডাইরেক্ট হবে: {callbackUrl}
@@ -337,11 +374,15 @@ function LoginFormInner() {
                   <FiMail />
                 </span>
                 <input
-                  type="email"
-                  placeholder="ইমেইল"
+                  type="text"
+                  placeholder={
+                    portalRole === "STUDENT"
+                      ? "Student ID (STU-...), মোবাইল অথবা ইমেইল"
+                      : "ইমেইল অথবা মোবাইল নম্বর"
+                  }
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full border border-[#ccc] rounded-[5px] p-[10px] text-sm bg-transparent focus:outline-none focus:border-[#0F2C59] transition"
+                  className="w-full border border-[#ccc] rounded-[5px] p-[10px] text-sm bg-transparent focus:outline-none focus:border-[#772B91] transition"
                   style={{ paddingLeft: "34px" }}
                 />
               </div>
@@ -390,7 +431,7 @@ function LoginFormInner() {
 
               {/* Submit Button */}
               <button
-                className="bg-[#0F2C59] hover:bg-[#772B91] p-2.5 rounded text-white w-full disabled:opacity-50 font-semibold transition cursor-pointer disabled:cursor-not-allowed"
+                className="bg-[#772B91] hover:bg-[#5e2173] p-2.5 rounded text-white w-full disabled:opacity-50 font-semibold transition cursor-pointer disabled:cursor-not-allowed"
                 type="submit"
                 disabled={!canSubmit}
               >
@@ -424,12 +465,24 @@ function LoginFormInner() {
                   শিক্ষার্থী রেজিস্ট্রেশন
                 </Link>
               </div>
-              <div className="pt-2 border-t border-slate-100 w-full text-center">
+              <div className="pt-3 border-t border-slate-100 w-full flex flex-wrap items-center justify-center gap-2">
                 <Link
-                  href="/teacher/register"
-                  className="inline-flex items-center gap-1.5 text-xs text-emerald-700 font-bold hover:underline bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200"
+                  href="/admission"
+                  className="inline-flex items-center gap-1.5 text-xs text-white font-bold bg-[#772B91] hover:bg-[#5e2173] px-3.5 py-1.5 rounded-lg transition"
                 >
-                  <span> শিক্ষক রেজিস্ট্রেশন (৩ মাস ফ্রি ট্রায়াল)</span>
+                  নতুন ভর্তি আবেদন করুন
+                </Link>
+                <Link
+                  href="/admission/makePayment"
+                  className="inline-flex items-center gap-1.5 text-xs text-[#772B91] font-bold bg-purple-50 hover:bg-purple-100 px-3 py-1.5 rounded-lg border border-purple-200 transition"
+                >
+                  ভর্তি ফি পেমেন্ট
+                </Link>
+                <Link
+                  href="/admission/getAdmitCard"
+                  className="inline-flex items-center gap-1.5 text-xs text-slate-700 font-bold bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition"
+                >
+                  প্রবেশপত্র
                 </Link>
               </div>
             </div>

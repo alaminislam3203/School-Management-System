@@ -63,7 +63,12 @@ export type AdminTab =
   | "contentAnalytics"
   | "reminders"
   | "appearance"
-  | "settings";
+  | "settings"
+  | "schoolAdmission"
+  | "schoolStudents"
+  | "schoolTeachers"
+  | "schoolExams"
+  | "schoolFees";
 
 export interface AdminProfileInfo {
   name: string;
@@ -460,6 +465,11 @@ const ADMIN_TAB_VOICE_ALIASES: Record<AdminTab, string[]> = {
     "design",
     "style",
   ],
+  schoolAdmission: ["অনলাইন ভর্তি", "ভর্তি", "admission", "online admission"],
+  schoolStudents: ["স্কুল শিক্ষার্থী", "সনদ", "প্রশংসাপত্র", "tc", "id card", "school students"],
+  schoolTeachers: ["স্কুল শিক্ষক", "পে রোল", "শিক্ষক হাজিরা", "teacher payroll", "school teachers"],
+  schoolExams: ["স্কুল পরীক্ষা", "সিট প্ল্যান", "মার্কশিট", "অ্যাডমিট", "school exams"],
+  schoolFees: ["স্কুল ফি", "আয় ব্যয়", "মানি রিসিট", "school fees", "ledger"],
   settings: [
     "সেটিংস",
     "প্রোফাইল",
@@ -722,6 +732,46 @@ export default function AdminSidebar({
   const displayImage = adminProfile?.image || session?.user?.image || "";
 
   const menuGroups: MenuGroup[] = [
+    {
+      title: "স্কুল ম্যানেজমেন্ট (ERP)",
+      items: [
+        {
+          id: "schoolAdmission",
+          label: "অনলাইন ভর্তি ব্যবস্থাপনা",
+          shortLabel: "অনলাইন ভর্তি",
+          icon: FaUserGroup,
+          keywords: "admission online form merit admit card",
+        },
+        {
+          id: "schoolStudents",
+          label: "স্কুল শিক্ষার্থী, ID ও সনদ",
+          shortLabel: "শিক্ষার্থী ও সনদ",
+          icon: FaGraduationCap,
+          keywords: "school students id card qr testimonial tc promotion",
+        },
+        {
+          id: "schoolTeachers",
+          label: "শিক্ষক, হাজিরা ও পে-রোল",
+          shortLabel: "শিক্ষক ও বেতন",
+          icon: FaBuildingColumns,
+          keywords: "teacher attendance leave payroll payslip routine",
+        },
+        {
+          id: "schoolExams",
+          label: "পরীক্ষা, সিট প্ল্যান ও মার্কশিট",
+          shortLabel: "পরীক্ষা ও ফলাফল",
+          icon: FaAward,
+          keywords: "exam seat plan admit card marksheet gpa result",
+        },
+        {
+          id: "schoolFees",
+          label: "স্কুল ফি, রিসিট ও আয়-ব্যয়",
+          shortLabel: "বেতন ও ফি",
+          icon: TbCashBanknote,
+          keywords: "fees tuition receipt due reminder income expense ledger",
+        },
+      ],
+    },
     {
       title: "ওভারভিউ ও অ্যাকাউন্ট",
       items: [

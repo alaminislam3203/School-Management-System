@@ -37,6 +37,11 @@ import AdminTeachersManager from "@/components/admin/AdminTeachersManager";
 import TwoFactorSettingsCard from "@/components/common/TwoFactorSettingsCard";
 import AdminEnvSettingsCard from "@/components/admin/AdminEnvSettingsCard";
 import AdminQuestionBankManager from "@/components/admin/AdminQuestionBankManager";
+import AdminAdmissionManager from "@/components/admin/school/AdminAdmissionManager";
+import AdminSchoolStudentsManager from "@/components/admin/school/AdminSchoolStudentsManager";
+import AdminSchoolTeachersManager from "@/components/admin/school/AdminSchoolTeachersManager";
+import AdminSchoolExamsManager from "@/components/admin/school/AdminSchoolExamsManager";
+import AdminSchoolFeesManager from "@/components/admin/school/AdminSchoolFeesManager";
 import { playAdminAlertSound, playUrgentAdminRing } from "@/lib/chatSound";
 import { PurchaseRecord } from "@/types";
 import {
@@ -104,6 +109,11 @@ const VALID_ADMIN_TABS: AdminTab[] = [
   "reminders",
   "appearance",
   "settings",
+  "schoolAdmission",
+  "schoolStudents",
+  "schoolTeachers",
+  "schoolExams",
+  "schoolFees",
 ];
 
 export default function AdminPage() {
@@ -1164,6 +1174,13 @@ export default function AdminPage() {
 
           {/* TAB 4: Manage & Add Students */}
           {activeTab === "students" && <AdminStudentsManager />}
+
+          {/* SCHOOL ERP MODULES (5 MODULES / 62 FEATURES) */}
+          {activeTab === "schoolAdmission" && <AdminAdmissionManager />}
+          {activeTab === "schoolStudents" && <AdminSchoolStudentsManager />}
+          {activeTab === "schoolTeachers" && <AdminSchoolTeachersManager />}
+          {activeTab === "schoolExams" && <AdminSchoolExamsManager />}
+          {activeTab === "schoolFees" && <AdminSchoolFeesManager />}
 
           {/* TAB 4.1: Admin User Management & 2FA Controls */}
           {activeTab === "users" && <AdminUsersManager />}

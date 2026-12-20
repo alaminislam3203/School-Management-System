@@ -20,7 +20,7 @@ const CONTACT_PHONE = "01723464173";
 const WHATSAPP_NUM = "8801723464173";
 const CONTACT_EMAIL = "ncasn2019@gmail.com";
 const LOCATION = "আনন্দবাবুর পুল, নীলফামারী সদর, নীলফামারী";
-const DIRECTOR = "মোঃ রবিউল ইসলাম (প্রতিষ্ঠাতা ও পরিচালক)";
+const DIRECTOR = "মোঃ সুজন হোসেন  (প্রতিষ্ঠাতা ও পরিচালক)";
 
 export interface ChatActionButton {
   label: string;

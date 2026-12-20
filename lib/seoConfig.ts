@@ -28,7 +28,7 @@ export const BRAND_KEYWORDS: string[] = [
   "নীলফামারী ক্যাডেট একাডেমি নীলফামারী",
   "shikkha nova nilphamari",
   "জুম্মাপাড়া নীলফামারী কোচিং",
-  "মোঃ রবিউল ইসলাম",
+  "মোঃ সুজন হোসেন ",
   "Md. Robiul Islam",
 ];
 

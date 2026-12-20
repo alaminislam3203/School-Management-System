@@ -1,7 +1,11 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { CourseItem, COURSE_CATEGORIES, DEFAULT_COURSES } from "@/lib/defaultCourses";
+import {
+  CourseItem,
+  COURSE_CATEGORIES,
+  DEFAULT_COURSES,
+} from "@/lib/defaultCourses";
 import {
   FaPlus,
   FaPenToSquare,
@@ -43,7 +47,7 @@ export default function AdminCoursesManager() {
   const [originalPrice, setOriginalPrice] = useState<number>(2000);
   const [status, setStatus] = useState<"active" | "closed">("active");
   const [enrollLink, setEnrollLink] = useState<string>("");
-  const [instructors, setInstructors] = useState<string>("মোঃ রবিউল ইসলাম");
+  const [instructors, setInstructors] = useState<string>("মোঃ সুজন হোসেন ");
   const [totalEnrolled, setTotalEnrolled] = useState<string>("৫০০+ শিক্ষার্থী");
   const [duration, setDuration] = useState<string>("৩ মাস • ৪০+ ক্লাস");
   const [featuresText, setFeaturesText] = useState<string>("");
@@ -78,12 +82,14 @@ export default function AdminCoursesManager() {
     setDescription("");
     setCategory("স্কিলস ও আইটি");
     setBadge("");
-    setImageUrl("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80");
+    setImageUrl(
+      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
+    );
     setPrice(1500);
     setOriginalPrice(2000);
     setStatus("active");
     setEnrollLink("");
-    setInstructors("মোঃ রবিউল ইসলাম");
+    setInstructors("মোঃ সুজন হোসেন ");
     setTotalEnrolled("৫০০+ শিক্ষার্থী");
     setDuration("৩ মাস • ৪০+ ক্লাস");
     setFeaturesText("");
@@ -160,8 +166,7 @@ export default function AdminCoursesManager() {
       .map((f) => f.trim())
       .filter(Boolean);
 
-    const discountAmount =
-      originalPrice > price ? originalPrice - price : 0;
+    const discountAmount = originalPrice > price ? originalPrice - price : 0;
     const discountPercent =
       originalPrice > price
         ? Math.round(((originalPrice - price) / originalPrice) * 100)
@@ -206,7 +211,7 @@ export default function AdminCoursesManager() {
         editingCourse
           ? "কোর্স সফলভাবে আপডেট করা হয়েছে!"
           : "নতুন কোর্স সফলভাবে যোগ করা হয়েছে!",
-        { id: toastId }
+        { id: toastId },
       );
       setIsModalOpen(false);
       fetchCourses();
@@ -227,12 +232,14 @@ export default function AdminCoursesManager() {
       });
       if (res.ok) {
         setCourses((prev) =>
-          prev.map((item) => (item.id === c.id ? { ...item, status: newStatus } : item))
+          prev.map((item) =>
+            item.id === c.id ? { ...item, status: newStatus } : item,
+          ),
         );
         toast.success(
           newStatus === "active"
             ? "ভর্তি সফলভাবে চালু করা হয়েছে!"
-            : "কোর্সে ভর্তি বন্ধ করা হয়েছে!"
+            : "কোর্সে ভর্তি বন্ধ করা হয়েছে!",
         );
       }
     } catch {
@@ -250,12 +257,14 @@ export default function AdminCoursesManager() {
       });
       if (res.ok) {
         setCourses((prev) =>
-          prev.map((item) => (item.id === c.id ? { ...item, featuredOnHome: newFeatured } : item))
+          prev.map((item) =>
+            item.id === c.id ? { ...item, featuredOnHome: newFeatured } : item,
+          ),
         );
         toast.success(
           newFeatured
             ? "হোমপেজে দেখানো শুরু হয়েছে!"
-            : "হোমপেজ থেকে লুকানো হয়েছে!"
+            : "হোমপেজ থেকে লুকানো হয়েছে!",
         );
       }
     } catch {
@@ -317,7 +326,8 @@ export default function AdminCoursesManager() {
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            মোট {courses.length}টি কোর্স সংরক্ষিত রয়েছে। নতুন কোর্স যোগ, ফি পরিবর্তন ও ভর্তি নিয়ন্ত্রণ করুন।
+            মোট {courses.length}টি কোর্স সংরক্ষিত রয়েছে। নতুন কোর্স যোগ, ফি
+            পরিবর্তন ও ভর্তি নিয়ন্ত্রণ করুন।
           </p>
         </div>
 
@@ -328,7 +338,9 @@ export default function AdminCoursesManager() {
             className="p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 transition cursor-pointer"
             title="রিফ্রেশ"
           >
-            <FaArrowsRotate className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
+            <FaArrowsRotate
+              className={`w-4 h-4 ${loading ? "animate-spin" : ""}`}
+            />
           </button>
           <button
             type="button"
@@ -345,19 +357,33 @@ export default function AdminCoursesManager() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div className="bg-white rounded-xl sm:rounded-2xl p-4 border border-slate-200 shadow-xs">
           <div className="text-xs font-semibold text-slate-500">মোট কোর্স</div>
-          <div className="text-2xl font-black text-[#0A1E3C] mt-1">{courses.length}টি</div>
+          <div className="text-2xl font-black text-[#0A1E3C] mt-1">
+            {courses.length}টি
+          </div>
         </div>
         <div className="bg-emerald-50/60 rounded-xl sm:rounded-2xl p-4 border border-emerald-200 shadow-xs">
-          <div className="text-xs font-semibold text-emerald-800">ভর্তি চলছে (Active)</div>
-          <div className="text-2xl font-black text-emerald-700 mt-1">{activeCount}টি</div>
+          <div className="text-xs font-semibold text-emerald-800">
+            ভর্তি চলছে (Active)
+          </div>
+          <div className="text-2xl font-black text-emerald-700 mt-1">
+            {activeCount}টি
+          </div>
         </div>
         <div className="bg-slate-100/70 rounded-xl sm:rounded-2xl p-4 border border-slate-200 shadow-xs">
-          <div className="text-xs font-semibold text-slate-600">ভর্তি বন্ধ (Closed)</div>
-          <div className="text-2xl font-black text-slate-700 mt-1">{closedCount}টি</div>
+          <div className="text-xs font-semibold text-slate-600">
+            ভর্তি বন্ধ (Closed)
+          </div>
+          <div className="text-2xl font-black text-slate-700 mt-1">
+            {closedCount}টি
+          </div>
         </div>
         <div className="bg-blue-50/60 rounded-xl sm:rounded-2xl p-4 border border-blue-200 shadow-xs">
-          <div className="text-xs font-semibold text-blue-800">হোমপেজে প্রদর্শিত</div>
-          <div className="text-2xl font-black text-[#0d6efd] mt-1">{homeCount}টি</div>
+          <div className="text-xs font-semibold text-blue-800">
+            হোমপেজে প্রদর্শিত
+          </div>
+          <div className="text-2xl font-black text-[#0d6efd] mt-1">
+            {homeCount}টি
+          </div>
         </div>
       </div>
 
@@ -409,7 +435,9 @@ export default function AdminCoursesManager() {
         ) : filtered.length === 0 ? (
           <div className="p-12 text-center space-y-2">
             <FaGraduationCap className="w-10 h-10 text-slate-300 mx-auto" />
-            <h4 className="font-bold text-slate-700 text-base">কোনো কোর্স পাওয়া যায়নি</h4>
+            <h4 className="font-bold text-slate-700 text-base">
+              কোনো কোর্স পাওয়া যায়নি
+            </h4>
             <p className="text-xs text-slate-500">
               অনুগ্রহ করে ফিল্টার পরিবর্তন করুন বা নতুন কোর্স যোগ করুন।
             </p>
@@ -435,7 +463,10 @@ export default function AdminCoursesManager() {
                   const isClosed = course.status === "closed";
 
                   return (
-                    <tr key={course.id} className="hover:bg-slate-50/80 transition-colors">
+                    <tr
+                      key={course.id}
+                      className="hover:bg-slate-50/80 transition-colors"
+                    >
                       <td className="py-3 px-4">
                         <div className="flex items-center gap-3">
                           <img
@@ -526,7 +557,9 @@ export default function AdminCoursesManager() {
                           </button>
                           <button
                             type="button"
-                            onClick={() => handleDeleteCourse(course.id, course.title)}
+                            onClick={() =>
+                              handleDeleteCourse(course.id, course.title)
+                            }
                             className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 transition cursor-pointer"
                             title="মুছে ফেলুন"
                           >
@@ -560,7 +593,9 @@ export default function AdminCoursesManager() {
               <div className="flex items-center gap-2">
                 <FaGraduationCap className="w-5 h-5 text-amber-300" />
                 <h3 className="text-base sm:text-lg font-black">
-                  {editingCourse ? "কোর্স সম্পাদনা করুন" : "নতুন কোর্স যোগ করুন"}
+                  {editingCourse
+                    ? "কোর্স সম্পাদনা করুন"
+                    : "নতুন কোর্স যোগ করুন"}
                 </h3>
               </div>
               <button
@@ -573,7 +608,10 @@ export default function AdminCoursesManager() {
             </div>
 
             {/* Modal Form */}
-            <form onSubmit={handleSaveCourse} className="p-4 sm:p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+            <form
+              onSubmit={handleSaveCourse}
+              className="p-4 sm:p-6 space-y-4 max-h-[80vh] overflow-y-auto"
+            >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-bold text-slate-700 mb-1">
@@ -598,11 +636,13 @@ export default function AdminCoursesManager() {
                     onChange={(e) => setCategory(e.target.value)}
                     className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0d6efd] bg-white"
                   >
-                    {COURSE_CATEGORIES.filter((c) => c !== "সকল কোর্স").map((cat) => (
-                      <option key={cat} value={cat}>
-                        {cat}
-                      </option>
-                    ))}
+                    {COURSE_CATEGORIES.filter((c) => c !== "সকল কোর্স").map(
+                      (cat) => (
+                        <option key={cat} value={cat}>
+                          {cat}
+                        </option>
+                      ),
+                    )}
                     <option value="অন্যান্য">অন্যান্য</option>
                   </select>
                 </div>
@@ -669,7 +709,11 @@ export default function AdminCoursesManager() {
                   </div>
                   {imageUrl && (
                     <div className="relative aspect-[16/9] w-36 rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
-                      <img src={imageUrl} alt="Preview" className="w-full h-full object-cover" />
+                      <img
+                        src={imageUrl}
+                        alt="Preview"
+                        className="w-full h-full object-cover"
+                      />
                     </div>
                   )}
                 </div>
@@ -705,9 +749,14 @@ export default function AdminCoursesManager() {
                   <div className="sm:col-span-2 bg-emerald-50 text-emerald-800 text-xs font-bold p-2.5 rounded-xl border border-emerald-200 flex items-center justify-between">
                     <span>
                       ডিসকাউন্ট: ৳{originalPrice - price} ছাড় (
-                      {Math.round(((originalPrice - price) / originalPrice) * 100)}%)
+                      {Math.round(
+                        ((originalPrice - price) / originalPrice) * 100,
+                      )}
+                      %)
                     </span>
-                    <span className="text-[11px] text-emerald-600">কার্ডে স্বয়ংক্রিয়ভাবে দেখাবে</span>
+                    <span className="text-[11px] text-emerald-600">
+                      কার্ডে স্বয়ংক্রিয়ভাবে দেখাবে
+                    </span>
                   </div>
                 )}
 
@@ -720,8 +769,12 @@ export default function AdminCoursesManager() {
                     onChange={(e) => setStatus(e.target.value as any)}
                     className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0d6efd] bg-white font-bold"
                   >
-                    <option value="active">ভর্তি চলছে (Active - ভর্তি বাটন শো করবে)</option>
-                    <option value="closed">ভর্তি বন্ধ (Closed - ধূসর বাটন শো করবে)</option>
+                    <option value="active">
+                      ভর্তি চলছে (Active - ভর্তি বাটন শো করবে)
+                    </option>
+                    <option value="closed">
+                      ভর্তি বন্ধ (Closed - ধূসর বাটন শো করবে)
+                    </option>
                   </select>
                 </div>
 
@@ -746,7 +799,7 @@ export default function AdminCoursesManager() {
                     type="text"
                     value={instructors}
                     onChange={(e) => setInstructors(e.target.value)}
-                    placeholder="উদা: মোঃ রবিউল ইসলাম"
+                    placeholder="উদা: মোঃ সুজন হোসেন "
                     className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-[#0d6efd]"
                   />
                 </div>
@@ -810,7 +863,10 @@ export default function AdminCoursesManager() {
                     onChange={(e) => setFeaturedOnHome(e.target.checked)}
                     className="w-4 h-4 rounded text-[#0d6efd] focus:ring-[#0d6efd]"
                   />
-                  <label htmlFor="featuredOnHome" className="text-xs font-bold text-slate-700 cursor-pointer">
+                  <label
+                    htmlFor="featuredOnHome"
+                    className="text-xs font-bold text-slate-700 cursor-pointer"
+                  >
                     হোমপেজের কোর্স সেকশনে দেখান
                   </label>
                 </div>
@@ -830,7 +886,11 @@ export default function AdminCoursesManager() {
                   disabled={saving}
                   className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#0d6efd] hover:bg-[#0b5ed7] text-white transition shadow-xs cursor-pointer disabled:opacity-50"
                 >
-                  {saving ? "সংরক্ষণ হচ্ছে..." : editingCourse ? "আপডেট করুন" : "কোর্স যোগ করুন"}
+                  {saving
+                    ? "সংরক্ষণ হচ্ছে..."
+                    : editingCourse
+                      ? "আপডেট করুন"
+                      : "কোর্স যোগ করুন"}
                 </button>
               </div>
             </form>

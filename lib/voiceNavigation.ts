@@ -596,7 +596,7 @@ export const PUBLIC_AND_STUDENT_NAV_TARGETS: VoiceNavTarget[] = [
     id: "pub-chairman",
     title: "চেয়ারম্যানের বার্তা",
     shortLabel: "চেয়ারম্যানের বার্তা",
-    subtitle: "পরিচালক মোঃ রবিউল ইসলামের বার্তা",
+    subtitle: "পরিচালক মোঃ সুজন হোসেন ের বার্তা",
     categoryLabel: "পরিচিতি",
     href: "/chairman-message",
     scope: "PUBLIC",

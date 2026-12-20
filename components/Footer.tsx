@@ -99,7 +99,7 @@ export default function Footer() {
           >
             <img
               src="/banners/footer-banner.webp"
-              alt="ভর্তি চলছে • নীলফামারী ক্যাডেট একাডেমি একাডেমি • হেল্পলাইন: ০১৭১২৫৯২৫১৯"
+              alt="ভর্তি চলছে • নীলফামারী ক্যাডেট একাডেমি একাডেমি • হেল্পলাইন: ০১৭২৩৪৬৪১৭৩"
               loading="lazy"
               decoding="async"
               className="w-full h-auto object-cover group-hover:scale-[1.01] transition-transform duration-300"

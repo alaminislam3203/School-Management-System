@@ -82,9 +82,9 @@ export default function NoticesPage() {
               সকল নোটিশ ও একাডেমিক বিজ্ঞপ্তি
             </h1>
             <p className="text-[11px] sm:text-sm text-slate-200 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">
-              নীলফামারী ক্যাডেট একাডেমি একাডেমির চতুর্থ থেকে দ্বাদশ শ্রেণির ক্লাস রুটিন,
-              পরীক্ষার সময়সূচি, ফলাফল ও জরুরি বিজ্ঞপ্তিসমূহ নিয়মিত এখানে আপডেট
-              করা হয়।
+              নীলফামারী ক্যাডেট একাডেমি একাডেমির চতুর্থ থেকে দ্বাদশ শ্রেণির
+              ক্লাস রুটিন, পরীক্ষার সময়সূচি, ফলাফল ও জরুরি বিজ্ঞপ্তিসমূহ নিয়মিত
+              এখানে আপডেট করা হয়।
             </p>
             {session?.user?.role === "ADMIN" && (
               <div className="pt-0.5 sm:pt-1">
@@ -106,7 +106,7 @@ export default function NoticesPage() {
                 জরুরি তথ্য ও অনুসন্ধান:
               </p>
               <p className="text-sm sm:text-base font-black font-bn-normal text-white">
-                ০১৭১২৫৯২৫১৯
+                ০১৭২৩৪৬৪১৭৩
               </p>
             </div>
             <p className="text-[10px] sm:text-[11px] text-emerald-300 flex items-center gap-1 font-semibold">

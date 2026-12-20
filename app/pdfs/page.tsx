@@ -330,7 +330,7 @@ export default function PdfsPage() {
         <div className="rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border border-slate-200/80 bg-white">
           <a
             href="tel:01723464173"
-            aria-label="বিকাশ, নগদ, রকেট বা উপায় নম্বরে ফি পাঠাতে কল করুন ০১৭১২৫৯২৫১৯"
+            aria-label="বিকাশ, নগদ, রকেট বা উপায় নম্বরে ফি পাঠাতে কল করুন ০১৭২৩৪৬৪১৭৩"
             className="block w-full group"
           >
             <img

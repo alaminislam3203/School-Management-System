@@ -145,7 +145,7 @@ export const metadata: Metadata = {
     template: "%s | নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)",
   },
   description:
-    "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy) — ৪র্থ থেকে দ্বাদশ শ্রেণির অনলাইন MCQ মডেল টেস্ট, হ্যান্ডনোট ও কোচিং রেজাল্ট পোর্টাল এবং বাংলাদেশের শিক্ষক ও প্রতিষ্ঠানের জন্য ১ ক্লিকে প্রশ্ন তৈরি (Question Studio), A4 OMR শিট মেকার ও ক্যামেরা স্ক্যানার, স্মার্টবোর্ড ও PDF টুলস (৯০ দিন ফ্রি ট্রায়াল)। হেল্পলাইন: ০১৭১২৫৯২৫১৯।",
+    "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy) — ৪র্থ থেকে দ্বাদশ শ্রেণির অনলাইন MCQ মডেল টেস্ট, হ্যান্ডনোট ও কোচিং রেজাল্ট পোর্টাল এবং বাংলাদেশের শিক্ষক ও প্রতিষ্ঠানের জন্য ১ ক্লিকে প্রশ্ন তৈরি (Question Studio), A4 OMR শিট মেকার ও ক্যামেরা স্ক্যানার, স্মার্টবোর্ড ও PDF টুলস (৯০ দিন ফ্রি ট্রায়াল)। হেল্পলাইন: ০১৭২৩৪৬৪১৭৩।",
   keywords: Array.from(
     new Set([
       ...BRAND_KEYWORDS,
@@ -156,11 +156,11 @@ export const metadata: Metadata = {
   ),
   authors: [
     {
-      name: "মোঃ রবিউল ইসলাম (Md. Robiul Islam)",
+      name: "মোঃ সুজন হোসেন  (Md. Robiul Islam)",
       url: "https://shikkhanova.com",
     },
   ],
-  creator: "মোঃ রবিউল ইসলাম",
+  creator: "মোঃ সুজন হোসেন ",
   publisher: "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)",
   category: "Education",
   classification:
@@ -264,7 +264,7 @@ const organizationJsonLd = {
       },
       founder: {
         "@type": "Person",
-        name: "মোঃ রবিউল ইসলাম",
+        name: "মোঃ সুজন হোসেন ",
         jobTitle: "প্রতিষ্ঠাতা ও পরিচালক",
       },
       sameAs: [
@@ -527,7 +527,7 @@ const organizationJsonLd = {
           position: 8,
           name: "যোগাযোগ করুন (Contact Nilphamari Cadet Academy)",
           description:
-            "ঠিকানা: আনন্দবাবুর পুল, নীলফামারী সদর — হেল্পলাইন ০১৭১২৫৯২৫১৯, হোয়াটসঅ্যাপ ও সরাসরি বার্তা",
+            "ঠিকানা: আনন্দবাবুর পুল, নীলফামারী সদর — হেল্পলাইন ০১৭২৩৪৬৪১৭৩, হোয়াটসঅ্যাপ ও সরাসরি বার্তা",
           url: "https://shikkhanova.com/contact-us",
         },
       ],
@@ -579,7 +579,10 @@ export default async function RootLayout({
           name="apple-mobile-web-app-status-bar-style"
           content="black-translucent"
         />
-        <meta name="apple-mobile-web-app-title" content="নীলফামারী ক্যাডেট একাডেমি" />
+        <meta
+          name="apple-mobile-web-app-title"
+          content="নীলফামারী ক্যাডেট একাডেমি"
+        />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <style
           id="sn-appearance-style"

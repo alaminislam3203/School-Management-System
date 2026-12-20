@@ -385,7 +385,7 @@ export default function MarksheetView({ result }: MarksheetViewProps) {
               <p className="text-xs text-slate-600 font-semibold leading-tight">
                 হেল্পলাইন:{" "}
                 <span className="font-bn-normal font-bold text-[#0A1E3C]">
-                  ০১৭১২৫৯২৫১৯
+                  ০১৭২৩৪৬৪১৭৩
                 </span>
               </p>
 

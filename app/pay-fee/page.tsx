@@ -259,7 +259,7 @@ export default function PayFeePage() {
               className="text-[#C8102E] font-black hover:underline cursor-pointer flex items-center gap-1 group/call"
               title="কল করতে ও নম্বর কপি করতে ক্লিক করুন"
             >
-              <span>০১৭১২৫৯২৫১৯</span>
+              <span>০১৭২৩৪৬৪১৭৩</span>
               <FaCopy className="w-2.5 h-2.5 opacity-60 group-hover/call:opacity-100 transition-opacity" />
             </a>
           </div>
@@ -801,7 +801,7 @@ export default function PayFeePage() {
                   title="কল করতে ও নম্বর কপি করতে ক্লিক করুন"
                 >
                   <FaPhone className="w-3 h-3 text-emerald-400" />
-                  <span>০১৭১২৫৯২৫১৯</span>
+                  <span>০১৭২৩৪৬৪১৭৩</span>
                   <FaCopy className="w-2.5 h-2.5 opacity-60 group-hover/call:opacity-100 transition-opacity" />
                 </a>
               </div>

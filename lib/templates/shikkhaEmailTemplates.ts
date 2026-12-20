@@ -387,7 +387,7 @@ export function paymentStatusUpdateTemplate({
       </tr>
       <tr>
         <td style="background-color:#f8fafc;border-top:1px solid #e2e8f0;padding:10px 18px;font-size:11.5px;color:#64748b;text-align:center;">
-          নীলফামারী ক্যাডেট একাডেমি ডিজিটাল রসিদ • হেল্পলাইন: ০১৭১২৫৯২৫১৯
+          নীলফামারী ক্যাডেট একাডেমি ডিজিটাল রসিদ • হেল্পলাইন: ০১৭২৩৪৬৪১৭৩
         </td>
       </tr>
     </table>

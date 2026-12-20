@@ -84,7 +84,8 @@ const SHOP_URL =
 const INSTANT_SITE_INDEX = [
   {
     id: "page-shop",
-    title: "নীলফামারী ক্যাডেট একাডেমি শপ — বই ও শিক্ষা সামগ্রী (Nilphamari Cadet Academy Shop)",
+    title:
+      "নীলফামারী ক্যাডেট একাডেমি শপ — বই ও শিক্ষা সামগ্রী (Nilphamari Cadet Academy Shop)",
     subtitle:
       "একাডেমিক বই, খাতা, স্টেশনারি, ক্যালকুলেটর ও শিক্ষা উপকরণ অর্ডার করুন",
     categoryLabel: "শপ",
@@ -120,16 +121,18 @@ const INSTANT_SITE_INDEX = [
       "লক্ষ্য, রূপকল্প ও একাডেমিক বৈশিষ্ট্যসমূহ • আনন্দবাবুর পুল, নীলফামারী সদর",
     categoryLabel: "আমাদের সম্পর্কে",
     href: "/about",
-    keywords: "about আমাদের সম্পর্কে নীলফামারী ক্যাডেট একাডেমি সম্পর্কে লক্ষ্য উদ্দেশ্য",
+    keywords:
+      "about আমাদের সম্পর্কে নীলফামারী ক্যাডেট একাডেমি সম্পর্কে লক্ষ্য উদ্দেশ্য",
   },
   {
     id: "page-chairman",
     title: "চেয়ারম্যানের বার্তা (রবিউল ইসলাম)",
-    subtitle: "নীলফামারী ক্যাডেট একাডেমি একাডেমির চেয়ারম্যান ও পরিচালকের শুভেচ্ছা বার্তা",
+    subtitle:
+      "নীলফামারী ক্যাডেট একাডেমি একাডেমির চেয়ারম্যান ও পরিচালকের শুভেচ্ছা বার্তা",
     categoryLabel: "আমাদের সম্পর্কে",
     href: "/chairman-message",
     keywords:
-      "chairman director message চেয়ারম্যানের বার্তা পরিচালকের বার্তা রবিউল ইসলাম",
+      "chairman director message চেয়ারম্যানের বার্তা পরিচালকের বার্তাসুজন হোসেন ",
   },
   {
     id: "page-notices",
@@ -1483,7 +1486,7 @@ export default function Navbar() {
               title="কল করতে ও নম্বর কপি করতে ক্লিক করুন"
             >
               <FaPhone className="text-emerald-400" />
-              <span>হেল্পলাইন: ০১৭১২৫৯২৫১৯</span>
+              <span>হেল্পলাইন: ০১৭২৩৪৬৪১৭৩</span>
             </a>
           </div>
 
@@ -1566,8 +1569,8 @@ export default function Navbar() {
                           <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-[0_24px_60px_rgba(10,30,60,0.22)] border border-slate-200/90 p-3.5 space-y-2.5">
                             <div className="px-2 pt-0.5 pb-2 border-b border-slate-100 flex items-center justify-between">
                               <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                                নীলফামারী ক্যাডেট একাডেমি স্মার্ট ইউটিলিটি টুলস (২২টি ফ্রি
-                                টুল)
+                                নীলফামারী ক্যাডেট একাডেমি স্মার্ট ইউটিলিটি টুলস
+                                (২২টি ফ্রি টুল)
                               </span>
                               <span className="text-[10px] font-extrabold text-[#0d6efd] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
                                 ১০০% ফ্রি
@@ -1735,7 +1738,7 @@ export default function Navbar() {
                                     </span>
                                   </div>
                                   <p className="text-xs text-slate-600 font-medium leading-relaxed mt-0.5">
-                                    প্রতিষ্ঠাতা ও পরিচালক মোঃ রবিউল ইসলামের
+                                    প্রতিষ্ঠাতা ও পরিচালক মোঃ সুজন হোসেন ের
                                     দিকনির্দেশনামূলক বার্তা।
                                   </p>
                                 </div>

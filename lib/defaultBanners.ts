@@ -11,7 +11,7 @@ export interface BannerItem {
 export const DEFAULT_BANNERS: BannerItem[] = [
   {
     id: 'banner-1794223243604',
-    title: 'নীলফামারী ক্যাডেট একাডেমি একটি কোচিং সেন্টার নয়, এটি একটি আয়োজন সফল শিক্ষা পরিবার — রবিউল ইসলাম',
+    title: 'নীলফামারী ক্যাডেট একাডেমি একটি কোচিং সেন্টার নয়, এটি একটি আয়োজন সফল শিক্ষা পরিবার —সুজন হোসেন ',
     imageUrl: '/banners/banner1.webp',
     linkUrl: '/chairman-message',
     displayOrder: 1,

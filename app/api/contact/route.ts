@@ -110,7 +110,7 @@ export async function POST(req: Request) {
     sendBrandEmail({
       to: email,
       subject: `আপনার বার্তা পৌঁছেছে (${inquiry.id}) — নীলফামারী ক্যাডেট একাডেমি`,
-      text: `প্রিয় ${name}, নীলফামারী ক্যাডেট একাডেমিতে বার্তা পাঠানোর জন্য ধন্যবাদ। আপনার রেফারেন্স আইডি: ${inquiry.id}। আমাদের টিম দ্রুত উত্তর দেবে। জরুরি প্রয়োজনে: ০১৭১২৫৯২৫১৯।`,
+      text: `প্রিয় ${name}, নীলফামারী ক্যাডেট একাডেমিতে বার্তা পাঠানোর জন্য ধন্যবাদ। আপনার রেফারেন্স আইডি: ${inquiry.id}। আমাদের টিম দ্রুত উত্তর দেবে। জরুরি প্রয়োজনে: ০১৭২৩৪৬৪১৭৩।`,
       buildHtml: (useCid) => {
         const { siteUrl } = getBrandImageUrls(useCid);
         return renderBrandCardEmail({
@@ -132,7 +132,7 @@ export async function POST(req: Request) {
               <div><strong>আপনার বার্তা:</strong> ${escapeHtml(message)}</div>
             </div>
             <p style="margin:0;font-size:13px;color:#64748b;">
-              জরুরি প্রয়োজনে প্রতিদিন সকাল ৮টা – রাত ৯টার মধ্যে কল বা হোয়াটসঅ্যাপ করুন: <strong>০১৭১২৫৯২৫১৯</strong>
+              জরুরি প্রয়োজনে প্রতিদিন সকাল ৮টা – রাত ৯টার মধ্যে কল বা হোয়াটসঅ্যাপ করুন: <strong>০১৭২৩৪৬৪১৭৩</strong>
             </p>
           `,
           ctaPrimary: {

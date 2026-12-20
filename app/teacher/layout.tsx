@@ -24,7 +24,7 @@ export const metadata = buildRouteMetadata({
   title:
     "টিচার পোর্টাল — ১ ক্লিকে প্রশ্ন তৈরি, OMR স্ক্যানার, স্মার্টবোর্ড ও PDF টুলস (৩ মাস ফ্রি)",
   description:
-    "বাংলাদেশের শিক্ষক, স্কুল ও কোচিং সেন্টারের জন্য ১ ক্লিকে NCTB প্রশ্নপত্র তৈরি (Question Studio), A4 OMR শিট মেকার ও মোবাইল ক্যামেরা OMR স্ক্যানার, ক্লাসরুম স্মার্টবোর্ড ও লোগো ওয়াটারমার্ক PDF টুলস। ৩ মাস (৯০ দিন) ফ্রি ট্রায়াল — হেল্পলাইন ০১৭১২৫৯২৫১৯।",
+    "বাংলাদেশের শিক্ষক, স্কুল ও কোচিং সেন্টারের জন্য ১ ক্লিকে NCTB প্রশ্নপত্র তৈরি (Question Studio), A4 OMR শিট মেকার ও মোবাইল ক্যামেরা OMR স্ক্যানার, ক্লাসরুম স্মার্টবোর্ড ও লোগো ওয়াটারমার্ক PDF টুলস। ৩ মাস (৯০ দিন) ফ্রি ট্রায়াল — হেল্পলাইন ০১৭২৩৪৬৪১৭৩।",
   path: "/teacher",
   keywords: TEACHER_GLOBAL_KEYWORDS,
   ogAlt: "নীলফামারী ক্যাডেট একাডেমি স্মার্ট টিচার পোর্টাল ও OMR স্ক্যানার",
@@ -182,7 +182,9 @@ export default async function TeacherLayout({
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
           <TeacherActionGuard
             initialAuthenticated={isLoggedIn}
-            initialRole={(session?.user as { role?: string } | undefined)?.role || null}
+            initialRole={
+              (session?.user as { role?: string } | undefined)?.role || null
+            }
             initialHasInstitution={Boolean(institution?.institutionName)}
           >
             {children}

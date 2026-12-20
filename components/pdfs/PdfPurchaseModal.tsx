@@ -264,7 +264,7 @@ export default function PdfPurchaseModal({
                     : "উপায়"}{" "}
               অ্যাকাউন্ট থেকে{" "}
               <strong className="font-bn-normal text-slate-900">
-                ০১৭১২৫৯২৫১৯
+                ০১৭২৩৪৬৪১৭৩
               </strong>{" "}
               নম্বরে সেন্ড মানি করে <strong>৳{pdf.price}</strong> টাকা পাঠান।
               এরপর নিচের ফর্মে TrxID ও ফোন নম্বর দিয়ে সাবমিট করুন।

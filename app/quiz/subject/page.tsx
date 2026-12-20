@@ -2910,7 +2910,7 @@ function SubjectDetailsContent() {
                     className="font-bold text-[#C8102E] hover:underline flex items-center gap-1"
                   >
                     <FaPhone className="w-2.5 h-2.5" />
-                    <span>০১৭১২৫৯২৫১৯</span>
+                    <span>০১৭২৩৪৬৪১৭৩</span>
                   </a>
                 </div>
               </div>

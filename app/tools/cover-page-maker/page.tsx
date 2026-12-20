@@ -13,9 +13,13 @@ export default function CoverPageMakerPage() {
   const [studentName, setStudentName] = useState("মোঃ আল-আমিন ইসলাম");
   const [classInfo, setClassInfo] = useState("দশম শ্রেণি • বিজ্ঞান বিভাগ");
   const [roll, setRoll] = useState("১০১");
-  const [teacherName, setTeacherName] = useState("মোঃ রবিউল ইসলাম");
+  const [teacherName, setTeacherName] = useState("মোঃ সুজন হোসেন ");
   const [submitDate, setSubmitDate] = useState(
-    new Date().toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric" })
+    new Date().toLocaleDateString("bn-BD", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    }),
   );
 
   return (
@@ -23,7 +27,9 @@ export default function CoverPageMakerPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
         <div>
           <div className="flex items-center gap-2 text-xs font-bold text-slate-500 mb-1">
-            <Link href="/" className="hover:text-slate-800">হোম</Link>
+            <Link href="/" className="hover:text-slate-800">
+              হোম
+            </Link>
             <span>/</span>
             <span>টুলস</span>
             <span>/</span>
@@ -33,7 +39,8 @@ export default function CoverPageMakerPage() {
             অ্যাসাইনমেন্ট ও ল্যাব রিপোর্ট কভার পেজ মেকার
           </h1>
           <p className="text-xs text-slate-500 font-medium">
-            নাম, রোল ও বিষয় লিখে ১ ক্লিকে সুন্দর প্রিন্ট-রেডি অ্যাসাইনমেন্ট কভার পেজ তৈরি করুন।
+            নাম, রোল ও বিষয় লিখে ১ ক্লিকে সুন্দর প্রিন্ট-রেডি অ্যাসাইনমেন্ট কভার
+            পেজ তৈরি করুন।
           </p>
         </div>
 
@@ -54,14 +61,26 @@ export default function CoverPageMakerPage() {
             <FaFileLines className="text-[#0d6efd]" /> তথ্য পূরণ করুন
           </h2>
           {[
-            { label: "প্রতিষ্ঠানের নাম", val: institution, set: setInstitution },
-            { label: "ধরন (Assignment / Lab Report)", val: docType, set: setDocType },
+            {
+              label: "প্রতিষ্ঠানের নাম",
+              val: institution,
+              set: setInstitution,
+            },
+            {
+              label: "ধরন (Assignment / Lab Report)",
+              val: docType,
+              set: setDocType,
+            },
             { label: "বিষয়", val: subject, set: setSubject },
             { label: "শিরোনাম / টপিক", val: topic, set: setTopic },
             { label: "শিক্ষার্থীর নাম", val: studentName, set: setStudentName },
             { label: "শ্রেণি ও বিভাগ", val: classInfo, set: setClassInfo },
             { label: "রোল / আইডি", val: roll, set: setRoll },
-            { label: "জমা গ্রহীতা শিক্ষক", val: teacherName, set: setTeacherName },
+            {
+              label: "জমা গ্রহীতা শিক্ষক",
+              val: teacherName,
+              set: setTeacherName,
+            },
             { label: "জমাদানের তারিখ", val: submitDate, set: setSubmitDate },
           ].map((f) => (
             <div key={f.label}>
@@ -107,7 +126,9 @@ export default function CoverPageMakerPage() {
                 <p className="text-[10px] font-black uppercase text-[#0d6efd]">
                   প্রস্তুতকারী (Submitted By)
                 </p>
-                <p className="font-black text-slate-900 text-sm">{studentName}</p>
+                <p className="font-black text-slate-900 text-sm">
+                  {studentName}
+                </p>
                 <p className="font-semibold text-slate-600">{classInfo}</p>
                 <p className="font-bold text-slate-700">রোল নং: {roll}</p>
               </div>
@@ -115,7 +136,9 @@ export default function CoverPageMakerPage() {
                 <p className="text-[10px] font-black uppercase text-[#0d6efd]">
                   জমা গ্রহীতা (Submitted To)
                 </p>
-                <p className="font-black text-slate-900 text-sm">{teacherName}</p>
+                <p className="font-black text-slate-900 text-sm">
+                  {teacherName}
+                </p>
                 <p className="font-semibold text-slate-600">{institution}</p>
                 <p className="font-bold text-slate-700">তারিখ: {submitDate}</p>
               </div>

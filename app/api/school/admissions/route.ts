@@ -100,6 +100,7 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const {
+      academicYear,
       studentName,
       studentNameBn,
       gender,
@@ -120,6 +121,7 @@ export async function POST(req: NextRequest) {
       feeAmount,
       paymentMethod,
       trxId,
+      extraDetails,
     } = body;
 
     if (!studentName || !applyingClass || !guardianName || !guardianPhone) {
@@ -137,7 +139,7 @@ export async function POST(req: NextRequest) {
     const created = await prisma.admissionApplication.create({
       data: {
         applicationNo,
-        academicYear: String(new Date().getFullYear()),
+        academicYear: String(academicYear || new Date().getFullYear()),
         studentName: String(studentName).trim(),
         studentNameBn: studentNameBn ? String(studentNameBn).trim() : null,
         gender: gender || "Male",
@@ -147,7 +149,10 @@ export async function POST(req: NextRequest) {
         applyingClass: Number(applyingClass),
         previousSchool: previousSchool || null,
         photoUrl: photoUrl || null,
-        documentUrls: documentUrls || null,
+        documentUrls: {
+          ...(typeof documentUrls === "object" && documentUrls ? documentUrls : {}),
+          ...(typeof extraDetails === "object" && extraDetails ? extraDetails : {}),
+        },
         fatherName: fatherName || null,
         motherName: motherName || null,
         guardianName: String(guardianName).trim(),

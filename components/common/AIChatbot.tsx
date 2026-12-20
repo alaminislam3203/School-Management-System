@@ -3051,7 +3051,7 @@ export default function AIChatbot() {
                       <button
                         type="submit"
                         disabled={gateSubmitting}
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0F2C59] hover:bg-[#0A1E3C] text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer disabled:opacity-50"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0F2C59] hover:bg-[#772B91] text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer disabled:opacity-50"
                       >
                         {gateSubmitting ? (
                           <span>অপেক্ষা করুন...</span>
@@ -3084,7 +3084,7 @@ export default function AIChatbot() {
             </div>
           )}
           {/* Header — Nilphamari Cadet Academy Deep Navy + Signature Crimson */}
-          <div className="bg-gradient-to-r from-[#051e36] via-[#0A1E3C] to-[#0F2C59] text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
+          <div className="bg-gradient-to-r from-[#051e36] via-[#772B91] to-[#0F2C59] text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="relative w-10 h-10 rounded-xl p-1 shadow-sm shrink-0 flex items-center justify-center">
                 <img

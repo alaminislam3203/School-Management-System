@@ -206,7 +206,7 @@ export default function AdminCoachingFeesManager({
   return (
     <div className="space-y-6">
       {/* 1. TOP HEADER & SUMMARY */}
-      <div className="bg-gradient-to-r from-[#0A1E3C] via-[#0F2C59] to-[#200A18] text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 print:hidden">
+      <div className="bg-gradient-to-r from-[#772B91] via-[#0F2C59] to-[#200A18] text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 print:hidden">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500 text-slate-950 text-xs font-black">
             <TbCashBanknote className="w-4 h-4" />
@@ -325,7 +325,7 @@ export default function AdminCoachingFeesManager({
               onClick={() => setStatusFilter(tab.id)}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                 statusFilter === tab.id
-                  ? "bg-[#0A1E3C] text-white shadow-xs"
+                  ? "bg-[#772B91] text-white shadow-xs"
                   : "bg-slate-100 hover:bg-slate-200 text-slate-700"
               }`}
             >
@@ -392,7 +392,7 @@ export default function AdminCoachingFeesManager({
               </div>
               <button
                 type="submit"
-                className="px-4 py-2 rounded-xl bg-[#0A1E3C] hover:bg-black text-white text-xs font-bold transition cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#772B91] hover:bg-black text-white text-xs font-bold transition cursor-pointer"
               >
                 খুঁজুন
               </button>
@@ -625,7 +625,7 @@ export default function AdminCoachingFeesManager({
                             <button
                               type="button"
                               onClick={() => handleApprove(record)}
-                              className="px-2.5 py-1 bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-xs cursor-pointer active:scale-95"
+                              className="px-2.5 py-1 bg-[#facc15] hover:bg-[#772B91] text-slate-950 hover:text-white rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-xs cursor-pointer active:scale-95"
                               title="অনুমোদন করুন"
                             >
                               <FaCheck className="w-3 h-3" />
@@ -808,7 +808,7 @@ export default function AdminCoachingFeesManager({
                       <button
                         type="button"
                         onClick={() => handleApprove(record)}
-                        className="flex-1 py-2 rounded-xl bg-[#facc15] hover:bg-[#0A1E3C] active:scale-98 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-sm transition cursor-pointer"
+                        className="flex-1 py-2 rounded-xl bg-[#facc15] hover:bg-[#772B91] active:scale-98 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-sm transition cursor-pointer"
                       >
                         <FaCheck className="w-3.5 h-3.5" />
                         <span>অনুমোদন</span>

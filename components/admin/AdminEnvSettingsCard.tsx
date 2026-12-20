@@ -207,7 +207,7 @@ export default function AdminEnvSettingsCard({
       className="bg-white rounded-3xl shadow-xs border border-slate-200 overflow-hidden"
     >
       {/* Header */}
-      <div className="px-6 py-5 bg-gradient-to-r from-[#0A1E3C] via-[#102A52] to-[#1E3A8A] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="px-6 py-5 bg-gradient-to-r from-[#772B91] via-[#102A52] to-[#1E3A8A] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="w-11 h-11 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
             <FaKey className="w-5 h-5 text-amber-300" />
@@ -335,7 +335,7 @@ export default function AdminEnvSettingsCard({
                 onClick={() => setActiveGroup(g.id)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition cursor-pointer ${
                   isActive
-                    ? "bg-[#0A1E3C] text-white shadow-xs"
+                    ? "bg-[#772B91] text-white shadow-xs"
                     : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                 }`}
               >

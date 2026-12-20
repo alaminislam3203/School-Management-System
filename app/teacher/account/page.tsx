@@ -254,7 +254,7 @@ export default function TeacherAccountPage() {
           <div className="p-4 sm:p-5 bg-slate-50 rounded-2xl border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <div className="relative shrink-0">
-                <div className="w-20 h-20 rounded-2xl overflow-hidden border-2 border-[#772B91] bg-[#0A1E3C] text-white flex items-center justify-center text-2xl font-black shadow-sm">
+                <div className="w-20 h-20 rounded-2xl overflow-hidden border-2 border-[#772B91] bg-[#772B91] text-white flex items-center justify-center text-2xl font-black shadow-sm">
                   {profile.image ? (
                     <img
                       src={profile.image}
@@ -302,7 +302,7 @@ export default function TeacherAccountPage() {
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={uploading}
-              className="px-4 py-2 rounded-xl bg-[#0A1E3C] hover:bg-slate-800 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+              className="px-4 py-2 rounded-xl bg-[#772B91] hover:bg-slate-800 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
             >
               {uploading ? "আপলোড হচ্ছে..." : "ছবি পরিবর্তন"}
             </button>

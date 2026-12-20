@@ -1353,7 +1353,7 @@ export default function QuizPage() {
       ───────────────────────────────────────────────────────────── */}
       <section className="space-y-3 sm:space-y-4">
         {/* Top Compact Info & Student Capsule Bar (Same balanced layout on mobile & desktop, scaled down) */}
-        <div className="bg-gradient-to-r from-[#0A1E3C] via-[#0F2C59] to-[#1A0E2A] text-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-7 shadow-xl border border-slate-700/40 relative overflow-hidden">
+        <div className="bg-gradient-to-r from-[#772B91] via-[#0F2C59] to-[#1A0E2A] text-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-7 shadow-xl border border-slate-700/40 relative overflow-hidden">
           {/* Subtle Glows */}
           <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#772B91]/20 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute -bottom-12 -left-12 w-48 h-48 bg-blue-500/15 rounded-full blur-3xl pointer-events-none" />
@@ -1526,7 +1526,7 @@ export default function QuizPage() {
       ───────────────────────────────────────────────────────────── */}
       <section id="class-selection-section" className="space-y-4">
         <div className="text-center space-y-1">
-          <h2 className="text-xl sm:text-2xl font-black text-[#0A1E3C]">
+          <h2 className="text-xl sm:text-2xl font-black text-[#772B91]">
             শ্রেণি নির্বাচন করুন
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 font-medium">
@@ -1601,7 +1601,7 @@ export default function QuizPage() {
                     </span>
                   )}
                 </div>
-                <h3 className="text-xl sm:text-2xl font-black text-[#0A1E3C]">
+                <h3 className="text-xl sm:text-2xl font-black text-[#772B91]">
                   {activeTestTitle}
                 </h3>
                 <p className="text-xs text-slate-500 font-medium">
@@ -1658,7 +1658,7 @@ export default function QuizPage() {
             {/* Results Score Banner & Mistakes Filter Bar (Visible after Submission) */}
             {isSubmitted && (
               <div className="space-y-3 sm:space-y-4">
-                <div className="p-4 sm:p-6 rounded-2xl bg-gradient-to-r from-slate-900 to-[#0A1E3C] text-white flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-6 shadow-xl">
+                <div className="p-4 sm:p-6 rounded-2xl bg-gradient-to-r from-slate-900 to-[#772B91] text-white flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-6 shadow-xl">
                   <div className="space-y-1 text-center sm:text-left">
                     <div className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs text-amber-300 font-bold bg-white/10 px-2.5 sm:px-3 py-0.5 rounded-full">
                       <FaAward /> পরীক্ষার ফলাফল ও মূল্যায়ন
@@ -1716,7 +1716,7 @@ export default function QuizPage() {
                       onClick={() => setReviewFilter("all")}
                       className={`px-3 py-1 rounded-xl text-xs font-black transition cursor-pointer ${
                         reviewFilter === "all"
-                          ? "bg-[#0A1E3C] text-white shadow-xs"
+                          ? "bg-[#772B91] text-white shadow-xs"
                           : "bg-white text-slate-700 hover:bg-slate-200"
                       }`}
                     >
@@ -1796,7 +1796,7 @@ export default function QuizPage() {
                     >
                       {/* Question Title */}
                       <div className="flex items-start gap-2.5">
-                        <span className="w-6 h-6 rounded-lg bg-[#0A1E3C] text-white flex items-center justify-center text-xs font-black shrink-0 mt-0.5">
+                        <span className="w-6 h-6 rounded-lg bg-[#772B91] text-white flex items-center justify-center text-xs font-black shrink-0 mt-0.5">
                           {qIdx + 1}
                         </span>
                         <p className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
@@ -1915,7 +1915,7 @@ export default function QuizPage() {
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-red-700 bg-red-50 px-3 py-0.5 rounded-full border border-red-200 mb-1">
               <FaClipboardList /> শিক্ষক কর্তৃক নির্ধারিত ক্লাস টেস্ট
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-[#0A1E3C]">
+            <h2 className="text-xl sm:text-2xl font-black text-[#772B91]">
               {selectedClass
                 ? `${toBengaliClass(selectedClass)} শ্রেণির লাইভ কাস্টম এক্সাম`
                 : "লাইভ কাস্টম এক্সাম"}
@@ -2012,7 +2012,7 @@ export default function QuizPage() {
                   <button
                     type="button"
                     onClick={() => handleStartCustomExam(exam)}
-                    className="w-full py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-[#0A1E3C] to-[#C8102E] hover:from-[#122A54] hover:to-[#A50D26] text-white font-black text-[11px] sm:text-xs shadow-xs transition transform active:scale-98 flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="w-full py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-[#772B91] to-[#C8102E] hover:from-[#122A54] hover:to-[#A50D26] text-white font-black text-[11px] sm:text-xs shadow-xs transition transform active:scale-98 flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <span>টেস্ট দিন</span>
                     {hasCode ? (
@@ -2038,7 +2038,7 @@ export default function QuizPage() {
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-3">
           <div>
-            <h2 className="text-xl sm:text-2xl font-black text-[#0A1E3C]">
+            <h2 className="text-xl sm:text-2xl font-black text-[#772B91]">
               {selectedClass
                 ? selectedClass === 9 || selectedClass === 10
                   ? "৯ম-১০ম (SSC) শ্রেণির বিষয় নির্বাচন করুন"
@@ -2147,7 +2147,7 @@ export default function QuizPage() {
                 onClick={() => setSelectedGroup("compulsory")}
                 className={`py-2 px-3 rounded-xl text-xs font-black transition border flex items-center justify-center gap-2 ${
                   selectedGroup === "compulsory"
-                    ? "bg-[#0A1E3C] text-white border-[#0A1E3C] shadow-sm"
+                    ? "bg-[#772B91] text-white border-[#772B91] shadow-sm"
                     : "bg-slate-50 text-slate-700 hover:bg-slate-100 hover:border-slate-300 border-slate-200"
                 }`}
               >
@@ -2252,7 +2252,7 @@ export default function QuizPage() {
           <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C8102E] bg-red-50 px-3 py-0.5 rounded-full border border-red-200 mb-1">
             <FaGem /> বিশেষ অফার ও প্যাকেজ
           </div>
-          <h2 className="text-xl sm:text-2xl font-black text-[#0A1E3C]">
+          <h2 className="text-xl sm:text-2xl font-black text-[#772B91]">
             স্পেশাল মডেল টেস্ট প্যাকেজ
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 font-medium">
@@ -2435,7 +2435,7 @@ export default function QuizPage() {
               <FaAward className="w-2.5 h-2.5 sm:w-3 sm:h-3" /> মেধা তালিকা ও
               র‍্যাঙ্কিং
             </div>
-            <h2 className="text-base sm:text-2xl font-black text-[#0A1E3C]">
+            <h2 className="text-base sm:text-2xl font-black text-[#772B91]">
               Result Board (লিডারবোর্ড)
             </h2>
             <p className="text-[10px] sm:text-xs text-slate-500 font-medium">
@@ -2846,7 +2846,7 @@ export default function QuizPage() {
                               onClick={() => setPaymentTargetSubject(sub.name)}
                               className={`p-2 rounded-xl text-left text-xs font-bold transition border flex items-center gap-1.5 cursor-pointer ${
                                 isSelected
-                                  ? "bg-[#0A1E3C] text-white border-[#0A1E3C] shadow-xs"
+                                  ? "bg-[#772B91] text-white border-[#772B91] shadow-xs"
                                   : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
                               }`}
                             >

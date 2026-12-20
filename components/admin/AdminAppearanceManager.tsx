@@ -202,7 +202,7 @@ export default function AdminAppearanceManager() {
             <FaPalette className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-sm sm:text-base font-black text-[#0A1E3C]">
+            <h2 className="text-sm sm:text-base font-black text-[#772B91]">
               গ্লোবাল থিম ও ফন্ট কাস্টমাইজার (সব পেজ ও ড্যাশবোর্ড)
             </h2>
             <p className="text-xs text-slate-500">
@@ -246,7 +246,7 @@ export default function AdminAppearanceManager() {
       <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200 p-5 sm:p-6 space-y-4 shadow-2xs">
         <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
           <div>
-            <h3 className="text-sm sm:text-base font-black text-[#0A1E3C]">
+            <h3 className="text-sm sm:text-base font-black text-[#772B91]">
               ১. ১-ক্লিক রেডিমেড থিম প্যালেট
             </h3>
             <p className="text-xs text-slate-500">
@@ -296,7 +296,7 @@ export default function AdminAppearanceManager() {
                   )}
                 </div>
 
-                <h4 className="text-xs sm:text-sm font-black text-[#0A1E3C]">
+                <h4 className="text-xs sm:text-sm font-black text-[#772B91]">
                   {preset.name}
                 </h4>
                 <p className="text-[11px] text-slate-500 mt-0.5">
@@ -313,7 +313,7 @@ export default function AdminAppearanceManager() {
         <div className="flex items-center gap-2 pb-3 border-b border-slate-100">
           <FaSliders className="w-4 h-4 text-[#772B91]" />
           <div>
-            <h3 className="text-sm sm:text-base font-black text-[#0A1E3C]">
+            <h3 className="text-sm sm:text-base font-black text-[#772B91]">
               ২. কাস্টম কালার টিউনিং
             </h3>
             <p className="text-xs text-slate-500">
@@ -378,7 +378,7 @@ export default function AdminAppearanceManager() {
           <div className="flex items-center gap-2 pb-3 border-b border-slate-100">
             <FaFont className="w-4 h-4 text-[#772B91]" />
             <div>
-              <h3 className="text-sm sm:text-base font-black text-[#0A1E3C]">
+              <h3 className="text-sm sm:text-base font-black text-[#772B91]">
                 ৩. বাংলা ও ইংরেজি ফন্ট নির্বাচন
               </h3>
               <p className="text-xs text-slate-500">
@@ -408,7 +408,7 @@ export default function AdminAppearanceManager() {
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-black text-[#0A1E3C]">
+                      <span className="text-xs font-black text-[#772B91]">
                         {font.label}
                       </span>
                       {active && (
@@ -446,7 +446,7 @@ export default function AdminAppearanceManager() {
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-black text-[#0A1E3C]">
+                      <span className="text-xs font-black text-[#772B91]">
                         {font.label}
                       </span>
                       {active && (
@@ -484,7 +484,7 @@ export default function AdminAppearanceManager() {
                         : "border-slate-200 bg-slate-50/60 hover:bg-white"
                     }`}
                   >
-                    <p className="text-xs font-black text-[#0A1E3C]">
+                    <p className="text-xs font-black text-[#772B91]">
                       {font.label}
                     </p>
                     <p
@@ -518,7 +518,7 @@ export default function AdminAppearanceManager() {
                       onClick={() => handleFontChange({ fontScale: sc.id })}
                       className={`py-2 px-2 rounded-xl text-[11px] font-bold border transition cursor-pointer ${
                         settings.fontScale === sc.id
-                          ? "bg-[#0A1E3C] text-white border-[#0A1E3C]"
+                          ? "bg-[#772B91] text-white border-[#772B91]"
                           : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
                       }`}
                     >
@@ -587,7 +587,7 @@ export default function AdminAppearanceManager() {
         <div className="lg:col-span-5 bg-white rounded-2xl sm:rounded-3xl border border-slate-200 p-5 sm:p-6 space-y-4 shadow-2xs">
           <div className="flex items-center gap-2 pb-3 border-b border-slate-100">
             <FaEye className="w-4 h-4 text-emerald-600" />
-            <h3 className="text-sm sm:text-base font-black text-[#0A1E3C]">
+            <h3 className="text-sm sm:text-base font-black text-[#772B91]">
               লাইভ থিম ও ফন্ট প্রিভিউ
             </h3>
           </div>

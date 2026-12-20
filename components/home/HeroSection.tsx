@@ -289,7 +289,7 @@ export default function HeroSection() {
                       </span>
                     </span>
 
-                    <span className="text-xs sm:text-sm font-bold text-[#0A1E3C] group-hover/item:text-[#C8102E] truncate transition-colors">
+                    <span className="text-xs sm:text-sm font-bold text-[#772B91] group-hover/item:text-[#C8102E] truncate transition-colors">
                       {notice.title}
                     </span>
                   </Link>

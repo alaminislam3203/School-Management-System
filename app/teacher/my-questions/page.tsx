@@ -697,7 +697,7 @@ export default function MyQuestionsPage() {
                                 <button
                                   type="button"
                                   onClick={() => handleOpenInSmartboard(q)}
-                                  className="w-full text-left px-3 py-2.5 bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white rounded-lg flex items-center gap-2.5 font-semibold transition-colors shadow-xs my-1 cursor-pointer"
+                                  className="w-full text-left px-3 py-2.5 bg-[#facc15] hover:bg-[#772B91] text-slate-950 hover:text-white rounded-lg flex items-center gap-2.5 font-semibold transition-colors shadow-xs my-1 cursor-pointer"
                                 >
                                   <FaTv className="w-3.5 h-3.5 text-white" />
                                   <span>স্মার্টবোর্ডে চালু করুন</span>
@@ -991,7 +991,7 @@ export default function MyQuestionsPage() {
                   href={`/teacher/omr/tokens?manage=${encodeURIComponent(
                     omrTokenModal.token,
                   )}`}
-                  className="w-full sm:flex-1 py-2.5 px-4 rounded-xl bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white text-xs font-bold font-bangla flex items-center justify-center gap-1.5 shadow-xs transition-colors"
+                  className="w-full sm:flex-1 py-2.5 px-4 rounded-xl bg-[#facc15] hover:bg-[#772B91] text-slate-950 hover:text-white text-xs font-bold font-bangla flex items-center justify-center gap-1.5 shadow-xs transition-colors"
                 >
                   <span>টোকেন ম্যানেজ</span>
                   <FaArrowUpRightFromSquare className="w-3 h-3" />

@@ -39,7 +39,7 @@ export default function ConfirmApplicationPage() {
         <AdmissionTopNav />
 
         <div className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-xs space-y-6">
-          <div className="w-full bg-slate-100 border-y border-slate-200 py-3 px-4 text-center text-lg sm:text-xl font-bold text-[#0A1E3C] rounded-lg">
+          <div className="w-full bg-slate-100 border-y border-slate-200 py-3 px-4 text-center text-lg sm:text-xl font-bold text-[#772B91] rounded-lg">
             Enter your Application ID
           </div>
 
@@ -74,7 +74,7 @@ export default function ConfirmApplicationPage() {
         {app && (
           <div className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-xs space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-3">
-              <h2 className="text-lg font-extrabold text-[#0A1E3C] flex items-center gap-2">
+              <h2 className="text-lg font-extrabold text-[#772B91] flex items-center gap-2">
                 <FaCircleCheck className="text-emerald-600" /> আবেদন স্ট্যাটাস ও তথ্য
               </h2>
               <span

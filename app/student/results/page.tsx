@@ -90,7 +90,7 @@ export default function StudentResultsPage() {
 
   return (
     <div className="space-y-6 max-w-6xl mx-auto pb-12">
-      <div className="bg-gradient-to-r from-[#051e36] via-[#0A1E3C] to-[#163E7A] text-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
+      <div className="bg-gradient-to-r from-[#051e36] via-[#772B91] to-[#163E7A] text-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
         <div className="space-y-1">
           <span className="inline-flex items-center gap-1.5 bg-white/10 px-2.5 py-0.5 rounded-full text-[10px] font-bold text-[#facc15] border border-white/15">
             <FaAward /> আমার মার্কশিট ও ফলাফল
@@ -125,7 +125,7 @@ export default function StudentResultsPage() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-bold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#772B91] text-white text-xs font-bold cursor-pointer"
             >
               <FaPrint className="w-3.5 h-3.5" />
               <span>মার্কশিট প্রিন্ট করুন</span>
@@ -183,7 +183,7 @@ export default function StudentResultsPage() {
                 <button
                   type="button"
                   onClick={() => openMarksheet(r)}
-                  className="w-full py-2.5 px-4 rounded-xl bg-[#0A1E3C] hover:bg-[#772B91] text-white text-xs font-bold transition cursor-pointer"
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#772B91] hover:bg-[#772B91] text-white text-xs font-bold transition cursor-pointer"
                 >
                   ডিজিটাল মার্কশিট দেখুন ও প্রিন্ট করুন
                 </button>

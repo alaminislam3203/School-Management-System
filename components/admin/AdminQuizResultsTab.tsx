@@ -153,7 +153,7 @@ export default function AdminQuizResultsTab({ initialExamId }: AdminQuizResultsT
   return (
     <div className="space-y-6">
       {/* 1. TOP HEADER & SUMMARY */}
-      <div className="bg-gradient-to-r from-[#0A1E3C] via-[#0F2C59] to-[#200A18] text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 print:hidden">
+      <div className="bg-gradient-to-r from-[#772B91] via-[#0F2C59] to-[#200A18] text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 print:hidden">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500 text-slate-900 text-xs font-black">
             <FaAward className="w-3.5 h-3.5" />
@@ -296,7 +296,7 @@ export default function AdminQuizResultsTab({ initialExamId }: AdminQuizResultsT
               </div>
               <button
                 type="submit"
-                className="px-4 py-2 rounded-xl bg-[#0A1E3C] hover:bg-black text-white text-xs font-bold transition"
+                className="px-4 py-2 rounded-xl bg-[#772B91] hover:bg-black text-white text-xs font-bold transition"
               >
                 খুঁজুন
               </button>

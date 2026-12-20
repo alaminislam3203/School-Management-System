@@ -28,7 +28,7 @@ export default function DualAudienceStrip() {
             <span>শিক্ষার্থী ও অভিভাবকদের জন্য (শ্রেণি ৪–১২)</span>
           </div>
 
-          <h2 className="text-lg sm:text-xl font-black text-[#0A1E3C] leading-snug">
+          <h2 className="text-lg sm:text-xl font-black text-[#772B91] leading-snug">
             অ্যাকাডেমিক কোচিং,{" "}
             <span className="text-[#C8102E]">পিডিএফ শিট ও অনলাইন কুইজ</span>
           </h2>
@@ -87,7 +87,7 @@ export default function DualAudienceStrip() {
             </span>
           </div>
 
-          <h2 className="text-lg sm:text-xl font-black text-[#0A1E3C] leading-snug">
+          <h2 className="text-lg sm:text-xl font-black text-[#772B91] leading-snug">
             নিজের প্রতিষ্ঠানের নামে{" "}
             <span className="text-[#059669]">ডিজিটাল প্রশ্ন ও OMR পোর্টাল</span>
           </h2>

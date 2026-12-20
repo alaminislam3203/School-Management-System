@@ -89,7 +89,7 @@ function renderInline(text: string): React.ReactNode[] {
       return (
         <span
           key={idx}
-          className="inline-block my-1 px-3 py-1.5 rounded-lg bg-blue-50/90 border border-blue-200/80 text-[#0A1E3C] font-semibold text-sm"
+          className="inline-block my-1 px-3 py-1.5 rounded-lg bg-blue-50/90 border border-blue-200/80 text-[#772B91] font-semibold text-sm"
         >
           {humanizeLatex(part.slice(2, -2))}
         </span>
@@ -99,7 +99,7 @@ function renderInline(text: string): React.ReactNode[] {
       return (
         <span
           key={idx}
-          className="px-1.5 py-0.5 rounded bg-slate-100 text-[#0A1E3C] font-semibold"
+          className="px-1.5 py-0.5 rounded bg-slate-100 text-[#772B91] font-semibold"
         >
           {humanizeLatex(part.slice(1, -1))}
         </span>
@@ -162,7 +162,7 @@ export default function FormattedAiContent({ content }: { content: string }) {
       blocks.push(
         <div
           key={`math-${i}`}
-          className="my-3 px-4 py-3 rounded-xl bg-gradient-to-r from-blue-50 to-indigo-50/70 border border-blue-200/80 text-center text-sm sm:text-base font-bold text-[#0A1E3C] overflow-x-auto"
+          className="my-3 px-4 py-3 rounded-xl bg-gradient-to-r from-blue-50 to-indigo-50/70 border border-blue-200/80 text-center text-sm sm:text-base font-bold text-[#772B91] overflow-x-auto"
         >
           {humanizeLatex(inner)}
         </div>
@@ -192,7 +192,7 @@ export default function FormattedAiContent({ content }: { content: string }) {
         >
           <span className="w-1 h-4 rounded-full bg-[#772B91] shrink-0" />
           <h3
-            className={`font-black text-[#0A1E3C] ${
+            className={`font-black text-[#772B91] ${
               level <= 2 ? "text-base sm:text-lg" : "text-sm sm:text-base"
             }`}
           >
@@ -245,7 +245,7 @@ export default function FormattedAiContent({ content }: { content: string }) {
               key={idx}
               className="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50/80 border border-slate-200/60 text-sm text-slate-700 leading-relaxed"
             >
-              <span className="px-2 py-0.5 rounded-md bg-[#0A1E3C] text-white text-xs font-black shrink-0">
+              <span className="px-2 py-0.5 rounded-md bg-[#772B91] text-white text-xs font-black shrink-0">
                 {item.num.replace(/[.)]/, "")}
               </span>
               <span className="flex-1">{renderInline(item.text)}</span>

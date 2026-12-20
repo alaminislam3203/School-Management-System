@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "শ্রেণি ৪–১২ অনলাইন মডেল টেস্ট, PDF নোট, স্মার্ট টিচার পোর্টাল ও ২২টি ফ্রি শিক্ষা টুলস।",
     start_url: "/",
     display: "standalone",
-    background_color: "#0A1E3C",
-    theme_color: "#0A1E3C",
+    background_color: "#772B91",
+    theme_color: "#772B91",
     orientation: "portrait",
     lang: "bn",
     icons: [

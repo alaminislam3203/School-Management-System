@@ -255,7 +255,7 @@ export default function AdminAchieversManager() {
             <FaAward className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-lg sm:text-xl font-black text-[#0A1E3C]">
+            <h2 className="text-lg sm:text-xl font-black text-[#772B91]">
               আমাদের সাফল্য গাঁথা (৪র্থ - ১২শ শ্রেণি)
             </h2>
             <p className="text-xs text-slate-500">
@@ -279,7 +279,7 @@ export default function AdminAchieversManager() {
                 <FaAward />{" "}
                 {editingId ? "তথ্য এডিট মোড" : "নতুন কৃতী শিক্ষার্থী যোগ"}
               </span>
-              <h3 className="text-base sm:text-lg font-black text-[#0A1E3C]">
+              <h3 className="text-base sm:text-lg font-black text-[#772B91]">
                 {editingId
                   ? "কৃতী শিক্ষার্থীর তথ্য আপডেট"
                   : "নতুন সাফল্য রেকর্ড যুক্ত করুন"}
@@ -305,7 +305,7 @@ export default function AdminAchieversManager() {
             <div className="p-4 rounded-2xl bg-gradient-to-r from-red-50/60 via-slate-50 to-blue-50/40 border-2 border-dashed border-[#C8102E]/40 space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <p className="font-black text-[#0A1E3C] text-xs sm:text-sm">
+                  <p className="font-black text-[#772B91] text-xs sm:text-sm">
                     ১. শিক্ষার্থীর ছবি (Cloudinary ক্লাউডে আপলোড)
                   </p>
                   <p className="text-[11px] text-slate-500">
@@ -317,7 +317,7 @@ export default function AdminAchieversManager() {
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={uploadingImage}
-                  className="inline-flex items-center justify-center gap-2 bg-[#0A1E3C] hover:bg-[#772B91] text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow-sm transition shrink-0 disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 bg-[#772B91] hover:bg-[#772B91] text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow-sm transition shrink-0 disabled:opacity-60"
                 >
                   {uploadingImage ? (
                     <>
@@ -520,7 +520,7 @@ export default function AdminAchieversManager() {
                     {formData.badge}
                   </span>
                 )}
-                <span className="absolute bottom-2 left-2 bg-[#0A1E3C]/80 text-white text-[10px] font-bold px-2 py-0.5 rounded-xs">
+                <span className="absolute bottom-2 left-2 bg-[#772B91]/80 text-white text-[10px] font-bold px-2 py-0.5 rounded-xs">
                   {getClassGradeBn(formData.classGrade)}
                 </span>
               </div>
@@ -546,7 +546,7 @@ export default function AdminAchieversManager() {
           {/* List of all achievers */}
           <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
-              <h3 className="text-base sm:text-lg font-black text-[#0A1E3C]">
+              <h3 className="text-base sm:text-lg font-black text-[#772B91]">
                 সকল কৃতী শিক্ষার্থী ({achievers.length} জন)
               </h3>
 
@@ -610,14 +610,14 @@ export default function AdminAchieversManager() {
 
                       <div className="flex-1 min-w-0 space-y-1">
                         <div className="flex items-center justify-between gap-1">
-                          <span className="text-[10px] font-bold bg-[#0A1E3C] text-white px-1.5 py-0.5 rounded-xs">
+                          <span className="text-[10px] font-bold bg-[#772B91] text-white px-1.5 py-0.5 rounded-xs">
                             {getClassGradeBn(ach.classGrade)}
                           </span>
                           <div className="flex items-center gap-1">
                             <button
                               type="button"
                               onClick={() => handleStartEdit(ach)}
-                              className="p-1 text-[#0A1E3C] hover:text-[#C8102E] transition"
+                              className="p-1 text-[#772B91] hover:text-[#C8102E] transition"
                               title="এডিট"
                             >
                               <FaPenToSquare className="w-3 h-3" />

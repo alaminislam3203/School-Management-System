@@ -117,7 +117,7 @@ export default function PdfSplitPage() {
             type="button"
             disabled={!file || working}
             onClick={handleSplit}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs sm:text-sm font-black cursor-pointer disabled:opacity-50"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#772B91] text-white text-xs sm:text-sm font-black cursor-pointer disabled:opacity-50"
           >
             {working ? <FaSpinner className="animate-spin" /> : <FaScissors />}
             <span>Split ও ডাউনলোড</span>

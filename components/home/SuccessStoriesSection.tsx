@@ -144,7 +144,7 @@ export default function SuccessStoriesSection() {
     <section className="relative py-6 sm:py-8 space-y-6">
       {/* Title & Decorative Divider (Matching UCC Style Reference) */}
       <div className="text-center space-y-2">
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A1E3C] tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-[#772B91] tracking-tight">
           আমাদের <span className="text-[#C8102E]">সাফল্য গাঁথা</span>
         </h2>
 
@@ -258,7 +258,7 @@ export default function SuccessStoriesSection() {
                       </span>
                     )}
 
-                    <span className="absolute bottom-1 left-1 sm:bottom-2 sm:left-2 bg-[#0A1E3C]/80 backdrop-blur-xs text-white text-[7px] sm:text-[10px] font-bold px-1 sm:px-2 py-0.5 rounded-xs truncate max-w-[85%]">
+                    <span className="absolute bottom-1 left-1 sm:bottom-2 sm:left-2 bg-[#772B91]/80 backdrop-blur-xs text-white text-[7px] sm:text-[10px] font-bold px-1 sm:px-2 py-0.5 rounded-xs truncate max-w-[85%]">
                       {toBengaliClass(student.classGrade)} শ্রেণি
                     </span>
                   </div>
@@ -301,7 +301,7 @@ export default function SuccessStoriesSection() {
       <div className="text-center pt-2">
         <Link
           href="/results"
-          className="inline-flex items-center gap-2 bg-[#0A1E3C] hover:bg-[#772B91] text-white font-bold text-xs px-5 py-2.5 rounded-sm transition shadow-xs"
+          className="inline-flex items-center gap-2 bg-[#772B91] hover:bg-[#772B91] text-white font-bold text-xs px-5 py-2.5 rounded-sm transition shadow-xs"
         >
           <FaAward className="text-amber-400" />
           <span>সকল পরীক্ষার ফলাফল ও মেধা তালিকা দেখুন</span>

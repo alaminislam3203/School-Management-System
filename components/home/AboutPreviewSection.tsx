@@ -423,7 +423,7 @@ export default function AboutPreviewSection() {
                   width="16"
                   height="36"
                   rx="4"
-                  fill="#0A1E3C"
+                  fill="#772B91"
                 />
               </g>
 

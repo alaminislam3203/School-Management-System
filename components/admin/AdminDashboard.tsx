@@ -210,7 +210,7 @@ export default function AdminDashboard({
                 );
                 setTrxSearchQuery("");
               }}
-              className="bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white font-black py-2.5 px-4 rounded-xl text-xs shadow-md transition flex items-center justify-center gap-1.5"
+              className="bg-[#facc15] hover:bg-[#772B91] text-slate-950 hover:text-white font-black py-2.5 px-4 rounded-xl text-xs shadow-md transition flex items-center justify-center gap-1.5"
             >
               <FaCheck className="w-3.5 h-3.5" />
               <span>হ্যাঁ, অনুমোদন করুন</span>
@@ -440,7 +440,7 @@ export default function AdminDashboard({
       {/* 1. Sleek Executive Control Bar (Replaces Bulky Hero Banner) */}
       <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 p-3.5 sm:p-5 shadow-xs flex flex-col xl:flex-row xl:items-center justify-between gap-3 sm:gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#020D24] to-[#0A1E3C] text-white flex items-center justify-center shrink-0 shadow-md">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#020D24] to-[#772B91] text-white flex items-center justify-center shrink-0 shadow-md">
             <FaChartSimple className="w-5 h-5 sm:w-6 sm:h-6 text-amber-300" />
           </div>
           <div className="min-w-0">
@@ -1239,7 +1239,7 @@ export default function AdminDashboard({
                 <div key={cls.classGrade} className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-black text-slate-800 flex items-center gap-1.5">
-                      <span className="px-2 py-0.5 rounded-md bg-slate-100 text-[#0A1E3C] font-black text-[11px]">
+                      <span className="px-2 py-0.5 rounded-md bg-slate-100 text-[#772B91] font-black text-[11px]">
                         Class {cls.classGrade}
                       </span>
                       <span>{getBengaliClassLabel(cls.classGrade)}</span>
@@ -1435,7 +1435,7 @@ export default function AdminDashboard({
                 <div key={idx} className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-bold text-slate-700 flex items-center gap-2">
-                      <span className="w-6 font-mono font-black text-[#0A1E3C]">
+                      <span className="w-6 font-mono font-black text-[#772B91]">
                         {g.grade}
                       </span>
                       <span>{g.label}</span>
@@ -1910,7 +1910,7 @@ export default function AdminDashboard({
                             type="button"
                             disabled={updatingId === pur.id}
                             onClick={() => triggerDashboardTrxConfirmation(pur)}
-                            className="inline-flex items-center gap-1 bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-xs transition disabled:opacity-50"
+                            className="inline-flex items-center gap-1 bg-[#facc15] hover:bg-[#772B91] text-slate-950 hover:text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-xs transition disabled:opacity-50"
                           >
                             <FaCheck className="w-3 h-3" /> অনুমোদন
                           </button>

@@ -225,12 +225,12 @@ export default function ResultsPage() {
             {/* Math Problem Box */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-3">
               <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                <FaCalculator className="text-[#0A1E3C]" />
+                <FaCalculator className="text-[#772B91]" />
                 নিরাপত্তা যাচাই (গণিত সমাধান):
               </span>
 
               <div className="flex items-center gap-2">
-                <div className="bg-white border-2 border-slate-300 px-3.5 py-1.5 rounded-xl font-mono text-base font-black text-[#0A1E3C] shadow-inner select-none tracking-wider">
+                <div className="bg-white border-2 border-slate-300 px-3.5 py-1.5 rounded-xl font-mono text-base font-black text-[#772B91] shadow-inner select-none tracking-wider">
                   {captchaNum1} + {captchaNum2} = ?
                 </div>
 
@@ -261,7 +261,7 @@ export default function ResultsPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full sm:w-auto bg-gradient-to-r from-[#0A1E3C] to-[#C8102E] hover:from-[#050E1D] hover:to-[#A50D26] text-white font-black py-2.5 px-6 rounded-xl text-xs sm:text-sm shadow-brand transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                className="w-full sm:w-auto bg-gradient-to-r from-[#772B91] to-[#C8102E] hover:from-[#050E1D] hover:to-[#A50D26] text-white font-black py-2.5 px-6 rounded-xl text-xs sm:text-sm shadow-brand transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 <FaMagnifyingGlass className="w-3.5 h-3.5 text-amber-300" />
                 <span>{loading ? 'অনুসন্ধান হচ্ছে...' : 'রেজাল্ট দেখুন'}</span>

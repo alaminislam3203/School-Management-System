@@ -79,7 +79,7 @@ export default function FlashcardsPage() {
                 className={`min-h-[240px] rounded-2xl p-6 flex flex-col items-center justify-center text-center cursor-pointer transition-all select-none shadow-md ${
                   flipped
                     ? "bg-gradient-to-br from-emerald-700 to-teal-900 text-white"
-                    : "bg-gradient-to-br from-[#051e36] via-[#0A1E3C] to-[#163E7A] text-white"
+                    : "bg-gradient-to-br from-[#051e36] via-[#772B91] to-[#163E7A] text-white"
                 }`}
               >
                 <span className="text-[10px] font-black uppercase tracking-widest text-[#facc15] mb-2">
@@ -126,7 +126,7 @@ export default function FlashcardsPage() {
                       setFlipped(false);
                       setIndex((i) => (i + 1) % cards.length);
                     }}
-                    className="inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-bold cursor-pointer"
+                    className="inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#772B91] text-white text-xs font-bold cursor-pointer"
                   >
                     পরেরটি <FaChevronRight />
                   </button>
@@ -169,7 +169,7 @@ export default function FlashcardsPage() {
           </div>
           <button
             type="submit"
-            className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-black cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-[#772B91] hover:bg-[#772B91] text-white text-xs font-black cursor-pointer"
           >
             <FaPlus /> কার্ড যোগ করুন
           </button>

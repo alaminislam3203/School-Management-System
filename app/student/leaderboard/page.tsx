@@ -189,7 +189,7 @@ export default function StudentLeaderboardPage() {
     <div
       style={{
         background:
-          "radial-gradient(circle 900px at 50% -120px, #163E7A 0%, #0A1E3C 45%, #051e36 80%, #031526 100%)",
+          "radial-gradient(circle 900px at 50% -120px, #163E7A 0%, #772B91 45%, #051e36 80%, #031526 100%)",
       }}
       className="min-h-[82vh] text-white rounded-2xl sm:rounded-3xl px-4 sm:px-6 lg:px-8 py-6 sm:py-10 select-none shadow-xl border border-[#0b2b4c]"
     >

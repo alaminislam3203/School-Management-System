@@ -131,7 +131,7 @@ export default function AdminRemindersManager() {
             type="button"
             disabled={allTargets.length === 0 || sendingId !== null}
             onClick={() => void sendTargets("ALL", allTargets)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-bold shadow-xs transition cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#772B91] text-white text-xs font-bold shadow-xs transition cursor-pointer disabled:opacity-50"
           >
             {sendingId === "ALL" ? (
               <FaSpinner className="w-3.5 h-3.5 animate-spin" />
@@ -200,7 +200,7 @@ export default function AdminRemindersManager() {
                           },
                         ])
                       }
-                      className="px-3 py-1.5 rounded-lg bg-[#0A1E3C] hover:bg-[#772B91] text-white text-[11px] font-bold shrink-0 cursor-pointer disabled:opacity-50"
+                      className="px-3 py-1.5 rounded-lg bg-[#772B91] hover:bg-[#772B91] text-white text-[11px] font-bold shrink-0 cursor-pointer disabled:opacity-50"
                     >
                       {sendingId === t.id ? "পাঠানো হচ্ছে..." : "ইমেইল পাঠান"}
                     </button>

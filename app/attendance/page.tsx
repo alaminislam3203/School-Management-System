@@ -34,7 +34,7 @@ export default function AttendancePage() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between bg-white px-5 py-3 rounded-2xl border border-slate-200 text-xs">
-        <span className="font-bold text-[#0A1E3C]">অ্যাডমিন রোল উপস্থিতি মডিউল</span>
+        <span className="font-bold text-[#772B91]">অ্যাডমিন রোল উপস্থিতি মডিউল</span>
         <Link
           href="/admin?tab=students"
           className="inline-flex items-center gap-1.5 text-[#C8102E] font-bold hover:underline"

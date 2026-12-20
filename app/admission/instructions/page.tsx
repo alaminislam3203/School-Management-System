@@ -11,7 +11,7 @@ export default function AdmissionInstructionsPage() {
         <AdmissionTopNav />
 
         <div className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-xs space-y-6">
-          <h1 className="text-2xl font-extrabold text-[#0A1E3C] pb-3 border-b-2 border-[#772B91]">
+          <h1 className="text-2xl font-extrabold text-[#772B91] pb-3 border-b-2 border-[#772B91]">
             ভর্তি সংক্রান্ত সাধারণ নির্দেশনা (Nilphamari Cadet Academy)
           </h1>
 

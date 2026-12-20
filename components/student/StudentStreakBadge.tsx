@@ -182,7 +182,7 @@ export default function StudentStreakBadge({ isLoggedIn }: { isLoggedIn: boolean
               type="button"
               onClick={handleCheckIn}
               disabled={checkingIn}
-              className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#0A1E3C] hover:bg-[#772B91] text-white text-xs font-bold transition cursor-pointer disabled:opacity-60"
+              className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#772B91] hover:bg-[#772B91] text-white text-xs font-bold transition cursor-pointer disabled:opacity-60"
             >
               <FaFire className="w-3.5 h-3.5 text-orange-400" />
               <span>

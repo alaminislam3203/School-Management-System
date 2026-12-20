@@ -493,7 +493,7 @@ export default function PersonalDatabasePage() {
           onClick={() => switchTab("bank")}
           className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${
             activeTab === "bank"
-              ? "bg-[#0A1E3C] text-white shadow-sm"
+              ? "bg-[#772B91] text-white shadow-sm"
               : "text-slate-600 hover:bg-slate-100"
           }`}
         >

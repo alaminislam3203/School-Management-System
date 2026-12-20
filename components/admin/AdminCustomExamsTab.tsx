@@ -516,7 +516,7 @@ export default function AdminCustomExamsTab({
   return (
     <div className="space-y-6">
       {/* 1. TOP HEADER & STATS */}
-      <div className="bg-gradient-to-r from-[#0A1E3C] via-[#0F2C59] to-[#200A18] text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-[#772B91] via-[#0F2C59] to-[#200A18] text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#772B91] text-white text-xs font-bold">
             <FaBullseye className="w-3.5 h-3.5" />
@@ -627,7 +627,7 @@ export default function AdminCustomExamsTab({
             <button
               type="button"
               onClick={handleOpenCreateModal}
-              className="px-4 py-2.5 rounded-xl bg-[#0A1E3C] text-white font-bold text-xs cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-[#772B91] text-white font-bold text-xs cursor-pointer"
             >
               + প্রথম পরীক্ষা তৈরি করুন
             </button>
@@ -781,7 +781,7 @@ export default function AdminCustomExamsTab({
                       <button
                         type="button"
                         onClick={() => onNavigateToResults?.(exam.id)}
-                        className="px-3.5 py-2 rounded-xl bg-[#0A1E3C] hover:bg-black text-white font-bold text-xs transition flex items-center gap-1.5 shadow-xs cursor-pointer"
+                        className="px-3.5 py-2 rounded-xl bg-[#772B91] hover:bg-black text-white font-bold text-xs transition flex items-center gap-1.5 shadow-xs cursor-pointer"
                       >
                         <FaAward className="w-3 h-3 text-amber-400" />
                         <span>ফলাফল ({subCount})</span>

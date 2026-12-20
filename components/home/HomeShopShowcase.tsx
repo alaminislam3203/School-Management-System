@@ -123,7 +123,7 @@ export default function HomeShopShowcase() {
             <HiSparkles className="text-[#C8102E] w-3.5 h-3.5" />
             <span>Nilphamari Cadet Academy Shop</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-black text-[#0A1E3C]">
+          <h2 className="text-xl sm:text-2xl font-black text-[#772B91]">
             ট্রেন্ডিং পণ্য
           </h2>
         </div>

@@ -315,7 +315,7 @@ export default function AllToolsPillBar() {
               href={tool.href}
               className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full border text-xs sm:text-[13px] font-bold transition-all shadow-2xs hover:shadow-md hover:-translate-y-0.5 ${
                 isCurrent
-                  ? "bg-[#0A1E3C] border-[#0A1E3C] text-white"
+                  ? "bg-[#772B91] border-[#772B91] text-white"
                   : "bg-white border-slate-200/90 text-slate-700 hover:border-[#772B91] hover:text-[#772B91]"
               }`}
             >

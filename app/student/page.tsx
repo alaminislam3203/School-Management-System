@@ -107,7 +107,7 @@ export default function StudentOverviewPage() {
   return (
     <div className="space-y-6 max-w-6xl mx-auto pb-12">
       {/* Welcome Banner */}
-      <div className="bg-gradient-to-r from-[#051e36] via-[#0A1E3C] to-[#163E7A] text-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
+      <div className="bg-gradient-to-r from-[#051e36] via-[#772B91] to-[#163E7A] text-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 bg-white/10 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-[#facc15] border border-white/15">
             <RankTierIcon tierId={data.streak.rankInfo.current.id} className="w-3.5 h-3.5" />

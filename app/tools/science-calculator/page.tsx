@@ -113,7 +113,7 @@ export default function ScienceCalculatorPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-7 bg-[#0A1E3C] text-white rounded-2xl p-5 sm:p-6 shadow-md space-y-4">
+        <div className="lg:col-span-7 bg-[#772B91] text-white rounded-2xl p-5 sm:p-6 shadow-md space-y-4">
           {/* Display */}
           <div className="bg-slate-900/90 border border-white/10 rounded-xl p-4 space-y-1.5">
             <div className="flex items-center justify-between text-[11px]">
@@ -212,7 +212,7 @@ export default function ScienceCalculatorPage() {
                     <span className="text-xs font-mono text-slate-600 truncate">
                       {item.q}
                     </span>
-                    <span className="text-xs font-mono font-black text-[#0A1E3C] shrink-0">
+                    <span className="text-xs font-mono font-black text-[#772B91] shrink-0">
                       = {item.a}
                     </span>
                   </li>

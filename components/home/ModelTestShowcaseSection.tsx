@@ -19,7 +19,7 @@ export default function ModelTestShowcaseSection() {
               <FaFire className="w-2 h-2 sm:w-3 sm:h-3 text-red-600 animate-pulse" />
               <span>লাইভ মডেল টেস্ট ও কুইজ প্রস্তুতি</span>
             </div>
-            <h2 className="text-xs sm:text-2xl lg:text-3xl font-black text-[#0A1E3C] tracking-tight leading-snug">
+            <h2 className="text-xs sm:text-2xl lg:text-3xl font-black text-[#772B91] tracking-tight leading-snug">
               আজই তোমার প্রস্তুতি যাচাই করো —{" "}
               <span className="text-[#C8102E]">অনলাইন MCQ টেস্ট</span>
             </h2>

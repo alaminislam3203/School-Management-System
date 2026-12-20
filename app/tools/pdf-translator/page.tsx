@@ -107,7 +107,7 @@ export default function PdfTranslatorPage() {
                 type="button"
                 onClick={() => setDirection("en-bn")}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
-                  direction === "en-bn" ? "bg-[#0A1E3C] text-white" : "bg-slate-100 text-slate-700"
+                  direction === "en-bn" ? "bg-[#772B91] text-white" : "bg-slate-100 text-slate-700"
                 }`}
               >
                 ইংরেজি → বাংলা
@@ -116,7 +116,7 @@ export default function PdfTranslatorPage() {
                 type="button"
                 onClick={() => setDirection("bn-en")}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
-                  direction === "bn-en" ? "bg-[#0A1E3C] text-white" : "bg-slate-100 text-slate-700"
+                  direction === "bn-en" ? "bg-[#772B91] text-white" : "bg-slate-100 text-slate-700"
                 }`}
               >
                 বাংলা → ইংরেজি

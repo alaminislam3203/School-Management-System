@@ -106,7 +106,7 @@ export default function AttendanceTable({
             {/* Top: Roll + Name */}
             <div className="flex items-center justify-between gap-2 mb-2.5">
               <div className="flex items-center gap-2">
-                <span className="w-8 h-8 rounded-xl bg-[#0A1E3C] text-white font-black text-xs flex items-center justify-center shrink-0">
+                <span className="w-8 h-8 rounded-xl bg-[#772B91] text-white font-black text-xs flex items-center justify-center shrink-0">
                   {item.rollNumber}
                 </span>
                 <span className="font-bold text-slate-900 text-xs sm:text-sm">

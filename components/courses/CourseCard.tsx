@@ -61,7 +61,7 @@ export default function CourseCard({ course, onEnroll }: CourseCardProps) {
                     ? "bg-amber-400 text-slate-950 font-black"
                     : course.badge === "NEW"
                       ? "bg-[#C8102E] text-white"
-                      : "bg-[#0A1E3C] text-white"
+                      : "bg-[#772B91] text-white"
                 }`}
               >
                 {course.badge}
@@ -82,7 +82,7 @@ export default function CourseCard({ course, onEnroll }: CourseCardProps) {
         {/* Card Body */}
         <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
           <div className="space-y-1.5">
-            <h3 className="text-base sm:text-lg font-black text-[#0A1E3C] line-clamp-2 leading-snug group-hover:text-[#772B91] transition-colors">
+            <h3 className="text-base sm:text-lg font-black text-[#772B91] line-clamp-2 leading-snug group-hover:text-[#772B91] transition-colors">
               {course.title}
             </h3>
             <p className="text-xs sm:text-sm text-slate-500 line-clamp-2 leading-relaxed">

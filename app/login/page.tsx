@@ -299,7 +299,7 @@ function LoginFormInner() {
                   type="button"
                   disabled={loading || otpDigits.join("").length !== 6}
                   onClick={() => handleVerify2FALogin()}
-                  className="bg-[#0F2C59] hover:bg-[#0A1E3C] p-2.5 rounded text-white w-full disabled:opacity-50 font-semibold transition cursor-pointer"
+                  className="bg-[#0F2C59] hover:bg-[#772B91] p-2.5 rounded text-white w-full disabled:opacity-50 font-semibold transition cursor-pointer"
                 >
                   {loading ? "যাচাই হচ্ছে..." : "ভেরিফাই ও লগইন করুন"}
                 </button>
@@ -390,7 +390,7 @@ function LoginFormInner() {
 
               {/* Submit Button */}
               <button
-                className="bg-[#0F2C59] hover:bg-[#0A1E3C] p-2.5 rounded text-white w-full disabled:opacity-50 font-semibold transition cursor-pointer disabled:cursor-not-allowed"
+                className="bg-[#0F2C59] hover:bg-[#772B91] p-2.5 rounded text-white w-full disabled:opacity-50 font-semibold transition cursor-pointer disabled:cursor-not-allowed"
                 type="submit"
                 disabled={!canSubmit}
               >

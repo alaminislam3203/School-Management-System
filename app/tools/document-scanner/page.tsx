@@ -121,7 +121,7 @@ export default function DocumentScannerPage() {
                 onClick={() => setPreset(p.id)}
                 className={`flex-1 py-2 px-2 rounded-xl text-xs font-bold cursor-pointer ${
                   preset === p.id
-                    ? "bg-[#0A1E3C] text-white"
+                    ? "bg-[#772B91] text-white"
                     : "bg-slate-100 text-slate-700"
                 }`}
               >
@@ -172,7 +172,7 @@ export default function DocumentScannerPage() {
                 href={outputUrl}
                 download={`scanned-doc-${Date.now()}.jpg`}
                 onClick={() => toast.success("স্ক্যান কপি ডাউনলোড হয়েছে!")}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-bold"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#772B91] text-white text-xs font-bold"
               >
                 <FaDownload className="w-3.5 h-3.5" /> ডাউনলোড করুন
               </a>

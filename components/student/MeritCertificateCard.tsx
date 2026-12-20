@@ -42,7 +42,7 @@ export default function MeritCertificateCard({
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0A1E3C] hover:bg-[#772B91] text-white text-xs font-bold transition cursor-pointer shrink-0"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#772B91] hover:bg-[#772B91] text-white text-xs font-bold transition cursor-pointer shrink-0"
         >
           <FaPrint className="w-3 h-3" />
           <span>প্রিন্ট / PDF</span>
@@ -52,7 +52,7 @@ export default function MeritCertificateCard({
       {/* Printable Certificate */}
       <div
         id="printableArea"
-        className="rounded-2xl border-4 border-double border-[#facc15] bg-gradient-to-br from-[#051e36] via-[#0A1E3C] to-[#163E7A] text-white p-5 sm:p-6 text-center space-y-3 relative overflow-hidden"
+        className="rounded-2xl border-4 border-double border-[#facc15] bg-gradient-to-br from-[#051e36] via-[#772B91] to-[#163E7A] text-white p-5 sm:p-6 text-center space-y-3 relative overflow-hidden"
       >
         <div className="flex items-center justify-center gap-2">
           <RankTierIcon tierId={tier.id} className="w-6 h-6" />

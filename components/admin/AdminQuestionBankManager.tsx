@@ -300,7 +300,7 @@ export default function AdminQuestionBankManager() {
     <div className="space-y-6">
       {/* Bulk Upload Form Card */}
       <div className="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
-        <div className="px-6 py-5 bg-gradient-to-r from-[#0A1E3C] to-[#1E3A8A] text-white flex items-center justify-between gap-3">
+        <div className="px-6 py-5 bg-gradient-to-r from-[#772B91] to-[#1E3A8A] text-white flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-2xl bg-white/15 flex items-center justify-center shrink-0">
               <FaCloudArrowUp className="w-5 h-5 text-amber-300" />
@@ -496,7 +496,7 @@ export default function AdminQuestionBankManager() {
             <button
               type="submit"
               disabled={uploading}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-black shadow-sm transition cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#772B91] text-white text-xs font-black shadow-sm transition cursor-pointer disabled:opacity-60"
             >
               <FaCloudArrowUp className="w-4 h-4" />
               <span>{uploading ? "আপলোড হচ্ছে..." : "প্রশ্নব্যাংকে বাল্ক আপলোড করুন"}</span>
@@ -520,7 +520,7 @@ export default function AdminQuestionBankManager() {
                 onClick={() => setFilterCat(c)}
                 className={`px-3 py-1 rounded-lg text-xs font-bold cursor-pointer ${
                   filterCat === c
-                    ? "bg-[#0A1E3C] text-white"
+                    ? "bg-[#772B91] text-white"
                     : "bg-slate-100 text-slate-600"
                 }`}
               >

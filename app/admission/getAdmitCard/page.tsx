@@ -39,7 +39,7 @@ export default function GetAdmitCardPage() {
         <AdmissionTopNav />
 
         <div className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-xs space-y-6 print:hidden">
-          <div className="w-full bg-slate-100 border-y border-slate-200 py-3 px-4 text-center text-lg sm:text-xl font-bold text-[#0A1E3C] rounded-lg">
+          <div className="w-full bg-slate-100 border-y border-slate-200 py-3 px-4 text-center text-lg sm:text-xl font-bold text-[#772B91] rounded-lg">
             Admit Card (Enter your Application ID)
           </div>
 
@@ -80,7 +80,7 @@ export default function GetAdmitCardPage() {
                 </h2>
                 <p className="text-sm text-slate-600 mt-1">
                   Application ID: <strong>{app.applicationNo}</strong> | Exam Roll:{" "}
-                  <strong className="text-[#0A1E3C]">{app.examRoll || "—"}</strong>
+                  <strong className="text-[#772B91]">{app.examRoll || "—"}</strong>
                 </p>
               </div>
               <button

@@ -229,7 +229,7 @@ export default function AdminAttendanceManager() {
               <span className="w-9 h-9 rounded-xl bg-red-50 text-[#C8102E] flex items-center justify-center font-bold">
                 <FaUserCheck className="w-5 h-5" />
               </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#0A1E3C]">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#772B91]">
                 রোল উপস্থিতি ও হাজিরা শিট{" "}
                 <span className="text-[#C8102E]">(Admin Only)</span>
               </h2>
@@ -299,7 +299,7 @@ export default function AdminAttendanceManager() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-100">
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
-              <FaGraduationCap className="text-[#0A1E3C]" /> শ্রেণি নির্বাচন
+              <FaGraduationCap className="text-[#772B91]" /> শ্রেণি নির্বাচন
               (Class 4-12)
             </label>
             <select

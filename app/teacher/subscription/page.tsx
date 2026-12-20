@@ -63,7 +63,7 @@ export default function TeacherSubscriptionPage() {
       </div>
 
       {/* Current Active Trial Status Banner (Matched to TeacherPortalShowcase Navy & Yellow Theme) */}
-      <div className="bg-gradient-to-r from-[#0A1E3C] via-[#0F2C59] to-[#1d4ed8] rounded-2xl p-5 sm:p-6 text-white shadow-md border border-blue-900/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-[#772B91] via-[#0F2C59] to-[#1d4ed8] rounded-2xl p-5 sm:p-6 text-white shadow-md border border-blue-900/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="w-2.5 h-2.5 rounded-full bg-yellow-400 animate-pulse" />

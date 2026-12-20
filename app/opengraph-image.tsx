@@ -19,7 +19,7 @@ export default async function Image() {
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "space-between",
-        backgroundColor: "#0A1E3C",
+        backgroundColor: "#772B91",
         backgroundImage:
           "radial-gradient(circle at 25px 25px, rgba(200, 16, 46, 0.15) 2%, transparent 0%), radial-gradient(circle at 75px 75px, rgba(255, 255, 255, 0.05) 2%, transparent 0%)",
         backgroundSize: "100px 100px",

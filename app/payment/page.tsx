@@ -399,7 +399,7 @@ function PaymentContent() {
           <div className="w-12 h-12 rounded-2xl bg-rose-50 text-[#C8102E] flex items-center justify-center mx-auto">
             <FaLock className="w-5 h-5" />
           </div>
-          <h2 className="text-lg font-black text-[#0A1E3C]">
+          <h2 className="text-lg font-black text-[#772B91]">
             পেমেন্ট লিংক যাচাই করা যায়নি
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -407,7 +407,7 @@ function PaymentContent() {
           </p>
           <Link
             href={returnUrl}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0A1E3C] hover:bg-[#772B91] text-white text-xs font-bold transition"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#772B91] text-white text-xs font-bold transition"
           >
             <FaArrowLeft className="w-3.5 h-3.5" />
             <span>আগের পেজে ফিরে যান</span>
@@ -437,7 +437,7 @@ function PaymentContent() {
         </div>
 
         {/* Header Hero */}
-        <div className="bg-gradient-to-br from-[#0A1E3C] via-[#0E2850] to-[#163668] rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+        <div className="bg-gradient-to-br from-[#772B91] via-[#0E2850] to-[#163668] rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
           <div className="absolute right-0 top-0 translate-x-8 -translate-y-8 w-64 h-64 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
           <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div className="space-y-2">
@@ -548,7 +548,7 @@ function PaymentContent() {
                                   onClick={() => setTargetSubject(sub.name)}
                                   className={`p-2 rounded-xl text-left text-xs font-bold transition border flex items-center justify-between gap-2 cursor-pointer ${
                                     isSel
-                                      ? "bg-[#0A1E3C] text-white border-[#0A1E3C] shadow-xs"
+                                      ? "bg-[#772B91] text-white border-[#772B91] shadow-xs"
                                       : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
                                   }`}
                                 >
@@ -592,7 +592,7 @@ function PaymentContent() {
             {/* Step 1: Select Payment Gateway */}
             <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm space-y-4">
               <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-[#0A1E3C] text-white text-xs font-black flex items-center justify-center">
+                <span className="w-6 h-6 rounded-full bg-[#772B91] text-white text-xs font-black flex items-center justify-center">
                   ১
                 </span>
                 <h3 className="text-sm font-black text-slate-800">
@@ -851,7 +851,7 @@ function PaymentContent() {
             {/* Helpline & Support */}
             <div className="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-3">
               <div className="flex items-center gap-2">
-                <FaHeadset className="text-[#0A1E3C] w-4 h-4" />
+                <FaHeadset className="text-[#772B91] w-4 h-4" />
                 <h4 className="text-xs font-black text-slate-800">
                   জরুরি হেল্পলাইন ও সহায়তা
                 </h4>

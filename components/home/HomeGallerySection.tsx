@@ -168,7 +168,7 @@ export default function HomeGallerySection() {
     <section className="relative w-screen left-1/2 -translate-x-1/2 overflow-hidden py-10 sm:py-14 space-y-8">
       {/* Section Header */}
       <div className="text-center space-y-2 max-w-3xl mx-auto px-4">
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#0A1E3C] tracking-tight">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#772B91] tracking-tight">
           আমাদের <span className="text-[#C8102E]">ফটো গ্যালারি</span>
         </h2>
 
@@ -236,7 +236,7 @@ export default function HomeGallerySection() {
       <div className="text-center pt-2">
         <Link
           href="/gallery"
-          className="inline-flex items-center gap-2 bg-[#0A1E3C] hover:bg-[#772B91] text-white font-bold text-xs sm:text-sm px-7 py-3.5 rounded-xl transition hover:scale-105"
+          className="inline-flex items-center gap-2 bg-[#772B91] hover:bg-[#772B91] text-white font-bold text-xs sm:text-sm px-7 py-3.5 rounded-xl transition hover:scale-105"
         >
           <FaImages className="text-amber-400 w-4 h-4" />
           <span>সকল ছবি দেখুন (ফটো গ্যালারি)</span>
@@ -281,7 +281,7 @@ export default function HomeGallerySection() {
                   {activePhoto.date}
                 </span>
               </div>
-              <h3 className="text-lg sm:text-2xl font-black text-[#0A1E3C] leading-snug">
+              <h3 className="text-lg sm:text-2xl font-black text-[#772B91] leading-snug">
                 {activePhoto.title}
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed">

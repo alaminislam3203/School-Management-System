@@ -94,7 +94,7 @@ function ForgotPasswordContent() {
       heroDescription="পাসওয়ার্ড ভুলে গেছেন? কোনো চিন্তা নেই! আপনার নিবন্ধিত ইমেইলে আমরা ৬ ডিজিটের একটি সুরক্ষিত ভেরিফিকেশন কোড পাঠিয়ে দেব।"
     >
       <div className="text-center mb-6">
-        <h2 className="text-xl sm:text-2xl font-black text-[#0A1E3C]">
+        <h2 className="text-xl sm:text-2xl font-black text-[#772B91]">
           পাসওয়ার্ড ভুলে গেছেন?
         </h2>
         <p className="text-xs sm:text-sm text-slate-500 mt-1">

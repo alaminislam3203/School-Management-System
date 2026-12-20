@@ -146,7 +146,7 @@ function ResetPasswordContent() {
       ) : (
         <>
           <div className="text-center mb-6">
-            <h2 className="text-xl sm:text-2xl font-black text-[#0A1E3C]">
+            <h2 className="text-xl sm:text-2xl font-black text-[#772B91]">
               নতুন পাসওয়ার্ড সেট করুন
             </h2>
             <p className="text-xs text-slate-500 mt-1 font-mono truncate">

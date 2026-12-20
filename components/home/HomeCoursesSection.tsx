@@ -62,7 +62,7 @@ export default function HomeCoursesSection() {
             <span>স্কিলস ও একাডেমিক প্রস্তুতি</span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#0A1E3C] tracking-tight">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#772B91] tracking-tight">
             আমাদের জনপ্রিয় <span className="text-[#C8102E]">কোর্সসমূহ</span>
           </h2>
 
@@ -94,7 +94,7 @@ export default function HomeCoursesSection() {
 
           <Link
             href="/courses"
-            className="inline-flex items-center gap-1.5 bg-[#0A1E3C] hover:bg-[#772B91] text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition cursor-pointer shadow-xs"
+            className="inline-flex items-center gap-1.5 bg-[#772B91] hover:bg-[#772B91] text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition cursor-pointer shadow-xs"
           >
             <span>সকল কোর্স দেখুন</span>
             <FaArrowRight className="w-3 h-3" />

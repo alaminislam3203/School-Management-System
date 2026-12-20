@@ -153,7 +153,7 @@ export default function VocabularyBuilderPage() {
               type="button"
               onClick={() => setFilter(lv)}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
-                filter === lv ? "bg-[#0A1E3C] text-white" : "bg-slate-100 text-slate-700"
+                filter === lv ? "bg-[#772B91] text-white" : "bg-slate-100 text-slate-700"
               }`}
             >
               {lv === "ALL" ? "সকল স্তর" : lv}
@@ -180,7 +180,7 @@ export default function VocabularyBuilderPage() {
                 <span className="text-[10px] font-black px-2 py-0.5 rounded bg-blue-50 text-blue-700">
                   {w.level}
                 </span>
-                <h3 className="text-lg font-black text-[#0A1E3C] mt-1">{w.word}</h3>
+                <h3 className="text-lg font-black text-[#772B91] mt-1">{w.word}</h3>
               </div>
               <button
                 type="button"
@@ -261,7 +261,7 @@ export default function VocabularyBuilderPage() {
         </div>
         <button
           type="submit"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0A1E3C] hover:bg-slate-800 text-white text-xs font-bold cursor-pointer"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#772B91] hover:bg-slate-800 text-white text-xs font-bold cursor-pointer"
         >
           <FaPlus className="w-3.5 h-3.5" />
           <span>শব্দ যোগ করুন</span>

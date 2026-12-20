@@ -443,7 +443,7 @@ export default function AdminSmsManager() {
   return (
     <div suppressHydrationWarning className="space-y-6">
       {/* 1. Header & Live Balance Hero Card */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#07172C] via-[#0F2C59] to-[#0A1E3C] p-6 sm:p-8 text-white shadow-xl border border-slate-700/60">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#07172C] via-[#0F2C59] to-[#772B91] p-6 sm:p-8 text-white shadow-xl border border-slate-700/60">
         <div className="absolute top-0 right-1/4 w-80 h-80 bg-[#772B91]/15 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-10 left-10 w-60 h-60 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -604,7 +604,7 @@ export default function AdminSmsManager() {
             type="button"
             onClick={handleToggleSms}
             disabled={togglingSms}
-            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-2 cursor-pointer shrink-0"
+            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#facc15] hover:bg-[#772B91] text-slate-950 hover:text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-2 cursor-pointer shrink-0"
           >
             <FaCheck className="w-3.5 h-3.5" />
             <span>সুইচ অন (ON) করুন</span>
@@ -877,7 +877,7 @@ export default function AdminSmsManager() {
               className={`px-6 py-3 rounded-2xl text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md transition disabled:opacity-50 cursor-pointer ${
                 !isSmsEnabled
                   ? "bg-rose-700 hover:bg-rose-800"
-                  : "bg-gradient-to-r from-[#0A1E3C] to-[#C8102E] hover:opacity-95"
+                  : "bg-gradient-to-r from-[#772B91] to-[#C8102E] hover:opacity-95"
               }`}
             >
               {sendingBroadcast ? (
@@ -969,7 +969,7 @@ export default function AdminSmsManager() {
                 className={`px-6 py-3 rounded-2xl text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md transition disabled:opacity-50 cursor-pointer ${
                   !isSmsEnabled
                     ? "bg-rose-700 hover:bg-rose-800"
-                    : "bg-[#facc15] hover:bg-[#0A1E3C]"
+                    : "bg-[#facc15] hover:bg-[#772B91]"
                 }`}
               >
                 {sendingDirect ? (
@@ -1454,7 +1454,7 @@ export default function AdminSmsManager() {
                 href="https://bulksmsbd.net/login"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0F2C59] hover:bg-[#0A1E3C] text-white text-xs font-bold rounded-xl shadow-xs transition"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0F2C59] hover:bg-[#772B91] text-white text-xs font-bold rounded-xl shadow-xs transition"
               >
                 <span>BulkSMSBD ড্যাশবোর্ডে লগইন করুন</span>
                 <FaArrowUpRightFromSquare className="w-3 h-3" />

@@ -51,7 +51,7 @@ export default function PdfPreviewModal({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="px-5 py-4 bg-[#0A1E3C] text-white flex items-center justify-between gap-3 shrink-0">
+        <div className="px-5 py-4 bg-[#772B91] text-white flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
               {isWordDoc ? (
@@ -97,7 +97,7 @@ export default function PdfPreviewModal({
                 <a
                   href={`/api/pdfs/download?pdfId=${encodeURIComponent(pdf.id)}`}
                   download
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white font-bold text-xs transition"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#facc15] hover:bg-[#772B91] text-slate-950 hover:text-white font-bold text-xs transition"
                 >
                   <FaDownload className="w-3 h-3" />
                   <span>ডাউনলোড করুন</span>
@@ -140,7 +140,7 @@ export default function PdfPreviewModal({
                     <FaEye className="w-3.5 h-3.5" />
                     <span>স্যাম্পল নমুনা প্রিভিউ (পেইড শিট)</span>
                   </span>
-                  <span className="text-sm font-black text-[#0A1E3C]">
+                  <span className="text-sm font-black text-[#772B91]">
                     মূল্য: <span className="text-[#C8102E]">৳{pdf.price}</span>
                   </span>
                 </div>
@@ -170,18 +170,18 @@ export default function PdfPreviewModal({
               <div className="relative rounded-2xl bg-white border border-slate-300 shadow-sm p-5 sm:p-7 overflow-hidden select-none">
                 {/* Diagonal Watermark */}
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.06] -rotate-12">
-                  <span className="text-4xl sm:text-5xl font-black tracking-widest text-[#0A1E3C] uppercase">
+                  <span className="text-4xl sm:text-5xl font-black tracking-widest text-[#772B91] uppercase">
                     SHIKKHA NOVA PREVIEW
                   </span>
                 </div>
 
                 {/* Visible Header Sample (Top ~30% readable) */}
-                <div className="border-b-2 border-[#0A1E3C] pb-3 mb-4 flex items-center justify-between gap-3">
+                <div className="border-b-2 border-[#772B91] pb-3 mb-4 flex items-center justify-between gap-3">
                   <div>
                     <p className="text-[10px] font-black uppercase tracking-wider text-[#C8102E]">
                       নীলফামারী ক্যাডেট একাডেমি • স্পেশাল হ্যান্ডনোট
                     </p>
-                    <h4 className="text-sm sm:text-base font-black text-[#0A1E3C]">
+                    <h4 className="text-sm sm:text-base font-black text-[#772B91]">
                       {pdf.title}
                     </h4>
                   </div>
@@ -193,7 +193,7 @@ export default function PdfPreviewModal({
                 {/* Sample Questions/Notes Snippet */}
                 <div className="space-y-3 text-xs text-slate-700">
                   <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                    <p className="font-bold text-[#0A1E3C]">
+                    <p className="font-bold text-[#772B91]">
                       নমুনা টপিক ও আলোচ্য বিষয়বস্তু ({pdf.subject}):
                     </p>
                     <p className="text-slate-600 mt-1 leading-relaxed">
@@ -220,10 +220,10 @@ export default function PdfPreviewModal({
                     </div>
 
                     <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-white via-white/85 to-transparent p-4 text-center">
-                      <div className="w-10 h-10 rounded-full bg-[#0A1E3C] text-white flex items-center justify-center shadow-md mb-2">
+                      <div className="w-10 h-10 rounded-full bg-[#772B91] text-white flex items-center justify-center shadow-md mb-2">
                         <FaLock className="w-4 h-4 text-amber-300" />
                       </div>
-                      <p className="text-xs sm:text-sm font-black text-[#0A1E3C]">
+                      <p className="text-xs sm:text-sm font-black text-[#772B91]">
                         সম্পূর্ণ রঙিন পিডিএফ শিট আনলক করতে সংগ্রহ করুন
                       </p>
                       <p className="text-[11px] text-slate-500 mt-0.5 flex items-center gap-1">
@@ -258,7 +258,7 @@ export default function PdfPreviewModal({
                 onClose();
                 onProceedToBuy(pdf);
               }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0A1E3C] hover:bg-[#C8102E] text-white font-black text-xs sm:text-sm shadow-sm transition cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#C8102E] text-white font-black text-xs sm:text-sm shadow-sm transition cursor-pointer"
             >
               <span>এখনই সংগ্রহ করুন (৳{pdf.price})</span>
               <FaArrowRight className="w-3.5 h-3.5" />

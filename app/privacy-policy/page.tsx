@@ -32,7 +32,7 @@ export default function PrivacyPolicyPage() {
         </div>
 
         {/* Header Hero Card */}
-        <div className="bg-gradient-to-r from-[#0A1E3C] via-[#0F284E] to-[#C8102E] rounded-2xl sm:rounded-3xl p-4 sm:p-7 md:p-10 text-white shadow-xl relative overflow-hidden">
+        <div className="bg-gradient-to-r from-[#772B91] via-[#0F284E] to-[#C8102E] rounded-2xl sm:rounded-3xl p-4 sm:p-7 md:p-10 text-white shadow-xl relative overflow-hidden">
           <div className="absolute right-0 top-0 translate-x-4 sm:translate-x-8 -translate-y-4 sm:-translate-y-8 opacity-10 pointer-events-none">
             <FaShieldHalved className="w-32 sm:w-48 md:w-64 h-32 sm:h-48 md:h-64 text-white" />
           </div>
@@ -61,7 +61,7 @@ export default function PrivacyPolicyPage() {
         <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-7 md:p-10 border border-slate-200/80 shadow-xs space-y-6 sm:space-y-8 text-xs sm:text-sm leading-relaxed text-slate-700">
           {/* Section 1 */}
           <section className="space-y-3">
-            <div className="flex items-center gap-2.5 text-[#0A1E3C]">
+            <div className="flex items-center gap-2.5 text-[#772B91]">
               <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
                 <FaDatabase className="w-4 h-4" />
               </div>
@@ -96,7 +96,7 @@ export default function PrivacyPolicyPage() {
 
           {/* Section 2 */}
           <section className="space-y-3 border-t border-slate-100 pt-6">
-            <div className="flex items-center gap-2.5 text-[#0A1E3C]">
+            <div className="flex items-center gap-2.5 text-[#772B91]">
               <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
                 <FaUserShield className="w-4 h-4" />
               </div>
@@ -129,7 +129,7 @@ export default function PrivacyPolicyPage() {
 
           {/* Section 3 */}
           <section className="space-y-3 border-t border-slate-100 pt-6">
-            <div className="flex items-center gap-2.5 text-[#0A1E3C]">
+            <div className="flex items-center gap-2.5 text-[#772B91]">
               <div className="w-8 h-8 rounded-xl bg-rose-50 text-[#C8102E] flex items-center justify-center shrink-0">
                 <FaFileInvoiceDollar className="w-4 h-4" />
               </div>
@@ -151,7 +151,7 @@ export default function PrivacyPolicyPage() {
 
           {/* Section 4 */}
           <section className="space-y-3 border-t border-slate-100 pt-6">
-            <div className="flex items-center gap-2.5 text-[#0A1E3C]">
+            <div className="flex items-center gap-2.5 text-[#772B91]">
               <div className="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
                 <FaLock className="w-4 h-4" />
               </div>
@@ -170,7 +170,7 @@ export default function PrivacyPolicyPage() {
 
           {/* Section 5 */}
           <section className="space-y-3 border-t border-slate-100 pt-6">
-            <div className="flex items-center gap-2.5 text-[#0A1E3C]">
+            <div className="flex items-center gap-2.5 text-[#772B91]">
               <div className="w-8 h-8 rounded-xl bg-cyan-50 text-cyan-700 flex items-center justify-center shrink-0">
                 <FaShieldHalved className="w-4 h-4" />
               </div>
@@ -189,7 +189,7 @@ export default function PrivacyPolicyPage() {
 
           {/* Section 6 */}
           <section className="space-y-3 border-t border-slate-100 pt-6">
-            <div className="flex items-center gap-2.5 text-[#0A1E3C]">
+            <div className="flex items-center gap-2.5 text-[#772B91]">
               <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
                 <FaCircleCheck className="w-4 h-4" />
               </div>
@@ -206,7 +206,7 @@ export default function PrivacyPolicyPage() {
 
           {/* Section 7 */}
           <section className="space-y-3 border-t border-slate-100 pt-6">
-            <h2 className="text-base sm:text-lg font-black text-[#0A1E3C]">
+            <h2 className="text-base sm:text-lg font-black text-[#772B91]">
               ৭. নীতিমালার পরিবর্তন ও পরিমার্জন
             </h2>
             <p>

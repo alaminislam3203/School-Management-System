@@ -41,10 +41,10 @@ const PRESETS = [
   {
     id: "navy",
     name: "Nilphamari Cadet Academy Navy",
-    fg: "#0A1E3C",
+    fg: "#772B91",
     bg: "#ffffff",
     frame: "bottom_banner" as FrameStyle,
-    frameColor: "#0A1E3C",
+    frameColor: "#772B91",
     frameText: "SCAN ME",
   },
   {
@@ -290,7 +290,7 @@ export default function QrGeneratorPage() {
   // Customization
   const [openAccordion, setOpenAccordion] = useState<AccordionKey>(null);
   const [frameStyle, setFrameStyle] = useState<FrameStyle>("none");
-  const [frameColor, setFrameColor] = useState("#0A1E3C");
+  const [frameColor, setFrameColor] = useState("#772B91");
   const [frameText, setFrameText] = useState("SCAN ME");
   const [fgColor, setFgColor] = useState("#000000");
   const [bgColor, setBgColor] = useState("#ffffff");
@@ -810,7 +810,7 @@ export default function QrGeneratorPage() {
                       <div className="flex items-center gap-1.5">
                         {[
                           "#000000",
-                          "#0A1E3C",
+                          "#772B91",
                           "#772B91",
                           "#C8102E",
                           "#059669",
@@ -890,7 +890,7 @@ export default function QrGeneratorPage() {
                         }}
                         className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold border cursor-pointer ${
                           !logoDataUrl && !logoTextBadge
-                            ? "bg-[#0A1E3C] text-white border-[#0A1E3C]"
+                            ? "bg-[#772B91] text-white border-[#772B91]"
                             : "bg-white text-slate-700 border-slate-200"
                         }`}
                       >

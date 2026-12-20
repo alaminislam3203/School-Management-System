@@ -282,7 +282,7 @@ export function Toaster({
                     onClick={() => toast.dismiss(t.id)}
                     className={`w-full py-2.5 px-5 rounded-xl text-xs font-bold text-white shadow-md transition active:scale-95 ${
                       t.type === "success"
-                        ? "bg-[#facc15] hover:bg-[#0A1E3C]"
+                        ? "bg-[#facc15] hover:bg-[#772B91]"
                         : t.type === "error"
                           ? "bg-rose-600 hover:bg-rose-700"
                           : "bg-brand-700 hover:bg-brand-800"

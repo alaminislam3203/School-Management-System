@@ -57,7 +57,7 @@ export default function TeacherProfileDropdown({
     return (
       <Link
         href="/login?callbackUrl=/teacher"
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white text-xs font-bold transition-colors shadow-xs"
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#facc15] hover:bg-[#772B91] text-slate-950 hover:text-white text-xs font-bold transition-colors shadow-xs"
       >
         <FaRightToBracket className="w-3 h-3" />
         <span>লগইন</span>
@@ -81,7 +81,7 @@ export default function TeacherProfileDropdown({
         onClick={() => setOpen((v) => !v)}
         title={name || "আমার অ্যাকাউন্ট"}
         aria-expanded={open}
-        className="w-8 h-8 rounded-full overflow-hidden border border-slate-300 bg-[#0A1E3C] text-white flex items-center justify-center font-bold text-xs uppercase shadow-xs hover:ring-2 hover:ring-blue-500/40 transition cursor-pointer shrink-0"
+        className="w-8 h-8 rounded-full overflow-hidden border border-slate-300 bg-[#772B91] text-white flex items-center justify-center font-bold text-xs uppercase shadow-xs hover:ring-2 hover:ring-blue-500/40 transition cursor-pointer shrink-0"
       >
         {avatar ? (
           <img
@@ -98,7 +98,7 @@ export default function TeacherProfileDropdown({
         <div className="absolute right-0 mt-2 w-64 bg-white rounded-2xl border border-slate-200 shadow-xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150">
           {/* Header: Avatar + Name + Email */}
           <div className="flex items-center gap-2.5 pb-2.5 border-b border-slate-100">
-            <div className="w-9 h-9 rounded-full overflow-hidden border-2 border-blue-100 bg-[#0A1E3C] text-white flex items-center justify-center font-bold text-sm uppercase shrink-0">
+            <div className="w-9 h-9 rounded-full overflow-hidden border-2 border-blue-100 bg-[#772B91] text-white flex items-center justify-center font-bold text-sm uppercase shrink-0">
               {avatar ? (
                 <img
                   src={avatar}

@@ -228,7 +228,7 @@ export default function TeacherQuestionBankPage() {
                         <button
                           type="button"
                           onClick={() => handleLoadIntoMaker(s)}
-                          className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-black transition cursor-pointer"
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#772B91] hover:bg-[#772B91] text-white text-xs font-black transition cursor-pointer"
                         >
                           <FaWandMagicSparkles className="w-3 h-3" />
                           <span>১ ক্লিকে প্রশ্নপত্রে নিন</span>

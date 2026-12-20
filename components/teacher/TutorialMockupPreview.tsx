@@ -279,7 +279,7 @@ export default function TutorialMockupPreview({
                   : "border-slate-200 bg-slate-50"
               }`}
             >
-              <span className="inline-flex w-5 h-5 rounded-full bg-[#0A1E3C] text-white text-[10px] font-black items-center justify-center">
+              <span className="inline-flex w-5 h-5 rounded-full bg-[#772B91] text-white text-[10px] font-black items-center justify-center">
                 {item.step}
               </span>
               <div className="text-[11px] font-black text-slate-900 mt-1">

@@ -59,7 +59,7 @@ export default function StudentAttendancePage() {
 
   return (
     <div className="space-y-6 max-w-6xl mx-auto pb-12">
-      <div className="bg-gradient-to-r from-[#051e36] via-[#0A1E3C] to-[#163E7A] text-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-md space-y-1">
+      <div className="bg-gradient-to-r from-[#051e36] via-[#772B91] to-[#163E7A] text-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-md space-y-1">
         <span className="inline-flex items-center gap-1.5 bg-white/10 px-2.5 py-0.5 rounded-full text-[10px] font-bold text-[#facc15] border border-white/15">
           <FaCalendarCheck /> উপস্থিতি ও হাজিরা রিপোর্ট
         </span>

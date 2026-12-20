@@ -299,7 +299,7 @@ export default function MarksheetView({ result }: MarksheetViewProps) {
         <button
           type="button"
           onClick={handlePrint}
-          className="px-5 py-2.5 bg-gradient-to-r from-[#0A1E3C] to-[#C8102E] hover:from-[#050E1D] hover:to-[#A50D26] text-white font-bold text-xs sm:text-sm rounded-xl shadow-brand hover:shadow-xl transition flex items-center gap-2 transform active:scale-95 cursor-pointer"
+          className="px-5 py-2.5 bg-gradient-to-r from-[#772B91] to-[#C8102E] hover:from-[#050E1D] hover:to-[#A50D26] text-white font-bold text-xs sm:text-sm rounded-xl shadow-brand hover:shadow-xl transition flex items-center gap-2 transform active:scale-95 cursor-pointer"
         >
           <FaPrint className="w-3.5 h-3.5 text-amber-300" />
           <span>প্রিন্ট করুন</span>
@@ -361,7 +361,7 @@ export default function MarksheetView({ result }: MarksheetViewProps) {
                   value={`https://www.ncasn.com/results?class=${result.classGrade}&roll=${result.rollNumber}&exam=${encodeURIComponent(result.examTitle || "")}`}
                   size={64}
                   level="M"
-                  fgColor="#0A1E3C"
+                  fgColor="#772B91"
                   bgColor="#FFFFFF"
                 />
                 <span className="text-[8px] font-black text-slate-600 tracking-tight leading-none">
@@ -384,14 +384,14 @@ export default function MarksheetView({ result }: MarksheetViewProps) {
 
               <p className="text-xs text-slate-600 font-semibold leading-tight">
                 হেল্পলাইন:{" "}
-                <span className="font-bn-normal font-bold text-[#0A1E3C]">
+                <span className="font-bn-normal font-bold text-[#772B91]">
                   ০১৭২৩৪৬৪১৭৩
                 </span>
               </p>
 
               {/* Exam Title Pill */}
               <div className="pt-0.5">
-                <div className="inline-flex items-center justify-center gap-2 bg-[#0A1E3C] border-b-2 border-[#C8102E] text-white text-[11px] font-bold px-4 py-1 rounded-full uppercase shadow-sm">
+                <div className="inline-flex items-center justify-center gap-2 bg-[#772B91] border-b-2 border-[#C8102E] text-white text-[11px] font-bold px-4 py-1 rounded-full uppercase shadow-sm">
                   <span className="text-amber-300 font-black">
                     {result.examTitle}
                   </span>
@@ -696,7 +696,7 @@ export default function MarksheetView({ result }: MarksheetViewProps) {
                       <tr className="font-bold text-slate-900 border-t-2 border-slate-400 bg-blue-50/80">
                         <td
                           colSpan={2}
-                          className="py-2 px-3 border border-slate-300 text-xs font-black text-[#0A1E3C]"
+                          className="py-2 px-3 border border-slate-300 text-xs font-black text-[#772B91]"
                         >
                           সর্বমোট ফলাফল (Total Evaluation)
                         </td>

@@ -47,7 +47,7 @@ export default function CoverPageMakerPage() {
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-black cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#772B91] text-white text-xs font-black cursor-pointer self-start sm:self-auto"
         >
           <FaPrint className="w-3.5 h-3.5" />
           <span>কভার পেজ প্রিন্ট / PDF</span>
@@ -101,13 +101,13 @@ export default function CoverPageMakerPage() {
         <div className="lg:col-span-7">
           <div
             id="printableArea"
-            className="bg-white rounded-2xl border-4 border-double border-[#0A1E3C] p-8 sm:p-12 shadow-md space-y-8 text-center min-h-[600px] flex flex-col justify-between"
+            className="bg-white rounded-2xl border-4 border-double border-[#772B91] p-8 sm:p-12 shadow-md space-y-8 text-center min-h-[600px] flex flex-col justify-between"
           >
             <div className="space-y-2 border-b-2 border-[#772B91]/30 pb-6">
               <p className="text-xs font-black uppercase tracking-[0.2em] text-[#772B91]">
                 {docType}
               </p>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#0A1E3C]">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#772B91]">
                 {institution}
               </h2>
             </div>

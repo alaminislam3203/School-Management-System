@@ -156,7 +156,7 @@ export default function FeaturesGrid() {
       <div className="max-w-6xl xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10 relative z-10">
         {/* Section Header */}
         <div className="text-center space-y-2">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0A1E3C] tracking-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#772B91] tracking-tight">
             অন্যান্য সব <span className="text-[#C8102E]">সেবা পরিক্রমা</span>
           </h2>
 
@@ -203,7 +203,7 @@ export default function FeaturesGrid() {
                     className={`text-xs sm:text-sm md:text-base font-bold transition-colors leading-snug ${
                       isTeacherCard
                         ? "text-[#051e36] group-hover:text-yellow-700"
-                        : "text-[#0A1E3C] group-hover:text-[#C8102E]"
+                        : "text-[#772B91] group-hover:text-[#C8102E]"
                     }`}
                   >
                     {item.title}

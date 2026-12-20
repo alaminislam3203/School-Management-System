@@ -1454,7 +1454,7 @@ export default function AdminPage() {
                         href="/api/admin/backup"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 bg-[#0A1E3C] hover:bg-slate-900 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition cursor-pointer shadow-xs"
+                        className="inline-flex items-center gap-2 bg-[#772B91] hover:bg-slate-900 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition cursor-pointer shadow-xs"
                       >
                         <FaCloudArrowDown className="w-3.5 h-3.5 text-amber-400" />
                         <span>সম্পূর্ণ ব্যাকআপ ডাউনলোড করুন</span>

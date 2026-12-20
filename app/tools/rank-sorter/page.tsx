@@ -126,7 +126,7 @@ export default function RankSorterPage() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="no-print inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-bold cursor-pointer"
+              className="no-print inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#772B91] hover:bg-[#772B91] text-white text-xs font-bold cursor-pointer"
             >
               <FaPrint /> প্রিন্ট
             </button>

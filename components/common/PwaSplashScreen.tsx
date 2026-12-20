@@ -44,7 +44,7 @@ export default function PwaSplashScreen() {
   return (
     <div
       aria-hidden="true"
-      className={`fixed inset-0 z-[999999] flex flex-col items-center justify-center overflow-hidden bg-[#0A1E3C] text-white select-none transition-all duration-500 ease-out ${
+      className={`fixed inset-0 z-[999999] flex flex-col items-center justify-center overflow-hidden bg-[#772B91] text-white select-none transition-all duration-500 ease-out ${
         fadingOut ? "opacity-0 scale-105 pointer-events-none" : "opacity-100 scale-100"
       }`}
     >

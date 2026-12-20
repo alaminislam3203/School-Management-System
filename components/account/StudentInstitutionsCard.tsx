@@ -86,7 +86,7 @@ export default function StudentInstitutionsCard() {
             <FaBuildingColumns className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-sm sm:text-base font-black text-[#0A1E3C]">
+            <h3 className="text-sm sm:text-base font-black text-[#772B91]">
               যুক্ত শিক্ষক / প্রতিষ্ঠান ও পরীক্ষার ফলাফল
             </h3>
             <p className="text-[11px] text-slate-500">
@@ -109,7 +109,7 @@ export default function StudentInstitutionsCard() {
           <button
             type="submit"
             disabled={!inviteCode.trim()}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#0A1E3C] hover:bg-[#772B91] disabled:opacity-50 text-white text-xs font-bold transition cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#772B91] hover:bg-[#772B91] disabled:opacity-50 text-white text-xs font-bold transition cursor-pointer shrink-0"
           >
             <FaPlus className="w-3 h-3" />
             <span>যুক্ত হোন</span>
@@ -147,7 +147,7 @@ export default function StudentInstitutionsCard() {
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="text-xs sm:text-sm font-black text-[#0A1E3C]">
+                        <p className="text-xs sm:text-sm font-black text-[#772B91]">
                           {inst.institutionName}
                         </p>
                         <p className="text-[11px] text-slate-500">
@@ -257,7 +257,7 @@ export default function StudentInstitutionsCard() {
                         <FaAward className="w-4 h-4" />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-xs font-black text-[#0A1E3C] truncate group-hover:text-[#772B91]">
+                        <p className="text-xs font-black text-[#772B91] truncate group-hover:text-[#772B91]">
                           {r.examTitle}
                         </p>
                         <p className="text-[10px] text-slate-500">

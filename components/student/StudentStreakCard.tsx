@@ -59,7 +59,7 @@ export default function StudentStreakCard() {
   return (
     <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
       {/* Top Navy Banner */}
-      <div className="bg-gradient-to-r from-[#051e36] via-[#0A1E3C] to-[#163E7A] p-5 sm:p-6 text-white">
+      <div className="bg-gradient-to-r from-[#051e36] via-[#772B91] to-[#163E7A] p-5 sm:p-6 text-white">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <div className="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center shadow-lg shrink-0">
@@ -144,7 +144,7 @@ export default function StudentStreakCard() {
               type="button"
               onClick={handleCheckIn}
               disabled={checkingIn}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-bold transition shadow-xs cursor-pointer shrink-0 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#772B91] text-white text-xs font-bold transition shadow-xs cursor-pointer shrink-0 disabled:opacity-60"
             >
               <FaFire className="w-3.5 h-3.5 text-orange-300" />
               <span>
@@ -200,7 +200,7 @@ export default function StudentStreakCard() {
                   key={tier.id}
                   className={`p-2.5 rounded-xl border text-center transition ${
                     isCurrent
-                      ? "bg-[#0A1E3C] border-[#facc15] text-white shadow-sm ring-2 ring-[#facc15]/30"
+                      ? "bg-[#772B91] border-[#facc15] text-white shadow-sm ring-2 ring-[#facc15]/30"
                       : unlocked
                         ? "bg-emerald-50/70 border-emerald-200 text-slate-800"
                         : "bg-slate-50 border-slate-200/80 text-slate-400 opacity-75"

@@ -68,7 +68,7 @@ export default function ExamTimerPage() {
 
       <div
         ref={boxRef}
-        className="bg-gradient-to-br from-[#051e36] via-[#0A1E3C] to-[#163E7A] text-white rounded-3xl p-6 sm:p-10 shadow-xl space-y-6 text-center"
+        className="bg-gradient-to-br from-[#051e36] via-[#772B91] to-[#163E7A] text-white rounded-3xl p-6 sm:p-10 shadow-xl space-y-6 text-center"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <input

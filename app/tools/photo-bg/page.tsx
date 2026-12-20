@@ -183,7 +183,7 @@ export default function PhotoBgPage() {
               href={outputUrl}
               download={`passport-bg-${Date.now()}.jpg`}
               onClick={() => toast.success("ছবি ডাউনলোড হয়েছে!")}
-              className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-black"
+              className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#772B91] hover:bg-[#772B91] text-white text-xs font-black"
             >
               <FaDownload /> ডাউনলোড করুন
             </a>

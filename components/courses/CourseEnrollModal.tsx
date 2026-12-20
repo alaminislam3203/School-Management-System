@@ -72,7 +72,7 @@ export default function CourseEnrollModal({
         className="bg-white rounded-2xl sm:rounded-3xl max-w-lg w-full overflow-hidden border border-slate-200 shadow-2xl animate-in zoom-in-95 duration-200 my-8"
       >
         {/* Modal Header */}
-        <div className="bg-gradient-to-r from-[#0A1E3C] to-[#772B91] text-white p-4 sm:p-5 relative flex items-center justify-between">
+        <div className="bg-gradient-to-r from-[#772B91] to-[#772B91] text-white p-4 sm:p-5 relative flex items-center justify-between">
           <div>
             <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded text-amber-300">
               {course.category}
@@ -98,7 +98,7 @@ export default function CourseEnrollModal({
               <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center text-2xl font-bold">
                 <FaCheck />
               </div>
-              <h4 className="text-xl font-black text-[#0A1E3C]">
+              <h4 className="text-xl font-black text-[#772B91]">
                 ভর্তি আবেদন সফলভাবে গৃহীত হয়েছে!
               </h4>
               <p className="text-xs sm:text-sm text-slate-600 max-w-sm mx-auto leading-relaxed">
@@ -110,7 +110,7 @@ export default function CourseEnrollModal({
                 <button
                   type="button"
                   onClick={handleWhatsAppEnroll}
-                  className="inline-flex items-center justify-center gap-2 bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 bg-[#facc15] hover:bg-[#772B91] text-slate-950 hover:text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition cursor-pointer"
                 >
                   <FaWhatsapp className="w-4 h-4" />
                   <span>হোয়াটসঅ্যাপে দ্রুত মেসেজ দিন</span>
@@ -152,7 +152,7 @@ export default function CourseEnrollModal({
 
               {/* Payment Instruction */}
               <div className="bg-blue-50/70 border border-blue-200 rounded-xl p-3.5 space-y-2 text-xs sm:text-sm text-slate-700">
-                <div className="flex items-center gap-1.5 font-bold text-[#0A1E3C]">
+                <div className="flex items-center gap-1.5 font-bold text-[#772B91]">
                   <FaShieldHalved className="w-3.5 h-3.5 text-[#772B91]" />
                   <span>বিকাশ / নগদ পেমেন্ট নির্দেশিকা (Send Money)</span>
                 </div>
@@ -160,7 +160,7 @@ export default function CourseEnrollModal({
                   নিচের বিকাশ বা নগদ পার্সোনাল নম্বরে কোর্স ফি Send Money করে
                   TrxID দিন অথবা সরাসরি হোয়াটসঅ্যাপে মেসেজ দিন:
                 </p>
-                <div className="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-blue-200 font-mono font-bold text-[#0A1E3C] text-sm">
+                <div className="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-blue-200 font-mono font-bold text-[#772B91] text-sm">
                   <span>{bKashNumber} (পার্সোনাল)</span>
                   <button
                     type="button"
@@ -178,14 +178,14 @@ export default function CourseEnrollModal({
                 <button
                   type="button"
                   onClick={handleWhatsAppEnroll}
-                  className="flex items-center justify-center gap-1.5 bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white font-bold py-2.5 px-3 rounded-xl text-xs transition cursor-pointer"
+                  className="flex items-center justify-center gap-1.5 bg-[#facc15] hover:bg-[#772B91] text-slate-950 hover:text-white font-bold py-2.5 px-3 rounded-xl text-xs transition cursor-pointer"
                 >
                   <FaWhatsapp className="w-4 h-4" />
                   <span>WhatsApp ভর্তি</span>
                 </button>
                 <a
                   href={`tel:${helplineNumber}`}
-                  className="flex items-center justify-center gap-1.5 bg-[#0A1E3C] hover:bg-[#772B91] text-white font-bold py-2.5 px-3 rounded-xl text-xs transition cursor-pointer text-center"
+                  className="flex items-center justify-center gap-1.5 bg-[#772B91] hover:bg-[#772B91] text-white font-bold py-2.5 px-3 rounded-xl text-xs transition cursor-pointer text-center"
                 >
                   <FaPhoneVolume className="w-3.5 h-3.5 text-amber-400" />
                   <span>কল দিয়ে ভর্তি</span>

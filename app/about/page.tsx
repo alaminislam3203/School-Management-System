@@ -549,7 +549,7 @@ export default function AboutPage() {
           BOTTOM CALL TO ACTION & CONTACT DETAILS
       ───────────────────────────────────────────────────────────── */}
       <div className="py-8 sm:py-12">
-        <div className="bg-gradient-to-br from-slate-900 via-[#0F2C59] to-[#0A1E3C] rounded-3xl p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="bg-gradient-to-br from-slate-900 via-[#0F2C59] to-[#772B91] rounded-3xl p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center md:text-left">
             <h3 className="text-xl sm:text-2xl font-black">
               সন্তানের সুন্দর ভবিষ্যতের জন্য আজই যোগাযোগ করুন

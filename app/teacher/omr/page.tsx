@@ -774,7 +774,7 @@ export default function OmrGeneratorPage() {
               {/* Green Download Button */}
               <button
                 onClick={handlePrint}
-                className="w-full py-2.5 bg-yellow-400 hover:bg-[#0A1E3C] text-white font-bold text-xs rounded-md flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+                className="w-full py-2.5 bg-yellow-400 hover:bg-[#772B91] text-white font-bold text-xs rounded-md flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer"
               >
                 <FaDownload className="w-3.5 h-3.5" />
                 <span>ডাউনলোড</span>

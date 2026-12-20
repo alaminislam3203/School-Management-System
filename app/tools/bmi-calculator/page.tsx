@@ -78,7 +78,7 @@ export default function BmiCalculatorPage() {
               type="button"
               onClick={() => setUnit("ft")}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
-                unit === "ft" ? "bg-[#0A1E3C] text-white" : "bg-slate-100 text-slate-700"
+                unit === "ft" ? "bg-[#772B91] text-white" : "bg-slate-100 text-slate-700"
               }`}
             >
               ফুট ও ইঞ্চি
@@ -87,7 +87,7 @@ export default function BmiCalculatorPage() {
               type="button"
               onClick={() => setUnit("cm")}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
-                unit === "cm" ? "bg-[#0A1E3C] text-white" : "bg-slate-100 text-slate-700"
+                unit === "cm" ? "bg-[#772B91] text-white" : "bg-slate-100 text-slate-700"
               }`}
             >
               সেন্টিমিটার (cm)
@@ -146,7 +146,7 @@ export default function BmiCalculatorPage() {
           </div>
         </div>
 
-        <div className="lg:col-span-6 bg-gradient-to-br from-[#051e36] via-[#0A1E3C] to-[#163E7A] text-white rounded-2xl p-6 shadow-md space-y-4">
+        <div className="lg:col-span-6 bg-gradient-to-br from-[#051e36] via-[#772B91] to-[#163E7A] text-white rounded-2xl p-6 shadow-md space-y-4">
           <div className="flex items-center gap-2 text-xs font-bold text-[#facc15]">
             <FaHeartPulse />
             <span>আপনার BMI ফলাফল</span>

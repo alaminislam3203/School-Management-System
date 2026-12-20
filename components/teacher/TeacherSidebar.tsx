@@ -1485,7 +1485,7 @@ export default function TeacherSidebar({
               href={`/login?callbackUrl=${encodeURIComponent(pathname || "/teacher")}`}
               onClick={() => setMobileOpen(false)}
               title="লগইন করুন"
-              className="inline-flex items-center justify-center gap-1.5 bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white font-semibold py-2 px-2 rounded-lg text-[11px] transition shadow-xs"
+              className="inline-flex items-center justify-center gap-1.5 bg-[#facc15] hover:bg-[#772B91] text-slate-950 hover:text-white font-semibold py-2 px-2 rounded-lg text-[11px] transition shadow-xs"
             >
               <FiLogIn className="w-3.5 h-3.5 shrink-0" />
               {!effectiveCollapsed && <span>লগইন</span>}

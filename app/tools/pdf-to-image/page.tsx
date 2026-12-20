@@ -130,7 +130,7 @@ export default function PdfToImagePage() {
                   <a
                     href={p.dataUrl}
                     download={`${fileName}-page-${p.pageNumber}.jpg`}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-bold"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#772B91] hover:bg-[#772B91] text-white text-xs font-bold"
                   >
                     <FaDownload className="w-3 h-3" />
                     <span>JPG সেভ</span>

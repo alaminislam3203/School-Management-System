@@ -155,7 +155,7 @@ export default function Footer() {
           <div className="md:col-span-2 lg:col-span-5 grid grid-cols-2 lg:grid-cols-5 gap-5 sm:gap-8">
             {/* Col 2: Navigation Links */}
             <div className="lg:col-span-2 space-y-4">
-              <h4 className="text-base font-black text-[#0A1E3C] uppercase tracking-wider pb-2 border-b-2 border-red-500/20 inline-block">
+              <h4 className="text-base font-black text-[#772B91] uppercase tracking-wider pb-2 border-b-2 border-red-500/20 inline-block">
                 গুরুত্বপূর্ণ লিংক
               </h4>
               <ul className="space-y-3 text-sm sm:text-base font-medium text-slate-700">
@@ -260,7 +260,7 @@ export default function Footer() {
 
             {/* Col 3: Academic Services (3 cols) */}
             <div className="lg:col-span-3 space-y-4">
-              <h4 className="text-base font-black text-[#0A1E3C] uppercase tracking-wider pb-2 border-b-2 border-red-500/20 inline-block">
+              <h4 className="text-base font-black text-[#772B91] uppercase tracking-wider pb-2 border-b-2 border-red-500/20 inline-block">
                 একাডেমিক সেবা
               </h4>
               <ul className="space-y-3 text-sm sm:text-base font-medium text-slate-700">
@@ -319,7 +319,7 @@ export default function Footer() {
                     href="/login"
                     className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
                   >
-                    <span className="font-bold text-[#0A1E3C]">
+                    <span className="font-bold text-[#772B91]">
                       শিক্ষক ও অ্যাডমিন লগইন
                     </span>
                   </Link>
@@ -330,7 +330,7 @@ export default function Footer() {
 
           {/* Col 4: Payments & Social Media (3 cols) */}
           <div className="lg:col-span-3 space-y-5">
-            <h4 className="text-base font-black text-[#0A1E3C] uppercase tracking-wider pb-2 border-b-2 border-red-500/20 inline-block">
+            <h4 className="text-base font-black text-[#772B91] uppercase tracking-wider pb-2 border-b-2 border-red-500/20 inline-block">
               পেমেন্ট ও যোগাযোগ
             </h4>
 
@@ -492,7 +492,7 @@ export default function Footer() {
 
             {/* Download App on Mobile (Bengali + Play Store & App Store PWA Triggers) */}
             <div className="pt-4 space-y-2.5 text-center sm:text-left">
-              <h5 className="text-sm font-black text-[#0A1E3C]">
+              <h5 className="text-sm font-black text-[#772B91]">
                 অ্যাপ ডাউনলোড করুন :
               </h5>
               <div className="grid grid-cols-2 gap-2.5 max-w-sm mx-auto sm:mx-0">
@@ -506,7 +506,7 @@ export default function Footer() {
                       }),
                     )
                   }
-                  className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-[#222831] hover:bg-[#0A1E3C] text-white shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-[#222831] hover:bg-[#772B91] text-white shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -572,12 +572,12 @@ export default function Footer() {
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
             <div>
               © {new Date().getFullYear()}{" "}
-              <strong className="text-[#0A1E3C] font-bold">
+              <strong className="text-[#772B91] font-bold">
                 নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)
               </strong>{" "}
               একাডেমি — সর্বস্বত্ব সংরক্ষিত।
             </div>
-            <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0A1E3C] bg-slate-100 border border-slate-200 px-3 py-1 rounded-full">
+            <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#772B91] bg-slate-100 border border-slate-200 px-3 py-1 rounded-full">
               <span>{contact.tradeLicense || "Trade License : 06891"}</span>
             </div>
           </div>

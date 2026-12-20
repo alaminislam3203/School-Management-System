@@ -77,7 +77,7 @@ export default function ProfilePage() {
       <div
         style={{
           background:
-            "linear-gradient(135deg, #071426 0%, #0A1E3C 55%, #2A0B1E 100%)",
+            "linear-gradient(135deg, #071426 0%, #772B91 55%, #2A0B1E 100%)",
         }}
         className="text-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 shadow-premium border-b-4 border-[#C8102E] relative overflow-hidden"
       >

@@ -321,7 +321,7 @@ export default function AdminCoursesManager() {
             <span className="p-2 rounded-xl bg-blue-50 text-[#772B91]">
               <FaGraduationCap className="w-5 h-5" />
             </span>
-            <h2 className="text-xl sm:text-2xl font-black text-[#0A1E3C]">
+            <h2 className="text-xl sm:text-2xl font-black text-[#772B91]">
               কোর্স ও অনলাইন ব্যাচ ব্যবস্থাপনা
             </h2>
           </div>
@@ -357,7 +357,7 @@ export default function AdminCoursesManager() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div className="bg-white rounded-xl sm:rounded-2xl p-4 border border-slate-200 shadow-xs">
           <div className="text-xs font-semibold text-slate-500">মোট কোর্স</div>
-          <div className="text-2xl font-black text-[#0A1E3C] mt-1">
+          <div className="text-2xl font-black text-[#772B91] mt-1">
             {courses.length}টি
           </div>
         </div>
@@ -475,7 +475,7 @@ export default function AdminCoursesManager() {
                             className="w-14 h-10 object-cover rounded-lg border border-slate-200 bg-slate-100 shrink-0"
                           />
                           <div>
-                            <div className="font-bold text-[#0A1E3C] line-clamp-1">
+                            <div className="font-bold text-[#772B91] line-clamp-1">
                               {course.title}
                             </div>
                             <div className="text-[11px] text-slate-500 line-clamp-1">
@@ -589,7 +589,7 @@ export default function AdminCoursesManager() {
             className="bg-white rounded-2xl sm:rounded-3xl max-w-2xl w-full overflow-hidden border border-slate-200 shadow-2xl animate-in zoom-in-95 duration-200 my-8"
           >
             {/* Modal Header */}
-            <div className="bg-gradient-to-r from-[#0A1E3C] to-[#772B91] text-white p-4 sm:p-5 flex items-center justify-between">
+            <div className="bg-gradient-to-r from-[#772B91] to-[#772B91] text-white p-4 sm:p-5 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <FaGraduationCap className="w-5 h-5 text-amber-300" />
                 <h3 className="text-base sm:text-lg font-black">

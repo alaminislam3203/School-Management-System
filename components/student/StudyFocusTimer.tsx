@@ -100,7 +100,7 @@ export default function StudyFocusTimer() {
               onClick={() => changePreset(p.minutes)}
               className={`px-2 py-1 rounded-lg text-[10.5px] font-bold cursor-pointer transition ${
                 presetMinutes === p.minutes
-                  ? "bg-[#0A1E3C] text-white"
+                  ? "bg-[#772B91] text-white"
                   : "bg-slate-100 text-slate-600 hover:bg-slate-200"
               }`}
             >

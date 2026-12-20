@@ -290,7 +290,7 @@ export default function TeacherRegisterPage() {
                 </div>
                 <Link
                   href="/teacher"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#0F2C59] hover:bg-[#0A1E3C] text-white text-xs font-bold transition shadow-xs"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#0F2C59] hover:bg-[#772B91] text-white text-xs font-bold transition shadow-xs"
                 >
                   টিচার পোর্টাল ঘুরে দেখুন (ভিউ-অনলি)
                 </Link>
@@ -494,7 +494,7 @@ export default function TeacherRegisterPage() {
               <button
                 type="submit"
                 disabled={!canSubmit}
-                className="bg-[#0F2C59] hover:bg-[#0A1E3C] p-3 rounded-[5px] text-white w-full disabled:opacity-50 font-semibold transition cursor-pointer disabled:cursor-not-allowed mt-2 shadow-xs"
+                className="bg-[#0F2C59] hover:bg-[#772B91] p-3 rounded-[5px] text-white w-full disabled:opacity-50 font-semibold transition cursor-pointer disabled:cursor-not-allowed mt-2 shadow-xs"
               >
                 {loading
                   ? 'আবেদন জমা হচ্ছে...'

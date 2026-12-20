@@ -74,7 +74,7 @@ export default function MakePaymentPage() {
         <AdmissionTopNav />
 
         <div className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-xs space-y-6 print:hidden">
-          <div className="w-full bg-slate-100 border-y border-slate-200 py-3 px-4 text-center text-lg sm:text-xl font-bold text-[#0A1E3C] rounded-lg">
+          <div className="w-full bg-slate-100 border-y border-slate-200 py-3 px-4 text-center text-lg sm:text-xl font-bold text-[#772B91] rounded-lg">
             Enter your Application ID
           </div>
 
@@ -110,7 +110,7 @@ export default function MakePaymentPage() {
           <div className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-xs space-y-6">
             <div className="flex flex-wrap justify-between items-center border-b pb-4 gap-3">
               <div>
-                <h2 className="text-xl font-extrabold text-[#0A1E3C]">
+                <h2 className="text-xl font-extrabold text-[#772B91]">
                   ভর্তি ফি পেমেন্ট ও মানি রিসিট
                 </h2>
                 <p className="text-sm text-slate-600">

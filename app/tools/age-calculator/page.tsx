@@ -94,7 +94,7 @@ export default function AgeCalculatorPage() {
           </div>
         </div>
 
-        <div className="lg:col-span-6 bg-gradient-to-br from-[#051e36] via-[#0A1E3C] to-[#163E7A] text-white rounded-2xl p-6 shadow-md space-y-4">
+        <div className="lg:col-span-6 bg-gradient-to-br from-[#051e36] via-[#772B91] to-[#163E7A] text-white rounded-2xl p-6 shadow-md space-y-4">
           <div className="flex items-center gap-2 text-xs font-bold text-[#facc15]">
             <FaCalendarDays />
             <span>আপনার সঠিক বয়স</span>

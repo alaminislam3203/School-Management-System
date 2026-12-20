@@ -232,7 +232,7 @@ function VerifyCodeContent() {
       heroDescription="আপনার ইমেইলে পাঠানো ৬ ডিজিটের ভেরিফিকেশন কোডটি নিচের বক্সগুলোতে লিখুন অথবা পেস্ট করুন। কোডটির মেয়াদ ২ মিনিট।"
     >
       <div className="text-center mb-5">
-        <h2 className="text-xl sm:text-2xl font-black text-[#0A1E3C]">
+        <h2 className="text-xl sm:text-2xl font-black text-[#772B91]">
           ভেরিফিকেশন কোড লিখুন
         </h2>
         <p className="text-xs sm:text-sm text-slate-500 mt-1">
@@ -288,7 +288,7 @@ function VerifyCodeContent() {
               onPaste={handlePaste}
               disabled={verifying}
               aria-label={`OTP digit ${idx + 1}`}
-              className="w-full h-12 sm:h-14 text-center text-xl sm:text-2xl font-black font-mono rounded-xl border-2 border-slate-200 bg-slate-50 text-[#0A1E3C] focus:outline-none focus:border-[#0F2C59] focus:bg-white focus:ring-2 focus:ring-[#0F2C59]/15 transition"
+              className="w-full h-12 sm:h-14 text-center text-xl sm:text-2xl font-black font-mono rounded-xl border-2 border-slate-200 bg-slate-50 text-[#772B91] focus:outline-none focus:border-[#0F2C59] focus:bg-white focus:ring-2 focus:ring-[#0F2C59]/15 transition"
             />
           ))}
         </div>

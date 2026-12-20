@@ -567,7 +567,7 @@ export default function RegisterPage() {
               <button
                 type="submit"
                 disabled={!canSubmit}
-                className="bg-[#0F2C59] hover:bg-[#0A1E3C] p-3 rounded-[5px] text-white w-full disabled:opacity-50 font-semibold transition cursor-pointer disabled:cursor-not-allowed mt-2 shadow-xs"
+                className="bg-[#0F2C59] hover:bg-[#772B91] p-3 rounded-[5px] text-white w-full disabled:opacity-50 font-semibold transition cursor-pointer disabled:cursor-not-allowed mt-2 shadow-xs"
               >
                 {loading ? "নিবন্ধন সম্পন্ন হচ্ছে..." : "নিবন্ধন সম্পন্ন করুন"}
               </button>

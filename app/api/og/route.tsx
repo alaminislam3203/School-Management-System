@@ -114,7 +114,7 @@ const FEATURE_PRESETS: Record<string, FeaturePreset> = {
     badge: "QR CODE GENERATOR",
     title: "কাস্টম QR Code জেনারেটর",
     subtitle: "URL, Text, Email, SMS, WiFi ও V-Card — ফ্রেম, রঙ ও লোগোসহ HD PNG/SVG",
-    accent: "#0A1E3C",
+    accent: "#772B91",
     pills: ["Frames & Logo", "WiFi / V-Card", "HD PNG & SVG"],
   },
   "/quiz": {
@@ -180,7 +180,7 @@ export async function GET(req: NextRequest) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#0A1E3C",
+          backgroundColor: "#772B91",
           backgroundImage:
             "radial-gradient(circle at 20% 20%, rgba(13, 110, 253, 0.25) 0%, transparent 45%), radial-gradient(circle at 85% 80%, rgba(200, 16, 46, 0.22) 0%, transparent 45%)",
           padding: "56px 72px",

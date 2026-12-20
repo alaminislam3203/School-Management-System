@@ -674,7 +674,7 @@ export default function AdminSubjectsManager() {
             <FaBookOpen className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-lg sm:text-xl font-black text-[#0A1E3C]">
+            <h2 className="text-lg sm:text-xl font-black text-[#772B91]">
               শ্রেণিভিত্তিক বিষয় ও NCTB পাঠ্যবই ম্যানেজমেন্ট (Class 4–12)
             </h2>
             <p className="text-xs text-slate-500">
@@ -700,7 +700,7 @@ export default function AdminSubjectsManager() {
                 <FaBook />{" "}
                 {editingId ? "বিষয় এডিট মোড" : "নতুন বিষয় ও NCTB বই যোগ"}
               </span>
-              <h3 className="text-base sm:text-lg font-black text-[#0A1E3C]">
+              <h3 className="text-base sm:text-lg font-black text-[#772B91]">
                 {editingId
                   ? "বিষয় ও NCTB বই সম্পাদনা"
                   : "শ্রেণিভিত্তিক বিষয় যোগ করুন"}
@@ -1090,7 +1090,7 @@ export default function AdminSubjectsManager() {
         <div className="lg:col-span-8 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
-              <h3 className="text-base sm:text-lg font-black text-[#0A1E3C]">
+              <h3 className="text-base sm:text-lg font-black text-[#772B91]">
                 {CLASS_LABELS[selectedClassFilter] || "সকল শ্রেণি"} NCTB পাঠ্যবই
                 ও বিষয় তালিকা ({filteredSubjects.length}টি)
               </h3>
@@ -1195,7 +1195,7 @@ export default function AdminSubjectsManager() {
                 onClick={() => setSelectedGroupFilter("all")}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
                   selectedGroupFilter === "all"
-                    ? "bg-[#0A1E3C] text-white"
+                    ? "bg-[#772B91] text-white"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                 }`}
               >
@@ -1208,7 +1208,7 @@ export default function AdminSubjectsManager() {
                   onClick={() => setSelectedGroupFilter(grp)}
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
                     selectedGroupFilter === grp
-                      ? "bg-[#0A1E3C] text-white"
+                      ? "bg-[#772B91] text-white"
                       : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
                 >
@@ -1297,7 +1297,7 @@ export default function AdminSubjectsManager() {
                     <div className="flex-1 min-w-0 space-y-1.5">
                       <div className="flex items-center justify-between gap-1 flex-wrap">
                         <div className="flex items-center gap-1.5">
-                          <span className="inline-flex items-center gap-1 bg-[#0A1E3C] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-sm">
+                          <span className="inline-flex items-center gap-1 bg-[#772B91] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-sm">
                             <FaLayerGroup className="w-2.5 h-2.5 text-red-300" />
                             {[9, 10].includes(Number(item.classGrade))
                               ? "৯ম-১০ম শ্রেণি"
@@ -1326,7 +1326,7 @@ export default function AdminSubjectsManager() {
                         </span>
                       </div>
 
-                      <h4 className="text-sm font-black text-[#0A1E3C] leading-snug line-clamp-1">
+                      <h4 className="text-sm font-black text-[#772B91] leading-snug line-clamp-1">
                         {item.subjectName}
                       </h4>
                       <p className="text-xs font-semibold text-slate-600 flex items-center gap-1.5 line-clamp-1">
@@ -1361,7 +1361,7 @@ export default function AdminSubjectsManager() {
                       <button
                         type="button"
                         onClick={() => handleStartEdit(item)}
-                        className="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#0A1E3C] font-bold text-xs flex items-center gap-1 transition"
+                        className="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#772B91] font-bold text-xs flex items-center gap-1 transition"
                       >
                         <FaPenToSquare className="w-3 h-3" />
                         <span>এডিট</span>

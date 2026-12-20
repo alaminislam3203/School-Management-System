@@ -147,7 +147,7 @@ export function renderOtpSecurityEmail({
                 </span>
               </div>
 
-              <h1 style="margin:0;font-size:22px;font-weight:800;color:#0A1E3C;letter-spacing:-0.2px;">
+              <h1 style="margin:0;font-size:22px;font-weight:800;color:#772B91;letter-spacing:-0.2px;">
                 ${title}
               </h1>
             </td>
@@ -290,7 +290,7 @@ export function renderBrandCardEmail({
                 </span>
               </div>
 
-              <h1 style="margin:0 0 8px;font-size:24px;font-weight:800;color:#0A1E3C;letter-spacing:-0.3px;line-height:1.3;">
+              <h1 style="margin:0 0 8px;font-size:24px;font-weight:800;color:#772B91;letter-spacing:-0.3px;line-height:1.3;">
                 ${title}
               </h1>
               ${
@@ -323,7 +323,7 @@ export function renderBrandCardEmail({
                           }
                           ${
                             ctaSecondary
-                              ? `<a href="${ctaSecondary.url}" target="_blank" style="display:inline-block;background-color:#f8fafc;color:#0A1E3C;border:1px solid #cbd5e1;font-size:13.5px;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:12px;margin:4px 6px;">
+                              ? `<a href="${ctaSecondary.url}" target="_blank" style="display:inline-block;background-color:#f8fafc;color:#772B91;border:1px solid #cbd5e1;font-size:13.5px;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:12px;margin:4px 6px;">
                                   ${ctaSecondary.label}
                                 </a>`
                               : ""

@@ -287,7 +287,7 @@ export default function AdminBannersManager() {
             <FaImages className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-lg sm:text-xl font-black text-[#0A1E3C]">
+            <h2 className="text-lg sm:text-xl font-black text-[#772B91]">
               হোমপেজ ফুল-উইডথ হিরো ব্যানার ম্যানেজমেন্ট
             </h2>
             <p className="text-xs text-slate-500">
@@ -313,7 +313,7 @@ export default function AdminBannersManager() {
                 <FaImages />{" "}
                 {editingId ? "ব্যানার এডিট মোড" : "নতুন ব্যানার আপলোড"}
               </span>
-              <h3 className="text-base sm:text-lg font-black text-[#0A1E3C]">
+              <h3 className="text-base sm:text-lg font-black text-[#772B91]">
                 {editingId
                   ? "ব্যানারের ছবি ও তথ্য পরিবর্তন করুন"
                   : "নতুন হিরো ব্যানার যোগ করুন"}
@@ -339,7 +339,7 @@ export default function AdminBannersManager() {
             <div className="p-4 rounded-2xl bg-gradient-to-r from-red-50/60 via-slate-50 to-blue-50/40 border-2 border-dashed border-[#C8102E]/40 space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <p className="font-black text-[#0A1E3C] text-xs sm:text-sm">
+                  <p className="font-black text-[#772B91] text-xs sm:text-sm">
                     ১. ব্যানার ছবি আপলোড করুন (ওয়াইড সাইজ)
                   </p>
                   <p className="text-[11px] text-slate-500">
@@ -352,7 +352,7 @@ export default function AdminBannersManager() {
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={uploadingImage}
-                  className="inline-flex items-center justify-center gap-2 bg-[#0A1E3C] hover:bg-[#772B91] text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow-sm transition shrink-0 disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 bg-[#772B91] hover:bg-[#772B91] text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow-sm transition shrink-0 disabled:opacity-60"
                 >
                   {uploadingImage ? (
                     <>
@@ -520,7 +520,7 @@ export default function AdminBannersManager() {
 
           {/* All Saved Banners */}
           <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
-            <h3 className="text-base sm:text-lg font-black text-[#0A1E3C]">
+            <h3 className="text-base sm:text-lg font-black text-[#772B91]">
               আপলোডকৃত সকল হিরো ব্যানার ({banners.length}টি)
             </h3>
 
@@ -557,7 +557,7 @@ export default function AdminBannersManager() {
 
                       <div className="space-y-1 min-w-0 flex-1">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-[10px] font-black bg-[#0A1E3C] text-white px-2 py-0.5 rounded-sm">
+                          <span className="text-[10px] font-black bg-[#772B91] text-white px-2 py-0.5 rounded-sm">
                             স্লাইড #{banner.displayOrder}
                           </span>
                           <button
@@ -580,7 +580,7 @@ export default function AdminBannersManager() {
                           </button>
                         </div>
 
-                        <h4 className="text-xs sm:text-sm font-black text-[#0A1E3C] truncate">
+                        <h4 className="text-xs sm:text-sm font-black text-[#772B91] truncate">
                           {banner.title}
                         </h4>
 
@@ -597,7 +597,7 @@ export default function AdminBannersManager() {
                       <button
                         type="button"
                         onClick={() => handleStartEdit(banner)}
-                        className="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#0A1E3C] font-bold text-xs flex items-center gap-1 transition"
+                        className="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#772B91] font-bold text-xs flex items-center gap-1 transition"
                       >
                         <FaPenToSquare className="w-3 h-3" />
                         <span>এডিট</span>

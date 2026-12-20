@@ -352,11 +352,11 @@ export default function AdminStudentsManager() {
       {/* Top Mode Switcher: Student Management vs Roll Attendance */}
       <div className="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200 shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-[#0A1E3C] text-white flex items-center justify-center shrink-0 shadow-sm">
+          <div className="w-11 h-11 rounded-2xl bg-[#772B91] text-white flex items-center justify-center shrink-0 shadow-sm">
             <FaUsers className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-base sm:text-lg font-black text-[#0A1E3C]">
+            <h2 className="text-base sm:text-lg font-black text-[#772B91]">
               শিক্ষার্থী ভর্তি, তালিকা ও রোল উপস্থিতি ম্যানেজমেন্ট
             </h2>
             <p className="text-xs text-slate-500">
@@ -373,7 +373,7 @@ export default function AdminStudentsManager() {
             className={`px-4 py-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-2 transition ${
               subView === "students"
                 ? "bg-[#772B91] text-white shadow-sm"
-                : "text-slate-600 hover:text-[#0A1E3C]"
+                : "text-slate-600 hover:text-[#772B91]"
             }`}
           >
             <FaUserPlus className="w-3.5 h-3.5" />
@@ -385,7 +385,7 @@ export default function AdminStudentsManager() {
             className={`px-4 py-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-2 transition ${
               subView === "attendance"
                 ? "bg-[#772B91] text-white shadow-sm"
-                : "text-slate-600 hover:text-[#0A1E3C]"
+                : "text-slate-600 hover:text-[#772B91]"
             }`}
           >
             <FaUserCheck className="w-3.5 h-3.5" />
@@ -409,7 +409,7 @@ export default function AdminStudentsManager() {
                       ? "শিক্ষার্থী এডিট মোড"
                       : "নতুন শিক্ষার্থী ভর্তি"}
                   </span>
-                  <h3 className="text-base sm:text-lg font-black text-[#0A1E3C]">
+                  <h3 className="text-base sm:text-lg font-black text-[#772B91]">
                     {editingId
                       ? "শিক্ষার্থীর তথ্য আপডেট করুন"
                       : "নতুন শিক্ষার্থী যোগ করুন"}
@@ -677,7 +677,7 @@ export default function AdminStudentsManager() {
             {/* Header: Title, Add Student Button & Search */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
               <div>
-                <h3 className="text-base sm:text-lg font-black text-[#0A1E3C]">
+                <h3 className="text-base sm:text-lg font-black text-[#772B91]">
                   শ্রেণিভিত্তিক শিক্ষার্থীদের তালিকা ({filteredStudents.length}{" "}
                   জন)
                 </h3>
@@ -762,7 +762,7 @@ export default function AdminStudentsManager() {
                 onClick={() => setSelectedTypeFilter("all")}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                   selectedTypeFilter === "all"
-                    ? "bg-[#0A1E3C] text-white shadow-xs"
+                    ? "bg-[#772B91] text-white shadow-xs"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                 }`}
               >
@@ -879,7 +879,7 @@ export default function AdminStudentsManager() {
                 <div className="hidden md:block overflow-x-auto rounded-2xl border border-slate-200">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="bg-[#0A1E3C] text-white text-xs uppercase">
+                      <tr className="bg-[#772B91] text-white text-xs uppercase">
                         <th className="py-3.5 px-4 font-bold">রোল</th>
                         <th className="py-3.5 px-4 font-bold">
                           শিক্ষার্থীর নাম
@@ -904,7 +904,7 @@ export default function AdminStudentsManager() {
                           }`}
                         >
                           <td className="py-3 px-4">
-                            <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-slate-100 border border-slate-200 font-black text-[#0A1E3C]">
+                            <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-slate-100 border border-slate-200 font-black text-[#772B91]">
                               {student.rollNumber}
                             </span>
                           </td>
@@ -944,7 +944,7 @@ export default function AdminStudentsManager() {
                             )}
                           </td>
                           <td className="py-3 px-4">
-                            <span className="inline-flex items-center gap-1 bg-blue-50 text-[#0A1E3C] border border-blue-200/80 text-xs font-bold px-2.5 py-0.5 rounded-full">
+                            <span className="inline-flex items-center gap-1 bg-blue-50 text-[#772B91] border border-blue-200/80 text-xs font-bold px-2.5 py-0.5 rounded-full">
                               <FaIdBadge className="w-3 h-3 text-[#C8102E]" />
                               {CLASS_LABELS[student.classGrade] ||
                                 `Class ${student.classGrade}`}
@@ -999,7 +999,7 @@ export default function AdminStudentsManager() {
                               <button
                                 type="button"
                                 onClick={() => handleStartEdit(student)}
-                                className="px-2.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#0A1E3C] font-bold text-xs flex items-center gap-1 transition"
+                                className="px-2.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#772B91] font-bold text-xs flex items-center gap-1 transition"
                               >
                                 <FaPenToSquare className="w-3 h-3" />
                                 <span>এডিট</span>
@@ -1034,7 +1034,7 @@ export default function AdminStudentsManager() {
                       {/* Top: Roll + Name + Badges */}
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-2.5">
-                          <span className="w-9 h-9 rounded-xl bg-[#0A1E3C] text-white font-black text-xs flex items-center justify-center shrink-0 shadow-xs">
+                          <span className="w-9 h-9 rounded-xl bg-[#772B91] text-white font-black text-xs flex items-center justify-center shrink-0 shadow-xs">
                             {student.rollNumber}
                           </span>
                           <div>
@@ -1054,7 +1054,7 @@ export default function AdminStudentsManager() {
                         </div>
 
                         <div className="flex flex-col items-end gap-1">
-                          <span className="inline-block bg-blue-50 text-[#0A1E3C] border border-blue-200 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                          <span className="inline-block bg-blue-50 text-[#772B91] border border-blue-200 text-[10px] font-bold px-2 py-0.5 rounded-full">
                             {CLASS_LABELS[student.classGrade] ||
                               `Class ${student.classGrade}`}
                           </span>
@@ -1163,7 +1163,7 @@ export default function AdminStudentsManager() {
                     <FaIdBadge className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="text-base font-black text-[#0A1E3C]">
+                    <h3 className="text-base font-black text-[#772B91]">
                       শিক্ষার্থী প্রোফাইল ৩৬০°
                     </h3>
                     <p className="text-[11px] text-slate-400 font-mono">
@@ -1181,7 +1181,7 @@ export default function AdminStudentsManager() {
               </div>
 
               {/* Student Overview Card */}
-              <div className="bg-gradient-to-br from-[#0A1E3C] to-[#1E3A8A] rounded-3xl p-5 text-white shadow-md relative overflow-hidden">
+              <div className="bg-gradient-to-br from-[#772B91] to-[#1E3A8A] rounded-3xl p-5 text-white shadow-md relative overflow-hidden">
                 <div className="flex items-center gap-4 relative z-10">
                   <div className="w-16 h-16 rounded-2xl bg-white/15 border-2 border-white/30 backdrop-blur-xs flex items-center justify-center text-2xl font-black text-white shrink-0">
                     {selectedDrawerStudent.name.charAt(0) || "S"}
@@ -1287,7 +1287,7 @@ export default function AdminStudentsManager() {
                   setSelectedDrawerStudent(null);
                   setIdCardStudent(s);
                 }}
-                className="w-full py-3 rounded-2xl bg-[#0A1E3C] hover:bg-slate-900 text-white font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-95"
+                className="w-full py-3 rounded-2xl bg-[#772B91] hover:bg-slate-900 text-white font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-95"
               >
                 <FaAddressCard className="w-4 h-4 text-amber-400" />
                 <span>ডিজিটাল আইডি কার্ড প্রিন্ট</span>
@@ -1300,7 +1300,7 @@ export default function AdminStudentsManager() {
                     handleStartEdit(selectedDrawerStudent);
                     setSelectedDrawerStudent(null);
                   }}
-                  className="py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#0A1E3C] font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#772B91] font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <FaPenToSquare className="w-3.5 h-3.5" />
                   <span>তথ্য এডিট</span>
@@ -1365,8 +1365,8 @@ export default function AdminStudentsManager() {
               >
                 {/* Card Top Brand Banner */}
                 <div
-                  className="bg-[#0A1E3C] text-white p-3 space-y-0.5"
-                  style={{ backgroundColor: "#0A1E3C", color: "#ffffff" }}
+                  className="bg-[#772B91] text-white p-3 space-y-0.5"
+                  style={{ backgroundColor: "#772B91", color: "#ffffff" }}
                 >
                   <h2 className="text-sm font-black tracking-wide uppercase">
                     নীলফামারী ক্যাডেট একাডেমি
@@ -1382,7 +1382,7 @@ export default function AdminStudentsManager() {
                   style={{ backgroundColor: "#ffffff" }}
                 >
                   {/* Photo / Avatar Box */}
-                  <div className="w-16 h-16 mx-auto rounded-2xl border-2 border-slate-300 bg-slate-100 flex items-center justify-center text-2xl font-black text-[#0A1E3C] shadow-inner">
+                  <div className="w-16 h-16 mx-auto rounded-2xl border-2 border-slate-300 bg-slate-100 flex items-center justify-center text-2xl font-black text-[#772B91] shadow-inner">
                     {(idCardStudent.name || "S").charAt(0) || "S"}
                   </div>
 

@@ -412,7 +412,7 @@ export default function SeatPlanPage() {
                 onClick={() => setBenchCols(c)}
                 className={`px-2.5 py-1 rounded-lg cursor-pointer transition ${
                   benchCols === c
-                    ? "bg-[#0A1E3C] text-white"
+                    ? "bg-[#772B91] text-white"
                     : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                 }`}
               >
@@ -427,7 +427,7 @@ export default function SeatPlanPage() {
               onClick={() => setShuffleMode("serial")}
               className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
                 shuffleMode === "serial"
-                  ? "bg-[#0A1E3C] text-white border-[#0A1E3C]"
+                  ? "bg-[#772B91] text-white border-[#772B91]"
                   : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
               }`}
             >
@@ -464,7 +464,7 @@ export default function SeatPlanPage() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-black cursor-pointer shadow-xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#772B91] text-white text-xs font-black cursor-pointer shadow-xs"
             >
               <FaPrint /> প্রিন্ট সিট প্ল্যান
             </button>

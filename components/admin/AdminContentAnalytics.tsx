@@ -85,7 +85,7 @@ export default function AdminContentAnalytics() {
               onClick={() => setDays(d)}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${
                 days === d
-                  ? "bg-[#0A1E3C] text-white"
+                  ? "bg-[#772B91] text-white"
                   : "bg-slate-100 text-slate-600 hover:bg-slate-200"
               }`}
             >
@@ -163,7 +163,7 @@ export default function AdminContentAnalytics() {
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="w-5 h-5 rounded-full bg-[#0A1E3C] text-white text-[10px] font-black flex items-center justify-center shrink-0">
+                          <span className="w-5 h-5 rounded-full bg-[#772B91] text-white text-[10px] font-black flex items-center justify-center shrink-0">
                             {i + 1}
                           </span>
                           <p className="text-xs sm:text-sm font-bold text-slate-900 truncate">

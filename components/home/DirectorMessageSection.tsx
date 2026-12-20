@@ -67,7 +67,7 @@ export default function DirectorMessageSection() {
           <div className="lg:col-span-5 flex flex-col items-center text-center space-y-4">
             <div className="relative group">
               {/* Outer Decorative Ring */}
-              <div className="w-48 h-48 sm:w-60 sm:h-60 rounded-3xl p-2 bg-gradient-to-tr from-[#0A1E3C] via-[#0F2C59] to-[#C8102E] shadow-2xl transition-transform duration-300 group-hover:scale-102">
+              <div className="w-48 h-48 sm:w-60 sm:h-60 rounded-3xl p-2 bg-gradient-to-tr from-[#772B91] via-[#0F2C59] to-[#C8102E] shadow-2xl transition-transform duration-300 group-hover:scale-102">
                 <div className="w-full h-full rounded-2xl overflow-hidden bg-slate-100 flex items-center justify-center relative">
                   {director.image ? (
                     <img

@@ -117,7 +117,7 @@ export default function StudentSyllabusPage() {
   return (
     <div className="space-y-6 max-w-6xl mx-auto pb-12">
       {/* Banner */}
-      <div className="bg-gradient-to-r from-[#051e36] via-[#0A1E3C] to-[#163E7A] text-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-md">
+      <div className="bg-gradient-to-r from-[#051e36] via-[#772B91] to-[#163E7A] text-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-md">
         <div className="space-y-1">
           <span className="inline-flex items-center gap-1.5 bg-white/10 px-2.5 py-0.5 rounded-full text-[10px] font-bold text-[#facc15] border border-white/15">
             <FaListCheck /> সিলেবাস প্রগ্রেস ট্র্যাকার
@@ -157,7 +157,7 @@ export default function StudentSyllabusPage() {
               }}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition ${
                 selectedGrade === c.grade
-                  ? "bg-[#0A1E3C] text-white"
+                  ? "bg-[#772B91] text-white"
                   : "bg-slate-100 text-slate-700 hover:bg-slate-200"
               }`}
             >

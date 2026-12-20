@@ -95,7 +95,7 @@ export default function UnitConverterPage() {
                 type="button"
                 onClick={() => setCat(t.id)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
-                  cat === t.id ? "bg-[#0A1E3C] text-white" : "bg-slate-100 text-slate-700"
+                  cat === t.id ? "bg-[#772B91] text-white" : "bg-slate-100 text-slate-700"
                 }`}
               >
                 {t.label}
@@ -158,7 +158,7 @@ export default function UnitConverterPage() {
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#0A1E3C] text-white text-center space-y-1">
+          <div className="p-4 rounded-xl bg-[#772B91] text-white text-center space-y-1">
             <p className="text-[11px] text-sky-200 font-bold">সমাধান (Roots)</p>
             <p className="text-base font-black text-[#facc15] font-mono">{quad}</p>
           </div>

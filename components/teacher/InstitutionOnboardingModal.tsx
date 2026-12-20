@@ -287,7 +287,7 @@ export default function InstitutionOnboardingModal({
               <div className="pt-2 flex justify-end">
                 <button
                   type="submit"
-                  className="px-6 py-2 bg-yellow-400 hover:bg-[#0A1E3C] text-white rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors shadow-xs"
+                  className="px-6 py-2 bg-yellow-400 hover:bg-[#772B91] text-white rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors shadow-xs"
                 >
                   <span>পরবর্তী</span>
                   <span>&gt;</span>
@@ -368,7 +368,7 @@ export default function InstitutionOnboardingModal({
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2 bg-yellow-400 hover:bg-[#0A1E3C] text-white rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors shadow-xs"
+                  className="px-6 py-2 bg-yellow-400 hover:bg-[#772B91] text-white rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors shadow-xs"
                 >
                   <span>পরবর্তী</span>
                   <span>&gt;</span>

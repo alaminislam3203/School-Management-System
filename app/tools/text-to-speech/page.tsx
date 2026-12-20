@@ -253,7 +253,7 @@ export default function TextToSpeechPage() {
                 type="button"
                 onClick={() => setLang("bn-BD")}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
-                  lang === "bn-BD" ? "bg-[#0A1E3C] text-white" : "bg-slate-100 text-slate-700"
+                  lang === "bn-BD" ? "bg-[#772B91] text-white" : "bg-slate-100 text-slate-700"
                 }`}
               >
                 বাংলা (Bangla)
@@ -262,7 +262,7 @@ export default function TextToSpeechPage() {
                 type="button"
                 onClick={() => setLang("en-US")}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
-                  lang === "en-US" ? "bg-[#0A1E3C] text-white" : "bg-slate-100 text-slate-700"
+                  lang === "en-US" ? "bg-[#772B91] text-white" : "bg-slate-100 text-slate-700"
                 }`}
               >
                 English
@@ -330,7 +330,7 @@ export default function TextToSpeechPage() {
 
           {activeVoiceLabel && (
             <p className="text-[11px] font-bold text-slate-500">
-              সক্রিয় ভয়েস: <span className="text-[#0A1E3C]">{activeVoiceLabel}</span>
+              সক্রিয় ভয়েস: <span className="text-[#772B91]">{activeVoiceLabel}</span>
             </p>
           )}
         </div>

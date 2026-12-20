@@ -237,7 +237,7 @@ export default function AdminLandingManager() {
             type="button"
             onClick={() => handleSave()}
             disabled={saving}
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-white bg-[#772B91] hover:bg-[#0A1E3C] rounded-xl shadow-xs transition disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-white bg-[#772B91] hover:bg-[#772B91] rounded-xl shadow-xs transition disabled:opacity-50 cursor-pointer"
           >
             <FaCheck className="w-3.5 h-3.5" />
             <span>{saving ? 'সংরক্ষণ হচ্ছে...' : 'সব পরিবর্তন সেভ করুন'}</span>
@@ -429,7 +429,7 @@ export default function AdminLandingManager() {
           {/* Homepage AboutPreviewSection */}
           <div className="p-5 rounded-2xl bg-slate-50/70 border border-slate-200 space-y-4">
             <div>
-              <h3 className="text-sm font-black text-[#0A1E3C]">
+              <h3 className="text-sm font-black text-[#772B91]">
                 হোমপেজ পরিচিতি সেকশন (About Preview)
               </h3>
               <p className="text-xs text-slate-500">
@@ -512,7 +512,7 @@ export default function AdminLandingManager() {
           <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-4">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <h3 className="text-sm font-black text-[#0A1E3C]">
+                <h3 className="text-sm font-black text-[#772B91]">
                   চেয়ারম্যান ও পরিচালকের তথ্য (/chairman-message)
                 </h3>
                 <p className="text-xs text-slate-500">
@@ -661,7 +661,7 @@ export default function AdminLandingManager() {
             <div className="flex items-center gap-2">
               <FaChalkboardUser className="w-4 h-4 text-[#772B91]" />
               <div>
-                <h3 className="text-sm font-black text-[#0A1E3C]">
+                <h3 className="text-sm font-black text-[#772B91]">
                   হোমপেজ টিচার পোর্টাল ও প্ল্যান সেকশন (TeacherPortalShowcase)
                 </h3>
                 <p className="text-xs text-slate-500">
@@ -802,7 +802,7 @@ export default function AdminLandingManager() {
             <div className="flex items-center gap-2">
               <FaLightbulb className="w-4 h-4 text-amber-500" />
               <div>
-                <h3 className="text-sm font-black text-[#0A1E3C]">
+                <h3 className="text-sm font-black text-[#772B91]">
                   কেন নীলফামারী ক্যাডেট একাডেমি (Why Choose Us কার্ডসমূহ)
                 </h3>
                 <p className="text-xs text-slate-500">
@@ -889,7 +889,7 @@ export default function AdminLandingManager() {
               <div className="sm:col-span-2">
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-1.5 bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-1.5 bg-[#772B91] hover:bg-[#772B91] text-white text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer"
                 >
                   <FaPlus className="w-3 h-3" />
                   <span>যোগ</span>
@@ -1087,7 +1087,7 @@ export default function AdminLandingManager() {
 
             <button
               type="submit"
-              className="inline-flex items-center gap-2 bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xs transition cursor-pointer"
+              className="inline-flex items-center gap-2 bg-[#772B91] hover:bg-[#772B91] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xs transition cursor-pointer"
             >
               <FaPlus className="w-3 h-3" />
               <span>প্রশ্ন যোগ করুন</span>

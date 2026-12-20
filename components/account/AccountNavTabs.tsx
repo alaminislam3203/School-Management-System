@@ -48,15 +48,15 @@ export default function AccountNavTabs({ activeTab }: AccountNavTabsProps) {
               href={tab.href}
               className={`flex-1 flex flex-col items-center justify-center py-2 px-2 sm:px-4 rounded-xl text-center transition-all duration-200 group ${
                 isActive
-                  ? 'bg-[#0A1E3C] text-white font-bold shadow-xs'
-                  : 'text-slate-600 hover:text-[#0A1E3C] hover:bg-slate-50'
+                  ? 'bg-[#772B91] text-white font-bold shadow-xs'
+                  : 'text-slate-600 hover:text-[#772B91] hover:bg-slate-50'
               }`}
             >
               <Icon
                 className={`w-4 h-4 sm:w-4.5 sm:h-4.5 mb-1 transition-transform ${
                   isActive
                     ? 'text-white scale-105'
-                    : 'text-slate-400 group-hover:text-[#0A1E3C] group-hover:scale-105'
+                    : 'text-slate-400 group-hover:text-[#772B91] group-hover:scale-105'
                 }`}
               />
               <span

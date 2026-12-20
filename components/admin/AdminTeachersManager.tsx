@@ -167,7 +167,7 @@ export default function AdminTeachersManager() {
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
         <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs">
           <p className="text-[11px] font-bold text-slate-500">মোট প্রতিষ্ঠান</p>
-          <p className="text-2xl font-black text-[#0A1E3C] mt-1">
+          <p className="text-2xl font-black text-[#772B91] mt-1">
             {stats.total}
           </p>
         </div>
@@ -231,7 +231,7 @@ export default function AdminTeachersManager() {
               onClick={() => setPlanFilter(tab.id)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                 planFilter === tab.id
-                  ? "bg-[#0A1E3C] text-white shadow-2xs"
+                  ? "bg-[#772B91] text-white shadow-2xs"
                   : "bg-slate-100 text-slate-600 hover:bg-slate-200"
               }`}
             >
@@ -330,7 +330,7 @@ export default function AdminTeachersManager() {
                     </div>
 
                     <div>
-                      <h3 className="text-base sm:text-lg font-black text-[#0A1E3C] leading-snug">
+                      <h3 className="text-base sm:text-lg font-black text-[#772B91] leading-snug">
                         {inst.institutionName}
                       </h3>
                       {inst.institutionEnglishName && (
@@ -423,7 +423,7 @@ export default function AdminTeachersManager() {
                           type="button"
                           disabled={isBusy}
                           onClick={() => handleAction(inst.userId, "approve")}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white text-xs font-bold transition cursor-pointer disabled:opacity-60"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#facc15] hover:bg-[#772B91] text-slate-950 hover:text-white text-xs font-bold transition cursor-pointer disabled:opacity-60"
                         >
                           <FaCircleCheck className="w-3 h-3" />
                           <span>অনুমোদন দিন</span>
@@ -482,7 +482,7 @@ export default function AdminTeachersManager() {
                 <FaShieldHalved className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-base font-black text-[#0A1E3C]">
+                <h4 className="text-base font-black text-[#772B91]">
                   প্রতিষ্ঠান স্থগিত করবেন?
                 </h4>
                 <p className="text-xs text-slate-500">

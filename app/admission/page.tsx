@@ -190,9 +190,9 @@ export default function OnlineAdmissionPage() {
   };
 
   const sectionHeaderClass =
-    "w-full bg-slate-100 border-y border-slate-200 py-3 px-4 text-center text-base sm:text-lg font-extrabold text-[#0A1E3C] rounded-lg";
+    "w-full bg-slate-100 border-y border-slate-200 py-3 px-4 text-center text-base sm:text-lg font-extrabold text-[#772B91] rounded-lg";
   const inputClass =
-    "w-full mt-1.5 px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:border-[#0A1E3C] focus:ring-2 focus:ring-[#0A1E3C]/10";
+    "w-full mt-1.5 px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:border-[#772B91] focus:ring-2 focus:ring-[#772B91]/10";
   const labelClass = "block text-xs sm:text-sm font-bold text-slate-800";
 
   return (
@@ -206,7 +206,7 @@ export default function OnlineAdmissionPage() {
             {submittedApp ? (
               <div className="space-y-4 text-center py-8">
                 <FaCircleCheck className="text-5xl text-emerald-600 mx-auto" />
-                <h2 className="text-2xl font-bold text-[#0A1E3C]">ভর্তি আবেদন সফল হয়েছে!</h2>
+                <h2 className="text-2xl font-bold text-[#772B91]">ভর্তি আবেদন সফল হয়েছে!</h2>
                 <p className="text-slate-700">
                   আবেদন নম্বর:{" "}
                   <span className="font-bold text-emerald-700">{submittedApp.applicationNo}</span>{" "}
@@ -224,7 +224,7 @@ export default function OnlineAdmissionPage() {
                       setLookupQuery(submittedApp.applicationNo);
                       handleLookup(submittedApp.applicationNo);
                     }}
-                    className="px-5 py-2.5 rounded-xl bg-[#0A1E3C] text-white font-bold flex items-center gap-2 hover:bg-[#132f5c]"
+                    className="px-5 py-2.5 rounded-xl bg-[#772B91] text-white font-bold flex items-center gap-2 hover:bg-[#5e2173]"
                   >
                     <FaPrint /> অ্যাডমিট কার্ড ও রিসিট প্রিন্ট করুন
                   </button>
@@ -743,7 +743,7 @@ export default function OnlineAdmissionPage() {
 
                 {/* 7. Online Fee Payment */}
                 <div className="p-5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-3">
-                  <h3 className="font-bold text-[#0A1E3C]">
+                  <h3 className="font-bold text-[#772B91]">
                     অনলাইন ভর্তি ফি পরিশোধ (৫০০ টাকা)
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -768,7 +768,7 @@ export default function OnlineAdmissionPage() {
                 <button
                   disabled={submitting}
                   type="submit"
-                  className="w-full py-3.5 rounded-xl bg-[#0A1E3C] hover:bg-[#132f5c] text-white font-bold text-base shadow-md flex items-center justify-center gap-2 transition"
+                  className="w-full py-3.5 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white font-bold text-base shadow-md flex items-center justify-center gap-2 transition"
                 >
                   <FaPaperPlane />{" "}
                   {submitting ? "জমা হচ্ছে..." : "আবেদন জমা দিন ও কনফার্মেশন SMS পান"}
@@ -790,7 +790,7 @@ export default function OnlineAdmissionPage() {
               />
               <button
                 onClick={() => handleLookup()}
-                className="px-6 py-2.5 rounded-xl bg-[#0A1E3C] hover:bg-[#132f5c] text-white font-bold flex items-center gap-2"
+                className="px-6 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white font-bold flex items-center gap-2"
               >
                 <FaMagnifyingGlass /> খুঁজুন
               </button>
@@ -803,7 +803,7 @@ export default function OnlineAdmissionPage() {
               >
                 <div className="flex justify-between items-start border-b pb-4">
                   <div>
-                    <h2 className="text-xl font-extrabold flex items-center gap-2 text-[#0A1E3C]">
+                    <h2 className="text-xl font-extrabold flex items-center gap-2 text-[#772B91]">
                       <FaIdCard className="text-emerald-700" /> ভর্তি পরীক্ষার প্রবেশপত্র (Admit Card) & মানি রিসিট
                     </h2>
                     <p className="text-sm text-slate-500">
@@ -813,7 +813,7 @@ export default function OnlineAdmissionPage() {
                   </div>
                   <button
                     onClick={() => window.print()}
-                    className="print:hidden px-4 py-2 rounded-xl bg-[#0A1E3C] text-white text-sm font-bold flex items-center gap-2"
+                    className="print:hidden px-4 py-2 rounded-xl bg-[#772B91] text-white text-sm font-bold flex items-center gap-2"
                   >
                     <FaPrint /> প্রিন্ট / PDF
                   </button>
@@ -865,7 +865,7 @@ export default function OnlineAdmissionPage() {
         {tab === "merit" && (
           <div className="bg-white p-6 rounded-2xl border border-slate-200 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold flex items-center gap-2 text-[#0A1E3C]">
+              <h2 className="text-lg font-bold flex items-center gap-2 text-[#772B91]">
                 <FaTrophy className="text-amber-500" /> ভর্তি পরীক্ষার ফলাফল ও মেধাতালিকা
               </h2>
               <select

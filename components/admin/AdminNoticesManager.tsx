@@ -186,7 +186,7 @@ export default function AdminNoticesManager() {
             <span className="text-[11px] font-bold bg-red-50 text-[#C8102E] px-2.5 py-0.5 rounded-sm">
               নোটিশ ডিলিট নিশ্চিতকরণ
             </span>
-            <h4 className="text-base font-bold text-[#0A1E3C]">
+            <h4 className="text-base font-bold text-[#772B91]">
               আপনি কি নিশ্চিতভাবে এই নোটিশটি মুছে ফেলতে চান?
             </h4>
             <p className="text-xs text-slate-600 line-clamp-2">
@@ -247,7 +247,7 @@ export default function AdminNoticesManager() {
               <FaBell />
             </span>
             <div>
-              <h2 className="text-lg sm:text-xl font-bold text-[#0A1E3C]">
+              <h2 className="text-lg sm:text-xl font-bold text-[#772B91]">
                 {editingId
                   ? "নোটিশ এডিট ও আপডেট করুন"
                   : "নতুন নোটিশ প্রকাশ করুন"}
@@ -420,7 +420,7 @@ export default function AdminNoticesManager() {
       <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
         <div className="flex items-center justify-between border-b border-slate-100 pb-4">
           <div>
-            <h3 className="text-base sm:text-lg font-bold text-[#0A1E3C]">
+            <h3 className="text-base sm:text-lg font-bold text-[#772B91]">
               প্রকাশিত সকল নোটিশ ({notices.length}টি)
             </h3>
             <p className="text-xs text-slate-500">
@@ -431,7 +431,7 @@ export default function AdminNoticesManager() {
           <button
             type="button"
             onClick={fetchNotices}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0A1E3C] hover:text-[#C8102E] bg-slate-100 px-3 py-2 rounded-sm transition"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#772B91] hover:text-[#C8102E] bg-slate-100 px-3 py-2 rounded-sm transition"
           >
             <FaArrowsRotate className={loading ? "animate-spin" : ""} />
             <span>রিফ্রেশ</span>
@@ -470,7 +470,7 @@ export default function AdminNoticesManager() {
                         <FaThumbtack className="w-2.5 h-2.5" /> পিন করা
                       </span>
                     )}
-                    <span className="text-[11px] font-bold bg-white text-[#0A1E3C] px-2.5 py-0.5 rounded-sm border border-slate-200">
+                    <span className="text-[11px] font-bold bg-white text-[#772B91] px-2.5 py-0.5 rounded-sm border border-slate-200">
                       {notice.categoryLabel || "সাধারণ নোটিশ"}
                     </span>
                     <span className="text-[11px] font-bold bg-red-50 text-[#C8102E] px-2 py-0.5 rounded-sm">
@@ -483,7 +483,7 @@ export default function AdminNoticesManager() {
                     </span>
                   </div>
 
-                  <h4 className="text-sm sm:text-base font-bold text-[#0A1E3C]">
+                  <h4 className="text-sm sm:text-base font-bold text-[#772B91]">
                     {notice.title}
                   </h4>
                   <p className="text-xs text-slate-600 line-clamp-2">
@@ -509,7 +509,7 @@ export default function AdminNoticesManager() {
                   <button
                     type="button"
                     onClick={() => handleEditClick(notice)}
-                    className="px-3 py-2 rounded-sm text-xs font-bold bg-[#0A1E3C] hover:bg-slate-800 text-white inline-flex items-center gap-1.5 transition"
+                    className="px-3 py-2 rounded-sm text-xs font-bold bg-[#772B91] hover:bg-slate-800 text-white inline-flex items-center gap-1.5 transition"
                   >
                     <FaPenToSquare className="w-3 h-3" />
                     <span>এডিট</span>

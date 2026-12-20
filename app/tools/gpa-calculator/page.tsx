@@ -198,7 +198,7 @@ export default function GpaCalculatorPage() {
               onClick={() => switchPreset(lv, group)}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-black cursor-pointer ${
                 level === lv
-                  ? "bg-[#0A1E3C] text-white"
+                  ? "bg-[#772B91] text-white"
                   : "bg-slate-100 text-slate-700 hover:bg-slate-200"
               }`}
             >
@@ -350,7 +350,7 @@ export default function GpaCalculatorPage() {
         {/* Live Result Card */}
         <div
           id="printableArea"
-          className="lg:col-span-4 bg-gradient-to-br from-[#051e36] via-[#0A1E3C] to-[#163E7A] text-white rounded-2xl p-6 shadow-lg space-y-5 sticky top-24"
+          className="lg:col-span-4 bg-gradient-to-br from-[#051e36] via-[#772B91] to-[#163E7A] text-white rounded-2xl p-6 shadow-lg space-y-5 sticky top-24"
         >
           <div className="text-center space-y-1">
             <span className="text-[11px] font-bold text-[#facc15] uppercase tracking-wider">

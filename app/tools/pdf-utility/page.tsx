@@ -161,7 +161,7 @@ export default function PdfUtilityPage() {
               onClick={() => setTab(t.id)}
               className={`flex items-center justify-center gap-2 py-3 px-3 rounded-2xl border text-xs sm:text-sm font-black transition cursor-pointer ${
                 active
-                  ? "bg-[#0A1E3C] border-[#772B91] text-white shadow-sm"
+                  ? "bg-[#772B91] border-[#772B91] text-white shadow-sm"
                   : "bg-white border-slate-200 text-slate-700 hover:border-[#772B91]"
               }`}
             >
@@ -254,7 +254,7 @@ export default function PdfUtilityPage() {
                 type="button"
                 disabled={working}
                 onClick={handleImages}
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-sm font-black cursor-pointer disabled:opacity-50"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#772B91] hover:bg-[#772B91] text-white text-sm font-black cursor-pointer disabled:opacity-50"
               >
                 {working ? <FaSpinner className="animate-spin" /> : <FaDownload />}
                 <span>PDF তৈরি ও ডাউনলোড করুন</span>
@@ -316,7 +316,7 @@ export default function PdfUtilityPage() {
                 type="button"
                 disabled={working || pdfFiles.length < 2}
                 onClick={handleMerge}
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-sm font-black cursor-pointer disabled:opacity-50"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#772B91] hover:bg-[#772B91] text-white text-sm font-black cursor-pointer disabled:opacity-50"
               >
                 {working ? <FaSpinner className="animate-spin" /> : <FaDownload />}
                 <span>সব PDF একত্রিত করে ডাউনলোড করুন</span>
@@ -369,7 +369,7 @@ export default function PdfUtilityPage() {
                 type="button"
                 disabled={working}
                 onClick={handleCompress}
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-sm font-black cursor-pointer disabled:opacity-50"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#772B91] hover:bg-[#772B91] text-white text-sm font-black cursor-pointer disabled:opacity-50"
               >
                 {working ? <FaSpinner className="animate-spin" /> : <FaDownload />}
                 <span>PDF অপ্টিমাইজ ও ডাউনলোড করুন</span>

@@ -154,7 +154,7 @@ export default function PwaInstallPrompt() {
         className="w-full max-w-md bg-white rounded-3xl border border-slate-200 shadow-[0_28px_70px_rgba(10,30,60,0.35)] overflow-hidden animate-in zoom-in-95 duration-200"
       >
         {/* Top Solid Navy Header */}
-        <div className="bg-[#0A1E3C] p-5 text-white relative">
+        <div className="bg-[#772B91] p-5 text-white relative">
           <button
             type="button"
             onClick={handleDismiss}
@@ -196,7 +196,7 @@ export default function PwaInstallPrompt() {
               onClick={() => setSelectedPlatform("android")}
               className={`py-2 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer ${
                 !showIosGuide || selectedPlatform === "android"
-                  ? "bg-[#0A1E3C] text-white border-[#0A1E3C] shadow-xs"
+                  ? "bg-[#772B91] text-white border-[#772B91] shadow-xs"
                   : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
               }`}
             >
@@ -208,7 +208,7 @@ export default function PwaInstallPrompt() {
               onClick={() => setSelectedPlatform("ios")}
               className={`py-2 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer ${
                 selectedPlatform === "ios"
-                  ? "bg-[#0A1E3C] text-white border-[#0A1E3C] shadow-xs"
+                  ? "bg-[#772B91] text-white border-[#772B91] shadow-xs"
                   : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
               }`}
             >
@@ -240,7 +240,7 @@ export default function PwaInstallPrompt() {
               <button
                 type="button"
                 onClick={handleInstall}
-                className="w-full py-3 px-4 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs sm:text-sm font-black shadow-md flex items-center justify-center gap-2 transition cursor-pointer"
+                className="w-full py-3 px-4 rounded-xl bg-[#772B91] hover:bg-[#772B91] text-white text-xs sm:text-sm font-black shadow-md flex items-center justify-center gap-2 transition cursor-pointer"
               >
                 <FaDownload className="w-4 h-4" />
                 <span>এখনই অ্যাপ ইনস্টল করুন (Install App)</span>
@@ -282,7 +282,7 @@ export default function PwaInstallPrompt() {
               <button
                 type="button"
                 onClick={handleDismiss}
-                className="w-full py-2.5 rounded-xl bg-[#0A1E3C] text-white text-xs font-black cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-[#772B91] text-white text-xs font-black cursor-pointer"
               >
                 বুঝেছি
               </button>
@@ -317,7 +317,7 @@ export default function PwaInstallPrompt() {
               <button
                 type="button"
                 onClick={handleDismiss}
-                className="w-full py-2.5 rounded-xl bg-[#0A1E3C] text-white text-xs font-black cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-[#772B91] text-white text-xs font-black cursor-pointer"
               >
                 ঠিক আছে
               </button>

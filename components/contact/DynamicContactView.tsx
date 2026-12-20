@@ -369,7 +369,7 @@ export default function DynamicContactView({
                     }
                     className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs font-bold transition cursor-pointer ${
                       formData.userType === "teacher_institute"
-                        ? "bg-[#0A1E3C] text-white border-[#0A1E3C] shadow-xs"
+                        ? "bg-[#772B91] text-white border-[#772B91] shadow-xs"
                         : "bg-white text-slate-700 border-slate-200 hover:border-slate-300"
                     }`}
                   >
@@ -595,7 +595,7 @@ export default function DynamicContactView({
 
         {/* Right Column: "Always Here" Info Box (5 cols) */}
         <div className="lg:col-span-5 h-full">
-          <div className="relative rounded-2xl p-7 sm:p-9 text-white shadow-xl overflow-hidden bg-gradient-to-br from-[#0A1E3C] via-[#0F2C59] to-[#0A1E3C] border border-[#0F2C59]">
+          <div className="relative rounded-2xl p-7 sm:p-9 text-white shadow-xl overflow-hidden bg-gradient-to-br from-[#772B91] via-[#0F2C59] to-[#772B91] border border-[#0F2C59]">
             {/* Decorative Glows */}
             <div className="absolute top-0 right-0 -mr-16 -mt-16 w-56 h-56 rounded-full bg-blue-500/10 blur-2xl pointer-events-none" />
             <div className="absolute bottom-0 left-0 -ml-16 -mb-16 w-56 h-56 rounded-full bg-red-500/10 blur-2xl pointer-events-none" />
@@ -702,7 +702,7 @@ export default function DynamicContactView({
 
                   <a
                     href={`tel:${cleanPhone}`}
-                    className="inline-flex items-center gap-2 bg-white text-[#0A1E3C] hover:bg-slate-100 px-4 py-2.5 rounded-full font-bold text-xs transition-transform hover:scale-105 active:scale-95 shadow-md"
+                    className="inline-flex items-center gap-2 bg-white text-[#772B91] hover:bg-slate-100 px-4 py-2.5 rounded-full font-bold text-xs transition-transform hover:scale-105 active:scale-95 shadow-md"
                   >
                     <FiPhone size={14} />
                     <span>{toBnDigits(cleanPhone)}</span>

@@ -266,7 +266,7 @@ export default function PayFeePage() {
         </div>
 
         {/* Hero Section */}
-        <div className="relative rounded-3xl bg-gradient-to-r from-[#0A1E3C] via-[#0F2C59] to-[#200A18] text-white p-6 sm:p-10 lg:p-12 shadow-2xl overflow-hidden space-y-3">
+        <div className="relative rounded-3xl bg-gradient-to-r from-[#772B91] via-[#0F2C59] to-[#200A18] text-white p-6 sm:p-10 lg:p-12 shadow-2xl overflow-hidden space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500 text-slate-950 text-xs font-black">
             <TbCashBanknote className="w-4 h-4" />
             <span>অনলাইন ফি পরিশোধ পোর্টাল</span>
@@ -675,7 +675,7 @@ export default function PayFeePage() {
                 <button
                   type="submit"
                   disabled={isTracking}
-                  className="w-full py-2.5 rounded-xl bg-[#0A1E3C] hover:bg-black text-white font-bold text-xs transition cursor-pointer shadow-xs"
+                  className="w-full py-2.5 rounded-xl bg-[#772B91] hover:bg-black text-white font-bold text-xs transition cursor-pointer shadow-xs"
                 >
                   {isTracking ? "অনুসন্ধান চলছে..." : "স্ট্যাটাস যাচাই করুন"}
                 </button>
@@ -765,7 +765,7 @@ export default function PayFeePage() {
             </div>
 
             {/* 2. Notice & Instructions Card */}
-            <div className="bg-gradient-to-br from-slate-900 to-[#0A1E3C] text-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-800 space-y-4">
+            <div className="bg-gradient-to-br from-slate-900 to-[#772B91] text-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-800 space-y-4">
               <div className="flex items-center gap-2 text-amber-400 text-xs font-black uppercase tracking-wider">
                 <FaShieldHalved />
                 <span>গুরুত্বপূর্ণ পেমেন্ট নীতিমালা</span>
@@ -957,7 +957,7 @@ export default function PayFeePage() {
                 {/* Official QR Verification Strip */}
                 <div className="pt-3 mt-1 border-t border-dashed border-slate-300 flex items-center justify-between gap-3">
                   <div className="space-y-0.5 text-left">
-                    <p className="text-[11px] font-black text-[#0A1E3C]">
+                    <p className="text-[11px] font-black text-[#772B91]">
                       ডিজিটাল ভেরিফিকেশন QR
                     </p>
                     <p className="text-[10px] text-slate-500 leading-snug">
@@ -970,7 +970,7 @@ export default function PayFeePage() {
                       value={`https://www.ncasn.com/pay-fee?trx=${encodeURIComponent(submittedReceipt.trxId)}&id=${encodeURIComponent(submittedReceipt.id)}`}
                       size={56}
                       level="M"
-                      fgColor="#0A1E3C"
+                      fgColor="#772B91"
                       bgColor="#FFFFFF"
                     />
                   </div>

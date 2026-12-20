@@ -256,7 +256,7 @@ export default function PdfsPage() {
             <FaCartShopping className="w-4 h-4 text-amber-300" />
           </div>
           <div>
-            <h4 className="text-sm font-bold text-[#0A1E3C]">
+            <h4 className="text-sm font-bold text-[#772B91]">
               প্রিন্টেড বই, গাইড ও শিক্ষা সামগ্রী খুঁজছেন?
             </h4>
             <p className="text-xs text-slate-600">
@@ -418,7 +418,7 @@ export default function PdfsPage() {
               onClick={() => setSelectedClass("all")}
               className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap ${
                 selectedClass === "all"
-                  ? "bg-gradient-to-r from-[#0A1E3C] to-[#C8102E] text-white shadow-md"
+                  ? "bg-gradient-to-r from-[#772B91] to-[#C8102E] text-white shadow-md"
                   : "bg-slate-100 text-slate-700 hover:bg-slate-200"
               }`}
             >
@@ -445,7 +445,7 @@ export default function PdfsPage() {
                   onClick={() => setSelectedClass(tab.key)}
                   className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap flex items-center gap-1 ${
                     isSelected
-                      ? "bg-gradient-to-r from-[#0A1E3C] to-[#C8102E] text-white shadow-md"
+                      ? "bg-gradient-to-r from-[#772B91] to-[#C8102E] text-white shadow-md"
                       : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                   }`}
                 >
@@ -514,7 +514,7 @@ export default function PdfsPage() {
             <button
               type="submit"
               disabled={checkingTrx || !quickTrxInput.trim()}
-              className="bg-[#facc15] hover:bg-[#0A1E3C] disabled:opacity-60 text-white font-bold px-4 py-2 rounded-xl text-xs shadow-sm transition whitespace-nowrap"
+              className="bg-[#facc15] hover:bg-[#772B91] disabled:opacity-60 text-white font-bold px-4 py-2 rounded-xl text-xs shadow-sm transition whitespace-nowrap"
             >
               {checkingTrx ? "চেক হচ্ছে..." : "ডাউনলোড আনলক"}
             </button>

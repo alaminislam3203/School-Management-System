@@ -994,7 +994,7 @@ export default function AddResultForm({
           style={{
             background: summary.hasFailedSubject
               ? "linear-gradient(135deg, #FFF1F2 0%, #FFE4E6 100%)"
-              : "linear-gradient(135deg, #071426 0%, #0A1E3C 60%, #1A0A16 100%)",
+              : "linear-gradient(135deg, #071426 0%, #772B91 60%, #1A0A16 100%)",
           }}
           className={`rounded-2xl p-4 sm:p-5 border transition-all duration-300 shadow-md ${
             summary.hasFailedSubject

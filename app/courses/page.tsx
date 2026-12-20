@@ -97,7 +97,7 @@ export default function CoursesPage() {
         </div>
 
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#C8102E] tracking-tight">
-          নীলফামারী ক্যাডেট একাডেমি <span className="text-[#0A1E3C]">কোর্স</span>
+          নীলফামারী ক্যাডেট একাডেমি <span className="text-[#772B91]">কোর্স</span>
         </h1>
 
         <p className="text-xs sm:text-sm md:text-base text-slate-600 font-medium leading-relaxed max-w-2xl mx-auto">
@@ -188,7 +188,7 @@ export default function CoursesPage() {
           // Grid view for filtered/searched courses
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-              <h2 className="text-lg sm:text-xl font-black text-[#0A1E3C]">
+              <h2 className="text-lg sm:text-xl font-black text-[#772B91]">
                 {selectedCategory !== "সকল কোর্স"
                   ? selectedCategory
                   : "অনুসন্ধানের ফলাফল"}{" "}
@@ -242,7 +242,7 @@ export default function CoursesPage() {
       {/* ─────────────────────────────────────────────────────────────
           3. HELPLINE & ADMISSION CONTACT CTA
       ───────────────────────────────────────────────────────────── */}
-      <div className="bg-gradient-to-r from-[#0A1E3C] via-[#0b2447] to-[#772B91] rounded-2xl sm:rounded-3xl p-6 sm:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
+      <div className="bg-gradient-to-r from-[#772B91] via-[#0b2447] to-[#772B91] rounded-2xl sm:rounded-3xl p-6 sm:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
         <div className="space-y-1.5 text-center md:text-left">
           <span className="text-xs font-bold uppercase tracking-wider text-amber-300 bg-white/10 px-2.5 py-0.5 rounded">
             ভর্তি হেল্পলাইন
@@ -268,7 +268,7 @@ export default function CoursesPage() {
           </a>
           <a
             href="tel:01723464173"
-            className="inline-flex items-center justify-center gap-2 bg-white text-[#0A1E3C] hover:bg-slate-100 font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition shadow-xs"
+            className="inline-flex items-center justify-center gap-2 bg-white text-[#772B91] hover:bg-slate-100 font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition shadow-xs"
           >
             <FaPhoneVolume className="w-4 h-4 text-[#772B91]" />
             <span>০১৭১২-৫৯২৫১৯</span>
@@ -320,7 +320,7 @@ function CategorySliderSection({
       <div className="flex items-center justify-between border-b border-slate-200/90 pb-3">
         <div className="flex items-center gap-2">
           <div className="w-1.5 h-5 bg-[#772B91] rounded-full" />
-          <h2 className="text-xl sm:text-2xl font-black text-[#0A1E3C] tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-black text-[#772B91] tracking-tight">
             {title}
           </h2>
         </div>

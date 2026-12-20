@@ -45,7 +45,7 @@ export interface ThemePresetOption {
 
 export const DEFAULT_APPEARANCE: SiteAppearanceSettings = {
   themePreset: "default",
-  primaryColor: "#0A1E3C",
+  primaryColor: "#772B91",
   secondaryColor: "#0F2C59",
   accentColor: "#772B91",
   highlightColor: "#C8102E",
@@ -63,7 +63,7 @@ export const THEME_PRESETS: ThemePresetOption[] = [
     id: "default",
     name: "নীলফামারী ক্যাডেট একাডেমি ক্লাসিক (ডিফল্ট)",
     subtitle: "নেভি ব্লু, ক্রিমসন রেড ও ইলেকট্রিক ব্লু",
-    primaryColor: "#0A1E3C",
+    primaryColor: "#772B91",
     secondaryColor: "#0F2C59",
     accentColor: "#772B91",
     highlightColor: "#C8102E",
@@ -321,8 +321,8 @@ html, body {
 [class*="hover:bg-[#772B91]"]:hover { background-color: ${s.accentColor} !important; }
 [class*="hover:text-[#772B91]"]:hover { color: ${s.accentColor} !important; }
 
-[class*="bg-[#0A1E3C]"], [class*="bg-[#0a192f]"] { background-color: ${s.primaryColor} !important; }
-[class*="text-[#0A1E3C]"] { color: ${s.primaryColor} !important; }
+[class*="bg-[#772B91]"], [class*="bg-[#0a192f]"] { background-color: ${s.primaryColor} !important; }
+[class*="text-[#772B91]"] { color: ${s.primaryColor} !important; }
 [class*="bg-[#0F2C59]"], [class*="bg-brand-700"] { background-color: ${s.secondaryColor} !important; }
 [class*="text-[#0F2C59]"], [class*="text-brand-700"], [class*="text-brand-800"] { color: ${s.secondaryColor} !important; }
 

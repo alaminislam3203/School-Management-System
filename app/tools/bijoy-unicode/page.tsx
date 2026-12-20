@@ -103,7 +103,7 @@ export default function BijoyUnicodePage() {
               setUnicodeText(convertBijoyToUnicode(bijoyText));
               toast.success("ইউনিকোডে রূপান্তর হয়েছে!");
             }}
-            className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-black cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#772B91] hover:bg-[#772B91] text-white text-xs font-black cursor-pointer"
           >
             <FaArrowsLeftRight /> বিজয় → ইউনিকোড করুন
           </button>
@@ -145,7 +145,7 @@ export default function BijoyUnicodePage() {
               setBijoyText(convertUnicodeToBijoy(unicodeText));
               toast.success("বিজয়ে রূপান্তর হয়েছে!");
             }}
-            className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#0A1E3C] hover:bg-[#772B91] text-white text-xs font-black cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#772B91] hover:bg-[#772B91] text-white text-xs font-black cursor-pointer"
           >
             <FaArrowsLeftRight /> ইউনিকোড → বিজয় করুন
           </button>

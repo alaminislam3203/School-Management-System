@@ -247,7 +247,7 @@ export default function PhotoResizerPage() {
               onClick={() => selectPreset(p)}
               className={`text-left p-4 rounded-2xl border transition cursor-pointer ${
                 active
-                  ? "bg-[#0A1E3C] border-[#772B91] text-white shadow-md"
+                  ? "bg-[#772B91] border-[#772B91] text-white shadow-md"
                   : "bg-white border-slate-200 text-slate-800 hover:border-[#772B91]"
               }`}
             >
@@ -398,7 +398,7 @@ export default function PhotoResizerPage() {
             type="button"
             disabled={!outputUrl || processing}
             onClick={handleDownload}
-            className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-sm font-black shadow-sm transition cursor-pointer disabled:opacity-50"
+            className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#772B91] hover:bg-[#772B91] text-white text-sm font-black shadow-sm transition cursor-pointer disabled:opacity-50"
           >
             <FaDownload className="w-4 h-4" />
             <span>রিসাইজ করা JPG ডাউনলোড করুন</span>

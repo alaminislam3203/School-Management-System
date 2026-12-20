@@ -252,7 +252,7 @@ export default function TeacherTutorialsPage() {
       <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[#0A1E3C] text-white flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-[#772B91] text-white flex items-center justify-center shrink-0">
               <FaBookOpen className="w-4 h-4 text-amber-300" />
             </div>
             <div>
@@ -541,7 +541,7 @@ export default function TeacherTutorialsPage() {
           <div className="pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <Link
               href={activeArticle.ctaHref}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#0A1E3C] text-white text-xs font-black shadow-xs transition"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#772B91] text-white text-xs font-black shadow-xs transition"
             >
               <span>{activeArticle.ctaLabel}</span>
               <FaArrowRight className="w-3.5 h-3.5" />

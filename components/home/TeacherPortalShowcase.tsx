@@ -131,7 +131,7 @@ export default function TeacherPortalShowcase() {
             </span>
           </div>
 
-          <h2 className="text-xl sm:text-3xl font-black text-[#0A1E3C] tracking-tight leading-tight">
+          <h2 className="text-xl sm:text-3xl font-black text-[#772B91] tracking-tight leading-tight">
             {showcase.headingPrefix}{" "}
             <span className="text-[#C8102E]">{showcase.headingHighlight}</span>
           </h2>
@@ -151,7 +151,7 @@ export default function TeacherPortalShowcase() {
           </Link>
           <Link
             href="/teacher"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0A1E3C] border border-slate-200 font-bold text-xs sm:text-sm transition cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#772B91] border border-slate-200 font-bold text-xs sm:text-sm transition cursor-pointer"
           >
             <span>টিচার ড্যাশবোর্ড</span>
           </Link>
@@ -180,7 +180,7 @@ export default function TeacherPortalShowcase() {
                   </span>
                 </div>
 
-                <h3 className="text-xs sm:text-base font-black text-[#0A1E3C] group-hover:text-[#772B91] transition-colors leading-snug">
+                <h3 className="text-xs sm:text-base font-black text-[#772B91] group-hover:text-[#772B91] transition-colors leading-snug">
                   {tool.title}
                 </h3>
                 <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed line-clamp-3 sm:line-clamp-none">
@@ -200,7 +200,7 @@ export default function TeacherPortalShowcase() {
       {/* 3-Step Interactive Workflow Wizard (Step-by-Step Next -> Next -> Start Free) */}
       <div className="relative z-10 rounded-2xl bg-slate-50 border border-slate-200/80 p-5 sm:p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <h3 className="text-sm sm:text-base font-black text-[#0A1E3C]">
+          <h3 className="text-sm sm:text-base font-black text-[#772B91]">
             {showcase.stepsHeading}
           </h3>
           <Link
@@ -244,7 +244,7 @@ export default function TeacherPortalShowcase() {
                 <span
                   className={`text-[11px] sm:text-xs font-bold leading-tight line-clamp-2 ${
                     isActive
-                      ? "text-[#0A1E3C]"
+                      ? "text-[#772B91]"
                       : isCompleted
                         ? "text-emerald-800"
                         : "text-slate-600"
@@ -269,7 +269,7 @@ export default function TeacherPortalShowcase() {
                   ধাপ {stepData.step} / ০৩
                 </span>
               </div>
-              <h4 className="text-sm sm:text-base font-black text-[#0A1E3C]">
+              <h4 className="text-sm sm:text-base font-black text-[#772B91]">
                 {stepData.title}
               </h4>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl">
@@ -304,7 +304,7 @@ export default function TeacherPortalShowcase() {
             ) : (
               <Link
                 href="/teacher/register"
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white text-xs sm:text-sm font-black shadow-xs transition active:scale-95 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#facc15] hover:bg-[#772B91] text-slate-950 hover:text-white text-xs sm:text-sm font-black shadow-xs transition active:scale-95 cursor-pointer"
               >
                 <span>ফ্রি শুরু করুন</span>
                 <FaArrowRight className="w-3 h-3" />
@@ -318,7 +318,7 @@ export default function TeacherPortalShowcase() {
       <div className="relative z-10 rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
           <div>
-            <h3 className="text-sm sm:text-base font-black text-[#0A1E3C]">
+            <h3 className="text-sm sm:text-base font-black text-[#772B91]">
               {showcase.plansHeading}
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -379,7 +379,7 @@ export default function TeacherPortalShowcase() {
             <div className="pt-6">
               <Link
                 href="/teacher/register"
-                className="w-full py-2.5 rounded-xl bg-[#facc15] hover:bg-[#0A1E3C] text-slate-950 hover:text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5 shadow-xs"
+                className="w-full py-2.5 rounded-xl bg-[#facc15] hover:bg-[#772B91] text-slate-950 hover:text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5 shadow-xs"
               >
                 <span>ফ্রি ট্রায়াল শুরু করুন</span>
                 <FaArrowRight className="w-3 h-3" />

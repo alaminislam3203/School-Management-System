@@ -59,7 +59,7 @@ export default function PhotoGalleryPage() {
       <div
         style={{
           background:
-            "linear-gradient(135deg, #071426 0%, #0A1E3C 55%, #2A0B1E 100%)",
+            "linear-gradient(135deg, #071426 0%, #772B91 55%, #2A0B1E 100%)",
         }}
         className="relative overflow-hidden text-white p-4 sm:p-8 lg:p-12 rounded-2xl sm:rounded-3xl shadow-xl sm:shadow-2xl border-b-4 border-[#C8102E]"
       >

@@ -1257,7 +1257,7 @@ function SubjectDetailsContent() {
         {/* ─────────────────────────────────────────────────────────────
             2. SUBJECT HERO BANNER
         ───────────────────────────────────────────────────────────── */}
-        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg sm:shadow-xl bg-gradient-to-r from-[#0A1E3C] via-[#0F2C59] to-[#200A18] text-white p-4 sm:p-8 md:p-10 border border-slate-800">
+        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg sm:shadow-xl bg-gradient-to-r from-[#772B91] via-[#0F2C59] to-[#200A18] text-white p-4 sm:p-8 md:p-10 border border-slate-800">
           <div className="relative z-10 flex items-center justify-between gap-3 sm:gap-6">
             <div className="space-y-2 sm:space-y-3 max-w-2xl min-w-0">
               <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
@@ -1628,7 +1628,7 @@ function SubjectDetailsContent() {
                         if (!showFeedback) {
                           if (selectedOpt === optIdx) {
                             btnStyle =
-                              "bg-[#0A1E3C] text-white border-[#0A1E3C] shadow-xs";
+                              "bg-[#772B91] text-white border-[#772B91] shadow-xs";
                           }
                         } else {
                           // Feedback View (Submitted or Practice)
@@ -1720,7 +1720,7 @@ function SubjectDetailsContent() {
         <div className="space-y-6">
           {/* Chapter-wise Promotion Banner */}
           {chapterGroups.length > 0 && filterType !== "chapters" && (
-            <div className="p-4 sm:p-6 rounded-3xl bg-gradient-to-r from-[#0A1E3C] via-[#102A54] to-indigo-950 text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-blue-400/20">
+            <div className="p-4 sm:p-6 rounded-3xl bg-gradient-to-r from-[#772B91] via-[#102A54] to-indigo-950 text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-blue-400/20">
               <div className="space-y-1.5">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-blue-200 text-[11px] font-bold border border-blue-400/30">
                   <FaBookOpen className="w-3 h-3 text-cyan-300" />
@@ -1780,7 +1780,7 @@ function SubjectDetailsContent() {
                 onClick={() => setFilterType("all")}
                 className={`flex-1 sm:flex-initial px-2 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-black transition cursor-pointer flex items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap ${
                   filterType === "all"
-                    ? "bg-[#0A1E3C] text-white shadow-xs"
+                    ? "bg-[#772B91] text-white shadow-xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -1856,7 +1856,7 @@ function SubjectDetailsContent() {
                         onClick={() => setChapterTypeFilter("all")}
                         className={`px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer flex items-center gap-1.5 ${
                           chapterTypeFilter === "all"
-                            ? "bg-[#0A1E3C] text-white shadow-xs"
+                            ? "bg-[#772B91] text-white shadow-xs"
                             : "text-slate-600 hover:text-slate-900"
                         }`}
                       >
@@ -1899,7 +1899,7 @@ function SubjectDetailsContent() {
                             onClick={() => setChapterTypeFilter(tName)}
                             className={`px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer flex items-center gap-1.5 ${
                               chapterTypeFilter === tName
-                                ? "bg-[#0A1E3C] text-white shadow-xs"
+                                ? "bg-[#772B91] text-white shadow-xs"
                                 : "text-slate-600 hover:text-slate-900"
                             }`}
                           >
@@ -2170,7 +2170,7 @@ function SubjectDetailsContent() {
                                     }
                                     className={`w-full py-1 sm:py-1.5 px-1 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-black transition active:scale-95 cursor-pointer shadow-xs flex items-center justify-center gap-1 ${
                                       isChapterUnlocked
-                                        ? "bg-[#0A1E3C] hover:bg-[#102A54] text-white"
+                                        ? "bg-[#772B91] hover:bg-[#102A54] text-white"
                                         : "bg-slate-800 hover:bg-slate-900 text-amber-300"
                                     }`}
                                   >
@@ -2244,7 +2244,7 @@ function SubjectDetailsContent() {
               <button
                 type="button"
                 onClick={() => setFilterType("all")}
-                className="px-4 py-2 rounded-xl bg-[#0A1E3C] text-white font-bold text-xs cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#772B91] text-white font-bold text-xs cursor-pointer"
               >
                 সকল টেস্ট দেখুন
               </button>
@@ -2380,7 +2380,7 @@ function SubjectDetailsContent() {
                           className={`w-full py-2 sm:py-2.5 rounded-xl text-white font-black text-[11px] sm:text-xs transition active:scale-95 flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer shadow-xs ${
                             exam.isPaid
                               ? "bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800"
-                              : "bg-[#0A1E3C] group-hover:bg-[#772B91]"
+                              : "bg-[#772B91] group-hover:bg-[#772B91]"
                           }`}
                         >
                           <FaPlay className="w-2.5 sm:w-3 h-2.5 sm:h-3" />
@@ -2397,7 +2397,7 @@ function SubjectDetailsContent() {
                         <button
                           type="button"
                           onClick={() => handleStartExam(exam)}
-                          className="w-full py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-[#0A1E3C] to-[#C8102E] hover:from-[#0F284E] hover:to-[#A50D26] text-white font-black text-[11px] sm:text-xs transition active:scale-95 flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer shadow-md"
+                          className="w-full py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-[#772B91] to-[#C8102E] hover:from-[#0F284E] hover:to-[#A50D26] text-white font-black text-[11px] sm:text-xs transition active:scale-95 flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer shadow-md"
                         >
                           <FaLock className="w-2.5 sm:w-3 h-2.5 sm:h-3" />
                           <span>কিনুন (৳{exam.price || 50})</span>
@@ -2656,7 +2656,7 @@ function SubjectDetailsContent() {
 
               <div className="overflow-y-auto flex-1 py-1 space-y-4 pr-0.5 overscroll-contain">
                 {/* Price Banner */}
-                <div className="p-3.5 rounded-2xl bg-gradient-to-r from-[#0A1E3C] to-[#C8102E] text-white flex items-center justify-between shadow-xs">
+                <div className="p-3.5 rounded-2xl bg-gradient-to-r from-[#772B91] to-[#C8102E] text-white flex items-center justify-between shadow-xs">
                   <div>
                     <div className="text-[10px] text-slate-300 font-bold uppercase tracking-wider">
                       এককালীন ফি

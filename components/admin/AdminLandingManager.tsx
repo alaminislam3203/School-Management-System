@@ -1093,6 +1093,24 @@ export default function AdminLandingManager() {
 
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">
+              Facebook পেজ লিংক (হোমপেজের "আমাদের সাথে থাকুন" লাইভ প্রিভিউ)
+            </label>
+            <input
+              type="url"
+              placeholder="https://www.facebook.com/ncasn2019"
+              value={content.contact.facebookPageUrl || 'https://www.facebook.com/ncasn2019'}
+              onChange={(e) =>
+                setContent({
+                  ...content,
+                  contact: { ...content.contact, facebookPageUrl: e.target.value },
+                })
+              }
+              className="w-full text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#772B91] focus:bg-white"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1">
               Google Maps লোকেশন লিংক
             </label>
             <input

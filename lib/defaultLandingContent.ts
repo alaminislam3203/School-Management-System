@@ -57,6 +57,7 @@ export interface LandingContactInfo {
   mapUrl?: string;
   tradeLicense?: string;
   academyBio?: string;
+  facebookPageUrl?: string;
 }
 
 export interface LandingContent {
@@ -275,6 +276,7 @@ export const DEFAULT_LANDING_CONTENT: LandingContent = {
     tradeLicense: "Trade License : 06891",
     academyBio:
       "৪র্থ থেকে দ্বাদশ শ্রেণির শিক্ষার্থীদের জন্য নীলফামারীর নির্ভরযোগ্য ডিজিটাল শিক্ষা একাডেমি। আধুনিক ডিজিটাল রেজাল্ট অনুসন্ধান, অধ্যায়ভিত্তিক প্রিমিয়াম শিট ও গুণগত পাঠদান।",
+    facebookPageUrl: "https://www.facebook.com/ncasn2019",
   },
   marqueeAnnouncement:
     "সম্মানিত অভিভাবকবৃন্দ, নীলফামারী ক্যাডেট একাডেমিতে ২০২৬ শিক্ষাবর্ষে ভর্তি ও নিয়মিত পাঠদান চলছে — বিস্তারিত জানতে নোটিশ বোর্ড দেখুন অথবা ০১৭২৩৪৬৪১৭৩ নম্বরে যোগাযোগ করুন।",
@@ -409,6 +411,7 @@ export function normalizeLandingContent(raw: any): LandingContent {
       if (!merged.whatsapp || merged.whatsapp === "01712592519") merged.whatsapp = envPhone;
       if (!merged.email || merged.email.toLowerCase() === "robiulnil101@gmail.com") merged.email = envEmail;
       if (!merged.address || merged.address.includes("জুম্মাপাড়া") || merged.address.includes("জুম্মাপাড়া")) merged.address = envLoc;
+      if (!merged.facebookPageUrl) merged.facebookPageUrl = DEFAULT_LANDING_CONTENT.contact.facebookPageUrl;
       return merged;
     })(),
     marqueeAnnouncement:

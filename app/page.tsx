@@ -1,6 +1,7 @@
 import React from "react";
 import dynamic from "next/dynamic";
 import HeroSection from "@/components/home/HeroSection";
+import SchoolPortalInfoSection from "@/components/home/SchoolPortalInfoSection";
 import AboutPreviewSection from "@/components/home/AboutPreviewSection";
 import ClassSelector from "@/components/home/ClassSelector";
 import ModelTestShowcaseSection from "@/components/home/ModelTestShowcaseSection";
@@ -51,8 +52,11 @@ const BranchContactSection = dynamic(
 export default function HomePage() {
   return (
     <div className="space-y-12 sm:space-y-16">
-      {/* 1. Hero Dynamic Banners & Notice Board */}
+      {/* 1. Hero Dynamic Banners, Principal Card, Marquee & Notice Board */}
       <HeroSection />
+
+      {/* 1.5. School Information Grid & Live Facebook Page Preview */}
+      <SchoolPortalInfoSection />
 
       {/* 2. Institutional About Showcase */}
       <AboutPreviewSection />

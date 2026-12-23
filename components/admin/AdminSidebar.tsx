@@ -43,8 +43,6 @@ export type AdminTab =
   | "banners"
   | "courses"
   | "achievers"
-  | "purchases"
-  | "coachingFees"
   | "addPdf"
   | "mcqQuiz"
   | "questionBank"
@@ -53,7 +51,6 @@ export type AdminTab =
   | "notices"
   | "students"
   | "users"
-  | "teachers"
   | "subjects"
   | "attendance"
   | "sms"
@@ -61,14 +58,14 @@ export type AdminTab =
   | "liveChat"
   | "inquiries"
   | "contentAnalytics"
-  | "reminders"
   | "appearance"
   | "settings"
   | "schoolAdmission"
   | "schoolStudents"
   | "schoolTeachers"
   | "schoolExams"
-  | "schoolFees";
+  | "schoolFees"
+  | "myHr";
 
 export interface AdminProfileInfo {
   name: string;
@@ -95,13 +92,14 @@ interface AdminSidebarProps {
 }
 
 interface MenuItem {
-  id: AdminTab;
+  id: AdminTab | string;
   label: string;
   shortLabel: string;
   icon: any;
   badge?: string | number;
   isAlertBadge?: boolean;
   keywords?: string;
+  href?: string;
 }
 
 interface MenuGroup {
@@ -109,7 +107,7 @@ interface MenuGroup {
   items: MenuItem[];
 }
 
-const ADMIN_TAB_VOICE_ALIASES: Record<AdminTab, string[]> = {
+const ADMIN_TAB_VOICE_ALIASES: Partial<Record<string, string[]>> = {
   dashboard: [
     "ড্যাশবোর্ড",
     "ওভারভিউ",
@@ -769,6 +767,82 @@ export default function AdminSidebar({
           shortLabel: "বেতন ও ফি",
           icon: TbCashBanknote,
           keywords: "fees tuition receipt due reminder income expense ledger",
+        },
+        {
+          id: "myHr",
+          label: "আমার হাজিরা, ছুটি ও বেতন",
+          shortLabel: "আমার হাজিরা ও ছুটি",
+          icon: FaBuildingColumns,
+          keywords: "teacher hr leave salary payslip attendance",
+        },
+      ],
+    },
+    {
+      title: "টিচার স্টুডিও ও টুলস",
+      items: [
+        {
+          id: "teacherCreate",
+          label: "১ ক্লিকে প্রশ্ন তৈরি (Studio)",
+          shortLabel: "প্রশ্ন তৈরি",
+          icon: FaBookOpen,
+          href: "/teacher/create",
+          keywords: "teacher question studio paper",
+        },
+        {
+          id: "teacherExams",
+          label: "পরীক্ষার পেপার তালিকা",
+          shortLabel: "পরীক্ষার পেপার",
+          icon: FaFilePdf,
+          href: "/teacher/exams",
+          keywords: "teacher exams question paper",
+        },
+        {
+          id: "teacherOmrGen",
+          label: "A4 OMR শিট মেকার",
+          shortLabel: "OMR মেকার",
+          icon: FaSquareCheck,
+          href: "/teacher/omr-generator",
+          keywords: "omr sheet generator",
+        },
+        {
+          id: "teacherOmrEval",
+          label: "OMR ক্যামেরা স্ক্যানার",
+          shortLabel: "OMR স্ক্যানার",
+          icon: FaMagnifyingGlassChart,
+          href: "/teacher/omr-evaluator",
+          keywords: "omr scanner evaluator",
+        },
+        {
+          id: "teacherSmartboard",
+          label: "ক্লাসরুম স্মার্টবোর্ড",
+          shortLabel: "স্মার্টবোর্ড",
+          icon: FaTableCellsLarge,
+          href: "/teacher/smartboard",
+          keywords: "smartboard whiteboard",
+        },
+        {
+          id: "teacherPdfProtect",
+          label: "PDF টুলস ও বুকলেট",
+          shortLabel: "PDF টুলস",
+          icon: FaFilePdf,
+          href: "/teacher/pdf-tools/protect",
+          keywords: "pdf protect booklet",
+        },
+        {
+          id: "toolsSeatPlan",
+          label: "পরীক্ষার সিট প্ল্যান মেকার",
+          shortLabel: "সিট প্ল্যান",
+          icon: FaTableCellsLarge,
+          href: "/tools/seat-plan",
+          keywords: "seat plan",
+        },
+        {
+          id: "toolsIdCard",
+          label: "ID কার্ড মেকার",
+          shortLabel: "ID কার্ড",
+          icon: FaUserGroup,
+          href: "/tools/id-card",
+          keywords: "id card maker",
         },
       ],
     },
@@ -1587,24 +1661,10 @@ export default function AdminSidebar({
                 )}
 
                 {group.items.map((item) => {
-                  const isActive = activeTab === item.id;
+                  const isActive = !item.href && activeTab === item.id;
                   const Icon = item.icon;
-
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => {
-                        setActiveTab(item.id);
-                        onClose();
-                      }}
-                      title={isCollapsed ? item.label : ""}
-                      className={
-                        "admin-sidebar-item w-full" +
-                        (isActive ? " admin-sidebar-item-active" : "") +
-                        (isCollapsed ? " justify-center px-0" : "")
-                      }
-                    >
+                  const innerContent = (
+                    <>
                       <span
                         className={`w-7 h-7 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
                           isActive
@@ -1621,7 +1681,6 @@ export default function AdminSidebar({
                         </span>
                       )}
 
-                      {/* Badge indicator (Hidden completely when sidebar is collapsed) */}
                       {!isCollapsed && item.badge !== undefined && (
                         <span
                           className={`inline-flex items-center justify-center text-[10px] font-black rounded-md transition ${
@@ -1636,10 +1695,45 @@ export default function AdminSidebar({
                         </span>
                       )}
 
-                      {/* Active Dot when expanded */}
                       {!isCollapsed && isActive && (
                         <span className="admin-sidebar-active-dot" />
                       )}
+                    </>
+                  );
+
+                  if (item.href) {
+                    return (
+                      <Link
+                        key={item.id}
+                        href={item.href}
+                        onClick={onClose}
+                        title={isCollapsed ? item.label : ""}
+                        className={
+                          "admin-sidebar-item w-full no-underline" +
+                          (isCollapsed ? " justify-center px-0" : "")
+                        }
+                      >
+                        {innerContent}
+                      </Link>
+                    );
+                  }
+
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => {
+                        setActiveTab(item.id as AdminTab);
+                        onClose();
+                      }}
+                      title={isCollapsed ? item.label : ""}
+                      className={
+                        "admin-sidebar-item w-full" +
+                        (isActive ? " admin-sidebar-item-active" : "") +
+                        (isCollapsed ? " justify-center px-0" : "")
+                      }
+                    >
+                      {innerContent}
                     </button>
                   );
                 })}

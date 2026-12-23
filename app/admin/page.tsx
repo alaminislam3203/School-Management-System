@@ -42,6 +42,7 @@ import AdminSchoolStudentsManager from "@/components/admin/school/AdminSchoolStu
 import AdminSchoolTeachersManager from "@/components/admin/school/AdminSchoolTeachersManager";
 import AdminSchoolExamsManager from "@/components/admin/school/AdminSchoolExamsManager";
 import AdminSchoolFeesManager from "@/components/admin/school/AdminSchoolFeesManager";
+import TeacherMyHrPage from "@/app/teacher/my-hr/page";
 import { playAdminAlertSound, playUrgentAdminRing } from "@/lib/chatSound";
 import { PurchaseRecord } from "@/types";
 import {
@@ -88,8 +89,6 @@ const VALID_ADMIN_TABS: AdminTab[] = [
   "banners",
   "courses",
   "achievers",
-  "purchases",
-  "coachingFees",
   "addResult",
   "addPdf",
   "mcqQuiz",
@@ -98,7 +97,6 @@ const VALID_ADMIN_TABS: AdminTab[] = [
   "notices",
   "students",
   "users",
-  "teachers",
   "subjects",
   "attendance",
   "sms",
@@ -106,7 +104,6 @@ const VALID_ADMIN_TABS: AdminTab[] = [
   "liveChat",
   "inquiries",
   "contentAnalytics",
-  "reminders",
   "appearance",
   "settings",
   "schoolAdmission",
@@ -114,6 +111,7 @@ const VALID_ADMIN_TABS: AdminTab[] = [
   "schoolTeachers",
   "schoolExams",
   "schoolFees",
+  "myHr",
 ];
 
 export default function AdminPage() {
@@ -121,7 +119,7 @@ export default function AdminPage() {
   const { data: session, status, update } = useSession();
   const photoInputRef = useRef<HTMLInputElement>(null);
 
-  // Client-side Admin Security Guard
+  // Client-side Admin & Teacher Security Guard (Login Required)
   useEffect(() => {
     if (status === "loading") return;
     const adminEmail = "ncasn2019@gmail.com";
@@ -131,9 +129,10 @@ export default function AdminPage() {
     const userEmail = String(session?.user?.email || "")
       .toLowerCase()
       .trim();
-    const isAdmin = userRole === "ADMIN" || userEmail === adminEmail;
+    const isAuthorized =
+      userRole === "ADMIN" || userRole === "TEACHER" || userEmail === adminEmail;
 
-    if (!session || !isAdmin) {
+    if (!session || !isAuthorized) {
       router.replace("/login?callbackUrl=/admin");
     }
   }, [session, status, router]);
@@ -989,26 +988,6 @@ export default function AdminPage() {
                 <FaFilePdf className="text-[#C8102E]" />
                 <span>{pdfCount}টি শিট</span>
               </button>
-
-              <button
-                type="button"
-                onClick={() => handleTabChange("purchases")}
-                className={`border px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs font-bold transition cursor-pointer ${
-                  pendingPurchases.length > 0
-                    ? "bg-amber-50 hover:bg-amber-100 border-amber-200 text-amber-900"
-                    : "bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700"
-                }`}
-              >
-                <FaClock className="text-amber-600" />
-                <span>{pendingPurchases.length}টি শিট রিকোয়েস্ট</span>
-              </button>
-
-              {totalRevenue > 0 && (
-                <div className="bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs font-bold text-emerald-800">
-                  <FaCircleCheck className="text-emerald-600" />
-                  <span>আয়: ৳{totalRevenue.toLocaleString()}</span>
-                </div>
-              )}
             </div>
           </div>
 
@@ -1181,12 +1160,10 @@ export default function AdminPage() {
           {activeTab === "schoolTeachers" && <AdminSchoolTeachersManager />}
           {activeTab === "schoolExams" && <AdminSchoolExamsManager />}
           {activeTab === "schoolFees" && <AdminSchoolFeesManager />}
+          {activeTab === "myHr" && <TeacherMyHrPage />}
 
           {/* TAB 4.1: Admin User Management & 2FA Controls */}
           {activeTab === "users" && <AdminUsersManager />}
-
-          {/* TAB 4.2: Teacher Institutions Approval & Subscriptions */}
-          {activeTab === "teachers" && <AdminTeachersManager />}
 
           {/* TAB 4.5: Manage Class-wise Subjects & NCTB Books */}
           {activeTab === "subjects" && <AdminSubjectsManager />}
@@ -1620,12 +1597,6 @@ export default function AdminPage() {
                       desc: "পরীক্ষার নম্বর ও গ্রেড প্রকাশ",
                     },
                     {
-                      id: "coachingFees",
-                      label: "কোচিং ফি ও রসিদ",
-                      icon: FaCircleCheck,
-                      desc: "বকেয়া, আদায় ও মানি রিসিট",
-                    },
-                    {
                       id: "sms",
                       label: "বাল্ক ও সিঙ্গেল এসএমএস",
                       icon: FaCommentSms,
@@ -1648,12 +1619,6 @@ export default function AdminPage() {
                       label: "Live Chat & AI কনসোল",
                       icon: FaComments,
                       desc: "শিক্ষার্থী চ্যাট ও Nova AI Brain",
-                    },
-                    {
-                      id: "purchases",
-                      label: "শিট ক্রয় অনুমোদন",
-                      icon: FaClock,
-                      desc: "পেইড শিট বিক্রয় ভেরিফিকেশন",
                     },
                     {
                       id: "addPdf",

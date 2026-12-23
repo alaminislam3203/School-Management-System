@@ -351,9 +351,9 @@ ${hasCustomBg ? `html, body { background-color: ${s.backgroundColor} !important;
 
 /* Dynamic Red -> Active Theme Overrides (including bg-red-600/60 & hover:bg-red-600) */
 [class*="bg-red-600/60"] { background-color: color-mix(in srgb, ${s.accentColor} 60%, transparent) !important; }
-[class*="bg-red-500"]:not([class*="hover:"]),
+[class*="bg-red-500"]:not([class*="bg-red-500/"]):not([class*="hover:"]),
 [class*="bg-red-600"]:not([class*="bg-red-600/"]):not([class*="hover:"]),
-[class*="bg-red-700"]:not([class*="hover:"]) { background-color: ${s.highlightColor} !important; }
+[class*="bg-red-700"]:not([class*="bg-red-700/"]):not([class*="hover:"]) { background-color: ${s.highlightColor} !important; }
 [class*="hover:bg-red-500"]:hover,
 [class*="hover:bg-red-600"]:hover,
 [class*="hover:bg-red-700"]:hover { background-color: ${s.secondaryColor} !important; }
@@ -363,7 +363,7 @@ ${hasCustomBg ? `html, body { background-color: ${s.backgroundColor} !important;
 [class*="hover:text-red-500"]:hover,
 [class*="hover:text-red-600"]:hover,
 [class*="hover:text-red-700"]:hover { color: ${s.highlightColor} !important; }
-[class*="bg-red-50"]:not([class*="hover:"]) { background-color: color-mix(in srgb, ${s.accentColor} 10%, white) !important; }
+[class*="bg-red-50"]:not([class*="bg-red-500"]):not([class*="bg-red-50/"]):not([class*="hover:"]) { background-color: color-mix(in srgb, ${s.accentColor} 10%, white) !important; }
 [class*="border-red-100"], [class*="border-red-200"], [class*="border-red-500"], [class*="border-red-600"] { border-color: color-mix(in srgb, ${s.accentColor} 35%, transparent) !important; }
 
 [class*="bg-[#051e36]"], .admin-sidebar { background-color: ${s.sidebarColor} !important; }

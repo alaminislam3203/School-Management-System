@@ -271,11 +271,11 @@ export default function DynamicContactView({
           চলুন কথা বলি
         </HeadingTag>
         <p className="text-xs sm:text-sm md:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
-          ৪র্থ–১২শ শ্রেণির কোচিং ভর্তি, মডেল টেস্ট ও হ্যান্ডনোট অথবা শিক্ষকদের{" "}
-          <span className="font-bold text-[#0F2C59]">
-            টিচার প্যানেল (প্রশ্ন স্টুডিও, OMR ও ৩ মাস ফ্রি ট্রায়াল)
+          অনলাইন ভর্তি, শ্রেণি কার্যক্রম, বেতন-ফি এবং পরীক্ষার ফলাফল নিয়ে যেকোনো প্রশ্ন থাকলে সরাসরি{" "}
+          <span className="font-bold text-[#772B91]">
+            নীলফামারী ক্যাডেট একাডেমি
           </span>{" "}
-          নিয়ে যেকোনো প্রশ্ন থাকলে সরাসরি বার্তা পাঠান।
+          অফিস ও সাপোর্ট টিমের সাথে যোগাযোগ করুন।
         </p>
       </div>
 
@@ -595,22 +595,17 @@ export default function DynamicContactView({
 
         {/* Right Column: "Always Here" Info Box (5 cols) */}
         <div className="lg:col-span-5 h-full">
-          <div className="relative rounded-2xl p-7 sm:p-9 text-white shadow-xl overflow-hidden bg-gradient-to-br from-[#772B91] via-[#0F2C59] to-[#772B91] border border-[#0F2C59]">
-            {/* Decorative Glows */}
-            <div className="absolute top-0 right-0 -mr-16 -mt-16 w-56 h-56 rounded-full bg-blue-500/10 blur-2xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 -ml-16 -mb-16 w-56 h-56 rounded-full bg-red-500/10 blur-2xl pointer-events-none" />
-
+          <div className="relative rounded-2xl p-7 sm:p-9 text-white shadow-xl overflow-hidden bg-gradient-to-br from-[#772B91] via-[#5e2173] to-[#3b124a] border border-[#772B91]">
             <div className="relative z-10 space-y-6">
               <div>
-                <span className="text-xs uppercase tracking-widest text-blue-200 font-bold">
-                  নীলফামারী ক্যাডেট একাডেমি ও টিচার হাব
+                <span className="text-xs uppercase tracking-widest text-purple-200 font-bold">
+                  নীলফামারী ক্যাডেট একাডেমি
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-black mt-1 leading-tight">
                   আমরা সবসময় পাশে
                 </h3>
-                <p className="text-xs text-slate-300 mt-2 leading-relaxed">
-                  শিক্ষার্থীদের স্মার্ট কোচিং ও শিক্ষকদের ডিজিটাল প্রতিষ্ঠান
-                  পরিচালনা—উভয় ক্ষেত্রেই তাৎক্ষণিক সহায়তা।
+                <p className="text-xs text-slate-200 mt-2 leading-relaxed">
+                  শিক্ষার্থী, অভিভাবক ও শিক্ষকদের একাডেমিক এবং প্রশাসনিক যেকোনো প্রয়োজনে তাৎক্ষণিক সহায়তা।
                 </p>
               </div>
 
@@ -624,9 +619,8 @@ export default function DynamicContactView({
                     <h4 className="text-sm sm:text-base font-bold text-white mb-0.5">
                       শিক্ষার্থী ও অভিভাবক সহায়তা
                     </h4>
-                    <p className="text-xs text-slate-300 leading-relaxed">
-                      ৪র্থ–১২শ শ্রেণির ব্যাচ ভর্তি, হ্যান্ডনোট, পেমেন্ট ও
-                      রেজাল্ট সংক্রান্ত যেকোনো প্রশ্নের দ্রুত সমাধান।
+                    <p className="text-xs text-slate-200 leading-relaxed">
+                      অনলাইন ভর্তি, প্রবেশপত্র, মানি রিসিট, বেতন-ফি ও পরীক্ষার ফলাফল সংক্রান্ত যেকোনো প্রশ্নের দ্রুত সমাধান।
                     </p>
                   </div>
                 </div>
@@ -638,47 +632,45 @@ export default function DynamicContactView({
                   </div>
                   <div>
                     <h4 className="text-sm sm:text-base font-bold text-white mb-0.5">
-                      টিচার প্যানেল ও OMR ডেডিকেটেড সাপোর্ট
+                      ডিজিটাল একাডেমিক সেবা
                     </h4>
-                    <p className="text-xs text-slate-300 leading-relaxed">
-                      ৩ মাসের ফ্রি ট্রায়াল, ১ ক্লিকে প্রশ্ন তৈরি, OMR ক্যামেরা
-                      মূল্যায়ন, স্মার্টবোর্ড ও PDF টুলসের পূর্ণাঙ্গ গাইডলাইন।
+                    <p className="text-xs text-slate-200 leading-relaxed">
+                      QR আইডি কার্ড, প্রশংসাপত্র, ছাড়পত্র (TC), অনলাইন রেজাল্ট ও SMS নোটিফিকেশন সাপোর্ট।
                     </p>
                   </div>
                 </div>
 
                 {/* Point 3 */}
                 <div className="flex gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0 backdrop-blur-xs text-blue-400">
+                  <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0 backdrop-blur-xs text-blue-300">
                     <FiClock size={18} />
                   </div>
                   <div>
                     <h4 className="text-sm sm:text-base font-bold text-white mb-0.5">
                       সরাসরি যোগাযোগ ও অ্যাডমিন ইনবক্স
                     </h4>
-                    <p className="text-xs text-slate-300 leading-relaxed">
-                      ফর্ম সাবমিট করা মাত্রই অ্যাডমিন প্যানেলে নোটিফিকেশন যায়
-                      এবং ইমেইলের মাধ্যমে সরাসরি উত্তর পাবেন।
+                    <p className="text-xs text-slate-200 leading-relaxed">
+                      ফর্ম সাবমিট করা মাত্রই অ্যাডমিন প্যানেলে নোটিফিকেশন যায় এবং দ্রুত সমাধান পাবেন।
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* Teacher Portal Quick CTA Strip */}
+              {/* Admission Quick CTA Strip */}
               <div className="p-3.5 rounded-xl bg-white/10 border border-white/15 flex items-center justify-between gap-3">
                 <div className="min-w-0">
                   <p className="text-xs font-black text-amber-300">
-                    শিক্ষক বা প্রতিষ্ঠান পরিচালক?
+                    নতুন শিক্ষাবর্ষে ভর্তি চলছে
                   </p>
                   <p className="text-[11px] text-slate-200 truncate">
-                    ৯০ দিনের ফ্রি ট্রায়াল নিয়ে আজই শুরু করুন।
+                    ঘরে বসেই অনলাইনে ভর্তির আবেদন করুন।
                   </p>
                 </div>
                 <Link
-                  href="/teacher/register"
+                  href="/admission"
                   className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black text-[11px] shrink-0 transition"
                 >
-                  <span>রেজিস্ট্রেশন</span>
+                  <span>অনলাইন ভর্তি</span>
                   <FaArrowRight className="w-2.5 h-2.5" />
                 </Link>
               </div>

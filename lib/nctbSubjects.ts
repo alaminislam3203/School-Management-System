@@ -19,13 +19,18 @@ export interface NCTBClass {
 }
 
 export const NCTB_CLASSES: NCTBClass[] = [
+  { id: 'class-play', grade: -2, label: 'প্লে (Play)', shortName: 'প্লে' },
+  { id: 'class-nursery', grade: -1, label: 'নার্সারি (Nursery)', shortName: 'নার্সারি' },
+  { id: 'class-kg', grade: 0, label: 'কেজি (KG)', shortName: 'কেজি' },
+  { id: 'class-1', grade: 1, label: '১ম শ্রেণি', shortName: '১ম' },
+  { id: 'class-2', grade: 2, label: '২য় শ্রেণি', shortName: '২য়' },
+  { id: 'class-3', grade: 3, label: '৩য় শ্রেণি', shortName: '৩য়' },
   { id: 'class-4', grade: 4, label: '৪র্থ শ্রেণি', shortName: '৪র্থ' },
   { id: 'class-5', grade: 5, label: '৫ম শ্রেণি', shortName: '৫ম' },
   { id: 'class-6', grade: 6, label: '৬ষ্ঠ শ্রেণি', shortName: '৬ষ্ঠ' },
   { id: 'class-7', grade: 7, label: '৭ম শ্রেণি', shortName: '৭ম' },
   { id: 'class-8', grade: 8, label: '৮ম শ্রেণি', shortName: '৮ম' },
   { id: 'class-9-10', grade: 10, label: '৯ম-১০ম শ্রেণি (SSC)', shortName: '৯ম-১০ম', badge: 'SSC' },
-  { id: 'class-11-12', grade: 12, label: 'একাদশ-দ্বাদশ শ্রেণি (HSC)', shortName: 'এইচএসসি', badge: 'HSC' },
 ];
 
 export const NCTB_SUBJECT_DATABASE: NCTBSubject[] = [

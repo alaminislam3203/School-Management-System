@@ -752,12 +752,26 @@ export const JUNIOR_SUBJECTS_5_8: QuizSubjectItem[] = [
   { name: 'গার্হস্থ্য বিজ্ঞান', icon: '🏡', color: 'from-pink-500 to-rose-700', code: '151' },
 ];
 
-export const CLASS_LIST = [4, 5, 6, 7, 8, 9, 10, 11, 12];
+export const PLAY_TO_3_SUBJECTS: QuizSubjectItem[] = [
+  { name: 'বাংলা', icon: '📖', color: 'from-rose-500 to-red-600' },
+  { name: 'ইংরেজি', icon: '🔤', color: 'from-blue-500 to-indigo-600' },
+  { name: 'গণিত', icon: '➗', color: 'from-emerald-500 to-teal-600' },
+  { name: 'সাধারণ জ্ঞান', icon: '🌍', color: 'from-amber-500 to-orange-600' },
+  { name: 'ধর্ম ও নৈতিক শিক্ষা', icon: '🕌', color: 'from-emerald-600 to-green-700' },
+  { name: 'অঙ্কন ও হাতের লেখা', icon: '🎨', color: 'from-purple-500 to-violet-600' },
+];
+
+export const CLASS_LIST = [-2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 export function getSubjectsForClassAndGroup(
   classGrade: number,
   group?: AcademicGroup | 'all'
 ): QuizSubjectItem[] {
+  // Play, Nursery, KG, Class 1-3
+  if (classGrade <= 3) {
+    return PLAY_TO_3_SUBJECTS;
+  }
+
   // Class 4 (NCTB Primary)
   if (classGrade === 4) {
     return CLASS_4_SUBJECTS;

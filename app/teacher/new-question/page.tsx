@@ -755,7 +755,7 @@ export default function NewQuestionPage() {
           chapter: combinedChapterLabel || "",
           type: selectedType === "COMBINED" ? "সমন্বিত" : typeLabel,
           tag: combinedChapterLabel || `${clsObj?.shortName || ""} প্রশ্নপত্র`,
-          institutionName: institution?.institutionName || "",
+          institutionName: institution?.institutionName || "নীলফামারী ক্যাডেট একাডেমি",
           isPrivate: true,
           questions: finalMapped,
           questionCount: finalMapped.length,
@@ -788,7 +788,7 @@ export default function NewQuestionPage() {
       <div className="flex items-center justify-between no-print">
         <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
           <Link
-            href="/teacher"
+            href="/dashboard/teacher"
             className="hover:text-slate-800 transition-colors"
           >
             ড্যাশবোর্ড

@@ -5,6 +5,11 @@ import Link from "next/link";
 import { DEFAULT_NOTICES, NoticeItem } from "@/lib/defaultNotices";
 import { DEFAULT_BANNERS, BannerItem } from "@/lib/defaultBanners";
 import {
+  DEFAULT_LANDING_CONTENT,
+  getStoredLandingContent,
+  LandingDirectorInfo,
+} from "@/lib/defaultLandingContent";
+import {
   FaArrowRight,
   FaThumbtack,
   FaChevronUp,
@@ -69,6 +74,32 @@ export default function HeroSection() {
   const [bannerIndex, setBannerIndex] = useState<number>(0);
   const [bannerTransitioning, setBannerTransitioning] = useState<boolean>(true);
   const touchStartXRef = useRef<number | null>(null);
+
+  // 3. Principal / Director Card State (Right side of Hero Banner)
+  const [director, setDirector] = useState<LandingDirectorInfo>(
+    DEFAULT_LANDING_CONTENT.director,
+  );
+
+  useEffect(() => {
+    try {
+      const stored = getStoredLandingContent();
+      if (stored?.director) {
+        setDirector(stored.director);
+      }
+    } catch {}
+
+    fetch("/api/landing", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.content?.director) {
+          setDirector({
+            ...DEFAULT_LANDING_CONTENT.director,
+            ...data.content.director,
+          });
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     const fetchLatestNotices = () => {
@@ -268,7 +299,7 @@ export default function HeroSection() {
                     <span className="hidden xs:inline">নোটিশ</span>
                   </span>
                   <span className="text-xs sm:text-sm font-semibold text-slate-600 truncate">
-                    নীলফামারী ক্যাডেট একাডেমি একাডেমির অফিসিয়াল নোটিশ বোর্ডে স্বাগতম
+                    নীলফামারী ক্যাডেট একাডেমির অফিসিয়াল নোটিশ বোর্ডে স্বাগতম
                   </span>
                 </Link>
               </div>
@@ -361,66 +392,99 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* 1. Full-Width Auto-Swiping Hero Banner (Directly Below Navbar, No Buttons) */}
-      <section
-        onTouchStart={(e) => handleTouchStart(e.touches[0].clientX)}
-        onTouchEnd={(e) => handleTouchEnd(e.changedTouches[0].clientX)}
-        onMouseDown={(e) => handleTouchStart(e.clientX)}
-        onMouseUp={(e) => handleTouchEnd(e.clientX)}
-        className="order-1 w-screen relative left-1/2 -translate-x-1/2 overflow-hidden bg-[#061226] select-none shadow-md"
-      >
-        <div
-          style={{
-            transform: `translateX(-${bannerIndex * 100}%)`,
-            transition: bannerTransitioning
-              ? "transform 750ms cubic-bezier(0.22, 1, 0.36, 1)"
-              : "none",
-          }}
-          className="flex w-full"
+      {/* 1. Hero Banner (Left) + Principal / Head Teacher Card (Right) */}
+      <div className="order-1 pt-2 sm:pt-3 grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-stretch">
+        <section
+          onTouchStart={(e) => handleTouchStart(e.touches[0].clientX)}
+          onTouchEnd={(e) => handleTouchEnd(e.changedTouches[0].clientX)}
+          onMouseDown={(e) => handleTouchStart(e.clientX)}
+          onMouseUp={(e) => handleTouchEnd(e.clientX)}
+          className="lg:col-span-9 rounded-xl sm:rounded-2xl overflow-hidden bg-[#061226] select-none shadow-md flex items-center"
         >
-          {extendedBanners.map((banner, idx) => {
-            const isFirst = idx === 0;
-            const mobileSrc = getOptimizedBannerSrc(banner.imageUrl, true);
-            const desktopSrc = getOptimizedBannerSrc(banner.imageUrl, false);
+          <div
+            style={{
+              transform: `translateX(-${bannerIndex * 100}%)`,
+              transition: bannerTransitioning
+                ? "transform 750ms cubic-bezier(0.22, 1, 0.36, 1)"
+                : "none",
+            }}
+            className="flex w-full"
+          >
+            {extendedBanners.map((banner, idx) => {
+              const isFirst = idx === 0;
+              const mobileSrc = getOptimizedBannerSrc(banner.imageUrl, true);
+              const desktopSrc = getOptimizedBannerSrc(banner.imageUrl, false);
 
-            const imgElement = (
-              <div className="w-full aspect-[3/1] relative overflow-hidden bg-[#061226]">
-                <picture className="w-full h-full block">
-                  <source
-                    media="(max-width: 768px)"
-                    srcSet={mobileSrc}
-                    type="image/webp"
-                  />
-                  <source srcSet={desktopSrc} type="image/webp" />
-                  <img
-                    src={desktopSrc}
-                    alt={banner.title || "নীলফামারী ক্যাডেট একাডেমি ব্যানার"}
-                    draggable={false}
-                    loading={isFirst ? "eager" : "lazy"}
-                    // @ts-expect-error React 18 / HTML fetchPriority
-                    fetchpriority={isFirst ? "high" : "auto"}
-                    fetchPriority={isFirst ? "high" : "auto"}
-                    decoding={isFirst ? "sync" : "async"}
-                    className="w-full h-full object-cover block"
-                  />
-                </picture>
-              </div>
-            );
+              const imgElement = (
+                <div className="w-full aspect-[3/1] relative overflow-hidden bg-[#061226]">
+                  <picture className="w-full h-full block">
+                    <source
+                      media="(max-width: 768px)"
+                      srcSet={mobileSrc}
+                      type="image/webp"
+                    />
+                    <source srcSet={desktopSrc} type="image/webp" />
+                    <img
+                      src={desktopSrc}
+                      alt={banner.title || "নীলফামারী ক্যাডেট একাডেমি ব্যানার"}
+                      draggable={false}
+                      loading={isFirst ? "eager" : "lazy"}
+                      // @ts-expect-error React 18 / HTML fetchPriority
+                      fetchpriority={isFirst ? "high" : "auto"}
+                      fetchPriority={isFirst ? "high" : "auto"}
+                      decoding={isFirst ? "sync" : "async"}
+                      className="w-full h-full object-cover block"
+                    />
+                  </picture>
+                </div>
+              );
 
-            return (
-              <div key={`${banner.id}-${idx}`} className="w-full shrink-0">
-                {banner.linkUrl ? (
-                  <Link href={banner.linkUrl} className="block w-full">
-                    {imgElement}
-                  </Link>
-                ) : (
-                  imgElement
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </section>
+              return (
+                <div key={`${banner.id}-${idx}`} className="w-full shrink-0">
+                  {banner.linkUrl ? (
+                    <Link href={banner.linkUrl} className="block w-full">
+                      {imgElement}
+                    </Link>
+                  ) : (
+                    imgElement
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Right Side: Principal / Head Teacher Card */}
+        <aside className="lg:col-span-3 bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 shadow-md overflow-hidden flex flex-col justify-between">
+          <div className="bg-[#772B91] text-white px-3.5 py-2 text-xs sm:text-sm font-black tracking-wide text-center lg:text-left shrink-0">
+            প্রধান শিক্ষক
+          </div>
+
+          <div className="flex-1 bg-slate-50/70 p-2.5 flex items-center justify-center overflow-hidden min-h-[160px] lg:min-h-0">
+            <img
+              src={director.image || "/chairman.webp"}
+              alt={director.name || "প্রধান শিক্ষক"}
+              className="w-full h-full max-h-[210px] lg:max-h-[220px] object-cover object-top rounded-lg border border-slate-200/80 shadow-xs"
+            />
+          </div>
+
+          <div className="px-3 py-2 text-center bg-white border-t border-slate-100 shrink-0">
+            <h3 className="text-xs sm:text-sm font-black text-slate-900 truncate">
+              {director.name || "মোঃ সুজন হোসেন"}
+            </h3>
+            <p className="text-[11px] font-bold text-[#772B91] truncate">
+              প্রধান শিক্ষক ও পরিচালক
+            </p>
+          </div>
+
+          <Link
+            href="/chairman-message"
+            className="block w-full text-center py-2 text-xs font-extrabold bg-[#772B91] hover:bg-[#5e2173] text-white transition shrink-0"
+          >
+            বিস্তারিত
+          </Link>
+        </aside>
+      </div>
     </div>
   );
 }

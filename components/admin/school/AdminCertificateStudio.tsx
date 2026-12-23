@@ -1,10 +1,20 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import toast from "react-hot-toast";
 import QrCodeBox from "@/components/common/QrCodeBox";
 import { printPrintableArea } from "@/lib/printHelper";
-import { FaCertificate, FaPrint, FaScissors, FaCrown, FaBookOpen } from "react-icons/fa6";
+import {
+  FaCertificate,
+  FaPrint,
+  FaScissors,
+  FaCrown,
+  FaBookOpen,
+  FaMagnifyingGlass,
+  FaUsers,
+  FaUser,
+  FaXmark,
+} from "react-icons/fa6";
 
 type CertType = "merit" | "participation" | "studentship" | "character" | "testimonial";
 type BorderStyle =
@@ -361,9 +371,383 @@ function TitleRibbon({
   );
 }
 
+interface CertFormState {
+  serialNo: string;
+  day: string;
+  month: string;
+  year: string;
+  studentName: string;
+  fatherName: string;
+  motherName: string;
+  className: string;
+  section: string;
+  roll: string;
+  regNo: string;
+  dob: string;
+  academicYear: string;
+  village: string;
+  postOffice: string;
+  upazila: string;
+  district: string;
+  eventTitle: string;
+  position: string;
+  examName: string;
+  gpa: string;
+  grade: string;
+  leftSigner: string;
+  rightSigner: string;
+}
+
+const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+function toBanglaDigits(val: string | number): string {
+  return String(val).replace(/\d/g, (d) => BN_DIGITS[Number(d)] ?? d);
+}
+function toEnglishDigits(val: string): string {
+  return String(val).replace(/[০-৯]/g, (d) => String(BN_DIGITS.indexOf(d)));
+}
+
+function buildFormForStudent(baseForm: CertFormState, st: any, index?: number): CertFormState {
+  const baseNum = parseInt(toEnglishDigits(baseForm.serialNo).replace(/\D/g, ""), 10);
+  const serialNo =
+    typeof index === "number"
+      ? toBanglaDigits(
+          String((Number.isFinite(baseNum) ? baseNum : 1) + index).padStart(2, "0")
+        )
+      : baseForm.serialNo;
+  return {
+    ...baseForm,
+    serialNo,
+    studentName: st.nameBn || st.name || baseForm.studentName,
+    fatherName: st.fatherName || baseForm.fatherName,
+    motherName: st.motherName || baseForm.motherName,
+    className: st.classGrade ? `শ্রেণি ${st.classGrade}` : baseForm.className,
+    section: st.section || "ক",
+    roll: String(st.rollNumber || baseForm.roll || ""),
+    regNo: st.studentId || baseForm.regNo,
+    dob: st.dateOfBirth || baseForm.dob,
+    academicYear: st.academicYear || baseForm.academicYear,
+    village: st.address || baseForm.village,
+  };
+}
+
+function CertificateSheet({
+  form,
+  certType,
+  borderStyle,
+  ribbonStyle,
+  themeHex,
+  showOfficeCopy,
+  showGradingScale,
+  showQr,
+  headingFont,
+  bodyFont,
+  handFont,
+  origin,
+}: {
+  form: CertFormState;
+  certType: CertType;
+  borderStyle: BorderStyle;
+  ribbonStyle: RibbonStyle;
+  themeHex: string;
+  showOfficeCopy: boolean;
+  showGradingScale: boolean;
+  showQr: boolean;
+  headingFont: string;
+  bodyFont: string;
+  handFont: string;
+  origin: string;
+}) {
+  const issueDateStr = `${form.day}/${form.month}/${form.year}`;
+  const verifyUrl = `${origin}/verify/certificate?serial=${encodeURIComponent(
+    form.serialNo
+  )}&type=${encodeURIComponent(CERT_TITLES[certType])}&name=${encodeURIComponent(
+    form.studentName
+  )}&cls=${encodeURIComponent(form.className)}&roll=${encodeURIComponent(
+    form.roll
+  )}&date=${encodeURIComponent(issueDateStr)}`;
+
+  const handFontClass =
+    "italic font-bold border-b border-dotted border-slate-500 px-2 text-slate-900 inline-block";
+
+  return (
+    <div
+      className="bg-white text-slate-900 flex items-stretch overflow-x-auto mx-auto"
+      style={{ maxWidth: "1060px" }}
+    >
+      {showOfficeCopy && (
+        <div className="w-52 shrink-0 border-r-2 border-dashed border-slate-400 p-4 flex flex-col justify-between text-[11px] bg-white relative">
+          <FaScissors className="absolute -right-2 top-1/2 -translate-y-1/2 text-slate-400 bg-white py-0.5 rotate-90" />
+          <div className="space-y-2">
+            <div className="text-center border-b pb-2">
+              <div
+                className="font-extrabold text-xs font-[family-name:var(--font-li-ador-noirrit)]"
+                style={{ color: themeHex }}
+              >
+                নীলফামারী ক্যাডেট একাডেমি
+              </div>
+              <div className="text-[10px] font-bold text-slate-600">
+                {CERT_TITLES[certType]} (অফিস কপি)
+              </div>
+            </div>
+            <div>
+              ক্রমিক নং: <strong>{form.serialNo}</strong>
+            </div>
+            <div>
+              তারিখ: <strong>{issueDateStr}</strong>
+            </div>
+            <div>
+              শিক্ষার্থীর নাম: <strong>{form.studentName}</strong>
+            </div>
+            <div>
+              পিতার নাম: <strong>{form.fatherName}</strong>
+            </div>
+            <div>
+              মাতার নাম: <strong>{form.motherName}</strong>
+            </div>
+            <div>
+              শ্রেণি: <strong>{form.className}</strong>
+            </div>
+            <div>
+              রোল নম্বর: <strong>{form.roll}</strong>
+            </div>
+            <div>
+              শিক্ষাবর্ষ: <strong>{form.academicYear}</strong>
+            </div>
+            {certType === "testimonial" && (
+              <div>
+                জিপিএ: <strong>{form.gpa} ({form.grade})</strong>
+              </div>
+            )}
+          </div>
+          <div className="pt-8 text-center">
+            <div className="border-t border-slate-500 pt-1 font-bold text-[10px]">
+              গ্রহীতার স্বাক্ষর
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className="flex-1 min-w-[720px] bg-white">
+        <OrnamentalFrame styleType={borderStyle} color={themeHex}>
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.07] z-0">
+            <img src="/logo.png" alt="" className="w-64 h-64 object-contain" />
+          </div>
+
+          <div className="relative z-10 space-y-4" style={{ fontFamily: bodyFont }}>
+            {/* Top Header */}
+            <div className="flex items-start justify-between gap-3 border-b border-slate-300 pb-3">
+              <div
+                className="w-16 h-16 rounded-full border-2 p-1 bg-white flex items-center justify-center shrink-0 shadow-2xs"
+                style={{ borderColor: themeHex }}
+              >
+                <img src="/logo.png" alt="Logo" className="w-full h-full object-contain" />
+              </div>
+
+              <div className="text-center flex-1">
+                <h1
+                  className="text-2xl sm:text-3xl font-black leading-tight"
+                  style={{ color: themeHex, fontFamily: headingFont }}
+                >
+                  নীলফামারী ক্যাডেট একাডেমি
+                </h1>
+                <p className="text-xs text-slate-700 font-semibold mt-0.5">
+                  আনন্দবাবুর পুল, মারকাজ মসজিদপাড়া, নীলফামারী সদর, নীলফামারী
+                </p>
+                <p className="text-[11px] text-slate-500 font-bold">স্থাপিত: ২০১৯</p>
+              </div>
+
+              {certType === "testimonial" && showGradingScale ? (
+                <table className="border-collapse border border-slate-600 text-[9px] text-center shrink-0 bg-white">
+                  <thead>
+                    <tr className="bg-slate-100 font-bold">
+                      <th className="border border-slate-600 px-1.5 py-0.5">নম্বর</th>
+                      <th className="border border-slate-600 px-1.5 py-0.5">গ্রেড</th>
+                      <th className="border border-slate-600 px-1.5 py-0.5">গ্রেড পয়েন্ট</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[
+                      ["৮০-১০০", "A+", "৫.০০"],
+                      ["৭০-৭৯", "A", "৪.০০"],
+                      ["৬০-৬৯", "A-", "৩.৫০"],
+                      ["৫০-৫৯", "B", "৩.০০"],
+                      ["৪০-৪৯", "C", "২.০০"],
+                      ["৩৩-৩৯", "D", "১.০০"],
+                      ["০-৩২", "F", "০.০০"],
+                    ].map(([m, g, p]) => (
+                      <tr key={g}>
+                        <td className="border border-slate-600 px-1.5">{m}</td>
+                        <td className="border border-slate-600 px-1.5 font-bold">{g}</td>
+                        <td className="border border-slate-600 px-1.5">{p}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : (
+                <div className="w-16 shrink-0" />
+              )}
+            </div>
+
+            {/* Serial & Date Row */}
+            <div className="flex items-center justify-between text-xs">
+              <div className="flex items-center gap-1.5">
+                <span className="font-bold">ক্রমিক নং:</span>
+                <span className="border border-slate-500 rounded-md px-3.5 py-0.5 font-bold bg-white">
+                  {form.serialNo}
+                </span>
+              </div>
+              <div className="flex items-center gap-1">
+                <span className="font-bold mr-1">তারিখ:</span>
+                <span className="border border-slate-500 rounded px-2 py-0.5 font-bold bg-white">{form.day}</span>
+                <span className="border border-slate-500 rounded px-2 py-0.5 font-bold bg-white">{form.month}</span>
+                <span className="border border-slate-500 rounded px-2 py-0.5 font-bold bg-white">{form.year}</span>
+              </div>
+            </div>
+
+            {/* Title Ribbon */}
+            <div style={{ fontFamily: headingFont }}>
+              <TitleRibbon
+                title={CERT_TITLES[certType]}
+                styleType={ribbonStyle}
+                color={themeHex}
+              />
+            </div>
+
+            {/* Body */}
+            {certType === "merit" && (
+              <div className="text-center space-y-2.5 py-1 leading-loose text-sm sm:text-base">
+                <p className="text-slate-700">অত্যন্ত আনন্দের সঙ্গে এই সনদ প্রদান করা হচ্ছে</p>
+                <div
+                  className="text-2xl sm:text-3xl font-black italic"
+                  style={{ color: themeHex, fontFamily: handFont }}
+                >
+                  {form.studentName}
+                </div>
+                <div className="font-bold text-slate-800">
+                  {form.className}, রোল {form.roll}
+                </div>
+                <p className="leading-relaxed max-w-2xl mx-auto">
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.academicYear}</span> সালের{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.eventTitle}</span>-এ{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.position}</span> স্থান অর্জন করায় তাকে আন্তরিক অভিনন্দন। তার এই সাফল্যের ধারা অব্যাহত থাকুক।
+                </p>
+              </div>
+            )}
+
+            {certType === "participation" && (
+              <div className="text-center space-y-2.5 py-1 leading-loose text-sm sm:text-base">
+                <p className="text-slate-700">এই সনদ প্রদান করা হচ্ছে</p>
+                <div
+                  className="text-2xl sm:text-3xl font-black italic"
+                  style={{ color: themeHex, fontFamily: handFont }}
+                >
+                  {form.studentName}
+                </div>
+                <div className="font-bold text-slate-800">
+                  {form.className}, রোল {form.roll}
+                </div>
+                <p className="leading-relaxed max-w-2xl mx-auto">
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.academicYear}</span> সালের{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.eventTitle}</span>-এ সক্রিয়ভাবে অংশগ্রহণের স্বীকৃতিস্বরূপ। আমরা তার উত্তরোত্তর সাফল্য কামনা করি।
+                </p>
+              </div>
+            )}
+
+            {certType === "studentship" && (
+              <div className="space-y-2.5 py-1 text-sm leading-[2.15]">
+                <p>
+                  এই মর্মে প্রত্যয়ন করা যাচ্ছে যে,{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.studentName}</span>, পিতা:{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.fatherName}</span>, মাতা:{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.motherName}</span>, গ্রাম:{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.village}</span>, ডাকঘর:{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.postOffice}</span>, উপজেলা:{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.upazila}</span>, জেলা:{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.district}</span>, এই প্রতিষ্ঠানে{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.academicYear}</span> শিক্ষাবর্ষে{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.className}</span>-তে অধ্যয়নরত। তার রোল নম্বর{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.roll}</span>, রেজিস্ট্রেশন / আইডি নম্বর{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.regNo}</span> এবং প্রতিষ্ঠানের নথি অনুযায়ী জন্ম তারিখ{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.dob}</span>।
+                </p>
+                <p className="font-semibold text-slate-800">আমি তার সার্বিক সাফল্য কামনা করি।</p>
+              </div>
+            )}
+
+            {certType === "character" && (
+              <div className="space-y-2.5 py-1 text-sm leading-[2.15]">
+                <p>
+                  এই মর্মে প্রত্যয়ন করা যাচ্ছে যে,{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.studentName}</span>, পিতা:{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.fatherName}</span>, মাতা:{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.motherName}</span>, গ্রাম:{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.village}</span>, ডাকঘর:{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.postOffice}</span>, উপজেলা:{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.upazila}</span>, জেলা:{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.district}</span>। সে{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.academicYear}</span> শিক্ষাবর্ষে এই প্রতিষ্ঠানের{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.className}</span>-তে অধ্যয়ন করেছে এবং তার রোল নম্বর{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.roll}</span>।
+                </p>
+                <p>
+                  আমার জানামতে সে উত্তম চরিত্রের অধিকারী এবং প্রতিষ্ঠানের শৃঙ্খলাবিরোধী কোনো কাজে জড়িত ছিল না। আমি তার উজ্জ্বল ভবিষ্যৎ কামনা করি।
+                </p>
+              </div>
+            )}
+
+            {certType === "testimonial" && (
+              <div className="space-y-2.5 py-1 text-sm leading-[2.15]">
+                <p>
+                  এই মর্মে প্রত্যয়ন করা যাচ্ছে যে, নাম:{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.studentName}</span>, পিতা:{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.fatherName}</span>, মাতা:{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.motherName}</span>, গ্রাম:{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.village}</span>, ডাকঘর:{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.postOffice}</span>, উপজেলা:{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.upazila}</span>, জেলা:{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.district}</span>। তার জন্ম তারিখ:{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.dob}</span>, রোল নম্বর:{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.roll}</span>, রেজিস্ট্রেশন নম্বর:{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.regNo}</span>। সে এই বিদ্যালয়ে{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.academicYear}</span> শিক্ষাবর্ষে{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.className}</span> শ্রেণিতে অধ্যয়ন করেছে এবং{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.examName}</span> পরীক্ষায় জিপিএ{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.gpa}</span> ও লেটার গ্রেড{" "}
+                  <span className={handFontClass} style={{ fontFamily: handFont }}>{form.grade}</span> অর্জন করেছে।
+                </p>
+                <p className="text-center font-bold text-slate-800">
+                  আমি তার সর্বাঙ্গীণ সাফল্য কামনা করি।
+                </p>
+              </div>
+            )}
+
+            {/* Bottom Signatures + QR */}
+            <div className="pt-6 flex items-end justify-between gap-4">
+              <div className="w-40 border-t border-slate-600 pt-1 text-center text-xs font-bold">
+                {form.leftSigner}
+              </div>
+              {showQr && <QrCodeBox value={verifyUrl} size={60} label="ভেরিফাই QR" />}
+              <div className="w-44 border-t border-slate-600 pt-1 text-center text-xs font-bold">
+                {form.rightSigner}
+                <div className="text-[10px] font-normal text-slate-500">
+                  নীলফামারী ক্যাডেট একাডেমি
+                </div>
+              </div>
+            </div>
+          </div>
+        </OrnamentalFrame>
+      </div>
+    </div>
+  );
+}
+
 export default function AdminCertificateStudio() {
   const [students, setStudents] = useState<any[]>([]);
   const [selectedStudentId, setSelectedStudentId] = useState("");
+  const [selectedClass, setSelectedClass] = useState("ALL");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [printMode, setPrintMode] = useState<"single" | "bulk">("single");
+  const [excludedBulkIds, setExcludedBulkIds] = useState<Record<string, boolean>>({});
   const [activePresetId, setActivePresetId] = useState("nca-royal");
 
   const [certType, setCertType] = useState<CertType>("merit");

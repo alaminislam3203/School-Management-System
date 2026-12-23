@@ -68,7 +68,7 @@ export default function AdminAppearanceManager() {
       .finally(() => setLoading(false));
   }, []);
 
-  const handleApplyPreset = (presetId: string) => {
+  const handleApplyPreset = async (presetId: string) => {
     const preset = THEME_PRESETS.find((p) => p.id === presetId);
     if (!preset) return;
     const next: SiteAppearanceSettings = {
@@ -83,6 +83,27 @@ export default function AdminAppearanceManager() {
     };
     setSettings(next);
     dispatchLiveUpdate(next);
+
+    // 1-Click auto-save & publish across the full website
+    setSaving(true);
+    try {
+      const res = await fetch("/api/appearance", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(next),
+      });
+      const data = await res.json();
+      if (res.ok && data?.success) {
+        setSettings(data.settings);
+        dispatchLiveUpdate(data.settings);
+        router.refresh();
+        toast.success(`"${preset.name}" থিম ১ ক্লিকে পুরো ওয়েবসাইটে সেট হয়েছে!`);
+      }
+    } catch {
+      toast.error("থিম সেভ করতে সমস্যা হয়েছে");
+    } finally {
+      setSaving(false);
+    }
   };
 
   const handleColorChange = (

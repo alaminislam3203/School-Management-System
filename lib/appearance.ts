@@ -339,6 +339,18 @@ ${hasCustomBg ? `html, body { background-color: ${s.backgroundColor} !important;
 [class^="border-nova-500"], [class*=" border-nova-500"] { border-color: ${s.accentColor} !important; }
 [class*="hover:bg-[#772B91]"]:hover, [class*="hover:bg-nova-500"]:hover { background-color: ${s.accentColor} !important; }
 [class*="hover:text-[#772B91]"]:hover, [class*="hover:text-nova-500"]:hover { color: ${s.accentColor} !important; }
+[class*="hover:border-[#772B91]"]:hover, [class*="hover:border-nova-500"]:hover { border-color: ${s.accentColor} !important; }
+
+/* Tools & Utility Pages Dynamic Primary/Accent Overrides */
+[class^="bg-indigo-600"]:not([class*="bg-indigo-600/"]), [class*=" bg-indigo-600"]:not([class*="bg-indigo-600/"]),
+[class^="bg-blue-600"]:not([class*="bg-blue-600/"]), [class*=" bg-blue-600"]:not([class*="bg-blue-600/"]),
+[class^="bg-purple-600"]:not([class*="bg-purple-600/"]), [class*=" bg-purple-600"]:not([class*="bg-purple-600/"]) { background-color: ${s.accentColor} !important; }
+[class*="hover:bg-indigo-700"]:hover, [class*="hover:bg-indigo-600"]:hover,
+[class*="hover:bg-blue-700"]:hover, [class*="hover:bg-blue-600"]:hover,
+[class*="hover:bg-purple-700"]:hover, [class*="hover:bg-purple-600"]:hover { background-color: ${s.secondaryColor} !important; }
+[class^="text-indigo-600"], [class*=" text-indigo-600"],
+[class^="text-blue-600"], [class*=" text-blue-600"],
+[class^="text-purple-600"], [class*=" text-purple-600"] { color: ${s.accentColor} !important; }
 
 [class^="bg-[#5e2173]"]:not([class*="bg-[#5e2173]/"]), [class*=" bg-[#5e2173]"]:not([class*="bg-[#5e2173]/"]), [class*="hover:bg-[#5e2173]"]:hover { background-color: ${s.secondaryColor} !important; }
 [class^="bg-[#0a192f]"]:not([class*="bg-[#0a192f]/"]), [class*=" bg-[#0a192f]"]:not([class*="bg-[#0a192f]/"]),

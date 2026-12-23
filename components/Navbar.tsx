@@ -1592,8 +1592,8 @@ export default function Navbar() {
                                         : "opacity-0 scale-75 -rotate-6 translate-y-2"
                                     } ${
                                       isCur
-                                        ? "bg-blue-50 border-[#772B91] ring-1 ring-[#772B91]/30 shadow-xs"
-                                        : "bg-slate-50/90 hover:bg-gradient-to-br hover:from-blue-50/90 hover:via-white hover:to-indigo-50/60 border-slate-200/90 hover:border-blue-300 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-6px_rgba(13,110,253,0.22)]"
+                                        ? "bg-nova-50 border-[#772B91] ring-1 ring-[#772B91]/30 shadow-xs"
+                                        : "bg-slate-50/90 hover:bg-nova-50 border-slate-200/90 hover:border-[#772B91] hover:-translate-y-0.5 hover:shadow-md"
                                     }`}
                                   >
                                     <div
@@ -1602,7 +1602,7 @@ export default function Navbar() {
                                           ? `${Math.min(idx, 14) * 20}ms`
                                           : "0ms",
                                       }}
-                                      className={`w-10 h-10 rounded-xl bg-gradient-to-br ${tc.iconBg} text-white flex items-center justify-center shadow-sm shrink-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-[360deg] group-hover:scale-110 group-hover:shadow-md ${
+                                      className={`w-10 h-10 rounded-xl bg-brand-gradient text-white flex items-center justify-center shadow-sm shrink-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-[360deg] group-hover:scale-110 group-hover:shadow-md ${
                                         toolsMenuOpen
                                           ? "rotate-0 scale-100"
                                           : "-rotate-180 scale-50"
@@ -2159,12 +2159,12 @@ export default function Navbar() {
                                     }}
                                     className={`group p-2 rounded-xl border transition-all duration-200 flex items-start gap-2 ${
                                       isCur
-                                        ? "bg-blue-50 border-[#772B91] ring-1 ring-[#772B91]/30"
-                                        : "bg-slate-50 hover:bg-blue-50/60 border-slate-200/90 hover:border-blue-300"
+                                        ? "bg-nova-50 border-[#772B91] ring-1 ring-[#772B91]/30"
+                                        : "bg-slate-50 hover:bg-nova-50 border-slate-200/90 hover:border-[#772B91]"
                                     }`}
                                   >
                                     <div
-                                      className={`w-8 h-8 rounded-lg bg-gradient-to-br ${tc.iconBg} text-white flex items-center justify-center shadow-xs shrink-0 mt-0.5`}
+                                      className="w-8 h-8 rounded-lg bg-brand-gradient text-white flex items-center justify-center shadow-xs shrink-0 mt-0.5"
                                     >
                                       <TIcon className="w-3.5 h-3.5" />
                                     </div>

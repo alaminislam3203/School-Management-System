@@ -189,9 +189,7 @@ export default function FeaturesGrid() {
                 {/* Center Squircle Icon Container */}
                 <div
                   className={`w-13 h-13 sm:w-16 sm:h-16 rounded-2xl text-white flex items-center justify-center text-xl sm:text-2xl shadow-md group-hover:scale-110 group-hover:rotate-2 transition-transform duration-300 ${
-                    isTeacherCard
-                      ? "bg-gradient-to-br from-[var(--theme-secondary)] to-[var(--theme-primary)]"
-                      : "bg-brand-gradient"
+                    isTeacherCard ? "bg-nova-gradient" : "bg-brand-gradient"
                   }`}
                 >
                   <Icon className="w-6 h-6 sm:w-7 sm:h-7" />

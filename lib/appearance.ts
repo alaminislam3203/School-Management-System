@@ -313,19 +313,10 @@ export function generateAppearanceCss(
     )
     .join("\n");
 
-  const hasCustomColors =
-    s.themePreset !== "default" ||
-    s.primaryColor.toLowerCase() !== DEFAULT_APPEARANCE.primaryColor.toLowerCase() ||
-    s.secondaryColor.toLowerCase() !== DEFAULT_APPEARANCE.secondaryColor.toLowerCase() ||
-    s.accentColor.toLowerCase() !== DEFAULT_APPEARANCE.accentColor.toLowerCase() ||
-    s.highlightColor.toLowerCase() !== DEFAULT_APPEARANCE.highlightColor.toLowerCase() ||
-    s.backgroundColor.toLowerCase() !== DEFAULT_APPEARANCE.backgroundColor.toLowerCase() ||
-    s.sidebarColor.toLowerCase() !== DEFAULT_APPEARANCE.sidebarColor.toLowerCase();
-
-  const colorOverrides = hasCustomColors
-    ? `
+  const colorOverrides = `
 html, body {
   background-color: ${s.backgroundColor} !important;
+  color: #1E293B;
 }
 ::selection {
   background-color: ${s.accentColor} !important;
@@ -344,8 +335,8 @@ html, body {
 [class*="hover:text-[#772B91]"]:hover, [class*="hover:text-nova-500"]:hover { color: ${s.accentColor} !important; }
 
 [class*="bg-[#5e2173]"], [class*="hover:bg-[#5e2173]"]:hover { background-color: ${s.secondaryColor} !important; }
-[class*="bg-[#772B91]"], [class*="bg-[#0a192f]"], [class*="bg-brand-700"] { background-color: ${s.primaryColor} !important; }
-[class*="text-[#772B91]"], [class*="text-brand-700"], [class*="text-brand-800"] { color: ${s.primaryColor} !important; }
+[class*="bg-[#0a192f]"], [class*="bg-brand-700"] { background-color: ${s.primaryColor} !important; }
+[class*="text-brand-700"], [class*="text-brand-800"] { color: ${s.primaryColor} !important; }
 [class*="bg-[#0F2C59]"], [class*="bg-brand-800"] { background-color: ${s.secondaryColor} !important; }
 [class*="text-[#0F2C59]"] { color: ${s.secondaryColor} !important; }
 
@@ -355,10 +346,25 @@ html, body {
 [class*="border-[#C8102E]"], [class*="border-nova-600"] { border-color: ${s.highlightColor} !important; }
 [class*="hover:bg-red-50"]:hover, [class*="hover:bg-nova-50"]:hover { background-color: color-mix(in srgb, ${s.accentColor} 12%, transparent) !important; }
 
+/* Dynamic Red -> Active Theme Overrides (including bg-red-600/60 & hover:bg-red-600) */
+[class*="bg-red-600/60"] { background-color: color-mix(in srgb, ${s.accentColor} 60%, transparent) !important; }
+[class*="bg-red-500"]:not([class*="hover:"]),
+[class*="bg-red-600"]:not([class*="bg-red-600/"]):not([class*="hover:"]),
+[class*="bg-red-700"]:not([class*="hover:"]) { background-color: ${s.highlightColor} !important; }
+[class*="hover:bg-red-500"]:hover,
+[class*="hover:bg-red-600"]:hover,
+[class*="hover:bg-red-700"]:hover { background-color: ${s.secondaryColor} !important; }
+[class*="text-red-500"]:not([class*="hover:"]),
+[class*="text-red-600"]:not([class*="hover:"]),
+[class*="text-red-700"]:not([class*="hover:"]) { color: ${s.highlightColor} !important; }
+[class*="hover:text-red-500"]:hover,
+[class*="hover:text-red-600"]:hover,
+[class*="hover:text-red-700"]:hover { color: ${s.highlightColor} !important; }
+[class*="bg-red-50"]:not([class*="hover:"]) { background-color: color-mix(in srgb, ${s.accentColor} 10%, white) !important; }
+[class*="border-red-100"], [class*="border-red-200"], [class*="border-red-500"], [class*="border-red-600"] { border-color: color-mix(in srgb, ${s.accentColor} 35%, transparent) !important; }
+
 [class*="bg-[#051e36]"], .admin-sidebar { background-color: ${s.sidebarColor} !important; }
-html, body { color: #1E293B; }
-`
-    : "";
+`;
 
   const cardRadiusCss =
     s.cardStyle === "sharp"

@@ -354,10 +354,20 @@ export function normalizeLandingContent(raw: any): LandingContent {
             answer: String(f?.answer || ""),
           }))
         : DEFAULT_LANDING_CONTENT.faqs,
-    contact: {
-      ...DEFAULT_LANDING_CONTENT.contact,
-      ...(source.contact || {}),
-    },
+    contact: (() => {
+      const merged = {
+        ...DEFAULT_LANDING_CONTENT.contact,
+        ...(source.contact || {}),
+      };
+      const envPhone = process.env.NEXT_PUBLIC_PHONE || "01723464173";
+      const envEmail = process.env.NEXT_PUBLIC_EMAIL || "ncasn2019@gmail.com";
+      const envLoc = process.env.NEXT_PUBLIC_LOCATION || "আনন্দবাবুর পুল, নীলফামারী সদর।";
+      if (!merged.helpline || merged.helpline === "01712592519") merged.helpline = envPhone;
+      if (!merged.whatsapp || merged.whatsapp === "01712592519") merged.whatsapp = envPhone;
+      if (!merged.email || merged.email.toLowerCase() === "robiulnil101@gmail.com") merged.email = envEmail;
+      if (!merged.address || merged.address.includes("জুম্মাপাড়া") || merged.address.includes("জুম্মাপাড়া")) merged.address = envLoc;
+      return merged;
+    })(),
     updatedAt: source.updatedAt ? String(source.updatedAt) : undefined,
   };
 }

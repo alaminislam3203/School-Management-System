@@ -81,6 +81,16 @@ export default function DynamicContactView({
         }
       })
       .catch(() => {});
+
+    const onLandingUpdated = (e: Event) => {
+      const detail = (e as CustomEvent<any>)?.detail;
+      if (detail?.contact) {
+        setContact({ ...DEFAULT_LANDING_CONTENT.contact, ...detail.contact });
+      }
+    };
+    window.addEventListener("sn-landing-updated", onLandingUpdated);
+    return () =>
+      window.removeEventListener("sn-landing-updated", onLandingUpdated);
   }, []);
 
   // Pre-fill logged-in user name / email / role convenience
@@ -138,22 +148,23 @@ export default function DynamicContactView({
     },
   ];
 
+  const envPhone = process.env.NEXT_PUBLIC_PHONE || "01723464173";
+  const envEmail = process.env.NEXT_PUBLIC_EMAIL || "ncasn2019@gmail.com";
+  const envLocation =
+    process.env.NEXT_PUBLIC_LOCATION || "আনন্দবাবুর পুল, নীলফামারী সদর।";
+
   const cleanPhone =
-    (contact.helpline || "01723464173").replace(/\D/g, "") || "01723464173";
+    (contact.helpline || envPhone).replace(/\D/g, "") || envPhone;
   const cleanWhatsapp =
-    (contact.whatsapp || contact.helpline || "01723464173").replace(
-      /\D/g,
-      "",
-    ) || "01723464173";
-  const displayEmail = contact.email || "ncasn2019@gmail.com";
-  const displayAddress =
-    contact.address ||
-    "Nilphamari Cadet Academy Coaching, Sadar - জুম্মাপাড়া, Nilphamari 5300";
-  const displayHours = contact.hours || "প্রতিদিন সকাল ৮টা – রাত ৯টা";
+    (contact.whatsapp || contact.helpline || envPhone).replace(/\D/g, "") ||
+    envPhone;
+  const displayEmail = contact.email || envEmail;
+  const displayAddress = contact.address || envLocation;
+  const displayHours = contact.hours || "শনিবার – বৃহস্পতিবার: সকাল ৮:০০ – বিকাল ৫:০০";
   const displayMapUrl =
     contact.mapUrl && contact.mapUrl.startsWith("http")
       ? contact.mapUrl
-      : "https://www.google.com/maps/search/?api=1&query=Shikkha+Nova+Coaching%2C+Sadar+-+%E0%A6%9C%E0%A7%81%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%BE%E0%A6%AA%E0%A6%BE%E0%A7%9C%E0%A6%BE%2C+Nilphamari+5300";
+      : "https://www.google.com/maps/search/?api=1&query=Nilphamari+Cadet+Academy%2C+Nilphamari+Sadar";
 
   const contactCards = [
     {
@@ -181,7 +192,7 @@ export default function DynamicContactView({
       icon: FaWhatsapp,
       title: "সরাসরি হোয়াটসঅ্যাপ",
       content: "তাৎক্ষণিক চ্যাট করুন",
-      description: "কোচিং ও টিচার প্যানেল সাপোর্ট",
+      description: "ভর্তি, ফলাফল ও একাডেমিক সাপোর্ট",
       href: `https://wa.me/88${cleanWhatsapp}`,
     },
   ];

@@ -31,7 +31,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
   // Regular Website Layout: Sticky Navbar, Container, Premium Footer & Mobile Bottom Nav
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased overflow-x-clip selection:bg-nova-500 selection:text-white">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased overflow-x-clip">
       <RouteProgressBar />
       <GlobalTextAnimations />
       <Navbar />

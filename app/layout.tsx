@@ -620,7 +620,7 @@ export default async function RootLayout({
         />
       </head>
       <body
-        className="min-h-screen bg-[#F4F6F9] text-[#1E293B] font-sans antialiased selection:bg-[#772B91] selection:text-white"
+        className="min-h-screen bg-[#F4F6F9] text-[#1E293B] font-sans antialiased"
         suppressHydrationWarning
       >
         <AuthProvider>

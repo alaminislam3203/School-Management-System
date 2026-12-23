@@ -5,6 +5,8 @@ import toast from "react-hot-toast";
 import PrintableAdmissionForm from "@/components/admission/PrintableAdmissionForm";
 import PrintableAdmitCard2Up from "@/components/admission/PrintableAdmitCard2Up";
 import PrintableApplicantsCopy from "@/components/admission/PrintableApplicantsCopy";
+import PrintableDueListReport from "@/components/school/PrintableDueListReport";
+import PrintableDualMoneyReceipt from "@/components/common/PrintableDualMoneyReceipt";
 import { printPrintableArea } from "@/lib/printHelper";
 import {
   FaUserPlus,
@@ -66,7 +68,7 @@ export default function AdminAdmissionManager() {
   const [admissionFeeAmount, setAdmissionFeeAmount] = useState(500);
   const [savingSettings, setSavingSettings] = useState(false);
   const [printPreview, setPrintPreview] = useState<{
-    mode: "blank_form" | "bulk_admit" | "applicant" | "filled_form";
+    mode: "blank_form" | "bulk_admit" | "due_list" | "applicant" | "filled_form" | "receipt";
     app?: AdmissionApp;
   } | null>(null);
 
@@ -304,6 +306,12 @@ export default function AdminAdmissionManager() {
             className="px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white text-sm font-semibold flex items-center gap-2"
           >
             <FaPrint /> ২-আপ প্রবেশপত্র ({apps.filter((a) => a.feePaid).length})
+          </button>
+          <button
+            onClick={() => setPrintPreview({ mode: "due_list" })}
+            className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold flex items-center gap-2"
+          >
+            <FaPrint /> বকেয়ার তালিকা ({apps.filter((a) => !a.feePaid).length})
           </button>
           <button
             onClick={generateMeritList}
@@ -680,12 +688,16 @@ export default function AdminAdmissionManager() {
                     ? "অফিশিয়াল খালি ভর্তি ফরম"
                     : printPreview.mode === "bulk_admit"
                     ? "২-আপ A4 প্রবেশপত্র (PAID আবেদনকারী)"
+                    : printPreview.mode === "due_list"
+                    ? "ভর্তি ফি বকেয়ার তালিকা (UNPAID)"
+                    : printPreview.mode === "receipt"
+                    ? `টাকার রসিদ — ${printPreview.app?.receiptNo || printPreview.app?.applicationNo}`
                     : printPreview.mode === "filled_form"
                     ? `ভর্তি ফরম — ${printPreview.app?.applicationNo}`
                     : `Applicant's Copy — ${printPreview.app?.applicationNo}`}
                 </h3>
                 {printPreview.app && (
-                  <div className="flex gap-1.5">
+                  <div className="flex flex-wrap gap-1.5">
                     <button
                       type="button"
                       onClick={() =>
@@ -712,6 +724,21 @@ export default function AdminAdmissionManager() {
                     >
                       ভর্তি ফরম
                     </button>
+                    {printPreview.app.feePaid && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPrintPreview({ mode: "receipt", app: printPreview.app })
+                        }
+                        className={`px-2.5 py-1 rounded-lg text-xs font-bold ${
+                          printPreview.mode === "receipt"
+                            ? "bg-[#772B91] text-white"
+                            : "bg-slate-100 text-slate-700"
+                        }`}
+                      >
+                        মানি রিসিট (২ কপি)
+                      </button>
+                    )}
                   </div>
                 )}
               </div>
@@ -751,6 +778,48 @@ export default function AdminAdmissionManager() {
               <PrintableAdmitCard2Up
                 id="adminPrintArea"
                 students={apps.filter((a) => a.feePaid)}
+              />
+            )}
+            {printPreview.mode === "due_list" && (
+              <PrintableDueListReport
+                id="adminPrintArea"
+                title="ভর্তি ফি বকেয়ার তালিকা"
+                subtitle={
+                  classFilter === "ALL" ? "সকল শ্রেণি" : `শ্রেণি ${classFilter}`
+                }
+                rows={apps
+                  .filter((a) => !a.feePaid)
+                  .map((a) => ({
+                    roll: a.examRoll || "—",
+                    name: a.studentName,
+                    studentId: a.applicationNo,
+                    phone: a.guardianPhone,
+                    billCount: 1,
+                    fromMonth: new Date(a.createdAt).toLocaleDateString("bn-BD"),
+                    dueAmount: Number(a.feeAmount || 500),
+                  }))}
+              />
+            )}
+            {printPreview.mode === "receipt" && printPreview.app && (
+              <PrintableDualMoneyReceipt
+                id="adminPrintArea"
+                data={{
+                  receiptNo: printPreview.app.receiptNo || printPreview.app.applicationNo,
+                  date: new Date(printPreview.app.createdAt).toLocaleDateString("bn-BD"),
+                  studentName: printPreview.app.studentName,
+                  studentId: printPreview.app.applicationNo,
+                  className: `শ্রেণি ${printPreview.app.applyingClass} · রোল ${printPreview.app.examRoll || "—"}`,
+                  purposeAndMethod: `ভর্তি ফি · ${printPreview.app.paymentMethod || "BKASH"}`,
+                  items: [
+                    {
+                      description: `অনলাইন ভর্তি আবেদন ফি (শ্রেণি ${printPreview.app.applyingClass})`,
+                      amount: Number(printPreview.app.feeAmount || 500),
+                      discount: 0,
+                      paid: Number(printPreview.app.feeAmount || 500),
+                    },
+                  ],
+                  totalPaid: Number(printPreview.app.feeAmount || 500),
+                }}
               />
             )}
           </div>

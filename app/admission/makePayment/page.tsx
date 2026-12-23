@@ -4,8 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import AdmissionTopNav from "@/components/admission/AdmissionTopNav";
-import SchoolPrintHeader, { SchoolPrintSignature } from "@/components/common/SchoolPrintHeader";
-import QrCodeBox from "@/components/common/QrCodeBox";
+import PrintableDualMoneyReceipt from "@/components/common/PrintableDualMoneyReceipt";
 import { printPrintableArea } from "@/lib/printHelper";
 import {
   FaPrint,
@@ -109,7 +108,7 @@ export default function MakePaymentPage() {
     setLoading(true);
     try {
       const res = await fetch(
-        `/api/school/admissions?applicationNo=${encodeURIComponent(clean)}`
+        `/api/school/admissions?applicationNo=${encodeURIComponent(clean)}`,
       );
       const data = await res.json();
       const found = data.applications?.[0];
@@ -119,7 +118,10 @@ export default function MakePaymentPage() {
       } else {
         setApp(found);
         setEditMode(false);
-        if (found.paymentMethod && ["BKASH", "NAGAD", "ROCKET", "UPAY"].includes(found.paymentMethod)) {
+        if (
+          found.paymentMethod &&
+          ["BKASH", "NAGAD", "ROCKET", "UPAY"].includes(found.paymentMethod)
+        ) {
           setSelectedGateway(found.paymentMethod as GatewayId);
         }
       }
@@ -145,7 +147,8 @@ export default function MakePaymentPage() {
   };
 
   const activeGateway =
-    PAYMENT_GATEWAYS.find((g) => g.id === selectedGateway) || PAYMENT_GATEWAYS[0];
+    PAYMENT_GATEWAYS.find((g) => g.id === selectedGateway) ||
+    PAYMENT_GATEWAYS[0];
 
   const handleCopyNumber = () => {
     navigator.clipboard.writeText(activeGateway.number);
@@ -177,7 +180,9 @@ export default function MakePaymentPage() {
       if (res.ok && data.application) {
         setApp(data.application);
         setEditMode(false);
-        toast.success("পেমেন্ট তথ্য জমা হয়েছে! অ্যাডমিন অনুমোদনের পর মানি রিসিট পাবেন।");
+        toast.success(
+          "পেমেন্ট তথ্য জমা হয়েছে! অ্যাডমিন অনুমোদনের পর মানি রিসিট পাবেন।",
+        );
       } else {
         toast.error(data.error || "পেমেন্ট তথ্য জমা ব্যর্থ");
       }
@@ -199,10 +204,14 @@ export default function MakePaymentPage() {
           ভর্তি ফি পেমেন্ট (আবেদন নম্বর দিয়ে খুঁজুন)
         </div>
 
-        <form onSubmit={handleLookup} className="flex flex-col sm:flex-row gap-3 items-end max-w-2xl mx-auto">
+        <form
+          onSubmit={handleLookup}
+          className="flex flex-col sm:flex-row gap-3 items-end max-w-2xl mx-auto"
+        >
           <div className="flex-1 w-full">
             <label className="block text-sm font-bold text-slate-800">
-              আবেদন নম্বর (Application ID) <span className="text-rose-600">*</span>
+              আবেদন নম্বর (Application ID){" "}
+              <span className="text-rose-600">*</span>
             </label>
             <input
               required
@@ -240,69 +249,25 @@ export default function MakePaymentPage() {
                 app.feePaid
                   ? "bg-emerald-100 text-emerald-800"
                   : hasSubmittedTrx
-                  ? "bg-blue-100 text-blue-800"
-                  : "bg-amber-100 text-amber-800"
+                    ? "bg-blue-100 text-blue-800"
+                    : "bg-amber-100 text-amber-800"
               }`}
             >
               {app.feePaid
                 ? "অনুমোদিত ও পরিশোধিত (PAID)"
                 : hasSubmittedTrx
-                ? "যাচাইয়ের অপেক্ষায় (Pending Approval)"
-                : `বকেয়া (UNPAID): ${app.feeAmount} টাকা`}
+                  ? "যাচাইয়ের অপেক্ষায় (Pending Approval)"
+                  : `বকেয়া (UNPAID): ${app.feeAmount} টাকা`}
             </span>
           </div>
 
           {app.feePaid ? (
-            <div
-              id="printableArea"
-              className="relative p-6 rounded-xl bg-white border-2 border-[#772B91] space-y-4 overflow-hidden"
-            >
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.06] z-0">
-                <img src="/logo.png" alt="" className="w-60 h-60 object-contain" />
-              </div>
-              <div className="relative z-10 space-y-4">
-                <SchoolPrintHeader
-                  documentTitle="ভর্তি ফি মানি রিসিট (ADMISSION MONEY RECEIPT)"
-                  subtitle={`রিসিট নং: ${app.receiptNo || "—"} | আবেদন নং: ${app.applicationNo}`}
-                />
-                <div className="flex items-center gap-2 text-emerald-800 font-bold text-base print:hidden">
-                  <FaCircleCheck /> আপনার ভর্তি ফি অ্যাডমিন কর্তৃক অনুমোদিত ও পরিশোধিত হয়েছে!
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-emerald-50 border border-emerald-200 p-4 rounded-xl print:hidden">
+                <div className="flex items-center gap-2 text-emerald-800 font-bold text-sm sm:text-base">
+                  <FaCircleCheck /> আপনার ভর্তি ফি অনুমোদিত ও পরিশোধিত হয়েছে!
                 </div>
-                <div className="flex flex-col sm:flex-row gap-4 items-center justify-between bg-slate-50 p-4 rounded-xl border border-slate-200">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm text-slate-800 flex-1">
-                    <div>
-                      আবেদনকারীর নাম: <strong>{app.studentName}</strong>
-                    </div>
-                    <div>
-                      ভর্তিচ্ছু শ্রেণি: <strong>শ্রেণি {app.applyingClass}</strong>
-                    </div>
-                    <div>
-                      ভর্তি ফি: <strong>{app.feeAmount} টাকা (পরিশোধিত)</strong>
-                    </div>
-                    <div>
-                      পেমেন্ট মাধ্যম: <strong>{app.paymentMethod || "BKASH"}</strong>
-                    </div>
-                    <div>
-                      Transaction ID: <strong>{app.trxId || "—"}</strong>
-                    </div>
-                    <div>
-                      পরীক্ষার রোল: <strong>{app.examRoll || "—"}</strong>
-                    </div>
-                  </div>
-                  <QrCodeBox
-                    value={`${
-                      typeof window !== "undefined"
-                        ? window.location.origin
-                        : "https://www.ncasn.com"
-                    }/verify/admission?appNo=${encodeURIComponent(
-                      app.applicationNo
-                    )}&type=receipt`}
-                    size={82}
-                    label="রিসিট ভেরিফাই QR"
-                  />
-                </div>
-                <SchoolPrintSignature leftLabel="হিসাবরক্ষক" />
-                <div className="flex flex-wrap gap-3 pt-2 print:hidden">
+                <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
                     onClick={() =>
@@ -323,6 +288,38 @@ export default function MakePaymentPage() {
                   </Link>
                 </div>
               </div>
+
+              <PrintableDualMoneyReceipt
+                id="printableArea"
+                data={{
+                  receiptNo: app.receiptNo || app.applicationNo,
+                  date: new Date(
+                    app.updatedAt || app.createdAt || Date.now()
+                  ).toLocaleDateString("bn-BD"),
+                  studentName: app.studentName,
+                  studentId: app.applicationNo,
+                  className: `শ্রেণি ${app.applyingClass} · রোল ${app.examRoll || "—"}`,
+                  purposeAndMethod: `ভর্তি ফি · ${app.paymentMethod || "BKASH"}${
+                    app.trxId ? ` (${app.trxId})` : ""
+                  }`,
+                  items: [
+                    {
+                      description: `অনলাইন ভর্তি আবেদন ফি (শ্রেণি ${app.applyingClass})`,
+                      amount: Number(app.feeAmount || 500),
+                      discount: 0,
+                      paid: Number(app.feeAmount || 500),
+                    },
+                  ],
+                  totalPaid: Number(app.feeAmount || 500),
+                  verifyUrl: `${
+                    typeof window !== "undefined"
+                      ? window.location.origin
+                      : "https://www.ncasn.com"
+                  }/verify/admission?appNo=${encodeURIComponent(
+                    app.applicationNo
+                  )}&type=receipt`,
+                }}
+              />
             </div>
           ) : hasSubmittedTrx && !editMode ? (
             <div className="p-6 rounded-2xl bg-blue-50 border border-blue-200 space-y-4">
@@ -333,7 +330,9 @@ export default function MakePaymentPage() {
                     পেমেন্ট তথ্য জমা হয়েছে — অ্যাডমিন অনুমোদনের অপেক্ষায়
                   </h3>
                   <p className="text-sm text-blue-800">
-                    আপনার প্রদত্ত Transaction ID যাচাই করা হচ্ছে। অ্যাডমিন প্যানেল থেকে অনুমোদন করার সাথে সাথে এখান থেকেই মানি রিসিট ডাউনলোড/প্রিন্ট করতে পারবেন।
+                    আপনার প্রদত্ত Transaction ID যাচাই করা হচ্ছে। অ্যাডমিন
+                    প্যানেল থেকে অনুমোদন করার সাথে সাথে এখান থেকেই মানি রিসিট
+                    ডাউনলোড/প্রিন্ট করতে পারবেন।
                   </p>
                 </div>
               </div>
@@ -364,7 +363,9 @@ export default function MakePaymentPage() {
               <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-900 flex items-center gap-2">
                 <FaShieldHalved className="text-amber-600 shrink-0" />
                 <span>
-                  নির্ধারিত ভর্তি ফি <strong>{app.feeAmount} টাকা</strong> নিচের যেকোনো পেমেন্ট গেটওয়েতে Send Money করে Transaction ID জমা দিন। অ্যাডমিন যাচাইয়ের পর মানি রিসিট সক্রিয় হবে।
+                  নির্ধারিত ভর্তি ফি <strong>{app.feeAmount} টাকা</strong> নিচের
+                  যেকোনো পেমেন্ট গেটওয়েতে Send Money করে Transaction ID জমা দিন।
+                  অ্যাডমিন যাচাইয়ের পর মানি রিসিট সক্রিয় হবে।
                 </span>
               </div>
 
@@ -391,13 +392,17 @@ export default function MakePaymentPage() {
                         />
                         <span
                           className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                            isActive ? "bg-white text-slate-800" : "bg-slate-100 text-slate-600"
+                            isActive
+                              ? "bg-white text-slate-800"
+                              : "bg-slate-100 text-slate-600"
                           }`}
                         >
                           {gw.badge}
                         </span>
                       </div>
-                      <div className="text-xs font-extrabold text-slate-900">{gw.name}</div>
+                      <div className="text-xs font-extrabold text-slate-900">
+                        {gw.name}
+                      </div>
                     </button>
                   );
                 })}
@@ -412,7 +417,9 @@ export default function MakePaymentPage() {
                     <div className="text-xs font-bold text-slate-600">
                       {activeGateway.name} — {activeGateway.type}
                     </div>
-                    <div className={`text-2xl font-black tracking-wide ${activeGateway.textColor}`}>
+                    <div
+                      className={`text-2xl font-black tracking-wide ${activeGateway.textColor}`}
+                    >
                       {activeGateway.number}
                     </div>
                   </div>
@@ -421,7 +428,11 @@ export default function MakePaymentPage() {
                     onClick={handleCopyNumber}
                     className="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-800 text-xs font-bold flex items-center gap-2 hover:bg-slate-50 shadow-xs"
                   >
-                    {copied ? <FaCheck className="text-emerald-600" /> : <FaCopy />}
+                    {copied ? (
+                      <FaCheck className="text-emerald-600" />
+                    ) : (
+                      <FaCopy />
+                    )}
                     {copied ? "কপি হয়েছে" : "নম্বর কপি করুন"}
                   </button>
                 </div>
@@ -431,7 +442,10 @@ export default function MakePaymentPage() {
               </div>
 
               {/* Submission Form */}
-              <form onSubmit={handlePaymentSubmit} className="space-y-4 max-w-2xl">
+              <form
+                onSubmit={handlePaymentSubmit}
+                className="space-y-4 max-w-2xl"
+              >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1.5">
@@ -450,7 +464,8 @@ export default function MakePaymentPage() {
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                      Transaction ID (TrxID) <span className="text-rose-600">*</span>
+                      Transaction ID (TrxID){" "}
+                      <span className="text-rose-600">*</span>
                     </label>
                     <div className="relative">
                       <FaKey className="absolute left-3 top-3 text-slate-400 text-xs" />

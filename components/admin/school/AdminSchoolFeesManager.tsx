@@ -1,8 +1,10 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
 import toast from "react-hot-toast";
-import SchoolPrintHeader, { SchoolPrintSignature } from "@/components/common/SchoolPrintHeader";
+import PrintableDualMoneyReceipt from "@/components/common/PrintableDualMoneyReceipt";
+import PrintableDueListReport, { DueListRow } from "@/components/school/PrintableDueListReport";
+import { printPrintableArea } from "@/lib/printHelper";
 import {
   FaMoneyBillWave,
   FaReceipt,
@@ -14,7 +16,8 @@ import {
 } from "react-icons/fa6";
 
 export default function AdminSchoolFeesManager() {
-  const [subTab, setSubTab] = useState<"collect" | "structures" | "ledger">("collect");
+  const [subTab, setSubTab] = useState<"collect" | "dues" | "structures" | "ledger">("collect");
+  const [dueClassFilter, setDueClassFilter] = useState("ALL");
   const [month, setMonth] = useState(new Date().toISOString().slice(0, 7));
   const [structures, setStructures] = useState<any[]>([]);
   const [invoices, setInvoices] = useState<any[]>([]);
@@ -226,9 +229,10 @@ export default function AdminSchoolFeesManager() {
       </div>
 
       {/* Sub Tabs */}
-      <div className="flex gap-2 bg-white p-2 rounded-2xl border">
+      <div className="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border">
         {[
           { id: "collect", label: "ফি আদায় ও মানি রিসিট" },
+          { id: "dues", label: "বকেয়ার তালিকা (Due List)" },
           { id: "structures", label: "ফি স্ট্রাকচার" },
           { id: "ledger", label: "মাসিক আয়-ব্যয়ের হিসাব" },
         ].map((t) => (
@@ -390,24 +394,147 @@ export default function AdminSchoolFeesManager() {
         </div>
       )}
 
-      {/* Money Receipt Modal */}
+      {/* Due List Sub-tab */}
+      {subTab === "dues" && (() => {
+        const grouped = new Map<string, DueListRow>();
+        invoices
+          .filter((inv) => inv.status !== "PAID" && Number(inv.dueAmount) > 0)
+          .filter((inv) =>
+            dueClassFilter === "ALL"
+              ? true
+              : String(inv.student?.classGrade) === dueClassFilter
+          )
+          .forEach((inv) => {
+            const st = inv.student;
+            const key = st?.id || inv.studentId;
+            const existing = grouped.get(key);
+            const monthLabel = inv.month || inv.title || "—";
+            if (!existing) {
+              grouped.set(key, {
+                roll: st?.rollNumber ?? "—",
+                name: st?.name || "অজানা শিক্ষার্থী",
+                studentId: st?.studentId || inv.studentId,
+                phone: st?.guardianPhone || "—",
+                billCount: 1,
+                fromMonth: monthLabel,
+                dueAmount: Number(inv.dueAmount || 0),
+              });
+            } else {
+              existing.billCount += 1;
+              existing.dueAmount += Number(inv.dueAmount || 0);
+              if (monthLabel < existing.fromMonth) existing.fromMonth = monthLabel;
+            }
+          });
+        const dueRows = Array.from(grouped.values()).sort(
+          (a, b) => Number(a.roll || 0) - Number(b.roll || 0)
+        );
+        const classLabel =
+          dueClassFilter === "ALL" ? "সকল শ্রেণি ও শাখা" : `শ্রেণি ${dueClassFilter}`;
+
+        return (
+          <div className="space-y-4">
+            <div className="bg-white p-4 rounded-2xl border flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <span className="text-xs font-bold text-slate-600">শ্রেণি ফিল্টার:</span>
+                <select
+                  value={dueClassFilter}
+                  onChange={(e) => setDueClassFilter(e.target.value)}
+                  className="px-3 py-2 rounded-xl border bg-slate-50 text-xs font-semibold"
+                >
+                  <option value="ALL">সকল শ্রেণি</option>
+                  {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((c) => (
+                    <option key={c} value={c}>
+                      শ্রেণি {c}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={sendDueReminders}
+                  className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold flex items-center gap-1.5"
+                >
+                  <FaBell /> বকেয়া SMS পাঠান
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    printPrintableArea(
+                      "dueListPrintArea",
+                      `বকেয়ার তালিকা - ${classLabel}`
+                    )
+                  }
+                  className="px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold flex items-center gap-1.5"
+                >
+                  <FaPrint /> বকেয়ার তালিকা প্রিন্ট / PDF
+                </button>
+              </div>
+            </div>
+
+            <PrintableDueListReport
+              id="dueListPrintArea"
+              subtitle={`শ্রেণি: ${classLabel}`}
+              rows={dueRows}
+            />
+          </div>
+        );
+      })()}
+
+      {/* Money Receipt Modal (School Copy + Student Copy) */}
       {receiptModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-          <div className="bg-white text-slate-900 rounded-2xl max-w-md w-full p-6 space-y-4 border-2 border-[#772B91]">
-            <SchoolPrintHeader documentTitle="MONEY RECEIPT (মানি রিসিট)" compact />
-            <div className="text-sm space-y-1.5">
-              <div>রিসিট নং: <strong>{receiptModal.receiptNo}</strong></div>
-              <div>শিক্ষার্থী: <strong>{receiptModal.student?.name} ({receiptModal.student?.studentId})</strong></div>
-              <div>বিবরণ: <strong>{receiptModal.title}</strong></div>
-              <div>মোট ফি: <strong>{receiptModal.amount} টাকা</strong> (ছাড়: {receiptModal.discount} টাকা)</div>
-              <div>পরিশোধিত: <strong className="text-emerald-700">{receiptModal.paidAmount} টাকা</strong></div>
-              <div>বকেয়া: <strong className="text-rose-600">{receiptModal.dueAmount} টাকা</strong></div>
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white text-slate-900 rounded-2xl max-w-3xl w-full p-5 space-y-4 max-h-[92vh] overflow-y-auto">
+            <div className="flex justify-between items-center border-b pb-3 print:hidden">
+              <h3 className="text-base font-extrabold text-[#772B91]">
+                টাকার রসিদ (স্কুল কপি ও শিক্ষার্থী কপি)
+              </h3>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    printPrintableArea(
+                      "feeReceiptPrintArea",
+                      `মানি রিসিট - ${receiptModal.receiptNo}`
+                    )
+                  }
+                  className="px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold flex items-center gap-1.5"
+                >
+                  <FaPrint /> প্রিন্ট / PDF
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setReceiptModal(null)}
+                  className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold"
+                >
+                  বন্ধ করুন
+                </button>
+              </div>
             </div>
-            <SchoolPrintSignature leftLabel="হিসাবরক্ষক" />
-            <div className="flex justify-between print:hidden pt-3">
-              <button onClick={() => setReceiptModal(null)} className="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold">বন্ধ করুন</button>
-              <button onClick={() => window.print()} className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center gap-1"><FaPrint /> প্রিন্ট / PDF</button>
-            </div>
+
+            <PrintableDualMoneyReceipt
+              id="feeReceiptPrintArea"
+              data={{
+                receiptNo: receiptModal.receiptNo,
+                date: new Date(receiptModal.paidAt || receiptModal.createdAt || Date.now()).toLocaleDateString("bn-BD"),
+                studentName: receiptModal.student?.name || "—",
+                studentId: receiptModal.student?.studentId || receiptModal.studentId,
+                className: receiptModal.student
+                  ? `শ্রেণি ${receiptModal.student.classGrade} · ${receiptModal.student.section || "A"} · রোল ${receiptModal.student.rollNumber}`
+                  : "—",
+                purposeAndMethod: `ফি আদায় · ${receiptModal.paymentMethod || "CASH"}`,
+                items: [
+                  {
+                    description: receiptModal.title || "মাসিক বেতন",
+                    amount: Number(receiptModal.amount || 0),
+                    discount: Number(receiptModal.discount || 0),
+                    paid: Number(receiptModal.paidAmount || 0),
+                  },
+                ],
+                totalPaid: Number(receiptModal.paidAmount || 0),
+                collectedBy: receiptModal.collectedBy,
+              }}
+            />
           </div>
         </div>
       )}

@@ -6,7 +6,8 @@
  */
 export function printPrintableArea(
   elementId = "printableArea",
-  title = "নীলফামারী ক্যাডেট একাডেমি - ডকুমেন্ট প্রিন্ট"
+  title = "নীলফামারী ক্যাডেট একাডেমি - ডকুমেন্ট প্রিন্ট",
+  orientation: "portrait" | "landscape" = "portrait"
 ) {
   if (typeof window === "undefined") return;
 
@@ -74,7 +75,7 @@ export function printPrintableArea(
   <title>${title}</title>
   ${styles}
   <style>
-    @page { size: A4 portrait; margin: 10mm 12mm; }
+    @page { size: A4 ${orientation}; margin: ${orientation === "landscape" ? "7mm" : "10mm 12mm"}; }
     html, body {
       background: #ffffff !important;
       color: #0f172a !important;

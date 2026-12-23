@@ -59,7 +59,9 @@ export type AdminTab =
   | "attendance"
   | "sms"
   | "visitors"
+  | "visitorsBlocked"
   | "liveChat"
+  | "liveChatAiBrain"
   | "inquiries"
   | "contentAnalytics"
   | "appearance"
@@ -1102,12 +1104,19 @@ export default function AdminSidebar({
         },
         {
           id: "liveChat",
-          label: "লাইভ চ্যাট ও AI",
-          shortLabel: "Live Chat & AI",
+          label: "লাইভ চ্যাট ইনবক্স",
+          shortLabel: "Live Chat",
           icon: FaComments,
           badge: chatAlertCount && chatAlertCount > 0 ? chatAlertCount : "AI",
           isAlertBadge: chatAlertCount !== undefined && chatAlertCount > 0,
           keywords: "chat ai support",
+        },
+        {
+          id: "liveChatAiBrain",
+          label: "AI চ্যাটবট সেটিংস (Brain)",
+          shortLabel: "AI Brain",
+          icon: FaGear,
+          keywords: "ai chatbot prompt brain settings",
         },
         {
           id: "inquiries",
@@ -1121,14 +1130,21 @@ export default function AdminSidebar({
         },
         {
           id: "visitors",
-          label: "ভিজিটর ও IP ট্র্যাক",
-          shortLabel: "Visitors & IP",
+          label: "ভিজিটর ও অ্যানালিটিক্স",
+          shortLabel: "Visitors",
           icon: FaGlobe,
           badge:
             onlineVisitorsCount && onlineVisitorsCount > 0
               ? onlineVisitorsCount
               : undefined,
-          keywords: "visitors ip analytics",
+          keywords: "visitors analytics",
+        },
+        {
+          id: "visitorsBlocked",
+          label: "ব্লকড IP ও ফায়ারওয়াল",
+          shortLabel: "IP ফায়ারওয়াল",
+          icon: FaUsersGear,
+          keywords: "blocked ip firewall security",
         },
         {
           id: "contentAnalytics",

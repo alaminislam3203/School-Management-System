@@ -113,8 +113,10 @@ function timeAgo(iso?: string): string {
 
 export default function AdminVisitorsManager({
   onOpenChatSession,
+  initialTab = "all",
 }: {
   onOpenChatSession?: (sessionId: string) => void;
+  initialTab?: "all" | "online" | "returning" | "identified" | "insights" | "blocked";
 }) {
   const [visitors, setVisitors] = useState<VisitorItem[]>([]);
   const [blockedIps, setBlockedIps] = useState<BlockedIpItem[]>([]);
@@ -139,7 +141,10 @@ export default function AdminVisitorsManager({
   const [search, setSearch] = useState("");
   const [activeTab, setActiveTab] = useState<
     "all" | "online" | "returning" | "identified" | "insights" | "blocked"
-  >("all");
+  >(initialTab);
+  useEffect(() => {
+    setActiveTab(initialTab);
+  }, [initialTab]);
 
   const [selectedVisitor, setSelectedVisitor] = useState<VisitorItem | null>(
     null,

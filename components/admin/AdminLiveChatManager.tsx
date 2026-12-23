@@ -157,8 +157,10 @@ function VisitorAvatar({
 
 export default function AdminLiveChatManager({
   initialSessionId,
+  initialAiModal = false,
 }: {
   initialSessionId?: string | null;
+  initialAiModal?: boolean;
 }) {
   const [sessions, setSessions] = useState<ChatSessionItem[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(
@@ -200,7 +202,10 @@ export default function AdminLiveChatManager({
   const [deletingSession, setDeletingSession] = useState(false);
 
   // AI Brain Settings Modal
-  const [aiModalOpen, setAiModalOpen] = useState(false);
+  const [aiModalOpen, setAiModalOpen] = useState(initialAiModal);
+  useEffect(() => {
+    if (initialAiModal) setAiModalOpen(true);
+  }, [initialAiModal]);
   const [aiConfig, setAiConfig] = useState({
     geminiApiKey: "",
     groqApiKey: "",

@@ -105,7 +105,9 @@ const VALID_ADMIN_TABS: AdminTab[] = [
   "attendance",
   "sms",
   "visitors",
+  "visitorsBlocked",
   "liveChat",
+  "liveChatAiBrain",
   "inquiries",
   "contentAnalytics",
   "appearance",
@@ -1227,6 +1229,16 @@ export default function AdminPage() {
           {/* TAB 4.95: Visitors & IP Tracker */}
           {activeTab === "visitors" && (
             <AdminVisitorsManager
+              initialTab="all"
+              onOpenChatSession={(sid) => {
+                setFocusedChatSessionId(sid);
+                handleTabChange("liveChat");
+              }}
+            />
+          )}
+          {activeTab === "visitorsBlocked" && (
+            <AdminVisitorsManager
+              initialTab="blocked"
               onOpenChatSession={(sid) => {
                 setFocusedChatSessionId(sid);
                 handleTabChange("liveChat");
@@ -1237,6 +1249,12 @@ export default function AdminPage() {
           {/* TAB 4.96: Live Chat & AI Console */}
           {activeTab === "liveChat" && (
             <AdminLiveChatManager initialSessionId={focusedChatSessionId} />
+          )}
+          {activeTab === "liveChatAiBrain" && (
+            <AdminLiveChatManager
+              initialSessionId={focusedChatSessionId}
+              initialAiModal
+            />
           )}
 
           {/* TAB 4.97: Contact & Inquiry Messages Inbox */}

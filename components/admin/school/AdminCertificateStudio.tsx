@@ -4,10 +4,133 @@ import React, { useState, useEffect } from "react";
 import toast from "react-hot-toast";
 import QrCodeBox from "@/components/common/QrCodeBox";
 import { printPrintableArea } from "@/lib/printHelper";
-import { FaCertificate, FaPrint, FaScissors } from "react-icons/fa6";
+import { FaCertificate, FaPrint, FaScissors, FaCrown, FaBookOpen } from "react-icons/fa6";
 
 type CertType = "merit" | "participation" | "studentship" | "character" | "testimonial";
-type BorderStyle = "alpona" | "calligraphy" | "floral" | "bornomala" | "corner-floral";
+type BorderStyle =
+  | "alpona"
+  | "alpona-crown"
+  | "calligraphy"
+  | "floral"
+  | "bornomala"
+  | "corner-floral"
+  | "geometric-wave"
+  | "minimal-clean";
+type RibbonStyle = "banner" | "pill" | "notched" | "outlined" | "double-line";
+
+interface TemplatePreset {
+  id: string;
+  name: string;
+  certType: CertType;
+  borderStyle: BorderStyle;
+  ribbonStyle: RibbonStyle;
+  color: string;
+  officeCopy: boolean;
+  gradingScale: boolean;
+}
+
+const TEMPLATE_PRESETS: TemplatePreset[] = [
+  {
+    id: "nca-royal",
+    name: "নীলফামারী ক্যাডেট (রয়্যাল)",
+    certType: "merit",
+    borderStyle: "alpona-crown",
+    ribbonStyle: "notched",
+    color: "#772B91",
+    officeCopy: false,
+    gradingScale: false,
+  },
+  {
+    id: "gyanpradip",
+    name: "মেরুন আলপনা (কৃতিত্ব)",
+    certType: "merit",
+    borderStyle: "alpona",
+    ribbonStyle: "banner",
+    color: "#7F1D1D",
+    officeCopy: false,
+    gradingScale: false,
+  },
+  {
+    id: "swapnodana",
+    name: "গাঢ় সবুজ আলপনা",
+    certType: "merit",
+    borderStyle: "alpona",
+    ribbonStyle: "banner",
+    color: "#14532D",
+    officeCopy: false,
+    gradingScale: false,
+  },
+  {
+    id: "shuktara",
+    name: "বর্ণমালা বর্ডার (অ আ ই)",
+    certType: "merit",
+    borderStyle: "bornomala",
+    ribbonStyle: "double-line",
+    color: "#1E293B",
+    officeCopy: false,
+    gradingScale: false,
+  },
+  {
+    id: "medhakanon",
+    name: "কর্নার ফ্লোরাল (অংশগ্রহণ)",
+    certType: "participation",
+    borderStyle: "corner-floral",
+    ribbonStyle: "double-line",
+    color: "#6B21A8",
+    officeCopy: false,
+    gradingScale: false,
+  },
+  {
+    id: "sonalibhor",
+    name: "ক্লাসিক গোল্ড লাইন (অধ্যয়ন)",
+    certType: "studentship",
+    borderStyle: "minimal-clean",
+    ribbonStyle: "double-line",
+    color: "#1E3A8A",
+    officeCopy: false,
+    gradingScale: false,
+  },
+  {
+    id: "alordisha",
+    name: "অফিস কপি স্লিপ সহ (✂)",
+    certType: "studentship",
+    borderStyle: "geometric-wave",
+    ribbonStyle: "outlined",
+    color: "#1E293B",
+    officeCopy: true,
+    gradingScale: false,
+  },
+  {
+    id: "nabadhara",
+    name: "লতা-পাতা ফ্লোরাল (চারিত্রিক)",
+    certType: "character",
+    borderStyle: "floral",
+    ribbonStyle: "pill",
+    color: "#14532D",
+    officeCopy: false,
+    gradingScale: false,
+  },
+  {
+    id: "palashranga",
+    name: "প্রত্যয়নপত্র + গ্রেডিং স্কেল",
+    certType: "testimonial",
+    borderStyle: "calligraphy",
+    ribbonStyle: "notched",
+    color: "#14532D",
+    officeCopy: false,
+    gradingScale: true,
+  },
+  {
+    id: "muktodhara",
+    name: "প্রত্যয়নপত্র + অফিস কপি + স্কেল",
+    certType: "testimonial",
+    borderStyle: "calligraphy",
+    ribbonStyle: "double-line",
+    color: "#0F172A",
+    officeCopy: true,
+    gradingScale: true,
+  },
+];
 
 const CERT_TITLES: Record<CertType, string> = {
   merit: "কৃতিত্ব সনদ",
@@ -23,6 +146,7 @@ const COLOR_THEMES = [
   { id: "green", label: "গাঢ় সবুজ", hex: "#14532D" },
   { id: "navy", label: "নেভি ব্লু", hex: "#1E3A8A" },
   { id: "gold", label: "সোনালি বাদামি", hex: "#78350F" },
+  { id: "slate", label: "চারকোল ব্ল্যাক", hex: "#1E293B" },
 ];
 
 const BORNOMALA_TOP = [
@@ -44,63 +168,37 @@ function OrnamentalFrame({
   if (styleType === "bornomala") {
     return (
       <div className="bg-white p-1 border-2" style={{ borderColor: color }}>
-        {/* Top Bornomala Strip */}
         <div className="grid grid-flow-col auto-cols-fr border-b" style={{ borderColor: color, backgroundColor: color }}>
           {BORNOMALA_TOP.map((ch, i) => (
-            <div
-              key={i}
-              className="text-[9px] font-black text-white text-center py-0.5 border-r border-white/30 last:border-r-0"
-            >
+            <div key={i} className="text-[9px] font-black text-white text-center py-0.5 border-r border-white/30 last:border-r-0">
               {ch}
             </div>
           ))}
         </div>
-
         <div className="flex items-stretch">
-          {/* Left Bornomala Column */}
-          <div
-            className="w-5 flex flex-col justify-between border-r"
-            style={{ borderColor: color, backgroundColor: color }}
-          >
+          <div className="w-5 flex flex-col justify-between border-r" style={{ borderColor: color, backgroundColor: color }}>
             {BORNOMALA_SIDE.map((ch, i) => (
-              <div
-                key={i}
-                className="text-[8.5px] font-black text-white text-center leading-tight border-b border-white/25 last:border-b-0 flex-1 flex items-center justify-center"
-              >
+              <div key={i} className="text-[8.5px] font-black text-white text-center leading-tight border-b border-white/25 last:border-b-0 flex-1 flex items-center justify-center">
                 {ch}
               </div>
             ))}
           </div>
-
           <div className="flex-1 p-1.5 bg-white">
-            <div className="border p-5 sm:p-7 relative overflow-hidden" style={{ borderColor: color }}>
+            <div className="border p-5 sm:p-6 relative overflow-hidden" style={{ borderColor: color }}>
               {children}
             </div>
           </div>
-
-          {/* Right Bornomala Column */}
-          <div
-            className="w-5 flex flex-col justify-between border-l"
-            style={{ borderColor: color, backgroundColor: color }}
-          >
+          <div className="w-5 flex flex-col justify-between border-l" style={{ borderColor: color, backgroundColor: color }}>
             {[...BORNOMALA_SIDE].reverse().map((ch, i) => (
-              <div
-                key={i}
-                className="text-[8.5px] font-black text-white text-center leading-tight border-b border-white/25 last:border-b-0 flex-1 flex items-center justify-center"
-              >
+              <div key={i} className="text-[8.5px] font-black text-white text-center leading-tight border-b border-white/25 last:border-b-0 flex-1 flex items-center justify-center">
                 {ch}
               </div>
             ))}
           </div>
         </div>
-
-        {/* Bottom Bornomala Strip */}
         <div className="grid grid-flow-col auto-cols-fr border-t" style={{ borderColor: color, backgroundColor: color }}>
           {[...BORNOMALA_TOP].reverse().map((ch, i) => (
-            <div
-              key={i}
-              className="text-[9px] font-black text-white text-center py-0.5 border-r border-white/30 last:border-r-0"
-            >
+            <div key={i} className="text-[9px] font-black text-white text-center py-0.5 border-r border-white/30 last:border-r-0">
               {ch}
             </div>
           ))}
@@ -109,43 +207,29 @@ function OrnamentalFrame({
     );
   }
 
-  // SVG pattern-based ornamental borders matching REFARENCE FILE
-  const patternSvg =
-    styleType === "alpona"
-      ? `<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><rect width='24' height='24' fill='${encodeURIComponent(color)}'/><circle cx='12' cy='12' r='7' fill='none' stroke='%23ffffff' stroke-width='1.2'/><path d='M12 3 L15 12 L12 21 L9 12 Z' fill='%23fef3c7' opacity='0.85'/><path d='M3 12 L12 9 L21 12 L12 15 Z' fill='%23fef3c7' opacity='0.85'/><circle cx='12' cy='12' r='2.2' fill='${encodeURIComponent(color)}'/></svg>`
-      : styleType === "calligraphy"
-      ? `<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'><rect width='22' height='22' fill='${encodeURIComponent(color)}'/><circle cx='11' cy='11' r='5.5' fill='none' stroke='%23ffffff' stroke-width='1.5'/><circle cx='11' cy='11' r='2' fill='%23ffffff'/><circle cx='2' cy='2' r='1.5' fill='%23fef3c7'/><circle cx='20' cy='2' r='1.5' fill='%23fef3c7'/><circle cx='2' cy='20' r='1.5' fill='%23fef3c7'/><circle cx='20' cy='20' r='1.5' fill='%23fef3c7'/></svg>`
-      : styleType === "floral"
-      ? `<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><rect width='24' height='24' fill='%23f8fafc'/><rect x='1' y='1' width='22' height='22' fill='none' stroke='${encodeURIComponent(color)}' stroke-width='1.5'/><path d='M12 4 C15 8 15 16 12 20 C9 16 9 8 12 4 Z' fill='${encodeURIComponent(color)}' opacity='0.85'/><path d='M4 12 C8 9 16 9 20 12 C16 15 8 15 4 12 Z' fill='${encodeURIComponent(color)}' opacity='0.45'/></svg>`
-      : "";
+  if (styleType === "minimal-clean") {
+    return (
+      <div className="bg-white p-1.5 border-2" style={{ borderColor: color }}>
+        <div className="border border-amber-500/70 p-5 sm:p-7 relative overflow-hidden">
+          {children}
+        </div>
+      </div>
+    );
+  }
 
   if (styleType === "corner-floral") {
     return (
       <div className="bg-white p-2 border-2 relative" style={{ borderColor: color }}>
         <div className="border-2 p-5 sm:p-7 relative overflow-hidden" style={{ borderColor: color }}>
-          {/* 4 Decorative SVG Corners */}
           {[
             "top-0 left-0",
             "top-0 right-0 rotate-90",
             "bottom-0 right-0 rotate-180",
             "bottom-0 left-0 -rotate-90",
           ].map((pos, idx) => (
-            <svg
-              key={idx}
-              viewBox="0 0 64 64"
-              className={`w-14 h-14 absolute pointer-events-none ${pos}`}
-              fill="none"
-            >
-              <path
-                d="M4 4 H44 C26 10 10 26 4 44 Z"
-                fill={color}
-                opacity="0.9"
-              />
-              <path
-                d="M8 8 C20 12 28 20 34 34 C20 28 12 20 8 8 Z"
-                fill="#ffffff"
-                opacity="0.45"
-              />
+            <svg key={idx} viewBox="0 0 64 64" className={`w-14 h-14 absolute pointer-events-none ${pos}`} fill="none">
+              <path d="M4 4 H44 C26 10 10 26 4 44 Z" fill={color} opacity="0.9" />
+              <path d="M8 8 C20 12 28 20 34 34 C20 28 12 20 8 8 Z" fill="#ffffff" opacity="0.45" />
               <circle cx="14" cy="14" r="3" fill="#ffffff" />
             </svg>
           ))}
@@ -154,6 +238,15 @@ function OrnamentalFrame({
       </div>
     );
   }
+
+  const patternSvg =
+    styleType === "alpona" || styleType === "alpona-crown"
+      ? `<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><rect width='24' height='24' fill='${encodeURIComponent(color)}'/><circle cx='12' cy='12' r='7' fill='none' stroke='%23ffffff' stroke-width='1.2'/><path d='M12 3 L15 12 L12 21 L9 12 Z' fill='%23fef3c7' opacity='0.85'/><path d='M3 12 L12 9 L21 12 L12 15 Z' fill='%23fef3c7' opacity='0.85'/><circle cx='12' cy='12' r='2.2' fill='${encodeURIComponent(color)}'/></svg>`
+      : styleType === "calligraphy"
+      ? `<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'><rect width='22' height='22' fill='${encodeURIComponent(color)}'/><circle cx='11' cy='11' r='5.5' fill='none' stroke='%23ffffff' stroke-width='1.5'/><circle cx='11' cy='11' r='2' fill='%23ffffff'/><circle cx='2' cy='2' r='1.5' fill='%23fef3c7'/><circle cx='20' cy='2' r='1.5' fill='%23fef3c7'/><circle cx='2' cy='20' r='1.5' fill='%23fef3c7'/><circle cx='20' cy='20' r='1.5' fill='%23fef3c7'/></svg>`
+      : styleType === "geometric-wave"
+      ? `<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'><rect width='20' height='20' fill='%23ffffff'/><path d='M0 10 L10 0 L20 10 L10 20 Z' fill='none' stroke='${encodeURIComponent(color)}' stroke-width='1.5'/><circle cx='10' cy='10' r='2.5' fill='${encodeURIComponent(color)}'/></svg>`
+      : `<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><rect width='24' height='24' fill='%23f8fafc'/><rect x='1' y='1' width='22' height='22' fill='none' stroke='${encodeURIComponent(color)}' stroke-width='1.5'/><path d='M12 4 C15 8 15 16 12 20 C9 16 9 8 12 4 Z' fill='${encodeURIComponent(color)}' opacity='0.85'/><path d='M4 12 C8 9 16 9 20 12 C16 15 8 15 4 12 Z' fill='${encodeURIComponent(color)}' opacity='0.45'/></svg>`;
 
   return (
     <div
@@ -164,8 +257,24 @@ function OrnamentalFrame({
         border: `2px solid ${color}`,
       }}
     >
+      {styleType === "alpona-crown" && (
+        <>
+          <div
+            className="absolute -top-0.5 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-b-md text-amber-300 z-20 flex items-center justify-center shadow"
+            style={{ backgroundColor: color }}
+          >
+            <FaCrown className="w-3.5 h-3.5" />
+          </div>
+          <div
+            className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-t-md text-white z-20 flex items-center justify-center shadow"
+            style={{ backgroundColor: color }}
+          >
+            <FaBookOpen className="w-3.5 h-3.5" />
+          </div>
+        </>
+      )}
       <div className="bg-white p-1 border-2" style={{ borderColor: color }}>
-        <div className="border p-5 sm:p-7 relative overflow-hidden" style={{ borderColor: color }}>
+        <div className="border p-5 sm:p-6 relative overflow-hidden" style={{ borderColor: color }}>
           {children}
         </div>
       </div>
@@ -173,13 +282,94 @@ function OrnamentalFrame({
   );
 }
 
+function TitleRibbon({
+  title,
+  styleType,
+  color,
+}: {
+  title: string;
+  styleType: RibbonStyle;
+  color: string;
+}) {
+  if (styleType === "double-line") {
+    return (
+      <div className="flex items-center justify-center gap-4 py-1">
+        <div className="h-[3px] w-24 border-y border-amber-500/80" />
+        <span
+          className="text-lg sm:text-xl font-black font-[family-name:var(--font-li-ador-noirrit)]"
+          style={{ color }}
+        >
+          {title}
+        </span>
+        <div className="h-[3px] w-24 border-y border-amber-500/80" />
+      </div>
+    );
+  }
+  if (styleType === "outlined") {
+    return (
+      <div className="text-center py-0.5">
+        <span
+          className="inline-block px-8 py-1 rounded-md border-2 text-base sm:text-lg font-black font-[family-name:var(--font-li-ador-noirrit)] bg-white"
+          style={{ borderColor: color, color }}
+        >
+          {title}
+        </span>
+      </div>
+    );
+  }
+  if (styleType === "pill") {
+    return (
+      <div className="text-center py-0.5">
+        <span
+          className="inline-block px-10 py-1.5 rounded-full text-white text-base sm:text-lg font-extrabold shadow-xs font-[family-name:var(--font-li-ador-noirrit)]"
+          style={{ backgroundColor: color }}
+        >
+          {title}
+        </span>
+      </div>
+    );
+  }
+  if (styleType === "notched") {
+    return (
+      <div className="text-center py-0.5">
+        <span
+          className="inline-block px-10 py-1.5 text-white text-base sm:text-lg font-extrabold shadow-xs font-[family-name:var(--font-li-ador-noirrit)]"
+          style={{
+            backgroundColor: color,
+            clipPath: "polygon(6% 0%, 94% 0%, 100% 50%, 94% 100%, 6% 100%, 0% 50%)",
+          }}
+        >
+          {title}
+        </span>
+      </div>
+    );
+  }
+  // banner
+  return (
+    <div className="text-center py-0.5">
+      <span
+        className="inline-block px-9 py-1.5 rounded-t-md text-white text-base sm:text-lg font-extrabold shadow-xs font-[family-name:var(--font-li-ador-noirrit)]"
+        style={{
+          backgroundColor: color,
+          clipPath: "polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%)",
+          paddingBottom: "10px",
+        }}
+      >
+        {title}
+      </span>
+    </div>
+  );
+}
+
 export default function AdminCertificateStudio() {
   const [students, setStudents] = useState<any[]>([]);
   const [selectedStudentId, setSelectedStudentId] = useState("");
+  const [activePresetId, setActivePresetId] = useState("nca-royal");
 
   const [certType, setCertType] = useState<CertType>("merit");
-  const [borderStyle, setBorderStyle] = useState<BorderStyle>("alpona");
-  const [themeHex, setThemeHex] = useState("#7F1D1D");
+  const [borderStyle, setBorderStyle] = useState<BorderStyle>("alpona-crown");
+  const [ribbonStyle, setRibbonStyle] = useState<RibbonStyle>("notched");
+  const [themeHex, setThemeHex] = useState("#772B91");
   const [showOfficeCopy, setShowOfficeCopy] = useState(false);
   const [showGradingScale, setShowGradingScale] = useState(true);
   const [showQr, setShowQr] = useState(true);
@@ -220,6 +410,16 @@ export default function AdminCertificateStudio() {
       })
       .catch(() => {});
   }, []);
+
+  const applyPreset = (preset: TemplatePreset) => {
+    setActivePresetId(preset.id);
+    setCertType(preset.certType);
+    setBorderStyle(preset.borderStyle);
+    setRibbonStyle(preset.ribbonStyle);
+    setThemeHex(preset.color);
+    setShowOfficeCopy(preset.officeCopy);
+    setShowGradingScale(preset.gradingScale);
+  };
 
   const handleSelectStudent = (id: string) => {
     setSelectedStudentId(id);
@@ -262,10 +462,10 @@ export default function AdminCertificateStudio() {
         <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-3">
           <div>
             <h2 className="text-lg font-black text-[#772B91] flex items-center gap-2">
-              <FaCertificate /> ডাইনামিক সনদপত্র স্টুডিও (রেফারেন্স ডিজাইন — ল্যান্ডস্কেপ A4)
+              <FaCertificate /> ডাইনামিক সনদপত্র স্টুডিও (সকল রেফারেন্স টেমপ্লেট — ল্যান্ডস্কেপ A4)
             </h2>
             <p className="text-xs text-slate-500">
-              কৃতিত্ব, অংশগ্রহণ, অধ্যয়ন, চারিত্রিক ও প্রত্যয়নপত্র — হুবহু রেফারেন্স বর্ডার, ক্যালিগ্রাফি ফন্ট, অফিস কপি ও সবসময় ল্যান্ডস্কেপ প্রিন্ট
+              রেফারেন্সের ১০টি রেডিমেড টেমপ্লেট, ৮টি বর্ডার, ৫টি রিবন স্টাইল, Li Ador Noirrit ফন্ট ও সবসময় ল্যান্ডস্কেপ প্রিন্ট
             </p>
           </div>
           <button
@@ -283,12 +483,42 @@ export default function AdminCertificateStudio() {
           </button>
         </div>
 
-        {/* Certificate Type + Student Auto-fill + Border + Color */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
+        {/* 10 One-Click Template Presets from REFARENCE FILE */}
+        <div className="space-y-2">
+          <div className="text-xs font-bold text-slate-700">
+            রেডিমেড রেফারেন্স টেমপ্লেট (১ ক্লিকে ডিজাইন বেছে নিন):
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+            {TEMPLATE_PRESETS.map((p) => {
+              const active = activePresetId === p.id;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => applyPreset(p)}
+                  className={`p-2.5 rounded-xl border text-left transition cursor-pointer flex items-center gap-2 ${
+                    active
+                      ? "border-[#772B91] bg-[#772B91]/5 ring-1 ring-[#772B91]"
+                      : "border-slate-200 hover:border-slate-300 bg-white"
+                  }`}
+                >
+                  <span
+                    className="w-4 h-4 rounded-full shrink-0 border border-white shadow-2xs"
+                    style={{ backgroundColor: p.color }}
+                  />
+                  <span className="text-[11px] font-bold text-slate-800 leading-tight line-clamp-2">
+                    {p.name}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Certificate Type + Student Auto-fill + Border + Ribbon + Color */}
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
           <div>
-            <label className="text-xs font-bold text-slate-700 block mb-1">
-              সনদের ধরন
-            </label>
+            <label className="text-xs font-bold text-slate-700 block mb-1">সনদের ধরন</label>
             <select
               value={certType}
               onChange={(e) => setCertType(e.target.value as CertType)}
@@ -303,15 +533,13 @@ export default function AdminCertificateStudio() {
           </div>
 
           <div>
-            <label className="text-xs font-bold text-slate-700 block mb-1">
-              শিক্ষার্থী থেকে অটো-ফিল
-            </label>
+            <label className="text-xs font-bold text-slate-700 block mb-1">শিক্ষার্থী অটো-ফিল</label>
             <select
               value={selectedStudentId}
               onChange={(e) => handleSelectStudent(e.target.value)}
               className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold"
             >
-              <option value="">-- শিক্ষার্থী সিলেক্ট করুন --</option>
+              <option value="">-- শিক্ষার্থী সিলেক্ট --</option>
               {students.map((st) => (
                 <option key={st.id} value={st.id}>
                   {st.name} (শ্রেণি {st.classGrade}, রোল {st.rollNumber})
@@ -321,34 +549,48 @@ export default function AdminCertificateStudio() {
           </div>
 
           <div>
-            <label className="text-xs font-bold text-slate-700 block mb-1">
-              বর্ডার ডিজাইন (রেফারেন্স স্টাইল)
-            </label>
+            <label className="text-xs font-bold text-slate-700 block mb-1">বর্ডার ডিজাইন</label>
             <select
               value={borderStyle}
               onChange={(e) => setBorderStyle(e.target.value as BorderStyle)}
               className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold"
             >
-              <option value="alpona">১. আলপনা ফুল বর্ডার</option>
-              <option value="calligraphy">২. ডট ও ডায়মন্ড বর্ডার</option>
-              <option value="floral">৩. লতা-পাতা ফ্লোরাল বর্ডার</option>
-              <option value="bornomala">৪. বর্ণমালা বর্ডার (অ আ ই ঈ...)</option>
-              <option value="corner-floral">৫. কর্নার ফ্লোরাল ফ্রেম</option>
+              <option value="alpona-crown">১. মুকুট ও আলপনা</option>
+              <option value="alpona">২. আলপনা ফুল বর্ডার</option>
+              <option value="calligraphy">৩. ডট ও ডায়মন্ড বর্ডার</option>
+              <option value="floral">৪. লতা-পাতা ফ্লোরাল</option>
+              <option value="bornomala">৫. বর্ণমালা বর্ডার (অ আ ই)</option>
+              <option value="corner-floral">৬. কর্নার ফ্লোরাল ফ্রেম</option>
+              <option value="geometric-wave">৭. জিওমেট্রিক চেইন</option>
+              <option value="minimal-clean">৮. ক্লাসিক গোল্ডেন লাইন</option>
             </select>
           </div>
 
           <div>
-            <label className="text-xs font-bold text-slate-700 block mb-1">
-              থিম কালার
-            </label>
-            <div className="flex items-center gap-2 pt-1">
+            <label className="text-xs font-bold text-slate-700 block mb-1">শিরোনাম রিবন</label>
+            <select
+              value={ribbonStyle}
+              onChange={(e) => setRibbonStyle(e.target.value as RibbonStyle)}
+              className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold"
+            >
+              <option value="notched">শেভ্রন / পয়েন্টেড রিবন</option>
+              <option value="banner">পঞ্চভুজ ব্যানার</option>
+              <option value="pill">রাউন্ডেড পিল</option>
+              <option value="outlined">আউটলাইন বক্স</option>
+              <option value="double-line">ডাবল গোল্ড লাইন</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="text-xs font-bold text-slate-700 block mb-1">থিম কালার</label>
+            <div className="flex items-center gap-1.5 pt-1 flex-wrap">
               {COLOR_THEMES.map((c) => (
                 <button
                   key={c.id}
                   type="button"
                   title={c.label}
                   onClick={() => setThemeHex(c.hex)}
-                  className={`w-7 h-7 rounded-full border-2 transition cursor-pointer ${
+                  className={`w-6 h-6 rounded-full border-2 transition cursor-pointer ${
                     themeHex === c.hex ? "border-slate-900 scale-110" : "border-white shadow"
                   }`}
                   style={{ backgroundColor: c.hex }}
@@ -393,114 +635,34 @@ export default function AdminCertificateStudio() {
 
         {/* Editable Fields */}
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5 text-xs">
-          <input
-            placeholder="ক্রমিক নং"
-            value={form.serialNo}
-            onChange={(e) => setForm({ ...form, serialNo: e.target.value })}
-            className="px-2.5 py-1.5 rounded-lg border border-slate-300"
-          />
-          <input
-            placeholder="শিক্ষার্থীর নাম"
-            value={form.studentName}
-            onChange={(e) => setForm({ ...form, studentName: e.target.value })}
-            className="px-2.5 py-1.5 rounded-lg border border-slate-300 col-span-2"
-          />
-          <input
-            placeholder="শ্রেণি"
-            value={form.className}
-            onChange={(e) => setForm({ ...form, className: e.target.value })}
-            className="px-2.5 py-1.5 rounded-lg border border-slate-300"
-          />
-          <input
-            placeholder="রোল"
-            value={form.roll}
-            onChange={(e) => setForm({ ...form, roll: e.target.value })}
-            className="px-2.5 py-1.5 rounded-lg border border-slate-300"
-          />
-          <input
-            placeholder="শিক্ষাবর্ষ"
-            value={form.academicYear}
-            onChange={(e) => setForm({ ...form, academicYear: e.target.value })}
-            className="px-2.5 py-1.5 rounded-lg border border-slate-300"
-          />
+          <input placeholder="ক্রমিক নং" value={form.serialNo} onChange={(e) => setForm({ ...form, serialNo: e.target.value })} className="px-2.5 py-1.5 rounded-lg border border-slate-300" />
+          <input placeholder="শিক্ষার্থীর নাম" value={form.studentName} onChange={(e) => setForm({ ...form, studentName: e.target.value })} className="px-2.5 py-1.5 rounded-lg border border-slate-300 col-span-2" />
+          <input placeholder="শ্রেণি" value={form.className} onChange={(e) => setForm({ ...form, className: e.target.value })} className="px-2.5 py-1.5 rounded-lg border border-slate-300" />
+          <input placeholder="রোল" value={form.roll} onChange={(e) => setForm({ ...form, roll: e.target.value })} className="px-2.5 py-1.5 rounded-lg border border-slate-300" />
+          <input placeholder="শিক্ষাবর্ষ" value={form.academicYear} onChange={(e) => setForm({ ...form, academicYear: e.target.value })} className="px-2.5 py-1.5 rounded-lg border border-slate-300" />
           {(certType === "studentship" || certType === "character" || certType === "testimonial") && (
             <>
-              <input
-                placeholder="পিতার নাম"
-                value={form.fatherName}
-                onChange={(e) => setForm({ ...form, fatherName: e.target.value })}
-                className="px-2.5 py-1.5 rounded-lg border border-slate-300"
-              />
-              <input
-                placeholder="মাতার নাম"
-                value={form.motherName}
-                onChange={(e) => setForm({ ...form, motherName: e.target.value })}
-                className="px-2.5 py-1.5 rounded-lg border border-slate-300"
-              />
-              <input
-                placeholder="গ্রাম / মহল্লা"
-                value={form.village}
-                onChange={(e) => setForm({ ...form, village: e.target.value })}
-                className="px-2.5 py-1.5 rounded-lg border border-slate-300"
-              />
-              <input
-                placeholder="ডাকঘর"
-                value={form.postOffice}
-                onChange={(e) => setForm({ ...form, postOffice: e.target.value })}
-                className="px-2.5 py-1.5 rounded-lg border border-slate-300"
-              />
-              <input
-                placeholder="উপজেলা"
-                value={form.upazila}
-                onChange={(e) => setForm({ ...form, upazila: e.target.value })}
-                className="px-2.5 py-1.5 rounded-lg border border-slate-300"
-              />
-              <input
-                placeholder="জেলা"
-                value={form.district}
-                onChange={(e) => setForm({ ...form, district: e.target.value })}
-                className="px-2.5 py-1.5 rounded-lg border border-slate-300"
-              />
+              <input placeholder="পিতার নাম" value={form.fatherName} onChange={(e) => setForm({ ...form, fatherName: e.target.value })} className="px-2.5 py-1.5 rounded-lg border border-slate-300" />
+              <input placeholder="মাতার নাম" value={form.motherName} onChange={(e) => setForm({ ...form, motherName: e.target.value })} className="px-2.5 py-1.5 rounded-lg border border-slate-300" />
+              <input placeholder="গ্রাম / মহল্লা" value={form.village} onChange={(e) => setForm({ ...form, village: e.target.value })} className="px-2.5 py-1.5 rounded-lg border border-slate-300" />
+              <input placeholder="ডাকঘর" value={form.postOffice} onChange={(e) => setForm({ ...form, postOffice: e.target.value })} className="px-2.5 py-1.5 rounded-lg border border-slate-300" />
+              <input placeholder="উপজেলা" value={form.upazila} onChange={(e) => setForm({ ...form, upazila: e.target.value })} className="px-2.5 py-1.5 rounded-lg border border-slate-300" />
+              <input placeholder="জেলা" value={form.district} onChange={(e) => setForm({ ...form, district: e.target.value })} className="px-2.5 py-1.5 rounded-lg border border-slate-300" />
             </>
           )}
           {(certType === "merit" || certType === "participation") && (
             <>
-              <input
-                placeholder="প্রতিযোগিতার নাম"
-                value={form.eventTitle}
-                onChange={(e) => setForm({ ...form, eventTitle: e.target.value })}
-                className="px-2.5 py-1.5 rounded-lg border border-slate-300 col-span-2"
-              />
+              <input placeholder="প্রতিযোগিতার নাম" value={form.eventTitle} onChange={(e) => setForm({ ...form, eventTitle: e.target.value })} className="px-2.5 py-1.5 rounded-lg border border-slate-300 col-span-2" />
               {certType === "merit" && (
-                <input
-                  placeholder="স্থান (যেমন: প্রথম)"
-                  value={form.position}
-                  onChange={(e) => setForm({ ...form, position: e.target.value })}
-                  className="px-2.5 py-1.5 rounded-lg border border-slate-300"
-                />
+                <input placeholder="স্থান (যেমন: প্রথম)" value={form.position} onChange={(e) => setForm({ ...form, position: e.target.value })} className="px-2.5 py-1.5 rounded-lg border border-slate-300" />
               )}
             </>
           )}
           {certType === "testimonial" && (
             <>
-              <input
-                placeholder="পরীক্ষার নাম"
-                value={form.examName}
-                onChange={(e) => setForm({ ...form, examName: e.target.value })}
-                className="px-2.5 py-1.5 rounded-lg border border-slate-300"
-              />
-              <input
-                placeholder="GPA (যেমন: ৫.০০)"
-                value={form.gpa}
-                onChange={(e) => setForm({ ...form, gpa: e.target.value })}
-                className="px-2.5 py-1.5 rounded-lg border border-slate-300"
-              />
-              <input
-                placeholder="লেটার গ্রেড (A+)"
-                value={form.grade}
-                onChange={(e) => setForm({ ...form, grade: e.target.value })}
-                className="px-2.5 py-1.5 rounded-lg border border-slate-300"
-              />
+              <input placeholder="পরীক্ষার নাম" value={form.examName} onChange={(e) => setForm({ ...form, examName: e.target.value })} className="px-2.5 py-1.5 rounded-lg border border-slate-300" />
+              <input placeholder="GPA (যেমন: ৫.০০)" value={form.gpa} onChange={(e) => setForm({ ...form, gpa: e.target.value })} className="px-2.5 py-1.5 rounded-lg border border-slate-300" />
+              <input placeholder="লেটার গ্রেড (A+)" value={form.grade} onChange={(e) => setForm({ ...form, grade: e.target.value })} className="px-2.5 py-1.5 rounded-lg border border-slate-300" />
             </>
           )}
         </div>
@@ -510,15 +672,14 @@ export default function AdminCertificateStudio() {
       <div
         id="certificatePrintArea"
         className="bg-white text-slate-900 flex items-stretch overflow-x-auto mx-auto"
-        style={{ maxWidth: "1050px" }}
+        style={{ maxWidth: "1060px" }}
       >
-        {/* Optional Office Copy Tear-off Stub */}
         {showOfficeCopy && (
           <div className="w-52 shrink-0 border-r-2 border-dashed border-slate-400 p-4 flex flex-col justify-between text-[11px] bg-white relative">
             <FaScissors className="absolute -right-2 top-1/2 -translate-y-1/2 text-slate-400 bg-white py-0.5 rotate-90" />
             <div className="space-y-2">
               <div className="text-center border-b pb-2">
-                <div className="font-extrabold text-xs" style={{ color: themeHex }}>
+                <div className="font-extrabold text-xs font-[family-name:var(--font-li-ador-noirrit)]" style={{ color: themeHex }}>
                   নীলফামারী ক্যাডেট একাডেমি
                 </div>
                 <div className="text-[10px] font-bold text-slate-600">
@@ -545,10 +706,8 @@ export default function AdminCertificateStudio() {
           </div>
         )}
 
-        {/* Main Landscape Certificate Frame */}
         <div className="flex-1 min-w-[720px] bg-white">
           <OrnamentalFrame styleType={borderStyle} color={themeHex}>
-            {/* Centered Faint Watermark */}
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.07] z-0">
               <img src="/logo.png" alt="" className="w-64 h-64 object-contain" />
             </div>
@@ -624,15 +783,12 @@ export default function AdminCertificateStudio() {
                 </div>
               </div>
 
-              {/* Certificate Ribbon Title */}
-              <div className="text-center py-0.5">
-                <span
-                  className="inline-block px-9 py-1.5 rounded-md text-white text-base sm:text-lg font-extrabold shadow-xs tracking-wide"
-                  style={{ backgroundColor: themeHex }}
-                >
-                  {CERT_TITLES[certType]}
-                </span>
-              </div>
+              {/* Title Ribbon */}
+              <TitleRibbon
+                title={CERT_TITLES[certType]}
+                styleType={ribbonStyle}
+                color={themeHex}
+              />
 
               {/* Body */}
               {certType === "merit" && (

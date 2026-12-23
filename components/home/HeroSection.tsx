@@ -291,8 +291,8 @@ export default function HeroSection() {
     <div className="flex flex-col gap-4 sm:gap-5" suppressHydrationWarning>
       {/* Primary H1 Heading for Googlebot & AI Search Crawlers */}
       <h1 className="sr-only">
-        নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy) — শ্রেণি ৪-১২ শিক্ষা ও অনলাইন কোচিং
-        প্ল্যাটফর্ম | আনন্দবাবুর পুল, নীলফামারী সদর
+        নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy) — শ্রেণি ৪-১২
+        শিক্ষা ও অনলাইন কোচিং প্ল্যাটফর্ম | আনন্দবাবুর পুল, নীলফামারী সদর
       </h1>
       {/* 2. Marquee Announcement Bar + বিজ্ঞপ্তি Notice Box (Below Hero Banner) */}
       <div className="order-2 space-y-3">
@@ -419,7 +419,7 @@ export default function HeroSection() {
           onTouchEnd={(e) => handleTouchEnd(e.changedTouches[0].clientX)}
           onMouseDown={(e) => handleTouchStart(e.clientX)}
           onMouseUp={(e) => handleTouchEnd(e.clientX)}
-          className="lg:col-span-9 rounded-xl sm:rounded-2xl overflow-hidden bg-[#061226] select-none shadow-md flex items-center"
+          className="lg:col-span-9 rounded-sm overflow-hidden bg-[#061226] select-none shadow-md flex items-center"
         >
           <div
             style={{
@@ -475,7 +475,7 @@ export default function HeroSection() {
         </section>
 
         {/* Right Side: Principal / Head Teacher Card */}
-        <aside className="lg:col-span-3 bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 shadow-md overflow-hidden flex flex-col justify-between">
+        <aside className="lg:col-span-3 bg-white rounded-sm border border-slate-200/90 shadow-md overflow-hidden flex flex-col justify-between">
           <div className="bg-[#772B91] text-white px-3.5 py-2 text-xs sm:text-sm font-black tracking-wide text-center lg:text-left shrink-0">
             প্রধান শিক্ষক
           </div>

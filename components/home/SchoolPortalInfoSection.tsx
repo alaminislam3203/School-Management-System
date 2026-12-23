@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   DEFAULT_LANDING_CONTENT,
@@ -115,6 +115,23 @@ export default function SchoolPortalInfoSection() {
     DEFAULT_LANDING_CONTENT.contact.facebookPageUrl ||
       "https://www.facebook.com/ncasn2019",
   );
+  const fbBoxRef = useRef<HTMLDivElement | null>(null);
+  const [fbWidth, setFbWidth] = useState<number>(320);
+
+  useEffect(() => {
+    const el = fbBoxRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const updateWidth = () => {
+      const w = Math.floor(el.clientWidth);
+      if (w > 0) {
+        setFbWidth(Math.min(500, Math.max(180, w)));
+      }
+    };
+    updateWidth();
+    const ro = new ResizeObserver(updateWidth);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => {
     try {
@@ -146,9 +163,10 @@ export default function SchoolPortalInfoSection() {
 
   const cleanFbUrl =
     facebookPageUrl?.trim() || "https://www.facebook.com/ncasn2019";
+  const fbHeight = 420;
   const fbEmbedSrc = `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(
     cleanFbUrl,
-  )}&tabs=timeline&width=340&height=360&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true`;
+  )}&tabs=timeline&width=${fbWidth}&height=${fbHeight}&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true`;
 
   return (
     <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -200,19 +218,27 @@ export default function SchoolPortalInfoSection() {
             <span>আমাদের সাথে থাকুন</span>
           </div>
 
-          <div className="w-full h-[360px] overflow-y-auto overflow-x-hidden bg-slate-50 flex justify-center">
+          <div
+            ref={fbBoxRef}
+            className="w-full bg-white flex justify-center overflow-hidden"
+            style={{ height: fbHeight }}
+          >
             <iframe
-              key={cleanFbUrl}
+              key={`${cleanFbUrl}-${fbWidth}`}
               src={fbEmbedSrc}
               title="Facebook Page Timeline Preview"
-              width="340"
-              height="360"
-              style={{ border: "none", overflow: "hidden" }}
+              width={fbWidth}
+              height={fbHeight}
+              style={{
+                border: "none",
+                overflow: "hidden",
+                width: `${fbWidth}px`,
+                height: `${fbHeight}px`,
+              }}
               scrolling="yes"
               allowFullScreen
               allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
               loading="lazy"
-              className="w-full min-h-[360px]"
             />
           </div>
 

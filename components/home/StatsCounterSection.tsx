@@ -9,8 +9,8 @@ import {
 import {
   FaUserGraduate,
   FaAward,
-  FaBookOpen,
-  FaClock,
+  FaChalkboardUser,
+  FaSchool,
   FaCircleCheck,
   FaArrowTrendUp,
 } from 'react-icons/fa6';
@@ -40,52 +40,52 @@ interface CardLightConfig {
 
 const LIGHT_CARD_CONFIGS: CardLightConfig[] = [
   {
-    iconBg: 'bg-gradient-to-br from-blue-600 to-indigo-600 text-white',
-    iconShadow: 'shadow-blue-500/25',
-    badgeBg: 'bg-blue-50 text-blue-700',
-    badgeBorder: 'border-blue-200/80',
-    badgeText: 'সক্রিয় ব্যাচ',
-    cardBg: 'bg-gradient-to-b from-blue-50/30 via-white to-white',
-    borderHover: 'hover:border-blue-300 hover:shadow-blue-500/10',
-    numberColor: 'text-[#772B91] group-hover:text-blue-600',
-    suffixColor: 'text-blue-600',
+    iconBg: 'bg-brand-gradient text-white',
+    iconShadow: 'shadow-sm',
+    badgeBg: 'bg-nova-50 text-[#772B91]',
+    badgeBorder: 'border-nova-200',
+    badgeText: 'নিয়মিত শিক্ষার্থী',
+    cardBg: 'bg-gradient-to-b from-nova-50/40 via-white to-white',
+    borderHover: 'hover:border-[#772B91] hover:shadow-md',
+    numberColor: 'text-[#772B91]',
+    suffixColor: 'text-[#772B91]',
     defaultIcon: FaUserGraduate,
   },
   {
-    iconBg: 'bg-gradient-to-br from-amber-500 to-orange-500 text-white',
-    iconShadow: 'shadow-amber-500/25',
-    badgeBg: 'bg-amber-50 text-amber-800',
-    badgeBorder: 'border-amber-200/80',
+    iconBg: 'bg-nova-gradient text-white',
+    iconShadow: 'shadow-sm',
+    badgeBg: 'bg-nova-50 text-[#772B91]',
+    badgeBorder: 'border-nova-200',
     badgeText: 'ধারাবাহিক সাফল্য',
-    cardBg: 'bg-gradient-to-b from-amber-50/30 via-white to-white',
-    borderHover: 'hover:border-amber-300 hover:shadow-amber-500/10',
-    numberColor: 'text-[#772B91] group-hover:text-amber-600',
-    suffixColor: 'text-amber-600',
+    cardBg: 'bg-gradient-to-b from-nova-50/40 via-white to-white',
+    borderHover: 'hover:border-[#772B91] hover:shadow-md',
+    numberColor: 'text-[#772B91]',
+    suffixColor: 'text-[#772B91]',
     defaultIcon: FaAward,
   },
   {
-    iconBg: 'bg-gradient-to-br from-emerald-500 to-teal-600 text-white',
-    iconShadow: 'shadow-emerald-500/25',
-    badgeBg: 'bg-emerald-50 text-emerald-800',
-    badgeBorder: 'border-emerald-200/80',
-    badgeText: 'আপডেটেড রিসোর্স',
-    cardBg: 'bg-gradient-to-b from-emerald-50/30 via-white to-white',
-    borderHover: 'hover:border-emerald-300 hover:shadow-emerald-500/10',
-    numberColor: 'text-[#772B91] group-hover:text-emerald-600',
-    suffixColor: 'text-emerald-600',
-    defaultIcon: FaBookOpen,
+    iconBg: 'bg-brand-gradient text-white',
+    iconShadow: 'shadow-sm',
+    badgeBg: 'bg-nova-50 text-[#772B91]',
+    badgeBorder: 'border-nova-200',
+    badgeText: 'দক্ষ শিক্ষকমণ্ডলী',
+    cardBg: 'bg-gradient-to-b from-nova-50/40 via-white to-white',
+    borderHover: 'hover:border-[#772B91] hover:shadow-md',
+    numberColor: 'text-[#772B91]',
+    suffixColor: 'text-[#772B91]',
+    defaultIcon: FaChalkboardUser,
   },
   {
-    iconBg: 'bg-gradient-to-br from-[#C8102E] to-rose-600 text-white',
-    iconShadow: 'shadow-rose-500/25',
-    badgeBg: 'bg-rose-50 text-rose-800',
-    badgeBorder: 'border-rose-200/80',
-    badgeText: 'রিয়েল-টাইম টেস্ট',
-    cardBg: 'bg-gradient-to-b from-rose-50/30 via-white to-white',
-    borderHover: 'hover:border-rose-300 hover:shadow-rose-500/10',
-    numberColor: 'text-[#772B91] group-hover:text-[#C8102E]',
-    suffixColor: 'text-[#C8102E]',
-    defaultIcon: FaClock,
+    iconBg: 'bg-nova-gradient text-white',
+    iconShadow: 'shadow-sm',
+    badgeBg: 'bg-nova-50 text-[#772B91]',
+    badgeBorder: 'border-nova-200',
+    badgeText: 'স্মার্ট ক্যাম্পাস',
+    cardBg: 'bg-gradient-to-b from-nova-50/40 via-white to-white',
+    borderHover: 'hover:border-[#772B91] hover:shadow-md',
+    numberColor: 'text-[#772B91]',
+    suffixColor: 'text-[#772B91]',
+    defaultIcon: FaSchool,
   },
 ];
 
@@ -110,15 +110,15 @@ function parseStringNumber(val: string, fallback: number): { num: number; suffix
   return { num: isNaN(num) ? fallback : num, suffix };
 }
 
-// Initial fallback stats matching DEFAULT_LANDING_CONTENT
+// Initial fallback stats for School Management System
 const INITIAL_STATS: StatData[] = [
   {
     id: 'stat-students',
     targetNumber: 1500,
     suffix: '+',
-    label: 'সফল শিক্ষার্থী',
-    badgeText: 'সক্রিয় ব্যাচ',
-    description: 'দেশসেরা প্রতিষ্ঠানে ভর্তির সুযোগ',
+    label: 'অধ্যয়নরত শিক্ষার্থী',
+    badgeText: 'নিয়মিত শিক্ষার্থী',
+    description: 'নার্সারি থেকে দশম শ্রেণি পর্যন্ত পাঠদান',
     icon: 'users',
   },
   {
@@ -127,26 +127,26 @@ const INITIAL_STATS: StatData[] = [
     suffix: '%',
     label: 'জিপিএ-৫ ও পাশের হার',
     badgeText: 'ধারাবাহিক সাফল্য',
-    description: 'বিগত ৫ বছরের ঈর্ষণীয় ফলাফল',
+    description: 'বিগত ৫ বছরের ঈর্ষণীয় বোর্ড ফলাফল',
     icon: 'award',
   },
   {
-    id: 'stat-sheets',
-    targetNumber: 50,
+    id: 'stat-teachers',
+    targetNumber: 35,
     suffix: '+',
-    label: 'এক্সক্লুসিভ শিট ও নোট',
-    badgeText: 'আপডেটেড রিসোর্স',
-    description: 'অধ্যায়ভিত্তিক পূর্ণাঙ্গ রঙিন শিট',
-    icon: 'book',
+    label: 'অভিজ্ঞ শিক্ষকমণ্ডলী',
+    badgeText: 'দক্ষ শিক্ষক প্যানেল',
+    description: 'বিষয়ভিত্তিক নিবেদিতপ্রাণ শিক্ষক ও স্টাফ',
+    icon: 'teacher',
   },
   {
-    id: 'stat-quizzes',
-    targetNumber: 5700,
+    id: 'stat-campus',
+    targetNumber: 25,
     suffix: '+',
-    label: 'মডেল টেস্ট ও কুইজ',
-    badgeText: 'রিয়েল-টাইম টেস্ট',
-    description: 'মেধা যাচাই ও লাইভ র‍্যাঙ্কিং',
-    icon: 'clock',
+    label: 'শ্রেণিকক্ষ ও ডিজিটাল ল্যাব',
+    badgeText: 'স্মার্ট ক্যাম্পাস',
+    description: 'আধুনিক ক্লাসরুম, পাঠাগার ও ডিজিটাল মূল্যায়ন',
+    icon: 'school',
   },
 ];
 
@@ -268,8 +268,8 @@ export default function StatsCounterSection() {
     const iconName = item.icon?.toLowerCase() || '';
     if (iconName.includes('user') || iconName.includes('student')) return FaUserGraduate;
     if (iconName.includes('award') || iconName.includes('gpa') || iconName.includes('trophy')) return FaAward;
-    if (iconName.includes('book') || iconName.includes('sheet') || iconName.includes('note')) return FaBookOpen;
-    if (iconName.includes('clock') || iconName.includes('quiz') || iconName.includes('test')) return FaClock;
+    if (iconName.includes('teacher') || iconName.includes('book') || iconName.includes('sheet')) return FaChalkboardUser;
+    if (iconName.includes('school') || iconName.includes('clock') || iconName.includes('quiz')) return FaSchool;
 
     const config = LIGHT_CARD_CONFIGS[idx % LIGHT_CARD_CONFIGS.length];
     return config.defaultIcon;

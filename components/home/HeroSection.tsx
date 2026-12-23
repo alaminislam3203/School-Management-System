@@ -294,112 +294,114 @@ export default function HeroSection() {
         নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy) — শ্রেণি ৪-১২
         শিক্ষা ও অনলাইন কোচিং প্ল্যাটফর্ম | আনন্দবাবুর পুল, নীলফামারী সদর
       </h1>
-      {/* 2. Marquee Announcement Bar + বিজ্ঞপ্তি Notice Box (Below Hero Banner) */}
-      <div className="order-2 space-y-3">
-        {marqueeEnabled && marqueeText.trim() && (
-          <div className="bg-slate-100/95 border border-slate-200/90 rounded-lg px-3 py-2 overflow-hidden flex items-center gap-2 shadow-2xs">
-            <span className="text-[#C8102E] font-black text-base leading-none shrink-0">
-              *
-            </span>
-            <div className="flex-1 overflow-hidden">
-              <div className="animate-notice-marquee text-xs sm:text-sm font-bold text-[#772B91]">
-                {marqueeText}
+      {/* 2. Marquee + বিজ্ঞপ্তি (Left 9 Cols) & প্রধান শিক্ষক Card (Right 3 Cols) */}
+      <div className="order-2 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <div className="lg:col-span-9 space-y-3 flex flex-col justify-between">
+          {marqueeEnabled && marqueeText.trim() && (
+            <div className="bg-slate-100/95 border-2 border-slate-300 rounded-sm px-3 py-2 overflow-hidden flex items-center gap-2 shadow-2xs">
+              <span className="text-[#C8102E] font-black text-base leading-none shrink-0">
+                *
+              </span>
+              <div className="flex-1 overflow-hidden">
+                <div className="animate-notice-marquee text-xs sm:text-sm font-bold text-[#772B91]">
+                  {marqueeText}
+                </div>
               </div>
             </div>
-          </div>
-        )}
+          )}
 
-        <div className="bg-slate-50/90 rounded-xl border border-slate-200/95 shadow-sm px-4 sm:px-6 py-4 sm:py-5 relative overflow-hidden">
-          {/* Decorative Corner Globe / Crest Accent */}
-          <svg
-            viewBox="0 0 100 100"
-            className="w-24 h-24 sm:w-28 sm:h-28 text-[#772B91]/15 absolute -top-5 -left-5 pointer-events-none select-none"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <circle cx="50" cy="50" r="46" />
-            <ellipse
-              cx="50"
-              cy="50"
-              rx="24"
-              ry="46"
-              fill="none"
-              stroke="white"
-              strokeWidth="2.5"
-            />
-            <line
-              x1="4"
-              y1="50"
-              x2="96"
-              y2="50"
-              stroke="white"
-              strokeWidth="2.5"
-            />
-            <line
-              x1="12"
-              y1="28"
-              x2="88"
-              y2="28"
-              stroke="white"
-              strokeWidth="2"
-            />
-            <line
-              x1="12"
-              y1="72"
-              x2="88"
-              y2="72"
-              stroke="white"
-              strokeWidth="2"
-            />
-          </svg>
+          <div className="flex-1 bg-slate-50/90 rounded-sm border-2 border-slate-300 shadow-sm px-4 sm:px-6 py-4 sm:py-5 relative overflow-hidden flex flex-col justify-between">
+            {/* Decorative Corner Globe / Crest Accent */}
+            <svg
+              viewBox="0 0 100 100"
+              className="w-24 h-24 sm:w-28 sm:h-28 text-[#772B91]/15 absolute -top-5 -left-5 pointer-events-none select-none"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <circle cx="50" cy="50" r="46" />
+              <ellipse
+                cx="50"
+                cy="50"
+                rx="24"
+                ry="46"
+                fill="none"
+                stroke="white"
+                strokeWidth="2.5"
+              />
+              <line
+                x1="4"
+                y1="50"
+                x2="96"
+                y2="50"
+                stroke="white"
+                strokeWidth="2.5"
+              />
+              <line
+                x1="12"
+                y1="28"
+                x2="88"
+                y2="28"
+                stroke="white"
+                strokeWidth="2"
+              />
+              <line
+                x1="12"
+                y1="72"
+                x2="88"
+                y2="72"
+                stroke="white"
+                strokeWidth="2"
+              />
+            </svg>
 
-          <div className="relative z-10 sm:pl-14 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-lg sm:text-xl font-black text-[#772B91] tracking-tight">
-                বিজ্ঞপ্তি
-              </h2>
-            </div>
+            <div className="relative z-10 sm:pl-14 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-lg sm:text-xl font-black text-[#772B91] tracking-tight">
+                  বিজ্ঞপ্তি
+                </h2>
+              </div>
 
-            <ul className="space-y-2">
-              {totalNotices === 0 ? (
-                <li>
-                  <Link
-                    href="/notices"
-                    className="inline-flex items-start gap-2 text-xs sm:text-sm font-semibold text-slate-700 hover:text-[#772B91] transition"
-                  >
-                    <span className="text-[#772B91] text-xs mt-1 shrink-0">
-                      ▸
-                    </span>
-                    <span>
-                      নীলফামারী ক্যাডেট একাডেমির অফিসিয়াল নোটিশ বোর্ডে স্বাগতম
-                    </span>
-                  </Link>
-                </li>
-              ) : (
-                pinnedNotices.slice(0, 4).map((notice) => (
-                  <li key={notice.id}>
+              <ul className="space-y-2">
+                {totalNotices === 0 ? (
+                  <li>
                     <Link
                       href="/notices"
-                      className="inline-flex items-start gap-2 text-xs sm:text-sm font-semibold text-slate-700 hover:text-[#772B91] transition group/notice"
+                      className="inline-flex items-start gap-2 text-sm sm:text-[15px] font-semibold text-slate-700 hover:text-[#772B91] transition"
                     >
-                      <span className="text-[#772B91] text-xs mt-1 shrink-0 group-hover/notice:translate-x-0.5 transition-transform">
+                      <span className="text-[#772B91] text-base sm:text-lg leading-none mt-0.5 shrink-0">
                         ▸
                       </span>
                       <span>
-                        {notice.title}
-                        {notice.date ? (
-                          <span className="ml-1.5 text-slate-500 font-medium">
-                            ( {notice.date} )
-                          </span>
-                        ) : null}
+                        নীলফামারী ক্যাডেট একাডেমির অফিসিয়াল নোটিশ বোর্ডে স্বাগতম
                       </span>
                     </Link>
                   </li>
-                ))
-              )}
-            </ul>
+                ) : (
+                  pinnedNotices.slice(0, 4).map((notice) => (
+                    <li key={notice.id}>
+                      <Link
+                        href="/notices"
+                        className="inline-flex items-start gap-2 text-sm sm:text-[15px] font-semibold text-slate-700 hover:text-[#772B91] transition group/notice"
+                      >
+                        <span className="text-[#772B91] text-base sm:text-lg leading-none mt-0.5 shrink-0 group-hover/notice:translate-x-0.5 transition-transform">
+                          ▸
+                        </span>
+                        <span>
+                          {notice.title}
+                          {notice.date ? (
+                            <span className="ml-1.5 text-slate-500 font-medium">
+                              ( {notice.date} )
+                            </span>
+                          ) : null}
+                        </span>
+                      </Link>
+                    </li>
+                  ))
+                )}
+              </ul>
+            </div>
 
-            <div className="flex justify-end pt-1">
+            <div className="relative z-10 flex justify-end pt-3">
               <Link
                 href="/notices"
                 className="inline-flex items-center gap-1.5 bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-extrabold px-4 py-2 rounded-lg shadow-xs transition"
@@ -410,10 +412,41 @@ export default function HeroSection() {
             </div>
           </div>
         </div>
+
+        {/* Right Side Row 2: প্রধান শিক্ষক (Head Teacher) Card */}
+        <aside className="lg:col-span-3 bg-white rounded-sm border-2 border-slate-300 shadow-md overflow-hidden flex flex-col justify-between">
+          <div className="bg-[#772B91] text-white px-3.5 py-2 text-xs sm:text-sm font-black tracking-wide text-center lg:text-left shrink-0">
+            প্রধান শিক্ষক
+          </div>
+
+          <div className="flex-1 bg-slate-50/70 p-2.5 flex items-center justify-center overflow-hidden min-h-[160px] lg:min-h-0">
+            <img
+              src={director.image || "/chairman.webp"}
+              alt={director.name || "প্রধান শিক্ষক"}
+              className="w-full h-full max-h-[200px] object-cover object-top rounded-sm border border-slate-200/80 shadow-xs"
+            />
+          </div>
+
+          <div className="px-3 py-2 text-center bg-white border-t border-slate-100 shrink-0">
+            <h3 className="text-xs sm:text-sm font-black text-slate-900 truncate">
+              {director.name || "মোঃ সুজন হোসেন"}
+            </h3>
+            <p className="text-[11px] font-bold text-[#772B91] truncate">
+              {director.designation || "প্রধান শিক্ষক ও পরিচালক"}
+            </p>
+          </div>
+
+          <Link
+            href="/chairman-message"
+            className="block w-full text-center py-2 text-xs font-extrabold bg-[#772B91] hover:bg-[#5e2173] text-white transition shrink-0"
+          >
+            বিস্তারিত
+          </Link>
+        </aside>
       </div>
 
-      {/* 1. Hero Banner (Left) + Principal / Head Teacher Card (Right) */}
-      <div className="order-1 pt-2 sm:pt-3 grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-stretch">
+      {/* 1. Hero Banner (Left 9 Cols) + সভাপতি Card (Right 3 Cols) */}
+      <div className="order-1 pt-2 sm:pt-3 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         <section
           onTouchStart={(e) => handleTouchStart(e.touches[0].clientX)}
           onTouchEnd={(e) => handleTouchEnd(e.changedTouches[0].clientX)}
@@ -474,26 +507,26 @@ export default function HeroSection() {
           </div>
         </section>
 
-        {/* Right Side: Principal / Head Teacher Card */}
-        <aside className="lg:col-span-3 bg-white rounded-sm border border-slate-200/90 shadow-md overflow-hidden flex flex-col justify-between">
+        {/* Right Side Row 1: সভাপতি (Chairman) Card */}
+        <aside className="lg:col-span-3 bg-white rounded-sm border-2 border-slate-300 shadow-md overflow-hidden flex flex-col justify-between">
           <div className="bg-[#772B91] text-white px-3.5 py-2 text-xs sm:text-sm font-black tracking-wide text-center lg:text-left shrink-0">
-            প্রধান শিক্ষক
+            সভাপতি
           </div>
 
           <div className="flex-1 bg-slate-50/70 p-2.5 flex items-center justify-center overflow-hidden min-h-[160px] lg:min-h-0">
             <img
-              src={director.image || "/chairman.webp"}
-              alt={director.name || "প্রধান শিক্ষক"}
-              className="w-full h-full max-h-[210px] lg:max-h-[220px] object-cover object-top rounded-lg border border-slate-200/80 shadow-xs"
+              src={chairman.image || "/chairman.webp"}
+              alt={chairman.name || "সভাপতি"}
+              className="w-full h-full max-h-[210px] lg:max-h-[220px] object-cover object-top rounded-sm border border-slate-200/80 shadow-xs"
             />
           </div>
 
           <div className="px-3 py-2 text-center bg-white border-t border-slate-100 shrink-0">
             <h3 className="text-xs sm:text-sm font-black text-slate-900 truncate">
-              {director.name || "মোঃ সুজন হোসেন"}
+              {chairman.name || "মোঃ সুজন হোসেন"}
             </h3>
             <p className="text-[11px] font-bold text-[#772B91] truncate">
-              প্রধান শিক্ষক ও পরিচালক
+              {chairman.designation || "সভাপতি — নীলফামারী ক্যাডেট একাডেমি"}
             </p>
           </div>
 

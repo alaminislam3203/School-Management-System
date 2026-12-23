@@ -88,21 +88,21 @@ input, select, textarea, button, optgroup, option {
 
 /* Print Only Utilities for Marksheets & Invoices */
 @media print {
-  /* ─── Step 1: Hide everything else ONLY when #printableArea or #student-id-card-print exists (zero specificity via :where) ─── */
-  :where(body:has(#printableArea, #student-id-card-print)) :where(*) {
+  /* ─── Step 1: Hide everything else ONLY when printable area exists (zero specificity via :where) ─── */
+  :where(body:has([id^="printableArea"], #student-id-card-print)) :where(*) {
     visibility: hidden;
   }
 
   /* ─── Step 2: Show ONLY the printable area ─── */
-  #printableArea,
-  #printableArea *,
+  [id^="printableArea"],
+  [id^="printableArea"] *,
   #student-id-card-print,
   #student-id-card-print * {
     visibility: visible !important;
   }
 
   /* ─── Step 3: Position printable area to fill the printed page ─── */
-  #printableArea {
+  [id^="printableArea"] {
     position: absolute !important;
     left: 0 !important;
     top: 0 !important;

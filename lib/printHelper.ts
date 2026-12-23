@@ -1,7 +1,8 @@
 /**
- * Reliable print helper for receipts, admit cards, and certificates.
- * Opens a clean standalone A4 print document with all active stylesheets
- * (resolved to absolute URLs), falling back to native window.print().
+ * Rock-solid print helper using a hidden <iframe>.
+ * - Never blocked by browser popup blockers (even inside async/setTimeout).
+ * - Completely isolated from AppLayout / overflow-x-clip / Navbar / Footer.
+ * - Waits for stylesheets and images (with a safe timeout) before calling print().
  */
 export function printPrintableArea(
   elementId = "printableArea",
@@ -15,8 +16,26 @@ export function printPrintableArea(
     return;
   }
 
-  const printWindow = window.open("", "_blank", "width=900,height=750");
-  if (!printWindow) {
+  // Remove any leftover print iframe
+  const oldFrame = document.getElementById("__nca_print_frame");
+  if (oldFrame) oldFrame.remove();
+
+  const iframe = document.createElement("iframe");
+  iframe.id = "__nca_print_frame";
+  iframe.style.position = "fixed";
+  iframe.style.right = "0";
+  iframe.style.bottom = "0";
+  iframe.style.width = "0";
+  iframe.style.height = "0";
+  iframe.style.border = "0";
+  iframe.style.opacity = "0";
+  iframe.style.pointerEvents = "none";
+  document.body.appendChild(iframe);
+
+  const doc = iframe.contentDocument || iframe.contentWindow?.document;
+  const win = iframe.contentWindow;
+  if (!doc || !win) {
+    iframe.remove();
     window.print();
     return;
   }
@@ -47,21 +66,20 @@ export function printPrintableArea(
     }
   });
 
-  printWindow.document.open();
-  printWindow.document.write(`<!DOCTYPE html>
+  doc.open();
+  doc.write(`<!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${title}</title>
   ${styles}
   <style>
-    @page { size: A4 portrait; margin: 12mm; }
+    @page { size: A4 portrait; margin: 10mm 12mm; }
     html, body {
       background: #ffffff !important;
       color: #0f172a !important;
       margin: 0 !important;
-      padding: 16px !important;
+      padding: 8px !important;
       overflow: visible !important;
       height: auto !important;
       -webkit-print-color-adjust: exact !important;
@@ -85,15 +103,52 @@ export function printPrintableArea(
 </head>
 <body>
   ${clone.outerHTML}
-  <script>
-    window.onload = function() {
-      setTimeout(function() {
-        window.focus();
-        window.print();
-      }, 450);
-    };
-  </script>
 </body>
 </html>`);
-  printWindow.document.close();
+  doc.close();
+
+  let printed = false;
+  const triggerPrint = () => {
+    if (printed) return;
+    printed = true;
+    try {
+      win.focus();
+      win.print();
+    } catch {
+      window.print();
+    }
+    // Clean up iframe after printing finishes
+    setTimeout(() => {
+      const f = document.getElementById("__nca_print_frame");
+      if (f) f.remove();
+    }, 60000);
+  };
+
+  // Wait for stylesheets & images in iframe, with a max 900ms safety timeout
+  const links = Array.from(doc.querySelectorAll('link[rel="stylesheet"]'));
+  const imgs = Array.from(doc.querySelectorAll("img"));
+  const waitItems: Promise<void>[] = [
+    ...links.map(
+      (link) =>
+        new Promise<void>((resolve) => {
+          link.addEventListener("load", () => resolve(), { once: true });
+          link.addEventListener("error", () => resolve(), { once: true });
+        })
+    ),
+    ...imgs.map((img) =>
+      img.complete
+        ? Promise.resolve()
+        : new Promise<void>((resolve) => {
+            img.addEventListener("load", () => resolve(), { once: true });
+            img.addEventListener("error", () => resolve(), { once: true });
+          })
+    ),
+  ];
+
+  Promise.race([
+    Promise.all(waitItems).then(
+      () => new Promise<void>((r) => setTimeout(r, 150))
+    ),
+    new Promise<void>((r) => setTimeout(r, 900)),
+  ]).then(triggerPrint);
 }

@@ -3092,7 +3092,7 @@ export default function AIChatbot() {
                   alt="Nilphamari Cadet Academy"
                   className="w-full h-full object-contain"
                 />
-                <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[var(--theme-secondary)]" />
+                <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[var(--sn-secondary)]" />
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
@@ -3154,7 +3154,7 @@ export default function AIChatbot() {
 
           {inCall ? (
             /* Live Real-Time AI Voice Call Screen */
-            <div className="flex-1 flex flex-col justify-between bg-gradient-to-b from-[var(--theme-secondary)] via-[var(--theme-primary)] to-slate-950 text-white p-5 relative overflow-hidden">
+            <div className="flex-1 flex flex-col justify-between bg-gradient-to-b from-[var(--sn-secondary)] via-[var(--sn-primary)] to-slate-950 text-white p-5 relative overflow-hidden">
               {/* Top Call Meta Bar */}
               <div className="flex items-center justify-between gap-2 relative z-10">
                 <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold">
@@ -3207,7 +3207,7 @@ export default function AIChatbot() {
                   <span
                     className={`absolute w-32 h-32 rounded-full blur-xl transition-all duration-500 ${
                       callStage === "speaking"
-                        ? "bg-[var(--theme-accent)]/50 scale-125 animate-pulse"
+                        ? "bg-[var(--sn-accent)]/50 scale-125 animate-pulse"
                         : callStage === "listening"
                           ? "bg-emerald-500/35 scale-110 animate-pulse"
                           : callStage === "thinking"
@@ -3669,8 +3669,8 @@ export default function AIChatbot() {
                   <div className="flex items-start gap-2">
                     <div className="bg-white border border-slate-200 rounded-2xl rounded-bl-sm px-3.5 py-2.5 flex items-center gap-1.5 shadow-xs">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#772B91] animate-bounce" />
-                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--theme-accent)] animate-bounce [animation-delay:0.15s]" />
-                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--theme-secondary)] animate-bounce [animation-delay:0.3s]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--sn-accent)] animate-bounce [animation-delay:0.15s]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--sn-secondary)] animate-bounce [animation-delay:0.3s]" />
                     </div>
                   </div>
                 )}
@@ -4064,7 +4064,7 @@ export default function AIChatbot() {
                 width="10.4"
                 height="2.3"
                 rx="1.15"
-                fill="var(--theme-primary)"
+                fill="var(--sn-primary, #0F2C59)"
               />
               <rect
                 x="10.8"
@@ -4072,11 +4072,11 @@ export default function AIChatbot() {
                 width="10.4"
                 height="2.3"
                 rx="1.15"
-                fill="var(--theme-accent)"
+                fill="var(--sn-highlight, #C8102E)"
               />
             </svg>
           )}
-          <span className="absolute top-2.5 right-2.5 sm:top-0.5 sm:right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[var(--theme-secondary)] animate-pulse" />
+          <span className="absolute top-2.5 right-2.5 sm:top-0.5 sm:right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[var(--sn-secondary, #051e36)] animate-pulse" />
         </div>
         <div
           className={`hidden sm:block text-left leading-tight overflow-hidden whitespace-nowrap transition-all duration-300 ease-out ${

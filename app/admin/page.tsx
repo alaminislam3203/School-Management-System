@@ -108,6 +108,9 @@ const VALID_ADMIN_TABS: AdminTab[] = [
   "contentAnalytics",
   "appearance",
   "settings",
+  "settingsSecurity",
+  "settingsEnv",
+  "settingsLanding",
   "schoolAdmission",
   "schoolStudents",
   "schoolTeachers",
@@ -1052,15 +1055,7 @@ export default function AdminPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    handleTabChange("settings");
-                    setTimeout(() => {
-                      document
-                        .getElementById("admin-env-settings-card")
-                        ?.scrollIntoView({
-                          behavior: "smooth",
-                          block: "start",
-                        });
-                    }, 120);
+                    handleTabChange("settingsEnv");
                   }}
                   className="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-black transition cursor-pointer shadow-xs"
                 >
@@ -1466,21 +1461,23 @@ export default function AdminPage() {
                   </div>
                 </div>
               </div>
-
-              {/* Two-Factor Authentication Settings */}
-              <TwoFactorSettingsCard />
-
-              {/* System API Keys & .env Manager */}
-              <AdminEnvSettingsCard
-                onAlertsUpdated={(count) => {
-                  if (count === 0) setAiApiAlerts([]);
-                }}
-              />
-
-              {/* Dynamic Landing Page Content Manager */}
-              <AdminLandingManager />
             </div>
           )}
+
+          {/* TAB 5.1: Two-Factor Authentication Settings */}
+          {activeTab === "settingsSecurity" && <TwoFactorSettingsCard />}
+
+          {/* TAB 5.2: System API Keys & .env Manager */}
+          {activeTab === "settingsEnv" && (
+            <AdminEnvSettingsCard
+              onAlertsUpdated={(count) => {
+                if (count === 0) setAiApiAlerts([]);
+              }}
+            />
+          )}
+
+          {/* TAB 5.3: Dynamic Landing Page Content Manager */}
+          {activeTab === "settingsLanding" && <AdminLandingManager />}
         </main>
       </div>
 

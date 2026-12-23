@@ -62,6 +62,9 @@ export type AdminTab =
   | "contentAnalytics"
   | "appearance"
   | "settings"
+  | "settingsSecurity"
+  | "settingsEnv"
+  | "settingsLanding"
   | "schoolAdmission"
   | "schoolStudents"
   | "schoolTeachers"
@@ -1009,7 +1012,7 @@ export default function AdminSidebar({
       ],
     },
     {
-      title: "ওয়েবসাইট, থিম ও সেটিংস",
+      title: "ওয়েবসাইট ও কন্টেন্ট",
       items: [
         {
           id: "banners",
@@ -1039,6 +1042,25 @@ export default function AdminSidebar({
           icon: FaAward,
           keywords: "achievers success toppers",
         },
+      ],
+    },
+    {
+      title: "সেটিংস ও সিস্টেম",
+      items: [
+        {
+          id: "settings",
+          label: "প্রোফাইল, তথ্য ও ব্যাকআপ",
+          shortLabel: "প্রোফাইল ও ব্যাকআপ",
+          icon: FaGear,
+          keywords: "settings profile password backup",
+        },
+        {
+          id: "settingsLanding",
+          label: "ল্যান্ডিং পেজ ও হিরো কন্ট্রোল",
+          shortLabel: "ল্যান্ডিং পেজ",
+          icon: FaGlobe,
+          keywords: "landing page facebook chairman principal marquee",
+        },
         {
           id: "appearance",
           label: "থিম ও ফন্ট স্টুডিও",
@@ -1047,11 +1069,18 @@ export default function AdminSidebar({
           keywords: "theme font color appearance ador noirrit",
         },
         {
-          id: "settings",
-          label: "প্রোফাইল ও সেটিংস",
-          shortLabel: "সেটিংস",
+          id: "settingsSecurity",
+          label: "টু-ফ্যাক্টর সিকিউরিটি (2FA)",
+          shortLabel: "২FA সিকিউরিটি",
+          icon: FaUsersGear,
+          keywords: "2fa security otp password",
+        },
+        {
+          id: "settingsEnv",
+          label: "API Key ও .env কনফিগ",
+          shortLabel: "API ও .env",
           icon: FaGear,
-          keywords: "settings profile password",
+          keywords: "env api key gemini groq sms cloudinary",
         },
       ],
     },

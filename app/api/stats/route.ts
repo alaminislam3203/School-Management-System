@@ -114,7 +114,7 @@ export async function GET() {
           suffix: configuredStudents.suffix || '+',
           label: 'অধ্যয়নরত শিক্ষার্থী',
           badgeText: 'নিয়মিত শিক্ষার্থী',
-          description: 'নার্সারি থেকে দশম শ্রেণি পর্যন্ত পাঠদান',
+          description: 'প্লে থেকে দশম শ্রেণি পর্যন্ত পাঠদান',
           icon: 'users',
         },
         {

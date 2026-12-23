@@ -85,7 +85,7 @@ function HoverLottieIcon({ type }: { type: "sheet" | "mcq" }) {
   );
 }
 
-type StageFilter = "all" | "primary" | "junior" | "ssc" | "hsc";
+type StageFilter = "all" | "pre_primary" | "primary" | "junior" | "ssc";
 
 interface ClassItem {
   id: string;
@@ -108,14 +108,131 @@ interface ClassItem {
 }
 
 const STAGE_TABS: { id: StageFilter; label: string }[] = [
-  { id: "all", label: "সকল (৪-১২)" },
-  { id: "primary", label: "প্রাথমিক (৪-৫)" },
-  { id: "junior", label: "মাধ্যমিক (৬-৮)" },
-  { id: "ssc", label: "SSC (৯-১০)" },
-  { id: "hsc", label: "HSC (১১-১২)" },
+  { id: "all", label: "সকল (প্লে-১০ম)" },
+  { id: "pre_primary", label: "প্লে-কেজি" },
+  { id: "primary", label: "প্রাথমিক (১ম-৫ম)" },
+  { id: "junior", label: "মাধ্যমিক (৬ষ্ঠ-৮ম)" },
+  { id: "ssc", label: "SSC (৯ম-১০ম)" },
 ];
 
 const CLASSES: ClassItem[] = [
+  {
+    id: "class-play",
+    grade: 0,
+    pdfGrade: "play",
+    stage: "pre_primary",
+    shortNumber: "প্লে",
+    title: "প্লে গ্রুপ",
+    subtitle: "প্রারম্ভিক শিক্ষা",
+    badge: null,
+    accent: {
+      pillBg: "bg-nova-50 border-nova-200",
+      numText: "text-[#772B91]",
+      cardTint: "from-nova-50/40 via-white to-white",
+      borderHover: "hover:border-[#772B91] hover:shadow-md",
+      badgeBg: "bg-nova-50",
+      badgeText: "text-[#772B91] border-nova-200",
+      glowBg: "bg-nova-400/10",
+    },
+  },
+  {
+    id: "class-nursery",
+    grade: 0,
+    pdfGrade: "nursery",
+    stage: "pre_primary",
+    shortNumber: "নার্সারি",
+    title: "নার্সারি",
+    subtitle: "প্রাক-প্রাথমিক",
+    badge: null,
+    accent: {
+      pillBg: "bg-nova-50 border-nova-200",
+      numText: "text-[#772B91]",
+      cardTint: "from-nova-50/40 via-white to-white",
+      borderHover: "hover:border-[#772B91] hover:shadow-md",
+      badgeBg: "bg-nova-50",
+      badgeText: "text-[#772B91] border-nova-200",
+      glowBg: "bg-nova-400/10",
+    },
+  },
+  {
+    id: "class-kg",
+    grade: 0,
+    pdfGrade: "kg",
+    stage: "pre_primary",
+    shortNumber: "কেজি",
+    title: "কেজি শ্রেণি",
+    subtitle: "শিশু শিক্ষা",
+    badge: null,
+    accent: {
+      pillBg: "bg-nova-50 border-nova-200",
+      numText: "text-[#772B91]",
+      cardTint: "from-nova-50/40 via-white to-white",
+      borderHover: "hover:border-[#772B91] hover:shadow-md",
+      badgeBg: "bg-nova-50",
+      badgeText: "text-[#772B91] border-nova-200",
+      glowBg: "bg-nova-400/10",
+    },
+  },
+  {
+    id: "class-1",
+    grade: 1,
+    pdfGrade: "1",
+    stage: "primary",
+    shortNumber: "১ম",
+    title: "১ম শ্রেণি",
+    subtitle: "প্রাথমিক শিক্ষা",
+    badge: null,
+    accent: {
+      pillBg: "bg-emerald-50 border-emerald-200/80",
+      numText: "text-emerald-700",
+      cardTint: "from-emerald-50/45 via-white to-white",
+      borderHover:
+        "hover:border-emerald-300 hover:shadow-[0_14px_30px_-10px_rgba(16,185,129,0.2)]",
+      badgeBg: "bg-emerald-50",
+      badgeText: "text-emerald-700 border-emerald-200",
+      glowBg: "bg-emerald-400/10",
+    },
+  },
+  {
+    id: "class-2",
+    grade: 2,
+    pdfGrade: "2",
+    stage: "primary",
+    shortNumber: "২য়",
+    title: "২য় শ্রেণি",
+    subtitle: "প্রাথমিক শিক্ষা",
+    badge: null,
+    accent: {
+      pillBg: "bg-teal-50 border-teal-200/80",
+      numText: "text-teal-700",
+      cardTint: "from-teal-50/45 via-white to-white",
+      borderHover:
+        "hover:border-teal-300 hover:shadow-[0_14px_30px_-10px_rgba(20,184,166,0.2)]",
+      badgeBg: "bg-teal-50",
+      badgeText: "text-teal-700 border-teal-200",
+      glowBg: "bg-teal-400/10",
+    },
+  },
+  {
+    id: "class-3",
+    grade: 3,
+    pdfGrade: "3",
+    stage: "primary",
+    shortNumber: "৩য়",
+    title: "৩য় শ্রেণি",
+    subtitle: "প্রাথমিক শিক্ষা",
+    badge: null,
+    accent: {
+      pillBg: "bg-cyan-50 border-cyan-200/80",
+      numText: "text-cyan-700",
+      cardTint: "from-cyan-50/45 via-white to-white",
+      borderHover:
+        "hover:border-cyan-300 hover:shadow-[0_14px_30px_-10px_rgba(6,182,212,0.2)]",
+      badgeBg: "bg-cyan-50",
+      badgeText: "text-cyan-700 border-cyan-200",
+      glowBg: "bg-cyan-400/10",
+    },
+  },
   {
     id: "class-4",
     grade: 4,
@@ -234,26 +351,6 @@ const CLASSES: ClassItem[] = [
       badgeBg: "bg-amber-100/90",
       badgeText: "text-amber-800 border-amber-300",
       glowBg: "bg-amber-400/15",
-    },
-  },
-  {
-    id: "class-11-12",
-    grade: 12,
-    pdfGrade: "11-12",
-    stage: "hsc",
-    shortNumber: "১১-১২",
-    title: "একাদশ-দ্বাদশ শ্রেণি",
-    subtitle: "কলেজ ও অ্যাডমিশন",
-    badge: "HSC",
-    accent: {
-      pillBg: "bg-rose-50 border-rose-200/90",
-      numText: "text-[#C8102E]",
-      cardTint: "from-rose-50/50 via-white to-white",
-      borderHover:
-        "hover:border-rose-300 hover:shadow-[0_14px_30px_-10px_rgba(200,16,46,0.2)]",
-      badgeBg: "bg-rose-100/90",
-      badgeText: "text-[#C8102E] border-rose-300",
-      glowBg: "bg-rose-400/15",
     },
   },
 ];
@@ -385,8 +482,8 @@ function ClassCardItem({
               : "translate-y-2 opacity-0 pointer-events-none"
           } ${
             hoveredType === "mcq"
-              ? "bg-gradient-to-r from-[#C8102E] to-[#a00c24] hover:brightness-110 active:scale-98"
-              : "bg-gradient-to-r from-[#051e36] to-[#0f3f6c] hover:brightness-110 active:scale-98"
+              ? "bg-nova-gradient hover:brightness-110 active:scale-98"
+              : "bg-brand-gradient hover:brightness-110 active:scale-98"
           }`}
         >
           <span className="truncate tracking-tight">
@@ -439,8 +536,7 @@ export default function ClassSelector() {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2">
-            <FaBookOpen className="text-[#C8102E]" /> শ্রেণি নির্বাচন (৪র্থ -
-            দ্বাদশ শ্রেণি)
+            <FaBookOpen className="text-[#772B91]" /> শ্রেণি নির্বাচন (প্লে - ১০ম শ্রেণি)
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
             আপনার শ্রেণি নির্বাচন করে সরাসরি শিট ও নোট অথবা MCQ কুইজ অনুশীলন
@@ -459,8 +555,8 @@ export default function ClassSelector() {
                 onClick={() => setStageFilter(tab.id)}
                 className={`px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold border transition-all cursor-pointer ${
                   active
-                    ? "bg-[#051e36] text-white border-[#051e36] shadow-xs"
-                    : "bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:text-slate-900"
+                    ? "bg-[#772B91] text-white border-[#772B91] shadow-xs"
+                    : "bg-white text-slate-600 border-slate-200 hover:border-[#772B91] hover:text-[#772B91]"
                 }`}
               >
                 {tab.label}
@@ -474,7 +570,7 @@ export default function ClassSelector() {
         className={`grid gap-2.5 sm:gap-3.5 ${
           visibleClasses.length <= 3
             ? "grid-cols-2 sm:grid-cols-3"
-            : "grid-cols-2 sm:grid-cols-4 lg:grid-cols-7"
+            : "grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6"
         }`}
       >
         {visibleClasses.map((c) => (

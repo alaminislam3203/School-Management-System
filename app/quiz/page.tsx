@@ -254,7 +254,6 @@ const QUIZ_CLASS_TABS = [
   { key: 7, grades: [7], label: "৭ম শ্রেণি", badge: null },
   { key: 8, grades: [8], label: "৮ম শ্রেণি", badge: null },
   { key: 10, grades: [9, 10], label: "৯ম-১০ম শ্রেণি", badge: "SSC" },
-  { key: 12, grades: [11, 12], label: "একাদশ-দ্বাদশ", badge: "HSC" },
 ];
 
 export default function QuizPage() {
@@ -332,10 +331,12 @@ export default function QuizPage() {
   // Leaderboard / Result Board State
   const [resultsList, setResultsList] = useState<QuizResultItem[]>([]);
 
-  // Unlocked Paid Tests (persisted in localStorage)
-  const [unlockedClasses, setUnlockedClasses] = useState<number[]>([]);
+  // All School Quizzes Free & Unlocked by Default (No Purchase Required)
+  const [unlockedClasses, setUnlockedClasses] = useState<number[]>([
+    1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+  ]);
   const [unlockedSubjects, setUnlockedSubjects] = useState<string[]>([]);
-  const [hasVipAll, setHasVipAll] = useState<boolean>(false);
+  const [hasVipAll, setHasVipAll] = useState<boolean>(true);
 
   // Dynamic Quiz Pricing State (SSR safe: defaults match between server and client initially)
   const [quizPrices, setQuizPrices] = useState<QuizPrices>(DEFAULT_QUIZ_PRICES);
@@ -405,9 +406,9 @@ export default function QuizPage() {
           }
         });
 
-        // Directly set to approved classes & subjects from live database (allows relocking when reverted to PENDING)
-        setHasVipAll(isVipActive);
-        setUnlockedClasses(approvedClasses);
+        // Keep all school quizzes unlocked for students (no payment required)
+        setHasVipAll(true);
+        setUnlockedClasses([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
         setUnlockedSubjects(approvedSubjects);
 
         if (session?.user?.id) {
@@ -756,35 +757,9 @@ export default function QuizPage() {
         localStorage.removeItem("sn_unlocked_subjects");
       } catch {}
 
-      if (session?.user?.id) {
-        const userVipKey = `sn_has_vip_${session.user.id}`;
-        const storedVip = localStorage.getItem(userVipKey);
-        if (storedVip === "true") {
-          setHasVipAll(true);
-        } else {
-          setHasVipAll(false);
-        }
-
-        const userUnlockedKey = `sn_unlocked_classes_${session.user.id}`;
-        const storedUnlocked = localStorage.getItem(userUnlockedKey);
-        if (storedUnlocked) {
-          setUnlockedClasses(JSON.parse(storedUnlocked));
-        } else {
-          setUnlockedClasses([]);
-        }
-
-        const userSubKey = `sn_unlocked_subjects_${session.user.id}`;
-        const storedSub = localStorage.getItem(userSubKey);
-        if (storedSub) {
-          setUnlockedSubjects(JSON.parse(storedSub));
-        } else {
-          setUnlockedSubjects([]);
-        }
-      } else {
-        setHasVipAll(false);
-        setUnlockedClasses([]);
-        setUnlockedSubjects([]);
-      }
+      // All school quizzes are free & unlocked for students
+      setHasVipAll(true);
+      setUnlockedClasses([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
 
       if (session?.user?.name && !storedName) {
         setStudentNameInput(session.user.name);
@@ -884,28 +859,17 @@ export default function QuizPage() {
     scrollTo(testAreaRef);
   };
 
-  // Start or open Paid Test — Strictly Requires Login & Purchase Verification
+  // Start Test Directly (All School Quizzes Free — No Payment Required)
   const handleOpenPaidClassTest = (classGrade: number) => {
-    const payUrl = `/payment?scope=single_class&class=${classGrade}&returnUrl=/quiz`;
-
     if (!session?.user) {
       requireLoginForQuiz(
-        "পেমেন্ট সম্পন্ন করতে অনুগ্রহ করে আগে আপনার অ্যাকাউন্টে লগইন করুন!",
-        payUrl,
+        "পরীক্ষায় অংশ নিতে অনুগ্রহ করে আগে আপনার অ্যাকাউন্টে লগইন করুন!",
+        "/quiz",
       );
       return;
     }
     setSelectedClass(classGrade);
-    const isUnlocked =
-      hasVipAll ||
-      unlockedClasses.includes(classGrade) ||
-      session?.user?.role === "ADMIN";
-
-    if (isUnlocked) {
-      handleStartPaidAfterUnlock(classGrade);
-    } else {
-      router.push(payUrl);
-    }
+    handleStartPaidAfterUnlock(classGrade);
   };
 
   // Start Subject Test — Strictly Requires Login

@@ -225,7 +225,7 @@ export default function TeacherSidebar({
           icon: FaUserGroup,
         },
         {
-          name: "ব্যাচ বেতন ও রিসিট",
+          name: "শ্রেণি ফি ও রিসিট",
           href: "/teacher/fees",
           icon: FaMoneyBillWave,
         },
@@ -243,11 +243,6 @@ export default function TeacherSidebar({
           name: "আমার হাজিরা, ছুটি ও বেতন",
           href: "/teacher/my-hr",
           icon: FaMoneyBillWave,
-        },
-        {
-          name: "আমার সাবস্ক্রিপশন",
-          href: "/teacher/subscription",
-          icon: FaCalendarDays,
         },
       ],
     },

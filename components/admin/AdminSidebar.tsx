@@ -803,7 +803,7 @@ export default function AdminSidebar({
         },
         {
           id: "subjects",
-          label: "বিষয় ও NCTB বই (৪র্থ-১২শ)",
+          label: "বিষয় ও NCTB বই (প্লে-১০ম)",
           shortLabel: "বই ও বিষয়",
           icon: FaBookOpen,
           badge: "NCTB",

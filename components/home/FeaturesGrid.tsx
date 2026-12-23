@@ -31,10 +31,10 @@ interface ServiceItem {
 const ALL_SERVICES: ServiceItem[] = [
   {
     id: "srv-1",
-    title: "অফলাইন/অনলাইন প্রোগ্রাম",
-    subtitle: "সরাসরি ক্লাসরুম ও ডিজিটাল লাইভ ক্লাস",
+    title: "অনলাইন ভর্তি পোর্টাল",
+    subtitle: "সহজ ডিজিটাল আবেদন ও প্রবেশপত্র সংগ্রহ",
     icon: FaLaptopCode,
-    href: "/videos",
+    href: "/admission",
   },
   {
     id: "srv-2",
@@ -45,22 +45,22 @@ const ALL_SERVICES: ServiceItem[] = [
   },
   {
     id: "srv-3",
-    title: "মানসম্মত স্টাডি ম্যাটেরিয়ালস",
-    subtitle: "অধ্যায়ভিত্তিক রঙিন হ্যান্ডনোট ও স্পেশাল শিট",
+    title: "ডিজিটাল পাঠ্যসূচি ও নোটস",
+    subtitle: "অধ্যায়ভিত্তিক রঙিন হ্যান্ডনোট ও পাঠ্যসূচি",
     icon: FaBookBookmark,
     href: "/pdfs",
   },
   {
     id: "srv-4",
-    title: "কনসেপ্ট বেইজড ক্লাস",
-    subtitle: "মৌলিক বেসিক ক্লিয়ার ও প্রয়োগমূলক শিক্ষাদান",
+    title: "ডিজিটাল ক্লাসরুম ও পাঠদান",
+    subtitle: "প্লে থেকে দশম শ্রেণির সৃজনশীল পাঠদান",
     icon: FaUsersViewfinder,
-    href: "/videos",
+    href: "/about",
   },
   {
     id: "srv-5",
     title: "ইউনিক এক্সাম সিস্টেম",
-    subtitle: "সাপ্তাহিক, মাসিক ও বিশেষ মডেল টেস্ট পরীক্ষা",
+    subtitle: "সাপ্তাহিক, মাসিক ও বার্ষিক মূল্যায়ন পরীক্ষা",
     icon: FaFileSignature,
     href: "/quiz",
   },
@@ -80,15 +80,15 @@ const ALL_SERVICES: ServiceItem[] = [
   },
   {
     id: "srv-8",
-    title: "বেস্ট স্টুডেন্ট পোর্টাল",
-    subtitle: "রোল হাজিরা, ফলাফল ও ডিজিটাল রিসোর্স ম্যানেজমেন্ট",
+    title: "স্মার্ট স্টুডেন্ট পোর্টাল",
+    subtitle: "ডিজিটাল QR আইডি কার্ড, হাজিরা ও ফি লেজার",
     icon: FaWindowMaximize,
-    href: "/login",
+    href: "/student/school-card",
   },
   {
     id: "tsrv-1",
     title: "১ ক্লিকে প্রশ্ন তৈরি",
-    subtitle: "৪র্থ–১২শ শ্রেণির NCTB প্রশ্নব্যাংক থেকে প্রশ্ন তৈরি",
+    subtitle: "প্লে–১০ম শ্রেণির NCTB প্রশ্নব্যাংক থেকে প্রশ্ন তৈরি",
     icon: FaPlus,
     href: "/teacher/new-question",
   },
@@ -116,14 +116,14 @@ const ALL_SERVICES: ServiceItem[] = [
   {
     id: "tsrv-5",
     title: "পার্সোনাল ডেটাবেজ",
-    subtitle: "নিজের প্রতিষ্ঠানের প্রশ্ন ও ব্যাচ সংরক্ষণ",
+    subtitle: "নিজের প্রতিষ্ঠানের প্রশ্ন ও শ্রেণি সংরক্ষণ",
     icon: FaDatabase,
     href: "/teacher/personal-database",
   },
   {
     id: "tsrv-6",
-    title: "অনলাইন ব্যাচ পরীক্ষা",
-    subtitle: "শিক্ষার্থীদের ইনভাইট করে অনলাইন ও অফলাইন এক্সাম",
+    title: "শ্রেণিভিত্তিক পরীক্ষা ব্যবস্থা",
+    subtitle: "স্কুল মূল্যায়ন ও অনলাইন-অফলাইন এক্সাম",
     icon: FaFileSignature,
     href: "/teacher/exams",
   },
@@ -136,7 +136,7 @@ const ALL_SERVICES: ServiceItem[] = [
   },
   {
     id: "tsrv-8",
-    title: "PDF to Booklet ও ৯০ দিন ট্রায়াল",
+    title: "PDF to Booklet মেকার",
     subtitle: "প্রতিষ্ঠানের প্রোফাইল ও বুকলেট মেকার সুবিধা",
     icon: FaBuildingColumns,
     href: "/teacher/pdf-tools/booklet",
@@ -168,8 +168,8 @@ export default function FeaturesGrid() {
           </div>
 
           <p className="text-xs sm:text-sm text-slate-500 max-w-xl mx-auto pt-1 font-medium">
-            শিক্ষার্থী, অভিভাবক ও শিক্ষকদের জন্য নীলফামারী ক্যাডেট একাডেমির আধুনিক ও
-            প্রযুক্তিনির্ভর সকল সেবাসমূহ
+            শিক্ষার্থী, অভিভাবক ও শিক্ষকদের জন্য নীলফামারী ক্যাডেট একাডেমির
+            আধুনিক ও প্রযুক্তিনির্ভর সকল সেবাসমূহ
           </p>
         </div>
 

@@ -9,30 +9,29 @@ export default function ModelTestShowcaseSection() {
     <section className="space-y-4 sm:space-y-6" suppressHydrationWarning>
       <div className="p-3.5 sm:p-8 lg:p-10 relative overflow-hidden bg-white/80 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-xs">
         {/* Ambient Top Glow */}
-        <div className="absolute top-0 right-0 w-80 h-80 bg-red-500/5 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-80 h-80 bg-nova-500/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-nova-500/5 rounded-full blur-3xl pointer-events-none" />
 
         {/* Section Header (Same layout on Mobile and Desktop, scaled down on mobile) */}
         <div className="flex flex-row items-center justify-between gap-2.5 sm:gap-6 pb-3 sm:pb-6 border-b border-slate-100">
           <div className="space-y-1 sm:space-y-2 flex-1 min-w-0">
-            <div className="inline-flex items-center gap-1 sm:gap-2 px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-red-100/80 text-[#C8102E] text-[9px] sm:text-xs font-black border border-red-200">
-              <FaFire className="w-2 h-2 sm:w-3 sm:h-3 text-red-600 animate-pulse" />
+            <div className="inline-flex items-center gap-1 sm:gap-2 px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-nova-50 text-[#772B91] text-[9px] sm:text-xs font-black border border-nova-200">
+              <FaFire className="w-2 h-2 sm:w-3 sm:h-3 text-[#772B91] animate-pulse" />
               <span>লাইভ মডেল টেস্ট ও কুইজ প্রস্তুতি</span>
             </div>
-            <h2 className="text-xs sm:text-2xl lg:text-3xl font-black text-[#772B91] tracking-tight leading-snug">
+            <h2 className="text-xs sm:text-2xl lg:text-3xl font-black text-slate-900 tracking-tight leading-snug">
               আজই তোমার প্রস্তুতি যাচাই করো —{" "}
-              <span className="text-[#C8102E]">অনলাইন MCQ টেস্ট</span>
+              <span className="text-[#772B91]">অনলাইন MCQ টেস্ট</span>
             </h2>
             <p className="text-[9px] sm:text-sm text-slate-600 font-medium max-w-2xl leading-relaxed line-clamp-2 sm:line-clamp-none">
-              ৪র্থ থেকে দ্বাদশ শ্রেণির প্রতিটি বিষয়ের অধ্যায়ভিত্তিক ফ্রি ও পেইড
-              পরীক্ষা। তাৎক্ষণিক স্বয়ংক্রিয় ফলাফল, সমাধান, মেধা তালিকা ও স্পেশাল
-              প্যাকেজ।
+              প্লে থেকে দশম শ্রেণির প্রতিটি বিষয়ের অধ্যায়ভিত্তিক ও স্কুল মূল্যায়ন
+              অনলাইন পরীক্ষা। তাৎক্ষণিক স্বয়ংক্রিয় ফলাফল, সমাধান ও মেধা তালিকা।
             </p>
           </div>
 
           <Link
             href="/quiz"
-            className="inline-flex items-center gap-1 sm:gap-2 px-2.5 py-1.5 sm:px-6 sm:py-3.5 bg-[#772B91]  hover:bg-[#A50D26] text-white font-black text-[10px] sm:text-sm rounded-lg sm:rounded-2xl shadow-sm sm:shadow-lg transition transform hover:-translate-y-0.5 active:scale-95 shrink-0 whitespace-nowrap"
+            className="inline-flex items-center gap-1 sm:gap-2 px-2.5 py-1.5 sm:px-6 sm:py-3.5 bg-[#772B91] hover:bg-[#5e2173] text-white font-black text-[10px] sm:text-sm rounded-lg sm:rounded-2xl shadow-sm sm:shadow-lg transition transform hover:-translate-y-0.5 active:scale-95 shrink-0 whitespace-nowrap"
           >
             <span>সবগুলো টেস্ট দেখুন</span>
             <FaArrowRight className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />

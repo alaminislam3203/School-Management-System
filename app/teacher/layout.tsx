@@ -63,10 +63,10 @@ const teacherPortalJsonLd = {
         },
         {
           "@type": "Question",
-          name: "টিচার পোর্টালের ফ্রি ট্রায়াল ও মাসিক খরচ কত?",
+          name: "শিক্ষক পোর্টাল ব্যবহারের জন্য কি কোনো সাবস্ক্রিপশন ফি লাগে?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "নতুন শিক্ষক ও প্রতিষ্ঠানের জন্য প্রথম ৩ মাস (৯০ দিন) সম্পূর্ণ ফ্রি ট্রায়াল (৳০)। এরপর মাসিক প্ল্যান মাত্র ৳৪৯ অথবা বাৎসরিক প্রো প্ল্যান ৳২৯৯।",
+            text: "না, নীলফামারী ক্যাডেট একাডেমির নিবন্ধিত ও অনুমোদিত সকল শিক্ষক সম্পূর্ণ বিনামূল্যে প্রশ্ন তৈরি, OMR স্ক্যানার, স্মার্টবোর্ড ও PDF টুলস ব্যবহার করতে পারবেন।",
           },
         },
       ],
@@ -141,10 +141,10 @@ export default async function TeacherLayout({
 
           {/* Right Status Badges & Quick Action Buttons */}
           <div className="flex items-center gap-2 sm:gap-3">
-            {/* Free Trial Countdown Badge */}
-            <div className="hidden md:flex items-center gap-1.5 px-3 py-1 rounded-full bg-yellow-50 border border-yellow-200/80 text-yellow-800 text-[11px] font-bold">
-              <FaClock className="w-3 h-3 text-yellow-600" />
-              <span>ফ্রি ট্রায়াল: {remainingDays} দিন বাকি</span>
+            {/* School Teacher Portal Badge */}
+            <div className="hidden md:flex items-center gap-1.5 px-3 py-1 rounded-full bg-nova-50 border border-nova-200 text-[#772B91] text-[11px] font-bold">
+              <FaBuildingColumns className="w-3 h-3 text-[#772B91]" />
+              <span>স্কুল শিক্ষক পোর্টাল</span>
             </div>
 
             {/* Quick Action: Create Question */}

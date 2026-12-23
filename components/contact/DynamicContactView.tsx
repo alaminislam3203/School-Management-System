@@ -112,15 +112,15 @@ export default function DynamicContactView({
   const contactReasons: ContactReason[] = [
     {
       id: "admission",
-      label: "ভর্তি ও কোচিং ব্যাচ",
+      label: "অনলাইন ভর্তি ও শ্রেণি",
       icon: FiBook,
-      description: "৪র্থ–১২শ শ্রেণি ও কোর্স",
+      description: "প্লে–১০ম শ্রেণি ভর্তি তথ্য",
     },
     {
       id: "teacher_portal",
-      label: "টিচার পোর্টাল ও ট্রায়াল",
+      label: "শিক্ষক পোর্টাল ও OMR",
       icon: FaChalkboardUser,
-      description: "৩ মাস ফ্রি, প্রশ্ন ও OMR",
+      description: "প্রশ্ন তৈরি, OMR ও ক্লাসরুম",
     },
     {
       id: "notes",
@@ -302,14 +302,14 @@ export default function DynamicContactView({
               rel="noopener noreferrer"
               className="group relative bg-slate-50/70 hover:bg-white rounded-2xl p-3.5 sm:p-5 lg:p-6 border border-slate-200/80 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
             >
-              <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center mb-3 sm:mb-5 text-white bg-[#0F2C59] group-hover:scale-105 group-hover:bg-[#772B91] transition-all duration-300 shadow-md">
+              <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center mb-3 sm:mb-5 text-white bg-[#772B91] group-hover:scale-105 group-hover:bg-[#5e2173] transition-all duration-300 shadow-md">
                 <IconComponent className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div className="space-y-0.5 sm:space-y-1">
                 <h3 className="text-xs sm:text-base font-bold text-slate-900 truncate">
                   {item.title}
                 </h3>
-                <p className="text-xs sm:text-sm font-semibold text-slate-800 group-hover:text-[#C8102E] transition-colors truncate">
+                <p className="text-xs sm:text-sm font-semibold text-slate-800 group-hover:text-[#772B91] transition-colors truncate">
                   {item.content}
                 </p>
                 <p className="text-[10px] sm:text-xs text-slate-500 leading-tight sm:leading-relaxed line-clamp-2 sm:line-clamp-none">
@@ -510,7 +510,7 @@ export default function DynamicContactView({
                         }
                         className={`text-left p-3 rounded-xl border transition-all duration-200 cursor-pointer ${
                           isSelected
-                            ? "border-[#0F2C59] bg-[#0F2C59] text-white shadow-md"
+                            ? "border-[#772B91] bg-[#772B91] text-white shadow-md"
                             : "border-slate-200 bg-white hover:border-slate-300 text-slate-700 hover:bg-slate-50"
                         }`}
                       >
@@ -563,7 +563,7 @@ export default function DynamicContactView({
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#0F2C59] hover:bg-[#772B91] text-white font-bold py-3 rounded-xl transition-all duration-200 shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="w-full bg-[#772B91] hover:bg-[#5e2173] text-white font-bold py-3 rounded-xl transition-all duration-200 shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {loading ? (
                   <>
@@ -606,7 +606,7 @@ export default function DynamicContactView({
 
         {/* Right Column: "Always Here" Info Box (5 cols) */}
         <div className="lg:col-span-5 h-full">
-          <div className="relative rounded-2xl p-7 sm:p-9 text-white shadow-xl overflow-hidden bg-gradient-to-br from-[#772B91] via-[#5e2173] to-[#3b124a] border border-[#772B91]">
+          <div className="relative rounded-2xl p-7 sm:p-9 text-white shadow-xl overflow-hidden bg-brand-gradient border border-[#772B91]">
             <div className="relative z-10 space-y-6">
               <div>
                 <span className="text-xs uppercase tracking-widest text-purple-200 font-bold">
@@ -726,22 +726,22 @@ export default function DynamicContactView({
                 আমাদের অবস্থান মানচিত্র
               </h4>
               <p className="text-xs text-slate-500">
-                Nilphamari Cadet Academy Coaching, Sadar - জুম্মাপাড়া, Nilphamari 5300
+                নীলফামারী ক্যাডেট একাডেমি — {displayAddress}
               </p>
             </div>
             <a
-              href="https://www.google.com/maps/search/?api=1&query=Shikkha+Nova+Coaching%2C+Sadar+-+%E0%A6%9C%E0%A7%81%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%BE%E0%A6%AA%E0%A6%BE%E0%A7%9C%E0%A6%BE%2C+Nilphamari+5300"
+              href={displayMapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-bold text-[#C8102E] hover:underline shrink-0 inline-flex items-center gap-1"
+              className="text-xs font-bold text-[#772B91] hover:underline shrink-0 inline-flex items-center gap-1"
             >
               গুগল ম্যাপে দেখুন →
             </a>
           </div>
           <div className="relative h-[240px] sm:h-[300px] md:h-[350px]">
             <iframe
-              title="Nilphamari Cadet Academy Coaching, Sadar - জুম্মাপাড়া, Nilphamari 5300"
-              src="https://www.google.com/maps?q=Shikkha+Nova+Coaching,+Sadar+-+%E0%A6%9C%E0%A7%81%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%BE%E0%A6%AA%E0%A6%BE%E0%A7%9C%E0%A6%BE,+Nilphamari+5300&output=embed"
+              title={`নীলফামারী ক্যাডেট একাডেমি - ${displayAddress}`}
+              src="https://www.google.com/maps?q=Anandababur+Pul,Nilphamari+Sadar,Nilphamari+5300&output=embed"
               className="w-full h-full grayscale-25 opacity-90 hover:grayscale-0 hover:opacity-100 transition-all duration-500"
               style={{ border: 0 }}
               loading="lazy"

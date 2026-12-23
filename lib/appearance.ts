@@ -46,9 +46,9 @@ export interface ThemePresetOption {
 export const DEFAULT_APPEARANCE: SiteAppearanceSettings = {
   themePreset: "default",
   primaryColor: "#772B91",
-  secondaryColor: "#0F2C59",
+  secondaryColor: "#5e2173",
   accentColor: "#772B91",
-  highlightColor: "#C8102E",
+  highlightColor: "#772B91",
   backgroundColor: "#F4F6F9",
   sidebarColor: "#051e36",
   banglaFont: "hind-siliguri",
@@ -62,11 +62,11 @@ export const THEME_PRESETS: ThemePresetOption[] = [
   {
     id: "default",
     name: "নীলফামারী ক্যাডেট একাডেমি ক্লাসিক (ডিফল্ট)",
-    subtitle: "নেভি ব্লু, ক্রিমসন রেড ও ইলেকট্রিক ব্লু",
+    subtitle: "রয়্যাল পার্পল (#772B91) থিম",
     primaryColor: "#772B91",
-    secondaryColor: "#0F2C59",
+    secondaryColor: "#5e2173",
     accentColor: "#772B91",
-    highlightColor: "#C8102E",
+    highlightColor: "#772B91",
     backgroundColor: "#F4F6F9",
     sidebarColor: "#051e36",
   },
@@ -315,20 +315,21 @@ html, body {
 .bg-nova-gradient, .bg-slogan-gradient {
   background: linear-gradient(135deg, ${s.highlightColor} 0%, ${s.primaryColor} 100%) !important;
 }
-[class*="bg-[#772B91]"] { background-color: ${s.accentColor} !important; }
-[class*="text-[#772B91]"] { color: ${s.accentColor} !important; }
-[class*="border-[#772B91]"] { border-color: ${s.accentColor} !important; }
-[class*="hover:bg-[#772B91]"]:hover { background-color: ${s.accentColor} !important; }
-[class*="hover:text-[#772B91]"]:hover { color: ${s.accentColor} !important; }
+[class*="bg-[#772B91]"], [class*="bg-nova-500"] { background-color: ${s.accentColor} !important; }
+[class*="text-[#772B91]"], [class*="text-nova-500"] { color: ${s.accentColor} !important; }
+[class*="border-[#772B91]"], [class*="border-nova-500"] { border-color: ${s.accentColor} !important; }
+[class*="hover:bg-[#772B91]"]:hover, [class*="hover:bg-nova-500"]:hover { background-color: ${s.accentColor} !important; }
+[class*="hover:text-[#772B91]"]:hover, [class*="hover:text-nova-500"]:hover { color: ${s.accentColor} !important; }
 
-[class*="bg-[#772B91]"], [class*="bg-[#0a192f]"] { background-color: ${s.primaryColor} !important; }
-[class*="text-[#772B91]"] { color: ${s.primaryColor} !important; }
-[class*="bg-[#0F2C59]"], [class*="bg-brand-700"] { background-color: ${s.secondaryColor} !important; }
-[class*="text-[#0F2C59]"], [class*="text-brand-700"], [class*="text-brand-800"] { color: ${s.secondaryColor} !important; }
+[class*="bg-[#5e2173]"], [class*="hover:bg-[#5e2173]"]:hover { background-color: ${s.secondaryColor} !important; }
+[class*="bg-[#772B91]"], [class*="bg-[#0a192f]"], [class*="bg-brand-700"] { background-color: ${s.primaryColor} !important; }
+[class*="text-[#772B91]"], [class*="text-brand-700"], [class*="text-brand-800"] { color: ${s.primaryColor} !important; }
+[class*="bg-[#0F2C59]"], [class*="bg-brand-800"] { background-color: ${s.secondaryColor} !important; }
+[class*="text-[#0F2C59]"] { color: ${s.secondaryColor} !important; }
 
 [class*="bg-[#C8102E]"], [class*="bg-nova-600"] { background-color: ${s.highlightColor} !important; }
 [class*="text-[#C8102E]"], [class*="text-nova-600"] { color: ${s.highlightColor} !important; }
-[class*="border-[#C8102E]"] { border-color: ${s.highlightColor} !important; }
+[class*="border-[#C8102E]"], [class*="border-nova-600"] { border-color: ${s.highlightColor} !important; }
 
 [class*="bg-[#051e36]"] { background-color: ${s.sidebarColor} !important; }
 `

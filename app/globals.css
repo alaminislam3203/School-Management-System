@@ -16,6 +16,11 @@
 }
 
 :root {
+  --sn-primary: #772B91;
+  --sn-secondary: #5e2173;
+  --sn-accent: #772B91;
+  --sn-highlight: #772B91;
+  --sn-bg: #F4F6F9;
   --font-exo2: 'Exo 2', sans-serif;
   --font-bn: var(--sn-font-bn, 'ClearBanglaOne', var(--font-hind-siliguri), sans-serif);
   --font-en: var(--sn-font-en, var(--font-exo2), sans-serif);

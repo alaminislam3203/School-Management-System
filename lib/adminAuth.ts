@@ -19,7 +19,9 @@ export async function getAdminIdentity(): Promise<AdminIdentity | null> {
       .trim();
     const userEmail = session.user.email.toLowerCase().trim();
     const isAdmin =
-      session.user.role === "ADMIN" || userEmail === adminEmail;
+      session.user.role === "ADMIN" ||
+      session.user.role === "TEACHER" ||
+      userEmail === adminEmail;
 
     if (!isAdmin) return null;
 

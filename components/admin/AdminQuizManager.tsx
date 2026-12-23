@@ -166,7 +166,6 @@ export default function AdminQuizManager() {
     | "list"
     | "add"
     | "bulk"
-    | "prices"
     | "covers"
     | "import-json"
     | "custom-exams"
@@ -216,13 +215,8 @@ export default function AdminQuizManager() {
     }
   }, [importAvailableSubjects, importTargetSubject]);
 
-  // Quiz Pricing & Special Packages Management State (SSR safe)
-  const [prices, setPrices] = useState<QuizPrices>(DEFAULT_QUIZ_PRICES);
-  const [packages, setPackages] = useState<QuizPackageItem[]>(
-    DEFAULT_QUIZ_PACKAGES,
-  );
+  // Cover Images Management State (SSR safe)
   const [covers, setCovers] = useState<QuizCovers>(DEFAULT_QUIZ_COVERS);
-  const [isSavingPrices, setIsSavingPrices] = useState<boolean>(false);
   const [isSavingCovers, setIsSavingCovers] = useState<boolean>(false);
   const [uploadingTarget, setUploadingTarget] = useState<string | null>(null);
 
@@ -245,42 +239,8 @@ export default function AdminQuizManager() {
     type: "success" | "error";
   } | null>(null);
 
-  // Load quiz prices and packages safely after mount
+  // Load quiz covers safely after mount
   useEffect(() => {
-    try {
-      const stored = getStoredQuizPrices();
-      if (stored) {
-        setPrices(stored);
-      }
-    } catch {}
-
-    try {
-      const storedPkgs = getStoredQuizPackages();
-      if (storedPkgs && storedPkgs.length > 0) {
-        setPackages(storedPkgs);
-      }
-    } catch {}
-
-    fetch("/api/quiz/prices")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data?.prices) {
-          setPrices(data.prices);
-          saveStoredQuizPrices(data.prices);
-        }
-      })
-      .catch(() => {});
-
-    fetch("/api/quiz/packages")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data?.packages && Array.isArray(data.packages)) {
-          setPackages(data.packages);
-          saveStoredQuizPackages(data.packages);
-        }
-      })
-      .catch(() => {});
-
     try {
       const storedCovers = getStoredQuizCovers();
       if (storedCovers) {
@@ -309,153 +269,6 @@ export default function AdminQuizManager() {
       })
       .catch(() => {});
   }, []);
-
-  // Save Quiz Prices & Special Packages Handler with Instant Toast Feedback
-  const handleSavePrices = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSavingPrices(true);
-    const saveToastId = toast.loading(
-      "সব মূল্য ও প্যাকেজ সংরক্ষণ করা হচ্ছে...",
-    );
-    try {
-      const [resPrices, resPackages, resCovers] = await Promise.all([
-        fetch("/api/quiz/prices", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(prices),
-        }),
-        fetch("/api/quiz/packages", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ packages }),
-        }),
-        fetch("/api/quiz/covers", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ covers }),
-        }),
-      ]);
-
-      const dataPrices = await resPrices.json();
-      const dataPackages = await resPackages.json();
-
-      if (resPrices.ok && resPackages.ok) {
-        saveStoredQuizPrices(prices);
-        saveStoredQuizPackages(packages);
-        saveStoredQuizCovers(covers);
-        toast.success(
-          dataPackages.message ||
-            "কুইজ ও স্পেশাল প্যাকেজ সফলভাবে সংরক্ষিত হয়েছে!",
-          {
-            id: saveToastId,
-            duration: 4000,
-          },
-        );
-        setMsg({
-          text: "কুইজের মূল্য ও স্পেশাল মডেল টেস্ট প্যাকেজ সফলভাবে সংরক্ষণ ও আপডেট করা হয়েছে!",
-          type: "success",
-        });
-      } else {
-        toast.error(
-          dataPrices.error ||
-            dataPackages.error ||
-            "মূল্য বা প্যাকেজ সংরক্ষণ ব্যর্থ হয়েছে।",
-          {
-            id: saveToastId,
-          },
-        );
-        setMsg({
-          text:
-            dataPrices.error || dataPackages.error || "সংরক্ষণ ব্যর্থ হয়েছে।",
-          type: "error",
-        });
-      }
-    } catch (err: any) {
-      toast.error(err.message || "নেটওয়ার্ক সংযোগে সমস্যা হয়েছে।", {
-        id: saveToastId,
-      });
-      setMsg({
-        text: err.message || "নেটওয়ার্ক সংযোগে সমস্যা হয়েছে।",
-        type: "error",
-      });
-    } finally {
-      setIsSavingPrices(false);
-    }
-  };
-
-  // Reset Prices to Defaults with Toast
-  const handleResetPricesToDefault = () => {
-    if (
-      !confirm(
-        "আপনি কি সকল কুইজ ও প্যাকেজের মূল্য মূল ডিফল্ট ফি-তে ফিরিয়ে নিতে চান?",
-      )
-    )
-      return;
-    setPrices(DEFAULT_QUIZ_PRICES);
-    saveStoredQuizPrices(DEFAULT_QUIZ_PRICES);
-    toast.success(
-      'কুইজের মূল্য ডিফল্ট অবস্থায় ফিরিয়ে আনা হয়েছে। সংরক্ষণ করতে "সব মূল্য সংরক্ষণ করুন" বাটনে ক্লিক করুন।',
-      {
-        duration: 4000,
-      },
-    );
-    setMsg({
-      text: 'কুইজের মূল্য ডিফল্ট অবস্থায় ফিরিয়ে আনা হয়েছে। সংরক্ষণ করতে "সব মূল্য সংরক্ষণ করুন" বাটনে ক্লিক করুন।',
-      type: "success",
-    });
-  };
-
-  // Package Management Handlers
-  const handleAddNewPackage = () => {
-    const newPkg: QuizPackageItem = {
-      id: `pkg_${Date.now()}`,
-      title: "নতুন স্পেশাল প্যাকেজ",
-      badge: "স্পেশাল অফার",
-      tagline: "মডেল টেস্ট ও পূর্ণাঙ্গ সমাধানের বিশেষ অফার।",
-      price: 100,
-      originalPrice: 180,
-      features: [
-        "পূর্ণাঙ্গ মডেল টেস্ট অ্যাক্সেস",
-        "তাৎক্ষণিক স্কোর ও গ্রেড শিট",
-        "ব্যাখ্যাসহ প্রতিটি প্রশ্নের সঠিক উত্তর",
-      ],
-      unlockScope: "single_class",
-      isPopular: false,
-      isActive: true,
-      accentColor: "red",
-    };
-    setPackages((prev) => [...prev, newPkg]);
-    toast.success(
-      "নতুন প্যাকেজ কার্ড যুক্ত করা হয়েছে! তথ্য পূরণ করে সংরক্ষণ বাটনে ক্লিক করুন।",
-    );
-  };
-
-  const handleUpdatePackage = (
-    id: string,
-    updates: Partial<QuizPackageItem>,
-  ) => {
-    setPackages((prev) =>
-      prev.map((pkg) => (pkg.id === id ? { ...pkg, ...updates } : pkg)),
-    );
-  };
-
-  const handleDeletePackage = (id: string) => {
-    if (!confirm("আপনি কি এই প্যাকেজটি মুছে ফেলতে চান?")) return;
-    setPackages((prev) => prev.filter((p) => p.id !== id));
-    toast.success("প্যাকেজটি তালিকা থেকে মুছে ফেলা হয়েছে।");
-  };
-
-  const handleResetPackagesToDefault = () => {
-    if (
-      !confirm(
-        "আপনি কি স্পেশাল মডেল টেস্ট প্যাকেজসমূহ মূল ডিফল্ট তালিকায় ফিরিয়ে নিতে চান?",
-      )
-    )
-      return;
-    setPackages(DEFAULT_QUIZ_PACKAGES);
-    saveStoredQuizPackages(DEFAULT_QUIZ_PACKAGES);
-    toast.success("প্যাকেজসমূহ ডিফল্ট অবস্থায় ফিরিয়ে আনা হয়েছে।");
-  };
 
   // Cover Image Handlers (PostgreSQL Database Persistence)
   const handleCoverUpload = async (
@@ -1608,19 +1421,6 @@ export default function AdminQuizManager() {
           <span className="px-1.5 py-0.2 bg-teal-200/80 text-teal-950 text-[10px] rounded-full font-black">
             নতুন
           </span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setActiveTab("prices")}
-          className={`px-4 py-2 rounded-2xl text-xs font-bold transition flex items-center gap-2 ${
-            activeTab === "prices"
-              ? "bg-gradient-to-r from-amber-600 to-amber-700 text-white shadow-sm"
-              : "bg-white hover:bg-slate-100 text-slate-700 border border-slate-200"
-          }`}
-        >
-          <FaCoins className="w-3.5 h-3.5 text-amber-400" />
-          <span>কুইজ ফি ও মূল্য নিয়ন্ত্রণ</span>
         </button>
 
         <button

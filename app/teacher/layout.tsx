@@ -1,4 +1,5 @@
 import React from "react";
+import { redirect } from "next/navigation";
 import TeacherSidebar, {
   TeacherMobileMenuButton,
 } from "@/components/teacher/TeacherSidebar";
@@ -80,6 +81,25 @@ export default async function TeacherLayout({
   children: React.ReactNode;
 }) {
   const session = await getServerSession(authOptions);
+  const role = String(
+    (session?.user as { role?: string } | undefined)?.role || ""
+  )
+    .toUpperCase()
+    .trim();
+  const adminEmail = (process.env.ADMIN_EMAIL || "ncasn2019@gmail.com")
+    .toLowerCase()
+    .trim();
+  const userEmail = String(session?.user?.email || "")
+    .toLowerCase()
+    .trim();
+  const isAllowed =
+    Boolean(session?.user) &&
+    (role === "ADMIN" || role === "TEACHER" || userEmail === adminEmail);
+
+  if (!isAllowed) {
+    redirect("/login?callbackUrl=/admin");
+  }
+
   const isLoggedIn = Boolean(session?.user);
   const userId = session?.user?.id || "";
   const institution = userId ? await getTeacherInstitution(userId) : null;

@@ -10,9 +10,9 @@ export const metadata = buildRouteMetadata({
   description: DESCRIPTION,
   path: "/gallery",
   keywords: [
-    "shikkhanova gallery",
+    "nilphamari cadet academy gallery",
     "ফটো গ্যালারি",
-    "photo gallery shikkha nova",
+    "photo gallery ncasn",
     "ক্যাম্পাস ছবি",
     "নীলফামারী ক্যাডেট একাডেমি গ্যালারি",
   ],

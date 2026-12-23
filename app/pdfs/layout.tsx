@@ -10,9 +10,9 @@ export const metadata = buildRouteMetadata({
   description: DESCRIPTION,
   path: "/pdfs",
   keywords: [
-    "shikkhanova pdf",
-    "shikkha nova pdf",
-    "shikkhanova handnotes",
+    "nilphamari cadet academy pdf",
+    "ncasn pdf",
+    "nilphamari cadet academy handnotes",
     "পিডিএফ হ্যান্ডনোট",
     "লেকচার শিট ডাউনলোড",
     "নীলফামারী ক্যাডেট একাডেমি শিট",

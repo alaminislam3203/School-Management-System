@@ -60,7 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/privacy-policy', changeFrequency: 'yearly', priority: 0.50 },
     { path: '/terms-and-conditions', changeFrequency: 'yearly', priority: 0.50 },
     { path: '/login', changeFrequency: 'monthly', priority: 0.60 },
-    { path: '/register', changeFrequency: 'monthly', priority: 0.65 },
+    { path: '/admission', changeFrequency: 'weekly', priority: 0.92 },
 
     // Smart Teacher Portal & Institution SaaS Tools (High SEO Priority)
     { path: '/teacher', changeFrequency: 'daily', priority: 0.96 },

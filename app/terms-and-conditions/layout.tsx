@@ -10,7 +10,7 @@ export const metadata = buildRouteMetadata({
   description: DESCRIPTION,
   path: "/terms-and-conditions",
   keywords: [
-    "shikkhanova terms",
+    "nilphamari cadet academy terms",
     "terms and conditions",
     "শর্তাবলী",
     "ব্যবহারের নিয়মাবলী",

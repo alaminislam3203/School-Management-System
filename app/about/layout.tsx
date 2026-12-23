@@ -17,7 +17,7 @@ export const metadata = buildRouteMetadata({
     "একাডেমি পরিচিতি",
     "নীলফামারী কোচিং সেন্টার",
     "আনন্দবাবুর পুল নীলফামারী",
-    "মোঃ সুজন হোসেন ",
+    "মোঃ সুজন হোসেন",
     "nilphamari cadet academy history",
   ],
   ogAlt: "নীলফামারী ক্যাডেট একাডেমি পরিচিতি",

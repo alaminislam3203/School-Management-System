@@ -10,7 +10,7 @@ export const metadata = buildRouteMetadata({
   description: DESCRIPTION,
   path: "/privacy-policy",
   keywords: [
-    "shikkhanova privacy policy",
+    "nilphamari cadet academy privacy policy",
     "privacy policy",
     "গোপনীয়তা নীতিমালা",
     "ডাটা নিরাপত্তা",

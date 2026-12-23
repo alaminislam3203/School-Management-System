@@ -10,12 +10,12 @@ export const metadata = buildRouteMetadata({
   description: DESCRIPTION,
   path: "/login",
   keywords: [
-    "shikkhanova login",
-    "shikkha nova login",
-    "shikkhanova sign in",
+    "nilphamari cadet academy login",
+    "ncasn login",
+    "nilphamari cadet academy sign in",
     "নীলফামারী ক্যাডেট একাডেমি লগইন",
-    "teacher login shikkhanova",
-    "student login shikkhanova",
+    "teacher login nilphamari cadet academy",
+    "student login nilphamari cadet academy",
   ],
   ogAlt: "নীলফামারী ক্যাডেট একাডেমি লগইন পোর্টাল",
 });

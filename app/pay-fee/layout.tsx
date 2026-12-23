@@ -10,9 +10,9 @@ export const metadata = buildRouteMetadata({
   description: DESCRIPTION,
   path: "/pay-fee",
   keywords: [
-    "shikkhanova pay fee",
-    "shikkha nova fee payment",
-    "কোচিং ফি পরিশোধ",
+    "nilphamari cadet academy pay fee",
+    "ncasn fee payment",
+    "স্কুল ফি পরিশোধ",
     "বিকাশ ফি প্রদান",
     "নগদ ফি প্রদান",
     "মানি রসিদ ডাউনলোড",

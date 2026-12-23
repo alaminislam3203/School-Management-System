@@ -10,9 +10,9 @@ export const metadata = buildRouteMetadata({
   description: DESCRIPTION,
   path: "/quiz",
   keywords: [
-    "shikkhanova quiz",
-    "shikkha nova quiz",
-    "shikkhanova model test",
+    "nilphamari cadet academy quiz",
+    "ncasn quiz",
+    "nilphamari cadet academy model test",
     "অনলাইন কুইজ",
     "নীলফামারী ক্যাডেট একাডেমি কুইজ",
     "mcq model test bd",

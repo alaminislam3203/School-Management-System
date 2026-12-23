@@ -10,8 +10,8 @@ export const metadata = buildRouteMetadata({
   description: DESCRIPTION,
   path: "/videos",
   keywords: [
-    "shikkhanova videos",
-    "shikkha nova youtube",
+    "nilphamari cadet academy videos",
+    "ncasn youtube",
     "ভিডিও ক্লাস",
     "video lessons bangla",
     "class 9 10 math video",

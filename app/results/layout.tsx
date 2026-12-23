@@ -10,13 +10,13 @@ export const metadata = buildRouteMetadata({
   description: DESCRIPTION,
   path: "/results",
   keywords: [
-    "shikkhanova result",
-    "shikkha nova result",
-    "shikkhanova marksheet",
-    "কোচিং পরীক্ষার রেজাল্ট",
+    "nilphamari cadet academy result",
+    "ncasn result",
+    "nilphamari cadet academy marksheet",
+    "স্কুল পরীক্ষার রেজাল্ট",
     "নীলফামারী ক্যাডেট একাডেমি রেজাল্ট",
     "রোল নম্বর রেজাল্ট",
-    "নীলফামারী কোচিং রেজাল্ট",
+    "নীলফামারী ক্যাডেট একাডেমি মার্কশিট",
   ],
   ogAlt: "নীলফামারী ক্যাডেট একাডেমি পরীক্ষার ফলাফল ও মার্কশিট",
 });

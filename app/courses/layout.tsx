@@ -10,8 +10,8 @@ export const metadata = buildRouteMetadata({
   description: DESCRIPTION,
   path: "/courses",
   keywords: [
-    "shikkhanova courses",
-    "shikkha nova courses",
+    "nilphamari cadet academy courses",
+    "ncasn courses",
     "অনলাইন কোর্স বাংলাদেশ",
     "এসএসসি ও এইচএসসি ব্যাচ",
     "স্কিলস ও আইটি কোর্স",

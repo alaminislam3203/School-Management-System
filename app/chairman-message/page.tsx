@@ -47,17 +47,17 @@ export default function ChairmanMessagePage() {
         <div className="flex flex-col md:flex-row items-center md:items-start gap-8 lg:gap-12">
           {/* Left: Circular Headshot Photo with Yellow & Salmon Pastel Shapes */}
           <div className="relative shrink-0 flex items-center justify-center p-3">
-            {/* Top-Left Yellow Circle */}
-            <div className="absolute top-0 left-0 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#FFE566] pointer-events-none opacity-90" />
+            {/* Top-Left Dynamic Theme Circle */}
+            <div className="absolute top-0 left-0 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-nova-100 pointer-events-none opacity-90" />
 
-            {/* Bottom-Right Soft Pink / Peach Circle */}
-            <div className="absolute bottom-0 right-0 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#FFB3BA] pointer-events-none opacity-85" />
+            {/* Bottom-Right Dynamic Accent Circle */}
+            <div className="absolute bottom-0 right-0 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#772B91]/20 pointer-events-none opacity-90" />
 
             {/* Circular Headshot Photo */}
-            <div className="relative z-10 w-48 h-48 sm:w-56 sm:h-56 rounded-full overflow-hidden bg-slate-100 shadow-md border-4 border-white">
+            <div className="relative z-10 w-48 h-48 sm:w-56 sm:h-56 rounded-full overflow-hidden bg-slate-100 shadow-lg border-4 border-white ring-2 ring-[#772B91]/25">
               <img
                 src={director.image || "/chairman.webp"}
-                alt={director.name || "মোঃ সুজন হোসেন "}
+                alt={director.name || "মোঃ সুজন হোসেন"}
                 className="w-full h-full object-cover object-top"
                 onError={(e) => {
                   (e.target as HTMLElement).style.display = "none";
@@ -68,54 +68,54 @@ export default function ChairmanMessagePage() {
 
           {/* Right: Info, Socials, Salutation & First Paragraph */}
           <div className="flex-1 min-w-0 space-y-3 pt-1 text-center md:text-left">
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111827] tracking-tight">
-              {director.name || "মোঃ সুজন হোসেন "}
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#772B91] tracking-tight">
+              {director.name || "মোঃ সুজন হোসেন"}
             </h1>
 
-            <p className="text-sm sm:text-[15px] font-semibold text-slate-700">
+            <p className="text-sm sm:text-[15px] font-bold text-slate-700">
               {director.designation ||
-                "প্রতিষ্ঠাতা ও পরিচালক - নীলফামারী ক্যাডেট একাডেমি"}
+                "প্রতিষ্ঠাতা ও পরিচালক — নীলফামারী ক্যাডেট একাডেমি"}
             </p>
 
             <div className="pt-0.5 space-y-1 text-xs sm:text-sm text-slate-600 font-medium">
               <p>
-                <strong className="text-slate-800">Email :</strong>{" "}
+                <strong className="text-slate-800">ইমেইল :</strong>{" "}
                 <a
                   href={`mailto:${director.email || "ncasn2019@gmail.com"}`}
-                  className="hover:underline text-slate-700"
+                  className="hover:underline text-[#772B91] font-semibold"
                 >
                   {director.email || "ncasn2019@gmail.com"}
                 </a>
               </p>
               <p>
-                <strong className="text-slate-800">Phone :</strong>{" "}
+                <strong className="text-slate-800">ফোন :</strong>{" "}
                 <a
                   href={`tel:${director.phone || "01723464173"}`}
-                  className="hover:underline text-slate-700 font-mono"
+                  className="hover:underline text-[#772B91] font-mono font-semibold"
                 >
                   {director.phone || "01723464173"}
                 </a>
               </p>
             </div>
 
-            {/* Social Icons: Facebook, Instagram (Requested), YouTube */}
+            {/* Social Icons: Facebook, Instagram, YouTube */}
             <div className="pt-1.5 flex items-center justify-center md:justify-start gap-2">
               <a
                 href="https://facebook.com/ncasn2019"
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Facebook"
-                className="w-7 h-7 rounded-full bg-slate-100 hover:bg-[#1877F2] text-slate-600 hover:text-white flex items-center justify-center transition shadow-2xs text-xs"
+                className="w-8 h-8 rounded-full bg-nova-50 hover:bg-[#772B91] text-[#772B91] hover:text-white flex items-center justify-center transition shadow-2xs text-xs border border-nova-200"
               >
                 <FaFacebookF />
               </a>
 
               <a
-                href="https://www.instagram.com/shikkhanova?exln=ZzV0dGhqcXB5Z2k0"
+                href="https://www.instagram.com/ncasn2019"
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Instagram"
-                className="w-7 h-7 rounded-full bg-slate-100 hover:bg-[#E4405F] text-slate-600 hover:text-white flex items-center justify-center transition shadow-2xs text-xs"
+                className="w-8 h-8 rounded-full bg-nova-50 hover:bg-[#772B91] text-[#772B91] hover:text-white flex items-center justify-center transition shadow-2xs text-xs border border-nova-200"
               >
                 <FaInstagram />
               </a>
@@ -125,16 +125,16 @@ export default function ChairmanMessagePage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 title="YouTube"
-                className="w-7 h-7 rounded-full bg-slate-100 hover:bg-[#FF0000] text-slate-600 hover:text-white flex items-center justify-center transition shadow-2xs text-xs"
+                className="w-8 h-8 rounded-full bg-nova-50 hover:bg-[#772B91] text-[#772B91] hover:text-white flex items-center justify-center transition shadow-2xs text-xs border border-nova-200"
               >
                 <FaYoutube />
               </a>
             </div>
 
-            {/* Salutation & Paragraph 1 placed on the right next to photo (exact screenshot layout) */}
+            {/* Salutation & Paragraph 1 */}
             <div className="pt-3 space-y-2">
-              <h2 className="text-sm sm:text-[15.5px] font-bold text-slate-900">
-                স্নেহাস্পদ ছাত্র-ছাত্রী ভাই ও বোনেরা,
+              <h2 className="text-sm sm:text-[15.5px] font-bold text-[#772B91]">
+                স্নেহাস্পদ শিক্ষার্থী ও সম্মানিত অভিভাবকবৃন্দ,
               </h2>
 
               <p className="text-xs sm:text-[14px] md:text-[15px] text-[#222222] leading-relaxed sm:leading-[2.05] text-justify font-normal">
@@ -204,16 +204,16 @@ export default function ChairmanMessagePage() {
             BOTTOM: Two-Column Credentials & Designations (Square Bullets)
             (Exact match to Reference Screenshot Signature Area)
         ───────────────────────────────────────────────────────────── */}
-        <div className="pt-4 space-y-4">
-          <h3 className="text-lg sm:text-xl font-bold text-slate-900">
-            {director.name || "মোঃ সুজন হোসেন "}
+        <div className="pt-4 space-y-4 border-t border-slate-200/80">
+          <h3 className="text-lg sm:text-xl font-bold text-[#772B91]">
+            {director.name || "মোঃ সুজন হোসেন"}
           </h3>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-20 gap-y-2 text-xs sm:text-[13px] text-slate-800 leading-relaxed">
             {/* Column 1 */}
             <div className="space-y-2">
               <div className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 bg-[#222222] mt-2 shrink-0 rounded-xs" />
+                <span className="w-1.5 h-1.5 bg-[#772B91] mt-2 shrink-0 rounded-xs" />
                 <p>
                   <strong>প্রতিষ্ঠাতা ও পরিচালক</strong> - নীলফামারী ক্যাডেট
                   একাডেমি
@@ -221,7 +221,7 @@ export default function ChairmanMessagePage() {
               </div>
 
               <div className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 bg-[#222222] mt-2 shrink-0 rounded-xs" />
+                <span className="w-1.5 h-1.5 bg-[#772B91] mt-2 shrink-0 rounded-xs" />
                 <p>
                   <strong>প্রধান সমন্বয়ক ও গণিত প্রশিক্ষক</strong> - নীলফামারী
                   ক্যাডেট একাডেমি একাডেমিক টিম
@@ -229,7 +229,7 @@ export default function ChairmanMessagePage() {
               </div>
 
               <div className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 bg-[#222222] mt-2 shrink-0 rounded-xs" />
+                <span className="w-1.5 h-1.5 bg-[#772B91] mt-2 shrink-0 rounded-xs" />
                 <p>
                   <strong>কারিকুলাম ও শিট গবেষক</strong> - এনসিটিবি নতুন
                   পাঠ্যক্রম
@@ -237,14 +237,14 @@ export default function ChairmanMessagePage() {
               </div>
 
               <div className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 bg-[#222222] mt-2 shrink-0 rounded-xs" />
+                <span className="w-1.5 h-1.5 bg-[#772B91] mt-2 shrink-0 rounded-xs" />
                 <p>
                   <strong>সদস্য</strong> - বাংলাদেশ গণিত একাডেমি ফোরাম
                 </p>
               </div>
 
               <div className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 bg-[#222222] mt-2 shrink-0 rounded-xs" />
+                <span className="w-1.5 h-1.5 bg-[#772B91] mt-2 shrink-0 rounded-xs" />
                 <p>
                   <strong>সংকলক ও সম্পাদক</strong> - নীলফামারী ক্যাডেট একাডেমি
                   এক্সক্লুসিভ শিট সিরিজ
@@ -255,7 +255,7 @@ export default function ChairmanMessagePage() {
             {/* Column 2 */}
             <div className="space-y-2">
               <div className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 bg-[#222222] mt-2 shrink-0 rounded-xs" />
+                <span className="w-1.5 h-1.5 bg-[#772B91] mt-2 shrink-0 rounded-xs" />
                 <p>
                   <strong>প্রতিষ্ঠাতা</strong> - নীলফামারী ক্যাডেট একাডেমি
                   ডিজিটাল রেজাল্ট ও লার্নিং পোর্টাল
@@ -263,7 +263,7 @@ export default function ChairmanMessagePage() {
               </div>
 
               <div className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 bg-[#222222] mt-2 shrink-0 rounded-xs" />
+                <span className="w-1.5 h-1.5 bg-[#772B91] mt-2 shrink-0 rounded-xs" />
                 <p>
                   <strong>প্রধান মেন্টর</strong> - ইনটেনসিভ কেয়ার ও মেধা বৃত্তি
                   উইং
@@ -271,14 +271,14 @@ export default function ChairmanMessagePage() {
               </div>
 
               <div className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 bg-[#222222] mt-2 shrink-0 rounded-xs" />
+                <span className="w-1.5 h-1.5 bg-[#772B91] mt-2 shrink-0 rounded-xs" />
                 <p>
                   <strong>ক্যারিয়ার ও একাডেমিক কাউন্সেলর</strong>
                 </p>
               </div>
 
               <div className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 bg-[#222222] mt-2 shrink-0 rounded-xs" />
+                <span className="w-1.5 h-1.5 bg-[#772B91] mt-2 shrink-0 rounded-xs" />
                 <p>
                   <strong>পরিচালক</strong> - নীলফামারী ক্যাডেট একাডেমি মডেল
                   টেস্ট ও অলিম্পিয়াড ক্লাব
@@ -286,10 +286,10 @@ export default function ChairmanMessagePage() {
               </div>
 
               <div className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 bg-[#222222] mt-2 shrink-0 rounded-xs" />
+                <span className="w-1.5 h-1.5 bg-[#772B91] mt-2 shrink-0 rounded-xs" />
                 <p>
                   <strong>শিক্ষা উদ্যোক্তা ও সমাজসেবক</strong> - আনন্দবাবুর পুল,
-                  নীলফামারী
+                  নীলফামারী সদর
                 </p>
               </div>
             </div>

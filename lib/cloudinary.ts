@@ -1,4 +1,5 @@
 import crypto from 'crypto';
+import sharp from 'sharp';
 import { getEffectiveEnvBatch } from '@/lib/envConfig';
 
 /**
@@ -28,7 +29,7 @@ export function isCloudinaryConfigured(): boolean {
  */
 export async function uploadToCloudinary(
   fileInput: Buffer | string,
-  folder = 'shikkha_nova/avatars',
+  folder = 'nilphamari_cadet_academy/avatars',
   publicIdPrefix?: string,
   options?: { isPdf?: boolean }
 ): Promise<string> {
@@ -54,15 +55,15 @@ export async function uploadToCloudinary(
     timestamp,
   };
 
-  let cleanPublicId: string | undefined;
+  let cleanPublicId: string;
+  const randSuffix = crypto.randomBytes(2).toString('hex');
   if (publicIdPrefix) {
-    const baseId = `${publicIdPrefix.replace(/[^a-zA-Z0-9_-]/g, '-').slice(0, 40)}-${Date.now()}`;
+    const baseId = `nca-${publicIdPrefix.replace(/[^a-zA-Z0-9_-]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'img'}-${Date.now()}-${randSuffix}`;
     cleanPublicId = isPdf ? `${baseId}.pdf` : baseId;
-    paramsToSign.public_id = cleanPublicId;
-  } else if (isPdf) {
-    cleanPublicId = `pdf-${Date.now()}.pdf`;
-    paramsToSign.public_id = cleanPublicId;
+  } else {
+    cleanPublicId = isPdf ? `nca-pdf-${Date.now()}-${randSuffix}.pdf` : `nca-img-${Date.now()}-${randSuffix}`;
   }
+  paramsToSign.public_id = cleanPublicId;
 
   // Generate SHA-1 signature according to Cloudinary specification:
   // Sort alphabetically: key1=value1&key2=value2<api_secret>
@@ -70,15 +71,60 @@ export async function uploadToCloudinary(
   const stringToSign = sortedKeys.map((k) => `${k}=${paramsToSign[k]}`).join('&') + apiSecret;
   const signature = crypto.createHash('sha1').update(stringToSign).digest('hex');
 
-  // Prepare file data URI
+  // Silently optimize image buffer with sharp (auto-orient, resize max 1600px, WebP compression)
   const defaultMime = isPdf ? 'application/pdf' : 'image/jpeg';
   let fileData: string;
-  if (Buffer.isBuffer(fileInput)) {
-    fileData = `data:${defaultMime};base64,${fileInput.toString('base64')}`;
-  } else if (fileInput.startsWith('data:')) {
-    fileData = fileInput;
+  if (!isPdf) {
+    let rawBuf: Buffer | null = null;
+    let isSvgOrGif = false;
+    if (Buffer.isBuffer(fileInput)) {
+      rawBuf = fileInput;
+    } else if (typeof fileInput === 'string') {
+      if (/^data:image\/(svg\+xml|gif)/i.test(fileInput)) {
+        isSvgOrGif = true;
+      } else {
+        const b64 = fileInput.includes(',') ? fileInput.split(',')[1] : fileInput;
+        rawBuf = Buffer.from(b64, 'base64');
+      }
+    }
+
+    if (rawBuf && !isSvgOrGif) {
+      const headStr = rawBuf.subarray(0, 128).toString('utf8').trimStart();
+      if (headStr.startsWith('<svg') || headStr.startsWith('GIF8')) {
+        isSvgOrGif = true;
+      }
+    }
+
+    if (rawBuf && !isSvgOrGif) {
+      try {
+        const optimizedBuf = await sharp(rawBuf)
+          .rotate()
+          .resize(1600, 1600, { fit: 'inside', withoutEnlargement: true })
+          .webp({ quality: 82 })
+          .toBuffer();
+        fileData = `data:image/webp;base64,${optimizedBuf.toString('base64')}`;
+      } catch {
+        fileData = Buffer.isBuffer(fileInput)
+          ? `data:${defaultMime};base64,${fileInput.toString('base64')}`
+          : fileInput.startsWith('data:')
+            ? fileInput
+            : `data:${defaultMime};base64,${fileInput}`;
+      }
+    } else {
+      fileData = Buffer.isBuffer(fileInput)
+        ? `data:${defaultMime};base64,${fileInput.toString('base64')}`
+        : fileInput.startsWith('data:')
+          ? fileInput
+          : `data:${defaultMime};base64,${fileInput}`;
+    }
   } else {
-    fileData = `data:${defaultMime};base64,${fileInput}`;
+    if (Buffer.isBuffer(fileInput)) {
+      fileData = `data:${defaultMime};base64,${fileInput.toString('base64')}`;
+    } else if (fileInput.startsWith('data:')) {
+      fileData = fileInput;
+    } else {
+      fileData = `data:${defaultMime};base64,${fileInput}`;
+    }
   }
 
   // Payload for Cloudinary REST API
@@ -117,9 +163,9 @@ export async function uploadToCloudinary(
     throw new Error('Cloudinary secure URL পাওয়া যায়নি');
   }
 
-  // Automatically optimize image URLs with f_auto,q_auto,w_600,c_limit (fastest web loading, lowest bandwidth)
+  // Automatically optimize image URLs with f_auto,q_auto
   if (!isPdf && typeof data.secure_url === 'string' && data.secure_url.includes('/upload/')) {
-    return data.secure_url.replace('/upload/', '/upload/f_auto,q_auto,w_600,c_limit/');
+    return data.secure_url.replace('/upload/', '/upload/f_auto,q_auto/');
   }
 
   return data.secure_url;

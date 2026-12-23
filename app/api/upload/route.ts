@@ -104,7 +104,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const folder = (formData.get('folder') as string | null) || 'shikkha_nova/general';
+    const folder = (formData.get('folder') as string | null) || 'nilphamari_cadet_academy/general';
 
     const baseName =
       file.name
@@ -114,9 +114,9 @@ export async function POST(req: Request) {
 
     let finalUrl = await uploadToCloudinary(buffer, folder, baseName, { isPdf: false });
 
-    // Guarantee modern WebP/AVIF auto-compression and optimized card width for web performance
+    // Guarantee modern WebP/AVIF auto-compression on Cloudinary delivery URL
     if (finalUrl.includes('cloudinary.com') && finalUrl.includes('/upload/') && !finalUrl.includes('/f_auto')) {
-      finalUrl = finalUrl.replace('/upload/', '/upload/f_auto,q_auto,w_600,c_limit/');
+      finalUrl = finalUrl.replace('/upload/', '/upload/f_auto,q_auto/');
     }
 
     return NextResponse.json({

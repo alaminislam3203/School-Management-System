@@ -269,7 +269,7 @@ export default function Footer() {
                     href="/admission"
                     className="hover:text-[#772B91] transition-colors flex items-center gap-2 group"
                   >
-                    <span className="font-bold text-emerald-700 group-hover:text-[#772B91]">
+                    <span className="font-bold text-[#772B91]">
                       অনলাইন ভর্তি আবেদন
                     </span>
                   </Link>

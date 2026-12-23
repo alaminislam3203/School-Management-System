@@ -332,6 +332,7 @@ ${hasCustomBg ? `html, body { background-color: ${s.backgroundColor} !important;
 [class^="bg-[#772B91]"]:not([class*="bg-[#772B91]/"]), [class*=" bg-[#772B91]"]:not([class*="bg-[#772B91]/"]),
 [class^="bg-nova-500"]:not([class*="bg-nova-500/"]), [class*=" bg-nova-500"]:not([class*="bg-nova-500/"]) { background-color: ${s.accentColor} !important; }
 [class*="bg-[#772B91]/5"], [class*="bg-[#772B91]/10"], [class*="bg-nova-500/5"], [class*="bg-nova-500/10"] { background-color: color-mix(in srgb, ${s.accentColor} 10%, transparent) !important; }
+[class*="bg-[#772B91]/80"], [class*="bg-[#772B91]/90"], [class*="bg-nova-500/80"], [class*="bg-nova-500/90"] { background-color: color-mix(in srgb, ${s.accentColor} 90%, transparent) !important; }
 [class^="text-[#772B91]"], [class*=" text-[#772B91]"],
 [class^="text-nova-500"], [class*=" text-nova-500"] { color: ${s.accentColor} !important; }
 [class^="border-[#772B91]"], [class*=" border-[#772B91]"],

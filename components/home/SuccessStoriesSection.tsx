@@ -171,7 +171,7 @@ export default function SuccessStoriesSection() {
             className={`px-3.5 py-1.5 rounded-sm text-xs font-bold transition-all whitespace-nowrap ${
               selectedClass === tab.value
                 ? "bg-[#772B91] text-white shadow-xs"
-                : "bg-white text-slate-700 hover:text-[#C8102E] hover:bg-red-50 border border-slate-200/90"
+                : "bg-white text-slate-700 hover:text-[#772B91] hover:bg-nova-50 border border-slate-200/90"
             }`}
           >
             {tab.label}
@@ -193,7 +193,7 @@ export default function SuccessStoriesSection() {
           onClick={() => handleScroll("left")}
           title="পূর্ববর্তী শিক্ষার্থী"
           aria-label="Previous Student"
-          className="absolute left-0 sm:-left-3 top-1/2 -translate-y-1/2 z-20 w-6 sm:w-8 h-9 sm:h-12 bg-[#772B91]/90 hover:bg-[#A50D26] text-white flex items-center justify-center shadow-lg transition-all rounded-xs focus:outline-none"
+          className="absolute left-0 sm:-left-3 top-1/2 -translate-y-1/2 z-20 w-6 sm:w-8 h-9 sm:h-12 bg-[#772B91] hover:bg-[#5e2173] text-white flex items-center justify-center shadow-lg transition-all rounded-xs focus:outline-none"
         >
           <FaChevronLeft className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />
         </button>
@@ -204,7 +204,7 @@ export default function SuccessStoriesSection() {
           onClick={() => handleScroll("right")}
           title="পরবর্তী শিক্ষার্থী"
           aria-label="Next Student"
-          className="absolute right-0 sm:-right-3 top-1/2 -translate-y-1/2 z-20 w-6 sm:w-8 h-9 sm:h-12 bg-[#772B91]/90 hover:bg-[#A50D26] text-white flex items-center justify-center shadow-lg transition-all rounded-xs focus:outline-none"
+          className="absolute right-0 sm:-right-3 top-1/2 -translate-y-1/2 z-20 w-6 sm:w-8 h-9 sm:h-12 bg-[#772B91] hover:bg-[#5e2173] text-white flex items-center justify-center shadow-lg transition-all rounded-xs focus:outline-none"
         >
           <FaChevronRight className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />
         </button>

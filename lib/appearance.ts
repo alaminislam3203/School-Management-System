@@ -329,8 +329,9 @@ ${hasCustomBg ? `html, body { background-color: ${s.backgroundColor} !important;
 .bg-nova-gradient, .bg-slogan-gradient {
   background: linear-gradient(135deg, ${s.highlightColor} 0%, ${s.primaryColor} 100%) !important;
 }
-[class^="bg-[#772B91]"], [class*=" bg-[#772B91]"],
-[class^="bg-nova-500"], [class*=" bg-nova-500"] { background-color: ${s.accentColor} !important; }
+[class^="bg-[#772B91]"]:not([class*="bg-[#772B91]/"]), [class*=" bg-[#772B91]"]:not([class*="bg-[#772B91]/"]),
+[class^="bg-nova-500"]:not([class*="bg-nova-500/"]), [class*=" bg-nova-500"]:not([class*="bg-nova-500/"]) { background-color: ${s.accentColor} !important; }
+[class*="bg-[#772B91]/5"], [class*="bg-[#772B91]/10"], [class*="bg-nova-500/5"], [class*="bg-nova-500/10"] { background-color: color-mix(in srgb, ${s.accentColor} 10%, transparent) !important; }
 [class^="text-[#772B91]"], [class*=" text-[#772B91]"],
 [class^="text-nova-500"], [class*=" text-nova-500"] { color: ${s.accentColor} !important; }
 [class^="border-[#772B91]"], [class*=" border-[#772B91]"],
@@ -338,13 +339,14 @@ ${hasCustomBg ? `html, body { background-color: ${s.backgroundColor} !important;
 [class*="hover:bg-[#772B91]"]:hover, [class*="hover:bg-nova-500"]:hover { background-color: ${s.accentColor} !important; }
 [class*="hover:text-[#772B91]"]:hover, [class*="hover:text-nova-500"]:hover { color: ${s.accentColor} !important; }
 
-[class^="bg-[#5e2173]"], [class*=" bg-[#5e2173]"], [class*="hover:bg-[#5e2173]"]:hover { background-color: ${s.secondaryColor} !important; }
-[class^="bg-[#0a192f]"], [class*=" bg-[#0a192f]"],
-[class^="bg-brand-700"], [class*=" bg-brand-700"] { background-color: ${s.primaryColor} !important; }
+[class^="bg-[#5e2173]"]:not([class*="bg-[#5e2173]/"]), [class*=" bg-[#5e2173]"]:not([class*="bg-[#5e2173]/"]), [class*="hover:bg-[#5e2173]"]:hover { background-color: ${s.secondaryColor} !important; }
+[class^="bg-[#0a192f]"]:not([class*="bg-[#0a192f]/"]), [class*=" bg-[#0a192f]"]:not([class*="bg-[#0a192f]/"]),
+[class^="bg-brand-700"]:not([class*="bg-brand-700/"]), [class*=" bg-brand-700"]:not([class*="bg-brand-700/"]) { background-color: ${s.primaryColor} !important; }
 [class^="text-brand-700"], [class*=" text-brand-700"],
 [class^="text-brand-800"], [class*=" text-brand-800"] { color: ${s.primaryColor} !important; }
-[class^="bg-[#0F2C59]"], [class*=" bg-[#0F2C59]"],
-[class^="bg-brand-800"], [class*=" bg-brand-800"] { background-color: ${s.secondaryColor} !important; }
+[class^="bg-[#0F2C59]"]:not([class*="bg-[#0F2C59]/"]), [class*=" bg-[#0F2C59]"]:not([class*="bg-[#0F2C59]/"]),
+[class^="bg-brand-800"]:not([class*="bg-brand-800/"]), [class*=" bg-brand-800"]:not([class*="bg-brand-800/"]) { background-color: ${s.secondaryColor} !important; }
+[class*="bg-[#0F2C59]/5"], [class*="bg-[#0F2C59]/10"] { background-color: color-mix(in srgb, ${s.secondaryColor} 10%, transparent) !important; }
 [class^="text-[#0F2C59]"], [class*=" text-[#0F2C59]"] { color: ${s.secondaryColor} !important; }
 
 [class*="from-[#772B91]"] {
@@ -353,8 +355,8 @@ ${hasCustomBg ? `html, body { background-color: ${s.backgroundColor} !important;
   --tw-gradient-stops: var(--tw-gradient-from), ${s.secondaryColor} var(--tw-gradient-via-position, 50%), var(--tw-gradient-to) !important;
 }
 
-[class^="bg-[#C8102E]"], [class*=" bg-[#C8102E]"],
-[class^="bg-nova-600"], [class*=" bg-nova-600"] { background-color: ${s.highlightColor} !important; }
+[class^="bg-[#C8102E]"]:not([class*="bg-[#C8102E]/"]), [class*=" bg-[#C8102E]"]:not([class*="bg-[#C8102E]/"]),
+[class^="bg-nova-600"]:not([class*="bg-nova-600/"]), [class*=" bg-nova-600"]:not([class*="bg-nova-600/"]) { background-color: ${s.highlightColor} !important; }
 [class^="text-[#C8102E]"], [class*=" text-[#C8102E]"],
 [class^="text-nova-600"], [class*=" text-nova-600"] { color: ${s.highlightColor} !important; }
 [class*="hover:text-[#C8102E]"]:hover, [class*="hover:text-nova-600"]:hover { color: ${s.highlightColor} !important; }

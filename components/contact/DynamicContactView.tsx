@@ -263,7 +263,7 @@ export default function DynamicContactView({
       {/* 1. Header Section */}
       <div className="text-center mb-10 sm:mb-14">
         <div className="inline-block mb-3">
-          <span className="text-xs font-bold tracking-widest text-[#0F2C59] px-4 py-1.5 rounded-full border border-[#0F2C59]/20 bg-[#0F2C59]/5">
+          <span className="text-xs font-bold tracking-widest text-[#772B91] px-4 py-1.5 rounded-full border border-[#772B91]/25 bg-white shadow-2xs">
             সরাসরি যোগাযোগ ও ইনকোয়ারি সেন্টার
           </span>
         </div>

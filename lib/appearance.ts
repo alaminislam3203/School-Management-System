@@ -408,6 +408,9 @@ ${hasCustomBg ? `html, body { background-color: ${s.backgroundColor} !important;
 [class*="border-red-100"], [class*="border-red-200"], [class*="border-red-500"], [class*="border-red-600"] { border-color: color-mix(in srgb, ${s.accentColor} 35%, transparent) !important; }
 
 [class^="bg-[#051e36]"], [class*=" bg-[#051e36]"], .admin-sidebar { background-color: ${s.sidebarColor} !important; }
+
+/* Ensure hover:text-white / group-hover:text-white always wins over !important text-* overrides */
+[class*="hover:text-white"]:hover, .group:hover [class*="group-hover:text-white"] { color: #ffffff !important; }
 `;
 
   const cardRadiusCss =

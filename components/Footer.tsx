@@ -419,7 +419,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label="Facebook"
                   title="Facebook"
-                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-blue-50 text-[#1877F2] hover:bg-[#1877F2] hover:text-white flex items-center justify-center transition-all duration-200 border border-blue-100 shadow-2xs hover:scale-105 hover:shadow-md"
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-nova-50 text-[#772B91] hover:bg-[#772B91] hover:text-white flex items-center justify-center transition-all duration-200 border border-nova-200 shadow-2xs hover:scale-105 hover:shadow-md"
                 >
                   <FaFacebook className="w-5 h-5" />
                 </a>
@@ -429,7 +429,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label="YouTube"
                   title="YouTube"
-                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-red-50 text-[#FF0000] hover:bg-[#FF0000] hover:text-white flex items-center justify-center transition-all duration-200 border border-red-100 shadow-2xs hover:scale-105 hover:shadow-md"
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-nova-50 text-[#772B91] hover:bg-[#772B91] hover:text-white flex items-center justify-center transition-all duration-200 border border-nova-200 shadow-2xs hover:scale-105 hover:shadow-md"
                 >
                   <FaYoutube className="w-5 h-5" />
                 </a>
@@ -439,7 +439,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label="WhatsApp"
                   title="WhatsApp"
-                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-emerald-50 text-emerald-600 hover:bg-[#25D366] hover:text-white flex items-center justify-center transition-all duration-200 border border-emerald-100 shadow-2xs hover:scale-105 hover:shadow-md"
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-nova-50 text-[#772B91] hover:bg-[#772B91] hover:text-white flex items-center justify-center transition-all duration-200 border border-nova-200 shadow-2xs hover:scale-105 hover:shadow-md"
                 >
                   <FaWhatsapp className="w-5 h-5" />
                 </a>
@@ -451,17 +451,17 @@ export default function Footer() {
                   }}
                   aria-label="Helpline Call"
                   title={`কল করুন (${toBnDigits(phoneClean)})`}
-                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-rose-50 text-[#C8102E] hover:bg-[#772B91] hover:text-white flex items-center justify-center transition-all duration-200 border border-rose-100 shadow-2xs cursor-pointer hover:scale-105 hover:shadow-md"
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-nova-50 text-[#772B91] hover:bg-[#772B91] hover:text-white flex items-center justify-center transition-all duration-200 border border-nova-200 shadow-2xs cursor-pointer hover:scale-105 hover:shadow-md"
                 >
                   <FaPhone className="w-4 h-4" />
                 </a>
                 <a
-                  href="https://www.instagram.com/shikkhanova?exln=ZzV0dGhqcXB5Z2k0"
+                  href="https://www.instagram.com/ncasn2019"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
                   title="Instagram"
-                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-pink-50 text-[#E4405F] hover:bg-gradient-to-tr hover:from-amber-500 hover:via-rose-500 hover:to-purple-600 hover:text-white flex items-center justify-center transition-all duration-200 border border-pink-100 shadow-2xs hover:scale-105 hover:shadow-md"
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-nova-50 text-[#772B91] hover:bg-[#772B91] hover:text-white flex items-center justify-center transition-all duration-200 border border-nova-200 shadow-2xs hover:scale-105 hover:shadow-md"
                 >
                   <FaInstagram className="w-5 h-5" />
                 </a>
@@ -471,7 +471,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label="TikTok"
                   title="TikTok"
-                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-100 text-slate-800 hover:bg-black hover:text-white flex items-center justify-center transition-all duration-200 border border-slate-200 shadow-2xs hover:scale-105 hover:shadow-md"
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-nova-50 text-[#772B91] hover:bg-[#772B91] hover:text-white flex items-center justify-center transition-all duration-200 border border-nova-200 shadow-2xs hover:scale-105 hover:shadow-md"
                 >
                   <FaTiktok className="w-4 h-4" />
                 </a>
@@ -483,7 +483,7 @@ export default function Footer() {
                   }}
                   aria-label="Gmail"
                   title={`জিমেইল করুন (${emailClean})`}
-                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-red-50 text-[#EA4335] hover:bg-[#EA4335] hover:text-white flex items-center justify-center transition-all duration-200 border border-red-100 shadow-2xs cursor-pointer hover:scale-105 hover:shadow-md"
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-nova-50 text-[#772B91] hover:bg-[#772B91] hover:text-white flex items-center justify-center transition-all duration-200 border border-nova-200 shadow-2xs cursor-pointer hover:scale-105 hover:shadow-md"
                 >
                   <FaEnvelope className="w-4 h-4" />
                 </a>

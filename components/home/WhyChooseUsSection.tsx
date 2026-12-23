@@ -80,7 +80,7 @@ export default function WhyChooseUsSection() {
     if (idx === 4) return <FaPlus className="w-4 h-4 sm:w-5 sm:h-5 text-sky-600" />;
     if (idx === 5) return <FaSquareCheck className="w-4 h-4 sm:w-5 sm:h-5 text-teal-600" />;
     if (idx === 6) return <FaTv className="w-4 h-4 sm:w-5 sm:h-5 text-indigo-600" />;
-    return <FaFileShield className="w-4 h-4 sm:w-5 sm:h-5 text-[#C8102E]" />;
+    return <FaFileShield className="w-4 h-4 sm:w-5 sm:h-5 text-[#772B91]" />;
   };
 
   const getAccentGradient = (idx: number) => {
@@ -93,12 +93,12 @@ export default function WhyChooseUsSection() {
   return (
     <section className="space-y-6" suppressHydrationWarning>
       <div className="text-center space-y-2 max-w-2xl mx-auto">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-black border border-blue-200">
-          <FaLightbulb className="w-3 h-3 text-amber-500" />
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-nova-50 text-[#772B91] text-xs font-black border border-nova-200">
+          <FaLightbulb className="w-3 h-3 text-[#772B91]" />
           <span>আমাদের স্বাতন্ত্র্য ও বিশেষত্ব</span>
         </div>
         <h2 className="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight">
-          কেন <span className="text-[#0F2C59]">নীলফামারী ক্যাডেট একাডেমি</span> শিক্ষার্থী, অভিভাবক ও শিক্ষকদের প্রথম পছন্দ?
+          কেন <span className="text-[#772B91]">নীলফামারী ক্যাডেট একাডেমি</span> শিক্ষার্থী, অভিভাবক ও শিক্ষকদের প্রথম পছন্দ?
         </h2>
         <p className="text-xs sm:text-sm text-slate-500 font-medium">
           আধুনিক কোচিং ব্যবস্থাপনা এবং শিক্ষক-প্রতিষ্ঠানের জন্য স্মার্ট ডিজিটাল টুলসের সমন্বয়ে গড়া এক পূর্ণাঙ্গ প্ল্যাটফর্ম।
@@ -117,7 +117,7 @@ export default function WhyChooseUsSection() {
               <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-center shadow-2xs group-hover:scale-110 transition-transform">
                 {getIcon(idx)}
               </div>
-              <h3 className="text-xs sm:text-base font-black text-slate-800 group-hover:text-brand-800 transition-colors leading-tight sm:leading-snug">
+              <h3 className="text-xs sm:text-base font-black text-slate-800 group-hover:text-[#772B91] transition-colors leading-tight sm:leading-snug">
                 {item.title}
               </h3>
               <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed font-medium line-clamp-3 sm:line-clamp-none">

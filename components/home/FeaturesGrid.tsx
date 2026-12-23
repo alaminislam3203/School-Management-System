@@ -147,20 +147,20 @@ export default function FeaturesGrid() {
   return (
     <section
       suppressHydrationWarning
-      className="w-screen relative left-1/2 -translate-x-1/2 py-12 sm:py-16 lg:py-20 overflow-hidden bg-gradient-to-b from-rose-50/50 via-white to-slate-50/60 border-y border-rose-100/70 select-none"
+      className="w-screen relative left-1/2 -translate-x-1/2 py-12 sm:py-16 lg:py-20 overflow-hidden bg-gradient-to-b from-nova-50/40 via-white to-slate-50/60 border-y border-slate-200/70 select-none"
     >
       {/* Background Decorative Faint Shapes */}
-      <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-red-100/30 blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-blue-100/20 blur-3xl pointer-events-none" />
+      <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-nova-100/40 blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-nova-100/30 blur-3xl pointer-events-none" />
 
       <div className="max-w-6xl xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10 relative z-10">
         {/* Section Header */}
         <div className="text-center space-y-2">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#772B91] tracking-tight">
-            অন্যান্য সব <span className="text-[#C8102E]">সেবা পরিক্রমা</span>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
+            অন্যান্য সব <span className="text-[#772B91]">সেবা পরিক্রমা</span>
           </h2>
 
-          {/* UCC Style Center Accent Line */}
+          {/* Center Accent Line */}
           <div className="flex items-center justify-center gap-1.5 pt-1">
             <div className="w-9 h-[3px] bg-[#772B91] rounded-full" />
             <div className="w-3 h-[6px] bg-[#772B91] rounded-xs" />
@@ -168,7 +168,7 @@ export default function FeaturesGrid() {
           </div>
 
           <p className="text-xs sm:text-sm text-slate-500 max-w-xl mx-auto pt-1 font-medium">
-            শিক্ষার্থী, অভিভাবক ও শিক্ষকদের জন্য নীলফামারী ক্যাডেট একাডেমি একাডেমির আধুনিক ও
+            শিক্ষার্থী, অভিভাবক ও শিক্ষকদের জন্য নীলফামারী ক্যাডেট একাডেমির আধুনিক ও
             প্রযুক্তিনির্ভর সকল সেবাসমূহ
           </p>
         </div>
@@ -182,16 +182,16 @@ export default function FeaturesGrid() {
               <div
                 className={`group h-full bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center text-center space-y-3 cursor-pointer border ${
                   isTeacherCard
-                    ? "border-slate-200/90 shadow-[0_4px_20px_rgba(15,23,42,0.04)] hover:border-[#051e36]/40 hover:shadow-[0_10px_30px_rgba(5,30,54,0.12)]"
-                    : "border-red-100/70 shadow-[0_4px_20px_rgba(200,16,46,0.05)] hover:border-[#C8102E]/40 hover:shadow-[0_10px_30px_rgba(200,16,46,0.12)]"
+                    ? "border-slate-200/90 shadow-xs hover:border-[#772B91] hover:shadow-lg"
+                    : "border-nova-200/70 shadow-xs hover:border-[#772B91] hover:shadow-lg"
                 }`}
               >
                 {/* Center Squircle Icon Container */}
                 <div
                   className={`w-13 h-13 sm:w-16 sm:h-16 rounded-2xl text-white flex items-center justify-center text-xl sm:text-2xl shadow-md group-hover:scale-110 group-hover:rotate-2 transition-transform duration-300 ${
                     isTeacherCard
-                      ? "bg-gradient-to-br from-[#facc15] via-[#0F2C59] to-[#facc15]"
-                      : "bg-gradient-to-br from-[#FF334B] via-[#E11333] to-[#C8102E]"
+                      ? "bg-gradient-to-br from-[var(--theme-secondary)] to-[var(--theme-primary)]"
+                      : "bg-brand-gradient"
                   }`}
                 >
                   <Icon className="w-6 h-6 sm:w-7 sm:h-7" />
@@ -202,8 +202,8 @@ export default function FeaturesGrid() {
                   <h3
                     className={`text-xs sm:text-sm md:text-base font-bold transition-colors leading-snug ${
                       isTeacherCard
-                        ? "text-[#051e36] group-hover:text-yellow-700"
-                        : "text-[#772B91] group-hover:text-[#C8102E]"
+                        ? "text-slate-800 group-hover:text-[#772B91]"
+                        : "text-[#772B91] group-hover:text-[#5e2173]"
                     }`}
                   >
                     {item.title}

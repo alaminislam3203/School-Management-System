@@ -89,6 +89,14 @@ export async function POST(req: Request) {
           whyUs: Array.isArray(body.whyUs) ? body.whyUs : current.whyUs,
           faqs: Array.isArray(body.faqs) ? body.faqs : current.faqs,
           contact: body.contact ? { ...current.contact, ...body.contact } : current.contact,
+          marqueeAnnouncement:
+            typeof body.marqueeAnnouncement === 'string'
+              ? body.marqueeAnnouncement
+              : current.marqueeAnnouncement,
+          marqueeEnabled:
+            typeof body.marqueeEnabled === 'boolean'
+              ? body.marqueeEnabled
+              : current.marqueeEnabled,
           updatedAt: new Date().toISOString(),
         });
 

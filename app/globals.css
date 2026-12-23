@@ -569,6 +569,26 @@ input, select, textarea, button, optgroup, option {
   will-change: transform;
 }
 
+@keyframes sn-notice-marquee {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-notice-marquee {
+  display: inline-block;
+  white-space: nowrap;
+  animation: sn-notice-marquee 24s linear infinite;
+  will-change: transform;
+}
+
+.animate-notice-marquee:hover {
+  animation-play-state: paused;
+}
+
 /* Teacher Sidebar Ultra-thin Scrollbar visible only on hover */
 .teacher-sidebar-scroll {
   overflow-y: auto;

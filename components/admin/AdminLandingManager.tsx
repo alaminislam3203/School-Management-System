@@ -28,6 +28,7 @@ export default function AdminLandingManager() {
   const [content, setContent] = useState<LandingContent>(DEFAULT_LANDING_CONTENT);
   const [activeSubTab, setActiveSubTab] = useState<LandingSubTab>('stats');
   const [saving, setSaving] = useState(false);
+  const [uploadingDirectorImg, setUploadingDirectorImg] = useState(false);
   const [statusMsg, setStatusMsg] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
 
   // New FAQ inputs
@@ -508,15 +509,49 @@ export default function AdminLandingManager() {
             </div>
           </div>
 
-          {/* Chairman / Director Info (/chairman-message) */}
+          {/* Marquee Announcement (Below Hero Banner) */}
+          <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 className="text-sm font-black text-[#772B91]">
+                  হোমপেজ স্ক্রলিং মার্কি ঘোষণা (Marquee Bar)
+                </h3>
+                <p className="text-xs text-slate-500">
+                  হিরো ব্যানার ও প্রধান শিক্ষক কার্ডের ঠিক নিচে চলমান ঘোষণাটি এখান থেকে পরিবর্তন করুন।
+                </p>
+              </div>
+              <label className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer shrink-0">
+                <input
+                  type="checkbox"
+                  checked={content.marqueeEnabled !== false}
+                  onChange={(e) =>
+                    setContent({ ...content, marqueeEnabled: e.target.checked })
+                  }
+                  className="w-4 h-4 accent-[#772B91] rounded"
+                />
+                <span>মার্কি চালু রাখুন</span>
+              </label>
+            </div>
+            <textarea
+              rows={2}
+              value={content.marqueeAnnouncement || ''}
+              onChange={(e) =>
+                setContent({ ...content, marqueeAnnouncement: e.target.value })
+              }
+              placeholder="সম্মানিত অভিভাবকবৃন্দ, ..."
+              className="w-full text-xs leading-relaxed bg-white border border-slate-300 rounded-xl p-3 text-slate-800 focus:outline-none focus:border-[#772B91]"
+            />
+          </div>
+
+          {/* Chairman / Director Info (/chairman-message & Hero Principal Card) */}
           <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-4">
             <div className="flex items-center justify-between gap-4">
               <div>
                 <h3 className="text-sm font-black text-[#772B91]">
-                  চেয়ারম্যান ও পরিচালকের তথ্য (/chairman-message)
+                  প্রধান শিক্ষক ও পরিচালকের তথ্য (হিরো কার্ড ও /chairman-message)
                 </h3>
                 <p className="text-xs text-slate-500">
-                  চেয়ারম্যানের বার্তা পেজের নাম, পদবি, যোগাযোগ ও বার্তা সিঙ্ক করুন।
+                  হোমপেজের প্রধান শিক্ষক কার্ড ও চেয়ারম্যানের বার্তা পেজের নাম, ছবি, পদবি ও বার্তা সিঙ্ক করুন।
                 </p>
               </div>
               {content.director.image && (
@@ -634,20 +669,61 @@ export default function AdminLandingManager() {
 
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1">
-                ছবির পাথ / ইউআরএল (ডিফল্ট: /chairman.webp)
+                প্রধান শিক্ষকের ছবি আপলোড বা পাথ / ইউআরএল (ডিফল্ট: /chairman.webp)
               </label>
-              <input
-                type="text"
-                placeholder="/chairman.webp"
-                value={content.director.image || ''}
-                onChange={(e) =>
-                  setContent({
-                    ...content,
-                    director: { ...content.director, image: e.target.value },
-                  })
-                }
-                className="w-full text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#772B91] focus:bg-white"
-              />
+              <div className="flex flex-col sm:flex-row gap-2">
+                <input
+                  type="text"
+                  placeholder="/chairman.webp"
+                  value={content.director.image || ''}
+                  onChange={(e) =>
+                    setContent({
+                      ...content,
+                      director: { ...content.director, image: e.target.value },
+                    })
+                  }
+                  className="flex-1 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#772B91] focus:bg-white"
+                />
+                <label className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold cursor-pointer transition shrink-0">
+                  <span>{uploadingDirectorImg ? 'আপলোড হচ্ছে...' : 'ছবি আপলোড করুন'}</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    disabled={uploadingDirectorImg}
+                    className="hidden"
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      setUploadingDirectorImg(true);
+                      try {
+                        const fd = new FormData();
+                        fd.append('image', file);
+                        fd.append('folder', 'nilphamari_cadet_academy/principal');
+                        const res = await fetch('/api/upload', { method: 'POST', body: fd });
+                        const data = await res.json();
+                        if (res.ok && data?.url) {
+                          const next = {
+                            ...content,
+                            director: { ...content.director, image: data.url },
+                          };
+                          setContent(next);
+                          await handleSave(next);
+                        } else {
+                          setStatusMsg({
+                            text: data?.error || 'ছবি আপলোড ব্যর্থ হয়েছে।',
+                            type: 'error',
+                          });
+                        }
+                      } catch {
+                        setStatusMsg({ text: 'ছবি আপলোড করতে সমস্যা হয়েছে।', type: 'error' });
+                      } finally {
+                        setUploadingDirectorImg(false);
+                        e.target.value = '';
+                      }
+                    }}
+                  />
+                </label>
+              </div>
             </div>
           </div>
         </div>

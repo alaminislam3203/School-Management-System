@@ -67,6 +67,8 @@ export interface LandingContent {
   whyUs: LandingWhyUsItem[];
   faqs: LandingFaqItem[];
   contact: LandingContactInfo;
+  marqueeAnnouncement?: string;
+  marqueeEnabled?: boolean;
   updatedAt?: string;
 }
 
@@ -274,6 +276,9 @@ export const DEFAULT_LANDING_CONTENT: LandingContent = {
     academyBio:
       "৪র্থ থেকে দ্বাদশ শ্রেণির শিক্ষার্থীদের জন্য নীলফামারীর নির্ভরযোগ্য ডিজিটাল শিক্ষা একাডেমি। আধুনিক ডিজিটাল রেজাল্ট অনুসন্ধান, অধ্যায়ভিত্তিক প্রিমিয়াম শিট ও গুণগত পাঠদান।",
   },
+  marqueeAnnouncement:
+    "সম্মানিত অভিভাবকবৃন্দ, নীলফামারী ক্যাডেট একাডেমিতে ২০২৬ শিক্ষাবর্ষে ভর্তি ও নিয়মিত পাঠদান চলছে — বিস্তারিত জানতে নোটিশ বোর্ড দেখুন অথবা ০১৭২৩৪৬৪১৭৩ নম্বরে যোগাযোগ করুন।",
+  marqueeEnabled: true,
 };
 
 export function normalizeLandingContent(raw: any): LandingContent {
@@ -406,6 +411,14 @@ export function normalizeLandingContent(raw: any): LandingContent {
       if (!merged.address || merged.address.includes("জুম্মাপাড়া") || merged.address.includes("জুম্মাপাড়া")) merged.address = envLoc;
       return merged;
     })(),
+    marqueeAnnouncement:
+      typeof source.marqueeAnnouncement === "string" && source.marqueeAnnouncement.trim()
+        ? source.marqueeAnnouncement.trim()
+        : DEFAULT_LANDING_CONTENT.marqueeAnnouncement,
+    marqueeEnabled:
+      typeof source.marqueeEnabled === "boolean"
+        ? source.marqueeEnabled
+        : DEFAULT_LANDING_CONTENT.marqueeEnabled,
     updatedAt: source.updatedAt ? String(source.updatedAt) : undefined,
   };
 }

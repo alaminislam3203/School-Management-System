@@ -75,17 +75,25 @@ export default function HeroSection() {
   const [bannerTransitioning, setBannerTransitioning] = useState<boolean>(true);
   const touchStartXRef = useRef<number | null>(null);
 
-  // 3. Principal / Director Card State (Right side of Hero Banner)
+  // 3. Principal / Director & Marquee Announcement State
   const [director, setDirector] = useState<LandingDirectorInfo>(
     DEFAULT_LANDING_CONTENT.director,
+  );
+  const [marqueeText, setMarqueeText] = useState<string>(
+    DEFAULT_LANDING_CONTENT.marqueeAnnouncement || "",
+  );
+  const [marqueeEnabled, setMarqueeEnabled] = useState<boolean>(
+    DEFAULT_LANDING_CONTENT.marqueeEnabled !== false,
   );
 
   useEffect(() => {
     try {
       const stored = getStoredLandingContent();
-      if (stored?.director) {
-        setDirector(stored.director);
-      }
+      if (stored?.director) setDirector(stored.director);
+      if (typeof stored?.marqueeAnnouncement === "string")
+        setMarqueeText(stored.marqueeAnnouncement);
+      if (typeof stored?.marqueeEnabled === "boolean")
+        setMarqueeEnabled(stored.marqueeEnabled);
     } catch {}
 
     fetch("/api/landing", { cache: "no-store" })
@@ -97,8 +105,33 @@ export default function HeroSection() {
             ...data.content.director,
           });
         }
+        if (typeof data?.content?.marqueeAnnouncement === "string") {
+          setMarqueeText(data.content.marqueeAnnouncement);
+        }
+        if (typeof data?.content?.marqueeEnabled === "boolean") {
+          setMarqueeEnabled(data.content.marqueeEnabled);
+        }
       })
       .catch(() => {});
+
+    const onLandingUpdated = (e: Event) => {
+      const detail = (e as CustomEvent<any>)?.detail;
+      if (detail?.director) {
+        setDirector({
+          ...DEFAULT_LANDING_CONTENT.director,
+          ...detail.director,
+        });
+      }
+      if (typeof detail?.marqueeAnnouncement === "string") {
+        setMarqueeText(detail.marqueeAnnouncement);
+      }
+      if (typeof detail?.marqueeEnabled === "boolean") {
+        setMarqueeEnabled(detail.marqueeEnabled);
+      }
+    };
+    window.addEventListener("sn-landing-updated", onLandingUpdated);
+    return () =>
+      window.removeEventListener("sn-landing-updated", onLandingUpdated);
   }, []);
 
   useEffect(() => {
@@ -261,134 +294,121 @@ export default function HeroSection() {
         নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy) — শ্রেণি ৪-১২ শিক্ষা ও অনলাইন কোচিং
         প্ল্যাটফর্ম | আনন্দবাবুর পুল, নীলফামারী সদর
       </h1>
-      {/* 2. Smooth Vertical Swipe-Up Pinned Notice Board (Shown right after Hero Banner) */}
-      <div
-        onMouseEnter={() => setNoticePaused(true)}
-        onMouseLeave={() => setNoticePaused(false)}
-        className="order-2 bg-white rounded-2xl border border-slate-200/95 shadow-sm px-2.5 py-2 sm:px-3.5 sm:py-2.5 flex items-center gap-2.5 sm:gap-3.5 overflow-hidden relative group"
-      >
-        <Link
-          href="/notices"
-          className="bg-[#772B91] hover:bg-[#A60D26] text-white text-xs font-extrabold px-3 sm:px-3.5 py-2 rounded-xl shrink-0 flex items-center gap-1.5 shadow-xs uppercase tracking-wider transition"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-300 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-300"></span>
-          </span>
-          <span>নোটিশ বোর্ড</span>
-        </Link>
-
-        <div className="relative h-9 sm:h-10 flex-1 overflow-hidden">
-          <div
-            style={{
-              transform: `translateY(-${noticeIndex * 100}%)`,
-              transition: noticeTransitioning
-                ? "transform 650ms cubic-bezier(0.22, 1, 0.36, 1)"
-                : "none",
-            }}
-            className="w-full h-full"
-          >
-            {totalNotices === 0 ? (
-              <div className="w-full h-9 sm:h-10 flex items-center pr-1">
-                <Link
-                  href="/notices"
-                  className="flex items-center gap-2 min-w-0 flex-1 group/item"
-                >
-                  <span className="inline-flex items-center gap-1 bg-red-50 text-[#C8102E] border border-red-200/80 text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-md shrink-0">
-                    <FaThumbtack className="w-2.5 h-2.5 -rotate-45 text-[#C8102E]" />
-                    <span className="hidden xs:inline">নোটিশ</span>
-                  </span>
-                  <span className="text-xs sm:text-sm font-semibold text-slate-600 truncate">
-                    নীলফামারী ক্যাডেট একাডেমির অফিসিয়াল নোটিশ বোর্ডে স্বাগতম
-                  </span>
-                </Link>
+      {/* 2. Marquee Announcement Bar + বিজ্ঞপ্তি Notice Box (Below Hero Banner) */}
+      <div className="order-2 space-y-3">
+        {marqueeEnabled && marqueeText.trim() && (
+          <div className="bg-slate-100/95 border border-slate-200/90 rounded-lg px-3 py-2 overflow-hidden flex items-center gap-2 shadow-2xs">
+            <span className="text-[#C8102E] font-black text-base leading-none shrink-0">
+              *
+            </span>
+            <div className="flex-1 overflow-hidden">
+              <div className="animate-notice-marquee text-xs sm:text-sm font-bold text-[#772B91]">
+                {marqueeText}
               </div>
-            ) : (
-              extendedNotices.map((notice, idx) => (
-                <div
-                  key={`${notice.id}-${idx}`}
-                  className="w-full h-9 sm:h-10 flex items-center justify-between gap-3 pr-1"
-                >
+            </div>
+          </div>
+        )}
+
+        <div className="bg-slate-50/90 rounded-xl border border-slate-200/95 shadow-sm px-4 sm:px-6 py-4 sm:py-5 relative overflow-hidden">
+          {/* Decorative Corner Globe / Crest Accent */}
+          <svg
+            viewBox="0 0 100 100"
+            className="w-24 h-24 sm:w-28 sm:h-28 text-[#772B91]/15 absolute -top-5 -left-5 pointer-events-none select-none"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <circle cx="50" cy="50" r="46" />
+            <ellipse
+              cx="50"
+              cy="50"
+              rx="24"
+              ry="46"
+              fill="none"
+              stroke="white"
+              strokeWidth="2.5"
+            />
+            <line
+              x1="4"
+              y1="50"
+              x2="96"
+              y2="50"
+              stroke="white"
+              strokeWidth="2.5"
+            />
+            <line
+              x1="12"
+              y1="28"
+              x2="88"
+              y2="28"
+              stroke="white"
+              strokeWidth="2"
+            />
+            <line
+              x1="12"
+              y1="72"
+              x2="88"
+              y2="72"
+              stroke="white"
+              strokeWidth="2"
+            />
+          </svg>
+
+          <div className="relative z-10 sm:pl-14 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-lg sm:text-xl font-black text-[#772B91] tracking-tight">
+                বিজ্ঞপ্তি
+              </h2>
+            </div>
+
+            <ul className="space-y-2">
+              {totalNotices === 0 ? (
+                <li>
                   <Link
                     href="/notices"
-                    className="flex items-center gap-2 min-w-0 flex-1 group/item"
+                    className="inline-flex items-start gap-2 text-xs sm:text-sm font-semibold text-slate-700 hover:text-[#772B91] transition"
                   >
-                    <span className="inline-flex items-center gap-1 bg-red-50 text-[#C8102E] border border-red-200/80 text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-md shrink-0">
-                      <FaThumbtack className="w-2.5 h-2.5 -rotate-45 text-[#C8102E]" />
-                      <span className="hidden xs:inline">
-                        {notice.categoryLabel || "জরুরি নোটিশ"}
-                      </span>
+                    <span className="text-[#772B91] text-xs mt-1 shrink-0">
+                      ▸
                     </span>
-
-                    <span className="text-xs sm:text-sm font-bold text-[#772B91] group-hover/item:text-[#C8102E] truncate transition-colors">
-                      {notice.title}
+                    <span>
+                      নীলফামারী ক্যাডেট একাডেমির অফিসিয়াল নোটিশ বোর্ডে স্বাগতম
                     </span>
                   </Link>
+                </li>
+              ) : (
+                pinnedNotices.slice(0, 4).map((notice) => (
+                  <li key={notice.id}>
+                    <Link
+                      href="/notices"
+                      className="inline-flex items-start gap-2 text-xs sm:text-sm font-semibold text-slate-700 hover:text-[#772B91] transition group/notice"
+                    >
+                      <span className="text-[#772B91] text-xs mt-1 shrink-0 group-hover/notice:translate-x-0.5 transition-transform">
+                        ▸
+                      </span>
+                      <span>
+                        {notice.title}
+                        {notice.date ? (
+                          <span className="ml-1.5 text-slate-500 font-medium">
+                            ( {notice.date} )
+                          </span>
+                        ) : null}
+                      </span>
+                    </Link>
+                  </li>
+                ))
+              )}
+            </ul>
 
-                  {notice.date && (
-                    <span className="hidden lg:inline-block text-[11px] font-semibold text-slate-600 bg-slate-50 px-2.5 py-0.5 rounded-md border border-slate-200/70 shrink-0">
-                      {notice.date}
-                    </span>
-                  )}
-                </div>
-              ))
-            )}
+            <div className="flex justify-end pt-1">
+              <Link
+                href="/notices"
+                className="inline-flex items-center gap-1.5 bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-extrabold px-4 py-2 rounded-lg shadow-xs transition"
+              >
+                <span>আরও পড়ুন</span>
+                <FaArrowRight className="w-3 h-3" />
+              </Link>
+            </div>
           </div>
-        </div>
-
-        <div className="flex items-center gap-2 shrink-0 pl-1 border-l border-slate-100">
-          {totalNotices > 1 && (
-            <div className="hidden sm:flex flex-col items-center justify-center gap-1 px-1">
-              {pinnedNotices.map((n, i) => (
-                <button
-                  key={n.id}
-                  type="button"
-                  onClick={() => {
-                    setNoticeTransitioning(true);
-                    setNoticeIndex(i);
-                  }}
-                  aria-label={`নোটিশ ${i + 1}`}
-                  className={`rounded-full transition-all duration-300 ${
-                    activeNoticeDot === i
-                      ? "w-1.5 h-3.5 bg-[#772B91]"
-                      : "w-1.5 h-1.5 bg-slate-300 hover:bg-slate-400"
-                  }`}
-                />
-              ))}
-            </div>
-          )}
-
-          {totalNotices > 1 && (
-            <div className="hidden md:flex flex-col gap-0.5">
-              <button
-                type="button"
-                onClick={handlePrevNotice}
-                aria-label="পূর্ববর্তী নোটিশ"
-                title="পূর্ববর্তী নোটিশ"
-                className="w-5 h-4 rounded bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-[#C8102E] flex items-center justify-center transition"
-              >
-                <FaChevronUp className="w-2.5 h-2.5" />
-              </button>
-              <button
-                type="button"
-                onClick={handleNextNotice}
-                aria-label="পরবর্তী নোটিশ"
-                title="পরবর্তী নোটিশ"
-                className="w-5 h-4 rounded bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-[#C8102E] flex items-center justify-center transition"
-              >
-                <FaChevronDown className="w-2.5 h-2.5" />
-              </button>
-            </div>
-          )}
-
-          <Link
-            href="/notices"
-            aria-label="সকল নোটিশ দেখুন"
-            className="inline-flex items-center gap-1 text-xs font-bold text-[#C8102E] hover:text-white bg-red-50 hover:bg-[#772B91] px-2.5 sm:px-3 py-1.5 rounded-xl border border-red-200/70 transition shrink-0"
-          >
-            <span className="hidden sm:inline">সকল নোটিশ</span>
-            <FaArrowRight className="w-3 h-3" />
-          </Link>
         </div>
       </div>
 

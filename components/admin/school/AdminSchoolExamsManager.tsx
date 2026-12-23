@@ -456,7 +456,19 @@ export default function AdminSchoolExamsManager() {
             <h3 className="font-bold flex items-center gap-2">
               <FaRankingStar className="text-amber-500" /> মেধাতালিকা ও মার্কশিট
             </h3>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  printPrintableArea(
+                    "meritListPrintArea",
+                    `মেধাতালিকা - ${selectedExam.title}`
+                  )
+                }
+                className="px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold flex items-center gap-1"
+              >
+                <FaPrint /> মেধাতালিকা প্রিন্ট
+              </button>
               <button
                 onClick={() => publishAndSms(false)}
                 className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold"
@@ -471,43 +483,56 @@ export default function AdminSchoolExamsManager() {
               </button>
             </div>
           </div>
-          <table className="w-full text-sm text-left text-slate-800">
-            <thead className="bg-slate-100 text-slate-700">
-              <tr>
-                <th className="p-2">মেধাক্রম</th>
-                <th className="p-2">রোল</th>
-                <th className="p-2">শিক্ষার্থী</th>
-                <th className="p-2">মোট নম্বর</th>
-                <th className="p-2">GPA</th>
-                <th className="p-2">অবস্থা</th>
-                <th className="p-2 text-right">মার্কশিট</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y">
-              {meritRows.map((row, idx) => (
-                <tr key={row.student.id}>
-                  <td className="p-2 font-bold">{row.failed ? "—" : idx + 1}</td>
-                  <td className="p-2">{row.student.rollNumber}</td>
-                  <td className="p-2 font-semibold">{row.student.name}</td>
-                  <td className="p-2">{row.total} / {row.full}</td>
-                  <td className="p-2 font-bold">{row.gpa}</td>
-                  <td className="p-2">
-                    <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${row.failed ? "bg-rose-100 text-rose-700" : "bg-emerald-100 text-emerald-700"}`}>
-                      {row.failed ? "FAILED" : "PASSED"}
-                    </span>
-                  </td>
-                  <td className="p-2 text-right">
-                    <button
-                      onClick={() => setMarksheetStudent(row)}
-                      className="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-bold inline-flex items-center gap-1"
-                    >
-                      <FaPrint /> মার্কশিট
-                    </button>
-                  </td>
+          <div id="meritListPrintArea" className="bg-white space-y-4">
+            <div className="hidden print:block">
+              <SchoolPrintHeader
+                documentTitle="পরীক্ষার মেধাতালিকা (MERIT LIST)"
+                subtitle={`${selectedExam.title} — শ্রেণি ${selectedExam.classGrade}`}
+                compact
+              />
+            </div>
+            <table className="w-full text-sm text-left text-slate-800 border-collapse">
+              <thead className="bg-slate-100 text-slate-700">
+                <tr>
+                  <th className="p-2 border border-slate-200">মেধাক্রম</th>
+                  <th className="p-2 border border-slate-200">রোল</th>
+                  <th className="p-2 border border-slate-200">শিক্ষার্থী</th>
+                  <th className="p-2 border border-slate-200">মোট নম্বর</th>
+                  <th className="p-2 border border-slate-200">GPA</th>
+                  <th className="p-2 border border-slate-200">অবস্থা</th>
+                  <th className="p-2 border border-slate-200 text-right print:hidden">মার্কশিট</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y">
+                {meritRows.map((row, idx) => (
+                  <tr key={row.student.id}>
+                    <td className="p-2 border border-slate-200 font-bold">{row.failed ? "—" : idx + 1}</td>
+                    <td className="p-2 border border-slate-200">{row.student.rollNumber}</td>
+                    <td className="p-2 border border-slate-200 font-semibold">{row.student.name}</td>
+                    <td className="p-2 border border-slate-200">{row.total} / {row.full}</td>
+                    <td className="p-2 border border-slate-200 font-bold">{row.gpa}</td>
+                    <td className="p-2 border border-slate-200">
+                      <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${row.failed ? "bg-rose-100 text-rose-700" : "bg-emerald-100 text-emerald-700"}`}>
+                        {row.failed ? "FAILED" : "PASSED"}
+                      </span>
+                    </td>
+                    <td className="p-2 border border-slate-200 text-right print:hidden">
+                      <button
+                        type="button"
+                        onClick={() => setMarksheetStudent(row)}
+                        className="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-bold inline-flex items-center gap-1"
+                      >
+                        <FaPrint /> মার্কশিট
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <div className="hidden print:block">
+              <SchoolPrintSignature leftLabel="পরীক্ষা নিয়ন্ত্রক" />
+            </div>
+          </div>
         </div>
       )}
 
@@ -519,7 +544,12 @@ export default function AdminSchoolExamsManager() {
             <input required placeholder="পরীক্ষার নাম" value={newExam.title} onChange={(e) => setNewExam({ ...newExam, title: e.target.value })} className="w-full px-3 py-2 rounded-xl border text-sm" />
             <div className="grid grid-cols-2 gap-2">
               <select value={newExam.classGrade} onChange={(e) => setNewExam({ ...newExam, classGrade: e.target.value })} className="px-3 py-2 rounded-xl border text-sm">
-                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((c) => <option key={c} value={c}>শ্রেণি {c}</option>)}
+                {[
+                  { v: "-2", l: "প্লে (Play)" },
+                  { v: "-1", l: "নার্সারি (Nursery)" },
+                  { v: "0", l: "কেজি (KG)" },
+                  ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((c) => ({ v: String(c), l: `শ্রেণি ${c}` })),
+                ].map((c) => <option key={c.v} value={c.v}>{c.l}</option>)}
               </select>
               <select value={newExam.examType} onChange={(e) => setNewExam({ ...newExam, examType: e.target.value })} className="px-3 py-2 rounded-xl border text-sm">
                 <option value="HALF_YEARLY">অর্ধবার্ষিক</option>
@@ -541,50 +571,72 @@ export default function AdminSchoolExamsManager() {
 
       {/* PDF Marksheet Modal */}
       {marksheetStudent && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-          <div className="bg-white text-slate-900 rounded-2xl max-w-2xl w-full p-8 space-y-4 border-4 border-double border-[#772B91]">
-            <SchoolPrintHeader
-              documentTitle="ACADEMIC TRANSCRIPT / MARKSHEET"
-              subtitle={selectedExam?.title}
-            />
-            <div className="grid grid-cols-2 gap-2 text-sm">
-              <div>নাম: <strong>{marksheetStudent.student.name}</strong></div>
-              <div>আইডি: <strong>{marksheetStudent.student.studentId}</strong></div>
-              <div>শ্রেণি: <strong>{marksheetStudent.student.classGrade} ({marksheetStudent.student.section})</strong></div>
-              <div>রোল: <strong>{marksheetStudent.student.rollNumber}</strong></div>
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white text-slate-900 rounded-2xl max-w-2xl w-full p-6 sm:p-8 space-y-4 max-h-[92vh] overflow-y-auto">
+            <div className="flex justify-end gap-2 print:hidden">
+              <button
+                type="button"
+                onClick={() => setMarksheetStudent(null)}
+                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold"
+              >
+                বন্ধ করুন
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  printPrintableArea(
+                    "marksheetPrintArea",
+                    `মার্কশিট - ${marksheetStudent.student.name}`
+                  )
+                }
+                className="px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold flex items-center gap-1.5"
+              >
+                <FaPrint /> PDF / প্রিন্ট
+              </button>
             </div>
-            <table className="w-full text-xs border border-slate-300">
-              <thead className="bg-slate-100">
-                <tr>
-                  <th className="p-2 border">বিষয়</th>
-                  <th className="p-2 border">পূর্ণমান</th>
-                  <th className="p-2 border">MCQ</th>
-                  <th className="p-2 border">Written</th>
-                  <th className="p-2 border">মোট</th>
-                  <th className="p-2 border">Grade / GPA</th>
-                </tr>
-              </thead>
-              <tbody>
-                {marksheetStudent.marks.map((m: any) => (
-                  <tr key={m.id}>
-                    <td className="p-2 border font-semibold">{m.subjectName}</td>
-                    <td className="p-2 border text-center">{m.fullMarks}</td>
-                    <td className="p-2 border text-center">{m.mcqMarks}</td>
-                    <td className="p-2 border text-center">{m.writtenMarks}</td>
-                    <td className="p-2 border text-center font-bold">{m.totalObtained}</td>
-                    <td className="p-2 border text-center">{m.grade} ({m.gpa})</td>
+            <div
+              id="marksheetPrintArea"
+              className="bg-white text-slate-900 p-6 space-y-4 border-4 border-double border-[#772B91]"
+            >
+              <SchoolPrintHeader
+                documentTitle="ACADEMIC TRANSCRIPT / MARKSHEET"
+                subtitle={selectedExam?.title}
+              />
+              <div className="grid grid-cols-2 gap-2 text-sm">
+                <div>নাম: <strong>{marksheetStudent.student.name}</strong></div>
+                <div>আইডি: <strong>{marksheetStudent.student.studentId}</strong></div>
+                <div>শ্রেণি: <strong>{marksheetStudent.student.classGrade} ({marksheetStudent.student.section})</strong></div>
+                <div>রোল: <strong>{marksheetStudent.student.rollNumber}</strong></div>
+              </div>
+              <table className="w-full text-xs border border-slate-300 border-collapse">
+                <thead className="bg-slate-100">
+                  <tr>
+                    <th className="p-2 border border-slate-300">বিষয়</th>
+                    <th className="p-2 border border-slate-300">পূর্ণমান</th>
+                    <th className="p-2 border border-slate-300">MCQ</th>
+                    <th className="p-2 border border-slate-300">Written</th>
+                    <th className="p-2 border border-slate-300">মোট</th>
+                    <th className="p-2 border border-slate-300">Grade / GPA</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-            <div className="flex justify-between font-bold text-sm pt-2">
-              <span>মোট নম্বর: {marksheetStudent.total} / {marksheetStudent.full}</span>
-              <span>GPA: {marksheetStudent.gpa} ({marksheetStudent.failed ? "FAILED" : "PASSED"})</span>
-            </div>
-            <SchoolPrintSignature leftLabel="শ্রেণি শিক্ষক" />
-            <div className="flex justify-end gap-2 print:hidden pt-3">
-              <button onClick={() => setMarksheetStudent(null)} className="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold">বন্ধ করুন</button>
-              <button onClick={() => window.print()} className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center gap-1"><FaPrint /> PDF / প্রিন্ট</button>
+                </thead>
+                <tbody>
+                  {marksheetStudent.marks.map((m: any) => (
+                    <tr key={m.id}>
+                      <td className="p-2 border border-slate-300 font-semibold">{m.subjectName}</td>
+                      <td className="p-2 border border-slate-300 text-center">{m.fullMarks}</td>
+                      <td className="p-2 border border-slate-300 text-center">{m.mcqMarks}</td>
+                      <td className="p-2 border border-slate-300 text-center">{m.writtenMarks}</td>
+                      <td className="p-2 border border-slate-300 text-center font-bold">{m.totalObtained}</td>
+                      <td className="p-2 border border-slate-300 text-center">{m.grade} ({m.gpa})</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <div className="flex justify-between font-bold text-sm pt-2">
+                <span>মোট নম্বর: {marksheetStudent.total} / {marksheetStudent.full}</span>
+                <span>GPA: {marksheetStudent.gpa} ({marksheetStudent.failed ? "FAILED" : "PASSED"})</span>
+              </div>
+              <SchoolPrintSignature leftLabel="শ্রেণি শিক্ষক" />
             </div>
           </div>
         </div>

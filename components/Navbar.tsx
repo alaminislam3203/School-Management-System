@@ -1490,7 +1490,7 @@ export default function Navbar() {
               href="https://facebook.com/ncasn2019"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-slate-200 hover:text-white bg-blue-600/50 hover:bg-blue-600 px-2.5 py-0.5 rounded-full text-[11px] transition"
+              className="inline-flex items-center gap-1 text-white/90 hover:text-white bg-white/15 hover:bg-white/25 px-2.5 py-0.5 rounded-full text-[11px] transition"
             >
               <FaFacebook /> Facebook
             </a>
@@ -1498,7 +1498,7 @@ export default function Navbar() {
               href="https://youtube.com/@ncasn2019"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-slate-200 hover:text-white bg-red-600/60 hover:bg-red-600 px-2.5 py-0.5 rounded-full text-[11px] transition"
+              className="inline-flex items-center gap-1 text-white/90 hover:text-white bg-white/15 hover:bg-white/25 px-2.5 py-0.5 rounded-full text-[11px] transition"
             >
               <FaYoutube /> @ncasn2019
             </a>
@@ -1615,7 +1615,7 @@ export default function Navbar() {
                                         <h4 className="text-xs font-black text-slate-900 group-hover:text-[#772B91] transition-colors truncate">
                                           {tc.title}
                                         </h4>
-                                        <FaChevronRight className="w-2.5 h-2.5 text-blue-600 opacity-0 -translate-x-1 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-200 shrink-0" />
+                                        <FaChevronRight className="w-2.5 h-2.5 text-[#772B91] opacity-0 -translate-x-1 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-200 shrink-0" />
                                       </div>
                                       <p className="text-[11px] text-slate-600 font-medium truncate mt-0.5">
                                         {tc.desc}

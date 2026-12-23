@@ -337,9 +337,9 @@ ${hasCustomBg ? `html, body { background-color: ${s.backgroundColor} !important;
 [class^="text-nova-500"], [class*=" text-nova-500"] { color: ${s.accentColor} !important; }
 [class^="border-[#772B91]"], [class*=" border-[#772B91]"],
 [class^="border-nova-500"], [class*=" border-nova-500"] { border-color: ${s.accentColor} !important; }
-[class*="hover:bg-[#772B91]"]:hover, [class*="hover:bg-nova-500"]:hover { background-color: ${s.accentColor} !important; }
-[class*="hover:text-[#772B91]"]:hover, [class*="hover:text-nova-500"]:hover { color: ${s.accentColor} !important; }
-[class*="hover:border-[#772B91]"]:hover, [class*="hover:border-nova-500"]:hover { border-color: ${s.accentColor} !important; }
+[class*="hover:bg-[#772B91]"]:hover, [class*="hover:bg-nova-500"]:hover, .group:hover [class*="group-hover:bg-[#772B91]"] { background-color: ${s.accentColor} !important; }
+[class*="hover:text-[#772B91]"]:hover, [class*="hover:text-nova-500"]:hover, .group:hover [class*="group-hover:text-[#772B91]"], .group:hover [class*="group-hover:text-nova-500"] { color: ${s.accentColor} !important; }
+[class*="hover:border-[#772B91]"]:hover, [class*="hover:border-nova-500"]:hover, .group:hover [class*="group-hover:border-[#772B91]"] { border-color: ${s.accentColor} !important; }
 
 /* Tools & Utility Pages Dynamic Primary/Accent Overrides */
 [class^="bg-indigo-600"]:not([class*="bg-indigo-600/"]), [class*=" bg-indigo-600"]:not([class*="bg-indigo-600/"]),
@@ -362,7 +362,7 @@ ${hasCustomBg ? `html, body { background-color: ${s.backgroundColor} !important;
 [class*="bg-[#0F2C59]/5"], [class*="bg-[#0F2C59]/10"] { background-color: color-mix(in srgb, ${s.secondaryColor} 10%, transparent) !important; }
 [class^="text-[#0F2C59]"], [class*=" text-[#0F2C59]"] { color: ${s.secondaryColor} !important; }
 
-[class*="from-[#772B91]"] {
+[class*="from-[#772B91]"], [class*="from-[#051e36]"] {
   --tw-gradient-from: ${s.primaryColor} var(--tw-gradient-from-position) !important;
   --tw-gradient-to: ${s.secondaryColor} var(--tw-gradient-to-position) !important;
   --tw-gradient-stops: var(--tw-gradient-from), ${s.secondaryColor} var(--tw-gradient-via-position, 50%), var(--tw-gradient-to) !important;

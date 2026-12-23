@@ -146,7 +146,7 @@ export default function BmiCalculatorPage() {
           </div>
         </div>
 
-        <div className="lg:col-span-6 bg-gradient-to-br from-[#051e36] via-[#772B91] to-[#163E7A] text-white rounded-2xl p-6 shadow-md space-y-4">
+        <div className="lg:col-span-6 bg-brand-gradient text-white rounded-2xl p-6 shadow-md space-y-4">
           <div className="flex items-center gap-2 text-xs font-bold text-[#facc15]">
             <FaHeartPulse />
             <span>আপনার BMI ফলাফল</span>

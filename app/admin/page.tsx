@@ -120,7 +120,7 @@ export default function AdminPage() {
   const { data: session, status, update } = useSession();
   const photoInputRef = useRef<HTMLInputElement>(null);
 
-  // Client-side Admin & Teacher Security Guard (Login Required)
+  // Client-side Admin Security Guard (ADMIN only; TEACHER goes to /teacher)
   useEffect(() => {
     if (status === "loading") return;
     const adminEmail = "ncasn2019@gmail.com";
@@ -130,11 +130,12 @@ export default function AdminPage() {
     const userEmail = String(session?.user?.email || "")
       .toLowerCase()
       .trim();
-    const isAuthorized =
-      userRole === "ADMIN" || userRole === "TEACHER" || userEmail === adminEmail;
+    const isAdmin = userRole === "ADMIN" || userEmail === adminEmail;
 
-    if (!session || !isAuthorized) {
+    if (!session) {
       router.replace("/login?callbackUrl=/admin");
+    } else if (!isAdmin) {
+      router.replace(userRole === "TEACHER" ? "/teacher" : "/login?callbackUrl=/admin");
     }
   }, [session, status, router]);
 

@@ -1,27 +1,149 @@
-import { redirect } from "next/navigation";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
+"use client";
 
-export default async function TeacherRedirectPage() {
-  const session = await getServerSession(authOptions);
-  const role = String(
-    (session?.user as { role?: string } | undefined)?.role || ""
-  )
-    .toUpperCase()
-    .trim();
-  const adminEmail = (process.env.ADMIN_EMAIL || "ncasn2019@gmail.com")
-    .toLowerCase()
-    .trim();
-  const userEmail = String(session?.user?.email || "")
-    .toLowerCase()
-    .trim();
+import React from "react";
+import Link from "next/link";
+import { useSession } from "next-auth/react";
+import {
+  FaChalkboardUser,
+  FaFileLines,
+  FaListUl,
+  FaQrcode,
+  FaTv,
+  FaFilePdf,
+  FaChair,
+  FaIdCard,
+  FaUserGroup,
+  FaBookOpen,
+  FaArrowRight,
+  FaUserShield,
+} from "react-icons/fa6";
 
-  if (
-    session?.user &&
-    (role === "ADMIN" || role === "TEACHER" || userEmail === adminEmail)
-  ) {
-    redirect("/admin");
-  }
+const TEACHER_CARDS = [
+  {
+    title: "আমার হাজিরা, ছুটি ও বেতন",
+    desc: "দৈনিক হাজিরা, ছুটির আবেদন ও বেতন স্লিপ দেখুন",
+    href: "/teacher/my-hr",
+    icon: FaChalkboardUser,
+    color: "bg-emerald-600",
+  },
+  {
+    title: "১ ক্লিকে প্রশ্ন তৈরি (Studio)",
+    desc: "শ্রেণি ও অধ্যায়ভিত্তিক প্রিন্ট-রেডি প্রশ্নপত্র তৈরি করুন",
+    href: "/teacher/create",
+    icon: FaBookOpen,
+    color: "bg-[#772B91]",
+  },
+  {
+    title: "পরীক্ষার পেপার তালিকা",
+    desc: "তৈরি করা প্রশ্নপত্র ও উত্তরপত্র ম্যানেজ করুন",
+    href: "/teacher/exams",
+    icon: FaFileLines,
+    color: "bg-indigo-600",
+  },
+  {
+    title: "A4 OMR শিট মেকার",
+    desc: "পরীক্ষার জন্য কাস্টম A4 OMR উত্তরপত্র তৈরি ও প্রিন্ট করুন",
+    href: "/teacher/omr-generator",
+    icon: FaListUl,
+    color: "bg-blue-600",
+  },
+  {
+    title: "OMR ক্যামেরা স্ক্যানার",
+    desc: "মোবাইল ক্যামেরা বা ছবি দিয়ে OMR খাতা মূল্যায়ন করুন",
+    href: "/teacher/omr-evaluator",
+    icon: FaQrcode,
+    color: "bg-teal-600",
+  },
+  {
+    title: "ক্লাসরুম স্মার্টবোর্ড",
+    desc: "ডিজিটাল হোয়াইটবোর্ডে সরাসরি ক্লাস নিন",
+    href: "/teacher/smartboard",
+    icon: FaTv,
+    color: "bg-amber-600",
+  },
+  {
+    title: "PDF টুলস ও বুকলেট",
+    desc: "PDF প্রটেক্ট, বুকলেট ও প্রিন্ট ইউটিলিটি",
+    href: "/teacher/pdf-tools/protect",
+    icon: FaFilePdf,
+    color: "bg-rose-600",
+  },
+  {
+    title: "শিক্ষার্থী তালিকা",
+    desc: "ক্লাস ও রোলভিত্তিক শিক্ষার্থী পরিচালনা",
+    href: "/teacher/students",
+    icon: FaUserGroup,
+    color: "bg-slate-700",
+  },
+  {
+    title: "সিট প্ল্যান ও ID কার্ড",
+    desc: "পরীক্ষার আসন বিন্যাস ও স্টুডেন্ট ID কার্ড মেকার",
+    href: "/tools/seat-plan",
+    icon: FaChair,
+    color: "bg-purple-700",
+  },
+];
 
-  redirect("/login?callbackUrl=/admin");
+export default function TeacherDashboardPage() {
+  const { data: session } = useSession();
+  const role = String(session?.user?.role || "").toUpperCase();
+  const isAdmin =
+    role === "ADMIN" ||
+    String(session?.user?.email || "").toLowerCase() === "ncasn2019@gmail.com";
+
+  return (
+    <div className="space-y-6">
+      <div className="bg-white rounded-2xl border border-slate-200 p-6 flex flex-wrap items-center justify-between gap-4 shadow-2xs">
+        <div>
+          <h1 className="text-xl sm:text-2xl font-black text-[#772B91]">
+            টিচার স্টুডিও ও পোর্টাল — নীলফামারী ক্যাডেট একাডেমি
+          </h1>
+          <p className="text-xs sm:text-sm text-slate-600 mt-1">
+            স্বাগতম, <strong>{session?.user?.name || "শিক্ষক"}</strong>! এখান থেকে প্রশ্ন তৈরি, OMR স্ক্যানার, স্মার্টবোর্ড ও আপনার হাজিরা-ছুটি পরিচালনা করুন।
+          </p>
+        </div>
+        {isAdmin && (
+          <Link
+            href="/admin"
+            className="px-4 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold inline-flex items-center gap-2 shadow-xs"
+          >
+            <FaUserShield /> অ্যাডমিন প্যানেলে ফিরে যান
+          </Link>
+        )}
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {TEACHER_CARDS.map((card) => {
+          const Icon = card.icon;
+          return (
+            <Link
+              key={card.href}
+              href={card.href}
+              className="group bg-white rounded-2xl border border-slate-200 p-5 hover:border-[#772B91] hover:shadow-md transition flex flex-col justify-between gap-4"
+            >
+              <div className="flex items-start gap-3.5">
+                <div
+                  className={`w-11 h-11 rounded-xl ${card.color} text-white flex items-center justify-center shrink-0 shadow-xs`}
+                >
+                  <Icon className="w-5 h-5" />
+                </div>
+                <div>
+                  <h2 className="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-[#772B91] transition">
+                    {card.title}
+                  </h2>
+                  <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                    {card.desc}
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center justify-end text-xs font-bold text-[#772B91] gap-1">
+                <span>ওপেন করুন</span>
+                <FaArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+    </div>
+  );
 }

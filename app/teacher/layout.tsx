@@ -97,7 +97,7 @@ export default async function TeacherLayout({
     (role === "ADMIN" || role === "TEACHER" || userEmail === adminEmail);
 
   if (!isAllowed) {
-    redirect("/login?callbackUrl=/admin");
+    redirect("/login?callbackUrl=/teacher");
   }
 
   const isLoggedIn = Boolean(session?.user);

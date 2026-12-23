@@ -3,7 +3,21 @@ import bcrypt from "bcryptjs";
 import prisma from "@/lib/prisma";
 import { requireAdmin } from "@/lib/adminAuth";
 import { sendBulkSms } from "@/lib/smsService";
+import { getDbSetting, setDbSetting } from "@/lib/dbSettings";
 import { AdmissionStatus, Prisma, Role } from "@prisma/client";
+
+export interface AdmissionSettings {
+  admitCardDownloadEnabled: boolean;
+  admitCardReleaseDate: string;
+  admissionFeeAmount: number;
+}
+
+const ADMISSION_SETTINGS_KEY = "admission_settings";
+const DEFAULT_ADMISSION_SETTINGS: AdmissionSettings = {
+  admitCardDownloadEnabled: false,
+  admitCardReleaseDate: "",
+  admissionFeeAmount: 500,
+};
 
 function generateCode(prefix: string) {
   const yr = new Date().getFullYear();
@@ -17,6 +31,15 @@ export async function GET(req: NextRequest) {
     const applicationNo = searchParams.get("applicationNo")?.trim();
     const phone = searchParams.get("phone")?.trim();
     const publicMerit = searchParams.get("meritList") === "1";
+    const settingsOnly = searchParams.get("settings") === "1";
+    const settings = await getDbSetting<AdmissionSettings>(
+      ADMISSION_SETTINGS_KEY,
+      DEFAULT_ADMISSION_SETTINGS
+    );
+
+    if (settingsOnly) {
+      return NextResponse.json({ settings });
+    }
 
     // Public lookup by applicationNo or phone (for Admit Card, Receipt, Result)
     if (applicationNo || phone) {
@@ -28,7 +51,7 @@ export async function GET(req: NextRequest) {
         orderBy: { createdAt: "desc" },
         take: 10,
       });
-      return NextResponse.json({ applications: apps });
+      return NextResponse.json({ applications: apps, settings });
     }
 
     // Public Merit List
@@ -87,7 +110,7 @@ export async function GET(req: NextRequest) {
       orderBy: { createdAt: "desc" },
     });
 
-    return NextResponse.json({ applications });
+    return NextResponse.json({ applications, settings });
   } catch (error: any) {
     console.error("GET /api/school/admissions error:", error);
     return NextResponse.json(
@@ -132,10 +155,12 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const settings = await getDbSetting<AdmissionSettings>(
+      ADMISSION_SETTINGS_KEY,
+      DEFAULT_ADMISSION_SETTINGS
+    );
     const applicationNo = generateCode("ADM");
     const examRoll = `${applyingClass}${Math.floor(1000 + Math.random() * 9000)}`;
-    const feePaid = Boolean(trxId && String(trxId).trim().length > 2);
-    const receiptNo = feePaid ? generateCode("ARCP") : null;
 
     const created = await prisma.admissionApplication.create({
       data: {
@@ -161,11 +186,11 @@ export async function POST(req: NextRequest) {
         guardianEmail: guardianEmail || null,
         guardianNid: guardianNid || null,
         address: address || null,
-        feeAmount: Number(feeAmount || 500),
-        feePaid,
-        paymentMethod: paymentMethod || null,
-        trxId: trxId ? String(trxId).trim() : null,
-        receiptNo,
+        feeAmount: Number(feeAmount || settings.admissionFeeAmount || 500),
+        feePaid: false,
+        paymentMethod: null,
+        trxId: null,
+        receiptNo: null,
         examRoll,
       },
     });
@@ -196,9 +221,9 @@ export async function PATCH(req: NextRequest) {
     const body = await req.json();
     const { action } = body;
 
-    // Public online fee payment by Application ID
+    // Public online fee payment submission by Application ID (awaits Admin approval)
     if (action === "submit_payment") {
-      const { applicationNo, paymentMethod, trxId } = body;
+      const { applicationNo, paymentMethod, trxId, senderPhone } = body;
       if (!applicationNo || !trxId) {
         return NextResponse.json(
           { error: "আবেদন নম্বর ও Transaction ID আবশ্যক।" },
@@ -214,14 +239,24 @@ export async function PATCH(req: NextRequest) {
           { status: 404 }
         );
       }
-      const receiptNo = existing.receiptNo || generateCode("ARCP");
+      if (existing.feePaid) {
+        return NextResponse.json({ application: existing });
+      }
+      const prevDocs =
+        existing.documentUrls && typeof existing.documentUrls === "object"
+          ? (existing.documentUrls as Record<string, unknown>)
+          : {};
       const updated = await prisma.admissionApplication.update({
         where: { id: existing.id },
         data: {
-          feePaid: true,
+          feePaid: false,
           paymentMethod: paymentMethod || "BKASH",
           trxId: String(trxId).trim(),
-          receiptNo,
+          documentUrls: {
+            ...prevDocs,
+            ...(senderPhone ? { senderPhone: String(senderPhone).trim() } : {}),
+            paymentSubmittedAt: new Date().toISOString(),
+          },
         },
       });
       return NextResponse.json({ application: updated });
@@ -229,6 +264,30 @@ export async function PATCH(req: NextRequest) {
 
     const auth = await requireAdmin();
     if (!auth.ok) return auth.response;
+
+    // Admin Admission Settings (Admit Card Download Permission & Release Date)
+    if (action === "update_settings") {
+      const current = await getDbSetting<AdmissionSettings>(
+        ADMISSION_SETTINGS_KEY,
+        DEFAULT_ADMISSION_SETTINGS
+      );
+      const nextSettings: AdmissionSettings = {
+        admitCardDownloadEnabled:
+          typeof body.admitCardDownloadEnabled === "boolean"
+            ? body.admitCardDownloadEnabled
+            : current.admitCardDownloadEnabled,
+        admitCardReleaseDate:
+          typeof body.admitCardReleaseDate === "string"
+            ? body.admitCardReleaseDate
+            : current.admitCardReleaseDate,
+        admissionFeeAmount:
+          body.admissionFeeAmount !== undefined
+            ? Number(body.admissionFeeAmount) || 500
+            : current.admissionFeeAmount,
+      };
+      await setDbSetting(ADMISSION_SETTINGS_KEY, nextSettings);
+      return NextResponse.json({ success: true, settings: nextSettings });
+    }
 
     // Bulk SMS to filtered applicants
     if (action === "bulk_sms") {

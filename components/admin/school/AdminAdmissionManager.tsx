@@ -57,6 +57,10 @@ export default function AdminAdmissionManager() {
     examDate: string;
     examVenue: string;
   } | null>(null);
+  const [admitEnabled, setAdmitEnabled] = useState(false);
+  const [admitReleaseDate, setAdmitReleaseDate] = useState("");
+  const [admissionFeeAmount, setAdmissionFeeAmount] = useState(500);
+  const [savingSettings, setSavingSettings] = useState(false);
 
   const fetchApps = useCallback(async () => {
     setLoading(true);
@@ -67,8 +71,14 @@ export default function AdminAdmissionManager() {
       if (search.trim()) params.set("q", search.trim());
       const res = await fetch(`/api/school/admissions?${params.toString()}`);
       const data = await res.json();
-      if (res.ok) setApps(data.applications || []);
-      else toast.error(data.error || "ডেটা লোড করা যায়নি");
+      if (res.ok) {
+        setApps(data.applications || []);
+        if (data.settings) {
+          setAdmitEnabled(Boolean(data.settings.admitCardDownloadEnabled));
+          setAdmitReleaseDate(data.settings.admitCardReleaseDate || "");
+          setAdmissionFeeAmount(Number(data.settings.admissionFeeAmount || 500));
+        }
+      } else toast.error(data.error || "ডেটা লোড করা যায়নি");
     } catch {
       toast.error("নেটওয়ার্ক সমস্যা");
     } finally {
@@ -110,18 +120,58 @@ export default function AdminAdmissionManager() {
   };
 
   const toggleFeePaid = async (app: AdmissionApp) => {
+    const nextPaid = !app.feePaid;
+    const t = toast.loading(nextPaid ? "পেমেন্ট অনুমোদন হচ্ছে..." : "আপডেট হচ্ছে...");
     try {
       const res = await fetch("/api/school/admissions", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: app.id, feePaid: !app.feePaid }),
+        body: JSON.stringify({ id: app.id, feePaid: nextPaid, sendSms: nextPaid }),
       });
       if (res.ok) {
-        toast.success("পেমেন্ট স্ট্যাটাস আপডেট হয়েছে");
+        toast.success(
+          nextPaid ? "পেমেন্ট অনুমোদিত ও মানি রিসিট তৈরি হয়েছে!" : "পেমেন্ট স্ট্যাটাস আপডেট হয়েছে",
+          { id: t }
+        );
         fetchApps();
+      } else {
+        toast.error("আপডেট ব্যর্থ", { id: t });
       }
     } catch {
-      toast.error("আপডেট ব্যর্থ");
+      toast.error("আপডেট ব্যর্থ", { id: t });
+    }
+  };
+
+  const saveAdmissionSettings = async (nextEnabled?: boolean) => {
+    setSavingSettings(true);
+    const t = toast.loading("সেটিংস সংরক্ষণ হচ্ছে...");
+    try {
+      const res = await fetch("/api/school/admissions", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "update_settings",
+          admitCardDownloadEnabled:
+            typeof nextEnabled === "boolean" ? nextEnabled : admitEnabled,
+          admitCardReleaseDate: admitReleaseDate,
+          admissionFeeAmount,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        if (data.settings) {
+          setAdmitEnabled(Boolean(data.settings.admitCardDownloadEnabled));
+          setAdmitReleaseDate(data.settings.admitCardReleaseDate || "");
+          setAdmissionFeeAmount(Number(data.settings.admissionFeeAmount || 500));
+        }
+        toast.success("ভর্তি ও প্রবেশপত্র সেটিংস সংরক্ষিত হয়েছে!", { id: t });
+      } else {
+        toast.error(data.error || "সংরক্ষণ ব্যর্থ", { id: t });
+      }
+    } catch {
+      toast.error("নেটওয়ার্ক ত্রুটি", { id: t });
+    } finally {
+      setSavingSettings(false);
     }
   };
 
@@ -250,6 +300,52 @@ export default function AdminAdmissionManager() {
         </div>
       </div>
 
+      {/* Admission & Admit Card Control Panel */}
+      <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-4">
+          <label className="flex items-center gap-2.5 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={admitEnabled}
+              onChange={(e) => {
+                const val = e.target.checked;
+                setAdmitEnabled(val);
+                saveAdmissionSettings(val);
+              }}
+              className="w-4 h-4 accent-emerald-600 rounded"
+            />
+            <span className="text-sm font-bold text-slate-800">
+              প্রবেশপত্র ডাউনলোড অনুমতি ({admitEnabled ? "চালু আছে" : "বন্ধ আছে"})
+            </span>
+          </label>
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-semibold text-slate-500">প্রকাশের তারিখ (ঐচ্ছিক):</span>
+            <input
+              type="date"
+              value={admitReleaseDate}
+              onChange={(e) => setAdmitReleaseDate(e.target.value)}
+              className="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs"
+            />
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-semibold text-slate-500">ভর্তি ফি (৳):</span>
+            <input
+              type="number"
+              value={admissionFeeAmount}
+              onChange={(e) => setAdmissionFeeAmount(Number(e.target.value) || 500)}
+              className="w-20 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs"
+            />
+          </div>
+        </div>
+        <button
+          disabled={savingSettings}
+          onClick={() => saveAdmissionSettings()}
+          className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold"
+        >
+          {savingSettings ? "সংরক্ষণ হচ্ছে..." : "সেটিংস সেভ করুন"}
+        </button>
+      </div>
+
       {/* Filters */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-3 bg-white p-4 rounded-2xl border border-slate-200">
         <div className="relative">
@@ -343,20 +439,39 @@ export default function AdminAdmissionManager() {
                     <div className="text-xs text-slate-500">{app.guardianPhone}</div>
                   </td>
                   <td className="p-3">
-                    <button
-                      onClick={() => toggleFeePaid(app)}
-                      className={`px-2.5 py-1 rounded-full text-xs font-bold ${
-                        app.feePaid
-                          ? "bg-emerald-100 text-emerald-700"
-                          : "bg-amber-100 text-amber-700"
-                      }`}
-                    >
-                      {app.feePaid ? `পরিশোধিত (${app.feeAmount}৳)` : `বকেয়া (${app.feeAmount}৳)`}
-                    </button>
-                    {app.trxId && (
-                      <div className="text-[11px] text-slate-400 mt-0.5">
-                        Trx: {app.trxId}
+                    {app.feePaid ? (
+                      <div className="space-y-1">
+                        <button
+                          onClick={() => toggleFeePaid(app)}
+                          className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700"
+                        >
+                          পরিশোধিত ({app.feeAmount}৳)
+                        </button>
+                        {app.receiptNo && (
+                          <div className="text-[11px] text-slate-500">
+                            রিসিট: {app.receiptNo}
+                          </div>
+                        )}
                       </div>
+                    ) : app.trxId ? (
+                      <div className="space-y-1">
+                        <div className="text-[11px] font-semibold text-blue-700">
+                          {app.paymentMethod || "BKASH"}: {app.trxId}
+                        </div>
+                        <button
+                          onClick={() => toggleFeePaid(app)}
+                          className="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white"
+                        >
+                          পেমেন্ট অনুমোদন ✓
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        onClick={() => toggleFeePaid(app)}
+                        className="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700"
+                      >
+                        বকেয়া ({app.feeAmount}৳)
+                      </button>
                     )}
                   </td>
                   <td className="p-3">

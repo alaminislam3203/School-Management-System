@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import toast from "react-hot-toast";
 import AdmissionTopNav from "@/components/admission/AdmissionTopNav";
 import {
@@ -55,8 +56,6 @@ export default function OnlineAdmissionPage() {
     birthCertDocUrl: "",
     otherDocUrl: "",
     feeAmount: "500",
-    paymentMethod: "BKASH",
-    trxId: "",
   });
 
   const [lookupQuery, setLookupQuery] = useState("");
@@ -122,9 +121,6 @@ export default function OnlineAdmissionPage() {
         guardianPhone: form.guardianAltPhone || form.guardianPhone,
         guardianNid: form.fatherNid || form.motherNid,
         address: form.presentAddress,
-        feeAmount: form.feeAmount,
-        paymentMethod: form.paymentMethod,
-        trxId: form.trxId,
         documentUrls: {
           vaccineCertUrl: form.vaccineCertUrl,
           birthCertDocUrl: form.birthCertDocUrl,
@@ -217,16 +213,12 @@ export default function OnlineAdmissionPage() {
                   </p>
                 )}
                 <div className="flex flex-wrap justify-center gap-3 pt-4">
-                  <button
-                    onClick={() => {
-                      setTab("lookup");
-                      setLookupQuery(submittedApp.applicationNo);
-                      handleLookup(submittedApp.applicationNo);
-                    }}
+                  <Link
+                    href={`/admission/makePayment?appNo=${encodeURIComponent(submittedApp.applicationNo)}`}
                     className="px-5 py-2.5 rounded-xl bg-[#772B91] text-white font-bold flex items-center gap-2 hover:bg-[#5e2173]"
                   >
-                    <FaPrint /> অ্যাডমিট কার্ড ও রিসিট প্রিন্ট করুন
-                  </button>
+                    ভর্তি ফি পেমেন্ট করুন →
+                  </Link>
                   <button
                     onClick={() => setSubmittedApp(null)}
                     className="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold"
@@ -738,32 +730,6 @@ export default function OnlineAdmissionPage() {
                   </div>
                 </div>
 
-                <hr className="border-slate-300" />
-
-                {/* 7. Online Fee Payment */}
-                <div className="p-5 rounded-xl bg-nova-50 border border-nova-200 space-y-3">
-                  <h3 className="font-bold text-[#772B91]">
-                    অনলাইন ভর্তি ফি পরিশোধ (৫০০ টাকা)
-                  </h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <select
-                      value={form.paymentMethod}
-                      onChange={(e) => setForm({ ...form, paymentMethod: e.target.value })}
-                      className="px-3 py-2.5 rounded-lg border border-nova-200 bg-white text-slate-900 text-sm"
-                    >
-                      <option value="BKASH">বিকাশ (bKash)</option>
-                      <option value="NAGAD">নগদ (Nagad)</option>
-                      <option value="CASH">অফিসে নগদ পরিশোধ</option>
-                    </select>
-                    <input
-                      placeholder="ট্রানজেকশন আইডি (TrxID) লিখুন"
-                      value={form.trxId}
-                      onChange={(e) => setForm({ ...form, trxId: e.target.value })}
-                      className="px-3 py-2.5 rounded-lg border border-nova-200 bg-white text-slate-900 text-sm"
-                    />
-                  </div>
-                </div>
-
                 <button
                   disabled={submitting}
                   type="submit"
@@ -798,6 +764,7 @@ export default function OnlineAdmissionPage() {
             {lookupResults.map((app) => (
               <div
                 key={app.id}
+                id="printableArea"
                 className="bg-white text-slate-900 p-8 rounded-2xl border-2 border-slate-300 shadow-sm space-y-6"
               >
                 <div className="flex justify-between items-start border-b pb-4">

@@ -189,6 +189,7 @@ export default function AdminAppearanceManager() {
       localFamilies.filter(
         (f) =>
           !f.family.toLowerCase().includes("ador") &&
+          !f.family.toLowerCase().includes("exo") &&
           !BUILTIN_BANGLA_FONTS.some(
             (b) => b.id === f.id || b.label.includes(f.family)
           )

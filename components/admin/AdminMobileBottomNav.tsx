@@ -46,12 +46,12 @@ export default function AdminMobileBottomNav({
       isActive: activeTab === "students" || activeTab === "attendance",
     },
     {
-      id: "purchases" as AdminTab,
-      label: "পেমেন্ট ও ফি",
+      id: "schoolFees" as AdminTab,
+      label: "বেতন ও ফি",
       icon: TbCashBanknote,
       badge: totalPending,
       badgeUrgent: totalPending > 0,
-      isActive: activeTab === "purchases" || activeTab === "coachingFees",
+      isActive: activeTab === "schoolFees" || activeTab === "schoolFeesDues",
     },
     {
       id: "subjects" as AdminTab,
@@ -139,8 +139,8 @@ export default function AdminMobileBottomNav({
               <div className="relative flex items-center justify-center">
                 <FaBars className="w-5 h-5 text-slate-600" />
                 {totalPending > 0 &&
-                  activeTab !== "purchases" &&
-                  activeTab !== "coachingFees" && (
+                  activeTab !== "schoolFees" &&
+                  activeTab !== "schoolFeesDues" && (
                     <span className="absolute -top-1 -right-1.5 w-2.5 h-2.5 rounded-full bg-[#772B91] animate-pulse ring-2 ring-white" />
                   )}
               </div>

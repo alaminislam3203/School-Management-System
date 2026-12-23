@@ -306,15 +306,15 @@ export default function HeroSection() {
   };
 
   return (
-    <div className="flex flex-col gap-4 sm:gap-5" suppressHydrationWarning>
+    <div className="pt-2 sm:pt-3 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch" suppressHydrationWarning>
       {/* Primary H1 Heading for Googlebot & AI Search Crawlers */}
       <h1 className="sr-only">
-        নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy) — শ্রেণি ৪-১২
-        শিক্ষা ও অনলাইন কোচিং প্ল্যাটফর্ম | আনন্দবাবুর পুল, নীলফামারী সদর
+        নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy) — প্লে থেকে ১০ম শ্রেণি
+        ডিজিটাল স্কুল ম্যানেজমেন্ট | আনন্দবাবুর পুল, নীলফামারী সদর
       </h1>
-      {/* 2. Marquee + বিজ্ঞপ্তি (Left 9 Cols) & প্রধান শিক্ষক Card (Right 3 Cols) */}
-      <div className="order-2 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        <div className="lg:col-span-9 space-y-3 flex flex-col justify-between">
+      {/* 2. Marquee + বিজ্ঞপ্তি (Mobile Order 2, Desktop Row 2 Left 9 Cols) */}
+      <div className="contents">
+        <div className="order-2 lg:order-3 lg:col-span-9 space-y-3 flex flex-col justify-between">
           {marqueeEnabled && marqueeText.trim() && (
             <div className="bg-slate-100/95 border-2 border-slate-300 rounded-sm px-3 py-2 overflow-hidden flex items-center gap-2 shadow-2xs">
               <span className="text-[#C8102E] font-black text-base leading-none shrink-0">
@@ -431,8 +431,8 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Right Side Row 2: প্রধান শিক্ষক (Head Teacher) Card */}
-        <aside className="lg:col-span-3 bg-white rounded-sm border-2 border-slate-300 shadow-md overflow-hidden flex flex-col justify-between">
+        {/* Right Side Row 2: প্রধান শিক্ষক (Head Teacher) Card — Mobile Order 4 (below সভাপতি), Desktop Row 2 Right */}
+        <aside className="order-4 lg:order-4 lg:col-span-3 bg-white rounded-sm border-2 border-slate-300 shadow-md overflow-hidden flex flex-col justify-between">
           <div className="bg-[#772B91] text-white px-3.5 py-2 text-xs sm:text-sm font-black tracking-wide text-center lg:text-left shrink-0">
             প্রধান শিক্ষক
           </div>
@@ -463,14 +463,14 @@ export default function HeroSection() {
         </aside>
       </div>
 
-      {/* 1. Hero Banner (Left 9 Cols) + সভাপতি Card (Right 3 Cols) */}
-      <div className="order-1 pt-2 sm:pt-3 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+      {/* 1. Hero Banner (Mobile Order 1, Desktop Row 1 Left 9 Cols) + সভাপতি Card (Mobile Order 3, Desktop Row 1 Right 3 Cols) */}
+      <div className="contents">
         <section
           onTouchStart={(e) => handleTouchStart(e.touches[0].clientX)}
           onTouchEnd={(e) => handleTouchEnd(e.changedTouches[0].clientX)}
           onMouseDown={(e) => handleTouchStart(e.clientX)}
           onMouseUp={(e) => handleTouchEnd(e.clientX)}
-          className="lg:col-span-9 rounded-sm overflow-hidden bg-[#061226] select-none shadow-md flex items-center"
+          className="order-1 lg:order-1 lg:col-span-9 rounded-sm overflow-hidden bg-[#061226] select-none shadow-md flex items-center"
         >
           <div
             style={{
@@ -525,8 +525,8 @@ export default function HeroSection() {
           </div>
         </section>
 
-        {/* Right Side Row 1: সভাপতি (Chairman) Card */}
-        <aside className="lg:col-span-3 bg-white rounded-sm border-2 border-slate-300 shadow-md overflow-hidden flex flex-col justify-between">
+        {/* Right Side Row 1: সভাপতি (Chairman) Card — Mobile Order 3 (right below Notice Board), Desktop Row 1 Right */}
+        <aside className="order-3 lg:order-2 lg:col-span-3 bg-white rounded-sm border-2 border-slate-300 shadow-md overflow-hidden flex flex-col justify-between">
           <div className="bg-[#772B91] text-white px-3.5 py-2 text-xs sm:text-sm font-black tracking-wide text-center lg:text-left shrink-0">
             সভাপতি
           </div>

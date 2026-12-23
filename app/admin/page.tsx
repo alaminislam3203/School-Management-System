@@ -42,6 +42,7 @@ import AdminSchoolStudentsManager from "@/components/admin/school/AdminSchoolStu
 import AdminSchoolTeachersManager from "@/components/admin/school/AdminSchoolTeachersManager";
 import AdminSchoolExamsManager from "@/components/admin/school/AdminSchoolExamsManager";
 import AdminSchoolFeesManager from "@/components/admin/school/AdminSchoolFeesManager";
+import AdminCertificateStudio from "@/components/admin/school/AdminCertificateStudio";
 import TeacherMyHrPage from "@/app/teacher/my-hr/page";
 import TeacherTabRenderer from "@/components/teacher/TeacherTabRenderer";
 import { playAdminAlertSound, playUrgentAdminRing } from "@/lib/chatSound";
@@ -119,6 +120,7 @@ const VALID_ADMIN_TABS: AdminTab[] = [
   "schoolAdmission",
   "schoolStudents",
   "schoolStudentsPromote",
+  "schoolCertificates",
   "schoolTeachers",
   "schoolTeachersAttendance",
   "schoolTeachersLeaves",
@@ -906,8 +908,6 @@ export default function AdminPage() {
                   {activeTab === "banners" && "ব্যানার স্লাইডার"}
                   {activeTab === "courses" && "কোর্স ও অনলাইন ব্যাচ"}
                   {activeTab === "achievers" && "সাফল্য গাঁথা"}
-                  {activeTab === "purchases" && "শিট পেমেন্ট"}
-                  {activeTab === "coachingFees" && "কোচিং মাসিক ফি"}
                   {activeTab === "addPdf" && "পিডিএফ শিট"}
                   {activeTab === "addResult" && "রেজাল্ট"}
                   {activeTab === "mcqQuiz" && "অনলাইন কুইজ"}
@@ -934,10 +934,7 @@ export default function AdminPage() {
                 {activeTab === "courses" &&
                   "কোর্সসমূহ ও অনলাইন ব্যাচ ম্যানেজমেন্ট"}
                 {activeTab === "achievers" &&
-                  "আমাদের সাফল্য গাঁথা (৪র্থ - ১২শ শ্রেণি)"}
-                {activeTab === "purchases" && "বিকাশ ও নগদ শিট পেমেন্ট যাচাই"}
-                {activeTab === "coachingFees" &&
-                  "কোচিং মাসিক ফি ও ডিজিটাল মানি রসিদ"}
+                  "আমাদের সাফল্য গাঁথা (প্লে - ১০ম শ্রেণি)"}
                 {activeTab === "addPdf" &&
                   "পিডিএফ শিট আপলোড ও কার্ড কাস্টমাইজেশন"}
                 {activeTab === "addResult" && "কোচিং পরীক্ষার রেজাল্ট আপলোড"}
@@ -972,11 +969,7 @@ export default function AdminPage() {
                 {activeTab === "courses" &&
                   "সকল কোর্সের তথ্য, ফি, ডিসকাউন্ট, ভর্তি স্ট্যাটাস ও কন্টেন্ট নিয়ন্ত্রণ করুন।"}
                 {activeTab === "achievers" &&
-                  "কৃতি শিক্ষার্থীদের ছবি, বোর্ড ও স্কুলের সাফল্য প্রদর্শন করুন।"}
-                {activeTab === "purchases" &&
-                  "শিক্ষার্থীদের জমা দেওয়া ট্রানজেকশন আইডি চেক করে শিট অনুমোদন করুন।"}
-                {activeTab === "coachingFees" &&
-                  "কোচিং মাসিক ফি ট্রানজেকশন যাচাই ও ডিজিটাল মানি রসিদ জেনারেট করুন।"}
+                  "কৃতি শিক্ষার্থীদের ছবি ও স্কুলের সাফল্য প্রদর্শন করুন।"}
                 {activeTab === "addPdf" &&
                   "নতুন পিডিএফ শিট আপলোড ও বিষয়ভিত্তিক কার্ড সাজান।"}
                 {activeTab === "addResult" &&
@@ -1118,35 +1111,6 @@ export default function AdminPage() {
           {/* TAB 0.8: Success Stories / Achievers Manager */}
           {activeTab === "achievers" && <AdminAchieversManager />}
 
-          {/* TAB 1: Review Purchases */}
-          {activeTab === "purchases" && (
-            <div className="space-y-4">
-              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs text-slate-500 font-semibold px-1">
-                <span>
-                  শিক্ষার্থীদের পাঠানো TrxID বিকাশ/নগদ স্টেটমেন্টের সাথে মিলিয়ে
-                  Approve বাটনে চাপুন।
-                </span>
-                <button
-                  type="button"
-                  onClick={fetchPurchases}
-                  className="text-brand-700 hover:underline font-bold"
-                >
-                  ↻ তালিকা রিফ্রেশ করুন
-                </button>
-              </div>
-              <PurchasesTable
-                purchases={purchases}
-                loading={loading}
-                onUpdateStatus={updatePurchaseStatus}
-              />
-            </div>
-          )}
-
-          {/* TAB 1.5: Manage Coaching Monthly Fees (৳1,200) */}
-          {activeTab === "coachingFees" && (
-            <AdminCoachingFeesManager onUpdate={fetchFeeCount} />
-          )}
-
           {/* TAB 2: Manage & Upload PDF Materials */}
           {activeTab === "addPdf" && (
             <AddPdfForm
@@ -1186,6 +1150,7 @@ export default function AdminPage() {
           {activeTab === "schoolAdmission" && <AdminAdmissionManager />}
           {activeTab === "schoolStudents" && <AdminSchoolStudentsManager />}
           {activeTab === "schoolStudentsPromote" && <AdminSchoolStudentsManager initialPromote />}
+          {activeTab === "schoolCertificates" && <AdminCertificateStudio />}
           {activeTab === "schoolTeachers" && <AdminSchoolTeachersManager initialSubTab="list" />}
           {activeTab === "schoolTeachersAttendance" && <AdminSchoolTeachersManager initialSubTab="attendance" />}
           {activeTab === "schoolTeachersLeaves" && <AdminSchoolTeachersManager initialSubTab="leaves" />}
@@ -1264,9 +1229,6 @@ export default function AdminPage() {
 
           {/* TAB 4.975: Content & Search Analytics */}
           {activeTab === "contentAnalytics" && <AdminContentAnalytics />}
-
-          {/* TAB 4.976: Auto Trial Expiry & Due Reminders */}
-          {activeTab === "reminders" && <AdminRemindersManager />}
 
           {/* TAB 4.98: Global Theme & Font Studio */}
           {activeTab === "appearance" && <AdminAppearanceManager />}

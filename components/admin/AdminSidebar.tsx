@@ -73,6 +73,7 @@ export type AdminTab =
   | "schoolAdmission"
   | "schoolStudents"
   | "schoolStudentsPromote"
+  | "schoolCertificates"
   | "schoolTeachers"
   | "schoolTeachersAttendance"
   | "schoolTeachersLeaves"
@@ -845,6 +846,13 @@ export default function AdminSidebar({
           keywords: "promotion next class roll",
         },
         {
+          id: "schoolCertificates",
+          label: "সনদপত্র স্টুডিও (৫ ধরন)",
+          shortLabel: "সনদপত্র স্টুডিও",
+          icon: FaAward,
+          keywords: "certificate merit participation studentship character testimonial",
+        },
+        {
           id: "attendance",
           label: "শিক্ষার্থী দৈনিক হাজিরা",
           shortLabel: "হাজিরা",
@@ -1296,7 +1304,7 @@ export default function AdminSidebar({
 
       if (best && bestScore >= 46) {
         setMenuQuery("");
-        setActiveTab(best.id);
+        setActiveTab(best.id as AdminTab);
         if (isOpen) onClose();
         setVoiceFeedback({
           type: "success",
@@ -1844,7 +1852,7 @@ export default function AdminSidebar({
                             const target = voiceFeedback.suggestedItem!;
                             setVoiceFeedback(null);
                             setMenuQuery("");
-                            setActiveTab(target.id);
+                            setActiveTab(target.id as AdminTab);
                             if (isOpen) onClose();
                             toast.success(`🎙️ ${target.label} ওপেন করা হয়েছে`);
                           }}

@@ -35,13 +35,11 @@ export interface RouteMeta {
   category: string;
 }
 
-export const ADMIN_TAB_META: Record<AdminTab, RouteMeta> = {
+export const ADMIN_TAB_META: Partial<Record<AdminTab, RouteMeta>> = {
   dashboard: { title: "Dashboard", category: "Core" },
   banners: { title: "Banners Slider", category: "Marketing" },
   courses: { title: "Course Management", category: "Academics" },
   achievers: { title: "Achievers", category: "Social Proof" },
-  purchases: { title: "Sheet Payments", category: "Accounting" },
-  coachingFees: { title: "Coaching Fees", category: "Accounting" },
   addPdf: { title: "PDF Materials", category: "Content" },
   mcqQuiz: { title: "Online Quiz & MCQ", category: "Exam" },
   questionBank: { title: "Question Bank (Bulk Upload)", category: "Exam" },
@@ -58,14 +56,15 @@ export const ADMIN_TAB_META: Record<AdminTab, RouteMeta> = {
   liveChat: { title: "Live Chat & AI", category: "Support" },
   inquiries: { title: "Contact Inquiries", category: "Support" },
   contentAnalytics: { title: "Content & Search Analytics", category: "Analytics" },
-  reminders: { title: "Auto Trial & Due Reminders", category: "Automation" },
   appearance: { title: "Theme & Font Studio", category: "Design" },
   settings: { title: "Admin Settings", category: "System" },
   schoolAdmission: { title: "Online Admission", category: "School ERP" },
   schoolStudents: { title: "Students, ID & Certificates", category: "School ERP" },
+  schoolCertificates: { title: "Certificate Studio", category: "School ERP" },
   schoolTeachers: { title: "Teachers, Attendance & Payroll", category: "School ERP" },
   schoolExams: { title: "Exams, Seat Plan & Marksheet", category: "School ERP" },
   schoolFees: { title: "Fees, Receipts & Ledger", category: "School ERP" },
+  schoolFeesDues: { title: "Due List Report", category: "School ERP" },
 };
 
 interface AdminTopNavProps {
@@ -168,8 +167,8 @@ export default function AdminTopNav({
         const key = e.key.toLowerCase();
         const keyMap: Record<string, AdminTab> = {
           d: "dashboard",
-          p: "purchases",
-          f: "coachingFees",
+          p: "schoolAdmission",
+          f: "schoolFees",
           b: "addPdf",
           q: "mcqQuiz",
           r: "addResult",
@@ -514,7 +513,7 @@ export default function AdminTopNav({
                     pendingCount > 0 && (
                       <div
                         onClick={() => {
-                          onSelectTab("purchases");
+                          onSelectTab("schoolAdmission");
                           setActiveDropdown(null);
                         }}
                         className="p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100/80 border border-amber-200/80 transition cursor-pointer flex items-start gap-2.5"
@@ -537,7 +536,7 @@ export default function AdminTopNav({
                     feePendingCount > 0 && (
                       <div
                         onClick={() => {
-                          onSelectTab("coachingFees");
+                          onSelectTab("schoolFees");
                           setActiveDropdown(null);
                         }}
                         className="p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200/80 transition cursor-pointer flex items-start gap-2.5"

@@ -325,18 +325,53 @@ export function normalizeLandingContent(raw: any): LandingContent {
 
   return {
     stats,
-    director: {
-      ...DEFAULT_LANDING_CONTENT.director,
-      ...(source.director || {}),
-    },
-    aboutPreview: {
-      ...DEFAULT_LANDING_CONTENT.aboutPreview,
-      ...(source.aboutPreview || {}),
-    },
-    teacherShowcase: {
-      ...DEFAULT_LANDING_CONTENT.teacherShowcase,
-      ...(source.teacherShowcase || {}),
-    },
+    director: (() => {
+      const merged = {
+        ...DEFAULT_LANDING_CONTENT.director,
+        ...(source.director || {}),
+      };
+      const envPhone = process.env.NEXT_PUBLIC_PHONE || "01723464173";
+      const envEmail = process.env.NEXT_PUBLIC_EMAIL || "ncasn2019@gmail.com";
+      if (!merged.name || merged.name.includes("রবিউল ইসলাম")) {
+        merged.name = DEFAULT_LANDING_CONTENT.director.name.trim();
+      }
+      if (!merged.designation || merged.designation.includes("শিক্ষানোভা")) {
+        merged.designation = DEFAULT_LANDING_CONTENT.director.designation;
+      }
+      if (!merged.phone || merged.phone === "01712592519") {
+        merged.phone = envPhone;
+      }
+      if (!merged.email || merged.email.toLowerCase() === "robiulnil101@gmail.com") {
+        merged.email = envEmail;
+      }
+      if (!merged.message || merged.message.includes("শিক্ষানোভা")) {
+        merged.message = DEFAULT_LANDING_CONTENT.director.message;
+      }
+      return merged;
+    })(),
+    aboutPreview: (() => {
+      const merged = {
+        ...DEFAULT_LANDING_CONTENT.aboutPreview,
+        ...(source.aboutPreview || {}),
+      };
+      if (merged.titleHighlight?.includes("শিক্ষানোভা")) {
+        merged.titleHighlight = DEFAULT_LANDING_CONTENT.aboutPreview.titleHighlight;
+      }
+      if (merged.description?.includes("শিক্ষানোভা")) {
+        merged.description = DEFAULT_LANDING_CONTENT.aboutPreview.description;
+      }
+      return merged;
+    })(),
+    teacherShowcase: (() => {
+      const merged = {
+        ...DEFAULT_LANDING_CONTENT.teacherShowcase,
+        ...(source.teacherShowcase || {}),
+      };
+      if (merged.description?.includes("শিক্ষানোভা")) {
+        merged.description = DEFAULT_LANDING_CONTENT.teacherShowcase.description;
+      }
+      return merged;
+    })(),
     whyUs:
       Array.isArray(source.whyUs) && source.whyUs.length > 0
         ? source.whyUs.map((w: any, idx: number) => ({
@@ -351,7 +386,10 @@ export function normalizeLandingContent(raw: any): LandingContent {
         ? source.faqs.map((f: any, idx: number) => ({
             id: String(f?.id || `faq-${idx + 1}`),
             question: String(f?.question || ""),
-            answer: String(f?.answer || ""),
+            answer: String(f?.answer || "")
+              .replace(/০১৭১২৫৯২৫১৯/g, "০১৭২৩৪৬৪১৭৩")
+              .replace(/01712592519/g, process.env.NEXT_PUBLIC_PHONE || "01723464173")
+              .replace(/শিক্ষানোভা/g, "নীলফামারী ক্যাডেট একাডেমি"),
           }))
         : DEFAULT_LANDING_CONTENT.faqs,
     contact: (() => {

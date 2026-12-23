@@ -43,6 +43,7 @@ import AdminSchoolTeachersManager from "@/components/admin/school/AdminSchoolTea
 import AdminSchoolExamsManager from "@/components/admin/school/AdminSchoolExamsManager";
 import AdminSchoolFeesManager from "@/components/admin/school/AdminSchoolFeesManager";
 import TeacherMyHrPage from "@/app/teacher/my-hr/page";
+import TeacherTabRenderer from "@/components/teacher/TeacherTabRenderer";
 import { playAdminAlertSound, playUrgentAdminRing } from "@/lib/chatSound";
 import { PurchaseRecord } from "@/types";
 import {
@@ -113,6 +114,15 @@ const VALID_ADMIN_TABS: AdminTab[] = [
   "schoolExams",
   "schoolFees",
   "myHr",
+  "teacherNewQuestion",
+  "teacherMyQuestions",
+  "teacherPersonalDb",
+  "teacherExams",
+  "teacherRoutine",
+  "teacherOmr",
+  "teacherOmrEvaluate",
+  "teacherSmartboard",
+  "teacherPdfProtect",
 ];
 
 export default function AdminPage() {
@@ -1165,6 +1175,15 @@ export default function AdminPage() {
           {activeTab === "schoolExams" && <AdminSchoolExamsManager />}
           {activeTab === "schoolFees" && <AdminSchoolFeesManager />}
           {activeTab === "myHr" && <TeacherMyHrPage />}
+          {activeTab === "teacherNewQuestion" && <TeacherTabRenderer tab="new-question" />}
+          {activeTab === "teacherMyQuestions" && <TeacherTabRenderer tab="my-questions" />}
+          {activeTab === "teacherPersonalDb" && <TeacherTabRenderer tab="personal-database" />}
+          {activeTab === "teacherExams" && <TeacherTabRenderer tab="exams" />}
+          {activeTab === "teacherRoutine" && <TeacherTabRenderer tab="routine" />}
+          {activeTab === "teacherOmr" && <TeacherTabRenderer tab="omr" />}
+          {activeTab === "teacherOmrEvaluate" && <TeacherTabRenderer tab="omr-evaluate" />}
+          {activeTab === "teacherSmartboard" && <TeacherTabRenderer tab="smartboard" />}
+          {activeTab === "teacherPdfProtect" && <TeacherTabRenderer tab="pdf-protect" />}
 
           {/* TAB 4.1: Admin User Management & 2FA Controls */}
           {activeTab === "users" && <AdminUsersManager />}

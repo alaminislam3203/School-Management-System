@@ -78,6 +78,7 @@ function TeacherSidebarTabSync({
   const searchParams = useSearchParams();
   const tab = searchParams.get("tab");
   useEffect(() => {
+    onTabChange(tab || "");
     if (pathname.startsWith("/teacher/account")) {
       onAccountRoute();
       onTabChange(tab || "profile");
@@ -173,22 +174,22 @@ export default function TeacherSidebar({
         },
         {
           name: "১ ক্লিকে প্রশ্ন তৈরী",
-          href: "/teacher/new-question",
+          href: "/dashboard/teacher?tab=new-question",
           icon: FaPlus,
         },
         {
           name: "স্মার্টবোর্ড",
-          href: "/teacher/smartboard",
+          href: "/dashboard/teacher?tab=smartboard",
           icon: FaTv,
         },
         {
           name: "টিউটোরিয়াল",
-          href: "/teacher/tutorials",
+          href: "/dashboard/teacher?tab=tutorials",
           icon: FaVideo,
         },
         {
           name: "প্রশ্নব্যাংক",
-          href: "/teacher/question-bank",
+          href: "/dashboard/teacher?tab=question-bank",
           icon: FaLayerGroup,
           badge: "Upcoming",
         },
@@ -199,34 +200,34 @@ export default function TeacherSidebar({
       items: [
         {
           name: "পার্সোনাল ডেটাবেজ",
-          href: "/teacher/personal-database",
+          href: "/dashboard/teacher?tab=personal-database",
           icon: FaDatabase,
           isSpecialGreen: true,
           badge: "NEW",
         },
         {
           name: "আমার তৈরী প্রশ্ন",
-          href: "/teacher/my-questions",
+          href: "/dashboard/teacher?tab=my-questions",
           icon: FaListUl,
         },
         {
           name: "রুটিন মেকার",
-          href: "/teacher/routine",
+          href: "/dashboard/teacher?tab=routine",
           icon: FaCalendarDays,
         },
         {
           name: "অনলাইন পরীক্ষা",
-          href: "/teacher/exams",
+          href: "/dashboard/teacher?tab=exams",
           icon: FaPenToSquare,
         },
         {
           name: "শিক্ষার্থী",
-          href: "/teacher/students",
+          href: "/dashboard/teacher?tab=students",
           icon: FaUserGroup,
         },
         {
           name: "শ্রেণি ফি ও রিসিট",
-          href: "/teacher/fees",
+          href: "/dashboard/teacher?tab=fees",
           icon: FaMoneyBillWave,
         },
       ],
@@ -241,7 +242,7 @@ export default function TeacherSidebar({
         },
         {
           name: "আমার হাজিরা, ছুটি ও বেতন",
-          href: "/teacher/my-hr",
+          href: "/dashboard/teacher?tab=my-hr",
           icon: FaMoneyBillWave,
         },
       ],
@@ -251,23 +252,23 @@ export default function TeacherSidebar({
       items: [
         {
           name: "OMR টিউটোরিয়াল",
-          href: "/teacher/omr/tutorial",
+          href: "/dashboard/teacher?tab=omr-tutorial",
           icon: FaCirclePlay,
         },
         {
           name: "OMR তৈরী",
-          href: "/teacher/omr",
+          href: "/dashboard/teacher?tab=omr",
           icon: FaListUl,
           exact: true,
         },
         {
           name: "OMR টোকেন",
-          href: "/teacher/omr/tokens",
+          href: "/dashboard/teacher?tab=omr-tokens",
           icon: FaKey,
         },
         {
           name: "OMR মূল্যায়ন",
-          href: "/teacher/omr/evaluate",
+          href: "/dashboard/teacher?tab=omr-evaluate",
           icon: FaSquareCheck,
         },
       ],
@@ -932,10 +933,16 @@ export default function TeacherSidebar({
               <div className="space-y-1">
                 {sec.items.map((item, iIdx) => {
                   const Icon = item.icon;
-                  const isActive = item.exact
-                    ? pathname === item.href
+                  const itemTab = item.href.includes("?tab=")
+                    ? item.href.split("?tab=")[1]
+                    : null;
+                  const isActive = itemTab
+                    ? pathname === "/dashboard/teacher" && activeAccountTab === itemTab
+                    : item.exact
+                    ? pathname === item.href && !activeAccountTab
                     : pathname === item.href ||
                       (item.href !== "/teacher" &&
+                        item.href !== "/dashboard/teacher" &&
                         pathname.startsWith(item.href));
 
                   const handleItemClick = () => {
@@ -1043,12 +1050,12 @@ export default function TeacherSidebar({
             const toolItems = [
               {
                 name: "PDF Protect",
-                href: "/teacher/pdf-tools/protect",
+                href: "/dashboard/teacher?tab=pdf-protect",
                 icon: FaFileShield,
               },
               {
                 name: "PDF to Booklet",
-                href: "/teacher/pdf-tools/booklet",
+                href: "/dashboard/teacher?tab=pdf-booklet",
                 icon: FaBookOpen,
               },
               {

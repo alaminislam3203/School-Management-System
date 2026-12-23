@@ -66,7 +66,16 @@ export type AdminTab =
   | "schoolTeachers"
   | "schoolExams"
   | "schoolFees"
-  | "myHr";
+  | "myHr"
+  | "teacherNewQuestion"
+  | "teacherMyQuestions"
+  | "teacherPersonalDb"
+  | "teacherExams"
+  | "teacherRoutine"
+  | "teacherOmr"
+  | "teacherOmrEvaluate"
+  | "teacherSmartboard"
+  | "teacherPdfProtect";
 
 export interface AdminProfileInfo {
   name: string;
@@ -789,35 +798,31 @@ export default function AdminSidebar({
       title: "টিচার স্টুডিও ও টুলস",
       items: [
         {
-          id: "teacherDashboard",
-          label: "টিচার ড্যাশবোর্ড (/dashboard/teacher)",
-          shortLabel: "টিচার ড্যাশবোর্ড",
-          icon: FaTableCellsLarge,
-          href: "/dashboard/teacher",
-          keywords: "teacher dashboard studio",
-        },
-        {
-          id: "teacherCreate",
+          id: "teacherNewQuestion",
           label: "১ ক্লিকে প্রশ্ন তৈরি (Studio)",
           shortLabel: "প্রশ্ন তৈরি",
           icon: FaBookOpen,
-          href: "/teacher/new-question",
           keywords: "teacher question studio paper",
         },
         {
           id: "teacherMyQuestions",
-          label: "আমার তৈরি প্রশ্ন ও ব্যাংক",
+          label: "আমার তৈরি প্রশ্ন",
           shortLabel: "আমার প্রশ্ন",
           icon: FaFilePdf,
-          href: "/teacher/my-questions",
-          keywords: "teacher my questions personal database",
+          keywords: "teacher my questions",
+        },
+        {
+          id: "teacherPersonalDb",
+          label: "পার্সোনাল ডেটাবেজ",
+          shortLabel: "ডেটাবেজ",
+          icon: FaFilePdf,
+          keywords: "teacher personal database",
         },
         {
           id: "teacherExams",
-          label: "অনলাইন পরীক্ষা ও রুটিন",
+          label: "অনলাইন পরীক্ষা",
           shortLabel: "অনলাইন পরীক্ষা",
           icon: FaFilePdf,
-          href: "/teacher/exams",
           keywords: "teacher exams question paper",
         },
         {
@@ -825,23 +830,20 @@ export default function AdminSidebar({
           label: "রুটিন মেকার",
           shortLabel: "রুটিন",
           icon: FaTableCellsLarge,
-          href: "/teacher/routine",
           keywords: "routine maker class schedule",
         },
         {
-          id: "teacherOmrGen",
+          id: "teacherOmr",
           label: "A4 OMR শিট তৈরি",
           shortLabel: "OMR তৈরি",
           icon: FaSquareCheck,
-          href: "/teacher/omr",
           keywords: "omr sheet generator",
         },
         {
-          id: "teacherOmrEval",
+          id: "teacherOmrEvaluate",
           label: "OMR ক্যামেরা মূল্যায়ন",
           shortLabel: "OMR মূল্যায়ন",
           icon: FaMagnifyingGlassChart,
-          href: "/teacher/omr/evaluate",
           keywords: "omr scanner evaluator",
         },
         {
@@ -849,15 +851,13 @@ export default function AdminSidebar({
           label: "ক্লাসরুম স্মার্টবোর্ড",
           shortLabel: "স্মার্টবোর্ড",
           icon: FaTableCellsLarge,
-          href: "/teacher/smartboard",
           keywords: "smartboard whiteboard",
         },
         {
           id: "teacherPdfProtect",
-          label: "PDF টুলস ও বুকলেট",
+          label: "PDF প্রটেক্ট ও টুলস",
           shortLabel: "PDF টুলস",
           icon: FaFilePdf,
-          href: "/teacher/pdf-tools/protect",
           keywords: "pdf protect booklet",
         },
         {

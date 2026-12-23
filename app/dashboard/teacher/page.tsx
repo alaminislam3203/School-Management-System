@@ -1,8 +1,10 @@
 "use client";
 
-import React from "react";
+import React, { Suspense } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useSession } from "next-auth/react";
+import TeacherTabRenderer from "@/components/teacher/TeacherTabRenderer";
 import {
   FaChalkboardUser,
   FaFileLines,
@@ -21,56 +23,56 @@ const TEACHER_CARDS = [
   {
     title: "আমার হাজিরা, ছুটি ও বেতন",
     desc: "দৈনিক হাজিরা, ছুটির আবেদন ও বেতন স্লিপ দেখুন",
-    href: "/teacher/my-hr",
+    href: "/dashboard/teacher?tab=my-hr",
     icon: FaChalkboardUser,
     color: "bg-emerald-600",
   },
   {
     title: "১ ক্লিকে প্রশ্ন তৈরি (Studio)",
     desc: "শ্রেণি ও অধ্যায়ভিত্তিক প্রিন্ট-রেডি প্রশ্নপত্র তৈরি করুন",
-    href: "/teacher/new-question",
+    href: "/dashboard/teacher?tab=new-question",
     icon: FaBookOpen,
     color: "bg-[#772B91]",
   },
   {
     title: "আমার তৈরি প্রশ্ন ও অনলাইন পরীক্ষা",
     desc: "তৈরি করা প্রশ্নপত্র, ব্যক্তিগত ডেটাবেজ ও পরীক্ষা ম্যানেজ করুন",
-    href: "/teacher/my-questions",
+    href: "/dashboard/teacher?tab=my-questions",
     icon: FaFileLines,
     color: "bg-indigo-600",
   },
   {
     title: "A4 OMR শিট তৈরি",
     desc: "পরীক্ষার জন্য কাস্টম A4 OMR উত্তরপত্র তৈরি ও প্রিন্ট করুন",
-    href: "/teacher/omr",
+    href: "/dashboard/teacher?tab=omr",
     icon: FaListUl,
     color: "bg-blue-600",
   },
   {
     title: "OMR ক্যামেরা মূল্যায়ন",
     desc: "মোবাইল ক্যামেরা বা ছবি দিয়ে OMR খাতা মূল্যায়ন করুন",
-    href: "/teacher/omr/evaluate",
+    href: "/dashboard/teacher?tab=omr-evaluate",
     icon: FaQrcode,
     color: "bg-teal-600",
   },
   {
     title: "ক্লাসরুম স্মার্টবোর্ড",
     desc: "ডিজিটাল হোয়াইটবোর্ডে সরাসরি ক্লাস নিন",
-    href: "/teacher/smartboard",
+    href: "/dashboard/teacher?tab=smartboard",
     icon: FaTv,
     color: "bg-amber-600",
   },
   {
     title: "PDF টুলস ও বুকলেট",
     desc: "PDF প্রটেক্ট, বুকলেট ও প্রিন্ট ইউটিলিটি",
-    href: "/teacher/pdf-tools/protect",
+    href: "/dashboard/teacher?tab=pdf-protect",
     icon: FaFilePdf,
     color: "bg-rose-600",
   },
   {
     title: "শিক্ষার্থী তালিকা",
     desc: "ক্লাস ও রোলভিত্তিক শিক্ষার্থী পরিচালনা",
-    href: "/teacher/students",
+    href: "/dashboard/teacher?tab=students",
     icon: FaUserGroup,
     color: "bg-slate-700",
   },
@@ -83,12 +85,19 @@ const TEACHER_CARDS = [
   },
 ];
 
-export default function DashboardTeacherPage() {
+function DashboardTeacherContent() {
   const { data: session } = useSession();
+  const searchParams = useSearchParams();
+  const activeTab = searchParams.get("tab") || "overview";
+
   const role = String(session?.user?.role || "").toUpperCase();
   const isAdmin =
     role === "ADMIN" ||
     String(session?.user?.email || "").toLowerCase() === "ncasn2019@gmail.com";
+
+  if (activeTab !== "overview") {
+    return <TeacherTabRenderer tab={activeTab} />;
+  }
 
   return (
     <div className="space-y-6">
@@ -144,5 +153,19 @@ export default function DashboardTeacherPage() {
         })}
       </div>
     </div>
+  );
+}
+
+export default function DashboardTeacherPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-[45vh] flex items-center justify-center">
+          <div className="w-8 h-8 border-3 border-[#772B91] border-t-transparent rounded-full animate-spin" />
+        </div>
+      }
+    >
+      <DashboardTeacherContent />
+    </Suspense>
   );
 }

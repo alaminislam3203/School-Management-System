@@ -818,39 +818,75 @@ export default function AdminCertificateStudio() {
     setShowGradingScale(preset.gradingScale);
   };
 
+  const availableClasses = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const st of students) {
+      const cls = String(st.classGrade || "").trim();
+      if (cls) map.set(cls, (map.get(cls) || 0) + 1);
+    }
+    return Array.from(map.entries()).sort((a, b) =>
+      a[0].localeCompare(b[0], undefined, { numeric: true })
+    );
+  }, [students]);
+
+  const filteredStudents = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return students.filter((st) => {
+      if (selectedClass !== "ALL" && String(st.classGrade || "").trim() !== selectedClass) {
+        return false;
+      }
+      if (!q) return true;
+      const haystack = [
+        st.name,
+        st.nameBn,
+        st.rollNumber,
+        st.studentId,
+        st.fatherName,
+        st.classGrade,
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [students, selectedClass, searchQuery]);
+
+  const bulkTargetStudents = useMemo(
+    () => filteredStudents.filter((st) => !excludedBulkIds[st.id]),
+    [filteredStudents, excludedBulkIds]
+  );
+
   const handleSelectStudent = (id: string) => {
     setSelectedStudentId(id);
     const st = students.find((s) => s.id === id);
     if (!st) return;
-    setForm((prev) => ({
-      ...prev,
-      studentName: st.nameBn || st.name || prev.studentName,
-      fatherName: st.fatherName || prev.fatherName,
-      motherName: st.motherName || prev.motherName,
-      className: `শ্রেণি ${st.classGrade}`,
-      section: st.section || "ক",
-      roll: String(st.rollNumber || ""),
-      regNo: st.studentId || prev.regNo,
-      dob: st.dateOfBirth || prev.dob,
-      academicYear: st.academicYear || prev.academicYear,
-      village: st.address || prev.village,
-    }));
+    setForm((prev) => buildFormForStudent(prev, st));
     toast.success(`${st.name}-এর তথ্য অটো-ফিল হয়েছে!`);
+  };
+
+  const handlePrintAction = () => {
+    if (printMode === "bulk") {
+      if (bulkTargetStudents.length === 0) {
+        toast.error("প্রিন্ট করার জন্য অন্তত ১ জন শিক্ষার্থী সিলেক্ট করুন!");
+        return;
+      }
+      const clsLabel = selectedClass === "ALL" ? "সকল শ্রেণি" : `শ্রেণি ${selectedClass}`;
+      printPrintableArea(
+        "certificateBulkPrintArea",
+        `${CERT_TITLES[certType]} - ${clsLabel} (${bulkTargetStudents.length} জন)`,
+        "landscape"
+      );
+      return;
+    }
+    printPrintableArea(
+      "certificatePrintArea",
+      `${CERT_TITLES[certType]} - ${form.studentName}`,
+      "landscape"
+    );
   };
 
   const origin =
     typeof window !== "undefined" ? window.location.origin : "https://www.ncasn.com";
-  const issueDateStr = `${form.day}/${form.month}/${form.year}`;
-  const verifyUrl = `${origin}/verify/certificate?serial=${encodeURIComponent(
-    form.serialNo
-  )}&type=${encodeURIComponent(CERT_TITLES[certType])}&name=${encodeURIComponent(
-    form.studentName
-  )}&cls=${encodeURIComponent(form.className)}&roll=${encodeURIComponent(
-    form.roll
-  )}&date=${encodeURIComponent(issueDateStr)}`;
-
-  const handFontClass =
-    "italic font-bold border-b border-dotted border-slate-500 px-2 text-slate-900 inline-block";
 
   return (
     <div className="space-y-6">
@@ -862,22 +898,174 @@ export default function AdminCertificateStudio() {
               <FaCertificate /> ডাইনামিক সনদপত্র স্টুডিও (সকল রেফারেন্স টেমপ্লেট — ল্যান্ডস্কেপ A4)
             </h2>
             <p className="text-xs text-slate-500">
-              রেফারেন্সের ১০টি রেডিমেড টেমপ্লেট, ৮টি বর্ডার, ৫টি রিবন স্টাইল, Li Ador Noirrit ফন্ট ও সবসময় ল্যান্ডস্কেপ প্রিন্ট
+              শ্রেণি সিলেক্ট ও সার্চ করে ১ জন বা শ্রেণির সব শিক্ষার্থীর সনদ একসাথে ল্যান্ডস্কেপ PDF / প্রিন্ট করুন
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() =>
-              printPrintableArea(
-                "certificatePrintArea",
-                `${CERT_TITLES[certType]} - ${form.studentName}`,
-                "landscape"
-              )
-            }
-            className="px-5 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold inline-flex items-center gap-2 shadow-sm cursor-pointer"
-          >
-            <FaPrint /> ল্যান্ডস্কেপ প্রিন্ট / PDF (A4)
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handlePrintAction}
+              className="px-5 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold inline-flex items-center gap-2 shadow-sm cursor-pointer"
+            >
+              <FaPrint />{" "}
+              {printMode === "bulk"
+                ? `সবাইকে প্রিন্ট / PDF (${bulkTargetStudents.length} জন)`
+                : "ল্যান্ডস্কেপ প্রিন্ট / PDF (১ জন)"}
+            </button>
+          </div>
+        </div>
+
+        {/* Class Filter + Search + Single/Bulk Mode */}
+        <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+            <div className="md:col-span-3">
+              <label className="text-xs font-bold text-slate-700 block mb-1">
+                ১. শ্রেণি নির্বাচন
+              </label>
+              <select
+                value={selectedClass}
+                onChange={(e) => {
+                  setSelectedClass(e.target.value);
+                  setExcludedBulkIds({});
+                }}
+                className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold"
+              >
+                <option value="ALL">সকল শ্রেণি ({students.length} জন)</option>
+                {availableClasses.map(([cls, count]) => (
+                  <option key={cls} value={cls}>
+                    শ্রেণি {cls} ({count} জন)
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="md:col-span-4">
+              <label className="text-xs font-bold text-slate-700 block mb-1">
+                ২. শিক্ষার্থী খুঁজুন (নাম / রোল / আইডি)
+              </label>
+              <div className="relative">
+                <FaMagnifyingGlass className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="নাম, রোল বা আইডি লিখুন..."
+                  className="w-full pl-8 pr-8 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#772B91]/30"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                    title="সার্চ মুছুন"
+                  >
+                    <FaXmark className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="md:col-span-5">
+              <label className="text-xs font-bold text-slate-700 block mb-1">
+                ৩. ডাউনলোড / প্রিন্ট মোড
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setPrintMode("single")}
+                  className={`px-3 py-2 rounded-xl text-xs font-bold border inline-flex items-center justify-center gap-1.5 cursor-pointer transition ${
+                    printMode === "single"
+                      ? "bg-[#772B91] text-white border-[#772B91] shadow-2xs"
+                      : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100"
+                  }`}
+                >
+                  <FaUser className="w-3 h-3" /> ১ জন শিক্ষার্থী
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPrintMode("bulk")}
+                  className={`px-3 py-2 rounded-xl text-xs font-bold border inline-flex items-center justify-center gap-1.5 cursor-pointer transition ${
+                    printMode === "bulk"
+                      ? "bg-[#772B91] text-white border-[#772B91] shadow-2xs"
+                      : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100"
+                  }`}
+                >
+                  <FaUsers className="w-3.5 h-3.5" /> সবাই একসাথে ({filteredStudents.length} জন)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {printMode === "bulk" && (
+            <div className="pt-2 border-t border-slate-200 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="font-bold text-slate-700">
+                  নির্বাচিত: <span className="text-[#772B91]">{bulkTargetStudents.length}</span> /{" "}
+                  {filteredStudents.length} জন (প্রতিটি সনদ আলাদা Landscape A4 পৃষ্ঠায় প্রিন্ট হবে)
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setExcludedBulkIds({})}
+                    className="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-[11px] font-bold hover:bg-slate-100 cursor-pointer"
+                  >
+                    সবাই সিলেক্ট
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const next: Record<string, boolean> = {};
+                      filteredStudents.forEach((s) => {
+                        next[s.id] = true;
+                      });
+                      setExcludedBulkIds(next);
+                    }}
+                    className="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-[11px] font-bold hover:bg-slate-100 cursor-pointer"
+                  >
+                    সব বাদ দিন
+                  </button>
+                </div>
+              </div>
+
+              {filteredStudents.length === 0 ? (
+                <div className="text-xs text-rose-600 font-semibold py-1">
+                  এই শ্রেণি বা সার্চে কোনো শিক্ষার্থী পাওয়া যায়নি।
+                </div>
+              ) : (
+                <div className="max-h-32 overflow-y-auto flex flex-wrap gap-1.5 pt-0.5">
+                  {filteredStudents.map((st) => {
+                    const checked = !excludedBulkIds[st.id];
+                    return (
+                      <label
+                        key={st.id}
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-semibold cursor-pointer select-none transition ${
+                          checked
+                            ? "bg-[#772B91]/10 border-[#772B91]/40 text-slate-900"
+                            : "bg-white border-slate-200 text-slate-400"
+                        }`}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() =>
+                            setExcludedBulkIds((prev) => ({
+                              ...prev,
+                              [st.id]: checked,
+                            }))
+                          }
+                          className="w-3.5 h-3.5 accent-[#772B91]"
+                        />
+                        <span>{st.nameBn || st.name}</span>
+                        <span className="text-[10px] text-slate-500">
+                          ({st.classGrade}, রোল {st.rollNumber || "-"})
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         {/* 10 One-Click Template Presets from REFARENCE FILE */}

@@ -3,6 +3,8 @@
 import React, { useState, useEffect, useCallback } from "react";
 import toast from "react-hot-toast";
 import SchoolPrintHeader, { SchoolPrintSignature } from "@/components/common/SchoolPrintHeader";
+import PrintableAdmitCard2Up from "@/components/admission/PrintableAdmitCard2Up";
+import { printPrintableArea } from "@/lib/printHelper";
 import {
   FaFileSignature,
   FaPlus,
@@ -292,12 +294,21 @@ export default function AdminSchoolExamsManager() {
               <button onClick={generateSeatPlan} className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">
                 অটো সিট প্ল্যান তৈরি
               </button>
-              <button onClick={() => window.print()} className="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() =>
+                  printPrintableArea(
+                    "seatPlanPrintArea",
+                    `সিট প্ল্যান - ${selectedExam.title}`
+                  )
+                }
+                className="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold flex items-center gap-1"
+              >
                 <FaPrint /> প্রিন্ট
               </button>
             </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div id="seatPlanPrintArea" className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-white">
             {(selectedExam.seatPlan || []).map((room: any, idx: number) => (
               <div key={idx} className="p-4 rounded-xl border border-slate-200 space-y-2">
                 <div className="font-bold text-emerald-700">{room.room} (মোট আসন: {room.count})</div>
@@ -315,31 +326,50 @@ export default function AdminSchoolExamsManager() {
 
       {selectedExam && subTab === "admit" && (
         <div className="space-y-4">
-          <div className="flex justify-between items-center bg-white p-4 rounded-2xl border print:hidden">
+          <div className="flex flex-wrap justify-between items-center gap-3 bg-white p-4 rounded-2xl border print:hidden">
             <h3 className="font-bold flex items-center gap-2">
-              <FaIdCard className="text-emerald-600" /> পরীক্ষার অ্যাডমিট কার্ড ({classStudents.length} জন)
+              <FaIdCard className="text-[#772B91]" /> পরীক্ষার অ্যাডমিট কার্ড ({classStudents.length} জন)
             </h3>
-            <button onClick={() => window.print()} className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center gap-1">
-              <FaPrint /> সব অ্যাডমিট কার্ড প্রিন্ট
+            <button
+              type="button"
+              disabled={classStudents.length === 0}
+              onClick={() =>
+                printPrintableArea(
+                  "schoolBulkAdmitPrintArea",
+                  `অ্যাডমিট কার্ড - ${selectedExam.title}`
+                )
+              }
+              className="px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#5e2173] disabled:opacity-50 text-white text-xs font-bold flex items-center gap-1.5"
+            >
+              <FaPrint /> সব অ্যাডমিট কার্ড প্রিন্ট ({classStudents.length})
             </button>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {classStudents.map((st) => (
-              <div key={st.id} className="bg-white text-slate-900 p-5 rounded-2xl border-2 border-[#772B91] space-y-2 text-sm">
-                <SchoolPrintHeader
-                  documentTitle={`ADMIT CARD — ${selectedExam.title}`}
-                  compact
-                />
-                <div className="grid grid-cols-2 gap-2 text-xs pt-1">
-                  <div>নাম: <strong>{st.name}</strong></div>
-                  <div>আইডি: <strong>{st.studentId}</strong></div>
-                  <div>শ্রেণি: <strong>{st.classGrade} ({st.section})</strong></div>
-                  <div>রোল: <strong>{st.rollNumber}</strong></div>
-                </div>
-                <SchoolPrintSignature leftLabel="পরীক্ষা নিয়ন্ত্রক" />
-              </div>
-            ))}
-          </div>
+          {classStudents.length === 0 ? (
+            <div className="bg-white p-8 rounded-2xl border text-center text-sm text-slate-500">
+              এই শ্রেণিতে কোনো সক্রিয় শিক্ষার্থী পাওয়া যায়নি।
+            </div>
+          ) : (
+            <PrintableAdmitCard2Up
+              id="schoolBulkAdmitPrintArea"
+              examTitle={selectedExam.title}
+              subjects={(selectedExam.subjects || []).map(
+                (s: any, i: number) => `${i + 1}. ${s.subjectName}`
+              )}
+              students={classStudents.map((st) => ({
+                applicationNo: st.studentId,
+                studentName: st.name,
+                studentNameBn: st.nameBn,
+                fatherName: st.fatherName,
+                applyingClass: st.classGrade,
+                section: st.section,
+                examRoll: String(st.rollNumber || ""),
+                photoUrl: st.photoUrl,
+                examDate: selectedExam.startDate || "পরীক্ষার রুটিন অনুযায়ী",
+                examVenue: "নীলফামারী ক্যাডেট একাডেমি",
+                academicYear: st.academicYear,
+              }))}
+            />
+          )}
         </div>
       )}
 

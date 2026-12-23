@@ -197,12 +197,14 @@ function SingleAdmitCard({
 interface PrintableAdmitCard2UpProps {
   students: AdmitCardStudent[];
   examTitle?: string;
+  subjects?: string[];
   id?: string;
 }
 
 export default function PrintableAdmitCard2Up({
   students,
   examTitle,
+  subjects,
   id = "printableArea",
 }: PrintableAdmitCard2UpProps) {
   if (!students || students.length === 0) return null;
@@ -227,6 +229,7 @@ export default function PrintableAdmitCard2Up({
               key={student.applicationNo}
               student={student}
               examTitle={examTitle}
+              subjects={subjects}
             />
           ))}
         </div>

@@ -741,6 +741,25 @@ export default function AdminSidebar({
 
   const menuGroups: MenuGroup[] = [
     {
+      title: "ওভারভিউ ও অ্যাকাউন্ট",
+      items: [
+        {
+          id: "dashboard",
+          label: "ড্যাশবোর্ড ওভারভিউ",
+          shortLabel: "ড্যাশবোর্ড",
+          icon: FaTableCellsLarge,
+          keywords: "dashboard overview analytics",
+        },
+        {
+          id: "users",
+          label: "ইউজার ও ২FA ম্যানেজমেন্ট",
+          shortLabel: "Users & 2FA",
+          icon: FaUsersGear,
+          keywords: "users roles security 2fa",
+        },
+      ],
+    },
+    {
       title: "স্কুল ম্যানেজমেন্ট (ERP)",
       items: [
         {
@@ -777,13 +796,6 @@ export default function AdminSidebar({
           shortLabel: "বেতন ও ফি",
           icon: TbCashBanknote,
           keywords: "fees tuition receipt due reminder income expense ledger",
-        },
-        {
-          id: "myHr",
-          label: "আমার হাজিরা, ছুটি ও বেতন",
-          shortLabel: "আমার হাজিরা ও ছুটি",
-          icon: FaBuildingColumns,
-          keywords: "teacher hr leave salary payslip attendance",
         },
         {
           id: "teachers",
@@ -860,41 +872,6 @@ export default function AdminSidebar({
           icon: FaFilePdf,
           keywords: "pdf protect booklet",
         },
-        {
-          id: "toolsSeatPlan",
-          label: "পরীক্ষার সিট প্ল্যান মেকার",
-          shortLabel: "সিট প্ল্যান",
-          icon: FaTableCellsLarge,
-          href: "/tools/seat-plan",
-          keywords: "seat plan",
-        },
-        {
-          id: "toolsIdCard",
-          label: "ID কার্ড মেকার",
-          shortLabel: "ID কার্ড",
-          icon: FaUserGroup,
-          href: "/tools/id-card",
-          keywords: "id card maker",
-        },
-      ],
-    },
-    {
-      title: "ওভারভিউ ও অ্যাকাউন্ট",
-      items: [
-        {
-          id: "dashboard",
-          label: "ড্যাশবোর্ড ওভারভিউ",
-          shortLabel: "ড্যাশবোর্ড",
-          icon: FaTableCellsLarge,
-          keywords: "dashboard overview analytics",
-        },
-        {
-          id: "users",
-          label: "ইউজার ও ২FA ম্যানেজমেন্ট",
-          shortLabel: "Users & 2FA",
-          icon: FaUsersGear,
-          keywords: "users roles security 2fa",
-        },
       ],
     },
     {
@@ -902,7 +879,7 @@ export default function AdminSidebar({
       items: [
         {
           id: "attendance",
-          label: "দৈনিক হাজিরা শিট",
+          label: "শিক্ষার্থী দৈনিক হাজিরা",
           shortLabel: "হাজিরা",
           icon: FaSquareCheck,
           keywords: "attendance present absent",

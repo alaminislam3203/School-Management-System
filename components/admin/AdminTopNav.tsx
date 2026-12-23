@@ -457,7 +457,7 @@ export default function AdminTopNav({
                     style={{
                       background: "none",
                       border: "none",
-                      color: "#C8102E",
+                      color: "var(--sn-accent, #772B91)",
                       fontSize: 11,
                       fontWeight: 600,
                       cursor: "pointer",
@@ -793,8 +793,8 @@ export default function AdminTopNav({
                       height: 36,
                       borderRadius: "50%",
                       overflow: "hidden",
-                      border: "2px solid #fee2e2",
-                      background: "#C8102E",
+                      border: "2px solid color-mix(in srgb, var(--sn-accent, #772B91) 25%, white)",
+                      background: "var(--sn-primary, #772B91)",
                       color: "#fff",
                       display: "flex",
                       alignItems: "center",
@@ -899,7 +899,7 @@ export default function AdminTopNav({
             {/* Header */}
             <div className="flex items-center justify-between pb-3 border-b border-slate-200">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-red-100 text-[#C8102E] flex items-center justify-center font-bold">
+                <div className="w-8 h-8 rounded-lg bg-nova-50 text-[#772B91] flex items-center justify-center font-bold">
                   <FiHelpCircle className="w-4 h-4" />
                 </div>
                 <div>

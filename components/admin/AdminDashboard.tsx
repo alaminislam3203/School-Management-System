@@ -440,7 +440,7 @@ export default function AdminDashboard({
       {/* 1. Sleek Executive Control Bar (Replaces Bulky Hero Banner) */}
       <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 p-3.5 sm:p-5 shadow-xs flex flex-col xl:flex-row xl:items-center justify-between gap-3 sm:gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#020D24] to-[#772B91] text-white flex items-center justify-center shrink-0 shadow-md">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-brand-gradient text-white flex items-center justify-center shrink-0 shadow-md">
             <FaChartSimple className="w-5 h-5 sm:w-6 sm:h-6 text-amber-300" />
           </div>
           <div className="min-w-0">

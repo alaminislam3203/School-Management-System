@@ -343,14 +343,20 @@ ${hasCustomBg ? `html, body { background-color: ${s.backgroundColor} !important;
 
 /* Tools & Utility Pages Dynamic Primary/Accent Overrides */
 [class^="bg-indigo-600"]:not([class*="bg-indigo-600/"]), [class*=" bg-indigo-600"]:not([class*="bg-indigo-600/"]),
+[class^="bg-indigo-700"]:not([class*="bg-indigo-700/"]), [class*=" bg-indigo-700"]:not([class*="bg-indigo-700/"]),
 [class^="bg-blue-600"]:not([class*="bg-blue-600/"]), [class*=" bg-blue-600"]:not([class*="bg-blue-600/"]),
-[class^="bg-purple-600"]:not([class*="bg-purple-600/"]), [class*=" bg-purple-600"]:not([class*="bg-purple-600/"]) { background-color: ${s.accentColor} !important; }
+[class^="bg-blue-700"]:not([class*="bg-blue-700/"]), [class*=" bg-blue-700"]:not([class*="bg-blue-700/"]),
+[class^="bg-purple-600"]:not([class*="bg-purple-600/"]), [class*=" bg-purple-600"]:not([class*="bg-purple-600/"]),
+[class^="bg-purple-700"]:not([class*="bg-purple-700/"]), [class*=" bg-purple-700"]:not([class*="bg-purple-700/"]) { background-color: ${s.accentColor} !important; }
 [class*="hover:bg-indigo-700"]:hover, [class*="hover:bg-indigo-600"]:hover,
 [class*="hover:bg-blue-700"]:hover, [class*="hover:bg-blue-600"]:hover,
 [class*="hover:bg-purple-700"]:hover, [class*="hover:bg-purple-600"]:hover { background-color: ${s.secondaryColor} !important; }
 [class^="text-indigo-600"], [class*=" text-indigo-600"],
+[class^="text-indigo-700"], [class*=" text-indigo-700"],
 [class^="text-blue-600"], [class*=" text-blue-600"],
-[class^="text-purple-600"], [class*=" text-purple-600"] { color: ${s.accentColor} !important; }
+[class^="text-blue-700"], [class*=" text-blue-700"],
+[class^="text-purple-600"], [class*=" text-purple-600"],
+[class^="text-purple-700"], [class*=" text-purple-700"] { color: ${s.accentColor} !important; }
 
 [class^="bg-[#5e2173]"]:not([class*="bg-[#5e2173]/"]), [class*=" bg-[#5e2173]"]:not([class*="bg-[#5e2173]/"]), [class*="hover:bg-[#5e2173]"]:hover { background-color: ${s.secondaryColor} !important; }
 [class^="bg-[#0a192f]"]:not([class*="bg-[#0a192f]/"]), [class*=" bg-[#0a192f]"]:not([class*="bg-[#0a192f]/"]),
@@ -358,11 +364,16 @@ ${hasCustomBg ? `html, body { background-color: ${s.backgroundColor} !important;
 [class^="text-brand-700"], [class*=" text-brand-700"],
 [class^="text-brand-800"], [class*=" text-brand-800"] { color: ${s.primaryColor} !important; }
 [class^="bg-[#0F2C59]"]:not([class*="bg-[#0F2C59]/"]), [class*=" bg-[#0F2C59]"]:not([class*="bg-[#0F2C59]/"]),
+[class^="bg-[#163E7A]"]:not([class*="bg-[#163E7A]/"]), [class*=" bg-[#163E7A]"]:not([class*="bg-[#163E7A]/"]),
+[class^="bg-[#020D24]"]:not([class*="bg-[#020D24]/"]), [class*=" bg-[#020D24]"]:not([class*="bg-[#020D24]/"]),
 [class^="bg-brand-800"]:not([class*="bg-brand-800/"]), [class*=" bg-brand-800"]:not([class*="bg-brand-800/"]) { background-color: ${s.secondaryColor} !important; }
+[class*="hover:bg-[#0F2C59]"]:hover, [class*="hover:bg-[#051e36]"]:hover, [class*="hover:bg-[#163E7A]"]:hover { background-color: ${s.primaryColor} !important; }
 [class*="bg-[#0F2C59]/5"], [class*="bg-[#0F2C59]/10"] { background-color: color-mix(in srgb, ${s.secondaryColor} 10%, transparent) !important; }
-[class^="text-[#0F2C59]"], [class*=" text-[#0F2C59]"] { color: ${s.secondaryColor} !important; }
+[class^="text-[#0F2C59]"], [class*=" text-[#0F2C59]"],
+[class^="text-[#163E7A]"], [class*=" text-[#163E7A]"] { color: ${s.secondaryColor} !important; }
+[class^="border-[#0F2C59]"], [class*=" border-[#0F2C59]"] { border-color: ${s.secondaryColor} !important; }
 
-[class*="from-[#772B91]"], [class*="from-[#051e36]"] {
+[class*="from-[#772B91]"], [class*="from-[#051e36]"], [class*="from-[#0F2C59]"], [class*="from-[#020D24]"], [class*="from-[#C8102E]"] {
   --tw-gradient-from: ${s.primaryColor} var(--tw-gradient-from-position) !important;
   --tw-gradient-to: ${s.secondaryColor} var(--tw-gradient-to-position) !important;
   --tw-gradient-stops: var(--tw-gradient-from), ${s.secondaryColor} var(--tw-gradient-via-position, 50%), var(--tw-gradient-to) !important;
@@ -391,7 +402,9 @@ ${hasCustomBg ? `html, body { background-color: ${s.backgroundColor} !important;
 [class*="hover:text-red-500"]:hover,
 [class*="hover:text-red-600"]:hover,
 [class*="hover:text-red-700"]:hover { color: ${s.highlightColor} !important; }
-[class^="bg-red-50"], [class*=" bg-red-50"] { background-color: color-mix(in srgb, ${s.accentColor} 10%, white) !important; }
+[class^="bg-red-50"], [class*=" bg-red-50"],
+[class^="bg-red-100"], [class*=" bg-red-100"] { background-color: color-mix(in srgb, ${s.accentColor} 10%, white) !important; }
+[class*="hover:bg-red-100"]:hover, [class*="hover:bg-red-200"]:hover { background-color: color-mix(in srgb, ${s.accentColor} 18%, white) !important; }
 [class*="border-red-100"], [class*="border-red-200"], [class*="border-red-500"], [class*="border-red-600"] { border-color: color-mix(in srgb, ${s.accentColor} 35%, transparent) !important; }
 
 [class^="bg-[#051e36]"], [class*=" bg-[#051e36]"], .admin-sidebar { background-color: ${s.sidebarColor} !important; }

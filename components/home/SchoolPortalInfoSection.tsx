@@ -116,11 +116,11 @@ export default function SchoolPortalInfoSection() {
       "https://www.facebook.com/ncasn2019",
   );
   const fbBoxRef = useRef<HTMLDivElement | null>(null);
-  const [fbWidth, setFbWidth] = useState<number>(320);
+  const [fbWidth, setFbWidth] = useState<number>(0);
 
   useEffect(() => {
     const el = fbBoxRef.current;
-    if (!el || typeof ResizeObserver === "undefined") return;
+    if (!el) return;
     const updateWidth = () => {
       const w = Math.floor(el.clientWidth);
       if (w > 0) {
@@ -128,9 +128,11 @@ export default function SchoolPortalInfoSection() {
       }
     };
     updateWidth();
-    const ro = new ResizeObserver(updateWidth);
-    ro.observe(el);
-    return () => ro.disconnect();
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(updateWidth);
+      ro.observe(el);
+      return () => ro.disconnect();
+    }
   }, []);
 
   useEffect(() => {
@@ -163,10 +165,11 @@ export default function SchoolPortalInfoSection() {
 
   const cleanFbUrl =
     facebookPageUrl?.trim() || "https://www.facebook.com/ncasn2019";
-  const fbHeight = 420;
+  const effectiveWidth = fbWidth > 0 ? fbWidth : 300;
+  const fbHeight = 450;
   const fbEmbedSrc = `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(
     cleanFbUrl,
-  )}&tabs=timeline&width=${fbWidth}&height=${fbHeight}&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true`;
+  )}&tabs=timeline&width=${effectiveWidth}&height=${fbHeight}&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true&appId`;
 
   return (
     <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
@@ -220,10 +223,10 @@ export default function SchoolPortalInfoSection() {
 
           <div
             ref={fbBoxRef}
-            className="relative w-full bg-slate-50 flex justify-center overflow-hidden"
+            className="relative w-full bg-white flex justify-center overflow-hidden"
             style={{ height: fbHeight }}
           >
-            {/* Fallback Preview Behind Iframe (visible if browser/adblocker blocks Facebook embed) */}
+            {/* Fallback Preview Behind Iframe (visible only if browser/adblocker blocks Facebook embed) */}
             <div className="absolute inset-0 z-0 flex flex-col justify-between p-3 bg-white text-center">
               <div className="rounded-lg overflow-hidden border border-slate-200 relative h-28 bg-slate-100">
                 <img
@@ -247,43 +250,39 @@ export default function SchoolPortalInfoSection() {
                   আনন্দবাবুর পুল, নীলফামারী সদর • @ncasn2019
                 </p>
               </div>
-              <div className="text-[11px] text-slate-500 bg-slate-50 border border-slate-200 rounded-lg p-2.5 leading-relaxed">
-                সরাসরি Facebook টাইমলাইন দেখতে আপনার ব্রাউজারের অ্যাড-ব্লকার (যদি থাকে) বন্ধ করুন অথবা নিচের বাটনে ক্লিক করে পেজটি ভিজিট করুন।
-              </div>
+              <a
+                href={cleanFbUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-extrabold transition"
+              >
+                <FaFacebook className="w-4 h-4" />
+                <span>Facebook পেজ ভিজিট করুন</span>
+                <FaArrowUpRightFromSquare className="w-3 h-3" />
+              </a>
             </div>
 
-            {/* Live Scrollable Facebook Page Plugin Iframe */}
-            <iframe
-              key={cleanFbUrl}
-              src={fbEmbedSrc}
-              title="Facebook Page Timeline Preview"
-              width={fbWidth}
-              height={fbHeight}
-              style={{
-                border: "none",
-                overflow: "hidden",
-                width: `${fbWidth}px`,
-                height: `${fbHeight}px`,
-              }}
-              scrolling="yes"
-              allowFullScreen
-              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-              loading="lazy"
-              className="relative z-10"
-            />
-          </div>
-
-          <div className="p-2.5 bg-slate-50 border-t-2 border-slate-200">
-            <a
-              href={cleanFbUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-[#772B91] hover:bg-[#5e2173] text-white text-xs sm:text-sm font-extrabold transition"
-            >
-              <FaFacebook className="w-4 h-4" />
-              <span>Facebook পেজ ভিজিট করুন</span>
-              <FaArrowUpRightFromSquare className="w-3 h-3" />
-            </a>
+            {/* Live Scrollable Facebook Page Plugin Iframe (Exact match to biammodelbogra.edu.bd) */}
+            {fbWidth > 0 && (
+              <iframe
+                key={`${cleanFbUrl}-${effectiveWidth}`}
+                src={fbEmbedSrc}
+                title="Facebook Page Timeline Preview"
+                width={effectiveWidth}
+                height={fbHeight}
+                style={{
+                  border: "none",
+                  overflow: "hidden",
+                  width: `${effectiveWidth}px`,
+                  height: `${fbHeight}px`,
+                }}
+                scrolling="yes"
+                frameBorder={0}
+                allowFullScreen
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                className="relative z-10"
+              />
+            )}
           </div>
         </div>
 

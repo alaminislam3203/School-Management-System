@@ -162,7 +162,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/"
-                    className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
+                    className="hover:text-[#772B91] transition-colors flex items-center gap-1.5 group"
                   >
                     <span>হোম পেইজ</span>
                   </Link>
@@ -170,7 +170,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/about"
-                    className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
+                    className="hover:text-[#772B91] transition-colors flex items-center gap-1.5 group"
                   >
                     <span>আমাদের সম্পর্কে</span>
                   </Link>
@@ -178,7 +178,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/chairman-message"
-                    className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
+                    className="hover:text-[#772B91] transition-colors flex items-center gap-1.5 group"
                   >
                     <span>চেয়ারম্যানের বার্তা</span>
                   </Link>
@@ -186,7 +186,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/notices"
-                    className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
+                    className="hover:text-[#772B91] transition-colors flex items-center gap-1.5 group"
                   >
                     <span>নোটিশ বোর্ড</span>
                   </Link>
@@ -194,7 +194,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/gallery"
-                    className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
+                    className="hover:text-[#772B91] transition-colors flex items-center gap-1.5 group"
                   >
                     <span>ফটো গ্যালারি</span>
                   </Link>
@@ -202,7 +202,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/contact-us"
-                    className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
+                    className="hover:text-[#772B91] transition-colors flex items-center gap-1.5 group"
                   >
                     <span>যোগাযোগ করুন</span>
                   </Link>
@@ -210,7 +210,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/privacy-policy"
-                    className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
+                    className="hover:text-[#772B91] transition-colors flex items-center gap-1.5 group"
                   >
                     <span>প্রাইভেসি পলিসি</span>
                   </Link>
@@ -218,7 +218,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/terms-and-conditions"
-                    className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
+                    className="hover:text-[#772B91] transition-colors flex items-center gap-1.5 group"
                   >
                     <span>শর্তাবলী ও নিয়মাবলী</span>
                   </Link>
@@ -233,7 +233,7 @@ export default function Footer() {
                   <li>
                     <Link
                       href="/tools/photo-resizer"
-                      className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
+                      className="hover:text-[#772B91] transition-colors flex items-center gap-1.5 group"
                     >
                       <span>ছবি ও স্বাক্ষর রিসাইজার</span>
                     </Link>
@@ -241,7 +241,7 @@ export default function Footer() {
                   <li>
                     <Link
                       href="/tools/pdf-utility"
-                      className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
+                      className="hover:text-[#772B91] transition-colors flex items-center gap-1.5 group"
                     >
                       <span>PDF ও বুকলেট টুলস</span>
                     </Link>
@@ -249,7 +249,7 @@ export default function Footer() {
                   <li>
                     <Link
                       href="/tools/gpa-calculator"
-                      className="hover:text-[#C8102E] transition-colors flex items-center gap-1.5 group"
+                      className="hover:text-[#772B91] transition-colors flex items-center gap-1.5 group"
                     >
                       <span>SSC / HSC GPA ক্যালকুলেটর</span>
                     </Link>
@@ -267,9 +267,9 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/admission"
-                    className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
+                    className="hover:text-[#772B91] transition-colors flex items-center gap-2 group"
                   >
-                    <span className="font-bold text-emerald-700 group-hover:text-[#C8102E]">
+                    <span className="font-bold text-emerald-700 group-hover:text-[#772B91]">
                       অনলাইন ভর্তি আবেদন
                     </span>
                   </Link>
@@ -277,7 +277,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/results"
-                    className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
+                    className="hover:text-[#772B91] transition-colors flex items-center gap-2 group"
                   >
                     <span>পরীক্ষার ফলাফল ও মার্কশিট</span>
                   </Link>
@@ -285,7 +285,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/quiz"
-                    className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
+                    className="hover:text-[#772B91] transition-colors flex items-center gap-2 group"
                   >
                     <span>অনলাইন কুইজ ও মডেল টেস্ট</span>
                   </Link>
@@ -293,7 +293,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/notices"
-                    className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
+                    className="hover:text-[#772B91] transition-colors flex items-center gap-2 group"
                   >
                     <span>একাডেমিক নোটিশ বোর্ড</span>
                   </Link>
@@ -301,7 +301,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/about"
-                    className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
+                    className="hover:text-[#772B91] transition-colors flex items-center gap-2 group"
                   >
                     <span>একাডেমিক পরিচিতি ও তথ্য</span>
                   </Link>
@@ -309,7 +309,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/account"
-                    className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
+                    className="hover:text-[#772B91] transition-colors flex items-center gap-2 group"
                   >
                     <span>শিক্ষার্থী ড্যাশবোর্ড</span>
                   </Link>
@@ -317,7 +317,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/login"
-                    className="hover:text-[#C8102E] transition-colors flex items-center gap-2 group"
+                    className="hover:text-[#772B91] transition-colors flex items-center gap-2 group"
                   >
                     <span className="font-bold text-[#772B91]">
                       শিক্ষক ও অ্যাডমিন লগইন

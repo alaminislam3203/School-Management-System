@@ -1543,7 +1543,7 @@ export default function Navbar() {
                           className={`px-3 py-2 rounded-sm text-sm font-semibold transition-all flex items-center gap-1.5 relative whitespace-nowrap ${
                             active
                               ? "bg-[#772B91] text-white shadow-sm font-bold"
-                              : "text-black hover:text-[#C8102E] hover:bg-red-50/50"
+                              : "text-black hover:text-[#772B91] hover:bg-nova-50"
                           }`}
                         >
                           <span>{link.label}</span>
@@ -1646,7 +1646,7 @@ export default function Navbar() {
                           className={`px-3 py-2 rounded-sm text-sm font-semibold transition-all flex items-center gap-1.5 relative whitespace-nowrap ${
                             active
                               ? "bg-[#772B91] text-white shadow-sm font-bold"
-                              : "text-black hover:text-[#C8102E] hover:bg-red-50/50"
+                              : "text-black hover:text-[#772B91] hover:bg-nova-50"
                           }`}
                         >
                           <span>{link.label}</span>
@@ -1724,7 +1724,7 @@ export default function Navbar() {
                                 </div>
                                 <div className="flex-1 min-w-0">
                                   <div className="flex items-center justify-between">
-                                    <h4 className="text-sm font-black text-slate-900 group-hover:text-[#C8102E] transition-colors">
+                                    <h4 className="text-sm font-black text-slate-900 group-hover:text-[#772B91] transition-colors">
                                       চেয়ারম্যানের বার্তা
                                     </h4>
                                     <span className="text-[11px] font-bold text-[#C8102E] opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
@@ -1752,7 +1752,7 @@ export default function Navbar() {
                       className={`px-3 py-2 rounded-sm text-sm font-semibold transition-all flex items-center gap-1.5 relative whitespace-nowrap ${
                         active
                           ? "bg-[#772B91] text-white shadow-sm font-bold"
-                          : "text-black hover:text-[#C8102E] hover:bg-red-50/50"
+                          : "text-black hover:text-[#772B91] hover:bg-nova-50"
                       }`}
                     >
                       {Icon && (
@@ -1943,7 +1943,7 @@ export default function Navbar() {
                                 <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-[#0F2C59]/10 text-[#0F2C59] border border-[#0F2C59]/15 shrink-0">
                                   {item.categoryLabel}
                                 </span>
-                                <p className="text-xs font-bold text-slate-800 group-hover:text-[#C8102E] transition-colors truncate">
+                                <p className="text-xs font-bold text-slate-800 group-hover:text-[#772B91] transition-colors truncate">
                                   {item.title}
                                 </p>
                               </div>
@@ -1999,7 +1999,7 @@ export default function Navbar() {
               {/* Mobile Notice Bell Icon (Notice replaces user profile on mobile per design) */}
               <Link
                 href="/notices"
-                className="relative lg:hidden p-2 text-slate-700 hover:text-[#C8102E] hover:bg-red-50/60 rounded-xl transition flex items-center justify-center"
+                className="relative lg:hidden p-2 text-slate-700 hover:text-[#772B91] hover:bg-red-50/60 rounded-xl transition flex items-center justify-center"
                 aria-label="অফিশিয়াল নোটিশ বোর্ড"
                 title="নোটিশ বোর্ড"
               >
@@ -2491,7 +2491,7 @@ export default function Navbar() {
                         type="button"
                         aria-label="সার্চ বন্ধ করুন"
                         onClick={() => setMobileSearchOpen(false)}
-                        className="p-1 text-slate-400 hover:text-[#C8102E] rounded-full transition-colors cursor-pointer"
+                        className="p-1 text-slate-400 hover:text-[#772B91] rounded-full transition-colors cursor-pointer"
                       >
                         <FaXmark className="w-3.5 h-3.5" />
                       </button>

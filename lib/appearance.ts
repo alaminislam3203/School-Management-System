@@ -351,7 +351,9 @@ html, body {
 
 [class*="bg-[#C8102E]"], [class*="bg-nova-600"] { background-color: ${s.highlightColor} !important; }
 [class*="text-[#C8102E]"], [class*="text-nova-600"] { color: ${s.highlightColor} !important; }
+[class*="hover:text-[#C8102E]"]:hover, [class*="hover:text-nova-600"]:hover { color: ${s.highlightColor} !important; }
 [class*="border-[#C8102E]"], [class*="border-nova-600"] { border-color: ${s.highlightColor} !important; }
+[class*="hover:bg-red-50"]:hover, [class*="hover:bg-nova-50"]:hover { background-color: color-mix(in srgb, ${s.accentColor} 12%, transparent) !important; }
 
 [class*="bg-[#051e36]"], .admin-sidebar { background-color: ${s.sidebarColor} !important; }
 html, body { color: #1E293B; }

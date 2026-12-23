@@ -4,6 +4,8 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import AdmissionTopNav from "@/components/admission/AdmissionTopNav";
+import PrintableApplicantsCopy from "@/components/admission/PrintableApplicantsCopy";
+import PrintableAdmissionForm from "@/components/admission/PrintableAdmissionForm";
 import { printPrintableArea } from "@/lib/printHelper";
 import {
   FaCircleCheck,
@@ -18,6 +20,8 @@ export default function OnlineAdmissionPage() {
   const [tab, setTab] = useState<"apply" | "lookup" | "merit">("apply");
   const [submitting, setSubmitting] = useState(false);
   const [submittedApp, setSubmittedApp] = useState<any>(null);
+  const [submittedPrintView, setSubmittedPrintView] = useState<"applicant" | "form">("applicant");
+  const [showBlankFormModal, setShowBlankFormModal] = useState(false);
 
   const [form, setForm] = useState({
     studentUniqueId: "",
@@ -206,45 +210,92 @@ export default function OnlineAdmissionPage() {
       {tab === "apply" && (
         <div className="bg-white rounded-2xl p-6 md:p-8 border border-slate-200 shadow-sm">
           {submittedApp ? (
-            <div className="space-y-4 text-center py-8">
-              <FaCircleCheck className="text-5xl text-emerald-600 mx-auto" />
-              <h2 className="text-2xl font-bold text-[#772B91]">
-                ভর্তি আবেদন সফল হয়েছে!
-              </h2>
-              <p className="text-slate-700">
-                আবেদন নম্বর:{" "}
-                <span className="font-bold text-emerald-700">
-                  {submittedApp.applicationNo}
-                </span>{" "}
-                | ভর্তি পরীক্ষার রোল:{" "}
-                <span className="font-bold">{submittedApp.examRoll}</span>
-              </p>
-              {submittedApp.receiptNo && (
-                <p className="text-sm text-indigo-700 font-semibold">
-                  মানি রিসিট নম্বর: {submittedApp.receiptNo}
+            <div className="space-y-6 py-4">
+              <div className="text-center space-y-3 print:hidden">
+                <FaCircleCheck className="text-5xl text-emerald-600 mx-auto" />
+                <h2 className="text-2xl font-bold text-[#772B91]">
+                  ভর্তি আবেদন সফল হয়েছে!
+                </h2>
+                <p className="text-slate-700">
+                  আবেদন নম্বর:{" "}
+                  <span className="font-bold text-emerald-700">
+                    {submittedApp.applicationNo}
+                  </span>{" "}
+                  | ভর্তি পরীক্ষার রোল:{" "}
+                  <span className="font-bold">{submittedApp.examRoll}</span>
                 </p>
-              )}
-              <div className="flex flex-wrap justify-center gap-3 pt-4">
-                <Link
-                  href={`/admission/makePayment?appNo=${encodeURIComponent(submittedApp.applicationNo)}`}
-                  className="px-5 py-2.5 rounded-xl bg-[#772B91] text-white font-bold flex items-center gap-2 hover:bg-[#5e2173]"
-                >
-                  ভর্তি ফি পেমেন্ট করুন →
-                </Link>
-                <button
-                  onClick={() => setSubmittedApp(null)}
-                  className="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold"
-                >
-                  আরেকটি আবেদন করুন
-                </button>
+                <div className="flex flex-wrap justify-center gap-3 pt-2">
+                  <Link
+                    href={`/admission/makePayment?appNo=${encodeURIComponent(submittedApp.applicationNo)}`}
+                    className="px-5 py-2.5 rounded-xl bg-[#772B91] text-white font-bold flex items-center gap-2 hover:bg-[#5e2173]"
+                  >
+                    ভর্তি ফি পেমেন্ট করুন →
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSubmittedPrintView("applicant");
+                      setTimeout(
+                        () =>
+                          printPrintableArea(
+                            "printableArea",
+                            `Applicant Copy - ${submittedApp.applicationNo}`
+                          ),
+                        100
+                      );
+                    }}
+                    className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold flex items-center gap-2 text-sm"
+                  >
+                    <FaPrint /> Applicant&apos;s Copy (QR সহ)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSubmittedPrintView("form");
+                      setTimeout(
+                        () =>
+                          printPrintableArea(
+                            "printableArea",
+                            `ভর্তি ফরম - ${submittedApp.applicationNo}`
+                          ),
+                        100
+                      );
+                    }}
+                    className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold flex items-center gap-2 text-sm"
+                  >
+                    <FaPrint /> অফিশিয়াল ভর্তি ফরম প্রিন্ট
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSubmittedApp(null)}
+                    className="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm"
+                  >
+                    আরেকটি আবেদন করুন
+                  </button>
+                </div>
               </div>
+
+              {submittedPrintView === "applicant" ? (
+                <PrintableApplicantsCopy app={submittedApp} id="printableArea" />
+              ) : (
+                <PrintableAdmissionForm app={submittedApp} id="printableArea" />
+              )}
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-8">
               {/* 1. Student Information */}
               <div className="space-y-5">
-                <div className={sectionHeaderClass}>
-                  অনলাইন আবেদনপত্র (শিক্ষার্থীর তথ্য)
+                <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-100 border-y border-slate-200 py-3 px-4 rounded-lg">
+                  <span className="text-base sm:text-lg font-extrabold text-[#772B91]">
+                    অনলাইন আবেদনপত্র (শিক্ষার্থীর তথ্য)
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setShowBlankFormModal(true)}
+                    className="px-3.5 py-1.5 rounded-lg bg-white border border-[#772B91] text-[#772B91] hover:bg-[#772B91] hover:text-white text-xs font-bold inline-flex items-center gap-1.5 transition"
+                  >
+                    <FaPrint /> খালি ভর্তি ফরম প্রিন্ট (অফিস)
+                  </button>
                 </div>
                 <p className="text-xs font-bold text-rose-600">
                   * চিহ্নিত ঘরগুলো অবশ্যই পূরণ করতে হবে।
@@ -873,74 +924,22 @@ export default function OnlineAdmissionPage() {
           </div>
 
           {lookupResults.map((app) => (
-            <div
-              key={app.id}
-              id="printableArea"
-              className="bg-white text-slate-900 p-8 rounded-2xl border-2 border-slate-300 shadow-sm space-y-6"
-            >
-              <div className="flex justify-between items-start border-b pb-4">
-                <div>
-                  <h2 className="text-xl font-extrabold flex items-center gap-2 text-[#772B91]">
-                    <FaIdCard className="text-emerald-700" /> ভর্তি পরীক্ষার
-                    প্রবেশপত্র (Admit Card) & মানি রিসিট
-                  </h2>
-                  <p className="text-sm text-slate-500">
-                    আবেদন নং: <strong>{app.applicationNo}</strong> | রোল:{" "}
-                    <strong>{app.examRoll}</strong>
-                  </p>
-                </div>
+            <div key={app.id} className="space-y-3">
+              <div className="flex justify-end gap-2 print:hidden">
                 <button
                   type="button"
                   onClick={() =>
                     printPrintableArea(
-                      "printableArea",
-                      `ভর্তি ডকুমেন্ট - ${app.applicationNo}`
+                      `printableArea-${app.id}`,
+                      `Applicant Copy - ${app.applicationNo}`
                     )
                   }
-                  className="print:hidden px-4 py-2 rounded-xl bg-[#772B91] text-white text-sm font-bold flex items-center gap-2"
+                  className="px-4 py-2 rounded-xl bg-[#772B91] text-white text-xs font-bold flex items-center gap-2"
                 >
-                  <FaPrint /> প্রিন্ট / PDF
+                  <FaPrint /> Applicant&apos;s Copy প্রিন্ট / PDF
                 </button>
               </div>
-
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
-                <div>
-                  <span className="text-slate-500">নাম:</span>{" "}
-                  <strong>{app.studentName}</strong>
-                </div>
-                <div>
-                  <span className="text-slate-500">ভর্তিচ্ছু শ্রেণি:</span>{" "}
-                  <strong>শ্রেণি {app.applyingClass}</strong>
-                </div>
-                <div>
-                  <span className="text-slate-500">অভিভাবক:</span>{" "}
-                  <strong>{app.guardianName}</strong>
-                </div>
-                <div>
-                  <span className="text-slate-500">মোবাইল:</span>{" "}
-                  <strong>{app.guardianPhone}</strong>
-                </div>
-                <div>
-                  <span className="text-slate-500">পরীক্ষার তারিখ:</span>{" "}
-                  <strong>{app.examDate || "শীঘ্রই জানানো হবে"}</strong>
-                </div>
-                <div>
-                  <span className="text-slate-500">পরীক্ষার কেন্দ্র:</span>{" "}
-                  <strong>{app.examVenue || "মূল ক্যাম্পাস"}</strong>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap justify-between items-center text-sm">
-                <div>
-                  <strong>মানি রিসিট নং:</strong> {app.receiptNo || "অপেক্ষমাণ"}{" "}
-                  | <strong>ভর্তি ফি:</strong> {app.feeAmount} টাকা (
-                  {app.feePaid ? "পরিশোধিত" : "বকেয়া"})
-                </div>
-                <div>
-                  <strong>ফলাফল:</strong> {app.admissionResult}{" "}
-                  {app.meritPosition ? `(মেধাক্রম: ${app.meritPosition})` : ""}
-                </div>
-              </div>
+              <PrintableApplicantsCopy app={app} id={`printableArea-${app.id}`} />
             </div>
           ))}
         </div>
@@ -1013,6 +1012,41 @@ export default function OnlineAdmissionPage() {
               )}
             </tbody>
           </table>
+        </div>
+      )}
+
+      {/* Blank Office Admission Form Print Modal */}
+      {showBlankFormModal && (
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white rounded-2xl max-w-4xl w-full p-5 space-y-4 max-h-[92vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b pb-3">
+              <h3 className="text-base font-extrabold text-[#772B91]">
+                অফিশিয়াল খালি ভর্তি ফরম (অফিস কপি ও শিক্ষার্থীর কপি)
+              </h3>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    printPrintableArea(
+                      "blankAdmissionFormPrint",
+                      "খালি ভর্তি ফরম - নীলফামারী ক্যাডেট একাডেমি"
+                    )
+                  }
+                  className="px-4 py-2 rounded-xl bg-[#772B91] text-white text-xs font-bold flex items-center gap-1.5"
+                >
+                  <FaPrint /> প্রিন্ট / PDF
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowBlankFormModal(false)}
+                  className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold"
+                >
+                  বন্ধ করুন
+                </button>
+              </div>
+            </div>
+            <PrintableAdmissionForm id="blankAdmissionFormPrint" />
+          </div>
         </div>
       )}
     </div>

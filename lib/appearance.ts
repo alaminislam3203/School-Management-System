@@ -313,11 +313,12 @@ export function generateAppearanceCss(
     )
     .join("\n");
 
+  const hasCustomBg =
+    s.themePreset !== "default" ||
+    s.backgroundColor.toLowerCase() !== DEFAULT_APPEARANCE.backgroundColor.toLowerCase();
+
   const colorOverrides = `
-html, body {
-  background-color: ${s.backgroundColor} !important;
-  color: #1E293B;
-}
+${hasCustomBg ? `html, body { background-color: ${s.backgroundColor} !important; }` : ""}
 ::selection {
   background-color: ${s.accentColor} !important;
   color: #ffffff !important;

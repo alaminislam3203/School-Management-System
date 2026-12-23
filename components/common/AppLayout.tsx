@@ -12,8 +12,8 @@ import GlobalTextAnimations from '@/components/common/GlobalTextAnimations';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isAdmin = pathname?.startsWith('/admin');
-  const isTeacher = pathname?.startsWith('/teacher');
+  const isAdmin = pathname?.startsWith('/admin') || pathname?.startsWith('/dashboard');
+  const isTeacher = pathname?.startsWith('/teacher') || pathname?.startsWith('/dashboard/teacher');
   const isStudentPortal = pathname?.startsWith('/student');
 
   // If in Admin Panel, Teacher Portal, or Student Portal: No Public Navbar, No Public Footer, Full-width screen

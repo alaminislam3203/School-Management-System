@@ -9,17 +9,62 @@ export default withAuth(
     const userRole = String(token?.role || '').toUpperCase().trim();
     const userEmail = String(token?.email || '').toLowerCase().trim();
     const isAdmin = userRole === 'ADMIN' || userEmail === adminEmail;
+    const isTeacher = userRole === 'TEACHER';
 
-    // Block TEACHER role from entering /student/*
-    if (pathname.startsWith('/student') && userRole === 'TEACHER') {
-      return NextResponse.redirect(new URL('/teacher', req.url));
+    // Redirect legacy /admin -> /dashboard
+    if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+      return NextResponse.redirect(new URL('/dashboard', req.url));
     }
 
-    // Protect all /admin web pages
-    if (pathname.startsWith('/admin') && !isAdmin) {
-      const loginUrl = new URL('/login', req.url);
-      loginUrl.searchParams.set('callbackUrl', pathname);
-      return NextResponse.redirect(loginUrl);
+    // Redirect /teacher root -> /dashboard/teacher
+    if (pathname === '/teacher') {
+      return NextResponse.redirect(new URL('/dashboard/teacher', req.url));
+    }
+
+    // Block TEACHER role from entering /student/*
+    if (pathname.startsWith('/student') && isTeacher) {
+      return NextResponse.redirect(new URL('/dashboard/teacher', req.url));
+    }
+
+    // Protect /dashboard/teacher (ADMIN or TEACHER allowed)
+    if (pathname.startsWith('/dashboard/teacher')) {
+      if (!token) {
+        const loginUrl = new URL('/login', req.url);
+        loginUrl.searchParams.set('callbackUrl', pathname);
+        return NextResponse.redirect(loginUrl);
+      }
+      if (!isAdmin && !isTeacher) {
+        return NextResponse.redirect(new URL('/student', req.url));
+      }
+      return NextResponse.next();
+    }
+
+    // Protect /dashboard (ADMIN only; TEACHER goes to /dashboard/teacher)
+    if (pathname.startsWith('/dashboard')) {
+      if (!token) {
+        const loginUrl = new URL('/login', req.url);
+        loginUrl.searchParams.set('callbackUrl', pathname);
+        return NextResponse.redirect(loginUrl);
+      }
+      if (!isAdmin) {
+        return NextResponse.redirect(
+          new URL(isTeacher ? '/dashboard/teacher' : '/student', req.url)
+        );
+      }
+      return NextResponse.next();
+    }
+
+    // Protect /teacher/* studio routes (ADMIN or TEACHER allowed)
+    if (pathname.startsWith('/teacher/')) {
+      if (!token) {
+        const loginUrl = new URL('/login', req.url);
+        loginUrl.searchParams.set('callbackUrl', pathname);
+        return NextResponse.redirect(loginUrl);
+      }
+      if (!isAdmin && !isTeacher) {
+        return NextResponse.redirect(new URL('/student', req.url));
+      }
+      return NextResponse.next();
     }
 
     // Protect all /api/admin endpoints
@@ -36,8 +81,12 @@ export default withAuth(
     callbacks: {
       authorized: ({ token, req }) => {
         const pathname = req.nextUrl.pathname;
-        // Require login token for /admin and /api/admin
-        if (pathname.startsWith('/admin') || pathname.startsWith('/api/admin')) {
+        if (
+          pathname.startsWith('/dashboard') ||
+          pathname.startsWith('/admin') ||
+          pathname.startsWith('/api/admin') ||
+          pathname.startsWith('/teacher/')
+        ) {
           return !!token;
         }
         return true;
@@ -59,6 +108,11 @@ export default withAuth(
 );
 
 export const config = {
-  matcher: ['/admin/:path*', '/api/admin/:path*', '/student/:path*'],
+  matcher: [
+    '/dashboard/:path*',
+    '/admin/:path*',
+    '/api/admin/:path*',
+    '/teacher/:path*',
+    '/student/:path*',
+  ],
 };
-

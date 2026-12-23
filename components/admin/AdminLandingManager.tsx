@@ -28,6 +28,7 @@ export default function AdminLandingManager() {
   const [content, setContent] = useState<LandingContent>(DEFAULT_LANDING_CONTENT);
   const [activeSubTab, setActiveSubTab] = useState<LandingSubTab>('stats');
   const [saving, setSaving] = useState(false);
+  const [uploadingChairmanImg, setUploadingChairmanImg] = useState(false);
   const [uploadingDirectorImg, setUploadingDirectorImg] = useState(false);
   const [statusMsg, setStatusMsg] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
 
@@ -541,6 +542,134 @@ export default function AdminLandingManager() {
               placeholder="সম্মানিত অভিভাবকবৃন্দ, ..."
               className="w-full text-xs leading-relaxed bg-white border border-slate-300 rounded-xl p-3 text-slate-800 focus:outline-none focus:border-[#772B91]"
             />
+          </div>
+
+          {/* Chairman / সভাপতি Card (Right side of Hero Banner) */}
+          <div className="p-5 rounded-2xl bg-white border border-slate-200 space-y-4">
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <h3 className="text-sm font-black text-[#772B91]">
+                  সভাপতির তথ্য (হিরো ব্যানারের ডান পাশের কার্ড)
+                </h3>
+                <p className="text-xs text-slate-500">
+                  হোমপেজের হিরো ব্যানারের পাশে প্রদর্শিত সভাপতির নাম, পদবি ও ছবি এখান থেকে ম্যানেজ করুন।
+                </p>
+              </div>
+              {content.chairman?.image && (
+                <img
+                  src={content.chairman.image}
+                  alt={content.chairman.name}
+                  className="w-12 h-12 rounded-full object-cover border-2 border-[#772B91]/30 shrink-0"
+                />
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  সভাপতির নাম
+                </label>
+                <input
+                  type="text"
+                  value={content.chairman?.name || ''}
+                  onChange={(e) =>
+                    setContent({
+                      ...content,
+                      chairman: {
+                        ...(content.chairman || content.director),
+                        name: e.target.value,
+                      },
+                    })
+                  }
+                  className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#772B91] focus:bg-white"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  পদবি ও একাডেমি
+                </label>
+                <input
+                  type="text"
+                  value={content.chairman?.designation || ''}
+                  onChange={(e) =>
+                    setContent({
+                      ...content,
+                      chairman: {
+                        ...(content.chairman || content.director),
+                        designation: e.target.value,
+                      },
+                    })
+                  }
+                  className="w-full text-xs font-bold bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#772B91] focus:bg-white"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                সভাপতির ছবি আপলোড বা পাথ / ইউআরএল (ডিফল্ট: /chairman.webp)
+              </label>
+              <div className="flex flex-col sm:flex-row gap-2">
+                <input
+                  type="text"
+                  placeholder="/chairman.webp"
+                  value={content.chairman?.image || ''}
+                  onChange={(e) =>
+                    setContent({
+                      ...content,
+                      chairman: {
+                        ...(content.chairman || content.director),
+                        image: e.target.value,
+                      },
+                    })
+                  }
+                  className="flex-1 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#772B91] focus:bg-white"
+                />
+                <label className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold cursor-pointer transition shrink-0">
+                  <span>{uploadingChairmanImg ? 'আপলোড হচ্ছে...' : 'ছবি আপলোড করুন'}</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    disabled={uploadingChairmanImg}
+                    className="hidden"
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      setUploadingChairmanImg(true);
+                      try {
+                        const fd = new FormData();
+                        fd.append('image', file);
+                        fd.append('folder', 'nilphamari_cadet_academy/chairman');
+                        const res = await fetch('/api/upload', { method: 'POST', body: fd });
+                        const data = await res.json();
+                        if (res.ok && data?.url) {
+                          const next = {
+                            ...content,
+                            chairman: {
+                              ...(content.chairman || content.director),
+                              image: data.url,
+                            },
+                          };
+                          setContent(next);
+                          await handleSave(next);
+                        } else {
+                          setStatusMsg({
+                            text: data?.error || 'ছবি আপলোড ব্যর্থ হয়েছে।',
+                            type: 'error',
+                          });
+                        }
+                      } catch {
+                        setStatusMsg({ text: 'ছবি আপলোড করতে সমস্যা হয়েছে।', type: 'error' });
+                      } finally {
+                        setUploadingChairmanImg(false);
+                        e.target.value = '';
+                      }
+                    }}
+                  />
+                </label>
+              </div>
+            </div>
           </div>
 
           {/* Chairman / Director Info (/chairman-message & Hero Principal Card) */}

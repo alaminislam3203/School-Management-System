@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from "react";
 import {
   LandingStatItem,
   DEFAULT_LANDING_CONTENT,
   getStoredLandingContent,
-} from '@/lib/defaultLandingContent';
+} from "@/lib/defaultLandingContent";
 import {
   FaUserGraduate,
   FaAward,
@@ -13,7 +13,7 @@ import {
   FaSchool,
   FaCircleCheck,
   FaArrowTrendUp,
-} from 'react-icons/fa6';
+} from "react-icons/fa6";
 
 interface StatData {
   id: string;
@@ -40,113 +40,124 @@ interface CardLightConfig {
 
 const LIGHT_CARD_CONFIGS: CardLightConfig[] = [
   {
-    iconBg: 'bg-brand-gradient text-white',
-    iconShadow: 'shadow-sm',
-    badgeBg: 'bg-nova-50 text-[#772B91]',
-    badgeBorder: 'border-nova-200',
-    badgeText: 'নিয়মিত শিক্ষার্থী',
-    cardBg: 'bg-gradient-to-b from-nova-50/40 via-white to-white',
-    borderHover: 'hover:border-[#772B91] hover:shadow-md',
-    numberColor: 'text-[#772B91]',
-    suffixColor: 'text-[#772B91]',
+    iconBg: "bg-brand-gradient text-white",
+    iconShadow: "shadow-sm",
+    badgeBg: "bg-nova-50 text-[#772B91]",
+    badgeBorder: "border-nova-200",
+    badgeText: "নিয়মিত শিক্ষার্থী",
+    cardBg: "bg-gradient-to-b from-nova-50/40 via-white to-white",
+    borderHover: "hover:border-[#772B91] hover:shadow-md",
+    numberColor: "text-[#772B91]",
+    suffixColor: "text-[#772B91]",
     defaultIcon: FaUserGraduate,
   },
   {
-    iconBg: 'bg-nova-gradient text-white',
-    iconShadow: 'shadow-sm',
-    badgeBg: 'bg-nova-50 text-[#772B91]',
-    badgeBorder: 'border-nova-200',
-    badgeText: 'ধারাবাহিক সাফল্য',
-    cardBg: 'bg-gradient-to-b from-nova-50/40 via-white to-white',
-    borderHover: 'hover:border-[#772B91] hover:shadow-md',
-    numberColor: 'text-[#772B91]',
-    suffixColor: 'text-[#772B91]',
+    iconBg: "bg-nova-gradient text-white",
+    iconShadow: "shadow-sm",
+    badgeBg: "bg-nova-50 text-[#772B91]",
+    badgeBorder: "border-nova-200",
+    badgeText: "ধারাবাহিক সাফল্য",
+    cardBg: "bg-gradient-to-b from-nova-50/40 via-white to-white",
+    borderHover: "hover:border-[#772B91] hover:shadow-md",
+    numberColor: "text-[#772B91]",
+    suffixColor: "text-[#772B91]",
     defaultIcon: FaAward,
   },
   {
-    iconBg: 'bg-brand-gradient text-white',
-    iconShadow: 'shadow-sm',
-    badgeBg: 'bg-nova-50 text-[#772B91]',
-    badgeBorder: 'border-nova-200',
-    badgeText: 'দক্ষ শিক্ষকমণ্ডলী',
-    cardBg: 'bg-gradient-to-b from-nova-50/40 via-white to-white',
-    borderHover: 'hover:border-[#772B91] hover:shadow-md',
-    numberColor: 'text-[#772B91]',
-    suffixColor: 'text-[#772B91]',
+    iconBg: "bg-brand-gradient text-white",
+    iconShadow: "shadow-sm",
+    badgeBg: "bg-nova-50 text-[#772B91]",
+    badgeBorder: "border-nova-200",
+    badgeText: "দক্ষ শিক্ষকমণ্ডলী",
+    cardBg: "bg-gradient-to-b from-nova-50/40 via-white to-white",
+    borderHover: "hover:border-[#772B91] hover:shadow-md",
+    numberColor: "text-[#772B91]",
+    suffixColor: "text-[#772B91]",
     defaultIcon: FaChalkboardUser,
   },
   {
-    iconBg: 'bg-nova-gradient text-white',
-    iconShadow: 'shadow-sm',
-    badgeBg: 'bg-nova-50 text-[#772B91]',
-    badgeBorder: 'border-nova-200',
-    badgeText: 'স্মার্ট ক্যাম্পাস',
-    cardBg: 'bg-gradient-to-b from-nova-50/40 via-white to-white',
-    borderHover: 'hover:border-[#772B91] hover:shadow-md',
-    numberColor: 'text-[#772B91]',
-    suffixColor: 'text-[#772B91]',
+    iconBg: "bg-nova-gradient text-white",
+    iconShadow: "shadow-sm",
+    badgeBg: "bg-nova-50 text-[#772B91]",
+    badgeBorder: "border-nova-200",
+    badgeText: "স্মার্ট ক্যাম্পাস",
+    cardBg: "bg-gradient-to-b from-nova-50/40 via-white to-white",
+    borderHover: "hover:border-[#772B91] hover:shadow-md",
+    numberColor: "text-[#772B91]",
+    suffixColor: "text-[#772B91]",
     defaultIcon: FaSchool,
   },
 ];
 
 // Helper: Convert number to Bengali formatted string (e.g. 1500 -> ১,৫০০)
 function toBengaliNumber(n: number): string {
-  const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-  const formatted = Math.max(1, Math.round(n)).toLocaleString('en-US');
+  const bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+  const formatted = Math.max(1, Math.round(n)).toLocaleString("en-US");
   return formatted.replace(/\d/g, (d) => bnDigits[parseInt(d, 10)] || d);
 }
 
 // Helper: Parse Bengali/English string like "১,৫০০+" -> { num: 1500, suffix: '+' }
-function parseStringNumber(val: string, fallback: number): { num: number; suffix: string } {
-  if (!val) return { num: fallback, suffix: '+' };
+function parseStringNumber(
+  val: string,
+  fallback: number,
+): { num: number; suffix: string } {
+  if (!val) return { num: fallback, suffix: "+" };
   const bnToEn: Record<string, string> = {
-    '০': '0', '১': '1', '২': '2', '৩': '3', '৪': '4',
-    '৫': '5', '৬': '6', '৭': '7', '৮': '8', '৯': '9',
+    "০": "0",
+    "১": "1",
+    "২": "2",
+    "৩": "3",
+    "৪": "4",
+    "৫": "5",
+    "৬": "6",
+    "৭": "7",
+    "৮": "8",
+    "৯": "9",
   };
   const enStr = val.replace(/[০-৯]/g, (d) => bnToEn[d] || d);
   const matched = enStr.match(/\d+/g);
-  const num = matched ? parseInt(matched.join(''), 10) : fallback;
-  const suffix = val.includes('%') ? '%' : '+';
+  const num = matched ? parseInt(matched.join(""), 10) : fallback;
+  const suffix = val.includes("%") ? "%" : "+";
   return { num: isNaN(num) ? fallback : num, suffix };
 }
 
 // Initial fallback stats for School Management System
 const INITIAL_STATS: StatData[] = [
   {
-    id: 'stat-students',
+    id: "stat-students",
     targetNumber: 1500,
-    suffix: '+',
-    label: 'অধ্যয়নরত শিক্ষার্থী',
-    badgeText: 'নিয়মিত শিক্ষার্থী',
-    description: 'নার্সারি থেকে দশম শ্রেণি পর্যন্ত পাঠদান',
-    icon: 'users',
+    suffix: "+",
+    label: "অধ্যয়নরত শিক্ষার্থী",
+    badgeText: "নিয়মিত শিক্ষার্থী",
+    description: "নার্সারি থেকে দশম শ্রেণি পর্যন্ত পাঠদান",
+    icon: "users",
   },
   {
-    id: 'stat-gpa',
+    id: "stat-gpa",
     targetNumber: 98,
-    suffix: '%',
-    label: 'জিপিএ-৫ ও পাশের হার',
-    badgeText: 'ধারাবাহিক সাফল্য',
-    description: 'বিগত ৫ বছরের ঈর্ষণীয় বোর্ড ফলাফল',
-    icon: 'award',
+    suffix: "%",
+    label: "জিপিএ-৫ ও পাশের হার",
+    badgeText: "ধারাবাহিক সাফল্য",
+    description: "বিগত ৫ বছরের ঈর্ষণীয় বোর্ড ফলাফল",
+    icon: "award",
   },
   {
-    id: 'stat-teachers',
+    id: "stat-teachers",
     targetNumber: 35,
-    suffix: '+',
-    label: 'অভিজ্ঞ শিক্ষকমণ্ডলী',
-    badgeText: 'দক্ষ শিক্ষক প্যানেল',
-    description: 'বিষয়ভিত্তিক নিবেদিতপ্রাণ শিক্ষক ও স্টাফ',
-    icon: 'teacher',
+    suffix: "+",
+    label: "অভিজ্ঞ শিক্ষকমণ্ডলী",
+    badgeText: "দক্ষ শিক্ষক প্যানেল",
+    description: "বিষয়ভিত্তিক নিবেদিতপ্রাণ শিক্ষক ও স্টাফ",
+    icon: "teacher",
   },
   {
-    id: 'stat-campus',
+    id: "stat-campus",
     targetNumber: 25,
-    suffix: '+',
-    label: 'শ্রেণিকক্ষ ও ডিজিটাল ল্যাব',
-    badgeText: 'স্মার্ট ক্যাম্পাস',
-    description: 'আধুনিক ক্লাসরুম, পাঠাগার ও ডিজিটাল মূল্যায়ন',
-    icon: 'school',
+    suffix: "+",
+    label: "শ্রেণিকক্ষ ও ডিজিটাল ল্যাব",
+    badgeText: "স্মার্ট ক্যাম্পাস",
+    description: "আধুনিক ক্লাসরুম, পাঠাগার ও ডিজিটাল মূল্যায়ন",
+    icon: "school",
   },
 ];
 
@@ -165,38 +176,50 @@ export default function StatsCounterSection() {
     // Initial check from localStorage / default content
     try {
       const stored = getStoredLandingContent();
-      if (stored?.stats && Array.isArray(stored.stats) && stored.stats.length >= 4) {
+      if (
+        stored?.stats &&
+        Array.isArray(stored.stats) &&
+        stored.stats.length >= 4
+      ) {
         setStatsData((prev) =>
           prev.map((item, idx) => {
             const storedItem = stored.stats[idx];
             if (!storedItem) return item;
-            const parsed = parseStringNumber(String(storedItem.value), item.targetNumber);
+            const parsed = parseStringNumber(
+              String(storedItem.value),
+              item.targetNumber,
+            );
             return {
               ...item,
               targetNumber:
-                typeof storedItem.value === 'number' && !Number.isNaN(storedItem.value)
+                typeof storedItem.value === "number" &&
+                !Number.isNaN(storedItem.value)
                   ? storedItem.value
                   : parsed.num,
               suffix: storedItem.suffix || parsed.suffix || item.suffix,
               label: storedItem.label || item.label,
               description: storedItem.description || item.description,
             };
-          })
+          }),
         );
       }
     } catch {}
 
     // Fetch dynamic live stats from Database API (/api/stats)
-    fetch('/api/stats', { cache: 'no-store' })
+    fetch("/api/stats", { cache: "no-store" })
       .then((res) => res.json())
       .then((resData) => {
-        if (resData?.success && Array.isArray(resData.stats) && resData.stats.length > 0) {
+        if (
+          resData?.success &&
+          Array.isArray(resData.stats) &&
+          resData.stats.length > 0
+        ) {
           setStatsData(resData.stats);
         }
       })
       .catch(() => {
         // Fallback to /api/landing if /api/stats fails
-        fetch('/api/landing', { cache: 'no-store' })
+        fetch("/api/landing", { cache: "no-store" })
           .then((res) => res.json())
           .then((data) => {
             if (data?.content?.stats && Array.isArray(data.content.stats)) {
@@ -205,18 +228,21 @@ export default function StatsCounterSection() {
                 prev.map((item, idx) => {
                   const s = liveStats[idx];
                   if (!s) return item;
-                  const parsed = parseStringNumber(String(s.value), item.targetNumber);
+                  const parsed = parseStringNumber(
+                    String(s.value),
+                    item.targetNumber,
+                  );
                   return {
                     ...item,
                     targetNumber:
-                      typeof s.value === 'number' && !Number.isNaN(s.value)
+                      typeof s.value === "number" && !Number.isNaN(s.value)
                         ? s.value
                         : parsed.num,
                     suffix: s.suffix || parsed.suffix || item.suffix,
                     label: s.label || item.label,
                     description: s.description || item.description,
                   };
-                })
+                }),
               );
             }
           })
@@ -265,11 +291,27 @@ export default function StatsCounterSection() {
   }, [mounted, statsData]);
 
   const getIconComponent = (item: StatData, idx: number) => {
-    const iconName = item.icon?.toLowerCase() || '';
-    if (iconName.includes('user') || iconName.includes('student')) return FaUserGraduate;
-    if (iconName.includes('award') || iconName.includes('gpa') || iconName.includes('trophy')) return FaAward;
-    if (iconName.includes('teacher') || iconName.includes('book') || iconName.includes('sheet')) return FaChalkboardUser;
-    if (iconName.includes('school') || iconName.includes('clock') || iconName.includes('quiz')) return FaSchool;
+    const iconName = item.icon?.toLowerCase() || "";
+    if (iconName.includes("user") || iconName.includes("student"))
+      return FaUserGraduate;
+    if (
+      iconName.includes("award") ||
+      iconName.includes("gpa") ||
+      iconName.includes("trophy")
+    )
+      return FaAward;
+    if (
+      iconName.includes("teacher") ||
+      iconName.includes("book") ||
+      iconName.includes("sheet")
+    )
+      return FaChalkboardUser;
+    if (
+      iconName.includes("school") ||
+      iconName.includes("clock") ||
+      iconName.includes("quiz")
+    )
+      return FaSchool;
 
     const config = LIGHT_CARD_CONFIGS[idx % LIGHT_CARD_CONFIGS.length];
     return config.defaultIcon;
@@ -308,7 +350,10 @@ export default function StatsCounterSection() {
                   className={`inline-flex items-center gap-1 sm:gap-1.5 px-2 py-0.5 sm:px-3 sm:py-1 rounded-full text-[9px] sm:text-xs font-bold border shadow-2xs ${config.badgeBg} ${config.badgeBorder}`}
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
-                  <span suppressHydrationWarning className="truncate max-w-[70px] sm:max-w-none">
+                  <span
+                    suppressHydrationWarning
+                    className="truncate max-w-[70px] sm:max-w-none"
+                  >
                     {item.badgeText || config.badgeText}
                   </span>
                 </div>

@@ -712,6 +712,20 @@ export default function AdminSidebar({
     } catch {}
   }, []);
 
+  // Auto-open the group containing activeTab ONLY when activeTab changes (so user can still close it manually)
+  useEffect(() => {
+    const matchingGroup = menuGroups.find((g) =>
+      g.items.some((it) => !it.href && it.id === activeTab)
+    );
+    if (matchingGroup) {
+      setOpenGroups((prev) => {
+        if (prev[matchingGroup.title]) return prev;
+        return { ...prev, [matchingGroup.title]: true };
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeTab]);
+
   const toggleGroup = useCallback((title: string) => {
     setOpenGroups((prev) => {
       const next = { ...prev, [title]: !prev[title] };
@@ -1685,8 +1699,7 @@ export default function AdminSidebar({
               const isGroupOpen =
                 isCollapsed ||
                 Boolean(menuQuery.trim()) ||
-                Boolean(openGroups[group.title]) ||
-                hasActiveChild;
+                Boolean(openGroups[group.title]);
 
               return (
               <div key={group.title} className="space-y-1">
@@ -1700,10 +1713,15 @@ export default function AdminSidebar({
                     } ${
                       isGroupOpen
                         ? "bg-white/10 text-white"
+                        : hasActiveChild
+                        ? "bg-white/10 ring-1 ring-white/25 text-white"
                         : "bg-white/[0.04] hover:bg-white/10 text-blue-100/80"
                     }`}
                   >
-                    <span className="text-[10.5px] font-black uppercase tracking-wider truncate">
+                    <span className="text-[10.5px] font-black uppercase tracking-wider truncate flex items-center gap-1.5">
+                      {hasActiveChild && !isGroupOpen && (
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+                      )}
                       {group.title}
                     </span>
                     <span className="flex items-center gap-1.5 shrink-0">

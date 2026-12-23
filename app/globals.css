@@ -88,16 +88,17 @@ input, select, textarea, button, optgroup, option {
 
 /* Print Only Utilities for Marksheets & Invoices */
 @media print {
-  /* ─── Step 1: Hide everything else ONLY when #printableArea exists ─── */
-  body:has(#printableArea) > *,
-  body:has(#printableArea) * {
+  /* ─── Step 1: Hide everything else ONLY when #printableArea or #student-id-card-print exists (zero specificity via :where) ─── */
+  :where(body:has(#printableArea, #student-id-card-print)) :where(*) {
     visibility: hidden;
   }
 
   /* ─── Step 2: Show ONLY the printable area ─── */
   #printableArea,
-  #printableArea * {
-    visibility: visible;
+  #printableArea *,
+  #student-id-card-print,
+  #student-id-card-print * {
+    visibility: visible !important;
   }
 
   /* ─── Step 3: Position printable area to fill the printed page ─── */
@@ -130,7 +131,9 @@ input, select, textarea, button, optgroup, option {
 
   /* ─── Step 6: Keep no-print elements gone ─── */
   .no-print,
-  .print\:hidden {
+  .print\:hidden,
+  #printableArea .no-print,
+  #printableArea .print\:hidden {
     display: none !important;
     visibility: hidden !important;
   }

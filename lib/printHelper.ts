@@ -1,7 +1,7 @@
 /**
  * Reliable print helper for receipts, admit cards, and certificates.
- * Opens a clean standalone A4 print document with all active stylesheets,
- * falling back to native window.print() if popups are blocked.
+ * Opens a clean standalone A4 print document with all active stylesheets
+ * (resolved to absolute URLs), falling back to native window.print().
  */
 export function printPrintableArea(
   elementId = "printableArea",
@@ -17,7 +17,6 @@ export function printPrintableArea(
 
   const printWindow = window.open("", "_blank", "width=900,height=750");
   if (!printWindow) {
-    // Popup blocked fallback: native print
     window.print();
     return;
   }
@@ -26,7 +25,17 @@ export function printPrintableArea(
   const styles = Array.from(
     document.querySelectorAll('link[rel="stylesheet"], style')
   )
-    .map((node) => node.outerHTML)
+    .map((node) => {
+      if (node.tagName.toLowerCase() === "link") {
+        const clonedLink = node.cloneNode(true) as HTMLLinkElement;
+        const href = clonedLink.getAttribute("href");
+        if (href && href.startsWith("/")) {
+          clonedLink.setAttribute("href", `${origin}${href}`);
+        }
+        return clonedLink.outerHTML;
+      }
+      return node.outerHTML;
+    })
     .join("\n");
 
   const clone = el.cloneNode(true) as HTMLElement;
@@ -58,13 +67,19 @@ export function printPrintableArea(
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
+    #${elementId},
+    #${elementId} * {
+      visibility: visible !important;
+    }
     #${elementId} {
       position: static !important;
       width: 100% !important;
       max-width: 100% !important;
       margin: 0 auto !important;
       box-shadow: none !important;
-      visibility: visible !important;
+    }
+    .no-print, .print\\:hidden {
+      display: none !important;
     }
   </style>
 </head>
@@ -75,7 +90,7 @@ export function printPrintableArea(
       setTimeout(function() {
         window.focus();
         window.print();
-      }, 350);
+      }, 450);
     };
   </script>
 </body>

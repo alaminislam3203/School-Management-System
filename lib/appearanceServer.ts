@@ -46,6 +46,21 @@ function normalizeFamilyName(relPath: string): string {
   if (lower.includes("ador") || lower.includes("noirrit")) {
     return "Li Ador Noirrit";
   }
+  if (lower.includes("galada")) {
+    return "Galada";
+  }
+  if (lower.includes("nikosh")) {
+    return "Nikosh";
+  }
+  if (lower.includes("shohid") || lower.includes("tahmid")) {
+    return "ShohidTahmidTamin";
+  }
+  if (lower.includes("hind")) {
+    return "Hind Siliguri";
+  }
+  if (lower.includes("exo")) {
+    return "Exo 2";
+  }
 
   const base = path
     .basename(relPath, path.extname(relPath))

@@ -374,8 +374,9 @@ export default function AdminCertificateStudio() {
   const [showGradingScale, setShowGradingScale] = useState(true);
   const [showQr, setShowQr] = useState(true);
   const [localFonts, setLocalFonts] = useState<{ id: string; label: string; family: string }[]>([]);
-  const [headingFont, setHeadingFont] = useState("var(--font-li-ador-noirrit), var(--font-hind-siliguri), sans-serif");
-  const [handFont, setHandFont] = useState("var(--font-li-ador-noirrit), var(--font-hind-siliguri), sans-serif");
+  const [headingFont, setHeadingFont] = useState("'ShohidTahmidTamin', 'Li Ador Noirrit', sans-serif");
+  const [bodyFont, setBodyFont] = useState("'Nikosh', var(--font-hind-siliguri), sans-serif");
+  const [handFont, setHandFont] = useState("'Galada', 'Li Ador Noirrit', sans-serif");
 
   const today = new Date();
   const [form, setForm] = useState({
@@ -613,7 +614,7 @@ export default function AdminCertificateStudio() {
         </div>
 
         {/* Toggles + Font Selectors */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
           <div>
             <label className="text-xs font-bold text-slate-700 block mb-1">
               হেডিং ও শিরোনাম ফন্ট
@@ -623,15 +624,49 @@ export default function AdminCertificateStudio() {
               onChange={(e) => setHeadingFont(e.target.value)}
               className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold"
             >
+              <option value="'ShohidTahmidTamin', 'Li Ador Noirrit', sans-serif">
+                ShohidTahmidTamin (রেফারেন্স ডিসপ্লে)
+              </option>
               <option value="var(--font-li-ador-noirrit), var(--font-hind-siliguri), sans-serif">
-                Li Ador Noirrit (ডিফল্ট ডিসপ্লে)
+                Li Ador Noirrit
+              </option>
+              <option value="'Nikosh', var(--font-hind-siliguri), sans-serif">
+                Nikosh
+              </option>
+              <option value="'Galada', sans-serif">
+                Galada
               </option>
               <option value="var(--font-hind-siliguri), sans-serif">
-                Hind Siliguri (আধুনিক বাংলা)
+                Hind Siliguri
               </option>
               {localFonts.map((f) => (
                 <option key={`h-${f.id}`} value={`'${f.family}', sans-serif`}>
-                  {f.label} (Local)
+                  {f.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="text-xs font-bold text-slate-700 block mb-1">
+              বডি ও লেবেল ফন্ট (প্রিন্টেড টেক্সট)
+            </label>
+            <select
+              value={bodyFont}
+              onChange={(e) => setBodyFont(e.target.value)}
+              className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold"
+            >
+              <option value="'Nikosh', var(--font-hind-siliguri), sans-serif">
+                Nikosh (রেফারেন্স অফিশিয়াল)
+              </option>
+              <option value="var(--font-hind-siliguri), sans-serif">
+                Hind Siliguri
+              </option>
+              <option value="var(--font-li-ador-noirrit), sans-serif">
+                Li Ador Noirrit
+              </option>
+              {localFonts.map((f) => (
+                <option key={`m-${f.id}`} value={`'${f.family}', sans-serif`}>
+                  {f.label}
                 </option>
               ))}
             </select>
@@ -645,15 +680,21 @@ export default function AdminCertificateStudio() {
               onChange={(e) => setHandFont(e.target.value)}
               className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold"
             >
-              <option value="var(--font-li-ador-noirrit), var(--font-hind-siliguri), sans-serif">
-                Li Ador Noirrit Italic (হাতের লেখা স্টাইল)
+              <option value="'Galada', 'Li Ador Noirrit', sans-serif">
+                Galada (রেফারেন্স হাতের লেখা)
               </option>
-              <option value="var(--font-hind-siliguri), sans-serif">
-                Hind Siliguri
+              <option value="var(--font-li-ador-noirrit), var(--font-hind-siliguri), sans-serif">
+                Li Ador Noirrit Italic
+              </option>
+              <option value="'ShohidTahmidTamin', sans-serif">
+                ShohidTahmidTamin
+              </option>
+              <option value="'Nikosh', var(--font-hind-siliguri), sans-serif">
+                Nikosh
               </option>
               {localFonts.map((f) => (
                 <option key={`b-${f.id}`} value={`'${f.family}', sans-serif`}>
-                  {f.label} (Local)
+                  {f.label}
                 </option>
               ))}
             </select>
@@ -771,7 +812,7 @@ export default function AdminCertificateStudio() {
               <img src="/logo.png" alt="" className="w-64 h-64 object-contain" />
             </div>
 
-            <div className="relative z-10 space-y-4">
+            <div className="relative z-10 space-y-4" style={{ fontFamily: bodyFont }}>
               {/* Top Header */}
               <div className="flex items-start justify-between gap-3 border-b border-slate-300 pb-3">
                 <div
@@ -864,10 +905,10 @@ export default function AdminCertificateStudio() {
                   <div className="font-bold text-slate-800">
                     {form.className}, রোল {form.roll}
                   </div>
-                  <p className="leading-relaxed max-w-2xl mx-auto" style={{ fontFamily: handFont }}>
-                    <span className={handFontClass}>{form.academicYear}</span> সালের{" "}
-                    <span className={handFontClass}>{form.eventTitle}</span>-এ{" "}
-                    <span className={handFontClass}>{form.position}</span> স্থান অর্জন করায় তাকে আন্তরিক অভিনন্দন। তার এই সাফল্যের ধারা অব্যাহত থাকুক।
+                  <p className="leading-relaxed max-w-2xl mx-auto">
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.academicYear}</span> সালের{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.eventTitle}</span>-এ{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.position}</span> স্থান অর্জন করায় তাকে আন্তরিক অভিনন্দন। তার এই সাফল্যের ধারা অব্যাহত থাকুক।
                   </p>
                 </div>
               )}
@@ -884,48 +925,48 @@ export default function AdminCertificateStudio() {
                   <div className="font-bold text-slate-800">
                     {form.className}, রোল {form.roll}
                   </div>
-                  <p className="leading-relaxed max-w-2xl mx-auto" style={{ fontFamily: handFont }}>
-                    <span className={handFontClass}>{form.academicYear}</span> সালের{" "}
-                    <span className={handFontClass}>{form.eventTitle}</span>-এ সক্রিয়ভাবে অংশগ্রহণের স্বীকৃতিস্বরূপ। আমরা তার উত্তরোত্তর সাফল্য কামনা করি।
+                  <p className="leading-relaxed max-w-2xl mx-auto">
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.academicYear}</span> সালের{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.eventTitle}</span>-এ সক্রিয়ভাবে অংশগ্রহণের স্বীকৃতিস্বরূপ। আমরা তার উত্তরোত্তর সাফল্য কামনা করি।
                   </p>
                 </div>
               )}
 
               {certType === "studentship" && (
-                <div className="space-y-2.5 py-1 text-sm leading-[2.15]" style={{ fontFamily: handFont }}>
+                <div className="space-y-2.5 py-1 text-sm leading-[2.15]">
                   <p>
                     এই মর্মে প্রত্যয়ন করা যাচ্ছে যে,{" "}
-                    <span className={handFontClass}>{form.studentName}</span>, পিতা:{" "}
-                    <span className={handFontClass}>{form.fatherName}</span>, মাতা:{" "}
-                    <span className={handFontClass}>{form.motherName}</span>, গ্রাম:{" "}
-                    <span className={handFontClass}>{form.village}</span>, ডাকঘর:{" "}
-                    <span className={handFontClass}>{form.postOffice}</span>, উপজেলা:{" "}
-                    <span className={handFontClass}>{form.upazila}</span>, জেলা:{" "}
-                    <span className={handFontClass}>{form.district}</span>, এই প্রতিষ্ঠানে{" "}
-                    <span className={handFontClass}>{form.academicYear}</span> শিক্ষাবর্ষে{" "}
-                    <span className={handFontClass}>{form.className}</span>-তে অধ্যয়নরত। তার রোল নম্বর{" "}
-                    <span className={handFontClass}>{form.roll}</span>, রেজিস্ট্রেশন / আইডি নম্বর{" "}
-                    <span className={handFontClass}>{form.regNo}</span> এবং প্রতিষ্ঠানের নথি অনুযায়ী জন্ম তারিখ{" "}
-                    <span className={handFontClass}>{form.dob}</span>।
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.studentName}</span>, পিতা:{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.fatherName}</span>, মাতা:{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.motherName}</span>, গ্রাম:{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.village}</span>, ডাকঘর:{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.postOffice}</span>, উপজেলা:{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.upazila}</span>, জেলা:{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.district}</span>, এই প্রতিষ্ঠানে{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.academicYear}</span> শিক্ষাবর্ষে{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.className}</span>-তে অধ্যয়নরত। তার রোল নম্বর{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.roll}</span>, রেজিস্ট্রেশন / আইডি নম্বর{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.regNo}</span> এবং প্রতিষ্ঠানের নথি অনুযায়ী জন্ম তারিখ{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.dob}</span>।
                   </p>
                   <p className="font-semibold text-slate-800">আমি তার সার্বিক সাফল্য কামনা করি।</p>
                 </div>
               )}
 
               {certType === "character" && (
-                <div className="space-y-2.5 py-1 text-sm leading-[2.15]" style={{ fontFamily: handFont }}>
+                <div className="space-y-2.5 py-1 text-sm leading-[2.15]">
                   <p>
                     এই মর্মে প্রত্যয়ন করা যাচ্ছে যে,{" "}
-                    <span className={handFontClass}>{form.studentName}</span>, পিতা:{" "}
-                    <span className={handFontClass}>{form.fatherName}</span>, মাতা:{" "}
-                    <span className={handFontClass}>{form.motherName}</span>, গ্রাম:{" "}
-                    <span className={handFontClass}>{form.village}</span>, ডাকঘর:{" "}
-                    <span className={handFontClass}>{form.postOffice}</span>, উপজেলা:{" "}
-                    <span className={handFontClass}>{form.upazila}</span>, জেলা:{" "}
-                    <span className={handFontClass}>{form.district}</span>। সে{" "}
-                    <span className={handFontClass}>{form.academicYear}</span> শিক্ষাবর্ষে এই প্রতিষ্ঠানের{" "}
-                    <span className={handFontClass}>{form.className}</span>-তে অধ্যয়ন করেছে এবং তার রোল নম্বর{" "}
-                    <span className={handFontClass}>{form.roll}</span>।
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.studentName}</span>, পিতা:{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.fatherName}</span>, মাতা:{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.motherName}</span>, গ্রাম:{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.village}</span>, ডাকঘর:{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.postOffice}</span>, উপজেলা:{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.upazila}</span>, জেলা:{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.district}</span>। সে{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.academicYear}</span> শিক্ষাবর্ষে এই প্রতিষ্ঠানের{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.className}</span>-তে অধ্যয়ন করেছে এবং তার রোল নম্বর{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.roll}</span>।
                   </p>
                   <p>
                     আমার জানামতে সে উত্তম চরিত্রের অধিকারী এবং প্রতিষ্ঠানের শৃঙ্খলাবিরোধী কোনো কাজে জড়িত ছিল না। আমি তার উজ্জ্বল ভবিষ্যৎ কামনা করি।
@@ -934,24 +975,24 @@ export default function AdminCertificateStudio() {
               )}
 
               {certType === "testimonial" && (
-                <div className="space-y-2.5 py-1 text-sm leading-[2.15]" style={{ fontFamily: handFont }}>
+                <div className="space-y-2.5 py-1 text-sm leading-[2.15]">
                   <p>
                     এই মর্মে প্রত্যয়ন করা যাচ্ছে যে, নাম:{" "}
-                    <span className={handFontClass}>{form.studentName}</span>, পিতা:{" "}
-                    <span className={handFontClass}>{form.fatherName}</span>, মাতা:{" "}
-                    <span className={handFontClass}>{form.motherName}</span>, গ্রাম:{" "}
-                    <span className={handFontClass}>{form.village}</span>, ডাকঘর:{" "}
-                    <span className={handFontClass}>{form.postOffice}</span>, উপজেলা:{" "}
-                    <span className={handFontClass}>{form.upazila}</span>, জেলা:{" "}
-                    <span className={handFontClass}>{form.district}</span>। তার জন্ম তারিখ:{" "}
-                    <span className={handFontClass}>{form.dob}</span>, রোল নম্বর:{" "}
-                    <span className={handFontClass}>{form.roll}</span>, রেজিস্ট্রেশন নম্বর:{" "}
-                    <span className={handFontClass}>{form.regNo}</span>। সে এই বিদ্যালয়ে{" "}
-                    <span className={handFontClass}>{form.academicYear}</span> শিক্ষাবর্ষে{" "}
-                    <span className={handFontClass}>{form.className}</span> শ্রেণিতে অধ্যয়ন করেছে এবং{" "}
-                    <span className={handFontClass}>{form.examName}</span> পরীক্ষায় জিপিএ{" "}
-                    <span className={handFontClass}>{form.gpa}</span> ও লেটার গ্রেড{" "}
-                    <span className={handFontClass}>{form.grade}</span> অর্জন করেছে।
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.studentName}</span>, পিতা:{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.fatherName}</span>, মাতা:{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.motherName}</span>, গ্রাম:{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.village}</span>, ডাকঘর:{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.postOffice}</span>, উপজেলা:{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.upazila}</span>, জেলা:{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.district}</span>। তার জন্ম তারিখ:{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.dob}</span>, রোল নম্বর:{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.roll}</span>, রেজিস্ট্রেশন নম্বর:{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.regNo}</span>। সে এই বিদ্যালয়ে{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.academicYear}</span> শিক্ষাবর্ষে{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.className}</span> শ্রেণিতে অধ্যয়ন করেছে এবং{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.examName}</span> পরীক্ষায় জিপিএ{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.gpa}</span> ও লেটার গ্রেড{" "}
+                    <span className={handFontClass} style={{ fontFamily: handFont }}>{form.grade}</span> অর্জন করেছে।
                   </p>
                   <p className="text-center font-bold text-slate-800">
                     আমি তার সর্বাঙ্গীণ সাফল্য কামনা করি।

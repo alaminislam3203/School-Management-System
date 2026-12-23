@@ -291,7 +291,7 @@ function formatTextClean(text = "") {
     if (!part) return null;
     if (part.startsWith("**") && part.endsWith("**")) {
       return (
-        <strong key={i} className="font-bold text-[#051e36]">
+        <strong key={i} className="font-bold text-[#772B91]">
           {part.slice(2, -2)}
         </strong>
       );
@@ -2735,7 +2735,7 @@ export default function AIChatbot() {
           <div className="flex items-start justify-between gap-2 mb-1">
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-xs font-extrabold text-[#051e36]">
+              <span className="text-xs font-extrabold text-[#772B91]">
                 {proactivePreview?.senderName || "নীলফামারী ক্যাডেট একাডেমি সাপোর্ট টিম"}
               </span>
             </div>
@@ -2764,7 +2764,7 @@ export default function AIChatbot() {
           {showAuthGate && !isChatAuthenticated && (
             <div className="absolute inset-0 z-50 bg-[#F4F6F9] flex flex-col justify-between p-4 sm:p-5 overflow-y-auto animate-in fade-in duration-200">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0F2C59] text-white text-[10.5px] font-bold">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#772B91] text-white text-[10.5px] font-bold">
                   <ShieldCheck size={12} />
                   <span>নীলফামারী ক্যাডেট একাডেমি AI অ্যাকাউন্ট</span>
                 </span>
@@ -2786,7 +2786,7 @@ export default function AIChatbot() {
                   {/* Step Progress Bar */}
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between text-[11px] font-bold text-slate-500">
-                      <span className="text-[#0F2C59]">
+                      <span className="text-[#772B91]">
                         ধাপ {authStep === 1 ? "১" : authStep === 2 ? "২" : "৩"}
                         /৩
                       </span>
@@ -2800,7 +2800,7 @@ export default function AIChatbot() {
                     </div>
                     <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-gradient-to-r from-[#0F2C59] to-[#C8102E] transition-all duration-300"
+                        className="h-full bg-brand-gradient transition-all duration-300"
                         style={{ width: `${(authStep / 3) * 100}%` }}
                       />
                     </div>
@@ -2938,7 +2938,7 @@ export default function AIChatbot() {
                   >
                     {authStep === 1 && (
                       <div className="space-y-2.5 animate-in fade-in slide-in-from-right-2 duration-200">
-                        <h4 className="text-base font-black text-[#0F2C59]">
+                        <h4 className="text-base font-black text-[#772B91]">
                           আপনার নাম কী?
                         </h4>
                         <p className="text-xs text-slate-500">
@@ -2955,7 +2955,7 @@ export default function AIChatbot() {
                             value={gateName}
                             onChange={(e) => setGateName(e.target.value)}
                             placeholder="আপনার পূর্ণ নাম লিখুন"
-                            className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#0F2C59]"
+                            className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#772B91]"
                           />
                         </div>
                       </div>
@@ -2963,7 +2963,7 @@ export default function AIChatbot() {
 
                     {authStep === 2 && (
                       <div className="space-y-2.5 animate-in fade-in slide-in-from-right-2 duration-200">
-                        <h4 className="text-base font-black text-[#0F2C59]">
+                        <h4 className="text-base font-black text-[#772B91]">
                           আপনার মোবাইল নম্বর দিন
                         </h4>
                         <p className="text-xs text-slate-500">
@@ -2981,7 +2981,7 @@ export default function AIChatbot() {
                             value={gatePhone}
                             onChange={(e) => setGatePhone(e.target.value)}
                             placeholder="017XXXXXXXX"
-                            className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:border-[#0F2C59]"
+                            className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:border-[#772B91]"
                           />
                         </div>
                       </div>
@@ -2989,7 +2989,7 @@ export default function AIChatbot() {
 
                     {authStep === 3 && (
                       <div className="space-y-2.5 animate-in fade-in slide-in-from-right-2 duration-200">
-                        <h4 className="text-base font-black text-[#0F2C59]">
+                        <h4 className="text-base font-black text-[#772B91]">
                           আপনার জিমেইল / ইমেইল দিন
                         </h4>
                         <p className="text-xs text-slate-500">
@@ -3011,7 +3011,7 @@ export default function AIChatbot() {
                                 setGateNeedsPassword(false);
                             }}
                             placeholder="example@gmail.com"
-                            className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#0F2C59]"
+                            className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#772B91]"
                           />
                         </div>
 
@@ -3027,7 +3027,7 @@ export default function AIChatbot() {
                               value={gatePassword}
                               onChange={(e) => setGatePassword(e.target.value)}
                               placeholder="আপনার অ্যাকাউন্ট পাসওয়ার্ড"
-                              className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#0F2C59]"
+                              className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#772B91]"
                             />
                           </div>
                         )}
@@ -3051,7 +3051,7 @@ export default function AIChatbot() {
                       <button
                         type="submit"
                         disabled={gateSubmitting}
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0F2C59] hover:bg-[#772B91] text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer disabled:opacity-50"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-gradient hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer disabled:opacity-50"
                       >
                         {gateSubmitting ? (
                           <span>অপেক্ষা করুন...</span>
@@ -3076,15 +3076,15 @@ export default function AIChatbot() {
                 <Link
                   href="/login"
                   onClick={() => setIsOpen(false)}
-                  className="text-[#C8102E] font-bold hover:underline"
+                  className="text-[#772B91] font-bold hover:underline"
                 >
                   লগইন পেজে যান
                 </Link>
               </div>
             </div>
           )}
-          {/* Header — Nilphamari Cadet Academy Deep Navy + Signature Crimson */}
-          <div className="bg-gradient-to-r from-[#051e36] via-[#772B91] to-[#0F2C59] text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
+          {/* Header — Dynamic Theme Brand Gradient */}
+          <div className="bg-brand-gradient text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="relative w-10 h-10 rounded-xl p-1 shadow-sm shrink-0 flex items-center justify-center">
                 <img
@@ -3092,7 +3092,7 @@ export default function AIChatbot() {
                   alt="Nilphamari Cadet Academy"
                   className="w-full h-full object-contain"
                 />
-                <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#051e36]" />
+                <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[var(--theme-secondary)]" />
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
@@ -3103,7 +3103,7 @@ export default function AIChatbot() {
                     className={`px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider ${
                       mode === "live"
                         ? "bg-emerald-500/25 text-emerald-200 border border-emerald-400/40"
-                        : "bg-red-500/25 text-red-100 border border-red-400/40"
+                        : "bg-white/20 text-white border border-white/30"
                     }`}
                   >
                     {mode === "live" ? "LIVE" : "AI"}
@@ -3154,7 +3154,7 @@ export default function AIChatbot() {
 
           {inCall ? (
             /* Live Real-Time AI Voice Call Screen */
-            <div className="flex-1 flex flex-col justify-between bg-gradient-to-b from-[#051e36] via-[#092344] to-[#041427] text-white p-5 relative overflow-hidden">
+            <div className="flex-1 flex flex-col justify-between bg-gradient-to-b from-[var(--theme-secondary)] via-[var(--theme-primary)] to-slate-950 text-white p-5 relative overflow-hidden">
               {/* Top Call Meta Bar */}
               <div className="flex items-center justify-between gap-2 relative z-10">
                 <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold">
@@ -3207,7 +3207,7 @@ export default function AIChatbot() {
                   <span
                     className={`absolute w-32 h-32 rounded-full blur-xl transition-all duration-500 ${
                       callStage === "speaking"
-                        ? "bg-[#C8102E]/45 scale-125 animate-pulse"
+                        ? "bg-[var(--theme-accent)]/50 scale-125 animate-pulse"
                         : callStage === "listening"
                           ? "bg-emerald-500/35 scale-110 animate-pulse"
                           : callStage === "thinking"
@@ -3220,7 +3220,7 @@ export default function AIChatbot() {
                     onClick={handleInterruptOrTapSpeak}
                     className={`relative w-24 h-24 rounded-full border-2 flex flex-col items-center justify-center shadow-2xl transition-all cursor-pointer ${
                       callStage === "speaking"
-                        ? "bg-gradient-to-br from-[#C8102E] to-[#7c0a1d] border-red-300/60 scale-105"
+                        ? "bg-brand-gradient border-white/50 scale-105"
                         : callStage === "listening"
                           ? "bg-gradient-to-br from-emerald-500 to-teal-700 border-emerald-200/60"
                           : callStage === "thinking"
@@ -3316,7 +3316,7 @@ export default function AIChatbot() {
                     type="button"
                     onClick={handleRequestHuman}
                     disabled={isSending}
-                    className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#C8102E]/10 text-[#C8102E] hover:bg-[#C8102E] hover:text-white transition"
+                    className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-nova-50 text-[#772B91] hover:bg-[#772B91] hover:text-white transition"
                   >
                     <UserCheck size={13} /> Live Team-এর সাথে কথা বলুন
                   </button>
@@ -3328,7 +3328,7 @@ export default function AIChatbot() {
                 )}
                 <a
                   href="tel:01723464173"
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0F2C59] hover:text-[#C8102E] transition"
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#772B91] hover:text-[#5e2173] transition"
                 >
                   <PhoneCall size={12} /> 01723464173
                 </a>
@@ -3347,7 +3347,7 @@ export default function AIChatbot() {
                   if (isSystem) {
                     return (
                       <div key={msg.id} className="flex justify-center my-1">
-                        <span className="text-[11px] text-center bg-blue-50 border border-blue-200 text-[#0F2C59] px-3 py-1.5 rounded-xl font-medium">
+                        <span className="text-[11px] text-center bg-nova-50 border border-nova-200 text-[#772B91] px-3 py-1.5 rounded-xl font-medium">
                           {msg.content}
                         </span>
                       </div>
@@ -3431,7 +3431,7 @@ export default function AIChatbot() {
                             isVisitor
                               ? isUnsent
                                 ? "bg-slate-100 border border-slate-200 text-slate-500 italic rounded-br-sm"
-                                : "bg-gradient-to-br from-[#051e36] to-[#0F2C59] text-white rounded-br-sm"
+                                : "bg-brand-gradient text-white rounded-br-sm"
                               : msg.sender === "admin"
                                 ? "bg-emerald-50 border border-emerald-200 text-slate-800 rounded-bl-sm"
                                 : "bg-white border border-slate-200/90 text-slate-800 rounded-bl-sm"
@@ -3559,7 +3559,7 @@ export default function AIChatbot() {
                             </>
                           ) : (
                             <>
-                              <Sparkles size={10} className="text-[#C8102E]" />
+                              <Sparkles size={10} className="text-[#772B91]" />
                               Nova AI
                             </>
                           )}
@@ -3604,7 +3604,7 @@ export default function AIChatbot() {
                                   >
                                     <Pencil
                                       size={12}
-                                      className="text-[#0F2C59]"
+                                      className="text-[#772B91]"
                                     />
                                     <span>Edit</span>
                                   </button>
@@ -3653,7 +3653,7 @@ export default function AIChatbot() {
                                 key={aIdx}
                                 href={act.href}
                                 onClick={() => setIsOpen(false)}
-                                className="inline-flex items-center gap-1.5 text-[11.5px] font-bold px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#051e36] to-[#0F2C59] hover:from-[#0F2C59] hover:to-[#C8102E] text-white transition-all shadow-xs"
+                                className="inline-flex items-center gap-1.5 text-[11.5px] font-bold px-3 py-1.5 rounded-xl bg-brand-gradient hover:opacity-90 text-white transition-all shadow-xs"
                               >
                                 <span>{act.label}</span>
                                 <ArrowUpRight size={12} />
@@ -3668,9 +3668,9 @@ export default function AIChatbot() {
                 {isTyping && (
                   <div className="flex items-start gap-2">
                     <div className="bg-white border border-slate-200 rounded-2xl rounded-bl-sm px-3.5 py-2.5 flex items-center gap-1.5 shadow-xs">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#0F2C59] animate-bounce" />
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#C8102E] animate-bounce [animation-delay:0.15s]" />
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#772B91] animate-bounce [animation-delay:0.3s]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#772B91] animate-bounce" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--theme-accent)] animate-bounce [animation-delay:0.15s]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--theme-secondary)] animate-bounce [animation-delay:0.3s]" />
                     </div>
                   </div>
                 )}
@@ -3687,7 +3687,7 @@ export default function AIChatbot() {
                       type="button"
                       onClick={() => handleSend(s)}
                       disabled={isSending}
-                      className="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 hover:bg-[#051e36] hover:text-white text-slate-700 transition border border-slate-200/80"
+                      className="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 hover:bg-[#772B91] hover:text-white text-slate-700 transition border border-slate-200/80"
                     >
                       {s}
                     </button>
@@ -3729,7 +3729,7 @@ export default function AIChatbot() {
               {pendingAttachments.length > 0 && (
                 <div className="px-3 py-2 bg-slate-50/90 border-t border-slate-100 shrink-0 animate-in fade-in slide-in-from-bottom-2 duration-200">
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-[10.5px] font-bold text-[#0F2C59] flex items-center gap-1">
+                    <span className="text-[10.5px] font-bold text-[#772B91] flex items-center gap-1">
                       <span>সংযুক্ত ফাইল ({pendingAttachments.length}/৩)</span>
                     </span>
                     <span className="text-[10px] text-slate-500 inline-flex items-center gap-1">
@@ -3903,7 +3903,7 @@ export default function AIChatbot() {
                     aria-expanded={showAttachMenu}
                     className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer ${
                       showAttachMenu
-                        ? "bg-[#0F2C59] text-white shadow-sm"
+                        ? "bg-[#772B91] text-white shadow-sm"
                         : "bg-slate-100 hover:bg-slate-200/80 text-slate-700"
                     }`}
                   >
@@ -3917,7 +3917,7 @@ export default function AIChatbot() {
                   </button>
                 </div>
 
-                <div className="flex-1 min-w-0 flex items-center gap-1 rounded-full bg-slate-100 focus-within:bg-white border border-slate-200/80 focus-within:ring-2 focus-within:ring-[#0F2C59]/20 pl-3.5 pr-1.5 py-1 transition-all">
+                <div className="flex-1 min-w-0 flex items-center gap-1 rounded-full bg-slate-100 focus-within:bg-white border border-slate-200/80 focus-within:ring-2 focus-within:ring-[#772B91]/20 pl-3.5 pr-1.5 py-1 transition-all">
                   <input
                     ref={inputRef}
                     type="text"
@@ -3962,7 +3962,7 @@ export default function AIChatbot() {
                       onClick={startVoiceCall}
                       title="Nova AI-কে রিয়েল-টাইম ভয়েস কল করুন"
                       aria-label="Start Nova AI Voice Call"
-                      className="w-8 h-8 rounded-full bg-slate-950 hover:bg-slate-800 text-white flex items-center justify-center shadow-sm transition hover:scale-[1.03] shrink-0 cursor-pointer"
+                      className="w-8 h-8 rounded-full bg-brand-gradient hover:opacity-90 text-white flex items-center justify-center shadow-sm transition hover:scale-[1.03] shrink-0 cursor-pointer"
                     >
                       <svg
                         viewBox="0 0 20 20"
@@ -4010,7 +4010,7 @@ export default function AIChatbot() {
                       }
                       title="পাঠান"
                       aria-label="Send message"
-                      className="w-8 h-8 rounded-full bg-slate-950 hover:bg-slate-800 text-white flex items-center justify-center shadow-sm disabled:opacity-35 transition shrink-0 cursor-pointer"
+                      className="w-8 h-8 rounded-full bg-brand-gradient hover:opacity-90 text-white flex items-center justify-center shadow-sm disabled:opacity-35 transition shrink-0 cursor-pointer"
                     >
                       {isSending ? (
                         <Loader2 size={14} className="animate-spin" />
@@ -4038,7 +4038,7 @@ export default function AIChatbot() {
             setShowProactiveTeaser(false);
           }
         }}
-        className={`group relative items-center justify-center rounded-tl-[28px] rounded-tr-[28px] rounded-bl-[28px] rounded-br-[10px] bg-gradient-to-br from-[#051e36] via-[#0F2C59] to-[#C8102E] text-white shadow-[0_12px_30px_-4px_rgba(200,16,46,0.42)] hover:shadow-[0_16px_38px_-4px_rgba(5,30,54,0.55)] hover:-translate-y-0.5 transition-all duration-300 ease-out border border-white/15 h-[54px] ${
+        className={`group relative items-center justify-center rounded-tl-[28px] rounded-tr-[28px] rounded-bl-[28px] rounded-br-[10px] bg-brand-gradient text-white shadow-xl hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-300 ease-out border border-white/15 h-[54px] ${
           isOpen ? "hidden sm:inline-flex" : "inline-flex"
         } ${isScrolled ? "w-[54px] p-0" : "w-[54px] sm:w-auto p-0 sm:px-4"}`}
         aria-label="Open Nilphamari Cadet Academy Live Chat & AI"
@@ -4064,7 +4064,7 @@ export default function AIChatbot() {
                 width="10.4"
                 height="2.3"
                 rx="1.15"
-                fill="#0F2C59"
+                fill="var(--theme-primary)"
               />
               <rect
                 x="10.8"
@@ -4072,11 +4072,11 @@ export default function AIChatbot() {
                 width="10.4"
                 height="2.3"
                 rx="1.15"
-                fill="#C8102E"
+                fill="var(--theme-accent)"
               />
             </svg>
           )}
-          <span className="absolute top-2.5 right-2.5 sm:top-0.5 sm:right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#051e36] animate-pulse" />
+          <span className="absolute top-2.5 right-2.5 sm:top-0.5 sm:right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[var(--theme-secondary)] animate-pulse" />
         </div>
         <div
           className={`hidden sm:block text-left leading-tight overflow-hidden whitespace-nowrap transition-all duration-300 ease-out ${
@@ -4097,7 +4097,7 @@ export default function AIChatbot() {
         </div>
 
         {unreadCount > 0 && !isOpen && (
-          <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1.5 rounded-full bg-[#C8102E] border-2 border-white text-white text-[10px] font-black flex items-center justify-center shadow-md animate-bounce">
+          <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1.5 rounded-full bg-[#772B91] border-2 border-white text-white text-[10px] font-black flex items-center justify-center shadow-md animate-bounce">
             {unreadCount}
           </span>
         )}

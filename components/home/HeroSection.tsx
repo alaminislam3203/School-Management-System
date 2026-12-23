@@ -75,7 +75,10 @@ export default function HeroSection() {
   const [bannerTransitioning, setBannerTransitioning] = useState<boolean>(true);
   const touchStartXRef = useRef<number | null>(null);
 
-  // 3. Principal / Director & Marquee Announcement State
+  // 3. Chairman (সভাপতি), Principal (প্রধান শিক্ষক) & Marquee Announcement State
+  const [chairman, setChairman] = useState<LandingDirectorInfo>(
+    DEFAULT_LANDING_CONTENT.chairman || DEFAULT_LANDING_CONTENT.director,
+  );
   const [director, setDirector] = useState<LandingDirectorInfo>(
     DEFAULT_LANDING_CONTENT.director,
   );
@@ -89,6 +92,7 @@ export default function HeroSection() {
   useEffect(() => {
     try {
       const stored = getStoredLandingContent();
+      if (stored?.chairman) setChairman(stored.chairman);
       if (stored?.director) setDirector(stored.director);
       if (typeof stored?.marqueeAnnouncement === "string")
         setMarqueeText(stored.marqueeAnnouncement);
@@ -99,6 +103,13 @@ export default function HeroSection() {
     fetch("/api/landing", { cache: "no-store" })
       .then((res) => res.json())
       .then((data) => {
+        if (data?.content?.chairman) {
+          setChairman({
+            ...(DEFAULT_LANDING_CONTENT.chairman ||
+              DEFAULT_LANDING_CONTENT.director),
+            ...data.content.chairman,
+          });
+        }
         if (data?.content?.director) {
           setDirector({
             ...DEFAULT_LANDING_CONTENT.director,
@@ -116,6 +127,13 @@ export default function HeroSection() {
 
     const onLandingUpdated = (e: Event) => {
       const detail = (e as CustomEvent<any>)?.detail;
+      if (detail?.chairman) {
+        setChairman({
+          ...(DEFAULT_LANDING_CONTENT.chairman ||
+            DEFAULT_LANDING_CONTENT.director),
+          ...detail.chairman,
+        });
+      }
       if (detail?.director) {
         setDirector({
           ...DEFAULT_LANDING_CONTENT.director,

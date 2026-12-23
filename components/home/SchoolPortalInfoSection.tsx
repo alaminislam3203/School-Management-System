@@ -177,7 +177,7 @@ export default function SchoolPortalInfoSection() {
           return (
             <div
               key={card.title}
-              className="bg-slate-50 rounded-xl border-2 border-slate-300 shadow-xs hover:shadow-md hover:border-[#772B91] transition-all p-4 sm:p-5 flex flex-col gap-3"
+              className="bg-slate-50 rounded-sm border-2 border-slate-300 shadow-xs hover:shadow-md hover:border-[#772B91] transition-all p-4 sm:p-5 flex flex-col gap-3"
             >
               <h3 className="text-base sm:text-lg font-black text-slate-900 border-b-2 border-slate-200 pb-2">
                 {card.title}
@@ -212,7 +212,7 @@ export default function SchoolPortalInfoSection() {
       {/* Right 3 Columns: Facebook Page Live Scrollable Preview + Important Links */}
       <div className="lg:col-span-3 space-y-4">
         {/* 1. Facebook Page Preview Box ("আমাদের সাথে থাকুন") */}
-        <div className="bg-white rounded-xl border-2 border-slate-300 shadow-sm overflow-hidden">
+        <div className="bg-white rounded-sm border-2 border-slate-300 shadow-sm overflow-hidden">
           <div className="bg-[#772B91] text-white px-4 py-2.5 text-sm font-black text-center tracking-wide flex items-center justify-center gap-2">
             <FaFacebook className="w-4 h-4" />
             <span>আমাদের সাথে থাকুন</span>
@@ -288,7 +288,7 @@ export default function SchoolPortalInfoSection() {
         </div>
 
         {/* 2. Important Govt / Education Links ("গুরুত্বপূর্ণ লিংক") */}
-        <div className="bg-white rounded-xl border-2 border-slate-300 shadow-sm overflow-hidden">
+        <div className="bg-white rounded-sm border-2 border-slate-300 shadow-sm overflow-hidden">
           <div className="bg-[#772B91] text-white px-4 py-2.5 text-sm font-black text-center tracking-wide">
             গুরুত্বপূর্ণ লিংক
           </div>

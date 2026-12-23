@@ -46,6 +46,8 @@ export type AdminTab =
   | "achievers"
   | "addPdf"
   | "mcqQuiz"
+  | "mcqBulkImport"
+  | "mcqCustomExams"
   | "questionBank"
   | "addResult"
   | "gallery"
@@ -62,14 +64,27 @@ export type AdminTab =
   | "contentAnalytics"
   | "appearance"
   | "settings"
+  | "settingsBackup"
   | "settingsSecurity"
   | "settingsEnv"
   | "settingsLanding"
   | "schoolAdmission"
   | "schoolStudents"
+  | "schoolStudentsPromote"
   | "schoolTeachers"
+  | "schoolTeachersAttendance"
+  | "schoolTeachersLeaves"
+  | "schoolTeachersRoutine"
+  | "schoolTeachersSalary"
   | "schoolExams"
+  | "schoolExamsSeatPlan"
+  | "schoolExamsAdmit"
+  | "schoolExamsMarks"
+  | "schoolExamsMerit"
   | "schoolFees"
+  | "schoolFeesDues"
+  | "schoolFeesStructures"
+  | "schoolFeesLedger"
   | "myHr"
   | "teacherNewQuestion"
   | "teacherMyQuestions"
@@ -804,7 +819,7 @@ export default function AdminSidebar({
       ],
     },
     {
-      title: "স্কুল ম্যানেজমেন্ট (ERP)",
+      title: "ভর্তি ও শিক্ষার্থী (ERP)",
       items: [
         {
           id: "schoolAdmission",
@@ -815,38 +830,151 @@ export default function AdminSidebar({
         },
         {
           id: "schoolStudents",
-          label: "স্কুল শিক্ষার্থী, ID ও সনদ",
+          label: "শিক্ষার্থী, ID ও সনদ (TC)",
           shortLabel: "শিক্ষার্থী ও সনদ",
           icon: FaGraduationCap,
-          keywords: "school students id card qr testimonial tc promotion",
+          keywords: "school students id card qr testimonial tc",
         },
+        {
+          id: "schoolStudentsPromote",
+          label: "ক্লাস প্রমোশন (অটো রোল)",
+          shortLabel: "ক্লাস প্রমোশন",
+          icon: FaGraduationCap,
+          keywords: "promotion next class roll",
+        },
+        {
+          id: "attendance",
+          label: "শিক্ষার্থী দৈনিক হাজিরা",
+          shortLabel: "হাজিরা",
+          icon: FaSquareCheck,
+          keywords: "attendance present absent",
+        },
+      ],
+    },
+    {
+      title: "শিক্ষক ও পে-রোল (HR)",
+      items: [
         {
           id: "schoolTeachers",
-          label: "শিক্ষক, হাজিরা ও পে-রোল",
-          shortLabel: "শিক্ষক ও বেতন",
+          label: "শিক্ষক তালিকা ও অ্যাকাউন্ট",
+          shortLabel: "শিক্ষক তালিকা",
           icon: FaBuildingColumns,
-          keywords: "teacher attendance leave payroll payslip routine",
+          keywords: "teacher list account create",
         },
         {
-          id: "schoolExams",
-          label: "পরীক্ষা, সিট প্ল্যান ও মার্কশিট",
-          shortLabel: "পরীক্ষা ও ফলাফল",
-          icon: FaAward,
-          keywords: "exam seat plan admit card marksheet gpa result",
+          id: "schoolTeachersAttendance",
+          label: "শিক্ষক দৈনিক হাজিরা",
+          shortLabel: "শিক্ষক হাজিরা",
+          icon: FaSquareCheck,
+          keywords: "teacher attendance",
         },
         {
-          id: "schoolFees",
-          label: "স্কুল ফি, রিসিট ও আয়-ব্যয়",
-          shortLabel: "বেতন ও ফি",
+          id: "schoolTeachersLeaves",
+          label: "ছুটির আবেদন অনুমোদন",
+          shortLabel: "ছুটি অনুমোদন",
+          icon: FaBell,
+          keywords: "teacher leave approve",
+        },
+        {
+          id: "schoolTeachersRoutine",
+          label: "ক্লাস রুটিন ও বিষয় বরাদ্দ",
+          shortLabel: "ক্লাস রুটিন",
+          icon: FaTableCellsLarge,
+          keywords: "teacher routine assignment",
+        },
+        {
+          id: "schoolTeachersSalary",
+          label: "মাসিক বেতন ও পে-স্লিপ",
+          shortLabel: "বেতন ও পে-স্লিপ",
           icon: TbCashBanknote,
-          keywords: "fees tuition receipt due reminder income expense ledger",
+          keywords: "teacher salary payslip payroll",
         },
         {
           id: "teachers",
           label: "টিচার পোর্টাল ও অনুমোদন",
           shortLabel: "টিচার পোর্টাল",
           icon: FaUsersGear,
-          keywords: "teacher portal approve suspend institution",
+          keywords: "teacher portal approve suspend",
+        },
+      ],
+    },
+    {
+      title: "পরীক্ষা ও ফলাফল",
+      items: [
+        {
+          id: "schoolExams",
+          label: "পরীক্ষা ও বিষয় সেটআপ",
+          shortLabel: "পরীক্ষা সেটআপ",
+          icon: FaAward,
+          keywords: "exam setup subjects",
+        },
+        {
+          id: "schoolExamsSeatPlan",
+          label: "রুম অনুযায়ী সিট প্ল্যান",
+          shortLabel: "সিট প্ল্যান",
+          icon: FaTableCellsLarge,
+          keywords: "seat plan room",
+        },
+        {
+          id: "schoolExamsAdmit",
+          label: "২-আপ অ্যাডমিট কার্ড প্রিন্ট",
+          shortLabel: "অ্যাডমিট কার্ড",
+          icon: FaUserGroup,
+          keywords: "admit card bulk print",
+        },
+        {
+          id: "schoolExamsMarks",
+          label: "পরীক্ষার নম্বর এন্ট্রি",
+          shortLabel: "নম্বর এন্ট্রি",
+          icon: FaBookOpen,
+          keywords: "marks entry mcq written",
+        },
+        {
+          id: "schoolExamsMerit",
+          label: "মেধাতালিকা ও মার্কশিট",
+          shortLabel: "মেধাতালিকা",
+          icon: FaAward,
+          keywords: "merit list marksheet gpa",
+        },
+        {
+          id: "addResult",
+          label: "পাবলিক রেজাল্ট আপলোড",
+          shortLabel: "রেজাল্ট",
+          icon: FaAward,
+          keywords: "result marksheet gpa",
+        },
+      ],
+    },
+    {
+      title: "বেতন, ফি ও হিসাব",
+      items: [
+        {
+          id: "schoolFees",
+          label: "ফি আদায় ও ২-কপি রিসিট",
+          shortLabel: "ফি ও রিসিট",
+          icon: TbCashBanknote,
+          keywords: "fees collection receipt",
+        },
+        {
+          id: "schoolFeesDues",
+          label: "বকেয়ার তালিকা (Due List)",
+          shortLabel: "বকেয়ার তালিকা",
+          icon: TbCashBanknote,
+          keywords: "due list unpaid fees",
+        },
+        {
+          id: "schoolFeesStructures",
+          label: "শ্রেণিভিত্তিক ফি স্ট্রাকচার",
+          shortLabel: "ফি স্ট্রাকচার",
+          icon: FaGear,
+          keywords: "fee structure",
+        },
+        {
+          id: "schoolFeesLedger",
+          label: "মাসিক আয়-ব্যয়ের হিসাব",
+          shortLabel: "আয়-ব্যয়",
+          icon: TbCashBanknote,
+          keywords: "income expense ledger",
         },
       ],
     },
@@ -919,15 +1047,8 @@ export default function AdminSidebar({
       ],
     },
     {
-      title: "একাডেমিক ও মূল্যায়ন",
+      title: "একাডেমিক ও কুইজ",
       items: [
-        {
-          id: "attendance",
-          label: "শিক্ষার্থী দৈনিক হাজিরা",
-          shortLabel: "হাজিরা",
-          icon: FaSquareCheck,
-          keywords: "attendance present absent",
-        },
         {
           id: "subjects",
           label: "বিষয় ও NCTB বই (প্লে-১০ম)",
@@ -937,19 +1058,26 @@ export default function AdminSidebar({
           keywords: "subjects nctb books",
         },
         {
-          id: "addResult",
-          label: "রেজাল্ট আপলোড",
-          shortLabel: "রেজাল্ট",
-          icon: FaAward,
-          keywords: "result marksheet gpa",
-        },
-        {
           id: "mcqQuiz",
-          label: "অনলাইন কুইজ টেস্ট",
-          shortLabel: "কুইজ ও MCQ",
+          label: "কুইজ প্রশ্ন ও তালিকা",
+          shortLabel: "কুইজ প্রশ্ন",
           icon: FaBookOpen,
           badge: "MCQ",
           keywords: "quiz mcq exam",
+        },
+        {
+          id: "mcqBulkImport",
+          label: "JSON ও বাল্ক MCQ ইমপোর্ট",
+          shortLabel: "JSON ইমপোর্ট",
+          icon: FaBookOpen,
+          keywords: "quiz json bulk import",
+        },
+        {
+          id: "mcqCustomExams",
+          label: "কাস্টম এক্সাম ও ফলাফল",
+          shortLabel: "কাস্টম এক্সাম",
+          icon: FaAward,
+          keywords: "custom exam quiz results",
         },
         {
           id: "questionBank",
@@ -957,7 +1085,7 @@ export default function AdminSidebar({
           shortLabel: "প্রশ্নব্যাংক",
           icon: FaBookOpen,
           badge: "Bulk",
-          keywords: "question bank bulk upload board medical university",
+          keywords: "question bank bulk upload",
         },
       ],
     },
@@ -1049,10 +1177,17 @@ export default function AdminSidebar({
       items: [
         {
           id: "settings",
-          label: "প্রোফাইল, তথ্য ও ব্যাকআপ",
-          shortLabel: "প্রোফাইল ও ব্যাকআপ",
+          label: "প্রোফাইল ও প্রতিষ্ঠানের তথ্য",
+          shortLabel: "প্রোফাইল ও তথ্য",
           icon: FaGear,
-          keywords: "settings profile password backup",
+          keywords: "settings profile password",
+        },
+        {
+          id: "settingsBackup",
+          label: "ডাটাবেজ ব্যাকআপ (JSON)",
+          shortLabel: "ডাটা ব্যাকআপ",
+          icon: FaGear,
+          keywords: "backup json export restore",
         },
         {
           id: "settingsLanding",

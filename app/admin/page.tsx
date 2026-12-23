@@ -93,6 +93,8 @@ const VALID_ADMIN_TABS: AdminTab[] = [
   "addResult",
   "addPdf",
   "mcqQuiz",
+  "mcqBulkImport",
+  "mcqCustomExams",
   "questionBank",
   "gallery",
   "notices",
@@ -108,14 +110,27 @@ const VALID_ADMIN_TABS: AdminTab[] = [
   "contentAnalytics",
   "appearance",
   "settings",
+  "settingsBackup",
   "settingsSecurity",
   "settingsEnv",
   "settingsLanding",
   "schoolAdmission",
   "schoolStudents",
+  "schoolStudentsPromote",
   "schoolTeachers",
+  "schoolTeachersAttendance",
+  "schoolTeachersLeaves",
+  "schoolTeachersRoutine",
+  "schoolTeachersSalary",
   "schoolExams",
+  "schoolExamsSeatPlan",
+  "schoolExamsAdmit",
+  "schoolExamsMarks",
+  "schoolExamsMerit",
   "schoolFees",
+  "schoolFeesDues",
+  "schoolFeesStructures",
+  "schoolFeesLedger",
   "myHr",
   "teacherNewQuestion",
   "teacherMyQuestions",
@@ -1143,7 +1158,9 @@ export default function AdminPage() {
           )}
 
           {/* TAB 2.5: Manage Online Quiz & MCQ Questions */}
-          {activeTab === "mcqQuiz" && <AdminQuizManager />}
+          {activeTab === "mcqQuiz" && <AdminQuizManager initialTab="list" />}
+          {activeTab === "mcqBulkImport" && <AdminQuizManager initialTab="import-json" />}
+          {activeTab === "mcqCustomExams" && <AdminQuizManager initialTab="custom-exams" />}
 
           {/* TAB 3: Upload Result */}
           {activeTab === "addResult" && (
@@ -1163,12 +1180,24 @@ export default function AdminPage() {
           {/* TAB 4: Manage & Add Students */}
           {activeTab === "students" && <AdminStudentsManager />}
 
-          {/* SCHOOL ERP MODULES (5 MODULES / 62 FEATURES) */}
+          {/* SCHOOL ERP MODULES */}
           {activeTab === "schoolAdmission" && <AdminAdmissionManager />}
           {activeTab === "schoolStudents" && <AdminSchoolStudentsManager />}
-          {activeTab === "schoolTeachers" && <AdminSchoolTeachersManager />}
-          {activeTab === "schoolExams" && <AdminSchoolExamsManager />}
-          {activeTab === "schoolFees" && <AdminSchoolFeesManager />}
+          {activeTab === "schoolStudentsPromote" && <AdminSchoolStudentsManager initialPromote />}
+          {activeTab === "schoolTeachers" && <AdminSchoolTeachersManager initialSubTab="list" />}
+          {activeTab === "schoolTeachersAttendance" && <AdminSchoolTeachersManager initialSubTab="attendance" />}
+          {activeTab === "schoolTeachersLeaves" && <AdminSchoolTeachersManager initialSubTab="leaves" />}
+          {activeTab === "schoolTeachersRoutine" && <AdminSchoolTeachersManager initialSubTab="assignments" />}
+          {activeTab === "schoolTeachersSalary" && <AdminSchoolTeachersManager initialSubTab="salary" />}
+          {activeTab === "schoolExams" && <AdminSchoolExamsManager initialSubTab="setup" />}
+          {activeTab === "schoolExamsSeatPlan" && <AdminSchoolExamsManager initialSubTab="seatplan" />}
+          {activeTab === "schoolExamsAdmit" && <AdminSchoolExamsManager initialSubTab="admit" />}
+          {activeTab === "schoolExamsMarks" && <AdminSchoolExamsManager initialSubTab="marks" />}
+          {activeTab === "schoolExamsMerit" && <AdminSchoolExamsManager initialSubTab="merit" />}
+          {activeTab === "schoolFees" && <AdminSchoolFeesManager initialSubTab="collect" />}
+          {activeTab === "schoolFeesDues" && <AdminSchoolFeesManager initialSubTab="dues" />}
+          {activeTab === "schoolFeesStructures" && <AdminSchoolFeesManager initialSubTab="structures" />}
+          {activeTab === "schoolFeesLedger" && <AdminSchoolFeesManager initialSubTab="ledger" />}
           {activeTab === "myHr" && <TeacherMyHrPage />}
           {activeTab === "teacherNewQuestion" && <TeacherTabRenderer tab="new-question" />}
           {activeTab === "teacherMyQuestions" && <TeacherTabRenderer tab="my-questions" />}
@@ -1478,6 +1507,34 @@ export default function AdminPage() {
 
           {/* TAB 5.3: Dynamic Landing Page Content Manager */}
           {activeTab === "settingsLanding" && <AdminLandingManager />}
+
+          {/* TAB 5.4: System Database Backup */}
+          {activeTab === "settingsBackup" && (
+            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm max-w-2xl space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-11 h-11 rounded-2xl bg-[#772B91]/10 text-[#772B91] flex items-center justify-center">
+                  <FaCloudArrowDown className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-black text-slate-800">
+                    ওয়ান-ক্লিক সিস্টেম ডাটা ব্যাকআপ (JSON)
+                  </h3>
+                  <p className="text-xs text-slate-500">
+                    শিক্ষার্থী, শিক্ষক, ভর্তি, ফলাফল, ফি রেকর্ড এবং সকল ডাটাবেজ তথ্য নিরাপদ JSON ফাইলে ডাউনলোড করুন।
+                  </p>
+                </div>
+              </div>
+              <a
+                href="/api/admin/backup"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-[#772B91] hover:bg-[#5e2173] text-white font-bold text-xs px-5 py-3 rounded-xl transition cursor-pointer shadow-sm"
+              >
+                <FaCloudArrowDown className="w-4 h-4 text-amber-300" />
+                <span>সম্পূর্ণ ডাটাবেজ ব্যাকআপ ডাউনলোড করুন</span>
+              </a>
+            </div>
+          )}
         </main>
       </div>
 

@@ -2,6 +2,10 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import toast from "react-hot-toast";
+import PrintableAdmissionForm from "@/components/admission/PrintableAdmissionForm";
+import PrintableAdmitCard2Up from "@/components/admission/PrintableAdmitCard2Up";
+import PrintableApplicantsCopy from "@/components/admission/PrintableApplicantsCopy";
+import { printPrintableArea } from "@/lib/printHelper";
 import {
   FaUserPlus,
   FaCheck,
@@ -61,6 +65,10 @@ export default function AdminAdmissionManager() {
   const [admitReleaseDate, setAdmitReleaseDate] = useState("");
   const [admissionFeeAmount, setAdmissionFeeAmount] = useState(500);
   const [savingSettings, setSavingSettings] = useState(false);
+  const [printPreview, setPrintPreview] = useState<{
+    mode: "blank_form" | "bulk_admit" | "applicant" | "filled_form";
+    app?: AdmissionApp;
+  } | null>(null);
 
   const fetchApps = useCallback(async () => {
     setLoading(true);
@@ -285,6 +293,18 @@ export default function AdminAdmissionManager() {
           >
             পাবলিক ভর্তি পোর্টাল ↗
           </a>
+          <button
+            onClick={() => setPrintPreview({ mode: "blank_form" })}
+            className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold flex items-center gap-2"
+          >
+            <FaPrint /> খালি ভর্তি ফরম
+          </button>
+          <button
+            onClick={() => setPrintPreview({ mode: "bulk_admit" })}
+            className="px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white text-sm font-semibold flex items-center gap-2"
+          >
+            <FaPrint /> ২-আপ প্রবেশপত্র ({apps.filter((a) => a.feePaid).length})
+          </button>
           <button
             onClick={generateMeritList}
             className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold flex items-center gap-2 hover:bg-indigo-700"
@@ -536,14 +556,14 @@ export default function AdminAdmissionManager() {
                       >
                         <FaXmark />
                       </button>
-                      <a
-                        title="অ্যাডমিট কার্ড / রিসিট"
-                        href={`/admission?lookup=${app.applicationNo}`}
-                        target="_blank"
+                      <button
+                        type="button"
+                        title="Applicant Copy / ভর্তি ফরম প্রিন্ট"
+                        onClick={() => setPrintPreview({ mode: "applicant", app })}
                         className="p-2 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900"
                       >
                         <FaPrint />
-                      </a>
+                      </button>
                       <button
                         title="মুছে ফেলুন"
                         onClick={() => deleteApp(app.id)}
@@ -645,6 +665,94 @@ export default function AdminAdmissionManager() {
                 SMS পাঠান
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Print Preview Modal (Blank Form / 2-Up Admit Cards / Applicant Copy / Filled Form) */}
+      {printPreview && (
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white rounded-2xl max-w-4xl w-full p-5 space-y-4 max-h-[92vh] overflow-y-auto">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="text-base font-extrabold text-[#772B91]">
+                  {printPreview.mode === "blank_form"
+                    ? "অফিশিয়াল খালি ভর্তি ফরম"
+                    : printPreview.mode === "bulk_admit"
+                    ? "২-আপ A4 প্রবেশপত্র (PAID আবেদনকারী)"
+                    : printPreview.mode === "filled_form"
+                    ? `ভর্তি ফরম — ${printPreview.app?.applicationNo}`
+                    : `Applicant's Copy — ${printPreview.app?.applicationNo}`}
+                </h3>
+                {printPreview.app && (
+                  <div className="flex gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setPrintPreview({ mode: "applicant", app: printPreview.app })
+                      }
+                      className={`px-2.5 py-1 rounded-lg text-xs font-bold ${
+                        printPreview.mode === "applicant"
+                          ? "bg-[#772B91] text-white"
+                          : "bg-slate-100 text-slate-700"
+                      }`}
+                    >
+                      Applicant&apos;s Copy
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setPrintPreview({ mode: "filled_form", app: printPreview.app })
+                      }
+                      className={`px-2.5 py-1 rounded-lg text-xs font-bold ${
+                        printPreview.mode === "filled_form"
+                          ? "bg-[#772B91] text-white"
+                          : "bg-slate-100 text-slate-700"
+                      }`}
+                    >
+                      ভর্তি ফরম
+                    </button>
+                  </div>
+                )}
+              </div>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    printPrintableArea(
+                      "adminPrintArea",
+                      "নীলফামারী ক্যাডেট একাডেমি - ডকুমেন্ট"
+                    )
+                  }
+                  className="px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold flex items-center gap-1.5"
+                >
+                  <FaPrint /> প্রিন্ট / PDF
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPrintPreview(null)}
+                  className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold"
+                >
+                  বন্ধ করুন
+                </button>
+              </div>
+            </div>
+
+            {printPreview.mode === "blank_form" && (
+              <PrintableAdmissionForm id="adminPrintArea" />
+            )}
+            {printPreview.mode === "filled_form" && printPreview.app && (
+              <PrintableAdmissionForm app={printPreview.app} id="adminPrintArea" />
+            )}
+            {printPreview.mode === "applicant" && printPreview.app && (
+              <PrintableApplicantsCopy app={printPreview.app} id="adminPrintArea" />
+            )}
+            {printPreview.mode === "bulk_admit" && (
+              <PrintableAdmitCard2Up
+                id="adminPrintArea"
+                students={apps.filter((a) => a.feePaid)}
+              />
+            )}
           </div>
         </div>
       )}

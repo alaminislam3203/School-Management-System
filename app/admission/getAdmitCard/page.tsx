@@ -4,7 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import AdmissionTopNav from "@/components/admission/AdmissionTopNav";
-import SchoolPrintHeader, { SchoolPrintSignature } from "@/components/common/SchoolPrintHeader";
+import PrintableAdmitCard2Up from "@/components/admission/PrintableAdmitCard2Up";
 import { printPrintableArea } from "@/lib/printHelper";
 import { FaPrint, FaLock, FaCircleExclamation, FaCreditCard } from "react-icons/fa6";
 
@@ -136,15 +136,8 @@ export default function GetAdmitCardPage() {
       )}
 
       {app && canDownloadAdmit && (
-        <div
-          id="printableArea"
-          className="bg-white text-slate-900 p-8 rounded-2xl border-2 border-[#772B91] shadow-sm space-y-6"
-        >
-          <SchoolPrintHeader
-            documentTitle="ভর্তি পরীক্ষার প্রবেশপত্র (ADMISSION ADMIT CARD)"
-            subtitle={`আবেদন নম্বর: ${app.applicationNo} | পরীক্ষার রোল: ${app.examRoll || "—"}`}
-          />
-          <div className="flex justify-end print:hidden -mt-4">
+        <div className="space-y-4">
+          <div className="flex justify-end print:hidden">
             <button
               type="button"
               onClick={() =>
@@ -153,57 +146,12 @@ export default function GetAdmitCardPage() {
                   `প্রবেশপত্র - ${app.applicationNo}`
                 )
               }
-              className="px-4 py-2 rounded-lg bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold flex items-center gap-2"
+              className="px-5 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold flex items-center gap-2 shadow-sm"
             >
-              <FaPrint /> প্রিন্ট / PDF
+              <FaPrint /> প্রবেশপত্র প্রিন্ট / PDF
             </button>
           </div>
-
-          <div className="flex flex-col sm:flex-row gap-6 items-start">
-            <div className="w-28 h-32 rounded-xl border border-slate-300 bg-slate-100 overflow-hidden flex items-center justify-center text-xs text-slate-400 shrink-0">
-              {app.photoUrl ? (
-                <img
-                  src={app.photoUrl}
-                  alt={app.studentName}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                "ছবি নেই"
-              )}
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm flex-1">
-              <div>
-                <span className="text-slate-500">শিক্ষার্থীর নাম:</span>{" "}
-                <strong>{app.studentName}</strong>
-              </div>
-              <div>
-                <span className="text-slate-500">ভর্তিচ্ছু শ্রেণি:</span>{" "}
-                <strong>শ্রেণি {app.applyingClass}</strong>
-              </div>
-              <div>
-                <span className="text-slate-500">পিতার নাম:</span>{" "}
-                <strong>{app.fatherName || "—"}</strong>
-              </div>
-              <div>
-                <span className="text-slate-500">মাতার নাম:</span>{" "}
-                <strong>{app.motherName || "—"}</strong>
-              </div>
-              <div>
-                <span className="text-slate-500">অভিভাবকের মোবাইল:</span>{" "}
-                <strong>{app.guardianPhone}</strong>
-              </div>
-              <div>
-                <span className="text-slate-500">পরীক্ষার তারিখ:</span>{" "}
-                <strong>{app.examDate || "শীঘ্রই জানানো হবে"}</strong>
-              </div>
-              <div className="sm:col-span-2">
-                <span className="text-slate-500">পরীক্ষার কেন্দ্র:</span>{" "}
-                <strong>{app.examVenue || "নীলফামারী ক্যাডেট একাডেমি মূল ক্যাম্পাস"}</strong>
-              </div>
-            </div>
-          </div>
-
-          <SchoolPrintSignature leftLabel="শিক্ষার্থীর স্বাক্ষর" />
+          <PrintableAdmitCard2Up students={[app]} id="printableArea" />
         </div>
       )}
     </div>

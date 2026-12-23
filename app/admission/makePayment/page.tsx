@@ -5,6 +5,7 @@ import Link from "next/link";
 import toast from "react-hot-toast";
 import AdmissionTopNav from "@/components/admission/AdmissionTopNav";
 import SchoolPrintHeader, { SchoolPrintSignature } from "@/components/common/SchoolPrintHeader";
+import QrCodeBox from "@/components/common/QrCodeBox";
 import { printPrintableArea } from "@/lib/printHelper";
 import {
   FaPrint,
@@ -254,55 +255,73 @@ export default function MakePaymentPage() {
           {app.feePaid ? (
             <div
               id="printableArea"
-              className="p-6 rounded-xl bg-white border-2 border-[#772B91] space-y-4"
+              className="relative p-6 rounded-xl bg-white border-2 border-[#772B91] space-y-4 overflow-hidden"
             >
-              <SchoolPrintHeader
-                documentTitle="ভর্তি ফি মানি রিসিট (ADMISSION MONEY RECEIPT)"
-                subtitle={`রিসিট নং: ${app.receiptNo || "—"} | আবেদন নং: ${app.applicationNo}`}
-              />
-              <div className="flex items-center gap-2 text-emerald-800 font-bold text-base print:hidden">
-                <FaCircleCheck /> আপনার ভর্তি ফি অ্যাডমিন কর্তৃক অনুমোদিত ও পরিশোধিত হয়েছে!
+              <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.06] z-0">
+                <img src="/logo.png" alt="" className="w-60 h-60 object-contain" />
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm text-slate-800 bg-slate-50 p-4 rounded-xl border border-slate-200">
-                <div>
-                  আবেদনকারীর নাম: <strong>{app.studentName}</strong>
+              <div className="relative z-10 space-y-4">
+                <SchoolPrintHeader
+                  documentTitle="ভর্তি ফি মানি রিসিট (ADMISSION MONEY RECEIPT)"
+                  subtitle={`রিসিট নং: ${app.receiptNo || "—"} | আবেদন নং: ${app.applicationNo}`}
+                />
+                <div className="flex items-center gap-2 text-emerald-800 font-bold text-base print:hidden">
+                  <FaCircleCheck /> আপনার ভর্তি ফি অ্যাডমিন কর্তৃক অনুমোদিত ও পরিশোধিত হয়েছে!
                 </div>
-                <div>
-                  ভর্তিচ্ছু শ্রেণি: <strong>শ্রেণি {app.applyingClass}</strong>
+                <div className="flex flex-col sm:flex-row gap-4 items-center justify-between bg-slate-50 p-4 rounded-xl border border-slate-200">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm text-slate-800 flex-1">
+                    <div>
+                      আবেদনকারীর নাম: <strong>{app.studentName}</strong>
+                    </div>
+                    <div>
+                      ভর্তিচ্ছু শ্রেণি: <strong>শ্রেণি {app.applyingClass}</strong>
+                    </div>
+                    <div>
+                      ভর্তি ফি: <strong>{app.feeAmount} টাকা (পরিশোধিত)</strong>
+                    </div>
+                    <div>
+                      পেমেন্ট মাধ্যম: <strong>{app.paymentMethod || "BKASH"}</strong>
+                    </div>
+                    <div>
+                      Transaction ID: <strong>{app.trxId || "—"}</strong>
+                    </div>
+                    <div>
+                      পরীক্ষার রোল: <strong>{app.examRoll || "—"}</strong>
+                    </div>
+                  </div>
+                  <QrCodeBox
+                    value={`${
+                      typeof window !== "undefined"
+                        ? window.location.origin
+                        : "https://www.ncasn.com"
+                    }/verify/admission?appNo=${encodeURIComponent(
+                      app.applicationNo
+                    )}&type=receipt`}
+                    size={82}
+                    label="রিসিট ভেরিফাই QR"
+                  />
                 </div>
-                <div>
-                  ভর্তি ফি: <strong>{app.feeAmount} টাকা (পরিশোধিত)</strong>
+                <SchoolPrintSignature leftLabel="হিসাবরক্ষক" />
+                <div className="flex flex-wrap gap-3 pt-2 print:hidden">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      printPrintableArea(
+                        "printableArea",
+                        `মানি রিসিট - ${app.receiptNo || app.applicationNo}`
+                      )
+                    }
+                    className="px-5 py-2.5 rounded-lg bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold inline-flex items-center gap-2"
+                  >
+                    <FaPrint /> মানি রিসিট প্রিন্ট / PDF
+                  </button>
+                  <Link
+                    href={`/admission/getAdmitCard?appNo=${encodeURIComponent(app.applicationNo)}`}
+                    className="px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-2"
+                  >
+                    <FaIdCard /> প্রবেশপত্র ডাউনলোড পেজে যান
+                  </Link>
                 </div>
-                <div>
-                  পেমেন্ট মাধ্যম: <strong>{app.paymentMethod || "BKASH"}</strong>
-                </div>
-                <div>
-                  Transaction ID: <strong>{app.trxId || "—"}</strong>
-                </div>
-                <div>
-                  পরীক্ষার রোল: <strong>{app.examRoll || "—"}</strong>
-                </div>
-              </div>
-              <SchoolPrintSignature leftLabel="হিসাবরক্ষক" />
-              <div className="flex flex-wrap gap-3 pt-2 print:hidden">
-                <button
-                  type="button"
-                  onClick={() =>
-                    printPrintableArea(
-                      "printableArea",
-                      `মানি রিসিট - ${app.receiptNo || app.applicationNo}`
-                    )
-                  }
-                  className="px-5 py-2.5 rounded-lg bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold inline-flex items-center gap-2"
-                >
-                  <FaPrint /> মানি রিসিট প্রিন্ট / PDF
-                </button>
-                <Link
-                  href={`/admission/getAdmitCard?appNo=${encodeURIComponent(app.applicationNo)}`}
-                  className="px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-2"
-                >
-                  <FaIdCard /> প্রবেশপত্র ডাউনলোড পেজে যান
-                </Link>
               </div>
             </div>
           ) : hasSubmittedTrx && !editMode ? (

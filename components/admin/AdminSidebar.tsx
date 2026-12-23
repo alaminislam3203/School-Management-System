@@ -789,6 +789,14 @@ export default function AdminSidebar({
       title: "টিচার স্টুডিও ও টুলস",
       items: [
         {
+          id: "teacherDashboard",
+          label: "টিচার ড্যাশবোর্ড (/dashboard/teacher)",
+          shortLabel: "টিচার ড্যাশবোর্ড",
+          icon: FaTableCellsLarge,
+          href: "/dashboard/teacher",
+          keywords: "teacher dashboard studio",
+        },
+        {
           id: "teacherCreate",
           label: "১ ক্লিকে প্রশ্ন তৈরি (Studio)",
           shortLabel: "প্রশ্ন তৈরি",

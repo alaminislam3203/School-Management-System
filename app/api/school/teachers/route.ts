@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
+import bcrypt from "bcryptjs";
 import prisma from "@/lib/prisma";
 import { requireAdmin } from "@/lib/adminAuth";
-import { LeaveStatus } from "@prisma/client";
+import { LeaveStatus, Role } from "@prisma/client";
 
 export async function GET(req: NextRequest) {
   const auth = await requireAdmin();
@@ -121,19 +122,46 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ salary });
     }
 
-    // Register new Teacher
+    // Register new Teacher (+ optionally create TEACHER portal login account)
     const yr = new Date().getFullYear();
     const teacherId = body.teacherId?.trim() || `TCH-${yr}-${Math.floor(100 + Math.random() * 900)}`;
+    const cleanEmail = body.email ? String(body.email).trim().toLowerCase() : null;
+    const rawPassword = body.password ? String(body.password).trim() : "";
+
+    let createdUserId: string | null = null;
+    if (rawPassword.length >= 6) {
+      const loginEmail = cleanEmail || `${teacherId.toLowerCase()}@teacher.ncasn.com`;
+      const existingUser = await prisma.user.findUnique({ where: { email: loginEmail } });
+      if (existingUser) {
+        return NextResponse.json(
+          { error: "এই ইমেইল দিয়ে ইতোমধ্যে একটি ইউজার অ্যাকাউন্ট রয়েছে।" },
+          { status: 400 }
+        );
+      }
+      const hashedPassword = await bcrypt.hash(rawPassword, 10);
+      const user = await prisma.user.create({
+        data: {
+          name: String(body.name).trim(),
+          email: loginEmail,
+          password: hashedPassword,
+          phone: String(body.phone).trim(),
+          role: Role.TEACHER,
+        },
+      });
+      createdUserId = user.id;
+    }
+
     const teacher = await prisma.schoolTeacher.create({
       data: {
         teacherId,
+        userId: createdUserId,
         name: String(body.name).trim(),
         nameBn: body.nameBn || null,
         designation: body.designation || "Assistant Teacher",
         department: body.department || null,
         qualification: body.qualification || null,
         phone: String(body.phone).trim(),
-        email: body.email || null,
+        email: cleanEmail,
         nid: body.nid || null,
         joiningDate: body.joiningDate || new Date().toISOString().split("T")[0],
         basicSalary: Number(body.basicSalary || 0),
@@ -141,7 +169,7 @@ export async function POST(req: NextRequest) {
         assignedClasses: Array.isArray(body.assignedClasses) ? body.assignedClasses : [],
       },
     });
-    return NextResponse.json({ teacher }, { status: 201 });
+    return NextResponse.json({ teacher, hasLoginAccount: Boolean(createdUserId) }, { status: 201 });
   } catch (error: any) {
     return NextResponse.json(
       { error: error?.message || "Failed to process teacher request" },

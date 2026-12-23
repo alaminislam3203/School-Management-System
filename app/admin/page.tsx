@@ -133,9 +133,11 @@ export default function AdminPage() {
     const isAdmin = userRole === "ADMIN" || userEmail === adminEmail;
 
     if (!session) {
-      router.replace("/login?callbackUrl=/admin");
+      router.replace("/login?callbackUrl=/dashboard");
     } else if (!isAdmin) {
-      router.replace(userRole === "TEACHER" ? "/teacher" : "/login?callbackUrl=/admin");
+      router.replace(
+        userRole === "TEACHER" ? "/dashboard/teacher" : "/login?callbackUrl=/dashboard"
+      );
     }
   }, [session, status, router]);
 

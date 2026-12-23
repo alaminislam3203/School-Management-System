@@ -167,7 +167,7 @@ export default function TeacherSidebar({
       items: [
         {
           name: "ড্যাশবোর্ড",
-          href: "/teacher",
+          href: "/dashboard/teacher",
           icon: FaTableCellsLarge,
           exact: true,
         },

@@ -48,8 +48,8 @@ function LoginFormInner() {
       const sRes = await fetch("/api/auth/session");
       const sData = await sRes.json();
       const r = String(sData?.user?.role || "").toUpperCase();
-      if (r === "ADMIN") router.push("/admin");
-      else if (r === "TEACHER") router.push("/teacher");
+      if (r === "ADMIN") router.push("/dashboard");
+      else if (r === "TEACHER") router.push("/dashboard/teacher");
       else router.push("/student");
     } catch {
       router.push("/");

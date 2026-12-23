@@ -35,6 +35,7 @@ export default function AdminSchoolTeachersManager() {
     qualification: "",
     phone: "",
     email: "",
+    password: "",
     basicSalary: "15000",
   });
 
@@ -585,7 +586,8 @@ export default function AdminSchoolTeachersManager() {
             <input required placeholder="শিক্ষকের নাম *" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-3 py-2 rounded-xl border text-sm" />
             <input placeholder="পদবি (যেমন: সহকারী শিক্ষক)" value={form.designation} onChange={(e) => setForm({ ...form, designation: e.target.value })} className="w-full px-3 py-2 rounded-xl border text-sm" />
             <input required placeholder="মোবাইল নম্বর *" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full px-3 py-2 rounded-xl border text-sm" />
-            <input placeholder="ইমেইল" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-3 py-2 rounded-xl border text-sm" />
+            <input placeholder="ইমেইল (লগইনের জন্য)" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-3 py-2 rounded-xl border text-sm" />
+            <input type="password" minLength={6} placeholder="লগইন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর — দিলে /dashboard/teacher অ্যাক্সেস পাবে)" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} className="w-full px-3 py-2 rounded-xl border text-sm" />
             <input type="number" placeholder="মূল বেতন (BDT)" value={form.basicSalary} onChange={(e) => setForm({ ...form, basicSalary: e.target.value })} className="w-full px-3 py-2 rounded-xl border text-sm" />
             <div className="flex justify-end gap-2 pt-2">
               <button type="button" onClick={() => setShowAdd(false)} className="px-4 py-2 rounded-xl bg-slate-100 text-sm font-bold">বাতিল</button>

@@ -97,7 +97,7 @@ export default async function TeacherLayout({
     (role === "ADMIN" || role === "TEACHER" || userEmail === adminEmail);
 
   if (!isAllowed) {
-    redirect("/login?callbackUrl=/teacher");
+    redirect("/login?callbackUrl=/dashboard/teacher");
   }
 
   const isLoggedIn = Boolean(session?.user);
@@ -134,29 +134,21 @@ export default async function TeacherLayout({
           {/* Left Title / Institution Status */}
           <div className="flex items-center gap-2.5">
             <TeacherMobileMenuButton />
-            {institution?.institutionName ? (
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-yellow-50 border border-yellow-200 text-yellow-700 flex items-center justify-center">
-                  <FaBuildingColumns className="w-4 h-4" />
-                </div>
-                <div>
-                  <h2 className="text-xs sm:text-sm font-black text-slate-800 leading-tight line-clamp-1">
-                    {institution.institutionName}
-                  </h2>
-                  <span className="text-[10px] text-slate-500 font-medium">
-                    {institution.district || "বাংলাদেশ"}
-                  </span>
-                </div>
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-lg bg-[#772B91]/10 border border-[#772B91]/20 text-[#772B91] flex items-center justify-center">
+                <FaBuildingColumns className="w-4 h-4" />
               </div>
-            ) : (
-              <Link
-                href="/teacher/institution"
-                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold hover:bg-amber-100 transition-colors"
-              >
-                <FaBuildingColumns className="w-3.5 h-3.5 text-amber-600" />
-                <span>প্রতিষ্ঠান যুক্ত করুন</span>
-              </Link>
-            )}
+              <div>
+                <h2 className="text-xs sm:text-sm font-black text-slate-800 leading-tight line-clamp-1">
+                  {institution?.institutionName ||
+                    process.env.NEXT_PUBLIC_SCHOOL_NAME ||
+                    "নীলফামারী ক্যাডেট একাডেমি"}
+                </h2>
+                <span className="text-[10px] text-slate-500 font-medium">
+                  {institution?.district || "নীলফামারী সদর, নীলফামারী"}
+                </span>
+              </div>
+            </div>
           </div>
 
           {/* Right Status Badges & Quick Action Buttons */}

@@ -373,6 +373,9 @@ export default function AdminCertificateStudio() {
   const [showOfficeCopy, setShowOfficeCopy] = useState(false);
   const [showGradingScale, setShowGradingScale] = useState(true);
   const [showQr, setShowQr] = useState(true);
+  const [localFonts, setLocalFonts] = useState<{ id: string; label: string; family: string }[]>([]);
+  const [headingFont, setHeadingFont] = useState("var(--font-li-ador-noirrit), var(--font-hind-siliguri), sans-serif");
+  const [handFont, setHandFont] = useState("var(--font-li-ador-noirrit), var(--font-hind-siliguri), sans-serif");
 
   const today = new Date();
   const [form, setForm] = useState({
@@ -407,6 +410,15 @@ export default function AdminCertificateStudio() {
       .then((r) => r.json())
       .then((d) => {
         if (Array.isArray(d.students)) setStudents(d.students);
+      })
+      .catch(() => {});
+
+    fetch("/api/appearance")
+      .then((r) => r.json())
+      .then((d) => {
+        if (Array.isArray(d?.localFonts?.families)) {
+          setLocalFonts(d.localFonts.families);
+        }
       })
       .catch(() => {});
   }, []);
@@ -453,7 +465,7 @@ export default function AdminCertificateStudio() {
   )}&date=${encodeURIComponent(issueDateStr)}`;
 
   const handFontClass =
-    "font-[family-name:var(--font-li-ador-noirrit)] italic font-bold border-b border-dotted border-slate-500 px-2 text-slate-900 inline-block";
+    "italic font-bold border-b border-dotted border-slate-500 px-2 text-slate-900 inline-block";
 
   return (
     <div className="space-y-6">
@@ -600,7 +612,54 @@ export default function AdminCertificateStudio() {
           </div>
         </div>
 
-        {/* Toggles */}
+        {/* Toggles + Font Selectors */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div>
+            <label className="text-xs font-bold text-slate-700 block mb-1">
+              হেডিং ও শিরোনাম ফন্ট
+            </label>
+            <select
+              value={headingFont}
+              onChange={(e) => setHeadingFont(e.target.value)}
+              className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold"
+            >
+              <option value="var(--font-li-ador-noirrit), var(--font-hind-siliguri), sans-serif">
+                Li Ador Noirrit (ডিফল্ট ডিসপ্লে)
+              </option>
+              <option value="var(--font-hind-siliguri), sans-serif">
+                Hind Siliguri (আধুনিক বাংলা)
+              </option>
+              {localFonts.map((f) => (
+                <option key={`h-${f.id}`} value={`'${f.family}', sans-serif`}>
+                  {f.label} (Local)
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="text-xs font-bold text-slate-700 block mb-1">
+              ক্যালিগ্রাফি / পূরণকৃত তথ্যের ফন্ট
+            </label>
+            <select
+              value={handFont}
+              onChange={(e) => setHandFont(e.target.value)}
+              className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold"
+            >
+              <option value="var(--font-li-ador-noirrit), var(--font-hind-siliguri), sans-serif">
+                Li Ador Noirrit Italic (হাতের লেখা স্টাইল)
+              </option>
+              <option value="var(--font-hind-siliguri), sans-serif">
+                Hind Siliguri
+              </option>
+              {localFonts.map((f) => (
+                <option key={`b-${f.id}`} value={`'${f.family}', sans-serif`}>
+                  {f.label} (Local)
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
         <div className="flex flex-wrap gap-5 text-xs font-bold text-slate-700">
           <label className="inline-flex items-center gap-2 cursor-pointer">
             <input
@@ -724,8 +783,8 @@ export default function AdminCertificateStudio() {
 
                 <div className="text-center flex-1">
                   <h1
-                    className="text-2xl sm:text-3xl font-black leading-tight font-[family-name:var(--font-li-ador-noirrit)]"
-                    style={{ color: themeHex }}
+                    className="text-2xl sm:text-3xl font-black leading-tight"
+                    style={{ color: themeHex, fontFamily: headingFont }}
                   >
                     নীলফামারী ক্যাডেট একাডেমি
                   </h1>
@@ -784,26 +843,28 @@ export default function AdminCertificateStudio() {
               </div>
 
               {/* Title Ribbon */}
-              <TitleRibbon
-                title={CERT_TITLES[certType]}
-                styleType={ribbonStyle}
-                color={themeHex}
-              />
+              <div style={{ fontFamily: headingFont }}>
+                <TitleRibbon
+                  title={CERT_TITLES[certType]}
+                  styleType={ribbonStyle}
+                  color={themeHex}
+                />
+              </div>
 
               {/* Body */}
               {certType === "merit" && (
                 <div className="text-center space-y-2.5 py-1 leading-loose text-sm sm:text-base">
                   <p className="text-slate-700">অত্যন্ত আনন্দের সঙ্গে এই সনদ প্রদান করা হচ্ছে</p>
                   <div
-                    className="text-2xl sm:text-3xl font-black font-[family-name:var(--font-li-ador-noirrit)] italic"
-                    style={{ color: themeHex }}
+                    className="text-2xl sm:text-3xl font-black italic"
+                    style={{ color: themeHex, fontFamily: handFont }}
                   >
                     {form.studentName}
                   </div>
                   <div className="font-bold text-slate-800">
                     {form.className}, রোল {form.roll}
                   </div>
-                  <p className="leading-relaxed max-w-2xl mx-auto">
+                  <p className="leading-relaxed max-w-2xl mx-auto" style={{ fontFamily: handFont }}>
                     <span className={handFontClass}>{form.academicYear}</span> সালের{" "}
                     <span className={handFontClass}>{form.eventTitle}</span>-এ{" "}
                     <span className={handFontClass}>{form.position}</span> স্থান অর্জন করায় তাকে আন্তরিক অভিনন্দন। তার এই সাফল্যের ধারা অব্যাহত থাকুক।
@@ -815,15 +876,15 @@ export default function AdminCertificateStudio() {
                 <div className="text-center space-y-2.5 py-1 leading-loose text-sm sm:text-base">
                   <p className="text-slate-700">এই সনদ প্রদান করা হচ্ছে</p>
                   <div
-                    className="text-2xl sm:text-3xl font-black font-[family-name:var(--font-li-ador-noirrit)] italic"
-                    style={{ color: themeHex }}
+                    className="text-2xl sm:text-3xl font-black italic"
+                    style={{ color: themeHex, fontFamily: handFont }}
                   >
                     {form.studentName}
                   </div>
                   <div className="font-bold text-slate-800">
                     {form.className}, রোল {form.roll}
                   </div>
-                  <p className="leading-relaxed max-w-2xl mx-auto">
+                  <p className="leading-relaxed max-w-2xl mx-auto" style={{ fontFamily: handFont }}>
                     <span className={handFontClass}>{form.academicYear}</span> সালের{" "}
                     <span className={handFontClass}>{form.eventTitle}</span>-এ সক্রিয়ভাবে অংশগ্রহণের স্বীকৃতিস্বরূপ। আমরা তার উত্তরোত্তর সাফল্য কামনা করি।
                   </p>
@@ -831,7 +892,7 @@ export default function AdminCertificateStudio() {
               )}
 
               {certType === "studentship" && (
-                <div className="space-y-2.5 py-1 text-sm leading-[2.15]">
+                <div className="space-y-2.5 py-1 text-sm leading-[2.15]" style={{ fontFamily: handFont }}>
                   <p>
                     এই মর্মে প্রত্যয়ন করা যাচ্ছে যে,{" "}
                     <span className={handFontClass}>{form.studentName}</span>, পিতা:{" "}
@@ -852,7 +913,7 @@ export default function AdminCertificateStudio() {
               )}
 
               {certType === "character" && (
-                <div className="space-y-2.5 py-1 text-sm leading-[2.15]">
+                <div className="space-y-2.5 py-1 text-sm leading-[2.15]" style={{ fontFamily: handFont }}>
                   <p>
                     এই মর্মে প্রত্যয়ন করা যাচ্ছে যে,{" "}
                     <span className={handFontClass}>{form.studentName}</span>, পিতা:{" "}
@@ -873,7 +934,7 @@ export default function AdminCertificateStudio() {
               )}
 
               {certType === "testimonial" && (
-                <div className="space-y-2.5 py-1 text-sm leading-[2.15]">
+                <div className="space-y-2.5 py-1 text-sm leading-[2.15]" style={{ fontFamily: handFont }}>
                   <p>
                     এই মর্মে প্রত্যয়ন করা যাচ্ছে যে, নাম:{" "}
                     <span className={handFontClass}>{form.studentName}</span>, পিতা:{" "}

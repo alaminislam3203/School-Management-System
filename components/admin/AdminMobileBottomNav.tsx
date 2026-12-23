@@ -96,7 +96,7 @@ export default function AdminMobileBottomNav({
                   onClick={() => onTabChange(item.id)}
                   className={`relative flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all duration-150 active:scale-90 select-none cursor-pointer ${
                     active
-                      ? "text-[#C8102E] font-black"
+                      ? "text-[#772B91] font-black"
                       : "text-slate-500 hover:text-slate-800 font-semibold"
                   }`}
                   style={{ WebkitTapHighlightColor: "transparent" }}
@@ -109,7 +109,7 @@ export default function AdminMobileBottomNav({
                   <div className="relative flex items-center justify-center">
                     <Icon
                       className={`w-5 h-5 transition-transform duration-150 ${
-                        active ? "scale-110 text-[#C8102E]" : "text-slate-500"
+                        active ? "scale-110 text-[#772B91]" : "text-slate-500"
                       }`}
                     />
 

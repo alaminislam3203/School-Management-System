@@ -274,7 +274,7 @@ input, select, textarea, button, optgroup, option {
 }
 
 .admin-topnav-search-btn:hover {
-  border-color: #C8102E;
+  border-color: var(--sn-accent, #772B91);
   color: #0f172a;
 }
 
@@ -309,7 +309,7 @@ input, select, textarea, button, optgroup, option {
   height: 100vh;
   background: var(--sn-sidebar, #051e36);
   color: #ffffff;
-  border-right: 1px solid #0b2b4c;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
   display: flex;
   flex-direction: column;
   padding: 0;
@@ -331,7 +331,7 @@ input, select, textarea, button, optgroup, option {
   gap: 10px;
   height: 56px;
   padding: 0 12px 0 14px;
-  border-bottom: 1px solid #0b2b4c;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   position: relative;
   box-sizing: border-box;
   flex-shrink: 0;
@@ -349,7 +349,7 @@ input, select, textarea, button, optgroup, option {
   top: 50%;
   transform: translateY(-50%);
   background: rgba(255, 255, 255, 0.08);
-  border: 1px solid #3b6088;
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 6px;
   width: 24px;
   height: 24px;
@@ -365,7 +365,7 @@ input, select, textarea, button, optgroup, option {
 .admin-sidebar-collapse-btn:hover {
   color: #ffffff;
   background: rgba(255, 255, 255, 0.16);
-  border-color: #60a5fa;
+  border-color: rgba(255, 255, 255, 0.55);
 }
 
 .admin-sidebar-collapsed .admin-sidebar-collapse-btn {
@@ -381,7 +381,7 @@ input, select, textarea, button, optgroup, option {
   height: 28px;
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.08);
-  border: 1px solid #3b6088;
+  border: 1px solid rgba(255, 255, 255, 0.25);
   color: #cbd5e1;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -450,7 +450,7 @@ input, select, textarea, button, optgroup, option {
 
 .admin-sidebar-bottom {
   padding: 10px 10px 14px;
-  border-top: 1px solid #0b2b4c;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
   background: var(--sn-sidebar, #051e36);
   flex-shrink: 0;
 }

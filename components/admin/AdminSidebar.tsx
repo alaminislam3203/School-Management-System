@@ -1608,8 +1608,8 @@ export default function AdminSidebar({
                       <span
                         className={`w-7 h-7 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
                           isActive
-                            ? "border-slate-700/60 bg-[#1e293b] text-white"
-                            : "border-[#3b6088] text-white"
+                            ? "border-slate-700/60 bg-[#772B91] text-white"
+                            : "border-white/25 text-white"
                         }`}
                       >
                         <Icon className="w-3.5 h-3.5" />
@@ -1628,7 +1628,7 @@ export default function AdminSidebar({
                             item.isAlertBadge
                               ? "bg-[#eab308] text-slate-950 px-1.5 py-0.5 min-w-[20px] shadow-2xs animate-pulse"
                               : isActive
-                                ? "bg-[#051e36] text-white px-1.5 py-0.5 text-[9.5px]"
+                                ? "bg-[#772B91] text-white px-1.5 py-0.5 text-[9.5px]"
                                 : "bg-white/15 text-slate-100 px-1.5 py-0.5 text-[9.5px]"
                           }`}
                         >
@@ -1652,14 +1652,14 @@ export default function AdminSidebar({
         <div
           className={`admin-sidebar-bottom overflow-hidden transition-all duration-300 ease-out ${
             showBottomBar
-              ? "max-h-[160px] opacity-100 translate-y-0 p-2.5 pt-2.5 border-t border-[#0b2b4c] space-y-2"
+              ? "max-h-[160px] opacity-100 translate-y-0 p-2.5 pt-2.5 border-t border-white/15 space-y-2"
               : "max-h-0 opacity-0 translate-y-3 !p-0 !border-t-0 pointer-events-none"
           }`}
           aria-hidden={!showBottomBar}
         >
           {/* Admin Profile Card */}
           <div
-            className={`bg-[#072545]/85 border border-[#154673] rounded-lg transition ${
+            className={`bg-white/10 border border-white/15 rounded-lg transition ${
               isCollapsed
                 ? "p-1 flex justify-center"
                 : "p-1.5 px-2 flex items-center gap-2"
@@ -1671,7 +1671,7 @@ export default function AdminSidebar({
                   setActiveTab("settings");
                   onClose();
                 }}
-                className="w-7 h-7 rounded-lg overflow-hidden border border-emerald-400/50 bg-[#0d3b66] flex items-center justify-center shadow-2xs cursor-pointer shrink-0"
+                className="w-7 h-7 rounded-lg overflow-hidden border border-emerald-400/50 bg-white/15 flex items-center justify-center shadow-2xs cursor-pointer shrink-0"
               >
                 {displayImage ? (
                   <img
@@ -1691,7 +1691,7 @@ export default function AdminSidebar({
                   type="button"
                   onClick={onTriggerPhotoUpload}
                   title="ছবি পরিবর্তন"
-                  className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center shadow-2xs border border-[#051e36] transition cursor-pointer"
+                  className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center shadow-2xs border border-white/25 transition cursor-pointer"
                 >
                   <FiCamera className="w-1.5 h-1.5" />
                 </button>
@@ -1721,7 +1721,7 @@ export default function AdminSidebar({
               href="/"
               target="_blank"
               title="ওয়েবসাইটে যান"
-              className="inline-flex items-center justify-center gap-1 bg-white/10 hover:bg-white/20 text-white border border-[#1e4e7c] font-semibold py-1.5 px-1.5 rounded-lg text-[11px] transition"
+              className="inline-flex items-center justify-center gap-1 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold py-1.5 px-1.5 rounded-lg text-[11px] transition"
             >
               <FiExternalLink className="w-3 h-3 shrink-0" />
               {!isCollapsed && <span>ওয়েবসাইট</span>}

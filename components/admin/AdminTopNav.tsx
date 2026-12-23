@@ -582,14 +582,16 @@ export default function AdminTopNav({
                 width: 30,
                 height: 30,
                 borderRadius: "50%",
-                background: "linear-gradient(135deg, #C8102E 0%, #e11d48 100%)",
+                background:
+                  "linear-gradient(135deg, var(--sn-primary, #772B91) 0%, var(--sn-accent, #772B91) 100%)",
                 border: "none",
                 color: "#ffffff",
                 cursor: "pointer",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                boxShadow: "0 2px 10px rgba(200, 16, 46, 0.35)",
+                boxShadow:
+                  "0 2px 10px color-mix(in srgb, var(--sn-accent, #772B91) 35%, transparent)",
                 transition: "transform 0.15s ease, box-shadow 0.15s ease",
               }}
               onMouseEnter={(e) =>
@@ -712,8 +714,10 @@ export default function AdminTopNav({
                 width: 32,
                 height: 32,
                 borderRadius: "50%",
-                background: "linear-gradient(135deg, #C8102E 0%, #e11d48 100%)",
-                border: "2px solid #fee2e2",
+                background:
+                  "linear-gradient(135deg, var(--sn-primary, #772B91) 0%, var(--sn-accent, #772B91) 100%)",
+                border:
+                  "2px solid color-mix(in srgb, var(--sn-accent, #772B91) 25%, white)",
                 color: "#ffffff",
                 cursor: "pointer",
                 display: "flex",
@@ -723,7 +727,8 @@ export default function AdminTopNav({
                 fontWeight: 700,
                 position: "relative",
                 padding: 0,
-                boxShadow: "0 2px 8px rgba(200, 16, 46, 0.25)",
+                boxShadow:
+                  "0 2px 8px color-mix(in srgb, var(--sn-accent, #772B91) 25%, transparent)",
               }}
             >
               {adminProfile.image ? (

@@ -35,9 +35,8 @@ export default function GetAdmitCardPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 py-8 px-4">
-      <div className="max-w-6xl mx-auto space-y-6">
-        <AdmissionTopNav />
+    <div className="max-w-6xl mx-auto space-y-6">
+      <AdmissionTopNav />
 
         <div className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-xs space-y-6 print:hidden">
           <div className="w-full bg-slate-100 border-y border-slate-200 py-3 px-4 text-center text-lg sm:text-xl font-bold text-[#772B91] rounded-lg">
@@ -134,7 +133,6 @@ export default function GetAdmitCardPage() {
             <SchoolPrintSignature leftLabel="শিক্ষার্থীর স্বাক্ষর" />
           </div>
         )}
-      </div>
     </div>
   );
 }

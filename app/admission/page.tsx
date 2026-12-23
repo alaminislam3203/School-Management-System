@@ -196,9 +196,8 @@ export default function OnlineAdmissionPage() {
   const labelClass = "block text-xs sm:text-sm font-bold text-slate-800";
 
   return (
-    <div className="min-h-screen bg-slate-50 py-8 px-4">
-      <div className="max-w-6xl mx-auto space-y-6">
-        <AdmissionTopNav />
+    <div className="max-w-6xl mx-auto space-y-6">
+      <AdmissionTopNav />
 
         {/* Application Form */}
         {tab === "apply" && (
@@ -742,7 +741,7 @@ export default function OnlineAdmissionPage() {
                 <hr className="border-slate-300" />
 
                 {/* 7. Online Fee Payment */}
-                <div className="p-5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-3">
+                <div className="p-5 rounded-xl bg-nova-50 border border-nova-200 space-y-3">
                   <h3 className="font-bold text-[#772B91]">
                     অনলাইন ভর্তি ফি পরিশোধ (৫০০ টাকা)
                   </h3>
@@ -750,7 +749,7 @@ export default function OnlineAdmissionPage() {
                     <select
                       value={form.paymentMethod}
                       onChange={(e) => setForm({ ...form, paymentMethod: e.target.value })}
-                      className="px-3 py-2.5 rounded-lg border border-emerald-200 bg-white text-slate-900 text-sm"
+                      className="px-3 py-2.5 rounded-lg border border-nova-200 bg-white text-slate-900 text-sm"
                     >
                       <option value="BKASH">বিকাশ (bKash)</option>
                       <option value="NAGAD">নগদ (Nagad)</option>
@@ -760,7 +759,7 @@ export default function OnlineAdmissionPage() {
                       placeholder="ট্রানজেকশন আইডি (TrxID) লিখুন"
                       value={form.trxId}
                       onChange={(e) => setForm({ ...form, trxId: e.target.value })}
-                      className="px-3 py-2.5 rounded-lg border border-emerald-200 bg-white text-slate-900 text-sm"
+                      className="px-3 py-2.5 rounded-lg border border-nova-200 bg-white text-slate-900 text-sm"
                     />
                   </div>
                 </div>
@@ -929,7 +928,6 @@ export default function OnlineAdmissionPage() {
             </table>
           </div>
         )}
-      </div>
     </div>
   );
 }

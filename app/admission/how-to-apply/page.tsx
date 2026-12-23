@@ -6,9 +6,8 @@ import AdmissionTopNav from "@/components/admission/AdmissionTopNav";
 
 export default function HowToApplyPage() {
   return (
-    <div className="min-h-screen bg-slate-50 py-8 px-4">
-      <div className="max-w-6xl mx-auto space-y-6">
-        <AdmissionTopNav />
+    <div className="max-w-6xl mx-auto space-y-6">
+      <AdmissionTopNav />
 
         <div className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-xs space-y-6">
           <h1 className="text-2xl font-bold text-slate-900 pb-3 border-b-2 border-[#772B91]">
@@ -53,7 +52,6 @@ export default function HowToApplyPage() {
             </Link>
           </div>
         </div>
-      </div>
     </div>
   );
 }

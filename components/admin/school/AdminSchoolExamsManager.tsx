@@ -16,11 +16,19 @@ import {
   FaTrash,
 } from "react-icons/fa6";
 
-export default function AdminSchoolExamsManager() {
+export default function AdminSchoolExamsManager({
+  initialSubTab = "setup",
+}: {
+  initialSubTab?: "setup" | "seatplan" | "admit" | "marks" | "merit";
+} = {}) {
   const [exams, setExams] = useState<any[]>([]);
   const [selectedExam, setSelectedExam] = useState<any>(null);
   const [classStudents, setClassStudents] = useState<any[]>([]);
-  const [subTab, setSubTab] = useState<"setup" | "seatplan" | "admit" | "marks" | "merit">("setup");
+  const [subTab, setSubTab] = useState<"setup" | "seatplan" | "admit" | "marks" | "merit">(initialSubTab);
+
+  useEffect(() => {
+    setSubTab(initialSubTab);
+  }, [initialSubTab]);
 
   const [showCreate, setShowCreate] = useState(false);
   const [newExam, setNewExam] = useState({

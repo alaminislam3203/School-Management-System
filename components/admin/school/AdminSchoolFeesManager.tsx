@@ -15,9 +15,17 @@ import {
   FaChartLine,
 } from "react-icons/fa6";
 
-export default function AdminSchoolFeesManager() {
-  const [subTab, setSubTab] = useState<"collect" | "dues" | "structures" | "ledger">("collect");
+export default function AdminSchoolFeesManager({
+  initialSubTab = "collect",
+}: {
+  initialSubTab?: "collect" | "dues" | "structures" | "ledger";
+} = {}) {
+  const [subTab, setSubTab] = useState<"collect" | "dues" | "structures" | "ledger">(initialSubTab);
   const [dueClassFilter, setDueClassFilter] = useState("ALL");
+
+  useEffect(() => {
+    setSubTab(initialSubTab);
+  }, [initialSubTab]);
   const [month, setMonth] = useState(new Date().toISOString().slice(0, 7));
   const [structures, setStructures] = useState<any[]>([]);
   const [invoices, setInvoices] = useState<any[]>([]);

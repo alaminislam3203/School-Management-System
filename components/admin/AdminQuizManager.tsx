@@ -77,7 +77,11 @@ import { showConfirmToast } from "@/lib/confirmToast";
 
 type QuizCategory = "free" | "paid" | "subject";
 
-export default function AdminQuizManager() {
+export default function AdminQuizManager({
+  initialTab = "list",
+}: {
+  initialTab?: "list" | "add" | "bulk" | "covers" | "import-json" | "custom-exams" | "results";
+} = {}) {
   const [category, setCategory] = useState<QuizCategory>("free");
   const [selectedClass, setSelectedClass] = useState<number>(6);
   const [selectedGroup, setSelectedGroup] = useState<AcademicGroup>("science");
@@ -170,7 +174,11 @@ export default function AdminQuizManager() {
     | "import-json"
     | "custom-exams"
     | "results"
-  >("list");
+  >(initialTab);
+
+  useEffect(() => {
+    setActiveTab(initialTab);
+  }, [initialTab]);
   const [selectedResultExamId, setSelectedResultExamId] = useState<
     string | null
   >(null);

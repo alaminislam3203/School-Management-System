@@ -39,7 +39,11 @@ interface SchoolStudent {
   scholarship: number;
 }
 
-export default function AdminSchoolStudentsManager() {
+export default function AdminSchoolStudentsManager({
+  initialPromote = false,
+}: {
+  initialPromote?: boolean;
+} = {}) {
   const [students, setStudents] = useState<SchoolStudent[]>([]);
   const [loading, setLoading] = useState(true);
   const [classFilter, setClassFilter] = useState("ALL");
@@ -67,7 +71,10 @@ export default function AdminSchoolStudentsManager() {
     scholarship: "0",
   });
 
-  const [promoteModal, setPromoteModal] = useState(false);
+  const [promoteModal, setPromoteModal] = useState(initialPromote);
+  useEffect(() => {
+    if (initialPromote) setPromoteModal(true);
+  }, [initialPromote]);
   const [promoteTarget, setPromoteTarget] = useState({
     targetClass: "7",
     targetAcademicYear: String(new Date().getFullYear() + 1),

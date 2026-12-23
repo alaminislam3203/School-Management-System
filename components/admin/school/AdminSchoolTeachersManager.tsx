@@ -15,10 +15,18 @@ import {
   FaTrash,
 } from "react-icons/fa6";
 
-export default function AdminSchoolTeachersManager() {
+export default function AdminSchoolTeachersManager({
+  initialSubTab = "list",
+}: {
+  initialSubTab?: "list" | "attendance" | "leaves" | "assignments" | "salary" | "performance";
+} = {}) {
   const [subTab, setSubTab] = useState<
     "list" | "attendance" | "leaves" | "assignments" | "salary" | "performance"
-  >("list");
+  >(initialSubTab);
+
+  useEffect(() => {
+    setSubTab(initialSubTab);
+  }, [initialSubTab]);
   const [teachers, setTeachers] = useState<any[]>([]);
   const [attendances, setAttendances] = useState<any[]>([]);
   const [leaves, setLeaves] = useState<any[]>([]);

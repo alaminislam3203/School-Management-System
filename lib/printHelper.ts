@@ -67,9 +67,12 @@ export function printPrintableArea(
     }
   });
 
+  const htmlClass = document.documentElement.className || "";
+  const htmlStyle = document.documentElement.getAttribute("style") || "";
+
   doc.open();
   doc.write(`<!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" class="${htmlClass.replace(/"/g, "&quot;")}" style="${htmlStyle.replace(/"/g, "&quot;")}">
 <head>
   <meta charset="utf-8" />
   <title>${title}</title>

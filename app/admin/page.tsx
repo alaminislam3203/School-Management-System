@@ -97,6 +97,7 @@ const VALID_ADMIN_TABS: AdminTab[] = [
   "notices",
   "students",
   "users",
+  "teachers",
   "subjects",
   "attendance",
   "sms",
@@ -1164,6 +1165,9 @@ export default function AdminPage() {
 
           {/* TAB 4.1: Admin User Management & 2FA Controls */}
           {activeTab === "users" && <AdminUsersManager />}
+
+          {/* TAB 4.2: Teacher Portal & Access Management */}
+          {activeTab === "teachers" && <AdminTeachersManager />}
 
           {/* TAB 4.5: Manage Class-wise Subjects & NCTB Books */}
           {activeTab === "subjects" && <AdminSubjectsManager />}

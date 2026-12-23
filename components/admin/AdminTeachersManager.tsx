@@ -31,19 +31,19 @@ interface EnrichedInstitution extends TeacherInstitution {
 
 const PLAN_LABELS: Record<string, { label: string; cls: string }> = {
   FREE_TRIAL: {
-    label: "ফ্রি ট্রায়াল",
-    cls: "bg-amber-50 text-amber-800 border-amber-200",
+    label: "ফ্রি এক্সেস",
+    cls: "bg-emerald-50 text-emerald-800 border-emerald-200",
   },
   MONTHLY: {
-    label: "মাসিক প্রো (৳৪৯)",
+    label: "সক্রিয় টিচার",
     cls: "bg-blue-50 text-blue-700 border-blue-200",
   },
   YEARLY: {
-    label: "বাৎসরিক প্রো (৳২৯৯)",
+    label: "সক্রিয় টিচার",
     cls: "bg-emerald-50 text-emerald-700 border-emerald-200",
   },
   EXPIRED: {
-    label: "মেয়াদোত্তীর্ণ",
+    label: "অপেক্ষমাণ",
     cls: "bg-rose-50 text-rose-700 border-rose-200",
   },
 };
@@ -180,14 +180,14 @@ export default function AdminTeachersManager() {
           </p>
         </div>
         <div className="bg-white rounded-2xl border border-amber-200/80 p-4 shadow-2xs">
-          <p className="text-[11px] font-bold text-amber-700">ফ্রি ট্রায়াল</p>
+          <p className="text-[11px] font-bold text-amber-700">ফ্রি এক্সেস</p>
           <p className="text-2xl font-black text-amber-700 mt-1">
             {stats.trial}
           </p>
         </div>
         <div className="bg-white rounded-2xl border border-blue-200/80 p-4 shadow-2xs">
           <p className="text-[11px] font-bold text-[#772B91]">
-            পেইড সাবস্ক্রাইবার
+            অনুমোদিত টিচার
           </p>
           <p className="text-2xl font-black text-[#772B91] mt-1">
             {stats.paid}

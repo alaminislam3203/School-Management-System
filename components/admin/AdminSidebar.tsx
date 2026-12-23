@@ -51,6 +51,7 @@ export type AdminTab =
   | "notices"
   | "students"
   | "users"
+  | "teachers"
   | "subjects"
   | "attendance"
   | "sms"
@@ -774,6 +775,13 @@ export default function AdminSidebar({
           shortLabel: "আমার হাজিরা ও ছুটি",
           icon: FaBuildingColumns,
           keywords: "teacher hr leave salary payslip attendance",
+        },
+        {
+          id: "teachers",
+          label: "টিচার পোর্টাল ও অনুমোদন",
+          shortLabel: "টিচার পোর্টাল",
+          icon: FaUsersGear,
+          keywords: "teacher portal approve suspend institution",
         },
       ],
     },

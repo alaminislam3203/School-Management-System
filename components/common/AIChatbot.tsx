@@ -3086,7 +3086,7 @@ export default function AIChatbot() {
           {/* Header — Dynamic Theme Brand Gradient */}
           <div className="bg-brand-gradient text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="relative w-10 h-10 rounded-xl p-1 shadow-sm shrink-0 flex items-center justify-center">
+              <div className="relative w-10 h-10 rounded-full bg-white/95 p-0.5 shadow-sm shrink-0 flex items-center justify-center">
                 <img
                   src="/icon.png"
                   alt="Nilphamari Cadet Academy"

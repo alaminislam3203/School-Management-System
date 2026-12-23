@@ -37,7 +37,7 @@ export default function Logo({
         width={48}
         height={48}
         decoding="async"
-        className={`${sizeClasses[size]} object-contain transition-transform duration-300 group-hover:scale-105 shrink-0`}
+        className={`${sizeClasses[size]} object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105 shrink-0`}
       />
       <div className="flex flex-col leading-tight text-left">
         <span className={`${titleClasses[size]} font-extrabold text-[#772B91] tracking-tight whitespace-nowrap`}>

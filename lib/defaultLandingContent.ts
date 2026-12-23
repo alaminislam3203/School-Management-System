@@ -62,6 +62,7 @@ export interface LandingContactInfo {
 
 export interface LandingContent {
   stats: LandingStatItem[];
+  chairman?: LandingDirectorInfo;
   director: LandingDirectorInfo;
   aboutPreview: LandingAboutPreview;
   teacherShowcase: LandingTeacherShowcase;
@@ -150,6 +151,16 @@ export const DEFAULT_LANDING_CONTENT: LandingContent = {
       icon: "clock",
     },
   ],
+  chairman: {
+    name: "মোঃ সুজন হোসেন",
+    designation: "সভাপতি — নীলফামারী ক্যাডেট একাডেমি",
+    quote:
+      "সুশৃঙ্খল পরিবেশ ও মানসম্মত শিক্ষার মাধ্যমে আগামী প্রজন্মকে আদর্শ নাগরিক হিসেবে গড়ে তোলাই আমাদের অঙ্গীকার।",
+    message: "",
+    phone: "01723464173",
+    email: "ncasn2019@gmail.com",
+    image: "/chairman.webp",
+  },
   director: {
     name: "মোঃ সুজন হোসেন ",
     designation: "প্রতিষ্ঠাতা ও পরিচালক - নীলফামারী ক্যাডেট একাডেমি",
@@ -332,6 +343,10 @@ export function normalizeLandingContent(raw: any): LandingContent {
 
   return {
     stats,
+    chairman: {
+      ...(DEFAULT_LANDING_CONTENT.chairman as LandingDirectorInfo),
+      ...(source.chairman || {}),
+    },
     director: (() => {
       const merged = {
         ...DEFAULT_LANDING_CONTENT.director,

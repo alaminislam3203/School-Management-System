@@ -169,9 +169,9 @@ export default function SchoolPortalInfoSection() {
   )}&tabs=timeline&width=${fbWidth}&height=${fbHeight}&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true`;
 
   return (
-    <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-      {/* Left 8 Columns: 6-Card School Information Portal Grid */}
-      <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      {/* Left 9 Columns: 6-Card School Information Portal Grid */}
+      <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 gap-4">
         {SCHOOL_PORTAL_CARDS.map((card) => {
           const Icon = card.icon;
           return (
@@ -209,8 +209,8 @@ export default function SchoolPortalInfoSection() {
         })}
       </div>
 
-      {/* Right 4 Columns: Facebook Page Live Scrollable Preview + Important Links */}
-      <div className="lg:col-span-4 space-y-5">
+      {/* Right 3 Columns: Facebook Page Live Scrollable Preview + Important Links */}
+      <div className="lg:col-span-3 space-y-4">
         {/* 1. Facebook Page Preview Box ("আমাদের সাথে থাকুন") */}
         <div className="bg-white rounded-xl border-2 border-slate-300 shadow-sm overflow-hidden">
           <div className="bg-[#772B91] text-white px-4 py-2.5 text-sm font-black text-center tracking-wide flex items-center justify-center gap-2">

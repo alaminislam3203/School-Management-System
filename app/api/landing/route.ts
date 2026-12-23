@@ -79,6 +79,7 @@ export async function POST(req: Request) {
       ? { ...DEFAULT_LANDING_CONTENT, updatedAt: new Date().toISOString() }
       : normalizeLandingContent({
           stats: Array.isArray(body.stats) ? body.stats : current.stats,
+          chairman: body.chairman ? { ...current.chairman, ...body.chairman } : current.chairman,
           director: body.director ? { ...current.director, ...body.director } : current.director,
           aboutPreview: body.aboutPreview
             ? { ...current.aboutPreview, ...body.aboutPreview }

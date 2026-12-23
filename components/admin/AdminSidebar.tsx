@@ -9,6 +9,7 @@ import {
   FiX,
   FiChevronLeft,
   FiChevronRight,
+  FiChevronDown,
   FiExternalLink,
   FiLogOut,
   FiCamera,
@@ -694,6 +695,32 @@ export default function AdminSidebar({
   const [internalCollapsed, setInternalCollapsed] = useState(false);
   const [showBottomBar, setShowBottomBar] = useState(false);
   const [menuQuery, setMenuQuery] = useState("");
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
+    "ওভারভিউ ও অ্যাকাউন্ট": true,
+    "স্কুল ম্যানেজমেন্ট (ERP)": true,
+  });
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("nca_admin_sidebar_groups_v1");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === "object") {
+          setOpenGroups((prev) => ({ ...prev, ...parsed }));
+        }
+      }
+    } catch {}
+  }, []);
+
+  const toggleGroup = useCallback((title: string) => {
+    setOpenGroups((prev) => {
+      const next = { ...prev, [title]: !prev[title] };
+      try {
+        localStorage.setItem("nca_admin_sidebar_groups_v1", JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  }, []);
   const [isVoiceListening, setIsVoiceListening] = useState(false);
   const [voiceFeedback, setVoiceFeedback] = useState<{
     type: "listening" | "success" | "warn" | "error";
@@ -1651,24 +1678,59 @@ export default function AdminSidebar({
               কোনো মেন্যু পাওয়া যায়নি
             </p>
           ) : (
-            filteredGroups.map((group, groupIdx) => (
+            filteredGroups.map((group, groupIdx) => {
+              const hasActiveChild = group.items.some(
+                (it) => !it.href && it.id === activeTab
+              );
+              const isGroupOpen =
+                isCollapsed ||
+                Boolean(menuQuery.trim()) ||
+                Boolean(openGroups[group.title]) ||
+                hasActiveChild;
+
+              return (
               <div key={group.title} className="space-y-1">
                 {!isCollapsed ? (
-                  <p
-                    className={`px-2.5 text-[10px] font-black uppercase tracking-wider text-blue-200/70 ${
-                      groupIdx === 0
-                        ? "pt-0.5 pb-1"
-                        : "pt-3 pb-1 border-t border-white/10 mt-2"
+                  <button
+                    type="button"
+                    onClick={() => toggleGroup(group.title)}
+                    aria-expanded={isGroupOpen}
+                    className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left transition-all duration-200 cursor-pointer group/grp ${
+                      groupIdx === 0 ? "mt-0" : "mt-1.5"
+                    } ${
+                      isGroupOpen
+                        ? "bg-white/10 text-white"
+                        : "bg-white/[0.04] hover:bg-white/10 text-blue-100/80"
                     }`}
                   >
-                    {group.title}
-                  </p>
+                    <span className="text-[10.5px] font-black uppercase tracking-wider truncate">
+                      {group.title}
+                    </span>
+                    <span className="flex items-center gap-1.5 shrink-0">
+                      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-slate-200">
+                        {group.items.length}
+                      </span>
+                      <FiChevronDown
+                        className={`w-3.5 h-3.5 text-slate-300 transition-transform duration-300 ease-out ${
+                          isGroupOpen ? "rotate-180 text-white" : "rotate-0"
+                        }`}
+                      />
+                    </span>
+                  </button>
                 ) : (
                   groupIdx > 0 && (
                     <div className="my-1.5 border-t border-white/15 mx-2" />
                   )
                 )}
 
+                <div
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isGroupOpen
+                      ? "grid-rows-[1fr] opacity-100"
+                      : "grid-rows-[0fr] opacity-0 pointer-events-none"
+                  }`}
+                >
+                  <div className="overflow-hidden space-y-1 pt-0.5">
                 {group.items.map((item) => {
                   const isActive = !item.href && activeTab === item.id;
                   const Icon = item.icon;
@@ -1746,8 +1808,11 @@ export default function AdminSidebar({
                     </button>
                   );
                 })}
+                  </div>
+                </div>
               </div>
-            ))
+              );
+            })
           )}
         </nav>
 

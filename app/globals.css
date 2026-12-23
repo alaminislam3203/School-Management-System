@@ -129,9 +129,16 @@ input, select, textarea, button, optgroup, option {
   }
 
   /* ─── Step 6: Keep no-print elements gone ─── */
-  .no-print {
+  .no-print,
+  .print\:hidden {
     display: none !important;
     visibility: hidden !important;
+  }
+
+  html,
+  body {
+    overflow: visible !important;
+    height: auto !important;
   }
 
   /* ─── Step 7: Responsive table fix for print width ─── */

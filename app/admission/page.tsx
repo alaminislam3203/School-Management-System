@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import AdmissionTopNav from "@/components/admission/AdmissionTopNav";
+import { printPrintableArea } from "@/lib/printHelper";
 import {
   FaCircleCheck,
   FaPaperPlane,
@@ -889,7 +890,13 @@ export default function OnlineAdmissionPage() {
                   </p>
                 </div>
                 <button
-                  onClick={() => window.print()}
+                  type="button"
+                  onClick={() =>
+                    printPrintableArea(
+                      "printableArea",
+                      `ভর্তি ডকুমেন্ট - ${app.applicationNo}`
+                    )
+                  }
                   className="print:hidden px-4 py-2 rounded-xl bg-[#772B91] text-white text-sm font-bold flex items-center gap-2"
                 >
                   <FaPrint /> প্রিন্ট / PDF

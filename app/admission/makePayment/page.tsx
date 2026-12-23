@@ -5,6 +5,7 @@ import Link from "next/link";
 import toast from "react-hot-toast";
 import AdmissionTopNav from "@/components/admission/AdmissionTopNav";
 import SchoolPrintHeader, { SchoolPrintSignature } from "@/components/common/SchoolPrintHeader";
+import { printPrintableArea } from "@/lib/printHelper";
 import {
   FaPrint,
   FaCircleCheck,
@@ -285,7 +286,13 @@ export default function MakePaymentPage() {
               <SchoolPrintSignature leftLabel="হিসাবরক্ষক" />
               <div className="flex flex-wrap gap-3 pt-2 print:hidden">
                 <button
-                  onClick={() => window.print()}
+                  type="button"
+                  onClick={() =>
+                    printPrintableArea(
+                      "printableArea",
+                      `মানি রিসিট - ${app.receiptNo || app.applicationNo}`
+                    )
+                  }
                   className="px-5 py-2.5 rounded-lg bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold inline-flex items-center gap-2"
                 >
                   <FaPrint /> মানি রিসিট প্রিন্ট / PDF

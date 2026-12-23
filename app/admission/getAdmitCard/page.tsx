@@ -5,6 +5,7 @@ import Link from "next/link";
 import toast from "react-hot-toast";
 import AdmissionTopNav from "@/components/admission/AdmissionTopNav";
 import SchoolPrintHeader, { SchoolPrintSignature } from "@/components/common/SchoolPrintHeader";
+import { printPrintableArea } from "@/lib/printHelper";
 import { FaPrint, FaLock, FaCircleExclamation, FaCreditCard } from "react-icons/fa6";
 
 interface AdmissionSettings {
@@ -145,7 +146,13 @@ export default function GetAdmitCardPage() {
           />
           <div className="flex justify-end print:hidden -mt-4">
             <button
-              onClick={() => window.print()}
+              type="button"
+              onClick={() =>
+                printPrintableArea(
+                  "printableArea",
+                  `প্রবেশপত্র - ${app.applicationNo}`
+                )
+              }
               className="px-4 py-2 rounded-lg bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold flex items-center gap-2"
             >
               <FaPrint /> প্রিন্ট / PDF

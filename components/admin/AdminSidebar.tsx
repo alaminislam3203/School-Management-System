@@ -502,9 +502,28 @@ const ADMIN_TAB_VOICE_ALIASES: Partial<Record<string, string[]>> = {
     "style",
   ],
   schoolAdmission: ["অনলাইন ভর্তি", "ভর্তি", "admission", "online admission"],
-  schoolStudents: ["স্কুল শিক্ষার্থী", "সনদ", "প্রশংসাপত্র", "tc", "id card", "school students"],
-  schoolTeachers: ["স্কুল শিক্ষক", "পে রোল", "শিক্ষক হাজিরা", "teacher payroll", "school teachers"],
-  schoolExams: ["স্কুল পরীক্ষা", "সিট প্ল্যান", "মার্কশিট", "অ্যাডমিট", "school exams"],
+  schoolStudents: [
+    "স্কুল শিক্ষার্থী",
+    "সনদ",
+    "প্রশংসাপত্র",
+    "tc",
+    "id card",
+    "school students",
+  ],
+  schoolTeachers: [
+    "স্কুল শিক্ষক",
+    "পে রোল",
+    "শিক্ষক হাজিরা",
+    "teacher payroll",
+    "school teachers",
+  ],
+  schoolExams: [
+    "স্কুল পরীক্ষা",
+    "সিট প্ল্যান",
+    "মার্কশিট",
+    "অ্যাডমিট",
+    "school exams",
+  ],
   schoolFees: ["স্কুল ফি", "আয় ব্যয়", "মানি রিসিট", "school fees", "ledger"],
   settings: [
     "সেটিংস",
@@ -742,7 +761,7 @@ export default function AdminSidebar({
   // Auto-open the group containing activeTab ONLY when activeTab changes (so user can still close it manually)
   useEffect(() => {
     const matchingGroup = menuGroups.find((g) =>
-      g.items.some((it) => !it.href && it.id === activeTab)
+      g.items.some((it) => !it.href && it.id === activeTab),
     );
     if (matchingGroup) {
       setOpenGroups((prev) => {
@@ -757,7 +776,10 @@ export default function AdminSidebar({
     setOpenGroups((prev) => {
       const next = { ...prev, [title]: !prev[title] };
       try {
-        localStorage.setItem("nca_admin_sidebar_groups_v1", JSON.stringify(next));
+        localStorage.setItem(
+          "nca_admin_sidebar_groups_v1",
+          JSON.stringify(next),
+        );
       } catch {}
       return next;
     });
@@ -863,7 +885,8 @@ export default function AdminSidebar({
           label: "সনদপত্র স্টুডিও (৫ ধরন)",
           shortLabel: "সনদপত্র স্টুডিও",
           icon: FaAward,
-          keywords: "certificate merit participation studentship character testimonial",
+          keywords:
+            "certificate merit participation studentship character testimonial",
         },
         {
           id: "attendance",
@@ -973,7 +996,7 @@ export default function AdminSidebar({
       items: [
         {
           id: "schoolFees",
-          label: "ফি আদায় ও ২-কপি রিসিট",
+          label: "ফি আদায়",
           shortLabel: "ফি ও রিসিট",
           icon: TbCashBanknote,
           keywords: "fees collection receipt",
@@ -1923,7 +1946,7 @@ export default function AdminSidebar({
           ) : (
             filteredGroups.map((group, groupIdx) => {
               const hasActiveChild = group.items.some(
-                (it) => !it.href && it.id === activeTab
+                (it) => !it.href && it.id === activeTab,
               );
               const isGroupOpen =
                 isCollapsed ||
@@ -1931,133 +1954,133 @@ export default function AdminSidebar({
                 Boolean(openGroups[group.title]);
 
               return (
-              <div key={group.title} className="space-y-1">
-                {!isCollapsed ? (
-                  <button
-                    type="button"
-                    onClick={() => toggleGroup(group.title)}
-                    aria-expanded={isGroupOpen}
-                    className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left transition-all duration-200 cursor-pointer group/grp ${
-                      groupIdx === 0 ? "mt-0" : "mt-1.5"
-                    } ${
+                <div key={group.title} className="space-y-1">
+                  {!isCollapsed ? (
+                    <button
+                      type="button"
+                      onClick={() => toggleGroup(group.title)}
+                      aria-expanded={isGroupOpen}
+                      className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left transition-all duration-200 cursor-pointer group/grp ${
+                        groupIdx === 0 ? "mt-0" : "mt-1.5"
+                      } ${
+                        isGroupOpen
+                          ? "bg-white/10 text-white"
+                          : hasActiveChild
+                            ? "bg-white/10 ring-1 ring-white/25 text-white"
+                            : "bg-white/[0.04] hover:bg-white/10 text-blue-100/80"
+                      }`}
+                    >
+                      <span className="text-[10.5px] font-black uppercase tracking-wider truncate flex items-center gap-1.5">
+                        {hasActiveChild && !isGroupOpen && (
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+                        )}
+                        {group.title}
+                      </span>
+                      <span className="flex items-center gap-1.5 shrink-0">
+                        <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-slate-200">
+                          {group.items.length}
+                        </span>
+                        <FiChevronDown
+                          className={`w-3.5 h-3.5 text-slate-300 transition-transform duration-300 ease-out ${
+                            isGroupOpen ? "rotate-180 text-white" : "rotate-0"
+                          }`}
+                        />
+                      </span>
+                    </button>
+                  ) : (
+                    groupIdx > 0 && (
+                      <div className="my-1.5 border-t border-white/15 mx-2" />
+                    )
+                  )}
+
+                  <div
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       isGroupOpen
-                        ? "bg-white/10 text-white"
-                        : hasActiveChild
-                        ? "bg-white/10 ring-1 ring-white/25 text-white"
-                        : "bg-white/[0.04] hover:bg-white/10 text-blue-100/80"
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0 pointer-events-none"
                     }`}
                   >
-                    <span className="text-[10.5px] font-black uppercase tracking-wider truncate flex items-center gap-1.5">
-                      {hasActiveChild && !isGroupOpen && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
-                      )}
-                      {group.title}
-                    </span>
-                    <span className="flex items-center gap-1.5 shrink-0">
-                      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-slate-200">
-                        {group.items.length}
-                      </span>
-                      <FiChevronDown
-                        className={`w-3.5 h-3.5 text-slate-300 transition-transform duration-300 ease-out ${
-                          isGroupOpen ? "rotate-180 text-white" : "rotate-0"
-                        }`}
-                      />
-                    </span>
-                  </button>
-                ) : (
-                  groupIdx > 0 && (
-                    <div className="my-1.5 border-t border-white/15 mx-2" />
-                  )
-                )}
+                    <div className="overflow-hidden space-y-1 pt-0.5">
+                      {group.items.map((item) => {
+                        const isActive = !item.href && activeTab === item.id;
+                        const Icon = item.icon;
+                        const innerContent = (
+                          <>
+                            <span
+                              className={`w-7 h-7 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
+                                isActive
+                                  ? "border-slate-700/60 bg-[#772B91] text-white"
+                                  : "border-white/25 text-white"
+                              }`}
+                            >
+                              <Icon className="w-3.5 h-3.5" />
+                            </span>
 
-                <div
-                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    isGroupOpen
-                      ? "grid-rows-[1fr] opacity-100"
-                      : "grid-rows-[0fr] opacity-0 pointer-events-none"
-                  }`}
-                >
-                  <div className="overflow-hidden space-y-1 pt-0.5">
-                {group.items.map((item) => {
-                  const isActive = !item.href && activeTab === item.id;
-                  const Icon = item.icon;
-                  const innerContent = (
-                    <>
-                      <span
-                        className={`w-7 h-7 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
-                          isActive
-                            ? "border-slate-700/60 bg-[#772B91] text-white"
-                            : "border-white/25 text-white"
-                        }`}
-                      >
-                        <Icon className="w-3.5 h-3.5" />
-                      </span>
+                            {!isCollapsed && (
+                              <span className="flex-1 text-left truncate text-[13px]">
+                                {item.label}
+                              </span>
+                            )}
 
-                      {!isCollapsed && (
-                        <span className="flex-1 text-left truncate text-[13px]">
-                          {item.label}
-                        </span>
-                      )}
+                            {!isCollapsed && item.badge !== undefined && (
+                              <span
+                                className={`inline-flex items-center justify-center text-[10px] font-black rounded-md transition ${
+                                  item.isAlertBadge
+                                    ? "bg-[#eab308] text-slate-950 px-1.5 py-0.5 min-w-[20px] shadow-2xs animate-pulse"
+                                    : isActive
+                                      ? "bg-[#772B91] text-white px-1.5 py-0.5 text-[9.5px]"
+                                      : "bg-white/15 text-slate-100 px-1.5 py-0.5 text-[9.5px]"
+                                }`}
+                              >
+                                {item.badge}
+                              </span>
+                            )}
 
-                      {!isCollapsed && item.badge !== undefined && (
-                        <span
-                          className={`inline-flex items-center justify-center text-[10px] font-black rounded-md transition ${
-                            item.isAlertBadge
-                              ? "bg-[#eab308] text-slate-950 px-1.5 py-0.5 min-w-[20px] shadow-2xs animate-pulse"
-                              : isActive
-                                ? "bg-[#772B91] text-white px-1.5 py-0.5 text-[9.5px]"
-                                : "bg-white/15 text-slate-100 px-1.5 py-0.5 text-[9.5px]"
-                          }`}
-                        >
-                          {item.badge}
-                        </span>
-                      )}
+                            {!isCollapsed && isActive && (
+                              <span className="admin-sidebar-active-dot" />
+                            )}
+                          </>
+                        );
 
-                      {!isCollapsed && isActive && (
-                        <span className="admin-sidebar-active-dot" />
-                      )}
-                    </>
-                  );
-
-                  if (item.href) {
-                    return (
-                      <Link
-                        key={item.id}
-                        href={item.href}
-                        onClick={onClose}
-                        title={isCollapsed ? item.label : ""}
-                        className={
-                          "admin-sidebar-item w-full no-underline" +
-                          (isCollapsed ? " justify-center px-0" : "")
+                        if (item.href) {
+                          return (
+                            <Link
+                              key={item.id}
+                              href={item.href}
+                              onClick={onClose}
+                              title={isCollapsed ? item.label : ""}
+                              className={
+                                "admin-sidebar-item w-full no-underline" +
+                                (isCollapsed ? " justify-center px-0" : "")
+                              }
+                            >
+                              {innerContent}
+                            </Link>
+                          );
                         }
-                      >
-                        {innerContent}
-                      </Link>
-                    );
-                  }
 
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => {
-                        setActiveTab(item.id as AdminTab);
-                        onClose();
-                      }}
-                      title={isCollapsed ? item.label : ""}
-                      className={
-                        "admin-sidebar-item w-full" +
-                        (isActive ? " admin-sidebar-item-active" : "") +
-                        (isCollapsed ? " justify-center px-0" : "")
-                      }
-                    >
-                      {innerContent}
-                    </button>
-                  );
-                })}
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => {
+                              setActiveTab(item.id as AdminTab);
+                              onClose();
+                            }}
+                            title={isCollapsed ? item.label : ""}
+                            className={
+                              "admin-sidebar-item w-full" +
+                              (isActive ? " admin-sidebar-item-active" : "") +
+                              (isCollapsed ? " justify-center px-0" : "")
+                            }
+                          >
+                            {innerContent}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
-              </div>
               );
             })
           )}

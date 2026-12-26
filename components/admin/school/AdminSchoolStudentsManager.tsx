@@ -5,6 +5,7 @@ import toast from "react-hot-toast";
 import QRCode from "qrcode";
 import SchoolPrintHeader, { SchoolPrintSignature } from "@/components/common/SchoolPrintHeader";
 import { printPrintableArea } from "@/lib/printHelper";
+import { showConfirmToast } from "@/lib/confirmToast";
 import {
   IdCardFront,
   IdCardBack,
@@ -325,13 +326,22 @@ export default function AdminSchoolStudentsManager({
     }
   };
 
-  const deleteStudent = async (id: string) => {
-    if (!confirm("শিক্ষার্থী মুছে ফেলতে চান?")) return;
-    const res = await fetch(`/api/school/students?id=${id}`, { method: "DELETE" });
-    if (res.ok) {
-      toast.success("মুছে ফেলা হয়েছে");
-      fetchStudents();
-    }
+  const deleteStudent = (id: string) => {
+    showConfirmToast({
+      title: "শিক্ষার্থী মুছে ফেলুন",
+      message: "আপনি কি নিশ্চিত যে এই শিক্ষার্থীকে তালিকা থেকে স্থায়ীভাবে মুছে ফেলতে চান?",
+      confirmText: "হ্যাঁ, মুছে ফেলুন",
+      confirmButtonClass: "bg-rose-600 hover:bg-rose-700",
+      onConfirm: async () => {
+        const res = await fetch(`/api/school/students?id=${id}`, { method: "DELETE" });
+        if (res.ok) {
+          toast.success("শিক্ষার্থী মুছে ফেলা হয়েছে");
+          fetchStudents();
+        } else {
+          toast.error("মুছে ফেলা যায়নি");
+        }
+      },
+    });
   };
 
   return (

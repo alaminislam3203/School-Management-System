@@ -23,6 +23,7 @@ import {
   FaTriangleExclamation,
 } from "react-icons/fa6";
 import { DEFAULT_NCTB_SUBJECTS, NctbSubjectItem } from "@/lib/nctbSubjects";
+import { showConfirmToast } from "@/lib/confirmToast";
 import {
   SubjectMarkEntry,
   calculateSubjectGradeAndGpa,
@@ -439,26 +440,22 @@ export default function AddResultForm({
   };
 
   // Delete result
-  const handleDeleteClick = async (id: string, name: string, roll: number) => {
-    if (
-      !confirm(
-        `আপনি কি নিশ্চিত যে রোল ${roll} (${name})-এর ফলাফল মুছে ফেলতে চান?`,
-      )
-    ) {
-      return;
-    }
-
-    try {
-      const res = await fetch(`/api/results?id=${encodeURIComponent(id)}`, {
-        method: "DELETE",
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "মুছে ফেলা সম্ভব হয়নি");
-      setMsg({ text: `রোল ${roll}-এর ফলাফল মুছে ফেলা হয়েছে`, type: "success" });
-      await loadExistingResults();
-    } catch (err: any) {
-      setMsg({ text: err.message || "মুছতে সমস্যা হয়েছে", type: "error" });
-    }
+  const handleDeleteClick = (id: string, name: string, roll: number) => {
+    showConfirmToast({
+      title: "ফলাফল মুছে ফেলুন",
+      message: `আপনি কি নিশ্চিত যে রোল ${roll} (${name})-এর ফলাফল মুছে ফেলতে চান?`,
+      confirmText: "হ্যাঁ, মুছে ফেলুন",
+      confirmButtonClass: "bg-rose-600 hover:bg-rose-700",
+      onConfirm: async () => {
+        const res = await fetch(`/api/results?id=${encodeURIComponent(id)}`, {
+          method: "DELETE",
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "মুছে ফেলা সম্ভব হয়নি");
+        setMsg({ text: `রোল ${roll}-এর ফলাফল মুছে ফেলা হয়েছে`, type: "success" });
+        await loadExistingResults();
+      },
+    });
   };
 
   return (

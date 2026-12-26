@@ -5,6 +5,7 @@ import toast from "react-hot-toast";
 import SchoolPrintHeader, { SchoolPrintSignature } from "@/components/common/SchoolPrintHeader";
 import SearchableSelect from "@/components/common/SearchableSelect";
 import { printPrintableArea } from "@/lib/printHelper";
+import { showConfirmToast } from "@/lib/confirmToast";
 import {
   IdCardFront,
   IdCardBack,
@@ -301,11 +302,20 @@ export default function AdminSchoolTeachersManager({
                       <FaIdCard /> ID Card
                     </button>
                     <button
-                      onClick={async () => {
-                        await fetch(`/api/school/teachers?id=${t.id}`, { method: "DELETE" });
-                        fetchAll();
+                      onClick={() => {
+                        showConfirmToast({
+                          title: "শিক্ষক মুছে ফেলুন",
+                          message: `আপনি কি নিশ্চিত যে ${t.nameBn || t.name}-কে তালিকা থেকে মুছে ফেলতে চান?`,
+                          confirmText: "হ্যাঁ, মুছে ফেলুন",
+                          confirmButtonClass: "bg-rose-600 hover:bg-rose-700",
+                          onConfirm: async () => {
+                            await fetch(`/api/school/teachers?id=${t.id}`, { method: "DELETE" });
+                            toast.success("শিক্ষক মুছে ফেলা হয়েছে");
+                            fetchAll();
+                          },
+                        });
                       }}
-                      className="p-1.5 rounded-lg bg-rose-50 text-rose-600"
+                      className="p-1.5 rounded-lg bg-rose-50 text-rose-600 cursor-pointer"
                     >
                       <FaTrash />
                     </button>
@@ -538,13 +548,22 @@ export default function AdminSchoolTeachersManager({
                     <td className="p-2">{a.roomNo}</td>
                     <td className="p-2">
                       <button
-                        onClick={async () => {
-                          await fetch(`/api/school/teachers?id=${a.id}&type=assignment`, {
-                            method: "DELETE",
+                        onClick={() => {
+                          showConfirmToast({
+                            title: "রুটিন স্লট মুছে ফেলুন",
+                            message: "আপনি কি এই ক্লাস রুটিন বরাদ্দটি মুছে ফেলতে চান?",
+                            confirmText: "হ্যাঁ, মুছে ফেলুন",
+                            confirmButtonClass: "bg-rose-600 hover:bg-rose-700",
+                            onConfirm: async () => {
+                              await fetch(`/api/school/teachers?id=${a.id}&type=assignment`, {
+                                method: "DELETE",
+                              });
+                              toast.success("রুটিন মুছে ফেলা হয়েছে");
+                              fetchAll();
+                            },
                           });
-                          fetchAll();
                         }}
-                        className="text-rose-600"
+                        className="text-rose-600 cursor-pointer"
                       >
                         <FaTrash />
                       </button>

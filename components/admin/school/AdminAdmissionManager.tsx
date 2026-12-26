@@ -8,6 +8,7 @@ import PrintableApplicantsCopy from "@/components/admission/PrintableApplicantsC
 import PrintableDueListReport from "@/components/school/PrintableDueListReport";
 import PrintableDualMoneyReceipt from "@/components/common/PrintableDualMoneyReceipt";
 import { printPrintableArea } from "@/lib/printHelper";
+import { showConfirmToast } from "@/lib/confirmToast";
 import {
   FaUserPlus,
   FaCheck,
@@ -265,15 +266,22 @@ export default function AdminAdmissionManager() {
     }
   };
 
-  const deleteApp = async (id: string) => {
-    if (!confirm("আপনি কি এই আবেদনটি মুছে ফেলতে চান?")) return;
-    const res = await fetch(`/api/school/admissions?id=${id}`, {
-      method: "DELETE",
+  const deleteApp = (id: string) => {
+    showConfirmToast({
+      title: "ভর্তি আবেদন মুছে ফেলুন",
+      message: "আপনি কি নিশ্চিত যে এই ভর্তি আবেদনটি স্থায়ীভাবে মুছে ফেলতে চান?",
+      confirmText: "হ্যাঁ, মুছে ফেলুন",
+      confirmButtonClass: "bg-rose-600 hover:bg-rose-700",
+      onConfirm: async () => {
+        const res = await fetch(`/api/school/admissions?id=${id}`, {
+          method: "DELETE",
+        });
+        if (res.ok) {
+          toast.success("আবেদন মুছে ফেলা হয়েছে");
+          fetchApps();
+        }
+      },
     });
-    if (res.ok) {
-      toast.success("আবেদন মুছে ফেলা হয়েছে");
-      fetchApps();
-    }
   };
 
   return (

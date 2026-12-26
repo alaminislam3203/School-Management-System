@@ -24,6 +24,7 @@ import {
   FaClock,
 } from "react-icons/fa6";
 import { toBengaliClass } from "@/lib/defaultQuizData";
+import { showConfirmToast } from "@/lib/confirmToast";
 
 interface SmsLogItem {
   id: string;
@@ -343,41 +344,40 @@ export default function AdminSmsManager() {
       return;
     }
 
-    if (
-      !confirm(
-        `আপনি কি নিশ্চিত যে ${toBengaliClass(
-          parseInt(feeClass, 10),
-        )} শ্রেণির শুধুমাত্র কোচিং শিক্ষার্থীদের অভিভাবককে ফি বকেয়া রিমাইন্ডার পাঠাতে চান? (স্কুল শিক্ষার্থীদের পাঠানো হবে না)`,
-      )
-    ) {
-      return;
-    }
-
-    setSendingFee(true);
-    try {
-      const res = await fetch("/api/sms/send", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type: "fee-reminder",
-          classGrade: feeClass,
-          message: feeCustomMessage,
-        }),
-      });
-
-      const data = await res.json();
-      if (data.success) {
-        toast.success(data.message || "ফি রিমাইন্ডার সফলভাবে পাঠানো হয়েছে!");
-        fetchBalance();
-        fetchLogs();
-      } else {
-        toast.error(data.error || data.message || "ব্যর্থ হয়েছে");
-      }
-    } catch {
-      toast.error("সার্ভার এরর");
-    } finally {
-      setSendingFee(false);
-    }
+    showConfirmToast({
+      title: "ফি বকেয়া রিমাইন্ডার SMS",
+      message: `আপনি কি নিশ্চিত যে ${toBengaliClass(
+        parseInt(feeClass, 10),
+      )} শ্রেণির অভিভাবকদের কাছে ফি বকেয়া রিমাইন্ডার SMS পাঠাতে চান?`,
+      confirmText: "হ্যাঁ, SMS পাঠান",
+      onConfirm: async () => {
+        setSendingFee(true);
+        try {
+          const res = await fetch("/api/sms/send", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              type: "fee-reminder",
+              classGrade: feeClass,
+              message: feeCustomMessage,
+            }),
+          });
+          const data = await res.json();
+          if (data.success) {
+            toast.success(data.message || "ফি রিমাইন্ডার সফলভাবে পাঠানো হয়েছে!");
+            fetchBalance();
+            fetchLogs();
+          } else {
+            toast.error(data.error || data.message || "ব্যর্থ হয়েছে");
+          }
+        } catch {
+          toast.error("সার্ভার এরর");
+        } finally {
+          setSendingFee(false);
+        }
+      },
+    });
+    return;
   };
 
   // 4. Send Test SMS
@@ -423,17 +423,22 @@ export default function AdminSmsManager() {
   };
 
   // Clear Logs
-  const handleClearLogs = async () => {
-    if (!confirm("আপনি কি সকল এসএমএস ডেলিভারি লগ মুছে ফেলতে চান?")) return;
-    try {
-      const res = await fetch("/api/sms/logs", { method: "DELETE" });
-      if (res.ok) {
-        toast.success("এসএমএস লগ মুছে ফেলা হয়েছে");
-        setLogs([]);
-      }
-    } catch {
-      toast.error("লগ মুছতে ব্যর্থ হয়েছে");
-    }
+  const handleClearLogs = () => {
+    showConfirmToast({
+      title: "এসএমএস লগ মুছে ফেলুন",
+      message: "আপনি কি সকল এসএমএস ডেলিভারি লগ স্থায়ীভাবে মুছে ফেলতে চান?",
+      confirmText: "হ্যাঁ, সব মুছুন",
+      confirmButtonClass: "bg-rose-600 hover:bg-rose-700",
+      onConfirm: async () => {
+        const res = await fetch("/api/sms/logs", { method: "DELETE" });
+        if (res.ok) {
+          toast.success("এসএমএস লগ মুছে ফেলা হয়েছে");
+          setLogs([]);
+        } else {
+          toast.error("লগ মুছতে ব্যর্থ হয়েছে");
+        }
+      },
+    });
   };
 
   const broadcastSmsInfo = getSmsCount(broadcastMessage);

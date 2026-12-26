@@ -60,7 +60,7 @@ export async function GET() {
       },
     };
 
-    const fileName = `shikkha_nova_backup_${new Date().toISOString().slice(0, 10)}.json`;
+    const fileName = `nilphamari_cadet_academy_backup_${new Date().toISOString().slice(0, 10)}.json`;
 
     return new NextResponse(JSON.stringify(backupData, null, 2), {
       status: 200,

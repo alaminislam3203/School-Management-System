@@ -1126,8 +1126,12 @@ export default function AdminPage() {
 
           {/* TAB 2.5: Manage Online Quiz & MCQ Questions */}
           {activeTab === "mcqQuiz" && <AdminQuizManager initialTab="list" />}
+          {activeTab === "mcqAdd" && <AdminQuizManager initialTab="add" />}
+          {activeTab === "mcqBulk" && <AdminQuizManager initialTab="bulk" />}
           {activeTab === "mcqBulkImport" && <AdminQuizManager initialTab="import-json" />}
+          {activeTab === "mcqCovers" && <AdminQuizManager initialTab="covers" />}
           {activeTab === "mcqCustomExams" && <AdminQuizManager initialTab="custom-exams" />}
+          {activeTab === "mcqResults" && <AdminQuizManager initialTab="results" />}
 
           {/* TAB 3: Upload Result */}
           {activeTab === "addResult" && (

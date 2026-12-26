@@ -47,8 +47,12 @@ export type AdminTab =
   | "achievers"
   | "addPdf"
   | "mcqQuiz"
+  | "mcqAdd"
+  | "mcqBulk"
   | "mcqBulkImport"
+  | "mcqCovers"
   | "mcqCustomExams"
+  | "mcqResults"
   | "questionBank"
   | "addResult"
   | "gallery"
@@ -929,14 +933,14 @@ export default function AdminSidebar({
         },
         {
           id: "schoolExamsSeatPlan",
-          label: "রুম অনুযায়ী সিট প্ল্যান",
+          label: "সিট প্ল্যান",
           shortLabel: "সিট প্ল্যান",
           icon: FaTableCellsLarge,
           keywords: "seat plan room",
         },
         {
           id: "schoolExamsAdmit",
-          label: "২-আপ অ্যাডমিট কার্ড প্রিন্ট",
+          label: "অ্যাডমিট কার্ড",
           shortLabel: "অ্যাডমিট কার্ড",
           icon: FaUserGroup,
           keywords: "admit card bulk print",
@@ -957,7 +961,7 @@ export default function AdminSidebar({
         },
         {
           id: "addResult",
-          label: "পাবলিক রেজাল্ট আপলোড",
+          label: "রেজাল্ট আপলোড",
           shortLabel: "রেজাল্ট",
           icon: FaAward,
           keywords: "result marksheet gpa",
@@ -965,7 +969,7 @@ export default function AdminSidebar({
       ],
     },
     {
-      title: "বেতন, ফি ও হিসাব",
+      title: "বেতন, ফি",
       items: [
         {
           id: "schoolFees",
@@ -976,7 +980,7 @@ export default function AdminSidebar({
         },
         {
           id: "schoolFeesDues",
-          label: "বকেয়ার তালিকা (Due List)",
+          label: "বকেয়ার তালিকা",
           shortLabel: "বকেয়ার তালিকা",
           icon: TbCashBanknote,
           keywords: "due list unpaid fees",
@@ -1078,25 +1082,53 @@ export default function AdminSidebar({
         },
         {
           id: "mcqQuiz",
-          label: "কুইজ প্রশ্ন ও তালিকা",
-          shortLabel: "কুইজ প্রশ্ন",
+          label: "কুইজ প্রশ্ন তালিকা",
+          shortLabel: "প্রশ্ন তালিকা",
           icon: FaBookOpen,
           badge: "MCQ",
-          keywords: "quiz mcq exam",
+          keywords: "quiz mcq list questions",
+        },
+        {
+          id: "mcqAdd",
+          label: "একক MCQ প্রশ্ন যোগ",
+          shortLabel: "একক MCQ",
+          icon: FaBookOpen,
+          keywords: "quiz add single mcq",
+        },
+        {
+          id: "mcqBulk",
+          label: "বাল্ক MCQ আপলোড",
+          shortLabel: "বাল্ক MCQ",
+          icon: FaBookOpen,
+          keywords: "quiz bulk text upload",
         },
         {
           id: "mcqBulkImport",
-          label: "JSON ও বাল্ক MCQ ইমপোর্ট",
+          label: "JSON ফাইল অটো-ইমপোর্ট",
           shortLabel: "JSON ইমপোর্ট",
           icon: FaBookOpen,
-          keywords: "quiz json bulk import",
+          keywords: "quiz json auto import",
+        },
+        {
+          id: "mcqCovers",
+          label: "কুইজ কার্ড কভার ইমেজ",
+          shortLabel: "কভার ইমেজ",
+          icon: FaImages,
+          keywords: "quiz card cover image",
         },
         {
           id: "mcqCustomExams",
-          label: "কাস্টম এক্সাম ও ফলাফল",
+          label: "কাস্টম এক্সাম তৈরি",
           shortLabel: "কাস্টম এক্সাম",
           icon: FaAward,
-          keywords: "custom exam quiz results",
+          keywords: "custom exam quiz",
+        },
+        {
+          id: "mcqResults",
+          label: "কুইজ ফলাফল শিট (লাইভ)",
+          shortLabel: "ফলাফল শিট",
+          icon: FaAward,
+          keywords: "quiz results leaderboard live",
         },
         {
           id: "questionBank",

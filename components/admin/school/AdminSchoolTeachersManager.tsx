@@ -188,12 +188,34 @@ export default function AdminSchoolTeachersManager({
             শিক্ষক নিবন্ধন, আইডি কার্ড, হাজিরা, ছুটি, ক্লাস রুটিন, বেতন স্লিপ ও পারফরম্যান্স রিপোর্ট
           </p>
         </div>
-        <button
-          onClick={() => setShowAdd(true)}
-          className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold flex items-center gap-1.5"
-        >
-          <FaPlus /> নতুন শিক্ষক
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={async () => {
+              const res = await fetch("/api/school/teachers", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ action: "seed_subject_teachers" }),
+              });
+              const data = await res.json();
+              if (res.ok) {
+                toast.success(`বিষয়ভিত্তিক ${data.count} জন স্যার ও ম্যাডাম সেট করা হয়েছে!`);
+                fetchAll();
+              } else {
+                toast.error(data.error || "ত্রুটি হয়েছে");
+              }
+            }}
+            className="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+          >
+            বিষয়ভিত্তিক স্যার ও ম্যাডাম সেট
+          </button>
+          <button
+            onClick={() => setShowAdd(true)}
+            className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold flex items-center gap-1.5"
+          >
+            <FaPlus /> নতুন শিক্ষক
+          </button>
+        </div>
       </div>
 
       {/* Sub-navigation */}
@@ -228,6 +250,7 @@ export default function AdminSchoolTeachersManager({
               <tr>
                 <th className="p-3">Teacher ID</th>
                 <th className="p-3">নাম ও পদবি</th>
+                <th className="p-3">বিষয়সমূহ</th>
                 <th className="p-3">মোবাইল ও ইমেইল</th>
                 <th className="p-3">মূল বেতন</th>
                 <th className="p-3 text-right">অ্যাকশন</th>
@@ -238,8 +261,24 @@ export default function AdminSchoolTeachersManager({
                 <tr key={t.id}>
                   <td className="p-3 font-bold text-emerald-700">{t.teacherId}</td>
                   <td className="p-3">
-                    <div className="font-semibold">{t.name}</div>
+                    <div className="font-semibold">{t.nameBn || t.name}</div>
                     <div className="text-xs text-slate-500">{t.designation}</div>
+                  </td>
+                  <td className="p-3">
+                    <div className="flex flex-wrap gap-1 max-w-[220px]">
+                      {Array.isArray(t.subjects) && t.subjects.length > 0 ? (
+                        t.subjects.map((sub: string, i: number) => (
+                          <span
+                            key={i}
+                            className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold"
+                          >
+                            {sub}
+                          </span>
+                        ))
+                      ) : (
+                        <span className="text-xs text-slate-400">—</span>
+                      )}
+                    </div>
                   </td>
                   <td className="p-3">
                     <div>{t.phone}</div>

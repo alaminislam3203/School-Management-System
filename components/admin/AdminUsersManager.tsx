@@ -430,11 +430,11 @@ export default function AdminUsersManager() {
       <div className="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#051e36]/10 text-[#051e36]">
-              <Users size={12} /> Access Control & 2FA Governance
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-[#772B91] border border-slate-200">
+              <Users size={12} /> Access Control &amp; 2FA Governance
             </span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-black text-[#051e36] mt-1.5">
+          <h2 className="text-xl sm:text-2xl font-black text-[#772B91] mt-1.5">
             ইউজার ম্যানেজমেন্ট ও নিরাপত্তা নিয়ন্ত্রণ
           </h2>
           <p className="text-xs sm:text-sm text-slate-500">
@@ -453,14 +453,14 @@ export default function AdminUsersManager() {
           <button
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-[#051e36] text-xs font-bold border border-slate-200 shadow-2xs transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-[#772B91] text-xs font-bold border border-slate-200 shadow-2xs transition cursor-pointer"
           >
             <Download size={14} /> CSV এক্সপোর্ট
           </button>
           <button
             type="button"
             onClick={() => setAddModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#051e36] to-[#C8102E] text-white text-xs font-bold shadow-xs hover:opacity-95 transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold shadow-xs transition cursor-pointer"
           >
             <UserPlus size={14} /> নতুন ইউজার যোগ করুন
           </button>
@@ -598,7 +598,7 @@ export default function AdminUsersManager() {
                 onClick={() => setRoleFilter(r.id as typeof roleFilter)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                   roleFilter === r.id
-                    ? "bg-[#051e36] text-white shadow-2xs"
+                    ? "bg-[#772B91] text-white shadow-2xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -619,7 +619,7 @@ export default function AdminUsersManager() {
                 onClick={() => setStatusFilter(s.id as typeof statusFilter)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                   statusFilter === s.id
-                    ? "bg-[#C8102E] text-white shadow-2xs"
+                    ? "bg-[#772B91] text-white shadow-2xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -639,7 +639,7 @@ export default function AdminUsersManager() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="নাম, ইমেইল, ফোন বা রোল নম্বর খুঁজুন..."
-            className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#051e36]/20"
+            className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#772B91]/20"
           />
         </div>
       </div>

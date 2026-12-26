@@ -701,10 +701,10 @@ export default function Navbar() {
     }
 
     const prompts = [
-      "কোর্স, পিডিএফ শিট, কুইজ খুঁজুন...",
-      "OMR মেকার, প্রশ্ন স্টুডিও খুঁজুন...",
-      "ক্লাস ৪–১২, রেজাল্ট, নোটিশ খুঁজুন...",
-      "মডেল টেস্ট, কোচিং ফি খুঁজুন...",
+      "অনলাইন ভর্তি, পিডিএফ শিট, কুইজ খুঁজুন...",
+      "OMR মেকার, প্রশ্ন ও আইডি কার্ড স্টুডিও খুঁজুন...",
+      "প্লে–১০ম শ্রেণি, রেজাল্ট, নোটিশ খুঁজুন...",
+      "মডেল টেস্ট, স্কুল বেতন ও ফি খুঁজুন...",
     ];
 
     const splitGraphemes = (str: string): string[] => {
@@ -1778,7 +1778,7 @@ export default function Navbar() {
                     <CiSearch className="text-slate-400 group-focus-within:text-[#0F2C59] text-base pointer-events-none transition-colors shrink-0" />
                     <input
                       type="text"
-                      aria-label="কোর্স, পিডিএফ শিট, কুইজ, OMR ও রেজাল্ট খুঁজুন"
+                      aria-label="প্লে–১০ম শ্রেণি, ভর্তি, পিডিএফ শিট, কুইজ, OMR ও রেজাল্ট খুঁজুন"
                       value={searchQuery}
                       onFocus={() => {
                         setSearchOpen(true);

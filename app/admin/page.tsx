@@ -43,6 +43,7 @@ import AdminSchoolTeachersManager from "@/components/admin/school/AdminSchoolTea
 import AdminSchoolExamsManager from "@/components/admin/school/AdminSchoolExamsManager";
 import AdminSchoolFeesManager from "@/components/admin/school/AdminSchoolFeesManager";
 import AdminCertificateStudio from "@/components/admin/school/AdminCertificateStudio";
+import AdminIdCardStudio from "@/components/admin/school/AdminIdCardStudio";
 import TeacherMyHrPage from "@/app/teacher/my-hr/page";
 import TeacherTabRenderer from "@/components/teacher/TeacherTabRenderer";
 import { playAdminAlertSound, playUrgentAdminRing } from "@/lib/chatSound";
@@ -1150,6 +1151,7 @@ export default function AdminPage() {
           {activeTab === "schoolAdmission" && <AdminAdmissionManager />}
           {activeTab === "schoolStudents" && <AdminSchoolStudentsManager />}
           {activeTab === "schoolStudentsPromote" && <AdminSchoolStudentsManager initialPromote />}
+          {activeTab === "schoolIdCards" && <AdminIdCardStudio />}
           {activeTab === "schoolCertificates" && <AdminCertificateStudio />}
           {activeTab === "schoolTeachers" && <AdminSchoolTeachersManager initialSubTab="list" />}
           {activeTab === "schoolTeachersAttendance" && <AdminSchoolTeachersManager initialSubTab="attendance" />}

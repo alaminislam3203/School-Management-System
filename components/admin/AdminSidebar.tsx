@@ -36,6 +36,7 @@ import {
   FaPalette,
   FaMagnifyingGlassChart,
   FaPaperPlane,
+  FaIdCard,
 } from "react-icons/fa6";
 import { TbCashBanknote } from "react-icons/tb";
 
@@ -73,6 +74,7 @@ export type AdminTab =
   | "schoolAdmission"
   | "schoolStudents"
   | "schoolStudentsPromote"
+  | "schoolIdCards"
   | "schoolCertificates"
   | "schoolTeachers"
   | "schoolTeachersAttendance"
@@ -844,6 +846,13 @@ export default function AdminSidebar({
           shortLabel: "ক্লাস প্রমোশন",
           icon: FaGraduationCap,
           keywords: "promotion next class roll",
+        },
+        {
+          id: "schoolIdCards",
+          label: "আইডি কার্ড স্টুডিও (১৪ ডিজাইন)",
+          shortLabel: "আইডি কার্ড স্টুডিও",
+          icon: FaIdCard,
+          keywords: "id card barcode qr student teacher guardian studio",
         },
         {
           id: "schoolCertificates",

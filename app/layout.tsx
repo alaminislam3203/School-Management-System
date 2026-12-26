@@ -120,17 +120,17 @@ const liAdorNoirrit = localFont({
 });
 
 export async function generateViewport(): Promise<Viewport> {
-  let accent = DEFAULT_APPEARANCE.accentColor;
+  let themeColor = DEFAULT_APPEARANCE.primaryColor;
   try {
     const appearance = await getSiteAppearance();
-    if (appearance?.accentColor) {
-      accent = appearance.accentColor;
+    if (appearance?.primaryColor || appearance?.accentColor) {
+      themeColor = appearance.primaryColor || appearance.accentColor;
     }
   } catch {}
   return {
     themeColor: [
-      { media: "(prefers-color-scheme: light)", color: accent },
-      { media: "(prefers-color-scheme: dark)", color: accent },
+      { media: "(prefers-color-scheme: light)", color: themeColor },
+      { media: "(prefers-color-scheme: dark)", color: themeColor },
     ],
     width: "device-width",
     initialScale: 1,

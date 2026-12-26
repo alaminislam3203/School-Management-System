@@ -108,12 +108,18 @@ function RouteProgressBarContent() {
       style={{ opacity: isVisible ? 1 : 0 }}
     >
       <div
-        className={`h-[3px] bg-yellow-400 shadow-[0_0_8px_rgba(250,204,21,0.65)] ${
+        className={`h-[3px] ${
           isNavigating
             ? "transition-all duration-200 ease-out"
             : "transition-[width] duration-75 ease-out"
         }`}
-        style={{ width: `${activeProgress}%` }}
+        style={{
+          width: `${activeProgress}%`,
+          background:
+            "linear-gradient(90deg, var(--sn-primary, #772B91), var(--sn-accent, #EC4899))",
+          boxShadow:
+            "0 0 10px color-mix(in srgb, var(--sn-primary, #772B91) 65%, transparent)",
+        }}
       />
     </div>
   );

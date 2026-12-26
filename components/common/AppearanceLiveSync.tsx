@@ -36,11 +36,22 @@ export default function AppearanceLiveSync() {
       }
       styleEl.textContent = css;
 
-      const themeMeta = document.querySelector(
-        'meta[name="theme-color"]'
-      ) as HTMLMetaElement | null;
-      if (themeMeta && detail.settings.accentColor) {
-        themeMeta.content = detail.settings.accentColor;
+      const liveThemeColor =
+        detail.settings.primaryColor || detail.settings.accentColor;
+      if (liveThemeColor) {
+        const themeMetas = document.querySelectorAll(
+          'meta[name="theme-color"]'
+        ) as NodeListOf<HTMLMetaElement>;
+        if (themeMetas.length > 0) {
+          themeMetas.forEach((meta) => {
+            meta.content = liveThemeColor;
+          });
+        } else {
+          const meta = document.createElement("meta");
+          meta.name = "theme-color";
+          meta.content = liveThemeColor;
+          document.head.appendChild(meta);
+        }
       }
     };
 

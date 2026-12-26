@@ -25,6 +25,15 @@ import {
   getNoticePdfUrls,
 } from "@/lib/defaultNotices";
 import { printPrintableArea } from "@/lib/printHelper";
+import {
+  FaFacebookF,
+  FaXTwitter,
+  FaWhatsapp,
+  FaLinkedinIn,
+  FaViber,
+  FaLink,
+  FaFacebookMessenger,
+} from "react-icons/fa6";
 
 function toBengaliNumber(num: number | string): string {
   const digits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
@@ -136,6 +145,41 @@ export default function NoticesPage() {
     } catch (err) {
       console.error("Copy failed:", err);
     }
+  };
+
+  const handleMessengerShare = async (notice: NoticeItem) => {
+    const shareUrl = getShareUrl(notice);
+    const isMobile =
+      typeof navigator !== "undefined" &&
+      /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    if (isMobile) {
+      window.location.href = `fb-messenger://share/?link=${encodeURIComponent(
+        shareUrl
+      )}`;
+      return;
+    }
+
+    if (typeof navigator !== "undefined" && navigator.share) {
+      try {
+        await navigator.share({
+          title: notice.title,
+          text: notice.title,
+          url: shareUrl,
+        });
+        return;
+      } catch {
+        // User cancelled or unsupported, fall through to web dialog
+      }
+    }
+
+    window.open(
+      `https://www.facebook.com/dialog/send?link=${encodeURIComponent(
+        shareUrl
+      )}&app_id=291494419107518&redirect_uri=${encodeURIComponent(shareUrl)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
   };
 
   const pageNumbers = useMemo(() => {
@@ -624,73 +668,113 @@ export default function NoticesPage() {
               <div className="pt-4 border-t border-slate-200">
                 <p
                   className="text-sm font-bold mb-3"
-                  style={{ color: "var(--sn-accent, #EC4899)" }}
+                  style={{ color: "var(--sn-primary, #772B91)" }}
                 >
                   এই কনটেন্টটি শেয়ার করতে ক্লিক করুন
                 </p>
-                <div className="flex flex-wrap items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-3">
+                  {/* 1. Facebook */}
                   <a
                     href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
                       getShareUrl(activeNotice)
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-full bg-[#3b5998] text-white flex items-center justify-center font-bold text-lg hover:scale-105 transition-transform shadow-sm"
+                    className="w-10 h-10 rounded-full bg-[#3b5998] text-white flex items-center justify-center hover:scale-110 hover:ring-2 hover:ring-[var(--sn-primary,#772B91)] hover:ring-offset-2 transition-all shadow-sm"
                     title="Facebook-এ শেয়ার করুন"
+                    aria-label="Facebook-এ শেয়ার করুন"
                   >
-                    f
+                    <FaFacebookF className="w-4 h-4" />
                   </a>
+
+                  {/* 2. X (Twitter) */}
                   <a
                     href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(
                       activeNotice.title
                     )}&url=${encodeURIComponent(getShareUrl(activeNotice))}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center font-bold text-sm hover:scale-105 transition-transform shadow-sm"
-                    title="X (Twitter)-এ শেয়ার করুন"
+                    className="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center hover:scale-110 hover:ring-2 hover:ring-[var(--sn-primary,#772B91)] hover:ring-offset-2 transition-all shadow-sm"
+                    title="X-এ শেয়ার করুন"
+                    aria-label="X-এ শেয়ার করুন"
                   >
-                    X
+                    <FaXTwitter className="w-4 h-4" />
                   </a>
+
+                  {/* 3. WhatsApp */}
                   <a
                     href={`https://wa.me/?text=${encodeURIComponent(
                       `${activeNotice.title}\n${getShareUrl(activeNotice)}`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center font-bold text-xs hover:scale-105 transition-transform shadow-sm"
+                    className="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center hover:scale-110 hover:ring-2 hover:ring-[var(--sn-primary,#772B91)] hover:ring-offset-2 transition-all shadow-sm"
                     title="WhatsApp-এ শেয়ার করুন"
+                    aria-label="WhatsApp-এ শেয়ার করুন"
                   >
-                    WA
+                    <FaWhatsapp className="w-5 h-5" />
                   </a>
+
+                  {/* 4. LinkedIn */}
                   <a
                     href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
                       getShareUrl(activeNotice)
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-full bg-[#0077b5] text-white flex items-center justify-center font-bold text-sm hover:scale-105 transition-transform shadow-sm"
+                    className="w-10 h-10 rounded-lg bg-[#0077b5] text-white flex items-center justify-center hover:scale-110 hover:ring-2 hover:ring-[var(--sn-primary,#772B91)] hover:ring-offset-2 transition-all shadow-sm"
                     title="LinkedIn-এ শেয়ার করুন"
+                    aria-label="LinkedIn-এ শেয়ার করুন"
                   >
-                    in
+                    <FaLinkedinIn className="w-4 h-4" />
                   </a>
+
+                  {/* 5. Viber */}
+                  <a
+                    href={`viber://forward?text=${encodeURIComponent(
+                      `${activeNotice.title}\n${getShareUrl(activeNotice)}`
+                    )}`}
+                    className="w-10 h-10 rounded-2xl bg-[#7360f2] text-white flex items-center justify-center hover:scale-110 hover:ring-2 hover:ring-[var(--sn-primary,#772B91)] hover:ring-offset-2 transition-all shadow-sm"
+                    title="Viber-এ শেয়ার করুন"
+                    aria-label="Viber-এ শেয়ার করুন"
+                  >
+                    <FaViber className="w-5 h-5" />
+                  </a>
+
+                  {/* 6. Copy Link */}
                   <button
                     type="button"
                     onClick={() => handleCopyShareLink(activeNotice)}
-                    className="inline-flex items-center gap-1.5 px-3.5 h-10 rounded-full bg-[#38bdf8] text-white font-semibold text-xs hover:scale-105 transition-transform shadow-sm cursor-pointer"
+                    className="w-10 h-10 rounded-full bg-[#4fb3e8] text-white flex items-center justify-center hover:scale-110 hover:ring-2 hover:ring-[var(--sn-primary,#772B91)] hover:ring-offset-2 transition-all shadow-sm cursor-pointer"
                     title="লিংক কপি করুন"
+                    aria-label="লিংক কপি করুন"
                   >
                     {copiedLink ? (
-                      <>
-                        <Check className="w-4 h-4" />
-                        <span>কপি হয়েছে</span>
-                      </>
+                      <Check className="w-4 h-4" />
                     ) : (
-                      <>
-                        <Copy className="w-4 h-4" />
-                        <span>লিংক কপি</span>
-                      </>
+                      <FaLink className="w-4 h-4" />
                     )}
                   </button>
+
+                  {/* 7. Messenger */}
+                  <button
+                    type="button"
+                    onClick={() => handleMessengerShare(activeNotice)}
+                    className="w-10 h-10 rounded-full bg-[#3b71ca] text-white flex items-center justify-center hover:scale-110 hover:ring-2 hover:ring-[var(--sn-primary,#772B91)] hover:ring-offset-2 transition-all shadow-sm cursor-pointer"
+                    title="Messenger-এ শেয়ার করুন"
+                    aria-label="Messenger-এ শেয়ার করুন"
+                  >
+                    <FaFacebookMessenger className="w-5 h-5" />
+                  </button>
+
+                  {copiedLink && (
+                    <span
+                      className="text-xs font-bold px-2.5 py-1 rounded-full text-white animate-pulse"
+                      style={{ backgroundColor: "var(--sn-primary, #772B91)" }}
+                    >
+                      লিংক কপি হয়েছে!
+                    </span>
+                  )}
                 </div>
               </div>
             </div>

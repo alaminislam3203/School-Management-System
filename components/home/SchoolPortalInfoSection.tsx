@@ -196,12 +196,21 @@ export default function SchoolPortalInfoSection() {
                     <li key={`${card.title}-${item.label}`}>
                       <Link
                         href={item.href}
-                        className="inline-flex items-start gap-2 text-sm sm:text-[15px] font-semibold text-slate-700 hover:text-[#772B91] transition-colors group/link leading-snug"
+                        className="inline-flex items-start gap-2 text-sm sm:text-[15px] font-semibold text-slate-700 hover:text-[var(--sn-primary,#772B91)] transition-colors group/link leading-snug"
                       >
-                        <span className="text-[#772B91] text-base sm:text-lg leading-none mt-0.5 shrink-0 group-hover/link:translate-x-0.5 transition-transform">
+                        <span
+                          className="text-base sm:text-lg leading-none mt-0.5 shrink-0 group-hover/link:translate-x-0.5 transition-transform"
+                          style={{ color: "var(--sn-primary, #772B91)" }}
+                        >
                           ▸
                         </span>
-                        <span>{item.label}</span>
+                        <span className="relative inline-block pb-1">
+                          {item.label}
+                          <span
+                            className="absolute left-0 bottom-0 h-[2px] w-0 group-hover/link:w-full transition-all duration-300 ease-out rounded-full"
+                            style={{ backgroundColor: "var(--sn-primary, #772B91)" }}
+                          />
+                        </span>
                       </Link>
                     </li>
                   ))}
@@ -299,10 +308,19 @@ export default function SchoolPortalInfoSection() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-2.5 text-sm font-semibold text-slate-700 hover:text-[#772B91] transition-colors leading-snug"
+                  className="flex items-start gap-2.5 text-sm font-semibold text-slate-700 hover:text-[var(--sn-primary,#772B91)] transition-colors group/link leading-snug"
                 >
-                  <FaCircleCheck className="w-4 h-4 text-[#772B91] shrink-0 mt-0.5" />
-                  <span>{link.label}</span>
+                  <FaCircleCheck
+                    className="w-4 h-4 shrink-0 mt-0.5"
+                    style={{ color: "var(--sn-primary, #772B91)" }}
+                  />
+                  <span className="relative inline-block pb-1">
+                    {link.label}
+                    <span
+                      className="absolute left-0 bottom-0 h-[2px] w-0 group-hover/link:w-full transition-all duration-300 ease-out rounded-full"
+                      style={{ backgroundColor: "var(--sn-primary, #772B91)" }}
+                    />
+                  </span>
                 </a>
               </li>
             ))}

@@ -10,6 +10,12 @@ import { Toaster } from "react-hot-toast";
 import { migrateExistingQuestionsDir } from "@/lib/quizStorage";
 import { DEFAULT_APPEARANCE, generateAppearanceCss } from "@/lib/appearance";
 import { getSiteAppearance, scanLocalFontFaces } from "@/lib/appearanceServer";
+import { getDbSetting } from "@/lib/dbSettings";
+import {
+  DEFAULT_LANDING_CONTENT,
+  LandingContent,
+  normalizeLandingContent,
+} from "@/lib/defaultLandingContent";
 import {
   BRAND_KEYWORDS,
   SHOP_KEYWORDS,
@@ -132,92 +138,131 @@ export async function generateViewport(): Promise<Viewport> {
   };
 }
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://www.ncasn.com"),
-  applicationName: "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)",
-  alternates: {
-    canonical: "https://www.ncasn.com",
-    languages: {
-      "bn-BD": "https://www.ncasn.com",
-      "en-US": "https://www.ncasn.com",
+async function getDynamicBrandMeta() {
+  let lc: LandingContent = DEFAULT_LANDING_CONTENT;
+  try {
+    const raw = await getDbSetting<Partial<LandingContent> | null>(
+      "landing_content",
+      null,
+    );
+    if (raw) lc = normalizeLandingContent(raw);
+  } catch {}
+
+  const envUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXTAUTH_URL || "";
+  const siteUrl =
+    envUrl && !envUrl.includes("localhost") && !envUrl.includes("127.0.0.1")
+      ? envUrl.replace(/\/$/, "")
+      : "https://www.ncasn.com";
+
+  const shortName =
+    (lc as any)?.schoolName ||
+    (lc as any)?.brandName ||
+    "নীলফামারী ক্যাডেট একাডেমি";
+  const fullName = shortName.includes("Nilphamari")
+    ? shortName
+    : `${shortName} (Nilphamari Cadet Academy)`;
+  const phone =
+    (lc as any)?.phone || process.env.NEXT_PUBLIC_PHONE || "01723464173";
+  const email =
+    (lc as any)?.email ||
+    process.env.NEXT_PUBLIC_EMAIL ||
+    process.env.ADMIN_EMAIL ||
+    "ncasn2019@gmail.com";
+  const director =
+    (lc as any)?.chairman?.name ||
+    (lc as any)?.principal?.name ||
+    "মোঃ সুজন হোসেন";
+  const address =
+    (lc as any)?.address || "আনন্দবাবুর পুল, নীলফামারী সদর, নীলফামারী";
+
+  return { shortName, fullName, siteUrl, phone, email, director, address };
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const brand = await getDynamicBrandMeta();
+  return {
+    metadataBase: new URL(brand.siteUrl),
+    applicationName: brand.fullName,
+    alternates: {
+      canonical: brand.siteUrl,
+      languages: {
+        "bn-BD": brand.siteUrl,
+        "en-US": brand.siteUrl,
+      },
     },
-  },
-  title: {
-    default:
-      "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy) — প্লে–১০ম শ্রেণি স্কুল, অনলাইন MCQ, ১-ক্লিক প্রশ্ন তৈরি ও OMR স্ক্যানার",
-    template: "%s | নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)",
-  },
-  description:
-    "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy) — প্লে থেকে দশম শ্রেণির ডিজিটাল স্কুল ম্যানেজমেন্ট, অনলাইন ভর্তি, MCQ মডেল টেস্ট, ফলাফল পোর্টাল এবং শিক্ষক প্যানেলের স্মার্ট OMR স্ক্যানার ও PDF টুলস। হেল্পলাইন: ০১৭২৩৪৬৪১৭৩।",
-  keywords: Array.from(
-    new Set([
-      ...BRAND_KEYWORDS,
-      ...TEACHER_GLOBAL_KEYWORDS,
-      ...STUDENT_COACHING_KEYWORDS,
-      ...SHOP_KEYWORDS,
-    ]),
-  ),
-  authors: [
-    {
-      name: "মোঃ সুজন হোসেন",
-      url: "https://www.ncasn.com",
+    title: {
+      default: `${brand.fullName} — প্লে–১০ম শ্রেণি স্কুল, অনলাইন MCQ, ১-ক্লিক প্রশ্ন তৈরি ও OMR স্ক্যানার`,
+      template: `%s | ${brand.fullName}`,
     },
-  ],
-  creator: "মোঃ সুজন হোসেন ",
-  publisher: "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)",
-  category: "Education",
-  classification:
-    "Educational Institution, Online MCQ Examination & Coaching Management System",
-  icons: {
-    icon: [
-      { url: "/favicon.ico?v=2", sizes: "any" },
-      { url: "/icon.png?v=2", sizes: "512x512", type: "image/png" },
-      { url: "/icon.svg?v=2", type: "image/svg+xml" },
-    ],
-    apple: [
-      { url: "/apple-touch-icon.png?v=2", sizes: "180x180", type: "image/png" },
-    ],
-    shortcut: "/favicon.ico?v=2",
-  },
-  openGraph: {
-    title:
-      "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy) — শ্রেণি ৪-১২ কোচিং, ১-ক্লিক প্রশ্ন তৈরি ও OMR স্ক্যানার",
-    description:
-      "৪র্থ থেকে দ্বাদশ শ্রেণির অনলাইন MCQ মডেল টেস্ট, প্রিমিয়াম হ্যান্ডনোট ও রেজাল্টের পাশাপাশি শিক্ষক ও কোচিংয়ের জন্য ১-ক্লিক প্রশ্ন তৈরি, স্মার্ট OMR স্ক্যানার, স্মার্টবোর্ড ও PDF টুলস (৩ মাস ফ্রি ট্রায়াল)।",
-    url: "https://www.ncasn.com",
-    siteName: "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)",
-    images: [
+    description: `${brand.fullName} — প্লে থেকে দশম শ্রেণির ডিজিটাল স্কুল ম্যানেজমেন্ট, অনলাইন ভর্তি, MCQ মডেল টেস্ট, ফলাফল পোর্টাল এবং শিক্ষক প্যানেলের স্মার্ট OMR স্ক্যানার ও PDF টুলস। হেল্পলাইন: ${brand.phone}।`,
+    keywords: Array.from(
+      new Set([
+        ...BRAND_KEYWORDS,
+        ...TEACHER_GLOBAL_KEYWORDS,
+        ...STUDENT_COACHING_KEYWORDS,
+        ...SHOP_KEYWORDS,
+      ]),
+    ),
+    authors: [
       {
-        url: "https://www.ncasn.com/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy) — শিক্ষার্থী কোচিং ও স্মার্ট টিচার পোর্টাল",
+        name: brand.director,
+        url: brand.siteUrl,
       },
     ],
-    locale: "bn_BD",
-    alternateLocale: ["en_US"],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title:
-      "নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy) — প্রশ্ন তৈরি, OMR স্ক্যানার ও অনলাইন কোচিং",
-    description:
-      "১ ক্লিকে প্রশ্ন তৈরি, ক্যামেরা OMR চেকার, স্মার্টবোর্ড ও ৪র্থ-১২শ শ্রেণির অনলাইন MCQ, শিট ও রেজাল্ট প্ল্যাটফর্ম।",
-    images: ["https://www.ncasn.com/og-image.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+    creator: brand.director,
+    publisher: brand.fullName,
+    category: "Education",
+    classification:
+      "Educational Institution, School Management & Online MCQ Examination System",
+    icons: {
+      icon: [
+        { url: "/favicon.ico?v=2", sizes: "any" },
+        { url: "/icon.png?v=2", sizes: "512x512", type: "image/png" },
+        { url: "/icon.svg?v=2", type: "image/svg+xml" },
+      ],
+      apple: [
+        { url: "/apple-touch-icon.png?v=2", sizes: "180x180", type: "image/png" },
+      ],
+      shortcut: "/favicon.ico?v=2",
+    },
+    openGraph: {
+      title: `${brand.fullName} — প্লে–১০ম শ্রেণি স্কুল, ১-ক্লিক প্রশ্ন তৈরি ও OMR স্ক্যানার`,
+      description:
+        "প্লে থেকে দশম শ্রেণির অনলাইন ভর্তি, MCQ মডেল টেস্ট, হ্যান্ডনোট ও রেজাল্টের পাশাপাশি শিক্ষক প্যানেলের ১-ক্লিক প্রশ্ন তৈরি, স্মার্ট OMR স্ক্যানার, স্মার্টবোর্ড ও PDF টুলস।",
+      url: brand.siteUrl,
+      siteName: brand.fullName,
+      images: [
+        {
+          url: `${brand.siteUrl}/og-image.png`,
+          width: 1200,
+          height: 630,
+          alt: `${brand.fullName} — ডিজিটাল স্কুল ম্যানেজমেন্ট ও স্মার্ট টিচার পোর্টাল`,
+        },
+      ],
+      locale: "bn_BD",
+      alternateLocale: ["en_US"],
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${brand.fullName} — প্রশ্ন তৈরি, OMR স্ক্যানার ও স্কুল ম্যানেজমেন্ট`,
+      description:
+        "১ ক্লিকে প্রশ্ন তৈরি, ক্যামেরা OMR চেকার, স্মার্টবোর্ড ও প্লে–১০ম শ্রেণির অনলাইন MCQ, শিট ও রেজাল্ট প্ল্যাটফর্ম।",
+      images: [`${brand.siteUrl}/og-image.png`],
+    },
+    robots: {
       index: true,
       follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
     },
-  },
-};
+  };
+}
 
 // Rich Structured Data (JSON-LD) for Google, Bing & AI Engines (ChatGPT, Gemini, Perplexity)
 const organizationJsonLd = {

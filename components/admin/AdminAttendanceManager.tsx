@@ -235,7 +235,7 @@ export default function AdminAttendanceManager() {
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-slate-500 mt-1">
-              ৪র্থ থেকে ১২শ শ্রেণি — শুধুমাত্র অ্যাডমিন প্যানেল থেকে প্রতিদিনের
+              প্লে থেকে ১০ম শ্রেণি — শুধুমাত্র অ্যাডমিন প্যানেল থেকে প্রতিদিনের
               রোল ভিত্তিক হাজিরা এন্ট্রি ও সংরক্ষণ
             </p>
           </div>
@@ -279,18 +279,23 @@ export default function AdminAttendanceManager() {
 
         {/* Class Quick Selector Pills */}
         <div className="flex items-center gap-2 overflow-x-auto pb-1">
-          {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((cls) => (
+          {[
+            { g: -2, l: "Play" },
+            { g: -1, l: "Nursery" },
+            { g: 0, l: "KG" },
+            ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((c) => ({ g: c, l: `Class ${c}` })),
+          ].map((cls) => (
             <button
-              key={cls}
+              key={cls.g}
               type="button"
-              onClick={() => setSelectedClass(cls)}
-              className={`px-4 py-2 rounded-sm text-xs font-bold transition whitespace-nowrap ${
-                selectedClass === cls
+              onClick={() => setSelectedClass(cls.g)}
+              className={`px-3.5 py-2 rounded-sm text-xs font-bold transition whitespace-nowrap ${
+                selectedClass === cls.g
                   ? "bg-[#772B91] text-white shadow-xs"
                   : "bg-slate-100 text-slate-700 hover:bg-red-50 hover:text-[#C8102E]"
               }`}
             >
-              Class {cls}
+              {cls.l}
             </button>
           ))}
         </div>
@@ -300,13 +305,19 @@ export default function AdminAttendanceManager() {
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
               <FaGraduationCap className="text-[#772B91]" /> শ্রেণি নির্বাচন
-              (Class 4-12)
+              (প্লে - ১০ম শ্রেণি)
             </label>
             <select
               value={selectedClass}
               onChange={(e) => setSelectedClass(parseInt(e.target.value))}
               className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-[#C8102E]/20 focus:outline-none"
             >
+              <option value={-2}>প্লে (Play)</option>
+              <option value={-1}>নার্সারি (Nursery)</option>
+              <option value={0}>কেজি (KG)</option>
+              <option value={1}>১ম শ্রেণি</option>
+              <option value={2}>২য় শ্রেণি</option>
+              <option value={3}>৩য় শ্রেণি</option>
               <option value={4}>৪র্থ শ্রেণি</option>
               <option value={5}>৫ম শ্রেণি</option>
               <option value={6}>৬ষ্ঠ শ্রেণি</option>
@@ -314,8 +325,6 @@ export default function AdminAttendanceManager() {
               <option value={8}>৮ম শ্রেণি</option>
               <option value={9}>৯ম শ্রেণি</option>
               <option value={10}>১০ম শ্রেণি</option>
-              <option value={11}>একাদশ শ্রেণি</option>
-              <option value={12}>দ্বাদশ শ্রেণি</option>
             </select>
           </div>
 

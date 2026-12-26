@@ -518,6 +518,12 @@ export default function AddPdfForm({
                   }
                   className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-brand-500 focus:bg-white transition"
                 >
+                  <option value={-2}>প্লে (Play)</option>
+                  <option value={-1}>নার্সারি (Nursery)</option>
+                  <option value={0}>কেজি (KG)</option>
+                  <option value={1}>১ম শ্রেণি</option>
+                  <option value={2}>২য় শ্রেণি</option>
+                  <option value={3}>৩য় শ্রেণি</option>
                   <option value={4}>৪র্থ শ্রেণি</option>
                   <option value={5}>৫ম শ্রেণি</option>
                   <option value={6}>৬ষ্ঠ শ্রেণি</option>
@@ -525,8 +531,6 @@ export default function AddPdfForm({
                   <option value={8}>৮ম শ্রেণি</option>
                   <option value={9}>৯ম শ্রেণি</option>
                   <option value={10}>১০ম শ্রেণি</option>
-                  <option value={11}>একাদশ শ্রেণি (HSC ১ম)</option>
-                  <option value={12}>দ্বাদশ শ্রেণি (HSC ২য়)</option>
                 </select>
               </div>
 
@@ -720,7 +724,7 @@ export default function AddPdfForm({
             >
               সব ({pdfs.length})
             </button>
-            {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((cls) => (
+            {[-2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((cls) => (
               <button
                 key={cls}
                 type="button"

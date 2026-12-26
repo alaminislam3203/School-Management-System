@@ -380,12 +380,17 @@ export default function AdminQuestionBankManager() {
                 onChange={(e) => setClassGrade(Number(e.target.value))}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white"
               >
-                {[6, 7, 8, 9, 10, 11, 12].map((g) => (
-                  <option key={g} value={g}>
-                    শ্রেণি {g}
+                {[
+                  { g: -2, l: "প্লে (Play)" },
+                  { g: -1, l: "নার্সারি (Nursery)" },
+                  { g: 0, l: "কেজি (KG)" },
+                  ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((c) => ({ g: c, l: `শ্রেণি ${c}` })),
+                ].map((item) => (
+                  <option key={item.g} value={item.g}>
+                    {item.l}
                   </option>
                 ))}
-                <option value={0}>ভর্তি পরীক্ষা (Admission)</option>
+                <option value={99}>ভর্তি পরীক্ষা (Admission)</option>
               </select>
             </div>
 

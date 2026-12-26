@@ -224,8 +224,8 @@ function PhotoAvatar({
     shape === "circle"
       ? "rounded-full"
       : shape === "square"
-      ? "rounded-none"
-      : "rounded-md";
+        ? "rounded-none"
+        : "rounded-md";
 
   return (
     <div
@@ -235,7 +235,11 @@ function PhotoAvatar({
       {photo ? (
         <img src={photo} alt={name} className="w-full h-full object-cover" />
       ) : (
-        <svg viewBox="0 0 64 64" className="w-3/4 h-3/4 text-slate-300" fill="currentColor">
+        <svg
+          viewBox="0 0 64 64"
+          className="w-3/4 h-3/4 text-slate-300"
+          fill="currentColor"
+        >
           <circle cx="32" cy="22" r="12" />
           <path d="M12 56c0-11 9-18 20-18s20 7 20 18H12z" />
         </svg>
@@ -255,7 +259,9 @@ function CardInfoRows({
   compact?: boolean;
   centered?: boolean;
 }) {
-  const rowCls = compact ? "text-[7.2px] leading-[1.32]" : "text-[8.2px] leading-[1.36]";
+  const rowCls = compact
+    ? "text-[7.2px] leading-[1.32]"
+    : "text-[8.2px] leading-[1.36]";
   const lblCls = "text-slate-400 font-semibold";
   const valCls = "text-slate-800 font-bold";
 
@@ -263,13 +269,16 @@ function CardInfoRows({
     person.role === "teacher"
       ? "Subject"
       : person.role === "guardian"
-      ? "Student"
-      : "Father";
+        ? "Student"
+        : "Father";
   const secondLabel = person.role === "teacher" ? "Desig" : "Class";
 
   if (centered) {
     return (
-      <div className={`space-y-0.5 text-center ${rowCls}`} style={{ fontFamily: s.bodyFont }}>
+      <div
+        className={`space-y-0.5 text-center ${rowCls}`}
+        style={{ fontFamily: s.bodyFont }}
+      >
         {s.showFather && (
           <div className="truncate">
             <span className={lblCls}>{firstLabel} </span>
@@ -291,7 +300,9 @@ function CardInfoRows({
         {s.showBloodGroup && person.bloodGroup && person.bloodGroup !== "—" && (
           <div>
             <span className={lblCls}>Blood </span>
-            <span className="text-rose-700 font-black">{person.bloodGroup}</span>
+            <span className="text-rose-700 font-black">
+              {person.bloodGroup}
+            </span>
           </div>
         )}
         {s.showMobile && (
@@ -310,7 +321,10 @@ function CardInfoRows({
   }
 
   return (
-    <div className={`space-y-[1.5px] ${rowCls}`} style={{ fontFamily: s.bodyFont }}>
+    <div
+      className={`space-y-[1.5px] ${rowCls}`}
+      style={{ fontFamily: s.bodyFont }}
+    >
       {s.showFather && (
         <div className="grid grid-cols-[40px_1fr] gap-1 items-baseline">
           <span className={lblCls}>{firstLabel}</span>
@@ -346,7 +360,9 @@ function CardInfoRows({
       {s.showAddress && (
         <div className="grid grid-cols-[40px_1fr] gap-1 items-start">
           <span className={lblCls}>Address</span>
-          <span className={`${valCls} line-clamp-2 leading-[1.22]`}>{person.address}</span>
+          <span className={`${valCls} line-clamp-2 leading-[1.22]`}>
+            {person.address}
+          </span>
         </div>
       )}
     </div>
@@ -371,8 +387,8 @@ function IdCardFront({
     person.role === "teacher"
       ? "TEACHER ID CARD"
       : person.role === "guardian"
-      ? "GUARDIAN PASS"
-      : "STUDENT ID CARD";
+        ? "GUARDIAN PASS"
+        : "STUDENT ID CARD";
 
   const sizeClass = isVert ? "w-[53mm] h-[87mm]" : "w-[87mm] h-[53mm]";
   const pColor = s.primaryColor;
@@ -397,7 +413,11 @@ function IdCardFront({
       className="px-2.5 py-[1.5px] rounded text-[8px] font-mono font-black tracking-wider inline-block"
       style={
         outlined
-          ? { border: `1.2px solid ${bg}`, color: bg, backgroundColor: "#ffffff" }
+          ? {
+              border: `1.2px solid ${bg}`,
+              color: bg,
+              backgroundColor: "#ffffff",
+            }
           : { backgroundColor: bg, color: text }
       }
     >
@@ -415,7 +435,10 @@ function IdCardFront({
           {Watermark}
           <div
             className="w-[33%] h-full flex flex-col items-center justify-center gap-2 p-2 shrink-0 relative z-10"
-            style={{ backgroundColor: pColor, borderRight: `2.5px solid ${aColor}` }}
+            style={{
+              backgroundColor: pColor,
+              borderRight: `2.5px solid ${aColor}`,
+            }}
           >
             <PhotoAvatar
               photo={person.photo}
@@ -428,16 +451,28 @@ function IdCardFront({
           </div>
           <div className="flex-1 p-2.5 flex flex-col justify-between relative z-10 min-w-0">
             <div className="flex items-center gap-2 border-b border-slate-200 pb-1.5">
-              <img src="/logo.png" alt="" className="w-7 h-7 rounded-full object-contain bg-white border border-slate-200 p-0.5 shrink-0" />
+              <img
+                src="/logo.png"
+                alt=""
+                className="w-7 h-7 rounded-full object-contain bg-white border border-slate-200 p-0.5 shrink-0"
+              />
               <div className="min-w-0">
-                <div className="text-[10.5px] font-black text-slate-900 truncate" style={{ fontFamily: s.headingFont }}>
+                <div
+                  className="text-[10.5px] font-black text-slate-900 truncate"
+                  style={{ fontFamily: s.headingFont }}
+                >
                   {s.schoolNameEn}
                 </div>
-                <div className="text-[7px] text-slate-500 truncate">{s.addressEn}</div>
+                <div className="text-[7px] text-slate-500 truncate">
+                  {s.addressEn}
+                </div>
               </div>
             </div>
             <div className="space-y-1 my-auto">
-              <div className="text-[11px] font-black truncate" style={{ color: pColor, fontFamily: s.headingFont }}>
+              <div
+                className="text-[11px] font-black truncate"
+                style={{ color: pColor, fontFamily: s.headingFont }}
+              >
                 {person.name}
               </div>
               <CardInfoRows person={person} s={s} compact={mini} />
@@ -454,27 +489,45 @@ function IdCardFront({
 
     if (tpl === "h-curve") {
       return (
-        <div className={`${sizeClass} bg-white rounded-xl overflow-hidden relative shadow-sm border border-slate-200 flex flex-col justify-between select-none`}>
+        <div
+          className={`${sizeClass} bg-white rounded-xl overflow-hidden relative shadow-sm border border-slate-200 flex flex-col justify-between select-none`}
+        >
           {Watermark}
           <div className="relative h-[15mm] shrink-0 z-10">
-            <svg viewBox="0 0 330 60" preserveAspectRatio="none" className="w-full h-full block">
+            <svg
+              viewBox="0 0 330 60"
+              preserveAspectRatio="none"
+              className="w-full h-full block"
+            >
               <path d="M0 0 H330 V42 Q165 65 0 42 Z" fill={aColor} />
               <path d="M0 0 H330 V37 Q165 60 0 37 Z" fill={pColor} />
             </svg>
             <div className="absolute inset-0 flex items-center justify-center gap-2 px-3 pb-1.5">
-              <img src="/logo.png" alt="" className="w-7 h-7 rounded-full bg-white p-0.5 object-contain shrink-0" />
+              <img
+                src="/logo.png"
+                alt=""
+                className="w-7 h-7 rounded-full bg-white p-0.5 object-contain shrink-0"
+              />
               <div className="text-white min-w-0">
-                <div className="text-[10.5px] font-black leading-tight truncate" style={{ fontFamily: s.headingFont }}>
+                <div
+                  className="text-[10.5px] font-black leading-tight truncate"
+                  style={{ fontFamily: s.headingFont }}
+                >
                   {s.schoolNameEn}
                 </div>
-                <div className="text-[7px] text-white/80 truncate">{s.addressEn}</div>
+                <div className="text-[7px] text-white/80 truncate">
+                  {s.addressEn}
+                </div>
               </div>
             </div>
           </div>
 
           <div className="flex-1 px-3 py-1.5 flex items-center gap-2.5 relative z-10 min-h-0">
             <div className="flex-1 min-w-0 space-y-1">
-              <div className="text-[11px] font-black border-b border-slate-200 pb-0.5 truncate" style={{ color: pColor, fontFamily: s.headingFont }}>
+              <div
+                className="text-[11px] font-black border-b border-slate-200 pb-0.5 truncate"
+                style={{ color: pColor, fontFamily: s.headingFont }}
+              >
                 {person.name}
               </div>
               <CardInfoRows person={person} s={s} compact={mini} />
@@ -502,20 +555,35 @@ function IdCardFront({
 
     if (tpl === "h-slant") {
       return (
-        <div className={`${sizeClass} bg-white rounded-xl overflow-hidden relative shadow-sm border border-slate-200 flex flex-col justify-between select-none`}>
+        <div
+          className={`${sizeClass} bg-white rounded-xl overflow-hidden relative shadow-sm border border-slate-200 flex flex-col justify-between select-none`}
+        >
           {Watermark}
           <div className="relative h-[13.5mm] shrink-0 z-10">
-            <svg viewBox="0 0 330 54" preserveAspectRatio="none" className="w-full h-full block">
+            <svg
+              viewBox="0 0 330 54"
+              preserveAspectRatio="none"
+              className="w-full h-full block"
+            >
               <polygon points="0,0 330,0 330,36 0,52" fill={aColor} />
               <polygon points="0,0 330,0 330,32 0,48" fill={pColor} />
             </svg>
             <div className="absolute inset-0 flex items-center gap-2 px-3 pb-1.5">
-              <img src="/logo.png" alt="" className="w-7 h-7 rounded-full bg-white p-0.5 object-contain shrink-0" />
+              <img
+                src="/logo.png"
+                alt=""
+                className="w-7 h-7 rounded-full bg-white p-0.5 object-contain shrink-0"
+              />
               <div className="text-white min-w-0">
-                <div className="text-[10.5px] font-black leading-tight truncate" style={{ fontFamily: s.headingFont }}>
+                <div
+                  className="text-[10.5px] font-black leading-tight truncate"
+                  style={{ fontFamily: s.headingFont }}
+                >
                   {s.schoolNameEn}
                 </div>
-                <div className="text-[7px] text-white/80 truncate">{s.addressEn}</div>
+                <div className="text-[7px] text-white/80 truncate">
+                  {s.addressEn}
+                </div>
               </div>
             </div>
           </div>
@@ -532,7 +600,10 @@ function IdCardFront({
               <IdPill />
             </div>
             <div className="flex-1 min-w-0 space-y-1">
-              <div className="text-[11px] font-black border-b border-slate-200 pb-0.5 truncate" style={{ color: pColor, fontFamily: s.headingFont }}>
+              <div
+                className="text-[11px] font-black border-b border-slate-200 pb-0.5 truncate"
+                style={{ color: pColor, fontFamily: s.headingFont }}
+              >
                 {person.name}
               </div>
               <CardInfoRows person={person} s={s} compact={mini} />
@@ -562,13 +633,25 @@ function IdCardFront({
             className="flex-1 rounded-lg p-2 flex flex-col justify-between relative z-10"
             style={{ border: `1px solid ${aColor}` }}
           >
-            <div className="flex items-center justify-center gap-2 border-b pb-1" style={{ borderColor: aColor }}>
-              <img src="/logo.png" alt="" className="w-6 h-6 rounded-full object-contain shrink-0" />
+            <div
+              className="flex items-center justify-center gap-2 border-b pb-1"
+              style={{ borderColor: aColor }}
+            >
+              <img
+                src="/logo.png"
+                alt=""
+                className="w-6 h-6 rounded-full object-contain shrink-0"
+              />
               <div className="min-w-0">
-                <div className="text-[10.5px] font-black truncate" style={{ color: pColor, fontFamily: s.headingFont }}>
+                <div
+                  className="text-[10.5px] font-black truncate"
+                  style={{ color: pColor, fontFamily: s.headingFont }}
+                >
                   {s.schoolNameEn}
                 </div>
-                <div className="text-[6.8px] text-slate-500 truncate">{s.addressEn}</div>
+                <div className="text-[6.8px] text-slate-500 truncate">
+                  {s.addressEn}
+                </div>
               </div>
             </div>
             <div className="flex items-center gap-2.5 my-auto">
@@ -583,7 +666,10 @@ function IdCardFront({
                 <IdPill />
               </div>
               <div className="flex-1 min-w-0 space-y-0.5">
-                <div className="text-[10.5px] font-black truncate" style={{ color: pColor, fontFamily: s.headingFont }}>
+                <div
+                  className="text-[10.5px] font-black truncate"
+                  style={{ color: pColor, fontFamily: s.headingFont }}
+                >
                   {person.name}
                 </div>
                 <CardInfoRows person={person} s={s} compact={mini} />
@@ -601,24 +687,41 @@ function IdCardFront({
 
     if (tpl === "h-corner") {
       return (
-        <div className={`${sizeClass} bg-white rounded-xl overflow-hidden relative shadow-sm border border-slate-200 flex flex-col justify-between p-2.5 select-none`}>
+        <div
+          className={`${sizeClass} bg-white rounded-xl overflow-hidden relative shadow-sm border border-slate-200 flex flex-col justify-between p-2.5 select-none`}
+        >
           {Watermark}
-          <svg viewBox="0 0 80 80" className="w-12 h-12 absolute top-0 right-0 pointer-events-none">
+          <svg
+            viewBox="0 0 80 80"
+            className="w-12 h-12 absolute top-0 right-0 pointer-events-none"
+          >
             <polygon points="15,0 80,0 80,65" fill={pColor} />
             <polygon points="0,0 15,0 80,65 80,75" fill={aColor} />
           </svg>
-          <svg viewBox="0 0 80 80" className="w-12 h-12 absolute bottom-0 left-0 pointer-events-none">
+          <svg
+            viewBox="0 0 80 80"
+            className="w-12 h-12 absolute bottom-0 left-0 pointer-events-none"
+          >
             <polygon points="0,15 0,80 65,80" fill={pColor} />
             <polygon points="0,5 65,80 75,80 0,15" fill={aColor} />
           </svg>
 
           <div className="flex items-center justify-center gap-2 relative z-10 pr-6">
-            <img src="/logo.png" alt="" className="w-6 h-6 rounded-full object-contain shrink-0" />
+            <img
+              src="/logo.png"
+              alt=""
+              className="w-6 h-6 rounded-full object-contain shrink-0"
+            />
             <div className="min-w-0">
-              <div className="text-[10.5px] font-black truncate" style={{ color: pColor, fontFamily: s.headingFont }}>
+              <div
+                className="text-[10.5px] font-black truncate"
+                style={{ color: pColor, fontFamily: s.headingFont }}
+              >
                 {s.schoolNameEn}
               </div>
-              <div className="text-[6.8px] text-slate-500 truncate">{s.addressEn}</div>
+              <div className="text-[6.8px] text-slate-500 truncate">
+                {s.addressEn}
+              </div>
             </div>
           </div>
 
@@ -634,7 +737,10 @@ function IdCardFront({
               <IdPill />
             </div>
             <div className="flex-1 min-w-0 space-y-0.5">
-              <div className="text-[10.5px] font-black border-b border-slate-200 pb-0.5 truncate" style={{ color: pColor, fontFamily: s.headingFont }}>
+              <div
+                className="text-[10.5px] font-black border-b border-slate-200 pb-0.5 truncate"
+                style={{ color: pColor, fontFamily: s.headingFont }}
+              >
                 {person.name}
               </div>
               <CardInfoRows person={person} s={s} compact={mini} />
@@ -652,18 +758,35 @@ function IdCardFront({
 
     if (tpl === "h-bar") {
       return (
-        <div className={`${sizeClass} bg-white rounded-xl overflow-hidden relative shadow-sm border border-slate-200 flex select-none`}>
+        <div
+          className={`${sizeClass} bg-white rounded-xl overflow-hidden relative shadow-sm border border-slate-200 flex select-none`}
+        >
           {Watermark}
-          <div className="w-[4.5mm] h-full shrink-0" style={{ backgroundColor: pColor }} />
-          <div className="w-[1mm] h-full shrink-0" style={{ backgroundColor: aColor }} />
+          <div
+            className="w-[4.5mm] h-full shrink-0"
+            style={{ backgroundColor: pColor }}
+          />
+          <div
+            className="w-[1mm] h-full shrink-0"
+            style={{ backgroundColor: aColor }}
+          />
           <div className="flex-1 p-2.5 flex flex-col justify-between relative z-10 min-w-0">
             <div className="flex items-center gap-2 border-b border-slate-200 pb-1">
-              <img src="/logo.png" alt="" className="w-6 h-6 rounded-full object-contain shrink-0" />
+              <img
+                src="/logo.png"
+                alt=""
+                className="w-6 h-6 rounded-full object-contain shrink-0"
+              />
               <div className="min-w-0">
-                <div className="text-[10.5px] font-black truncate" style={{ color: pColor, fontFamily: s.headingFont }}>
+                <div
+                  className="text-[10.5px] font-black truncate"
+                  style={{ color: pColor, fontFamily: s.headingFont }}
+                >
                   {s.schoolNameEn}
                 </div>
-                <div className="text-[6.8px] text-slate-500 truncate">{s.addressEn}</div>
+                <div className="text-[6.8px] text-slate-500 truncate">
+                  {s.addressEn}
+                </div>
               </div>
             </div>
             <div className="flex items-center gap-2.5 my-auto">
@@ -678,7 +801,10 @@ function IdCardFront({
                 <IdPill />
               </div>
               <div className="flex-1 min-w-0 space-y-0.5">
-                <div className="text-[10.5px] font-black truncate" style={{ color: pColor, fontFamily: s.headingFont }}>
+                <div
+                  className="text-[10.5px] font-black truncate"
+                  style={{ color: pColor, fontFamily: s.headingFont }}
+                >
                   {person.name}
                 </div>
                 <CardInfoRows person={person} s={s} compact={mini} />
@@ -696,18 +822,32 @@ function IdCardFront({
 
     // Default: h-classic
     return (
-      <div className={`${sizeClass} bg-white rounded-xl overflow-hidden relative shadow-sm border border-slate-200 flex flex-col justify-between select-none`}>
+      <div
+        className={`${sizeClass} bg-white rounded-xl overflow-hidden relative shadow-sm border border-slate-200 flex flex-col justify-between select-none`}
+      >
         {Watermark}
         <div
           className="px-3 py-1.5 flex items-center justify-center gap-2 relative z-10"
-          style={{ backgroundColor: pColor, borderBottom: `2px solid ${aColor}` }}
+          style={{
+            backgroundColor: pColor,
+            borderBottom: `2px solid ${aColor}`,
+          }}
         >
-          <img src="/logo.png" alt="" className="w-7 h-7 rounded-full bg-white p-0.5 object-contain shrink-0" />
+          <img
+            src="/logo.png"
+            alt=""
+            className="w-7 h-7 rounded-full bg-white p-0.5 object-contain shrink-0"
+          />
           <div className="text-white min-w-0">
-            <div className="text-[10.5px] font-black leading-tight truncate" style={{ fontFamily: s.headingFont }}>
+            <div
+              className="text-[10.5px] font-black leading-tight truncate"
+              style={{ fontFamily: s.headingFont }}
+            >
               {s.schoolNameEn}
             </div>
-            <div className="text-[7px] text-white/80 truncate">{s.addressEn}</div>
+            <div className="text-[7px] text-white/80 truncate">
+              {s.addressEn}
+            </div>
           </div>
         </div>
 
@@ -723,7 +863,10 @@ function IdCardFront({
             <IdPill />
           </div>
           <div className="flex-1 min-w-0 space-y-1">
-            <div className="text-[11px] font-black border-b border-slate-200 pb-0.5 truncate" style={{ color: pColor, fontFamily: s.headingFont }}>
+            <div
+              className="text-[11px] font-black border-b border-slate-200 pb-0.5 truncate"
+              style={{ color: pColor, fontFamily: s.headingFont }}
+            >
               {person.name}
             </div>
             <CardInfoRows person={person} s={s} compact={mini} />
@@ -745,20 +888,35 @@ function IdCardFront({
   // VERTICAL TEMPLATES
   if (tpl === "v-arc") {
     return (
-      <div className={`${sizeClass} bg-white rounded-xl overflow-hidden relative shadow-sm border border-slate-200 flex flex-col justify-between select-none`}>
+      <div
+        className={`${sizeClass} bg-white rounded-xl overflow-hidden relative shadow-sm border border-slate-200 flex flex-col justify-between select-none`}
+      >
         {Watermark}
         <div className="relative h-[22mm] shrink-0 z-10">
-          <svg viewBox="0 0 200 84" preserveAspectRatio="none" className="w-full h-full block">
+          <svg
+            viewBox="0 0 200 84"
+            preserveAspectRatio="none"
+            className="w-full h-full block"
+          >
             <path d="M0 0 H200 V58 Q100 84 0 58 Z" fill={aColor} />
             <path d="M0 0 H200 V54 Q100 80 0 54 Z" fill={pColor} />
           </svg>
           <div className="absolute top-2 inset-x-2 flex items-center justify-center gap-1.5">
-            <img src="/logo.png" alt="" className="w-6 h-6 rounded-full bg-white p-0.5 object-contain shrink-0" />
+            <img
+              src="/logo.png"
+              alt=""
+              className="w-6 h-6 rounded-full bg-white p-0.5 object-contain shrink-0"
+            />
             <div className="text-white min-w-0">
-              <div className="text-[9.5px] font-black leading-tight truncate" style={{ fontFamily: s.headingFont }}>
+              <div
+                className="text-[9.5px] font-black leading-tight truncate"
+                style={{ fontFamily: s.headingFont }}
+              >
                 {s.schoolNameEn}
               </div>
-              <div className="text-[6.5px] text-white/80 truncate">{s.addressEn}</div>
+              <div className="text-[6.5px] text-white/80 truncate">
+                {s.addressEn}
+              </div>
             </div>
           </div>
         </div>
@@ -772,13 +930,19 @@ function IdCardFront({
             sizeClass="w-[21mm] h-[21mm]"
           />
           <IdPill bg={aColor} text="#ffffff" />
-          <div className="text-[11px] font-black text-center leading-tight truncate w-full" style={{ color: pColor, fontFamily: s.headingFont }}>
+          <div
+            className="text-[11px] font-black text-center leading-tight truncate w-full"
+            style={{ color: pColor, fontFamily: s.headingFont }}
+          >
             {person.name}
           </div>
           <CardInfoRows person={person} s={s} compact={mini} centered />
         </div>
 
-        <div className="px-2 py-1.5 border-t text-center text-[6.5px] font-bold text-slate-600 relative z-10" style={{ borderColor: aColor }}>
+        <div
+          className="px-2 py-1.5 border-t text-center text-[6.5px] font-bold text-slate-600 relative z-10"
+          style={{ borderColor: aColor }}
+        >
           <div style={{ color: pColor }}>{roleTitle}</div>
           {s.showValidTill && <div>Valid till {s.validTill}</div>}
         </div>
@@ -788,20 +952,34 @@ function IdCardFront({
 
   if (tpl === "v-ribbon") {
     return (
-      <div className={`${sizeClass} bg-white rounded-xl overflow-hidden relative shadow-sm border border-slate-200 flex flex-col justify-between select-none`}>
+      <div
+        className={`${sizeClass} bg-white rounded-xl overflow-hidden relative shadow-sm border border-slate-200 flex flex-col justify-between select-none`}
+      >
         {Watermark}
         <div className="px-2 pt-2.5 pb-1.5 flex items-center justify-center gap-1.5 relative z-10">
-          <img src="/logo.png" alt="" className="w-6 h-6 rounded-full object-contain shrink-0" />
+          <img
+            src="/logo.png"
+            alt=""
+            className="w-6 h-6 rounded-full object-contain shrink-0"
+          />
           <div className="min-w-0">
-            <div className="text-[9.5px] font-black leading-tight truncate" style={{ color: pColor, fontFamily: s.headingFont }}>
+            <div
+              className="text-[9.5px] font-black leading-tight truncate"
+              style={{ color: pColor, fontFamily: s.headingFont }}
+            >
               {s.schoolNameEn}
             </div>
-            <div className="text-[6.5px] text-slate-500 truncate">{s.addressEn}</div>
+            <div className="text-[6.5px] text-slate-500 truncate">
+              {s.addressEn}
+            </div>
           </div>
         </div>
 
         <div className="relative flex flex-col items-center justify-center py-1 z-10">
-          <div className="absolute inset-x-0 h-[12mm] top-1/2 -translate-y-1/2" style={{ backgroundColor: pColor }} />
+          <div
+            className="absolute inset-x-0 h-[12mm] top-1/2 -translate-y-1/2"
+            style={{ backgroundColor: pColor }}
+          />
           <div className="relative z-10">
             <PhotoAvatar
               photo={person.photo}
@@ -815,15 +993,23 @@ function IdCardFront({
 
         <div className="flex-1 px-2.5 py-1 flex flex-col items-center justify-center gap-1 relative z-10">
           <IdPill />
-          <div className="text-[11px] font-black text-center truncate w-full" style={{ color: pColor, fontFamily: s.headingFont }}>
+          <div
+            className="text-[11px] font-black text-center truncate w-full"
+            style={{ color: pColor, fontFamily: s.headingFont }}
+          >
             {person.name}
           </div>
           <CardInfoRows person={person} s={s} compact={mini} centered />
         </div>
 
-        <div className="px-2 py-1.5 text-center text-white text-[6.5px] font-bold relative z-10" style={{ backgroundColor: pColor }}>
+        <div
+          className="px-2 py-1.5 text-center text-white text-[6.5px] font-bold relative z-10"
+          style={{ backgroundColor: pColor }}
+        >
           <div>{roleTitle}</div>
-          {s.showValidTill && <div className="text-white/80">Valid till {s.validTill}</div>}
+          {s.showValidTill && (
+            <div className="text-white/80">Valid till {s.validTill}</div>
+          )}
         </div>
       </div>
     );
@@ -831,16 +1017,34 @@ function IdCardFront({
 
   if (tpl === "v-frame") {
     return (
-      <div className={`${sizeClass} bg-white rounded-xl p-1.5 relative shadow-sm flex flex-col select-none`} style={{ border: `2px solid ${pColor}` }}>
+      <div
+        className={`${sizeClass} bg-white rounded-xl p-1.5 relative shadow-sm flex flex-col select-none`}
+        style={{ border: `2px solid ${pColor}` }}
+      >
         {Watermark}
-        <div className="flex-1 rounded-lg p-2 flex flex-col justify-between relative z-10" style={{ border: `1.2px solid ${aColor}` }}>
-          <div className="flex items-center justify-center gap-1.5 border-b pb-1" style={{ borderColor: aColor }}>
-            <img src="/logo.png" alt="" className="w-6 h-6 rounded-full object-contain shrink-0" />
+        <div
+          className="flex-1 rounded-lg p-2 flex flex-col justify-between relative z-10"
+          style={{ border: `1.2px solid ${aColor}` }}
+        >
+          <div
+            className="flex items-center justify-center gap-1.5 border-b pb-1"
+            style={{ borderColor: aColor }}
+          >
+            <img
+              src="/logo.png"
+              alt=""
+              className="w-6 h-6 rounded-full object-contain shrink-0"
+            />
             <div className="min-w-0">
-              <div className="text-[9.5px] font-black truncate" style={{ color: pColor, fontFamily: s.headingFont }}>
+              <div
+                className="text-[9.5px] font-black truncate"
+                style={{ color: pColor, fontFamily: s.headingFont }}
+              >
                 {s.schoolNameEn}
               </div>
-              <div className="text-[6.5px] text-slate-500 truncate">{s.addressEn}</div>
+              <div className="text-[6.5px] text-slate-500 truncate">
+                {s.addressEn}
+              </div>
             </div>
           </div>
 
@@ -853,7 +1057,10 @@ function IdCardFront({
               sizeClass="w-[20mm] h-[23mm]"
             />
             <IdPill outlined />
-            <div className="text-[11px] font-black text-center truncate w-full" style={{ color: pColor, fontFamily: s.headingFont }}>
+            <div
+              className="text-[11px] font-black text-center truncate w-full"
+              style={{ color: pColor, fontFamily: s.headingFont }}
+            >
               {person.name}
             </div>
             <CardInfoRows person={person} s={s} compact={mini} centered />
@@ -870,19 +1077,30 @@ function IdCardFront({
 
   if (tpl === "v-badge") {
     return (
-      <div className={`${sizeClass} bg-white rounded-xl overflow-hidden relative shadow-sm border border-slate-200 flex flex-col justify-between select-none`}>
+      <div
+        className={`${sizeClass} bg-white rounded-xl overflow-hidden relative shadow-sm border border-slate-200 flex flex-col justify-between select-none`}
+      >
         {Watermark}
         <div
           className="px-2 pt-3 pb-6 flex flex-col items-center gap-2 relative z-10"
           style={{ backgroundColor: `${pColor}12` }}
         >
           <div className="flex items-center justify-center gap-1.5 w-full">
-            <img src="/logo.png" alt="" className="w-6 h-6 rounded-full object-contain shrink-0" />
+            <img
+              src="/logo.png"
+              alt=""
+              className="w-6 h-6 rounded-full object-contain shrink-0"
+            />
             <div className="min-w-0">
-              <div className="text-[9.5px] font-black truncate" style={{ color: pColor, fontFamily: s.headingFont }}>
+              <div
+                className="text-[9.5px] font-black truncate"
+                style={{ color: pColor, fontFamily: s.headingFont }}
+              >
                 {s.schoolNameEn}
               </div>
-              <div className="text-[6.5px] text-slate-500 truncate">{s.addressEn}</div>
+              <div className="text-[6.5px] text-slate-500 truncate">
+                {s.addressEn}
+              </div>
             </div>
           </div>
           <PhotoAvatar
@@ -896,7 +1114,10 @@ function IdCardFront({
 
         <div className="flex-1 px-2.5 -mt-4 flex flex-col items-center justify-start gap-1 relative z-20">
           <IdPill />
-          <div className="text-[11px] font-black text-center truncate w-full" style={{ color: pColor, fontFamily: s.headingFont }}>
+          <div
+            className="text-[11px] font-black text-center truncate w-full"
+            style={{ color: pColor, fontFamily: s.headingFont }}
+          >
             {person.name}
           </div>
           <CardInfoRows person={person} s={s} compact={mini} centered />
@@ -907,7 +1128,9 @@ function IdCardFront({
           style={{ backgroundColor: pColor, borderTop: `2px solid ${aColor}` }}
         >
           <div>{roleTitle}</div>
-          {s.showValidTill && <div className="text-white/80">Valid till {s.validTill}</div>}
+          {s.showValidTill && (
+            <div className="text-white/80">Valid till {s.validTill}</div>
+          )}
         </div>
       </div>
     );
@@ -915,20 +1138,35 @@ function IdCardFront({
 
   if (tpl === "v-split") {
     return (
-      <div className={`${sizeClass} bg-white rounded-xl overflow-hidden relative shadow-sm border border-slate-200 flex flex-col justify-between select-none`}>
+      <div
+        className={`${sizeClass} bg-white rounded-xl overflow-hidden relative shadow-sm border border-slate-200 flex flex-col justify-between select-none`}
+      >
         {Watermark}
         <div className="relative h-[24mm] shrink-0 z-10">
-          <svg viewBox="0 0 200 90" preserveAspectRatio="none" className="w-full h-full block">
+          <svg
+            viewBox="0 0 200 90"
+            preserveAspectRatio="none"
+            className="w-full h-full block"
+          >
             <polygon points="0,0 200,0 200,56 0,76" fill={aColor} />
             <polygon points="0,0 200,0 200,52 0,72" fill={pColor} />
           </svg>
           <div className="absolute top-2 inset-x-2 flex items-center justify-center gap-1.5">
-            <img src="/logo.png" alt="" className="w-6 h-6 rounded-full bg-white p-0.5 object-contain shrink-0" />
+            <img
+              src="/logo.png"
+              alt=""
+              className="w-6 h-6 rounded-full bg-white p-0.5 object-contain shrink-0"
+            />
             <div className="text-white min-w-0">
-              <div className="text-[9.5px] font-black leading-tight truncate" style={{ fontFamily: s.headingFont }}>
+              <div
+                className="text-[9.5px] font-black leading-tight truncate"
+                style={{ fontFamily: s.headingFont }}
+              >
                 {s.schoolNameEn}
               </div>
-              <div className="text-[6.5px] text-white/80 truncate">{s.addressEn}</div>
+              <div className="text-[6.5px] text-white/80 truncate">
+                {s.addressEn}
+              </div>
             </div>
           </div>
         </div>
@@ -942,7 +1180,10 @@ function IdCardFront({
             sizeClass="w-[20mm] h-[23mm]"
           />
           <IdPill bg={aColor} text="#ffffff" />
-          <div className="text-[11px] font-black text-center truncate w-full" style={{ color: pColor, fontFamily: s.headingFont }}>
+          <div
+            className="text-[11px] font-black text-center truncate w-full"
+            style={{ color: pColor, fontFamily: s.headingFont }}
+          >
             {person.name}
           </div>
           <CardInfoRows person={person} s={s} compact={mini} centered />
@@ -958,23 +1199,40 @@ function IdCardFront({
 
   if (tpl === "v-corner") {
     return (
-      <div className={`${sizeClass} bg-white rounded-xl overflow-hidden relative shadow-sm border border-slate-200 flex flex-col justify-between p-2.5 select-none`}>
+      <div
+        className={`${sizeClass} bg-white rounded-xl overflow-hidden relative shadow-sm border border-slate-200 flex flex-col justify-between p-2.5 select-none`}
+      >
         {Watermark}
-        <svg viewBox="0 0 80 80" className="w-12 h-12 absolute top-0 right-0 pointer-events-none">
+        <svg
+          viewBox="0 0 80 80"
+          className="w-12 h-12 absolute top-0 right-0 pointer-events-none"
+        >
           <polygon points="15,0 80,0 80,65" fill={pColor} />
           <polygon points="0,0 15,0 80,65 80,75" fill={aColor} />
         </svg>
-        <svg viewBox="0 0 80 80" className="w-12 h-12 absolute bottom-0 left-0 pointer-events-none">
+        <svg
+          viewBox="0 0 80 80"
+          className="w-12 h-12 absolute bottom-0 left-0 pointer-events-none"
+        >
           <polygon points="0,15 0,80 65,80" fill={pColor} />
           <polygon points="0,5 65,80 75,80 0,15" fill={aColor} />
         </svg>
 
         <div className="flex flex-col items-center text-center pt-1 relative z-10">
-          <img src="/logo.png" alt="" className="w-6 h-6 rounded-full object-contain mb-0.5" />
-          <div className="text-[9.5px] font-black truncate w-full" style={{ color: pColor, fontFamily: s.headingFont }}>
+          <img
+            src="/logo.png"
+            alt=""
+            className="w-6 h-6 rounded-full object-contain mb-0.5"
+          />
+          <div
+            className="text-[9.5px] font-black truncate w-full"
+            style={{ color: pColor, fontFamily: s.headingFont }}
+          >
             {s.schoolNameEn}
           </div>
-          <div className="text-[6.5px] text-slate-500 truncate w-full">{s.addressEn}</div>
+          <div className="text-[6.5px] text-slate-500 truncate w-full">
+            {s.addressEn}
+          </div>
         </div>
 
         <div className="flex flex-col items-center gap-1.5 relative z-10 my-auto">
@@ -986,7 +1244,10 @@ function IdCardFront({
             sizeClass="w-[20mm] h-[20mm]"
           />
           <IdPill bg={aColor} text="#ffffff" />
-          <div className="text-[11px] font-black text-center truncate w-full" style={{ color: pColor, fontFamily: s.headingFont }}>
+          <div
+            className="text-[11px] font-black text-center truncate w-full"
+            style={{ color: pColor, fontFamily: s.headingFont }}
+          >
             {person.name}
           </div>
           <CardInfoRows person={person} s={s} compact={mini} centered />
@@ -1002,18 +1263,29 @@ function IdCardFront({
 
   // Default Vertical: v-tower
   return (
-    <div className={`${sizeClass} bg-white rounded-xl overflow-hidden relative shadow-sm border border-slate-200 flex flex-col justify-between select-none`}>
+    <div
+      className={`${sizeClass} bg-white rounded-xl overflow-hidden relative shadow-sm border border-slate-200 flex flex-col justify-between select-none`}
+    >
       {Watermark}
       <div
         className="px-2.5 py-2 flex items-center justify-center gap-1.5 relative z-10"
         style={{ backgroundColor: pColor, borderBottom: `2px solid ${aColor}` }}
       >
-        <img src="/logo.png" alt="" className="w-6 h-6 rounded-full bg-white p-0.5 object-contain shrink-0" />
+        <img
+          src="/logo.png"
+          alt=""
+          className="w-6 h-6 rounded-full bg-white p-0.5 object-contain shrink-0"
+        />
         <div className="text-white min-w-0">
-          <div className="text-[9.5px] font-black leading-tight truncate" style={{ fontFamily: s.headingFont }}>
+          <div
+            className="text-[9.5px] font-black leading-tight truncate"
+            style={{ fontFamily: s.headingFont }}
+          >
             {s.schoolNameEn}
           </div>
-          <div className="text-[6.5px] text-white/80 truncate">{s.addressEn}</div>
+          <div className="text-[6.5px] text-white/80 truncate">
+            {s.addressEn}
+          </div>
         </div>
       </div>
 
@@ -1026,15 +1298,23 @@ function IdCardFront({
           sizeClass="w-[20mm] h-[23mm]"
         />
         <IdPill />
-        <div className="text-[11px] font-black text-center truncate w-full" style={{ color: pColor, fontFamily: s.headingFont }}>
+        <div
+          className="text-[11px] font-black text-center truncate w-full"
+          style={{ color: pColor, fontFamily: s.headingFont }}
+        >
           {person.name}
         </div>
         <CardInfoRows person={person} s={s} compact={mini} centered />
       </div>
 
-      <div className="px-2 py-1.5 text-center text-white text-[6.5px] font-bold relative z-10" style={{ backgroundColor: pColor }}>
+      <div
+        className="px-2 py-1.5 text-center text-white text-[6.5px] font-bold relative z-10"
+        style={{ backgroundColor: pColor }}
+      >
         <div>{roleTitle}</div>
-        {s.showValidTill && <div className="text-white/80">Valid till {s.validTill}</div>}
+        {s.showValidTill && (
+          <div className="text-white/80">Valid till {s.validTill}</div>
+        )}
       </div>
     </div>
   );
@@ -1056,9 +1336,9 @@ function IdCardBack({
   const aColor = s.accentColor;
 
   const verifyUrl = `${origin}/verify/id-card?id=${encodeURIComponent(
-    person.code
+    person.code,
   )}&role=${encodeURIComponent(person.role)}&name=${encodeURIComponent(
-    person.name
+    person.name,
   )}&cls=${encodeURIComponent(person.classOrDesig)}&valid=${encodeURIComponent(s.validTill)}`;
 
   if (!isVert) {
@@ -1070,38 +1350,61 @@ function IdCardBack({
           borderBottom: `4px solid ${pColor}`,
         }}
       >
-        <div className="h-[1.5px] w-full shrink-0" style={{ backgroundColor: aColor }} />
+        <div
+          className="h-[1.5px] w-full shrink-0"
+          style={{ backgroundColor: aColor }}
+        />
         <div className="flex-1 px-3 py-1.5 flex flex-col justify-between relative z-10">
           {/* Header */}
           <div className="flex items-center justify-between gap-2">
             <div className="text-right flex-1 min-w-0">
-              <div className="text-[9.5px] font-black truncate" style={{ color: pColor, fontFamily: s.headingFont }}>
+              <div
+                className="text-[9.5px] font-black truncate"
+                style={{ color: pColor, fontFamily: s.headingFont }}
+              >
                 {s.schoolNameBn}
               </div>
-              <div className="text-[6.5px] text-slate-500 truncate">{s.addressBn}</div>
+              <div className="text-[6.5px] text-slate-500 truncate">
+                {s.addressBn}
+              </div>
               <div className="text-[6.5px] text-slate-500">EIIN: {s.eiin}</div>
             </div>
-            <img src="/logo.png" alt="" className="w-8 h-8 rounded-full border border-slate-200 p-0.5 object-contain bg-white shrink-0" />
+            <img
+              src="/logo.png"
+              alt=""
+              className="w-8 h-8 rounded-full border border-slate-200 p-0.5 object-contain bg-white shrink-0"
+            />
             <div className="text-left flex-1 min-w-0">
-              <div className="text-[9.5px] font-black truncate" style={{ color: pColor, fontFamily: s.headingFont }}>
+              <div
+                className="text-[9.5px] font-black truncate"
+                style={{ color: pColor, fontFamily: s.headingFont }}
+              >
                 {s.schoolNameEn}
               </div>
-              <div className="text-[6.5px] text-slate-500 truncate">{s.addressEn}</div>
+              <div className="text-[6.5px] text-slate-500 truncate">
+                {s.addressEn}
+              </div>
               <div className="text-[6.5px] text-slate-500">EIIN: {s.eiin}</div>
             </div>
           </div>
 
           {/* Notice */}
           <div className="bg-slate-100/90 rounded-lg px-2 py-1 text-center border border-slate-200/70">
-            <div className="text-[7px] font-bold text-slate-700 leading-tight">{s.backNoticeBn}</div>
-            <div className="text-[6.5px] text-slate-500 leading-tight">{s.backNoticeEn}</div>
+            <div className="text-[7px] font-bold text-slate-700 leading-tight">
+              {s.backNoticeBn}
+            </div>
+            <div className="text-[6.5px] text-slate-500 leading-tight">
+              {s.backNoticeEn}
+            </div>
           </div>
 
           {/* Bottom Row */}
           <div className="flex items-end justify-between gap-2">
             <div className="space-y-0.5 text-[7px] shrink-0">
               <div>
-                <div className="text-[6px] text-slate-400">জরুরি · Emergency</div>
+                <div className="text-[6px] text-slate-400">
+                  জরুরি · Emergency
+                </div>
                 <div className="font-bold text-slate-800">{person.mobile}</div>
               </div>
               <div>
@@ -1110,7 +1413,9 @@ function IdCardBack({
               </div>
               {s.showValidTill && (
                 <div>
-                  <div className="text-[6px] text-slate-400">মেয়াদ · Valid till</div>
+                  <div className="text-[6px] text-slate-400">
+                    মেয়াদ · Valid till
+                  </div>
                   <div className="font-bold text-slate-800">{s.validTill}</div>
                 </div>
               )}
@@ -1118,7 +1423,11 @@ function IdCardBack({
 
             <div className="flex items-center justify-center gap-1.5 flex-1 min-w-0">
               {(s.backCodeMode === "barcode" || s.backCodeMode === "both") && (
-                <div className={s.backCodeMode === "both" ? "w-[22mm]" : "w-[32mm]"}>
+                <div
+                  className={
+                    s.backCodeMode === "both" ? "w-[22mm]" : "w-[32mm]"
+                  }
+                >
                   <BarcodeBox value={person.code} height={28} />
                 </div>
               )}
@@ -1129,13 +1438,20 @@ function IdCardBack({
 
             {s.showSignature && (
               <div className="w-[21mm] text-center border-t border-slate-600 pt-0.5 shrink-0">
-                <div className="text-[7px] font-bold text-slate-800">{s.signerLabelBn}</div>
-                <div className="text-[6px] text-slate-500 leading-tight">{s.signerLabelEn}</div>
+                <div className="text-[7px] font-bold text-slate-800">
+                  {s.signerLabelBn}
+                </div>
+                <div className="text-[6px] text-slate-500 leading-tight">
+                  {s.signerLabelEn}
+                </div>
               </div>
             )}
           </div>
         </div>
-        <div className="h-[1.5px] w-full shrink-0" style={{ backgroundColor: aColor }} />
+        <div
+          className="h-[1.5px] w-full shrink-0"
+          style={{ backgroundColor: aColor }}
+        />
       </div>
     );
   }
@@ -1149,37 +1465,60 @@ function IdCardBack({
         borderBottom: `4px solid ${pColor}`,
       }}
     >
-      <div className="h-[1.5px] w-full shrink-0" style={{ backgroundColor: aColor }} />
+      <div
+        className="h-[1.5px] w-full shrink-0"
+        style={{ backgroundColor: aColor }}
+      />
       <div className="flex-1 p-2.5 flex flex-col justify-between text-center">
         <div className="space-y-0.5">
-          <img src="/logo.png" alt="" className="w-7 h-7 rounded-full border border-slate-200 p-0.5 object-contain mx-auto" />
-          <div className="text-[8.5px] font-black leading-tight" style={{ color: pColor, fontFamily: s.headingFont }}>
+          <img
+            src="/logo.png"
+            alt=""
+            className="w-7 h-7 rounded-full border border-slate-200 p-0.5 object-contain mx-auto"
+          />
+          <div
+            className="text-[8.5px] font-black leading-tight"
+            style={{ color: pColor, fontFamily: s.headingFont }}
+          >
             {s.schoolNameBn}
           </div>
           <div className="text-[6px] text-slate-500">{s.addressBn}</div>
-          <div className="text-[8px] font-black leading-tight" style={{ color: pColor, fontFamily: s.headingFont }}>
+          <div
+            className="text-[8px] font-black leading-tight"
+            style={{ color: pColor, fontFamily: s.headingFont }}
+          >
             {s.schoolNameEn}
           </div>
           <div className="text-[6px] text-slate-500">EIIN: {s.eiin}</div>
         </div>
 
         <div className="bg-slate-100 rounded-md p-1.5 border border-slate-200/70">
-          <div className="text-[6.5px] font-bold text-slate-700 leading-tight">{s.backNoticeBn}</div>
-          <div className="text-[6px] text-slate-500 leading-tight mt-0.5">{s.backNoticeEn}</div>
+          <div className="text-[6.5px] font-bold text-slate-700 leading-tight">
+            {s.backNoticeBn}
+          </div>
+          <div className="text-[6px] text-slate-500 leading-tight mt-0.5">
+            {s.backNoticeEn}
+          </div>
         </div>
 
         <div className="grid grid-cols-3 gap-1 text-[6px]">
           <div>
             <div className="text-slate-400">Emergency</div>
-            <div className="font-bold text-slate-800 truncate">{person.mobile}</div>
+            <div className="font-bold text-slate-800 truncate">
+              {person.mobile}
+            </div>
           </div>
           <div>
             <div className="text-slate-400">Office</div>
-            <div className="font-bold text-slate-800 truncate">{s.officePhone}</div>
+            <div className="font-bold text-slate-800 truncate">
+              {s.officePhone}
+            </div>
           </div>
           <div>
             <div className="text-slate-400">Valid till</div>
-            <div className="font-bold text-slate-800 truncate">{s.validTill}</div>
+            <div className="font-bold text-slate-800 truncate">
+              {s.validTill}
+            </div>
           </div>
         </div>
 
@@ -1191,7 +1530,9 @@ function IdCardBack({
 
         <div className="flex items-center justify-center gap-2 pt-0.5">
           {(s.backCodeMode === "barcode" || s.backCodeMode === "both") && (
-            <div className={s.backCodeMode === "both" ? "w-[24mm]" : "w-[36mm]"}>
+            <div
+              className={s.backCodeMode === "both" ? "w-[24mm]" : "w-[36mm]"}
+            >
               <BarcodeBox value={person.code} height={24} />
             </div>
           )}
@@ -1200,7 +1541,10 @@ function IdCardBack({
           )}
         </div>
       </div>
-      <div className="h-[1.5px] w-full shrink-0" style={{ backgroundColor: aColor }} />
+      <div
+        className="h-[1.5px] w-full shrink-0"
+        style={{ backgroundColor: aColor }}
+      />
     </div>
   );
 }
@@ -1210,14 +1554,18 @@ export default function AdminIdCardStudio() {
   const [role, setRole] = useState<CardRole>("student");
   const [students, setStudents] = useState<any[]>([]);
   const [teachers, setTeachers] = useState<any[]>([]);
-  const [localFonts, setLocalFonts] = useState<{ id: string; label: string; family: string }[]>([]);
+  const [localFonts, setLocalFonts] = useState<
+    { id: string; label: string; family: string }[]
+  >([]);
 
   const [selectedClass, setSelectedClass] = useState("ALL");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedPersonId, setSelectedPersonId] = useState("");
   const [printMode, setPrintMode] = useState<"single" | "bulk">("single");
   const [batchLayout, setBatchLayout] = useState<BatchPrintLayout>("fold");
-  const [excludedBulkIds, setExcludedBulkIds] = useState<Record<string, boolean>>({});
+  const [excludedBulkIds, setExcludedBulkIds] = useState<
+    Record<string, boolean>
+  >({});
   const [customPerson, setCustomPerson] = useState<CardPerson>(SAMPLE_PERSON);
 
   useEffect(() => {
@@ -1265,25 +1613,27 @@ export default function AdminIdCardStudio() {
       if (cls) map.set(cls, (map.get(cls) || 0) + 1);
     }
     return Array.from(map.entries()).sort((a, b) =>
-      a[0].localeCompare(b[0], undefined, { numeric: true })
+      a[0].localeCompare(b[0], undefined, { numeric: true }),
     );
   }, [students]);
 
   const peopleList: CardPerson[] = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (role === "teacher") {
-      return teachers
-        .map(mapTeacherToPerson)
-        .filter((p) => {
-          if (!q) return true;
-          return `${p.name} ${p.code} ${p.classOrDesig} ${p.mobile}`
-            .toLowerCase()
-            .includes(q);
-        });
+      return teachers.map(mapTeacherToPerson).filter((p) => {
+        if (!q) return true;
+        return `${p.name} ${p.code} ${p.classOrDesig} ${p.mobile}`
+          .toLowerCase()
+          .includes(q);
+      });
     }
 
     return students
-      .filter((st) => selectedClass === "ALL" || String(st.classGrade || "").trim() === selectedClass)
+      .filter(
+        (st) =>
+          selectedClass === "ALL" ||
+          String(st.classGrade || "").trim() === selectedClass,
+      )
       .map((st) => mapStudentToPerson(st, role))
       .filter((p) => {
         if (!q) return true;
@@ -1295,7 +1645,7 @@ export default function AdminIdCardStudio() {
 
   const bulkTargetPeople = useMemo(
     () => peopleList.filter((p) => !excludedBulkIds[p.id]),
-    [peopleList, excludedBulkIds]
+    [peopleList, excludedBulkIds],
   );
 
   const handleRoleSwitch = (nextRole: CardRole) => {
@@ -1345,19 +1695,21 @@ export default function AdminIdCardStudio() {
       printPrintableArea(
         "idCardBulkPrintArea",
         `ID Cards Batch (${bulkTargetPeople.length})`,
-        "portrait"
+        "portrait",
       );
       return;
     }
     printPrintableArea(
       "idCardSinglePrintArea",
       `ID Card - ${customPerson.name} (${customPerson.code})`,
-      "portrait"
+      "portrait",
     );
   };
 
   const origin =
-    typeof window !== "undefined" ? window.location.origin : "https://www.ncasn.com";
+    typeof window !== "undefined"
+      ? window.location.origin
+      : "https://www.ncasn.com";
   const activeMeta =
     TEMPLATES.find((t) => t.id === settings.templateId) || TEMPLATES[0];
 
@@ -1368,10 +1720,11 @@ export default function AdminIdCardStudio() {
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
           <div>
             <h2 className="text-lg font-black text-[#772B91] flex items-center gap-2">
-              <FaIdCard /> প্রফেশনাল আইডি কার্ড স্টুডিও (১৪ ডিজাইন ও Code-128 বারকোড)
+              <FaIdCard /> প্রফেশনাল আইডি কার্ড স্টুডিও
             </h2>
             <p className="text-xs text-slate-500">
-              মাপ ৮৭ × ৫৩ মিমি (CR80); আড়াআড়ি বা খাড়া • বাম পাশে লাইভ প্রিভিউ ও ডান পাশে ফুল কাস্টমাইজেশন সেটিংস
+              মাপ ৮৭ × ৫৩ মিমি (CR80); আড়াআড়ি বা খাড়া • বাম পাশে লাইভ প্রিভিউ ও
+              ডান পাশে ফুল কাস্টমাইজেশন সেটিংস
             </p>
           </div>
 
@@ -1399,7 +1752,10 @@ export default function AdminIdCardStudio() {
                 title="কাস্টম কালার"
                 value={settings.primaryColor}
                 onChange={(e) =>
-                  setSettings((prev) => ({ ...prev, primaryColor: e.target.value }))
+                  setSettings((prev) => ({
+                    ...prev,
+                    primaryColor: e.target.value,
+                  }))
                 }
                 className="w-6 h-6 rounded-full cursor-pointer border border-slate-300 p-0 overflow-hidden"
               />
@@ -1472,7 +1828,11 @@ export default function AdminIdCardStudio() {
             <>
               <div className="flex flex-wrap items-center justify-between gap-2 print:hidden">
                 <span className="text-xs font-black text-slate-700">
-                  লাইভ প্রিভিউ — {activeMeta.label} ({activeMeta.orientation === "horizontal" ? "৮৭ × ৫৩ মিমি" : "৫৩ × ৮৭ মিমি"})
+                  লাইভ প্রিভিউ — {activeMeta.label} (
+                  {activeMeta.orientation === "horizontal"
+                    ? "৮৭ × ৫৩ মিমি"
+                    : "৫৩ × ৮৭ মিমি"}
+                  )
                 </span>
                 <span className="text-[11px] font-bold text-[#772B91] bg-white px-2.5 py-1 rounded-full border border-slate-200">
                   {customPerson.name} ({customPerson.code})
@@ -1490,14 +1850,18 @@ export default function AdminIdCardStudio() {
                   </span>
                 </div>
                 <div className="flex flex-col items-center gap-1.5">
-                  <IdCardBack person={customPerson} s={settings} origin={origin} />
+                  <IdCardBack
+                    person={customPerson}
+                    s={settings}
+                    origin={origin}
+                  />
                   <span className="text-[11px] font-bold text-slate-500 print:hidden">
                     পেছনের দিক —{" "}
                     {settings.backCodeMode === "qr"
                       ? "QR ভেরিফিকেশন"
                       : settings.backCodeMode === "both"
-                      ? "বারকোড ও QR"
-                      : "বারকোডে আইডি"}
+                        ? "বারকোড ও QR"
+                        : "বারকোডে আইডি"}
                   </span>
                 </div>
               </div>
@@ -1511,7 +1875,10 @@ export default function AdminIdCardStudio() {
                 <div className="flex items-center gap-1.5 text-[11px]">
                   {[
                     { id: "fold" as const, label: "Front + Back (ভাঁজ)" },
-                    { id: "grid-front" as const, label: "শুধু Front (A4 গ্রিড)" },
+                    {
+                      id: "grid-front" as const,
+                      label: "শুধু Front (A4 গ্রিড)",
+                    },
                     { id: "duplex" as const, label: "আলাদা Front ও Back" },
                   ].map((m) => (
                     <button
@@ -1564,16 +1931,25 @@ export default function AdminIdCardStudio() {
                   </div>
                 ) : (
                   <div className="space-y-6">
-                    <div className="flex flex-wrap justify-center gap-3" style={{ pageBreakAfter: "always" }}>
+                    <div
+                      className="flex flex-wrap justify-center gap-3"
+                      style={{ pageBreakAfter: "always" }}
+                    >
                       {bulkTargetPeople.map((p) => (
-                        <div key={`f-${p.id}`} className="p-1 border border-dashed border-slate-300 rounded-xl bg-white break-inside-avoid">
+                        <div
+                          key={`f-${p.id}`}
+                          className="p-1 border border-dashed border-slate-300 rounded-xl bg-white break-inside-avoid"
+                        >
                           <IdCardFront person={p} s={settings} />
                         </div>
                       ))}
                     </div>
                     <div className="flex flex-wrap justify-center gap-3">
                       {bulkTargetPeople.map((p) => (
-                        <div key={`b-${p.id}`} className="p-1 border border-dashed border-slate-300 rounded-xl bg-white break-inside-avoid">
+                        <div
+                          key={`b-${p.id}`}
+                          className="p-1 border border-dashed border-slate-300 rounded-xl bg-white break-inside-avoid"
+                        >
                           <IdCardBack person={p} s={settings} origin={origin} />
                         </div>
                       ))}
@@ -1615,8 +1991,16 @@ export default function AdminIdCardStudio() {
             <div className="grid grid-cols-3 gap-1.5">
               {[
                 { id: "student" as const, label: "শিক্ষার্থী", icon: FaUser },
-                { id: "teacher" as const, label: "শিক্ষক/স্টাফ", icon: FaChalkboardUser },
-                { id: "guardian" as const, label: "অভিভাবক পাস", icon: FaUserShield },
+                {
+                  id: "teacher" as const,
+                  label: "শিক্ষক/স্টাফ",
+                  icon: FaChalkboardUser,
+                },
+                {
+                  id: "guardian" as const,
+                  label: "অভিভাবক পাস",
+                  icon: FaUserShield,
+                },
               ].map((r) => {
                 const Icon = r.icon;
                 return (
@@ -1655,7 +2039,9 @@ export default function AdminIdCardStudio() {
                 </select>
               )}
 
-              <div className={`relative ${role === "teacher" ? "sm:col-span-2" : ""}`}>
+              <div
+                className={`relative ${role === "teacher" ? "sm:col-span-2" : ""}`}
+              >
                 <FaMagnifyingGlass className="w-3 h-3 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
@@ -1697,7 +2083,8 @@ export default function AdminIdCardStudio() {
                     : "bg-white text-slate-700 border-slate-300"
                 }`}
               >
-                <FaUsers className="w-3 h-3" /> ব্যাচ প্রিন্ট ({peopleList.length})
+                <FaUsers className="w-3 h-3" /> ব্যাচ প্রিন্ট (
+                {peopleList.length})
               </button>
             </div>
 
@@ -1707,7 +2094,9 @@ export default function AdminIdCardStudio() {
                 onChange={(e) => handleSelectPerson(e.target.value)}
                 className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold"
               >
-                <option value="">-- অটো-ফিল সিলেক্ট ({peopleList.length}) --</option>
+                <option value="">
+                  -- অটো-ফিল সিলেক্ট ({peopleList.length}) --
+                </option>
                 {peopleList.map((p) => (
                   <option key={p.id} value={p.id}>
                     {p.name} ({p.code} • {p.classOrDesig})
@@ -1758,7 +2147,10 @@ export default function AdminIdCardStudio() {
                           type="checkbox"
                           checked={checked}
                           onChange={() =>
-                            setExcludedBulkIds((prev) => ({ ...prev, [p.id]: checked }))
+                            setExcludedBulkIds((prev) => ({
+                              ...prev,
+                              [p.id]: checked,
+                            }))
                           }
                           className="accent-[#772B91]"
                         />
@@ -1784,7 +2176,10 @@ export default function AdminIdCardStudio() {
                 <select
                   value={settings.backCodeMode}
                   onChange={(e) =>
-                    setSettings({ ...settings, backCodeMode: e.target.value as BackCodeMode })
+                    setSettings({
+                      ...settings,
+                      backCodeMode: e.target.value as BackCodeMode,
+                    })
                   }
                   className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-slate-50 font-bold"
                 >
@@ -1800,7 +2195,10 @@ export default function AdminIdCardStudio() {
                 <select
                   value={settings.photoShape}
                   onChange={(e) =>
-                    setSettings({ ...settings, photoShape: e.target.value as PhotoShape })
+                    setSettings({
+                      ...settings,
+                      photoShape: e.target.value as PhotoShape,
+                    })
                   }
                   className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-slate-50 font-bold"
                 >
@@ -1815,15 +2213,26 @@ export default function AdminIdCardStudio() {
                 </label>
                 <select
                   value={settings.headingFont}
-                  onChange={(e) => setSettings({ ...settings, headingFont: e.target.value })}
+                  onChange={(e) =>
+                    setSettings({ ...settings, headingFont: e.target.value })
+                  }
                   className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-slate-50 font-bold"
                 >
-                  <option value="'ShohidTahmidTamin', 'Li Ador Noirrit', sans-serif">ShohidTahmidTamin</option>
-                  <option value="var(--font-li-ador-noirrit), sans-serif">Li Ador Noirrit</option>
+                  <option value="'ShohidTahmidTamin', 'Li Ador Noirrit', sans-serif">
+                    ShohidTahmidTamin
+                  </option>
+                  <option value="var(--font-li-ador-noirrit), sans-serif">
+                    Li Ador Noirrit
+                  </option>
                   <option value="'Nikosh', sans-serif">Nikosh</option>
-                  <option value="var(--font-hind-siliguri), sans-serif">Hind Siliguri</option>
+                  <option value="var(--font-hind-siliguri), sans-serif">
+                    Hind Siliguri
+                  </option>
                   {localFonts.map((f) => (
-                    <option key={`ih-${f.id}`} value={`'${f.family}', sans-serif`}>
+                    <option
+                      key={`ih-${f.id}`}
+                      value={`'${f.family}', sans-serif`}
+                    >
                       {f.label}
                     </option>
                   ))}
@@ -1837,10 +2246,14 @@ export default function AdminIdCardStudio() {
                   <input
                     type="color"
                     value={settings.accentColor}
-                    onChange={(e) => setSettings({ ...settings, accentColor: e.target.value })}
+                    onChange={(e) =>
+                      setSettings({ ...settings, accentColor: e.target.value })
+                    }
                     className="w-8 h-8 rounded border border-slate-300 cursor-pointer p-0"
                   />
-                  <span className="text-[11px] font-mono text-slate-600">{settings.accentColor}</span>
+                  <span className="text-[11px] font-mono text-slate-600">
+                    {settings.accentColor}
+                  </span>
                 </div>
               </div>
             </div>
@@ -1849,7 +2262,8 @@ export default function AdminIdCardStudio() {
           {/* 3. Field Visibility Toggles */}
           <div className="space-y-2 border-t border-slate-100 pt-3">
             <div className="text-xs font-black text-slate-700 flex items-center gap-1.5">
-              <FaPalette className="text-[#772B91]" /> কার্ডে প্রদর্শিত তথ্য (Show / Hide)
+              <FaPalette className="text-[#772B91]" /> কার্ডে প্রদর্শিত তথ্য
+              (Show / Hide)
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-[11px] font-bold text-slate-700">
               {[
@@ -1863,12 +2277,18 @@ export default function AdminIdCardStudio() {
                 { key: "showValidTill" as const, label: "মেয়াদ (Valid)" },
                 { key: "showSignature" as const, label: "প্রধানের স্বাক্ষর" },
               ].map((t) => (
-                <label key={t.key} className="inline-flex items-center gap-1.5 cursor-pointer">
+                <label
+                  key={t.key}
+                  className="inline-flex items-center gap-1.5 cursor-pointer"
+                >
                   <input
                     type="checkbox"
                     checked={settings[t.key]}
                     onChange={(e) =>
-                      setSettings((prev) => ({ ...prev, [t.key]: e.target.checked }))
+                      setSettings((prev) => ({
+                        ...prev,
+                        [t.key]: e.target.checked,
+                      }))
                     }
                     className="accent-[#772B91]"
                   />
@@ -1880,54 +2300,72 @@ export default function AdminIdCardStudio() {
 
           {/* 4. School & Card Details Editor */}
           <div className="space-y-2 border-t border-slate-100 pt-3 text-xs">
-            <div className="font-black text-slate-700">প্রতিষ্ঠান ও কার্ডের তথ্য এডিট</div>
+            <div className="font-black text-slate-700">
+              প্রতিষ্ঠান ও কার্ডের তথ্য এডিট
+            </div>
             <div className="grid grid-cols-2 gap-2">
               <input
                 placeholder="স্কুলের নাম (ইংরেজি)"
                 value={settings.schoolNameEn}
-                onChange={(e) => setSettings({ ...settings, schoolNameEn: e.target.value })}
+                onChange={(e) =>
+                  setSettings({ ...settings, schoolNameEn: e.target.value })
+                }
                 className="px-2.5 py-1.5 rounded-lg border border-slate-300"
               />
               <input
                 placeholder="স্কুলের নাম (বাংলা)"
                 value={settings.schoolNameBn}
-                onChange={(e) => setSettings({ ...settings, schoolNameBn: e.target.value })}
+                onChange={(e) =>
+                  setSettings({ ...settings, schoolNameBn: e.target.value })
+                }
                 className="px-2.5 py-1.5 rounded-lg border border-slate-300"
               />
               <input
                 placeholder="ঠিকানা (ইংরেজি)"
                 value={settings.addressEn}
-                onChange={(e) => setSettings({ ...settings, addressEn: e.target.value })}
+                onChange={(e) =>
+                  setSettings({ ...settings, addressEn: e.target.value })
+                }
                 className="px-2.5 py-1.5 rounded-lg border border-slate-300"
               />
               <input
                 placeholder="ঠিকানা (বাংলা)"
                 value={settings.addressBn}
-                onChange={(e) => setSettings({ ...settings, addressBn: e.target.value })}
+                onChange={(e) =>
+                  setSettings({ ...settings, addressBn: e.target.value })
+                }
                 className="px-2.5 py-1.5 rounded-lg border border-slate-300"
               />
               <input
                 placeholder="EIIN"
                 value={settings.eiin}
-                onChange={(e) => setSettings({ ...settings, eiin: e.target.value })}
+                onChange={(e) =>
+                  setSettings({ ...settings, eiin: e.target.value })
+                }
                 className="px-2.5 py-1.5 rounded-lg border border-slate-300"
               />
               <input
                 placeholder="অফিস ফোন"
                 value={settings.officePhone}
-                onChange={(e) => setSettings({ ...settings, officePhone: e.target.value })}
+                onChange={(e) =>
+                  setSettings({ ...settings, officePhone: e.target.value })
+                }
                 className="px-2.5 py-1.5 rounded-lg border border-slate-300"
               />
               <input
                 placeholder="Valid Till"
                 value={settings.validTill}
-                onChange={(e) => setSettings({ ...settings, validTill: e.target.value })}
+                onChange={(e) =>
+                  setSettings({ ...settings, validTill: e.target.value })
+                }
                 className="px-2.5 py-1.5 rounded-lg border border-slate-300"
               />
               <input
                 placeholder="Shift"
                 value={settings.shiftLabel}
-                onChange={(e) => setSettings({ ...settings, shiftLabel: e.target.value })}
+                onChange={(e) =>
+                  setSettings({ ...settings, shiftLabel: e.target.value })
+                }
                 className="px-2.5 py-1.5 rounded-lg border border-slate-300"
               />
             </div>
@@ -1937,20 +2375,27 @@ export default function AdminIdCardStudio() {
                 <input
                   placeholder="নাম"
                   value={customPerson.name}
-                  onChange={(e) => setCustomPerson({ ...customPerson, name: e.target.value })}
+                  onChange={(e) =>
+                    setCustomPerson({ ...customPerson, name: e.target.value })
+                  }
                   className="px-2.5 py-1.5 rounded-lg border border-slate-300"
                 />
                 <input
                   placeholder="আইডি (যেমন S00001)"
                   value={customPerson.code}
-                  onChange={(e) => setCustomPerson({ ...customPerson, code: e.target.value })}
+                  onChange={(e) =>
+                    setCustomPerson({ ...customPerson, code: e.target.value })
+                  }
                   className="px-2.5 py-1.5 rounded-lg border border-slate-300 font-mono"
                 />
                 <input
                   placeholder="পিতার নাম / বিষয়"
                   value={customPerson.fatherOrSub}
                   onChange={(e) =>
-                    setCustomPerson({ ...customPerson, fatherOrSub: e.target.value })
+                    setCustomPerson({
+                      ...customPerson,
+                      fatherOrSub: e.target.value,
+                    })
                   }
                   className="px-2.5 py-1.5 rounded-lg border border-slate-300"
                 />
@@ -1958,7 +2403,10 @@ export default function AdminIdCardStudio() {
                   placeholder="শ্রেণি / পদবি"
                   value={customPerson.classOrDesig}
                   onChange={(e) =>
-                    setCustomPerson({ ...customPerson, classOrDesig: e.target.value })
+                    setCustomPerson({
+                      ...customPerson,
+                      classOrDesig: e.target.value,
+                    })
                   }
                   className="px-2.5 py-1.5 rounded-lg border border-slate-300"
                 />
@@ -1966,7 +2414,10 @@ export default function AdminIdCardStudio() {
                   placeholder="রোল"
                   value={customPerson.rollOrDept}
                   onChange={(e) =>
-                    setCustomPerson({ ...customPerson, rollOrDept: e.target.value })
+                    setCustomPerson({
+                      ...customPerson,
+                      rollOrDept: e.target.value,
+                    })
                   }
                   className="px-2.5 py-1.5 rounded-lg border border-slate-300"
                 />
@@ -1974,20 +2425,30 @@ export default function AdminIdCardStudio() {
                   placeholder="রক্তের গ্রুপ (O+)"
                   value={customPerson.bloodGroup}
                   onChange={(e) =>
-                    setCustomPerson({ ...customPerson, bloodGroup: e.target.value })
+                    setCustomPerson({
+                      ...customPerson,
+                      bloodGroup: e.target.value,
+                    })
                   }
                   className="px-2.5 py-1.5 rounded-lg border border-slate-300"
                 />
                 <input
                   placeholder="মোবাইল"
                   value={customPerson.mobile}
-                  onChange={(e) => setCustomPerson({ ...customPerson, mobile: e.target.value })}
+                  onChange={(e) =>
+                    setCustomPerson({ ...customPerson, mobile: e.target.value })
+                  }
                   className="px-2.5 py-1.5 rounded-lg border border-slate-300"
                 />
                 <input
                   placeholder="ঠিকানা"
                   value={customPerson.address}
-                  onChange={(e) => setCustomPerson({ ...customPerson, address: e.target.value })}
+                  onChange={(e) =>
+                    setCustomPerson({
+                      ...customPerson,
+                      address: e.target.value,
+                    })
+                  }
                   className="px-2.5 py-1.5 rounded-lg border border-slate-300"
                 />
               </div>

@@ -43,6 +43,12 @@ export interface StudentItem {
 }
 
 const CLASS_LABELS: Record<number, string> = {
+  [-2]: "প্লে (Play)",
+  [-1]: "নার্সারি (Nursery)",
+  0: "কেজি (KG)",
+  1: "১ম শ্রেণি",
+  2: "২য় শ্রেণি",
+  3: "৩য় শ্রেণি",
   4: "৪র্থ শ্রেণি",
   5: "৫ম শ্রেণি",
   6: "৬ষ্ঠ শ্রেণি",
@@ -50,8 +56,6 @@ const CLASS_LABELS: Record<number, string> = {
   8: "৮ম শ্রেণি",
   9: "৯ম শ্রেণি",
   10: "১০ম শ্রেণি",
-  11: "একাদশ শ্রেণি",
-  12: "দ্বাদশ শ্রেণি",
 };
 
 export default function AdminStudentsManager() {
@@ -360,7 +364,7 @@ export default function AdminStudentsManager() {
               শিক্ষার্থী ভর্তি, তালিকা ও রোল উপস্থিতি ম্যানেজমেন্ট
             </h2>
             <p className="text-xs text-slate-500">
-              চতুর্থ থেকে দ্বাদশ শ্রেণি — নতুন শিক্ষার্থী যোগ, সম্পাদনা এবং
+              প্লে থেকে দশম শ্রেণি — নতুন শিক্ষার্থী যোগ, সম্পাদনা এবং
               প্রতিদিনের রোল হাজিরা
             </p>
           </div>
@@ -470,7 +474,7 @@ export default function AdminStudentsManager() {
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className="block font-bold text-slate-700 mb-1">
-                      শ্রেণি (Class 5–10){" "}
+                      শ্রেণি (প্লে – ১০ম){" "}
                       <span className="text-rose-500">*</span>
                     </label>
                     <select
@@ -483,9 +487,9 @@ export default function AdminStudentsManager() {
                       }
                       className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 font-bold text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white"
                     >
-                      {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((cls) => (
+                      {[-2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((cls) => (
                         <option key={cls} value={cls}>
-                          {CLASS_LABELS[cls]} (Class {cls})
+                          {CLASS_LABELS[cls]}
                         </option>
                       ))}
                     </select>
@@ -821,7 +825,7 @@ export default function AdminStudentsManager() {
               >
                 সকল শ্রেণি ({students.length})
               </button>
-              {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((cls) => {
+              {[-2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((cls) => {
                 const count = students.filter(
                   (s) => Number(s.classGrade) === cls,
                 ).length;

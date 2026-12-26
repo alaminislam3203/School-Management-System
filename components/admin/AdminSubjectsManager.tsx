@@ -23,6 +23,12 @@ import {
 import { NctbSubjectItem } from "@/lib/nctbSubjects";
 
 const CLASS_LABELS: Record<string | number, string> = {
+  "-2": "প্লে (Play)",
+  "-1": "নার্সারি (Nursery)",
+  0: "কেজি (KG)",
+  1: "১ম শ্রেণি",
+  2: "২য় শ্রেণি",
+  3: "৩য় শ্রেণি",
   4: "৪র্থ শ্রেণি",
   5: "৫ম শ্রেণি",
   6: "৬ষ্ঠ শ্রেণি",
@@ -30,31 +36,38 @@ const CLASS_LABELS: Record<string | number, string> = {
   8: "৮ম শ্রেণি",
   9: "৯ম শ্রেণি",
   10: "১০ম শ্রেণি",
-  11: "একাদশ শ্রেণি",
-  12: "দ্বাদশ শ্রেণি",
   "9-10": "৯ম-১০ম শ্রেণি (SSC)",
-  "11-12": "একাদশ-দ্বাদশ শ্রেণি (HSC)",
 };
 
 const CLASS_TABS = [
   { key: "all", label: "সকল শ্রেণি" },
+  { key: "-2", label: "প্লে", grades: [-2] },
+  { key: "-1", label: "নার্সারি", grades: [-1] },
+  { key: "0", label: "কেজি", grades: [0] },
+  { key: "1", label: "১ম শ্রেণি", grades: [1] },
+  { key: "2", label: "২য় শ্রেণি", grades: [2] },
+  { key: "3", label: "৩য় শ্রেণি", grades: [3] },
   { key: "4", label: "৪র্থ শ্রেণি", grades: [4] },
   { key: "5", label: "৫ম শ্রেণি", grades: [5] },
   { key: "6", label: "৬ষ্ঠ শ্রেণি", grades: [6] },
   { key: "7", label: "৭ম শ্রেণি", grades: [7] },
   { key: "8", label: "৮ম শ্রেণি", grades: [8] },
   { key: "9-10", label: "৯ম-১০ম শ্রেণি (SSC)", grades: [9, 10] },
-  { key: "11-12", label: "একাদশ-দ্বাদশ শ্রেণি (HSC)", grades: [11, 12] },
 ];
 
 const FORM_CLASS_OPTIONS = [
+  { value: "-2", label: "প্লে (Play)" },
+  { value: "-1", label: "নার্সারি (Nursery)" },
+  { value: "0", label: "কেজি (KG)" },
+  { value: "1", label: "১ম শ্রেণি (Class 1)" },
+  { value: "2", label: "২য় শ্রেণি (Class 2)" },
+  { value: "3", label: "৩য় শ্রেণি (Class 3)" },
   { value: "4", label: "৪র্থ শ্রেণি (Class 4)" },
   { value: "5", label: "৫ম শ্রেণি (Class 5)" },
   { value: "6", label: "৬ষ্ঠ শ্রেণি (Class 6)" },
   { value: "7", label: "৭ম শ্রেণি (Class 7)" },
   { value: "8", label: "৮ম শ্রেণি (Class 8)" },
   { value: "9-10", label: "৯ম-১০ম শ্রেণি (SSC - Class 9 & 10)" },
-  { value: "11-12", label: "একাদশ-দ্বাদশ শ্রেণি (HSC - Class 11 & 12)" },
 ];
 
 const GROUP_OPTIONS = [
@@ -622,21 +635,6 @@ export default function AdminSubjectsManager() {
         }
       });
       list = Array.from(seen.values());
-    } else if (selectedClassFilter === "11-12") {
-      list = list.filter(
-        (s) => Number(s.classGrade) === 11 || Number(s.classGrade) === 12,
-      );
-      const seen = new Map<string, NctbSubjectItem>();
-      list.forEach((s) => {
-        const key = s.subjectCode?.trim() || s.subjectName.trim().toLowerCase();
-        const existing = seen.get(key);
-        if (!existing) {
-          seen.set(key, s);
-        } else if (!existing.coverImage && s.coverImage) {
-          seen.set(key, s);
-        }
-      });
-      list = Array.from(seen.values());
     } else if (selectedClassFilter !== "all") {
       list = list.filter(
         (s) => Number(s.classGrade) === Number(selectedClassFilter),
@@ -675,10 +673,10 @@ export default function AdminSubjectsManager() {
           </div>
           <div>
             <h2 className="text-lg sm:text-xl font-black text-[#772B91]">
-              শ্রেণিভিত্তিক বিষয় ও NCTB পাঠ্যবই ম্যানেজমেন্ট (Class 4–12)
+              শ্রেণিভিত্তিক বিষয় ও NCTB পাঠ্যবই ম্যানেজমেন্ট (প্লে – ১০ম শ্রেণি)
             </h2>
             <p className="text-xs text-slate-500">
-              ৪র্থ থেকে দ্বাদশ শ্রেণি পর্যন্ত সকল NCTB পাঠ্যবই এখানে যুক্ত আছে —
+              প্লে থেকে দশম শ্রেণি পর্যন্ত সকল NCTB পাঠ্যবই এখানে যুক্ত আছে —
               নতুন বিষয় বা বই যোগ, এডিট ও ডিলিট করুন
             </p>
           </div>
@@ -725,7 +723,7 @@ export default function AdminSubjectsManager() {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block font-bold text-slate-700 mb-1">
-                  শ্রেণি (Class 4–12) <span className="text-rose-500">*</span>
+                  শ্রেণি (প্লে – ১০ম) <span className="text-rose-500">*</span>
                 </label>
                 <select
                   value={formData.classGrade}

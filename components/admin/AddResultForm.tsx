@@ -587,6 +587,12 @@ export default function AddResultForm({
               }}
               className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold bg-white focus:border-[#C8102E] focus:outline-none"
             >
+              <option value={-2}>প্লে (Play)</option>
+              <option value={-1}>নার্সারি (Nursery)</option>
+              <option value={0}>কেজি (KG)</option>
+              <option value={1}>১ম শ্রেণি (Class 1)</option>
+              <option value={2}>২য় শ্রেণি (Class 2)</option>
+              <option value={3}>৩য় শ্রেণি (Class 3)</option>
               <option value={4}>৪র্থ শ্রেণি (Class 4)</option>
               <option value={5}>৫ম শ্রেণি (Class 5)</option>
               <option value={6}>৬ষ্ঠ শ্রেণি (Class 6)</option>
@@ -594,8 +600,6 @@ export default function AddResultForm({
               <option value={8}>৮ম শ্রেণি (Class 8)</option>
               <option value={9}>৯ম শ্রেণি (Class 9)</option>
               <option value={10}>১০ম শ্রেণি (SSC)</option>
-              <option value={11}>একাদশ শ্রেণি (HSC ১ম বর্ষ)</option>
-              <option value={12}>দ্বাদশ শ্রেণি (HSC ২য় বর্ষ)</option>
             </select>
           </div>
 

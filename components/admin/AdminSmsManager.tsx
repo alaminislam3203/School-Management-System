@@ -716,7 +716,13 @@ export default function AdminSmsManager() {
                   onChange={(e) => setSelectedClass(e.target.value)}
                   className="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800 focus:outline-none focus:border-[#0F2C59]"
                 >
-                  <option value="all">সকল শ্রেণি (৪র্থ - দ্বাদশ)</option>
+                  <option value="all">সকল শ্রেণি (প্লে - দশম)</option>
+                  <option value="-2">প্লে (Play)</option>
+                  <option value="-1">নার্সারি (Nursery)</option>
+                  <option value="0">কেজি (KG)</option>
+                  <option value="1">১ম শ্রেণি</option>
+                  <option value="2">২য় শ্রেণি</option>
+                  <option value="3">৩য় শ্রেণি</option>
                   <option value="4">৪র্থ শ্রেণি</option>
                   <option value="5">৫ম শ্রেণি</option>
                   <option value="6">৬ষ্ঠ শ্রেণি</option>
@@ -724,8 +730,6 @@ export default function AdminSmsManager() {
                   <option value="8">৮ম শ্রেণি</option>
                   <option value="9">৯ম শ্রেণি</option>
                   <option value="10">১০ম শ্রেণি</option>
-                  <option value="11">একাদশ শ্রেণি</option>
-                  <option value="12">দ্বাদশ শ্রেণি</option>
                 </select>
               </div>
 
@@ -1029,6 +1033,12 @@ export default function AdminSmsManager() {
                 onChange={(e) => setFeeClass(e.target.value)}
                 className="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800 focus:outline-none focus:border-[#0F2C59]"
               >
+                <option value="-2">প্লে (Play)</option>
+                <option value="-1">নার্সারি (Nursery)</option>
+                <option value="0">কেজি (KG)</option>
+                <option value="1">১ম শ্রেণি</option>
+                <option value="2">২য় শ্রেণি</option>
+                <option value="3">৩য় শ্রেণি</option>
                 <option value="4">৪র্থ শ্রেণি</option>
                 <option value="5">৫ম শ্রেণি</option>
                 <option value="6">৬ষ্ঠ শ্রেণি</option>
@@ -1036,8 +1046,6 @@ export default function AdminSmsManager() {
                 <option value="8">৮ম শ্রেণি</option>
                 <option value="9">৯ম শ্রেণি</option>
                 <option value="10">১০ম শ্রেণি</option>
-                <option value="11">একাদশ শ্রেণি</option>
-                <option value="12">দ্বাদশ শ্রেণি</option>
               </select>
             </div>
 

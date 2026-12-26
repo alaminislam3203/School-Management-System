@@ -17,11 +17,18 @@ export async function GET() {
       Promise.resolve(scanLocalFontFaces()),
     ]);
 
-    return NextResponse.json({
-      success: true,
-      settings,
-      localFonts,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        settings,
+        localFonts,
+      },
+      {
+        headers: {
+          "Cache-Control": "no-store, no-cache, must-revalidate",
+        },
+      }
+    );
   } catch (error: any) {
     return NextResponse.json(
       {

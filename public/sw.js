@@ -1,4 +1,4 @@
-const CACHE_NAME = "shikkha-nova-pwa-v1";
+const CACHE_NAME = "nca-school-pwa-v2";
 const STATIC_ASSETS = ["/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 
 self.addEventListener("install", (event) => {

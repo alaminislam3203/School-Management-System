@@ -119,6 +119,9 @@ const liAdorNoirrit = localFont({
   preload: false,
 });
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export async function generateViewport(): Promise<Viewport> {
   let themeColor = DEFAULT_APPEARANCE.primaryColor;
   try {
@@ -595,11 +598,17 @@ export default async function RootLayout({
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&display=swap"
         />
-        <meta name="theme-color" content={appearance.accentColor} />
-        <meta name="msapplication-TileColor" content={appearance.accentColor} />
+        <meta
+          name="theme-color"
+          content={appearance.primaryColor || appearance.accentColor}
+        />
+        <meta
+          name="msapplication-TileColor"
+          content={appearance.primaryColor || appearance.accentColor}
+        />
         <meta
           name="msapplication-navbutton-color"
-          content={appearance.accentColor}
+          content={appearance.primaryColor || appearance.accentColor}
         />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta

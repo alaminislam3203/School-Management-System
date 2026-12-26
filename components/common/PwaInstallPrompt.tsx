@@ -35,8 +35,26 @@ export default function PwaInstallPrompt() {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
+    let hadController = false;
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
+      hadController = Boolean(navigator.serviceWorker.controller);
+      navigator.serviceWorker
+        .register("/sw.js", { updateViaCache: "none" })
+        .then((reg) => {
+          const checkSwUpdate = () => {
+            if (document.visibilityState === "visible") {
+              reg.update().catch(() => {});
+            }
+          };
+          document.addEventListener("visibilitychange", checkSwUpdate);
+        })
+        .catch(() => {});
+
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (hadController) {
+          window.location.reload();
+        }
+      });
     }
 
     const ua = window.navigator.userAgent || "";

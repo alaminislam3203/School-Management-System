@@ -3,6 +3,7 @@ import prisma from "@/lib/prisma";
 import { requireAdmin } from "@/lib/adminAuth";
 import { calculateSubjectGradeAndGpa } from "@/lib/gradingUtils";
 import { sendBulkSms } from "@/lib/smsService";
+import { CAPTCHA_COOKIE_NAME, verifyCaptchaToken } from "@/lib/captchaToken";
 
 export async function GET(req: NextRequest) {
   try {
@@ -10,6 +11,17 @@ export async function GET(req: NextRequest) {
     const isPublic = searchParams.get("public") === "1";
 
     if (isPublic) {
+      const captchaInput = searchParams.get("captcha");
+      const captchaToken = req.cookies.get(CAPTCHA_COOKIE_NAME)?.value;
+      if (!verifyCaptchaToken(captchaToken, captchaInput)) {
+        const badRes = NextResponse.json(
+          { error: "ছবিতে দেখানো ৪ ডিজিটের নিরাপত্তা কোডটি সঠিক নয় বা মেয়াদ শেষ হয়েছে!" },
+          { status: 400 }
+        );
+        badRes.cookies.delete(CAPTCHA_COOKIE_NAME);
+        return badRes;
+      }
+
       const studentCode = searchParams.get("studentId")?.trim();
       const classGrade = searchParams.get("classGrade");
       const roll = searchParams.get("roll");
@@ -21,7 +33,9 @@ export async function GET(req: NextRequest) {
       });
 
       if (!student) {
-        return NextResponse.json({ error: "শিক্ষার্থী পাওয়া যায়নি" }, { status: 404 });
+        const notFoundRes = NextResponse.json({ error: "শিক্ষার্থী পাওয়া যায়নি" }, { status: 404 });
+        notFoundRes.cookies.delete(CAPTCHA_COOKIE_NAME);
+        return notFoundRes;
       }
 
       const exams = await prisma.schoolExam.findMany({
@@ -32,7 +46,9 @@ export async function GET(req: NextRequest) {
         orderBy: { createdAt: "desc" },
       });
 
-      return NextResponse.json({ student, exams });
+      const okRes = NextResponse.json({ student, exams });
+      okRes.cookies.delete(CAPTCHA_COOKIE_NAME);
+      return okRes;
     }
 
     const auth = await requireAdmin();

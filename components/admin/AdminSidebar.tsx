@@ -80,6 +80,7 @@ export type AdminTab =
   | "schoolStudentsPromote"
   | "schoolIdCards"
   | "schoolCertificates"
+  | "tcTestimonial"
   | "schoolTeachers"
   | "schoolTeachersAttendance"
   | "schoolTeachersLeaves"
@@ -888,6 +889,13 @@ export default function AdminSidebar({
           icon: FaAward,
           keywords:
             "certificate merit participation studentship character testimonial",
+        },
+        {
+          id: "tcTestimonial",
+          label: "TC ও প্রশংসাপত্র স্টুডিও",
+          shortLabel: "TC ও প্রশংসাপত্র",
+          icon: FaFilePdf,
+          keywords: "tc transfer certificate testimonial portrait",
         },
         {
           id: "attendance",

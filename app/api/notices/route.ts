@@ -116,40 +116,13 @@ async function ensureNoticeTableAndSeed(): Promise<NoticeItem[]> {
     }
 
     if (!existing || existing.length === 0) {
-      if (DEFAULT_NOTICES.length > 0) {
-        for (const n of DEFAULT_NOTICES) {
-          try {
-            await prisma.$executeRawUnsafe(
-              `INSERT INTO "Notice" ("id", "title", "content", "date", "category", "categoryLabel", "targetClass", "isPinned", "summary", "details", "attachmentUrl")
-               VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
-               ON CONFLICT ("id") DO NOTHING`,
-              n.id,
-              n.title,
-              n.details,
-              n.date,
-              n.category,
-              n.categoryLabel,
-              n.targetClass,
-              n.isPinned,
-              n.summary,
-              n.details,
-              n.attachmentUrl || ''
-            );
-          } catch {}
-        }
-        const seeded = DEFAULT_NOTICES.map(normalizeNotice);
-        writeLocalNotices(seeded);
-        return seeded;
-      }
-      writeLocalNotices([]);
       return [];
     }
 
     const normalized = existing.map(normalizeNotice);
-    writeLocalNotices(normalized);
     return normalized;
   } catch {
-    return readLocalNotices();
+    return [];
   }
 }
 

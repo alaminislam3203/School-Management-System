@@ -26,7 +26,7 @@ function readLocalBanners(): BannerItem[] {
       }
     }
   } catch {}
-  return [...DEFAULT_BANNERS];
+  return [];
 }
 
 function writeLocalBanners(banners: BannerItem[]) {
@@ -66,28 +66,9 @@ async function ensureBannerTableAndSeed() {
       `UPDATE "HeroBanner" SET "imageUrl" = '/banners/banner2.webp' WHERE "imageUrl" = '/banners/banner2.png' OR "imageUrl" LIKE '%1794223305333%'`
     );
 
-    const countRows: Array<{ count: bigint | number }> =
-      await prisma.$queryRawUnsafe(`SELECT COUNT(*) as count FROM "HeroBanner"`);
-    const count = Number(countRows?.[0]?.count || 0);
-
-    if (count === 0) {
-      for (const b of DEFAULT_BANNERS) {
-        await prisma.$executeRawUnsafe(
-          `INSERT INTO "HeroBanner" ("id", "title", "imageUrl", "linkUrl", "displayOrder", "isActive")
-           VALUES ($1, $2, $3, $4, $5, $6)
-           ON CONFLICT ("id") DO UPDATE SET "imageUrl" = EXCLUDED."imageUrl", "title" = EXCLUDED."title", "linkUrl" = EXCLUDED."linkUrl"`,
-          b.id,
-          b.title,
-          b.imageUrl,
-          b.linkUrl || '',
-          b.displayOrder,
-          b.isActive
-        );
-      }
-    }
     return true;
   } catch (err) {
-    console.warn('Database HeroBanner init skipped, using fallback:', err);
+    console.warn('Database HeroBanner init skipped:', err);
     return false;
   }
 }

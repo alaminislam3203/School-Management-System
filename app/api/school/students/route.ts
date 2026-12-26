@@ -78,11 +78,6 @@ export async function GET(req: NextRequest) {
   if (!auth.ok) return auth.response;
 
   try {
-    const existingCount = await prisma.schoolStudent.count();
-    if (existingCount === 0) {
-      await seedDemoStudents();
-    }
-
     const { searchParams } = new URL(req.url);
     const academicYear = searchParams.get("academicYear");
     const classGrade = searchParams.get("classGrade");

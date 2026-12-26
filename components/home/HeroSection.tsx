@@ -73,10 +73,8 @@ export default function HeroSection() {
   const [noticeTransitioning, setNoticeTransitioning] = useState<boolean>(true);
   const [noticePaused, setNoticePaused] = useState<boolean>(false);
 
-  // 2. Hero Banners State (Horizontal Full-Width Auto-Swipe, No Buttons)
-  const [banners, setBanners] = useState<BannerItem[]>(
-    DEFAULT_BANNERS.filter((b) => b.isActive),
-  );
+  // 2. Hero Banners State (Loaded strictly from Database)
+  const [banners, setBanners] = useState<BannerItem[]>([]);
   const [bannerIndex, setBannerIndex] = useState<number>(0);
   const [bannerTransitioning, setBannerTransitioning] = useState<boolean>(true);
   const touchStartXRef = useRef<number | null>(null);
@@ -205,13 +203,11 @@ export default function HeroSection() {
               return b;
             });
 
-          if (activeList.length > 0) {
-            setBanners((prev) => {
-              if (JSON.stringify(prev) === JSON.stringify(activeList))
-                return prev;
-              return activeList;
-            });
-          }
+          setBanners((prev) => {
+            if (JSON.stringify(prev) === JSON.stringify(activeList))
+              return prev;
+            return activeList;
+          });
         }
       })
       .catch(() => {});

@@ -158,11 +158,6 @@ export async function GET(req: NextRequest) {
   if (!auth.ok) return auth.response;
 
   try {
-    const existingCount = await prisma.schoolTeacher.count();
-    if (existingCount === 0) {
-      await seedSubjectTeachers();
-    }
-
     const { searchParams } = new URL(req.url);
     const date = searchParams.get("date") || new Date().toISOString().split("T")[0];
     const month = searchParams.get("month") || new Date().toISOString().slice(0, 7);

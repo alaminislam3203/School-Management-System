@@ -20,7 +20,7 @@ function readLocalGallery(): GalleryPhoto[] {
       }
     }
   } catch {}
-  return DEFAULT_GALLERY_PHOTOS;
+  return [];
 }
 
 function writeLocalGallery(items: GalleryPhoto[]) {
@@ -55,22 +55,7 @@ async function ensureGalleryTableAndSeed(): Promise<GalleryPhoto[]> {
     );
 
     if (!existing || existing.length === 0) {
-      for (const item of DEFAULT_GALLERY_PHOTOS) {
-        await prisma.$executeRawUnsafe(
-          `INSERT INTO "Gallery" ("id", "title", "subtitle", "category", "categoryLabel", "date", "imageUrl", "createdAt")
-           VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
-           ON CONFLICT ("id") DO NOTHING`,
-          item.id,
-          item.title,
-          item.subtitle,
-          item.category,
-          item.categoryLabel,
-          item.date,
-          item.imageUrl,
-          item.createdAt ? new Date(item.createdAt) : new Date()
-        );
-      }
-      return DEFAULT_GALLERY_PHOTOS;
+      return [];
     }
 
     return existing.map((r: any) => ({
@@ -84,8 +69,7 @@ async function ensureGalleryTableAndSeed(): Promise<GalleryPhoto[]> {
       createdAt: r.createdAt ? new Date(r.createdAt).toISOString() : new Date().toISOString(),
     }));
   } catch {
-    // If DB raw execution fails (e.g. SQLite or permission), use JSON file
-    return readLocalGallery();
+    return [];
   }
 }
 

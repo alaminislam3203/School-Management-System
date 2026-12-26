@@ -26,7 +26,7 @@ function readLocalAchievers(): AchieverItem[] {
       }
     }
   } catch {}
-  return [...DEFAULT_ACHIEVERS];
+  return [];
 }
 
 function writeLocalAchievers(achievers: AchieverItem[]) {

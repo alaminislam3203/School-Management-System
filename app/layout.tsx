@@ -119,9 +119,6 @@ const liAdorNoirrit = localFont({
   preload: false,
 });
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
-
 export async function generateViewport(): Promise<Viewport> {
   let themeColor = DEFAULT_APPEARANCE.primaryColor;
   try {
@@ -183,8 +180,14 @@ async function getDynamicBrandMeta() {
 
 export async function generateMetadata(): Promise<Metadata> {
   const brand = await getDynamicBrandMeta();
+  let safeMetadataBase: URL | undefined;
+  try {
+    safeMetadataBase = new URL(brand.siteUrl);
+  } catch {
+    safeMetadataBase = new URL("https://www.ncasn.com");
+  }
   return {
-    metadataBase: new URL(brand.siteUrl),
+    metadataBase: safeMetadataBase,
     applicationName: brand.fullName,
     alternates: {
       canonical: brand.siteUrl,
@@ -574,12 +577,19 @@ export default async function RootLayout({
     appearance = await getSiteAppearance();
   } catch {}
 
-  const localFonts = scanLocalFontFaces();
-  const appearanceCss = generateAppearanceCss(
-    appearance,
-    localFonts.faces,
-    localFonts.families,
-  );
+  let localFonts = { faces: [] as any[], families: [] as any[] };
+  try {
+    localFonts = scanLocalFontFaces();
+  } catch {}
+
+  let appearanceCss = "";
+  try {
+    appearanceCss = generateAppearanceCss(
+      appearance,
+      localFonts.faces,
+      localFonts.families,
+    );
+  } catch {}
 
   return (
     <html

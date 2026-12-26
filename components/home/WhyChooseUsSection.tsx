@@ -53,14 +53,7 @@ export default function WhyChooseUsSection() {
   const [whyUsList, setWhyUsList] = useState<LandingWhyUsItem[]>(DEFAULT_LANDING_CONTENT.whyUs);
 
   useEffect(() => {
-    try {
-      const stored = getStoredLandingContent();
-      if (stored?.whyUs && Array.isArray(stored.whyUs)) {
-        setWhyUsList(stored.whyUs);
-      }
-    } catch {}
-
-    fetch('/api/landing', { cache: 'no-store' })
+    fetch(`/api/landing?_t=${Date.now()}`, { cache: 'no-store' })
       .then((res) => res.json())
       .then((data) => {
         if (data?.content?.whyUs && Array.isArray(data.content.whyUs)) {

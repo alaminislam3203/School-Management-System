@@ -49,7 +49,14 @@ async function getLandingContent(): Promise<LandingContent> {
 export async function GET() {
   try {
     const content = await getLandingContent();
-    return NextResponse.json({ content });
+    return NextResponse.json(
+      { content },
+      {
+        headers: {
+          'Cache-Control': 'no-store, no-cache, must-revalidate',
+        },
+      }
+    );
   } catch (error: any) {
     return NextResponse.json(
       { error: error.message || 'ল্যান্ডিং পেজ কন্টেন্ট লোড করতে সমস্যা হয়েছে' },
@@ -61,7 +68,7 @@ export async function GET() {
 export async function POST(req: Request) {
   try {
     const session = await getServerSession(authOptions);
-    const adminEmail = 'ncasn2019@gmail.com';
+    const adminEmail = (process.env.ADMIN_EMAIL || 'ncasn2019@gmail.com').toLowerCase().trim();
     const userRole = String(session?.user?.role || '').toUpperCase().trim();
     const userEmail = String(session?.user?.email || '').toLowerCase().trim();
     if (userRole !== 'ADMIN' && userEmail !== adminEmail) {
@@ -101,17 +108,8 @@ export async function POST(req: Request) {
           updatedAt: new Date().toISOString(),
         });
 
-    // 1. Primary Save: Direct to PostgreSQL Database
+    // Primary Save: Direct to PostgreSQL Database (no codebase file writes)
     await setDbSetting('landing_content', updated);
-
-    // 2. Secondary local file fallback
-    try {
-      const dir = path.dirname(DATA_FILE_PATH);
-      if (!fs.existsSync(dir)) {
-        fs.mkdirSync(dir, { recursive: true });
-      }
-      fs.writeFileSync(DATA_FILE_PATH, JSON.stringify(updated, null, 2), 'utf-8');
-    } catch {}
 
     try {
       revalidatePath('/');

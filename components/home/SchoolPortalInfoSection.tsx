@@ -136,14 +136,7 @@ export default function SchoolPortalInfoSection() {
   }, []);
 
   useEffect(() => {
-    try {
-      const stored = getStoredLandingContent();
-      if (stored?.contact?.facebookPageUrl) {
-        setFacebookPageUrl(stored.contact.facebookPageUrl);
-      }
-    } catch {}
-
-    fetch("/api/landing", { cache: "no-store" })
+    fetch(`/api/landing?_t=${Date.now()}`, { cache: "no-store" })
       .then((res) => res.json())
       .then((data) => {
         if (data?.content?.contact?.facebookPageUrl) {

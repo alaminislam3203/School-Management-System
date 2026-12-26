@@ -66,14 +66,7 @@ export default function DynamicContactView({
   const [submittedRefId, setSubmittedRefId] = useState<string | null>(null);
 
   useEffect(() => {
-    try {
-      const stored = getStoredLandingContent();
-      if (stored?.contact) {
-        setContact(stored.contact);
-      }
-    } catch {}
-
-    fetch("/api/landing", { cache: "no-store" })
+    fetch(`/api/landing?_t=${Date.now()}`, { cache: "no-store" })
       .then((res) => res.json())
       .then((data) => {
         if (data?.content?.contact) {

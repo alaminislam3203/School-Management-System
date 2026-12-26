@@ -75,36 +75,34 @@ export default function HeroSection() {
 
   // 2. Hero Banners State (Loaded strictly from Database)
   const [banners, setBanners] = useState<BannerItem[]>([]);
+  const [bannersLoaded, setBannersLoaded] = useState<boolean>(false);
   const [bannerIndex, setBannerIndex] = useState<number>(0);
   const [bannerTransitioning, setBannerTransitioning] = useState<boolean>(true);
   const touchStartXRef = useRef<number | null>(null);
 
-  // 3. Chairman (সভাপতি), Principal (প্রধান শিক্ষক) & Marquee Announcement State
-  const [chairman, setChairman] = useState<LandingDirectorInfo>(
-    DEFAULT_LANDING_CONTENT.chairman || DEFAULT_LANDING_CONTENT.director,
-  );
-  const [director, setDirector] = useState<LandingDirectorInfo>(
-    DEFAULT_LANDING_CONTENT.director,
-  );
-  const [marqueeText, setMarqueeText] = useState<string>(
-    DEFAULT_LANDING_CONTENT.marqueeAnnouncement || "",
-  );
-  const [marqueeEnabled, setMarqueeEnabled] = useState<boolean>(
-    DEFAULT_LANDING_CONTENT.marqueeEnabled !== false,
-  );
+  // 3. Chairman (সভাপতি), Principal (প্রধান শিক্ষক) & Marquee Announcement State (Loaded strictly from Database)
+  const [landingLoaded, setLandingLoaded] = useState<boolean>(false);
+  const [chairman, setChairman] = useState<LandingDirectorInfo>({
+    name: "",
+    designation: "",
+    quote: "",
+    message: "",
+    phone: "",
+    image: "",
+  });
+  const [director, setDirector] = useState<LandingDirectorInfo>({
+    name: "",
+    designation: "",
+    quote: "",
+    message: "",
+    phone: "",
+    image: "",
+  });
+  const [marqueeText, setMarqueeText] = useState<string>("");
+  const [marqueeEnabled, setMarqueeEnabled] = useState<boolean>(false);
 
   useEffect(() => {
-    try {
-      const stored = getStoredLandingContent();
-      if (stored?.chairman) setChairman(stored.chairman);
-      if (stored?.director) setDirector(stored.director);
-      if (typeof stored?.marqueeAnnouncement === "string")
-        setMarqueeText(stored.marqueeAnnouncement);
-      if (typeof stored?.marqueeEnabled === "boolean")
-        setMarqueeEnabled(stored.marqueeEnabled);
-    } catch {}
-
-    fetch("/api/landing", { cache: "no-store" })
+    fetch(`/api/landing?_t=${Date.now()}`, { cache: "no-store" })
       .then((res) => res.json())
       .then((data) => {
         if (data?.content?.chairman) {
@@ -127,7 +125,8 @@ export default function HeroSection() {
           setMarqueeEnabled(data.content.marqueeEnabled);
         }
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setLandingLoaded(true));
 
     const onLandingUpdated = (e: Event) => {
       const detail = (e as CustomEvent<any>)?.detail;
@@ -179,30 +178,11 @@ export default function HeroSection() {
     };
     window.addEventListener("noticesUpdated", handleUpdate);
 
-    fetch("/api/banners", { cache: "no-store" })
+    fetch(`/api/banners?_t=${Date.now()}`, { cache: "no-store" })
       .then((res) => res.json())
       .then((data) => {
         if (data.banners && Array.isArray(data.banners)) {
-          const activeList = data.banners
-            .filter((b: BannerItem) => b.isActive)
-            .map((b: BannerItem) => {
-              if (
-                b.imageUrl.includes("banner1") ||
-                b.imageUrl.includes("1794223199909") ||
-                b.imageUrl.includes("-----------_--------------------")
-              ) {
-                return { ...b, imageUrl: "/banners/banner1.webp" };
-              }
-              if (
-                b.imageUrl.includes("banner2") ||
-                b.imageUrl.includes("1794223305333") ||
-                b.imageUrl.includes("----------_---------------------")
-              ) {
-                return { ...b, imageUrl: "/banners/banner2.webp" };
-              }
-              return b;
-            });
-
+          const activeList = data.banners.filter((b: BannerItem) => b.isActive);
           setBanners((prev) => {
             if (JSON.stringify(prev) === JSON.stringify(activeList))
               return prev;
@@ -210,7 +190,8 @@ export default function HeroSection() {
           });
         }
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setBannersLoaded(true));
 
     return () => {
       window.removeEventListener("noticesUpdated", handleUpdate);
@@ -447,19 +428,27 @@ export default function HeroSection() {
           </div>
 
           <div className="flex-1 bg-slate-50/70 p-2 sm:p-2.5 flex items-center justify-center overflow-hidden min-h-[120px] sm:min-h-[160px] lg:min-h-0">
-            <img
-              src={director.image || "/chairman.webp"}
-              alt={director.name || "প্রধান শিক্ষক"}
-              className="w-full h-full max-h-[150px] sm:max-h-[200px] object-cover object-top rounded-sm border border-slate-200/80 shadow-xs"
-            />
+            {!landingLoaded ? (
+              <div className="w-full h-[140px] sm:h-[180px] bg-slate-200 animate-pulse rounded-sm" />
+            ) : director.image ? (
+              <img
+                src={director.image}
+                alt={director.name || "প্রধান শিক্ষক"}
+                className="w-full h-full max-h-[150px] sm:max-h-[200px] object-cover object-top rounded-sm border border-slate-200/80 shadow-xs"
+              />
+            ) : (
+              <div className="w-full h-[140px] sm:h-[180px] bg-slate-100 rounded-sm flex items-center justify-center text-xs text-slate-400">
+                ছবি সেট করা নেই
+              </div>
+            )}
           </div>
 
           <div className="px-3 py-2 text-center bg-white border-t border-slate-100 shrink-0">
             <h3 className="text-xs sm:text-sm font-black text-slate-900 truncate">
-              {director.name || "মোঃ সুজন হোসেন"}
+              {!landingLoaded ? "..." : director.name || "প্রধান শিক্ষক"}
             </h3>
             <p className="text-[11px] font-bold text-[#772B91] truncate">
-              {director.designation || "প্রধান শিক্ষক ও পরিচালক"}
+              {!landingLoaded ? "লোড হচ্ছে..." : director.designation || "প্রধান শিক্ষক"}
             </p>
           </div>
 
@@ -541,19 +530,27 @@ export default function HeroSection() {
           </div>
 
           <div className="flex-1 bg-slate-50/70 p-2 sm:p-2.5 flex items-center justify-center overflow-hidden min-h-[120px] sm:min-h-[160px] lg:min-h-0">
-            <img
-              src={chairman.image || "/chairman.webp"}
-              alt={chairman.name || "সভাপতি"}
-              className="w-full h-full max-h-[150px] sm:max-h-[210px] lg:max-h-[220px] object-cover object-top rounded-sm border border-slate-200/80 shadow-xs"
-            />
+            {!landingLoaded ? (
+              <div className="w-full h-[140px] sm:h-[180px] bg-slate-200 animate-pulse rounded-sm" />
+            ) : chairman.image ? (
+              <img
+                src={chairman.image}
+                alt={chairman.name || "সভাপতি"}
+                className="w-full h-full max-h-[150px] sm:max-h-[210px] lg:max-h-[220px] object-cover object-top rounded-sm border border-slate-200/80 shadow-xs"
+              />
+            ) : (
+              <div className="w-full h-[140px] sm:h-[180px] bg-slate-100 rounded-sm flex items-center justify-center text-xs text-slate-400">
+                ছবি সেট করা নেই
+              </div>
+            )}
           </div>
 
           <div className="px-3 py-2 text-center bg-white border-t border-slate-100 shrink-0">
             <h3 className="text-xs sm:text-sm font-black text-slate-900 truncate">
-              {chairman.name || "মোঃ সুজন হোসেন"}
+              {!landingLoaded ? "..." : chairman.name || "সভাপতি"}
             </h3>
             <p className="text-[11px] font-bold text-[#772B91] truncate">
-              {chairman.designation || "সভাপতি — নীলফামারী ক্যাডেট একাডেমি"}
+              {!landingLoaded ? "লোড হচ্ছে..." : chairman.designation || "সভাপতি"}
             </p>
           </div>
 

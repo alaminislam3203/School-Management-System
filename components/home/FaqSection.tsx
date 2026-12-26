@@ -21,17 +21,7 @@ export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0); // First item open by default
 
   useEffect(() => {
-    try {
-      const stored = getStoredLandingContent();
-      if (stored?.faqs && Array.isArray(stored.faqs)) {
-        const cleaned = stored.faqs.filter(
-          (f) => !f.id.startsWith("faq-t") && !/কোচিং|ট্রায়াল|পেইড শিট|পেইড মডেল/i.test(f.question + f.answer),
-        );
-        if (cleaned.length > 0) setFaqs(cleaned);
-      }
-    } catch {}
-
-    fetch("/api/landing", { cache: "no-store" })
+    fetch(`/api/landing?_t=${Date.now()}`, { cache: "no-store" })
       .then((res) => res.json())
       .then((data) => {
         if (data?.content?.faqs && Array.isArray(data.content.faqs)) {

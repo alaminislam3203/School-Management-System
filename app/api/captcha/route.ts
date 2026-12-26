@@ -43,12 +43,17 @@ function buildWarpedSvgCaptcha(code: string): string {
       const arcOffset =
         waveDir * Math.pow(idx - 1.5, 2) * (2.5 + Math.random() * 2.5);
       const y = Math.round(h * 0.56 + arcOffset + (Math.random() * 6 - 3));
-      const angle = (Math.random() * 32 - 16).toFixed(1);
+      const angle = (Math.random() * 34 - 17).toFixed(1);
       const fontSize = 28 + randomInt(0, 6);
       const fontFamily = fonts[randomInt(0, fonts.length)];
-      const fill = randomInt(0, 5) === 0 ? "#fef08a" : "#ffffff";
+      const fill = randomInt(0, 4) === 0 ? "#fef08a" : "#ffffff";
+      const isHazy = randomInt(0, 2) === 1;
+      const opacity = isHazy
+        ? (0.68 + Math.random() * 0.16).toFixed(2)
+        : (0.88 + Math.random() * 0.12).toFixed(2);
+      const blurAttr = isHazy ? ` filter="url(#softBlur)"` : "";
 
-      return `<text x="${x}" y="${y}" transform="rotate(${angle} ${x} ${y})" font-family="${fontFamily}" font-size="${fontSize}" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="${fill}" stroke="#0f172a" stroke-width="2.5" paint-order="stroke">${ch}</text>`;
+      return `<text x="${x}" y="${y}" transform="rotate(${angle} ${x} ${y})" font-family="${fontFamily}" font-size="${fontSize}" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="${fill}" fill-opacity="${opacity}" stroke="#0f172a" stroke-opacity="${opacity}" stroke-width="2.4" paint-order="stroke"${blurAttr}>${ch}</text>`;
     })
     .join("");
 
@@ -90,16 +95,20 @@ function buildWarpedSvgCaptcha(code: string): string {
       <stop offset="100%" stop-color="${pal[3]}"/>
     </linearGradient>
     <filter id="warp" x="-10%" y="-10%" width="120%" height="120%">
-      <feTurbulence type="turbulence" baseFrequency="0.035 0.06" numOctaves="2" seed="${seed}" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.2" xChannelSelector="R" yChannelSelector="G"/>
+      <feTurbulence type="turbulence" baseFrequency="0.038 0.065" numOctaves="2" seed="${seed}" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="5.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="${(0.85 + Math.random() * 0.55).toFixed(2)}"/>
     </filter>
   </defs>
   <rect width="${w}" height="${h}" fill="url(#bg)"/>
-  <path d="M 0 ${leftY} Q ${midX} ${peakY} ${w} ${rightY} L ${w} ${h} L 0 ${h} Z" fill="rgba(15,23,42,0.5)"/>
+  <path d="M 0 ${leftY} Q ${midX} ${peakY} ${w} ${rightY} L ${w} ${h} L 0 ${h} Z" fill="rgba(15,23,42,0.52)"/>
   <g filter="url(#warp)">
     ${curves}
     ${digitEls}
     ${dots}
+    <ellipse cx="${randomInt(35, 140)}" cy="${randomInt(14, 40)}" rx="${randomInt(28, 52)}" ry="${randomInt(8, 16)}" fill="rgba(255,255,255,0.16)" filter="url(#softBlur)"/>
   </g>
 </svg>`;
 }

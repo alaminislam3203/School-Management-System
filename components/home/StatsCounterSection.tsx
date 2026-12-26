@@ -173,40 +173,8 @@ export default function StatsCounterSection() {
   useEffect(() => {
     setMounted(true);
 
-    // Initial check from localStorage / default content
-    try {
-      const stored = getStoredLandingContent();
-      if (
-        stored?.stats &&
-        Array.isArray(stored.stats) &&
-        stored.stats.length >= 4
-      ) {
-        setStatsData((prev) =>
-          prev.map((item, idx) => {
-            const storedItem = stored.stats[idx];
-            if (!storedItem) return item;
-            const parsed = parseStringNumber(
-              String(storedItem.value),
-              item.targetNumber,
-            );
-            return {
-              ...item,
-              targetNumber:
-                typeof storedItem.value === "number" &&
-                !Number.isNaN(storedItem.value)
-                  ? storedItem.value
-                  : parsed.num,
-              suffix: storedItem.suffix || parsed.suffix || item.suffix,
-              label: storedItem.label || item.label,
-              description: storedItem.description || item.description,
-            };
-          }),
-        );
-      }
-    } catch {}
-
-    // Fetch dynamic live stats from Database API (/api/stats)
-    fetch("/api/stats", { cache: "no-store" })
+    // Fetch dynamic live stats strictly from Database API (/api/stats)
+    fetch(`/api/stats?_t=${Date.now()}`, { cache: "no-store" })
       .then((res) => res.json())
       .then((resData) => {
         if (

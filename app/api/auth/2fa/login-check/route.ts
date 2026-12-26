@@ -12,6 +12,8 @@ import {
   issueTwoFactorToken,
 } from "@/lib/twoFactorStore";
 
+export const dynamic = "force-dynamic";
+
 export async function POST(request: Request) {
   try {
     const clientIp = getClientIp(request);
@@ -45,21 +47,25 @@ export async function POST(request: Request) {
     }
 
     if (!email.includes("@")) {
-      if (email.startsWith("stu-")) {
-        const stu = await prisma.schoolStudent.findUnique({
-          where: { studentId: rawIdentifier.toUpperCase() },
-        });
-        if (stu?.userId) {
-          const u = await prisma.user.findUnique({ where: { id: stu.userId } });
-          if (u?.email) email = u.email.toLowerCase();
-        } else if (stu) {
-          email = `${stu.studentId.toLowerCase()}@student.ncasn.com`;
+      try {
+        if (email.startsWith("stu-")) {
+          const stu = await prisma.schoolStudent.findUnique({
+            where: { studentId: rawIdentifier.toUpperCase() },
+          });
+          if (stu?.userId) {
+            const u = await prisma.user.findUnique({ where: { id: stu.userId } });
+            if (u?.email) email = u.email.toLowerCase();
+          } else if (stu) {
+            email = `${stu.studentId.toLowerCase()}@student.ncasn.com`;
+          }
+        } else {
+          const uByPhone = await prisma.user.findFirst({
+            where: { phone: rawIdentifier },
+          });
+          if (uByPhone?.email) email = uByPhone.email.toLowerCase();
         }
-      } else {
-        const uByPhone = await prisma.user.findFirst({
-          where: { phone: rawIdentifier },
-        });
-        if (uByPhone?.email) email = uByPhone.email.toLowerCase();
+      } catch (lookupErr) {
+        console.warn("[2FA login-check] identifier lookup warning:", lookupErr);
       }
     }
 
@@ -75,13 +81,30 @@ export async function POST(request: Request) {
       isValidCredentials = true;
       recipientName = "নীলফামারী ক্যাডেট একাডেমি অ্যাডমিন";
     } else {
-      const user = await prisma.user.findUnique({
-        where: { email },
-        select: { id: true, name: true, password: true },
-      });
+      let user: { id: string; name: string; password: string } | null = null;
+      try {
+        user = await prisma.user.findUnique({
+          where: { email },
+          select: { id: true, name: true, password: true },
+        });
+      } catch (dbErr) {
+        console.error("[2FA login-check] DB user lookup error:", dbErr);
+        return NextResponse.json(
+          { error: "ডাটাবেস সংযোগে সমস্যা হয়েছে। অনুগ্রহ করে একটু পর আবার চেষ্টা করুন।" },
+          { status: 503 }
+        );
+      }
+
       if (!user) {
         return NextResponse.json(
           { error: "এই ইমেইলে কোনো অ্যাকাউন্ট পাওয়া যায়নি" },
+          { status: 401 }
+        );
+      }
+
+      if (!user.password) {
+        return NextResponse.json(
+          { error: "এই অ্যাকাউন্টে পাসওয়ার্ড সেট করা নেই। অনুগ্রহ করে Google দিয়ে লগইন করুন।" },
           { status: 401 }
         );
       }

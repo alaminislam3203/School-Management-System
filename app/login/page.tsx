@@ -112,7 +112,7 @@ function LoginFormInner() {
       });
 
       const checkData = await checkRes.json().catch(() => ({}));
-      if (!checkRes.ok) {
+      if (!checkRes.ok && checkRes.status < 500) {
         toast.error(checkData.error || "ইমেইল অথবা পাসওয়ার্ড সঠিক নয়");
         setLoading(false);
         return;

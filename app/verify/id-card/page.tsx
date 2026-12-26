@@ -49,7 +49,12 @@ export default async function VerifyIdCardPage({
     teacherRecord?.nameBn ||
     teacherRecord?.name ||
     fallbackName;
-  const displayPhoto = studentRecord?.photo || teacherRecord?.photo || "";
+  const displayPhoto =
+    studentRecord?.photoUrl ||
+    studentRecord?.photo ||
+    teacherRecord?.photoUrl ||
+    teacherRecord?.photo ||
+    "";
   const displayMeta = studentRecord
     ? `শ্রেণি ${studentRecord.classGrade}${studentRecord.section ? ` (${studentRecord.section})` : ""} • রোল ${studentRecord.rollNumber || "—"}`
     : teacherRecord

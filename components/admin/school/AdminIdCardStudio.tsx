@@ -175,7 +175,7 @@ function mapStudentToPerson(st: any, role: CardRole): CardPerson {
     id: st.id,
     code: st.studentId || `S${String(st.rollNumber || "001").padStart(4, "0")}`,
     name: st.name || st.nameBn || "Student",
-    photo: st.photo || "",
+    photo: st.photoUrl || st.photo || "",
     fatherOrSub:
       role === "guardian"
         ? `শিক্ষার্থী: ${st.nameBn || st.name || ""}`

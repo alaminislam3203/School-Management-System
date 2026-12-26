@@ -291,6 +291,26 @@ export default function AdminSchoolStudentsManager({
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={async () => {
+              const res = await fetch("/api/school/students", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ action: "seed_demo" }),
+              });
+              const data = await res.json();
+              if (res.ok) {
+                toast.success(`প্লে–১০ম শ্রেণির ${data.count} জন নমুনা শিক্ষার্থী যুক্ত/আপডেট হয়েছে!`);
+                fetchStudents();
+              } else {
+                toast.error(data.error || "ত্রুটি হয়েছে");
+              }
+            }}
+            className="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+          >
+            নমুনা ডাটা (Play–10)
+          </button>
           <label className="cursor-pointer px-3 py-2 rounded-xl bg-slate-100 text-xs font-bold flex items-center gap-1.5">
             <FaFileCsv /> CSV Import
             <input type="file" accept=".csv" onChange={handleCsvImport} className="hidden" />

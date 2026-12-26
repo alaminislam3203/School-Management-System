@@ -1605,6 +1605,12 @@ export const SUBJECT_QUESTIONS: Record<string, RawQuestion[]> = {
 
 export const toBengaliClass = (cls: number | string): string => {
   const map: Record<string, string> = {
+    '-2': 'প্লে',
+    '-1': 'নার্সারি',
+    '0': 'কেজি',
+    '1': '১ম',
+    '2': '২য়',
+    '3': '৩য়',
     '4': '৪র্থ',
     '5': '৫ম',
     '6': '৬ষ্ঠ',
@@ -1612,8 +1618,6 @@ export const toBengaliClass = (cls: number | string): string => {
     '8': '৮ম',
     '9': '৯ম',
     '10': '১০ম',
-    '11': 'একাদশ',
-    '12': 'দ্বাদশ',
   };
   return map[String(cls)] || `${cls}ম`;
 };

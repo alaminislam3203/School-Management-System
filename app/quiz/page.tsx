@@ -248,6 +248,12 @@ function SubjectCoverCard({
 }
 
 const QUIZ_CLASS_TABS = [
+  { key: -2, grades: [-2], label: "প্লে", badge: null },
+  { key: -1, grades: [-1], label: "নার্সারি", badge: null },
+  { key: 0, grades: [0], label: "কেজি", badge: null },
+  { key: 1, grades: [1], label: "১ম শ্রেণি", badge: null },
+  { key: 2, grades: [2], label: "২য় শ্রেণি", badge: null },
+  { key: 3, grades: [3], label: "৩য় শ্রেণি", badge: null },
   { key: 4, grades: [4], label: "৪র্থ শ্রেণি", badge: null },
   { key: 5, grades: [5], label: "৫ম শ্রেণি", badge: null },
   { key: 6, grades: [6], label: "৬ষ্ঠ শ্রেণি", badge: null },
@@ -275,7 +281,7 @@ export default function QuizPage() {
     useState<string>("বাংলা ১ম পত্র");
 
   const currentSubjects = useMemo(() => {
-    if (!selectedClass) return [];
+    if (selectedClass === null) return [];
     try {
       if (typeof getSubjectsForClassAndGroup === "function") {
         const list = getSubjectsForClassAndGroup(selectedClass, selectedGroup);
@@ -333,7 +339,7 @@ export default function QuizPage() {
 
   // All School Quizzes Free & Unlocked by Default (No Purchase Required)
   const [unlockedClasses, setUnlockedClasses] = useState<number[]>([
-    1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+    -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
   ]);
   const [unlockedSubjects, setUnlockedSubjects] = useState<string[]>([]);
   const [hasVipAll, setHasVipAll] = useState<boolean>(true);
@@ -408,7 +414,7 @@ export default function QuizPage() {
 
         // Keep all school quizzes unlocked for students (no payment required)
         setHasVipAll(true);
-        setUnlockedClasses([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+        setUnlockedClasses([-2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
         setUnlockedSubjects(approvedSubjects);
 
         if (session?.user?.id) {
@@ -502,11 +508,14 @@ export default function QuizPage() {
         const cls = params.get("class") || params.get("classGrade");
         if (cls) {
           let parsed: number | null = null;
-          if (cls.includes("11") || cls.includes("12")) parsed = 12;
+          const lower = cls.toLowerCase();
+          if (lower === "play" || lower === "-2") parsed = -2;
+          else if (lower === "nursery" || lower === "-1") parsed = -1;
+          else if (lower === "kg" || lower === "0") parsed = 0;
           else if (cls.includes("9") || cls.includes("10")) parsed = 10;
           else {
-            const num = parseInt(cls.replace(/\D/g, ""), 10);
-            if (num >= 4 && num <= 12) parsed = num;
+            const num = parseInt(cls, 10);
+            if (!isNaN(num) && num >= -2 && num <= 10) parsed = num;
           }
           if (parsed !== null) {
             setSelectedClass(parsed);
@@ -1408,7 +1417,7 @@ export default function QuizPage() {
                 {toBengaliNumber(totalQuestionsInClass)}+
               </div>
               <div className="text-[9px] sm:text-xs font-bold text-slate-500 mt-0.5 truncate">
-                {selectedClass
+                {selectedClass !== null
                   ? `${toBengaliClass(selectedClass)} শ্রেণির প্রশ্ন`
                   : "প্রশ্ন ব্যাংক"}
               </div>
@@ -1427,12 +1436,12 @@ export default function QuizPage() {
             </div>
             <div>
               <div className="text-xs sm:text-2xl font-black text-slate-800 tracking-tight truncate">
-                {selectedClass
+                {selectedClass !== null
                   ? `${toBengaliNumber(currentSubjects.length)}টি বিষয়`
                   : "সকল বিষয়"}
               </div>
               <div className="text-[9px] sm:text-xs font-bold text-slate-500 mt-0.5 truncate">
-                {selectedClass ? "মডেল টেস্ট" : "সিলেবাস ভিত্তিক"}
+                {selectedClass !== null ? "মডেল টেস্ট" : "সিলেবাস ভিত্তিক"}
               </div>
             </div>
           </div>
@@ -1494,12 +1503,11 @@ export default function QuizPage() {
             শ্রেণি নির্বাচন করুন
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 font-medium">
-            প্রতিটি ক্লাসের জন্য আলাদা ফ্রি ও প্রিমিয়াম মডেল টেস্ট প্রস্তুত করা
-            আছে
+            প্লে থেকে ১০ম শ্রেণির প্রতিটি ক্লাসের জন্য সম্পূর্ণ ফ্রি মডেল টেস্ট প্রস্তুত করা আছে
           </p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 sm:gap-3 max-w-7xl mx-auto">
+        <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-3 max-w-7xl mx-auto">
           {QUIZ_CLASS_TABS.map((tab) => {
             const isSelected =
               selectedClass !== null && tab.grades.includes(selectedClass);
@@ -2051,8 +2059,8 @@ export default function QuizPage() {
           </div>
         </div>
 
-        {/* Academic Group Selector for Class 9-12 (SSC & HSC) */}
-        {selectedClass && selectedClass >= 9 && (
+        {/* Academic Group Selector for Class 9-10 (SSC) */}
+        {selectedClass !== null && selectedClass >= 9 && (
           <div className="bg-white p-3 rounded-2xl border border-slate-200 shadow-xs space-y-2">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
               <span className="font-black text-slate-800 flex items-center gap-1.5">
@@ -2123,16 +2131,15 @@ export default function QuizPage() {
         )}
 
         {/* Subjects Cards Grid */}
-        {!selectedClass ? (
+        {selectedClass === null ? (
           <div className="bg-slate-50/80 rounded-3xl p-8 sm:p-12 border border-dashed border-slate-300 text-center space-y-3">
             <FaGraduationCap className="w-12 h-12 text-slate-400 mx-auto" />
             <h3 className="text-base sm:text-lg font-black text-slate-800">
               মডেল টেস্ট দেখতে প্রথমে আপনার শ্রেণি নির্বাচন করুন
             </h3>
             <p className="text-xs text-slate-500 max-w-sm mx-auto">
-              ওপরের যেকোনো শ্রেণি (৪র্থ ,৫ম, ৬ষ্ঠ, ৭ম, ৮ম, ৯ম-১০ম বা
-              একাদশ-দ্বাদশ) নির্বাচন করলে সংশ্লিষ্ট বিষয়ের তালিকা ও সকল মডেল
-              টেস্ট এখানে দেখা যাবে।
+              ওপরের যেকোনো শ্রেণি (প্লে থেকে ১০ম শ্রেণি) নির্বাচন করলে সংশ্লিষ্ট
+              বিষয়ের তালিকা ও সকল মডেল টেস্ট এখানে দেখা যাবে।
             </p>
           </div>
         ) : (
@@ -2206,183 +2213,6 @@ export default function QuizPage() {
             })}
           </div>
         )}
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────────
-          7. SPECIAL PACKAGES & PRICING
-      ───────────────────────────────────────────────────────────── */}
-      <section className="space-y-5">
-        <div className="text-center space-y-1">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C8102E] bg-red-50 px-3 py-0.5 rounded-full border border-red-200 mb-1">
-            <FaGem /> বিশেষ অফার ও প্যাকেজ
-          </div>
-          <h2 className="text-xl sm:text-2xl font-black text-[#772B91]">
-            স্পেশাল মডেল টেস্ট প্যাকেজ
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-500 font-medium">
-            বিকাশ, নগদ, রকেট বা উপায় পেমেন্ট করে যেকোনো আকর্ষণীয় প্যাকেজ আনলক
-            করুন
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-          {quizPackages
-            .filter((pkg) => pkg.isActive)
-            .map((pkg) => {
-              const isPopular = pkg.isPopular;
-              const discountPct =
-                pkg.originalPrice && pkg.originalPrice > pkg.price
-                  ? Math.round(
-                      ((pkg.originalPrice - pkg.price) / pkg.originalPrice) *
-                        100,
-                    )
-                  : null;
-
-              return (
-                <div
-                  key={pkg.id}
-                  className={`bg-white rounded-3xl p-6 transition-all duration-300 space-y-4 relative flex flex-col justify-between ${
-                    isPopular
-                      ? "border-2 border-[#C8102E] shadow-xl md:-translate-y-1.5"
-                      : "border border-slate-200 shadow-md hover:shadow-xl hover:border-slate-300"
-                  }`}
-                >
-                  {isPopular && (
-                    <div className="absolute top-0 right-0 bg-gradient-to-r from-[#9B0D23] to-[#C8102E] text-white text-[10px] font-black uppercase px-4 py-1 rounded-bl-2xl shadow-xs">
-                      {pkg.badge || "জনপ্রিয় অফার"}
-                    </div>
-                  )}
-
-                  <div className="space-y-3">
-                    <div className="space-y-1">
-                      {!isPopular && pkg.badge && (
-                        <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 inline-block">
-                          {pkg.badge}
-                        </span>
-                      )}
-                      <h3 className="text-lg font-black text-slate-900">
-                        {pkg.title}
-                      </h3>
-                    </div>
-
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-3xl font-black text-[#C8102E]">
-                        ৳{pkg.price}
-                      </span>
-                      {pkg.originalPrice && pkg.originalPrice > pkg.price && (
-                        <span className="text-sm font-bold text-slate-400 line-through">
-                          ৳{pkg.originalPrice}
-                        </span>
-                      )}
-                      {discountPct && (
-                        <span className="text-[10px] font-black bg-emerald-50 text-emerald-700 border border-emerald-200 px-1.5 py-0.5 rounded">
-                          {discountPct}% ছাড়
-                        </span>
-                      )}
-                    </div>
-
-                    <p className="text-xs text-slate-500 leading-relaxed">
-                      {pkg.tagline}
-                    </p>
-
-                    <ul className="text-xs text-slate-600 space-y-2 pt-3 border-t border-slate-100">
-                      {pkg.features.map((feat, fIdx) => (
-                        <li key={fIdx} className="flex items-start gap-2">
-                          <FaCheck className="w-3 h-3 text-emerald-600 shrink-0 mt-0.5" />
-                          <span className="leading-snug">{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="pt-2">
-                    {(() => {
-                      const isVipPkg =
-                        pkg.unlockScope === "all_classes" ||
-                        pkg.title.toLowerCase().includes("vip");
-
-                      const isAllUnlocked =
-                        hasVipAll || unlockedClasses.length >= 6;
-                      const isClassUnlocked =
-                        hasVipAll ||
-                        (pkg.unlockScope === "single_class" &&
-                          selectedClass &&
-                          unlockedClasses.includes(selectedClass));
-
-                      const isPackageUnlocked = isVipPkg
-                        ? hasVipAll
-                        : isAllUnlocked || isClassUnlocked;
-
-                      const isPending = userPurchases.some(
-                        (p) =>
-                          p.status === "PENDING" &&
-                          (p.scope === "all_classes" ||
-                            (p.scope === pkg.unlockScope &&
-                              (!selectedClass ||
-                                p.targetClass === selectedClass))),
-                      );
-
-                      if (isPackageUnlocked) {
-                        return (
-                          <div className="w-full py-3 rounded-2xl font-black text-xs text-center bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center justify-center gap-1.5">
-                            <FaCircleCheck className="w-3.5 h-3.5 text-emerald-600" />
-                            <span>আনলকড (সক্রিয়)</span>
-                          </div>
-                        );
-                      }
-
-                      if (isPending) {
-                        return (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const targetCls = selectedClass || 6;
-                              const payUrl = `/payment?scope=${pkg.unlockScope}&packageId=${encodeURIComponent(
-                                pkg.id,
-                              )}&class=${targetCls}&returnUrl=/quiz`;
-                              router.push(payUrl);
-                            }}
-                            className="w-full py-3 rounded-2xl font-black text-xs text-center bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 transition cursor-pointer flex items-center justify-center gap-1.5"
-                          >
-                            <FaClock className="w-3.5 h-3.5 text-amber-600 animate-spin" />
-                            <span>ভেরিফিকেশন অপেক্ষমাণ (Pending)</span>
-                          </button>
-                        );
-                      }
-
-                      return (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            const targetCls = selectedClass || 6;
-                            const payUrl = `/payment?scope=${pkg.unlockScope}&packageId=${encodeURIComponent(
-                              pkg.id,
-                            )}&class=${targetCls}&returnUrl=/quiz`;
-
-                            if (!session?.user) {
-                              requireLoginForQuiz(
-                                "প্যাকেজ কিনতে অনুগ্রহ করে আগে আপনার অ্যাকাউন্টে লগইন করুন!",
-                                payUrl,
-                              );
-                              return;
-                            }
-                            router.push(payUrl);
-                          }}
-                          className={`w-full py-3 rounded-2xl font-black text-xs transition active:scale-98 cursor-pointer ${
-                            isPopular
-                              ? "bg-gradient-to-r from-[#9B0D23] via-[#C8102E] to-[#E5254A] text-white shadow-lg shadow-red-600/30 hover:opacity-95"
-                              : "bg-slate-900 hover:bg-black text-white"
-                          }`}
-                        >
-                          প্যাকেজ কিনুন
-                        </button>
-                      );
-                    })()}
-                  </div>
-                </div>
-              );
-            })}
-        </div>
       </section>
 
       {/* ─────────────────────────────────────────────────────────────

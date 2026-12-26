@@ -875,14 +875,14 @@ export default function AdminSidebar({
         },
         {
           id: "schoolIdCards",
-          label: "আইডি কার্ড স্টুডিও (১৪ ডিজাইন)",
+          label: "আইডি কার্ড স্টুডিও",
           shortLabel: "আইডি কার্ড স্টুডিও",
           icon: FaIdCard,
           keywords: "id card barcode qr student teacher guardian studio",
         },
         {
           id: "schoolCertificates",
-          label: "সনদপত্র স্টুডিও (৫ ধরন)",
+          label: "সনদপত্র স্টুডিও",
           shortLabel: "সনদপত্র স্টুডিও",
           icon: FaAward,
           keywords:

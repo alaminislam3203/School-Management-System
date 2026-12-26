@@ -4,9 +4,9 @@ import React, { useState, useEffect, useMemo } from "react";
 import toast from "react-hot-toast";
 import BarcodeBox from "@/components/common/BarcodeBox";
 import QrCodeBox from "@/components/common/QrCodeBox";
+import SearchableSelect from "@/components/common/SearchableSelect";
 import { printPrintableArea } from "@/lib/printHelper";
 import {
-  FaCertificate,
   FaPrint,
   FaMagnifyingGlass,
   FaXmark,
@@ -18,11 +18,40 @@ import {
   FaRotateLeft,
   FaFileSignature,
   FaCheck,
+  FaCrown,
+  FaBookOpen,
 } from "react-icons/fa6";
 
-type DocKind = "TC" | "TESTIMONIAL";
-type TcBorderStyle = "diamond-frame" | "gold-double" | "corner-ornament" | "royal-alpona";
+export type DocKind = "TC" | "TESTIMONIAL";
+export type TcBorderStyle =
+  | "diamond-frame"
+  | "gold-double"
+  | "corner-ornament"
+  | "royal-alpona"
+  | "crown-crest"
+  | "minimal-pillar"
+  | "bornomala-frame"
+  | "floral-scroll";
 type CodeMode = "both" | "barcode" | "qr" | "none";
+
+interface TcTemplatePreset {
+  id: string;
+  name: string;
+  borderStyle: TcBorderStyle;
+  primaryColor: string;
+  goldColor: string;
+}
+
+const TC_TEMPLATE_PRESETS: TcTemplatePreset[] = [
+  { id: "p-diamond", name: "১. ডায়মন্ড ক্লাসিক (রেফারেন্স)", borderStyle: "diamond-frame", primaryColor: "#1B2A4A", goldColor: "#B8860B" },
+  { id: "p-purple", name: "২. রয়্যাল পার্পল গোল্ড", borderStyle: "gold-double", primaryColor: "#772B91", goldColor: "#C59B27" },
+  { id: "p-corner", name: "৩. সবুজ কর্নার অর্নামেন্ট", borderStyle: "corner-ornament", primaryColor: "#14532D", goldColor: "#B8860B" },
+  { id: "p-alpona", name: "৪. মেরুন আলপনা হেরিটেজ", borderStyle: "royal-alpona", primaryColor: "#7F1D1D", goldColor: "#B8860B" },
+  { id: "p-crown", name: "৫. অক্সফোর্ড ক্রাউন ফ্রেম", borderStyle: "crown-crest", primaryColor: "#1E3A8A", goldColor: "#D4A017" },
+  { id: "p-pillar", name: "৬. আধুনিক মিনিমাল পিলার", borderStyle: "minimal-pillar", primaryColor: "#0F172A", goldColor: "#B8860B" },
+  { id: "p-bornomala", name: "৭. বর্ণমালা ঐতিহ্য (অ আ ই)", borderStyle: "bornomala-frame", primaryColor: "#14532D", goldColor: "#B8860B" },
+  { id: "p-floral", name: "৮. টিল ফ্লোরাল ক্লাসিক", borderStyle: "floral-scroll", primaryColor: "#0F5E59", goldColor: "#C59B27" },
+];
 
 const COLOR_SWATCHES = [
   { id: "navy", label: "অক্সফোর্ড নেভি", primary: "#1B2A4A", gold: "#B8860B" },
@@ -32,7 +61,7 @@ const COLOR_SWATCHES = [
   { id: "slate", label: "চারকোল ব্ল্যাক", primary: "#0F172A", gold: "#B8860B" },
 ];
 
-interface TcStudioSettings {
+export interface TcStudioSettings {
   docKind: DocKind;
   borderStyle: TcBorderStyle;
   primaryColor: string;
@@ -52,7 +81,7 @@ interface TcStudioSettings {
   principalLabel: string;
 }
 
-const DEFAULT_SETTINGS: TcStudioSettings = {
+export const DEFAULT_TC_SETTINGS: TcStudioSettings = {
   docKind: "TC",
   borderStyle: "diamond-frame",
   primaryColor: "#1B2A4A",
@@ -74,7 +103,16 @@ const DEFAULT_SETTINGS: TcStudioSettings = {
 
 const STORAGE_KEY = "nca_tc_testimonial_studio_v1";
 
-interface DocFormData {
+export function loadSavedTcSettings(): TcStudioSettings {
+  if (typeof window === "undefined") return DEFAULT_TC_SETTINGS;
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return { ...DEFAULT_TC_SETTINGS, ...JSON.parse(raw) };
+  } catch {}
+  return DEFAULT_TC_SETTINGS;
+}
+
+export interface DocFormData {
   memoNo: string;
   issueDate: string;
   studentDbId: string;
@@ -118,7 +156,7 @@ function classLabelBn(grade: number | string): string {
   return map[g] || `শ্রেণি ${grade}`;
 }
 
-function buildDocForStudent(base: DocFormData, st: any, idx?: number, kind: DocKind = "TC"): DocFormData {
+export function buildDocForStudent(base: DocFormData, st: any, idx?: number, kind: DocKind = "TC"): DocFormData {
   const prefix = kind === "TC" ? "TC" : "TST";
   const yr = String(new Date().getFullYear());
   const seq = typeof idx === "number" ? String(idx + 1).padStart(4, "0") : "0001";
@@ -199,6 +237,87 @@ function TcFrame({
     );
   }
 
+  if (styleType === "crown-crest") {
+    return (
+      <div className="bg-white p-3 border-[3px] relative" style={{ borderColor: primaryColor }}>
+        <div
+          className="absolute -top-0.5 left-1/2 -translate-x-1/2 px-4 py-0.5 rounded-b-lg text-amber-300 z-20 shadow"
+          style={{ backgroundColor: primaryColor }}
+        >
+          <FaCrown className="w-3.5 h-3.5" />
+        </div>
+        <div
+          className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 px-4 py-0.5 rounded-t-lg text-white z-20 shadow"
+          style={{ backgroundColor: primaryColor }}
+        >
+          <FaBookOpen className="w-3.5 h-3.5" />
+        </div>
+        <div className="border-2 p-6 sm:p-8 relative overflow-hidden" style={{ borderColor: goldColor }}>
+          {children}
+        </div>
+      </div>
+    );
+  }
+
+  if (styleType === "minimal-pillar") {
+    return (
+      <div className="bg-white border border-slate-200 flex relative overflow-hidden">
+        <div className="w-3 shrink-0" style={{ backgroundColor: primaryColor }} />
+        <div className="w-1 shrink-0" style={{ backgroundColor: goldColor }} />
+        <div className="flex-1 p-6 sm:p-8 relative">{children}</div>
+        <div className="w-1 shrink-0" style={{ backgroundColor: goldColor }} />
+        <div className="w-3 shrink-0" style={{ backgroundColor: primaryColor }} />
+      </div>
+    );
+  }
+
+  if (styleType === "bornomala-frame") {
+    const chars = ["অ","আ","ই","ঈ","উ","ঊ","এ","ঐ","ও","ঔ","ক","খ","গ","ঘ","চ","ছ","জ","ঝ","ট","ঠ","ত","থ","দ","ধ","ন","প","ফ","ব","ভ","ম"];
+    return (
+      <div className="bg-white p-1 border-2" style={{ borderColor: primaryColor }}>
+        <div className="grid grid-flow-col auto-cols-fr" style={{ backgroundColor: primaryColor }}>
+          {chars.map((c, i) => (
+            <div key={i} className="text-[8px] font-black text-white text-center py-0.5 border-r border-white/20 last:border-r-0">
+              {c}
+            </div>
+          ))}
+        </div>
+        <div className="p-1.5">
+          <div className="border p-6 sm:p-8 relative overflow-hidden" style={{ borderColor: goldColor }}>
+            {children}
+          </div>
+        </div>
+        <div className="grid grid-flow-col auto-cols-fr" style={{ backgroundColor: primaryColor }}>
+          {[...chars].reverse().map((c, i) => (
+            <div key={i} className="text-[8px] font-black text-white text-center py-0.5 border-r border-white/20 last:border-r-0">
+              {c}
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (styleType === "floral-scroll") {
+    const floralSvg = `<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><rect width='24' height='24' fill='%23ffffff'/><rect x='1' y='1' width='22' height='22' fill='none' stroke='${encodeURIComponent(primaryColor)}' stroke-width='1.2'/><path d='M12 4 C15 8 15 16 12 20 C9 16 9 8 12 4 Z' fill='${encodeURIComponent(primaryColor)}' opacity='0.8'/><path d='M4 12 C8 9 16 9 20 12 C16 15 8 15 4 12 Z' fill='${encodeURIComponent(goldColor)}' opacity='0.65'/></svg>`;
+    return (
+      <div
+        className="p-3 bg-white"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,${floralSvg}")`,
+          backgroundRepeat: "repeat",
+          border: `2px solid ${primaryColor}`,
+        }}
+      >
+        <div className="bg-white p-1 border-2" style={{ borderColor: goldColor }}>
+          <div className="border p-6 sm:p-8 relative overflow-hidden" style={{ borderColor: primaryColor }}>
+            {children}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   // Default: diamond-frame (exact match to reference screenshot!)
   return (
     <div className="bg-white p-3.5 relative border border-slate-200">
@@ -229,7 +348,7 @@ function TcFrame({
   );
 }
 
-function TcTestimonialSheet({
+export function TcTestimonialSheet({
   form,
   s,
   origin,
@@ -483,7 +602,7 @@ function TcTestimonialSheet({
 }
 
 export default function AdminTcTestimonialStudio() {
-  const [settings, setSettings] = useState<TcStudioSettings>(DEFAULT_SETTINGS);
+  const [settings, setSettings] = useState<TcStudioSettings>(DEFAULT_TC_SETTINGS);
   const [students, setStudents] = useState<any[]>([]);
   const [localFonts, setLocalFonts] = useState<{ id: string; label: string; family: string }[]>([]);
   const [selectedClass, setSelectedClass] = useState("ALL");
@@ -648,36 +767,74 @@ export default function AdminTcTestimonialStudio() {
 
   return (
     <div className="space-y-5">
-      {/* Top Bar */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-2xs print:hidden">
-        <div>
-          <h2 className="text-lg font-black text-[#772B91] flex items-center gap-2">
-            <FaFileSignature /> ছাড়পত্র (TC) ও প্রশংসাপত্র স্টুডিও (Portrait A4)
-          </h2>
-          <p className="text-xs text-slate-500">
-            ডান পাশের সেটিংস থেকে ডিজাইন, ফন্ট, বারকোড ও QR কোড কাস্টমাইজ করুন এবং ১ ক্লিকে প্রিন্ট/PDF নিন
-          </p>
+      {/* Top Bar + 8 Template Presets */}
+      <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-3.5 shadow-2xs print:hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-lg font-black text-[#772B91] flex items-center gap-2">
+              <FaFileSignature /> ছাড়পত্র (TC) ও প্রশংসাপত্র স্টুডিও (৮টি টেমপ্লেট — Portrait A4)
+            </h2>
+            <p className="text-xs text-slate-500">
+              ১ ক্লিকে টেমপ্লেট বেছে নিন, ডান পাশের সেটিংস থেকে কাস্টমাইজ করুন এবং প্রিন্ট/PDF নিন
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleIssueToDb}
+              disabled={issuingDb}
+              className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+            >
+              <FaCheck /> {issuingDb ? "সেভ হচ্ছে..." : "রেজিস্টারে ইস্যু করুন"}
+            </button>
+            <button
+              type="button"
+              onClick={handlePrint}
+              className="px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm cursor-pointer"
+            >
+              <FaPrint />{" "}
+              {printMode === "bulk"
+                ? `ব্যাচ প্রিন্ট / PDF (${bulkTargets.length} জন)`
+                : "প্রিন্ট / PDF (A4)"}
+            </button>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={handleIssueToDb}
-            disabled={issuingDb}
-            className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
-          >
-            <FaCheck /> {issuingDb ? "সেভ হচ্ছে..." : "রেজিস্টারে ইস্যু করুন"}
-          </button>
-          <button
-            type="button"
-            onClick={handlePrint}
-            className="px-4 py-2 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm cursor-pointer"
-          >
-            <FaPrint />{" "}
-            {printMode === "bulk"
-              ? `ব্যাচ প্রিন্ট / PDF (${bulkTargets.length} জন)`
-              : "প্রিন্ট / PDF (A4)"}
-          </button>
+        {/* 8 One-Click Template Presets */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 border-t border-slate-100">
+          {TC_TEMPLATE_PRESETS.map((p) => {
+            const active =
+              settings.borderStyle === p.borderStyle &&
+              settings.primaryColor === p.primaryColor;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() =>
+                  setSettings((prev) => ({
+                    ...prev,
+                    borderStyle: p.borderStyle,
+                    primaryColor: p.primaryColor,
+                    goldColor: p.goldColor,
+                  }))
+                }
+                className={`p-2 rounded-xl border text-left transition cursor-pointer flex items-center gap-2 ${
+                  active
+                    ? "border-[#772B91] bg-[#772B91]/5 ring-1 ring-[#772B91]"
+                    : "border-slate-200 hover:border-slate-300 bg-white"
+                }`}
+              >
+                <span
+                  className="w-4 h-4 rounded-full shrink-0 border border-white shadow-2xs"
+                  style={{ backgroundColor: p.primaryColor }}
+                />
+                <span className="text-[11px] font-bold text-slate-800 leading-tight truncate">
+                  {p.name}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -733,7 +890,7 @@ export default function AdminTcTestimonialStudio() {
               <button
                 type="button"
                 onClick={() => {
-                  setSettings(DEFAULT_SETTINGS);
+                  setSettings(DEFAULT_TC_SETTINGS);
                   localStorage.removeItem(STORAGE_KEY);
                   toast.success("ডিফল্ট ডিজাইনে রিসেট করা হয়েছে");
                 }}
@@ -782,10 +939,14 @@ export default function AdminTcTestimonialStudio() {
                   }
                   className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-bold"
                 >
-                  <option value="diamond-frame">ডায়মন্ড ফ্রেম (রেফারেন্স)</option>
-                  <option value="gold-double">গোল্ডেন ডাবল লাইন</option>
-                  <option value="corner-ornament">কর্নার অর্নামেন্ট</option>
-                  <option value="royal-alpona">রয়্যাল আলপনা</option>
+                  <option value="diamond-frame">১. ডায়মন্ড ফ্রেম (রেফারেন্স)</option>
+                  <option value="gold-double">২. গোল্ডেন ডাবল লাইন</option>
+                  <option value="corner-ornament">৩. কর্নার অর্নামেন্ট</option>
+                  <option value="royal-alpona">৪. রয়্যাল আলপনা</option>
+                  <option value="crown-crest">৫. অক্সফোর্ড ক্রাউন ফ্রেম</option>
+                  <option value="minimal-pillar">৬. আধুনিক মিনিমাল পিলার</option>
+                  <option value="bornomala-frame">৭. বর্ণমালা ঐতিহ্য (অ আ ই)</option>
+                  <option value="floral-scroll">৮. টিল ফ্লোরাল ক্লাসিক</option>
                 </select>
               </div>
               <div>
@@ -883,18 +1044,17 @@ export default function AdminTcTestimonialStudio() {
             </div>
 
             {printMode === "single" && (
-              <select
+              <SearchableSelect
                 value={selectedStudentId}
-                onChange={(e) => handleSelectStudent(e.target.value)}
-                className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold"
-              >
-                <option value="">-- শিক্ষার্থী অটো-ফিল ({filteredStudents.length}) --</option>
-                {filteredStudents.map((st) => (
-                  <option key={st.id} value={st.id}>
-                    {st.nameBn || st.name} ({classLabelBn(st.classGrade)}, রোল {st.rollNumber})
-                  </option>
-                ))}
-              </select>
+                onChange={handleSelectStudent}
+                placeholder={`-- শিক্ষার্থী সার্চ ও সিলেক্ট (${filteredStudents.length}) --`}
+                options={filteredStudents.map((st) => ({
+                  value: st.id,
+                  label: st.nameBn || st.name,
+                  sublabel: `${classLabelBn(st.classGrade)}, রোল ${st.rollNumber}`,
+                  keywords: `${st.studentId || ""} ${st.guardianPhone || ""}`,
+                }))}
+              />
             )}
           </div>
 

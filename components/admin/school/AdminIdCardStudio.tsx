@@ -4,6 +4,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import toast from "react-hot-toast";
 import BarcodeBox from "@/components/common/BarcodeBox";
 import QrCodeBox from "@/components/common/QrCodeBox";
+import SearchableSelect from "@/components/common/SearchableSelect";
 import { printPrintableArea } from "@/lib/printHelper";
 import {
   FaIdCard,
@@ -140,6 +141,15 @@ const DEFAULT_SETTINGS: StudioSettings = {
 
 const STORAGE_KEY = "nca_id_card_studio_v1";
 
+export function loadSavedIdCardSettings(): StudioSettings {
+  if (typeof window === "undefined") return DEFAULT_SETTINGS;
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) return { ...DEFAULT_SETTINGS, ...JSON.parse(saved) };
+  } catch {}
+  return DEFAULT_SETTINGS;
+}
+
 interface CardPerson {
   id: string;
   code: string;
@@ -170,7 +180,7 @@ const SAMPLE_PERSON: CardPerson = {
   role: "student",
 };
 
-function mapStudentToPerson(st: any, role: CardRole): CardPerson {
+export function mapStudentToPerson(st: any, role: CardRole = "student"): CardPerson {
   return {
     id: st.id,
     code: st.studentId || `S${String(st.rollNumber || "001").padStart(4, "0")}`,
@@ -190,7 +200,7 @@ function mapStudentToPerson(st: any, role: CardRole): CardPerson {
   };
 }
 
-function mapTeacherToPerson(t: any): CardPerson {
+export function mapTeacherToPerson(t: any): CardPerson {
   return {
     id: t.id,
     code: t.teacherId || "T0001",
@@ -369,7 +379,7 @@ function CardInfoRows({
   );
 }
 
-function IdCardFront({
+export function IdCardFront({
   person,
   s,
   templateId,
@@ -1320,7 +1330,7 @@ function IdCardFront({
   );
 }
 
-function IdCardBack({
+export function IdCardBack({
   person,
   s,
   origin,
@@ -2089,20 +2099,17 @@ export default function AdminIdCardStudio() {
             </div>
 
             {printMode === "single" ? (
-              <select
+              <SearchableSelect
                 value={selectedPersonId}
-                onChange={(e) => handleSelectPerson(e.target.value)}
-                className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold"
-              >
-                <option value="">
-                  -- অটো-ফিল সিলেক্ট ({peopleList.length}) --
-                </option>
-                {peopleList.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name} ({p.code} • {p.classOrDesig})
-                  </option>
-                ))}
-              </select>
+                onChange={handleSelectPerson}
+                placeholder={`-- সার্চ ও অটো-ফিল (${peopleList.length}) --`}
+                options={peopleList.map((p) => ({
+                  value: p.id,
+                  label: p.name,
+                  sublabel: `${p.code} • ${p.classOrDesig}`,
+                  keywords: `${p.mobile} ${p.rollOrDept}`,
+                }))}
+              />
             ) : (
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-[11px] font-bold text-slate-600">

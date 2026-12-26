@@ -6,6 +6,17 @@ import QRCode from "qrcode";
 import SchoolPrintHeader, { SchoolPrintSignature } from "@/components/common/SchoolPrintHeader";
 import { printPrintableArea } from "@/lib/printHelper";
 import {
+  IdCardFront,
+  IdCardBack,
+  loadSavedIdCardSettings,
+  mapStudentToPerson,
+} from "@/components/admin/school/AdminIdCardStudio";
+import {
+  TcTestimonialSheet,
+  loadSavedTcSettings,
+  buildDocForStudent,
+} from "@/components/admin/school/AdminTcTestimonialStudio";
+import {
   FaUserGraduate,
   FaPlus,
   FaIdCard,
@@ -173,17 +184,59 @@ export default function AdminSchoolStudentsManager({
     }
   };
 
-  const openIdCard = async (s: SchoolStudent) => {
-    const qrPayload = JSON.stringify({
-      id: s.studentId,
-      name: s.name,
-      class: s.classGrade,
-      roll: s.rollNumber,
-      phone: s.guardianPhone,
-    });
-    const url = await QRCode.toDataURL(qrPayload, { width: 120, margin: 1 });
-    setQrDataUrl(url);
+  const openIdCard = (s: SchoolStudent) => {
     setIdCardStudent(s);
+    setTimeout(() => {
+      printPrintableArea(
+        "printableStudentIdCard",
+        `ID Card - ${s.name} (${s.studentId})`,
+        "portrait"
+      );
+    }, 180);
+  };
+
+  const openConfiguredDoc = async (s: SchoolStudent, type: "TESTIMONIAL" | "TC") => {
+    const t = toast.loading(type === "TC" ? "ছাড়পত্র প্রস্তুত হচ্ছে..." : "প্রশংসাপত্র প্রস্তুত হচ্ছে...");
+    try {
+      const res = await fetch("/api/school/certificates", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          studentId: s.id,
+          type,
+          leavingReason: type === "TC" ? "অভিভাবকের আবেদনের প্রেক্ষিতে" : "",
+          markTcIssued: false,
+        }),
+      });
+      const data = await res.json();
+      toast.dismiss(t);
+      const issued = res.ok && data?.certificate ? data.certificate : {
+        certificateNo: `${type === "TC" ? "TC" : "TST"}-${new Date().getFullYear()}-0001`,
+        issueDate: new Date().toLocaleDateString("bn-BD"),
+      };
+      setCertModal({ student: s, type, reason: "অভিভাবকের আবেদনের প্রেক্ষিতে", issued });
+      setTimeout(() => {
+        printPrintableArea(
+          "printableStudentCertModal",
+          `${type} - ${s.name} (${issued.certificateNo})`,
+          "portrait"
+        );
+      }, 200);
+    } catch {
+      toast.dismiss(t);
+      setCertModal({
+        student: s,
+        type,
+        reason: "অভিভাবকের আবেদনের প্রেক্ষিতে",
+        issued: {
+          certificateNo: `${type === "TC" ? "TC" : "TST"}-${new Date().getFullYear()}-0001`,
+          issueDate: new Date().toLocaleDateString("bn-BD"),
+        },
+      });
+      setTimeout(() => {
+        printPrintableArea("printableStudentCertModal", `${type} - ${s.name}`, "portrait");
+      }, 200);
+    }
   };
 
   const issueCertificate = async () => {
@@ -405,8 +458,13 @@ export default function AdminSchoolStudentsManager({
           className="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm"
         >
           <option value="ALL">সকল শ্রেণি</option>
-          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((c) => (
-            <option key={c} value={c}>শ্রেণি {c}</option>
+          {[
+            { g: -2, l: "প্লে (Play)" },
+            { g: -1, l: "নার্সারি (Nursery)" },
+            { g: 0, l: "কেজি (KG)" },
+            ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((c) => ({ g: c, l: `শ্রেণি ${c}` })),
+          ].map((c) => (
+            <option key={c.g} value={c.g}>{c.l}</option>
           ))}
         </select>
         <select
@@ -507,23 +565,15 @@ export default function AdminSchoolStudentsManager({
                       </button>
                       <button
                         title="প্রশংসাপত্র (Testimonial)"
-                        onClick={() =>
-                          setCertModal({ student: s, type: "TESTIMONIAL", reason: "" })
-                        }
-                        className="px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold flex items-center gap-1"
+                        onClick={() => openConfiguredDoc(s, "TESTIMONIAL")}
+                        className="px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold flex items-center gap-1 cursor-pointer"
                       >
                         <FaCertificate /> প্রশংসাপত্র
                       </button>
                       <button
                         title="ছাড়পত্র (TC)"
-                        onClick={() =>
-                          setCertModal({
-                            student: s,
-                            type: "TC",
-                            reason: "অভিভাবকের আবেদনের প্রেক্ষিতে",
-                          })
-                        }
-                        className="px-2.5 py-1.5 rounded-lg bg-amber-50 text-amber-700 text-xs font-bold"
+                        onClick={() => openConfiguredDoc(s, "TC")}
+                        className="px-2.5 py-1.5 rounded-lg bg-amber-50 text-amber-700 text-xs font-bold cursor-pointer"
                       >
                         TC
                       </button>
@@ -685,148 +735,100 @@ export default function AdminSchoolStudentsManager({
         </div>
       )}
 
-      {/* QR ID Card Modal */}
-      {idCardStudent && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-          <div
-            id="printableStudentIdCard"
-            className="bg-white text-slate-900 rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-2xl border-2 border-[#772B91]"
-          >
-            <SchoolPrintHeader
-              documentTitle={`STUDENT IDENTITY CARD (${idCardStudent.academicYear})`}
-              compact
-            />
-            <div className="flex items-center gap-4">
-              <div className="w-20 h-24 bg-slate-100 rounded-xl border flex items-center justify-center text-xs text-slate-400 overflow-hidden">
-                {idCardStudent.photoUrl ? (
-                  <img src={idCardStudent.photoUrl} alt="" className="w-full h-full object-cover" />
-                ) : (
-                  "Photo"
-                )}
+      {/* Configured ID Card Modal (Uses AdminIdCardStudio Design) */}
+      {idCardStudent && (() => {
+        const cardSettings = loadSavedIdCardSettings();
+        const person = mapStudentToPerson(idCardStudent, "student");
+        const origin = typeof window !== "undefined" ? window.location.origin : "https://www.ncasn.com";
+        return (
+          <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
+            <div className="bg-white text-slate-900 rounded-2xl max-w-3xl w-full p-5 space-y-4 shadow-2xl">
+              <div id="printableStudentIdCard" className="flex flex-wrap items-center justify-center gap-4 py-2">
+                <IdCardFront person={person} s={cardSettings} />
+                <IdCardBack person={person} s={cardSettings} origin={origin} />
               </div>
-              <div className="text-xs space-y-1">
-                <div className="font-bold text-base">{idCardStudent.name}</div>
-                <div>ID: <strong>{idCardStudent.studentId}</strong></div>
-                <div>Class: <strong>{idCardStudent.classGrade} ({idCardStudent.section})</strong></div>
-                <div>Roll: <strong>{idCardStudent.rollNumber}</strong></div>
-                <div>Blood: <strong>{idCardStudent.bloodGroup || "N/A"}</strong></div>
-                <div>Phone: <strong>{idCardStudent.guardianPhone}</strong></div>
+              <div className="flex justify-between gap-2 pt-2 border-t print:hidden">
+                <button
+                  onClick={() => setIdCardStudent(null)}
+                  className="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer"
+                >
+                  বন্ধ করুন
+                </button>
+                <button
+                  onClick={() =>
+                    printPrintableArea(
+                      "printableStudentIdCard",
+                      `ID Card - ${idCardStudent.name} (${idCardStudent.studentId})`,
+                      "portrait"
+                    )
+                  }
+                  className="px-4 py-2 rounded-xl bg-[#772B91] text-white text-xs font-bold flex items-center gap-1 cursor-pointer"
+                >
+                  <FaPrint /> আবার প্রিন্ট করুন
+                </button>
               </div>
             </div>
-            {qrDataUrl && (
-              <div className="flex justify-center pt-2">
-                <img src={qrDataUrl} alt="QR Code" className="w-24 h-24" />
+          </div>
+        );
+      })()}
+
+      {/* Configured TC / Testimonial Modal (Uses AdminTcTestimonialStudio Design) */}
+      {certModal && (() => {
+        const tcSettings = {
+          ...loadSavedTcSettings(),
+          docKind: certModal.type,
+        };
+        const origin = typeof window !== "undefined" ? window.location.origin : "https://www.ncasn.com";
+        const baseDoc = {
+          memoNo: certModal.issued?.certificateNo || `${certModal.type}-2026-0001`,
+          issueDate: certModal.issued?.issueDate || new Date().toLocaleDateString("bn-BD"),
+          studentDbId: certModal.student.id,
+          studentId: certModal.student.studentId,
+          studentName: certModal.student.nameBn || certModal.student.name,
+          fatherName: certModal.student.fatherName || "—",
+          motherName: certModal.student.motherName || "—",
+          dob: "—",
+          admissionDate: "—",
+          leavingDate: new Date().toLocaleDateString("bn-BD"),
+          lastClass: `শ্রেণি ${certModal.student.classGrade}`,
+          rollAndYear: `${certModal.student.rollNumber} · ${certModal.student.academicYear}`,
+          address: certModal.student.address || "নীলফামারী",
+          leavingReason: certModal.reason || "অভিভাবকের আবেদনের প্রেক্ষিতে",
+          character: "উত্তম",
+          gpaOrMerit: "নিয়মিত শিক্ষার্থী",
+        };
+        const docForm = buildDocForStudent(baseDoc, certModal.student, undefined, certModal.type);
+        if (certModal.issued?.certificateNo) docForm.memoNo = certModal.issued.certificateNo;
+        return (
+          <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
+            <div className="bg-white text-slate-900 rounded-2xl max-w-4xl w-full p-5 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
+              <div id="printableStudentCertModal">
+                <TcTestimonialSheet form={docForm} s={tcSettings} origin={origin} />
               </div>
-            )}
-            <div className="flex justify-between gap-2 pt-2 print:hidden">
-              <button
-                onClick={() => setIdCardStudent(null)}
-                className="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold"
-              >
-                বন্ধ করুন
-              </button>
-              <button
-                onClick={() =>
-                  printPrintableArea(
-                    "printableStudentIdCard",
-                    `ID Card - ${idCardStudent.name}`,
-                    "portrait"
-                  )
-                }
-                className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center gap-1 cursor-pointer"
-              >
-                <FaPrint /> প্রিন্ট করুন
-              </button>
+              <div className="flex justify-end gap-2 pt-3 border-t print:hidden">
+                <button
+                  onClick={() => setCertModal(null)}
+                  className="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold cursor-pointer"
+                >
+                  বন্ধ করুন
+                </button>
+                <button
+                  onClick={() =>
+                    printPrintableArea(
+                      "printableStudentCertModal",
+                      `${certModal.type} - ${certModal.student.name}`,
+                      "portrait"
+                    )
+                  }
+                  className="px-4 py-2 rounded-xl bg-[#772B91] text-white text-xs font-bold flex items-center gap-1 cursor-pointer"
+                >
+                  <FaPrint /> আবার প্রিন্ট / PDF
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      )}
-
-      {/* Certificate (Testimonial / TC) Modal */}
-      {certModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-          <div
-            id="printableStudentCertModal"
-            className="bg-white text-slate-900 rounded-2xl max-w-xl w-full p-8 space-y-5 shadow-2xl border-4 border-double border-[#772B91]"
-          >
-            <SchoolPrintHeader
-              documentTitle={
-                certModal.type === "TC"
-                  ? "TRANSFER CERTIFICATE (ছাড়পত্র)"
-                  : "TESTIMONIAL (প্রশংসাপত্র)"
-              }
-            />
-
-            {!certModal.issued ? (
-              <div className="space-y-4">
-                <p className="text-sm">
-                  শিক্ষার্থী: <strong>{certModal.student.name}</strong> ({certModal.student.studentId})
-                </p>
-                {certModal.type === "TC" && (
-                  <input
-                    placeholder="ছাড়পত্রের কারণ"
-                    value={certModal.reason}
-                    onChange={(e) => setCertModal({ ...certModal, reason: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border text-sm"
-                  />
-                )}
-                <div className="flex justify-end gap-2">
-                  <button
-                    onClick={() => setCertModal(null)}
-                    className="px-4 py-2 rounded-xl bg-slate-100 text-sm font-bold"
-                  >
-                    বাতিল
-                  </button>
-                  <button
-                    onClick={issueCertificate}
-                    className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold"
-                  >
-                    সনদ জেনারেট করুন
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <div className="space-y-4 text-sm leading-relaxed">
-                <div className="flex justify-between text-xs text-slate-500">
-                  <span>সনদ নং: <strong>{certModal.issued.certificateNo}</strong></span>
-                  <span>তারিখ: <strong>{certModal.issued.issueDate}</strong></span>
-                </div>
-                <p>
-                  এই মর্মে প্রত্যয়ন করা যাচ্ছে যে, <strong>{certModal.student.name}</strong>, পিতা:{" "}
-                  <strong>{certModal.student.fatherName || "—"}</strong>, স্টুডেন্ট আইডি:{" "}
-                  <strong>{certModal.student.studentId}</strong>, শ্রেণি:{" "}
-                  <strong>{certModal.student.classGrade}</strong>, রোল:{" "}
-                  <strong>{certModal.student.rollNumber}</strong> আমাদের প্রতিষ্ঠানের একজন নিয়মিত শিক্ষার্থী।
-                  {certModal.type === "TC"
-                    ? ` অভিভাবকের আবেদনের প্রেক্ষিতে (${certModal.reason}) তাকে ছাড়পত্র প্রদান করা হলো।`
-                    : " তার স্বভাব-চরিত্র উত্তম এবং সে প্রতিষ্ঠানের নিয়ম-শৃঙ্খলা মেনে চলে।"}
-                </p>
-                <SchoolPrintSignature leftLabel="শ্রেণি শিক্ষক" />
-                <div className="flex justify-end gap-2 pt-3 print:hidden">
-                  <button
-                    onClick={() => setCertModal(null)}
-                    className="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold"
-                  >
-                    বন্ধ করুন
-                  </button>
-                  <button
-                    onClick={() =>
-                      printPrintableArea(
-                        "printableStudentCertModal",
-                        `${certModal.type} - ${certModal.student.name}`,
-                        "portrait"
-                      )
-                    }
-                    className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center gap-1 cursor-pointer"
-                  >
-                    <FaPrint /> প্রিন্ট / PDF
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
+        );
+      })()}
     </div>
   );
 }

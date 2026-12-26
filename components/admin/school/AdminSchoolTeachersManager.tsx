@@ -3,7 +3,14 @@
 import React, { useState, useEffect, useCallback } from "react";
 import toast from "react-hot-toast";
 import SchoolPrintHeader, { SchoolPrintSignature } from "@/components/common/SchoolPrintHeader";
+import SearchableSelect from "@/components/common/SearchableSelect";
 import { printPrintableArea } from "@/lib/printHelper";
+import {
+  IdCardFront,
+  IdCardBack,
+  loadSavedIdCardSettings,
+  mapTeacherToPerson,
+} from "@/components/admin/school/AdminIdCardStudio";
 import {
   FaChalkboardUser,
   FaPlus,
@@ -363,17 +370,17 @@ export default function AdminSchoolTeachersManager({
             className="bg-white p-5 rounded-2xl border border-slate-200 space-y-3"
           >
             <h3 className="font-bold">ছুটির আবেদন এন্ট্রি</h3>
-            <select
-              required
+            <SearchableSelect
               value={leaveForm.teacherId}
-              onChange={(e) => setLeaveForm({ ...leaveForm, teacherId: e.target.value })}
-              className="w-full px-3 py-2 rounded-xl border text-sm"
-            >
-              <option value="">শিক্ষক নির্বাচন করুন</option>
-              {teachers.map((t) => (
-                <option key={t.id} value={t.id}>{t.name}</option>
-              ))}
-            </select>
+              onChange={(val) => setLeaveForm({ ...leaveForm, teacherId: val })}
+              placeholder="শিক্ষক সার্চ ও নির্বাচন করুন"
+              options={teachers.map((t) => ({
+                value: t.id,
+                label: t.nameBn || t.name,
+                sublabel: `${t.teacherId} • ${t.designation || ""}`,
+                keywords: t.phone || "",
+              }))}
+            />
             <select
               value={leaveForm.leaveType}
               onChange={(e) => setLeaveForm({ ...leaveForm, leaveType: e.target.value })}
@@ -440,25 +447,30 @@ export default function AdminSchoolTeachersManager({
             className="bg-white p-5 rounded-2xl border border-slate-200 space-y-3"
           >
             <h3 className="font-bold">বিষয় ও ক্লাস রুটিন বরাদ্দ</h3>
-            <select
-              required
+            <SearchableSelect
               value={assignForm.teacherId}
-              onChange={(e) => setAssignForm({ ...assignForm, teacherId: e.target.value })}
-              className="w-full px-3 py-2 rounded-xl border text-sm"
-            >
-              <option value="">শিক্ষক নির্বাচন করুন</option>
-              {teachers.map((t) => (
-                <option key={t.id} value={t.id}>{t.name}</option>
-              ))}
-            </select>
+              onChange={(val) => setAssignForm({ ...assignForm, teacherId: val })}
+              placeholder="শিক্ষক সার্চ ও নির্বাচন করুন"
+              options={teachers.map((t) => ({
+                value: t.id,
+                label: t.nameBn || t.name,
+                sublabel: `${t.teacherId} • ${t.designation || ""}`,
+                keywords: t.phone || "",
+              }))}
+            />
             <div className="grid grid-cols-2 gap-2">
               <select
                 value={assignForm.classGrade}
                 onChange={(e) => setAssignForm({ ...assignForm, classGrade: e.target.value })}
                 className="px-3 py-2 rounded-xl border text-sm"
               >
-                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((c) => (
-                  <option key={c} value={c}>শ্রেণি {c}</option>
+                {[
+                  { g: -2, l: "প্লে (Play)" },
+                  { g: -1, l: "নার্সারি (Nursery)" },
+                  { g: 0, l: "কেজি (KG)" },
+                  ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((c) => ({ g: c, l: `শ্রেণি ${c}` })),
+                ].map((c) => (
+                  <option key={c.g} value={c.g}>{c.l}</option>
                 ))}
               </select>
               <input
@@ -645,39 +657,42 @@ export default function AdminSchoolTeachersManager({
         </div>
       )}
 
-      {/* Teacher ID Card Modal */}
-      {idCardTeacher && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-          <div
-            id="printableTeacherIdCard"
-            className="bg-white text-slate-900 rounded-2xl max-w-sm w-full p-6 space-y-4 border-2 border-[#772B91]"
-          >
-            <SchoolPrintHeader documentTitle="TEACHER IDENTITY CARD" compact />
-            <div className="space-y-1 text-sm">
-              <div className="font-bold text-lg">{idCardTeacher.name}</div>
-              <div>ID: <strong>{idCardTeacher.teacherId}</strong></div>
-              <div>পদবি: <strong>{idCardTeacher.designation}</strong></div>
-              <div>মোবাইল: <strong>{idCardTeacher.phone}</strong></div>
-              <div>যোগদান: <strong>{idCardTeacher.joiningDate}</strong></div>
-            </div>
-            <div className="flex justify-between print:hidden pt-2">
-              <button onClick={() => setIdCardTeacher(null)} className="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold">বন্ধ করুন</button>
-              <button
-                onClick={() =>
-                  printPrintableArea(
-                    "printableTeacherIdCard",
-                    `Teacher ID - ${idCardTeacher.name}`,
-                    "portrait"
-                  )
-                }
-                className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold flex items-center gap-1 cursor-pointer"
-              >
-                <FaPrint /> প্রিন্ট
-              </button>
+      {/* Configured Teacher ID Card Modal */}
+      {idCardTeacher && (() => {
+        const cardSettings = loadSavedIdCardSettings();
+        const person = mapTeacherToPerson(idCardTeacher);
+        const origin = typeof window !== "undefined" ? window.location.origin : "https://www.ncasn.com";
+        return (
+          <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
+            <div className="bg-white text-slate-900 rounded-2xl max-w-3xl w-full p-5 space-y-4 shadow-2xl">
+              <div id="printableTeacherIdCard" className="flex flex-wrap items-center justify-center gap-4 py-2">
+                <IdCardFront person={person} s={cardSettings} />
+                <IdCardBack person={person} s={cardSettings} origin={origin} />
+              </div>
+              <div className="flex justify-between print:hidden pt-2 border-t">
+                <button
+                  onClick={() => setIdCardTeacher(null)}
+                  className="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold cursor-pointer"
+                >
+                  বন্ধ করুন
+                </button>
+                <button
+                  onClick={() =>
+                    printPrintableArea(
+                      "printableTeacherIdCard",
+                      `Teacher ID - ${idCardTeacher.name}`,
+                      "portrait"
+                    )
+                  }
+                  className="px-4 py-2 rounded-xl bg-[#772B91] text-white text-xs font-bold flex items-center gap-1 cursor-pointer"
+                >
+                  <FaPrint /> প্রিন্ট
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* Payslip Modal */}
       {payslip && (

@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback, useMemo } from "react";
 import toast from "react-hot-toast";
 import PrintableDualMoneyReceipt from "@/components/common/PrintableDualMoneyReceipt";
 import PrintableDueListReport, { DueListRow } from "@/components/school/PrintableDueListReport";
+import SearchableSelect from "@/components/common/SearchableSelect";
 import { printPrintableArea } from "@/lib/printHelper";
 import {
   FaMoneyBillWave,
@@ -260,19 +261,17 @@ export default function AdminSchoolFeesManager({
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <form onSubmit={collectFee} className="bg-white p-5 rounded-2xl border space-y-3">
             <h3 className="font-bold flex items-center gap-2"><FaReceipt className="text-emerald-600" /> নতুন ফি সংগ্রহ</h3>
-            <select
-              required
+            <SearchableSelect
               value={collectForm.studentId}
-              onChange={(e) => setCollectForm({ ...collectForm, studentId: e.target.value })}
-              className="w-full px-3 py-2 rounded-xl border text-sm"
-            >
-              <option value="">শিক্ষার্থী নির্বাচন করুন</option>
-              {students.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name} (শ্রেণি {s.classGrade}, রোল {s.rollNumber})
-                </option>
-              ))}
-            </select>
+              onChange={(val) => setCollectForm({ ...collectForm, studentId: val })}
+              placeholder="শিক্ষার্থী সার্চ ও নির্বাচন করুন"
+              options={students.map((s) => ({
+                value: s.id,
+                label: s.nameBn || s.name,
+                sublabel: `শ্রেণি ${s.classGrade}, রোল ${s.rollNumber}`,
+                keywords: `${s.studentId || ""} ${s.guardianPhone || ""}`,
+              }))}
+            />
             <select
               value={collectForm.feeType}
               onChange={(e) => setCollectForm({ ...collectForm, feeType: e.target.value })}

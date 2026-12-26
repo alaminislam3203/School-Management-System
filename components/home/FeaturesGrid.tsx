@@ -11,13 +11,14 @@ import {
   FaCommentSms,
   FaChartPie,
   FaWindowMaximize,
-  FaPlus,
-  FaSquareCheck,
-  FaTv,
-  FaDatabase,
-  FaFileShield,
-  FaQrcode,
-  FaBuildingColumns,
+  FaIdCard,
+  FaMoneyBillWave,
+  FaListCheck,
+  FaTrophy,
+  FaBell,
+  FaImage,
+  FaPhoneVolume,
+  FaCreditCard,
 } from "react-icons/fa6";
 
 interface ServiceItem {
@@ -86,60 +87,60 @@ const ALL_SERVICES: ServiceItem[] = [
     href: "/student/school-card",
   },
   {
-    id: "tsrv-1",
-    title: "১ ক্লিকে প্রশ্ন তৈরি",
-    subtitle: "প্লে–১০ম শ্রেণির NCTB প্রশ্নব্যাংক থেকে প্রশ্ন তৈরি",
-    icon: FaPlus,
-    href: "/teacher/new-question",
+    id: "srv-9",
+    title: "ভর্তি প্রবেশপত্র ডাউনলোড",
+    subtitle: "অনলাইন ভর্তি পরীক্ষার রোল ও QR যুক্ত অ্যাডমিট কার্ড",
+    icon: FaIdCard,
+    href: "/admission/getAdmitCard",
   },
   {
-    id: "tsrv-2",
-    title: "A4 OMR শীট মেকার",
-    subtitle: "২০–১০০ প্রশ্নের বাংলা/ইংরেজি OMR ফর্ম প্রিন্ট",
-    icon: FaQrcode,
-    href: "/teacher/omr",
+    id: "srv-10",
+    title: "ভর্তি ফি পেমেন্ট পোর্টাল",
+    subtitle: "বিকাশ, নগদ, রকেট ও উপায় দিয়ে নিরাপদ পেমেন্ট",
+    icon: FaCreditCard,
+    href: "/admission/makePayment",
   },
   {
-    id: "tsrv-3",
-    title: "ক্যামেরা OMR মূল্যায়ন",
-    subtitle: "মোবাইল ক্যামেরায় দ্রুত ও নির্ভুল খাতা চেকিং",
-    icon: FaSquareCheck,
-    href: "/teacher/omr/evaluate",
+    id: "srv-11",
+    title: "অনলাইন বেতন ও ফি পরিশোধ",
+    subtitle: "মাসিক স্কুল বেতন পরিশোধ ও ডিজিটাল মানি রসিদ",
+    icon: FaMoneyBillWave,
+    href: "/pay-fee",
   },
   {
-    id: "tsrv-4",
-    title: "ক্লাসরুম স্মার্টবোর্ড",
-    subtitle: "লাইভ MCQ স্লাইড, টাইমার ও ড্রয়িং টুলস",
-    icon: FaTv,
-    href: "/teacher/smartboard",
+    id: "srv-12",
+    title: "ফ্রি MCQ মডেল টেস্ট",
+    subtitle: "প্লে–১০ম শ্রেণির সব বিষয়ের ফ্রি অনলাইন কুইজ",
+    icon: FaListCheck,
+    href: "/quiz",
   },
   {
-    id: "tsrv-5",
-    title: "পার্সোনাল ডেটাবেজ",
-    subtitle: "নিজের প্রতিষ্ঠানের প্রশ্ন ও শ্রেণি সংরক্ষণ",
-    icon: FaDatabase,
-    href: "/teacher/personal-database",
+    id: "srv-13",
+    title: "মেধা তালিকা ও লিডারবোর্ড",
+    subtitle: "প্রতিটি শ্রেণি ও পরীক্ষার শীর্ষ মেধাবীদের তালিকা",
+    icon: FaTrophy,
+    href: "/leaderboard",
   },
   {
-    id: "tsrv-6",
-    title: "শ্রেণিভিত্তিক পরীক্ষা ব্যবস্থা",
-    subtitle: "স্কুল মূল্যায়ন ও অনলাইন-অফলাইন এক্সাম",
-    icon: FaFileSignature,
-    href: "/teacher/exams",
+    id: "srv-14",
+    title: "অফিশিয়াল নোটিশ বোর্ড",
+    subtitle: "পরীক্ষার রুটিন, ছুটির বিজ্ঞপ্তি ও PDF ডাউনলোড",
+    icon: FaBell,
+    href: "/notices",
   },
   {
-    id: "tsrv-7",
-    title: "PDF Protect ও Watermark",
-    subtitle: "প্রতিষ্ঠানের লোগো ওয়াটারমার্ক ও পাসওয়ার্ড সুরক্ষা",
-    icon: FaFileShield,
-    href: "/teacher/pdf-tools/protect",
+    id: "srv-15",
+    title: "ক্যাম্পাস ফটো গ্যালারি",
+    subtitle: "বিদ্যালয়ের অনুষ্ঠান, ক্লাসরুম ও পুরস্কার বিতরণী",
+    icon: FaImage,
+    href: "/gallery",
   },
   {
-    id: "tsrv-8",
-    title: "PDF to Booklet মেকার",
-    subtitle: "প্রতিষ্ঠানের প্রোফাইল ও বুকলেট মেকার সুবিধা",
-    icon: FaBuildingColumns,
-    href: "/teacher/pdf-tools/booklet",
+    id: "srv-16",
+    title: "অভিভাবক সহায়তা ও যোগাযোগ",
+    subtitle: "যেকোনো প্রয়োজনে সরাসরি কল, বার্তা ও ক্যাম্পাস ঠিকানা",
+    icon: FaPhoneVolume,
+    href: "/contact-us",
   },
 ];
 
@@ -157,19 +158,31 @@ export default function FeaturesGrid() {
         {/* Section Header */}
         <div className="text-center space-y-2">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-            অন্যান্য সব <span className="text-[#772B91]">সেবা পরিক্রমা</span>
+            অন্যান্য সব{" "}
+            <span style={{ color: "var(--sn-primary, #772B91)" }}>
+              সেবা পরিক্রমা
+            </span>
           </h2>
 
           {/* Center Accent Line */}
           <div className="flex items-center justify-center gap-1.5 pt-1">
-            <div className="w-9 h-[3px] bg-[#772B91] rounded-full" />
-            <div className="w-3 h-[6px] bg-[#772B91] rounded-xs" />
-            <div className="w-9 h-[3px] bg-[#772B91] rounded-full" />
+            <div
+              className="w-9 h-[3px] rounded-full"
+              style={{ backgroundColor: "var(--sn-primary, #772B91)" }}
+            />
+            <div
+              className="w-3 h-[6px] rounded-xs"
+              style={{ backgroundColor: "var(--sn-primary, #772B91)" }}
+            />
+            <div
+              className="w-9 h-[3px] rounded-full"
+              style={{ backgroundColor: "var(--sn-primary, #772B91)" }}
+            />
           </div>
 
           <p className="text-xs sm:text-sm text-slate-500 max-w-xl mx-auto pt-1 font-medium">
-            শিক্ষার্থী, অভিভাবক ও শিক্ষকদের জন্য নীলফামারী ক্যাডেট একাডেমির
-            আধুনিক ও প্রযুক্তিনির্ভর সকল সেবাসমূহ
+            শিক্ষার্থী ও অভিভাবকদের জন্য নীলফামারী ক্যাডেট একাডেমির আধুনিক ও
+            প্রযুক্তিনির্ভর সকল স্কুল ম্যানেজমেন্ট সেবাসমূহ
           </p>
         </div>
 
@@ -177,20 +190,15 @@ export default function FeaturesGrid() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-6">
           {ALL_SERVICES.map((item) => {
             const Icon = item.icon;
-            const isTeacherCard = item.id.startsWith("tsrv-");
             const content = (
-              <div
-                className={`group h-full bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center text-center space-y-3 cursor-pointer border ${
-                  isTeacherCard
-                    ? "border-slate-200/90 shadow-xs hover:border-[#772B91] hover:shadow-lg"
-                    : "border-nova-200/70 shadow-xs hover:border-[#772B91] hover:shadow-lg"
-                }`}
-              >
+              <div className="group h-full bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center text-center space-y-3 cursor-pointer border border-slate-200/90 shadow-xs hover:border-[var(--sn-primary,#772B91)] hover:shadow-lg">
                 {/* Center Squircle Icon Container */}
                 <div
-                  className={`w-13 h-13 sm:w-16 sm:h-16 rounded-2xl text-white flex items-center justify-center text-xl sm:text-2xl shadow-md group-hover:scale-110 group-hover:rotate-2 transition-transform duration-300 ${
-                    isTeacherCard ? "bg-nova-gradient" : "bg-brand-gradient"
-                  }`}
+                  className="w-13 h-13 sm:w-16 sm:h-16 rounded-2xl text-white flex items-center justify-center text-xl sm:text-2xl shadow-md group-hover:scale-110 group-hover:rotate-2 transition-transform duration-300"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, var(--sn-primary, #772B91), var(--sn-accent, #EC4899))",
+                  }}
                 >
                   <Icon className="w-6 h-6 sm:w-7 sm:h-7" />
                 </div>
@@ -198,11 +206,8 @@ export default function FeaturesGrid() {
                 {/* Title & Subtitle */}
                 <div className="space-y-1">
                   <h3
-                    className={`text-xs sm:text-sm md:text-base font-bold transition-colors leading-snug ${
-                      isTeacherCard
-                        ? "text-slate-800 group-hover:text-[#772B91]"
-                        : "text-[#772B91] group-hover:text-[#5e2173]"
-                    }`}
+                    className="text-xs sm:text-sm md:text-base font-bold transition-colors leading-snug"
+                    style={{ color: "var(--sn-primary, #772B91)" }}
                   >
                     {item.title}
                   </h3>

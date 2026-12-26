@@ -100,12 +100,6 @@ export default function DynamicContactView({
       ...prev,
       name: prev.name || session.user.name || "",
       email: prev.email || session.user.email || "",
-      userType:
-        session.user.role === "TEACHER" ? "teacher_institute" : prev.userType,
-      reason:
-        session.user.role === "TEACHER" && prev.reason === "admission"
-          ? "teacher_portal"
-          : prev.reason,
     }));
   }, [session?.user]);
 
@@ -117,16 +111,16 @@ export default function DynamicContactView({
       description: "প্লে–১০ম শ্রেণি ভর্তি তথ্য",
     },
     {
-      id: "teacher_portal",
-      label: "শিক্ষক পোর্টাল ও OMR",
-      icon: FaChalkboardUser,
-      description: "প্রশ্ন তৈরি, OMR ও ক্লাসরুম",
+      id: "fee_payment",
+      label: "বেতন, ফি ও রসিদ",
+      icon: FiFileText,
+      description: "মাসিক ফি ও পেমেন্ট তথ্য",
     },
     {
-      id: "notes",
-      label: "শিট ও হ্যান্ডনোট",
-      icon: FiFileText,
-      description: "রঙিন শিট ও পিডিএফ সংগ্রহ",
+      id: "admit_card",
+      label: "প্রবেশপত্র ও আইডি কার্ড",
+      icon: FaUserGraduate,
+      description: "অ্যাডমিট, QR আইডি ও টিসি",
     },
     {
       id: "results",
@@ -136,15 +130,15 @@ export default function DynamicContactView({
     },
     {
       id: "modeltest",
-      label: "মডেল টেস্ট ও কুইজ",
+      label: "ফ্রি মডেল টেস্ট ও নোটস",
       icon: FiCheckCircle,
-      description: "অনলাইন পরীক্ষা ও লিডারবোর্ড",
+      description: "অনলাইন কুইজ ও পাঠ্যবই PDF",
     },
     {
       id: "other",
       label: "অন্যান্য জিজ্ঞাসা",
       icon: FiHelpCircle,
-      description: "সাবস্ক্রিপশন ও সাধারণ তথ্য",
+      description: "ক্যাম্পাস ও সাধারণ তথ্য",
     },
   ];
 
@@ -274,7 +268,10 @@ export default function DynamicContactView({
       {/* 1. Header Section */}
       <div className="text-center mb-10 sm:mb-14">
         <div className="inline-block mb-3">
-          <span className="text-xs font-bold tracking-widest text-[#772B91] px-4 py-1.5 rounded-full border border-[#772B91]/25 bg-white shadow-2xs">
+          <span
+            className="text-xs font-bold tracking-widest px-4 py-1.5 rounded-full border border-slate-200 bg-white shadow-2xs"
+            style={{ color: "var(--sn-primary, #772B91)" }}
+          >
             সরাসরি যোগাযোগ ও ইনকোয়ারি সেন্টার
           </span>
         </div>
@@ -283,7 +280,10 @@ export default function DynamicContactView({
         </HeadingTag>
         <p className="text-xs sm:text-sm md:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
           অনলাইন ভর্তি, শ্রেণি কার্যক্রম, বেতন-ফি এবং পরীক্ষার ফলাফল নিয়ে যেকোনো প্রশ্ন থাকলে সরাসরি{" "}
-          <span className="font-bold text-[#772B91]">
+          <span
+            className="font-bold"
+            style={{ color: "var(--sn-primary, #772B91)" }}
+          >
             নীলফামারী ক্যাডেট একাডেমি
           </span>{" "}
           অফিস ও সাপোর্ট টিমের সাথে যোগাযোগ করুন।
@@ -343,10 +343,10 @@ export default function DynamicContactView({
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
-              {/* Role / Panel Switcher (Student vs Teacher) */}
+              {/* Role / Panel Switcher (Student vs Guardian) */}
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-2">
-                  আপনি কোন প্যানেল থেকে যোগাযোগ করছেন?
+                  আপনি কে হিসেবে যোগাযোগ করছেন?
                 </label>
                 <div className="grid grid-cols-2 gap-2.5">
                   <button
@@ -359,12 +359,17 @@ export default function DynamicContactView({
                     }
                     className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs font-bold transition cursor-pointer ${
                       formData.userType === "student_parent"
-                        ? "bg-[#772B91] text-white border-[#772B91] shadow-xs"
+                        ? "text-white border-transparent shadow-xs"
                         : "bg-white text-slate-700 border-slate-200 hover:border-slate-300"
                     }`}
+                    style={
+                      formData.userType === "student_parent"
+                        ? { backgroundColor: "var(--sn-primary, #772B91)" }
+                        : undefined
+                    }
                   >
                     <FaUserGraduate className="w-3.5 h-3.5 shrink-0" />
-                    <span>শিক্ষার্থী / অভিভাবক</span>
+                    <span>শিক্ষার্থী</span>
                   </button>
                   <button
                     type="button"
@@ -372,20 +377,21 @@ export default function DynamicContactView({
                       setFormData((prev) => ({
                         ...prev,
                         userType: "teacher_institute",
-                        reason:
-                          prev.reason === "admission"
-                            ? "teacher_portal"
-                            : prev.reason,
                       }))
                     }
                     className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs font-bold transition cursor-pointer ${
                       formData.userType === "teacher_institute"
-                        ? "bg-[#772B91] text-white border-[#772B91] shadow-xs"
+                        ? "text-white border-transparent shadow-xs"
                         : "bg-white text-slate-700 border-slate-200 hover:border-slate-300"
                     }`}
+                    style={
+                      formData.userType === "teacher_institute"
+                        ? { backgroundColor: "var(--sn-primary, #772B91)" }
+                        : undefined
+                    }
                   >
-                    <FaChalkboardUser className="w-3.5 h-3.5 shrink-0" />
-                    <span>শিক্ষক / প্রতিষ্ঠান</span>
+                    <FiUser className="w-3.5 h-3.5 shrink-0" />
+                    <span>অভিভাবক / দর্শনার্থী</span>
                   </button>
                 </div>
               </div>
@@ -481,8 +487,8 @@ export default function DynamicContactView({
                     onChange={handleInputChange}
                     placeholder={
                       formData.userType === "teacher_institute"
-                        ? "যেমন: টিচার প্যানেল ও OMR ট্রায়াল"
-                        : "যেমন: ৭ম শ্রেণি ভর্তি বা মডেল টেস্ট"
+                        ? "যেমন: প্লে থেকে ১০ম শ্রেণি ভর্তি বা বেতন-ফি তথ্য"
+                        : "যেমন: ৭ম শ্রেণি ভর্তি, প্রবেশপত্র বা ফলাফল"
                     }
                     className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#772B91] focus:outline-none transition text-sm"
                   />
@@ -510,9 +516,14 @@ export default function DynamicContactView({
                         }
                         className={`text-left p-3 rounded-xl border transition-all duration-200 cursor-pointer ${
                           isSelected
-                            ? "border-[#772B91] bg-[#772B91] text-white shadow-md"
+                            ? "text-white border-transparent shadow-md"
                             : "border-slate-200 bg-white hover:border-slate-300 text-slate-700 hover:bg-slate-50"
                         }`}
+                        style={
+                          isSelected
+                            ? { backgroundColor: "var(--sn-primary, #772B91)" }
+                            : undefined
+                        }
                       >
                         <div
                           className={`w-7 h-7 rounded-lg flex items-center justify-center mb-1.5 ${
@@ -563,7 +574,8 @@ export default function DynamicContactView({
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#772B91] hover:bg-[#5e2173] text-white font-bold py-3 rounded-xl transition-all duration-200 shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="w-full text-white font-bold py-3 rounded-xl transition-all duration-200 shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 hover:opacity-95"
+                style={{ backgroundColor: "var(--sn-primary, #772B91)" }}
               >
                 {loading ? (
                   <>

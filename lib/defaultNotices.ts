@@ -10,8 +10,47 @@ export interface NoticeItem {
   details: string;
   content?: string;
   attachmentUrl?: string;
+  pdfUrl?: string;
+  imageUrl?: string;
   createdAt?: string;
   updatedAt?: string;
+}
+
+export function extractDriveIdFromUrl(url?: string): string | null {
+  if (!url) return null;
+  const trimmed = url.trim();
+  const matchD = trimmed.match(/\/(?:file\/)?d\/([a-zA-Z0-9_-]{15,})/);
+  if (matchD?.[1]) return matchD[1];
+  const matchId = trimmed.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+  if (matchId?.[1]) return matchId[1];
+  return null;
+}
+
+export function getNoticePdfUrls(url?: string): {
+  hasPdf: boolean;
+  isDrive: boolean;
+  previewUrl: string;
+  downloadUrl: string;
+} {
+  const clean = (url || '').trim();
+  if (!clean) {
+    return { hasPdf: false, isDrive: false, previewUrl: '', downloadUrl: '' };
+  }
+  const driveId = extractDriveIdFromUrl(clean);
+  if (driveId) {
+    return {
+      hasPdf: true,
+      isDrive: true,
+      previewUrl: `https://drive.google.com/file/d/${driveId}/preview`,
+      downloadUrl: `https://drive.google.com/uc?export=download&id=${driveId}`,
+    };
+  }
+  return {
+    hasPdf: true,
+    isDrive: false,
+    previewUrl: clean,
+    downloadUrl: clean,
+  };
 }
 
 export function formatNoticeDate(dateStr?: string, createdAt?: string): string {

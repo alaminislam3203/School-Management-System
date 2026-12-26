@@ -20,6 +20,8 @@ function normalizeNotice(item: any): NoticeItem {
   const targetClass = item.targetClass || 'সকল শ্রেণি';
   const isPinned = Boolean(item.isPinned);
   const attachmentUrl = item.attachmentUrl || '';
+  const pdfUrl = item.pdfUrl || '';
+  const imageUrl = item.imageUrl || '';
   const createdAt = item.createdAt ? new Date(item.createdAt).toISOString() : new Date().toISOString();
   const updatedAt = item.updatedAt ? new Date(item.updatedAt).toISOString() : createdAt;
 
@@ -35,6 +37,8 @@ function normalizeNotice(item: any): NoticeItem {
     details,
     content: details,
     attachmentUrl,
+    pdfUrl,
+    imageUrl,
     createdAt,
     updatedAt,
   };
@@ -78,6 +82,8 @@ async function ensureNoticeTableAndSeed(): Promise<NoticeItem[]> {
         "summary" TEXT,
         "details" TEXT,
         "attachmentUrl" TEXT DEFAULT '',
+        "pdfUrl" TEXT DEFAULT '',
+        "imageUrl" TEXT DEFAULT '',
         "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
         "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
       );
@@ -93,6 +99,8 @@ async function ensureNoticeTableAndSeed(): Promise<NoticeItem[]> {
       ADD COLUMN IF NOT EXISTS "summary" TEXT,
       ADD COLUMN IF NOT EXISTS "details" TEXT,
       ADD COLUMN IF NOT EXISTS "attachmentUrl" TEXT DEFAULT '',
+      ADD COLUMN IF NOT EXISTS "pdfUrl" TEXT DEFAULT '',
+      ADD COLUMN IF NOT EXISTS "imageUrl" TEXT DEFAULT '',
       ADD COLUMN IF NOT EXISTS "updatedAt" TIMESTAMP(3) DEFAULT CURRENT_TIMESTAMP
     `);
 
@@ -174,6 +182,8 @@ export async function POST(req: Request) {
       summary,
       details,
       attachmentUrl = '',
+      pdfUrl = '',
+      imageUrl = '',
     } = body;
 
     if (!title || !summary) {
@@ -204,6 +214,8 @@ export async function POST(req: Request) {
       details: fullDetails,
       content: fullDetails,
       attachmentUrl: attachmentUrl?.trim() || '',
+      pdfUrl: pdfUrl?.trim() || '',
+      imageUrl: imageUrl?.trim() || '',
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
@@ -211,8 +223,8 @@ export async function POST(req: Request) {
     try {
       await ensureNoticeTableAndSeed();
       await prisma.$executeRawUnsafe(
-        `INSERT INTO "Notice" ("id", "title", "content", "date", "category", "categoryLabel", "targetClass", "isPinned", "summary", "details", "attachmentUrl", "createdAt", "updatedAt")
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)`,
+        `INSERT INTO "Notice" ("id", "title", "content", "date", "category", "categoryLabel", "targetClass", "isPinned", "summary", "details", "attachmentUrl", "pdfUrl", "imageUrl", "createdAt", "updatedAt")
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)`,
         newNotice.id,
         newNotice.title,
         newNotice.details,
@@ -224,6 +236,8 @@ export async function POST(req: Request) {
         newNotice.summary,
         newNotice.details,
         newNotice.attachmentUrl || '',
+        newNotice.pdfUrl || '',
+        newNotice.imageUrl || '',
         new Date(),
         new Date()
       );
@@ -255,6 +269,8 @@ export async function PATCH(req: Request) {
       summary,
       details,
       attachmentUrl,
+      pdfUrl,
+      imageUrl,
     } = body;
 
     if (!id) {
@@ -278,6 +294,8 @@ export async function PATCH(req: Request) {
     const nextSummary = summary !== undefined ? summary.trim() : (existing?.summary || '');
     const nextDetails = details !== undefined ? details.trim() : (existing?.details || nextSummary);
     const nextAttachmentUrl = attachmentUrl !== undefined ? attachmentUrl.trim() : (existing?.attachmentUrl || '');
+    const nextPdfUrl = pdfUrl !== undefined ? pdfUrl.trim() : (existing?.pdfUrl || '');
+    const nextImageUrl = imageUrl !== undefined ? imageUrl.trim() : (existing?.imageUrl || '');
     const nowIso = new Date().toISOString();
 
     const updatedNotice: NoticeItem = {
@@ -292,6 +310,8 @@ export async function PATCH(req: Request) {
       details: nextDetails,
       content: nextDetails,
       attachmentUrl: nextAttachmentUrl,
+      pdfUrl: nextPdfUrl,
+      imageUrl: nextImageUrl,
       createdAt: existing?.createdAt || nowIso,
       updatedAt: nowIso,
     };
@@ -302,8 +322,8 @@ export async function PATCH(req: Request) {
         `UPDATE "Notice"
          SET "title" = $1, "date" = $2, "category" = $3, "categoryLabel" = $4,
              "targetClass" = $5, "isPinned" = $6, "summary" = $7, "details" = $8, 
-             "content" = $8, "attachmentUrl" = $9, "updatedAt" = $10
-         WHERE "id" = $11`,
+             "content" = $8, "attachmentUrl" = $9, "pdfUrl" = $10, "imageUrl" = $11, "updatedAt" = $12
+         WHERE "id" = $13`,
         nextTitle,
         nextDate,
         nextCategory,
@@ -313,6 +333,8 @@ export async function PATCH(req: Request) {
         nextSummary,
         nextDetails,
         nextAttachmentUrl,
+        nextPdfUrl,
+        nextImageUrl,
         new Date(),
         id
       );

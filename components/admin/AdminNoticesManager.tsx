@@ -11,6 +11,9 @@ import {
   FaCheck,
   FaXmark,
   FaArrowsRotate,
+  FaFilePdf,
+  FaImage,
+  FaCloudArrowUp,
 } from "react-icons/fa6";
 import toast from "react-hot-toast";
 import {
@@ -18,6 +21,7 @@ import {
   CATEGORY_LABELS,
   NoticeItem,
   formatNoticeDate,
+  extractDriveIdFromUrl,
 } from "@/lib/defaultNotices";
 
 export default function AdminNoticesManager() {
@@ -25,6 +29,8 @@ export default function AdminNoticesManager() {
   const [loading, setLoading] = useState<boolean>(false);
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [uploadingPdf, setUploadingPdf] = useState<boolean>(false);
+  const [uploadingImg, setUploadingImg] = useState<boolean>(false);
   const formTopRef = useRef<HTMLDivElement>(null);
 
   const [formData, setFormData] = useState({
@@ -35,11 +41,13 @@ export default function AdminNoticesManager() {
       year: "numeric",
     }),
     category: "exam" as NoticeItem["category"],
-    targetClass: "৫ম - ১০ম শ্রেণি",
+    targetClass: "প্লে - ১০ম শ্রেণি",
     isPinned: false,
     summary: "",
     details: "",
     attachmentUrl: "",
+    pdfUrl: "",
+    imageUrl: "",
   });
 
   useEffect(() => {
@@ -73,12 +81,43 @@ export default function AdminNoticesManager() {
         year: "numeric",
       }),
       category: "exam",
-      targetClass: "৫ম - ১০ম শ্রেণি",
+      targetClass: "প্লে - ১০ম শ্রেণি",
       isPinned: false,
       summary: "",
       details: "",
       attachmentUrl: "",
+      pdfUrl: "",
+      imageUrl: "",
     });
+  };
+
+  const handleUploadAttachment = async (file: File, kind: "pdf" | "image") => {
+    if (!file) return;
+    if (kind === "pdf") setUploadingPdf(true);
+    else setUploadingImg(true);
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      if (kind === "image") fd.append("folder", "nilphamari_cadet_academy/notices");
+      const res = await fetch("/api/upload", { method: "POST", body: fd });
+      const data = await res.json();
+      if (!res.ok || !data?.url) {
+        toast.error(data?.error || "আপলোড ব্যর্থ হয়েছে");
+        return;
+      }
+      if (kind === "pdf") {
+        setFormData((prev) => ({ ...prev, pdfUrl: data.url }));
+        toast.success("PDF ফাইল Google Drive-এ আপলোড ও সেট হয়েছে!");
+      } else {
+        setFormData((prev) => ({ ...prev, imageUrl: data.url }));
+        toast.success("নোটিশের ছবি আপলোড হয়েছে!");
+      }
+    } catch {
+      toast.error("আপলোডে সমস্যা হয়েছে");
+    } finally {
+      if (kind === "pdf") setUploadingPdf(false);
+      else setUploadingImg(false);
+    }
   };
 
   const handleEditClick = (notice: NoticeItem) => {
@@ -87,11 +126,13 @@ export default function AdminNoticesManager() {
       title: notice.title || "",
       date: notice.date || formatNoticeDate(notice.date, notice.createdAt),
       category: notice.category || "exam",
-      targetClass: notice.targetClass || "৫ম - ১০ম শ্রেণি",
+      targetClass: notice.targetClass || "প্লে - ১০ম শ্রেণি",
       isPinned: Boolean(notice.isPinned),
       summary: notice.summary || notice.content || "",
       details: notice.details || notice.content || notice.summary || "",
       attachmentUrl: notice.attachmentUrl || "",
+      pdfUrl: notice.pdfUrl || "",
+      imageUrl: notice.imageUrl || "",
     });
 
     // Auto scroll up to the notice form at the top
@@ -283,7 +324,7 @@ export default function AdminNoticesManager() {
                 onChange={(e) =>
                   setFormData({ ...formData, title: e.target.value })
                 }
-                placeholder="যেমন: চতুর্থ থেকে দ্বাদশ শ্রেণির মাসিক পরীক্ষার সময়সূচি প্রকাশ"
+                placeholder="যেমন: প্লে থেকে দশম শ্রেণির মাসিক পরীক্ষার সময়সূচি প্রকাশ"
                 className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 font-semibold text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white"
               />
             </div>
@@ -369,6 +410,68 @@ export default function AdminNoticesManager() {
               placeholder="বিস্তারিত দেখুন বাটনে ক্লিক করলে যে সম্পূর্ণ বিজ্ঞপ্তিটি দেখাবে তা এখানে লিখুন..."
               className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white"
             />
+          </div>
+
+          {/* PDF (Google Drive) & Image Upload / Link */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                  <FaFilePdf className="text-[#C8102E]" /> PDF / Google Drive লিংক
+                </label>
+                <label className="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:border-[#772B91] text-slate-700 cursor-pointer inline-flex items-center gap-1">
+                  <FaCloudArrowUp className="text-[#772B91]" />
+                  <span>{uploadingPdf ? "আপলোড হচ্ছে..." : "PDF আপলোড"}</span>
+                  <input
+                    type="file"
+                    accept="application/pdf,.pdf"
+                    className="hidden"
+                    onChange={(e) => {
+                      if (e.target.files?.[0]) handleUploadAttachment(e.target.files[0], "pdf");
+                    }}
+                  />
+                </label>
+              </div>
+              <input
+                type="text"
+                value={formData.pdfUrl}
+                onChange={(e) => setFormData({ ...formData, pdfUrl: e.target.value })}
+                placeholder="https://drive.google.com/file/d/.../view?usp=sharing"
+                className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono text-slate-800 focus:outline-none focus:border-[#772B91]"
+              />
+              {extractDriveIdFromUrl(formData.pdfUrl) && (
+                <p className="text-[10.5px] font-bold text-emerald-700">
+                  ✓ Google Drive PDF শনাক্ত হয়েছে (বিস্তারিত দেখুন-এ ওয়েবসাইটের ভেতরেই প্রিভিউ দেখাবে)
+                </p>
+              )}
+            </div>
+
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                  <FaImage className="text-[#772B91]" /> নোটিশের ছবি (ঐচ্ছিক)
+                </label>
+                <label className="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:border-[#772B91] text-slate-700 cursor-pointer inline-flex items-center gap-1">
+                  <FaCloudArrowUp className="text-[#772B91]" />
+                  <span>{uploadingImg ? "আপলোড হচ্ছে..." : "ছবি আপলোড"}</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => {
+                      if (e.target.files?.[0]) handleUploadAttachment(e.target.files[0], "image");
+                    }}
+                  />
+                </label>
+              </div>
+              <input
+                type="text"
+                value={formData.imageUrl}
+                onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
+                placeholder="ছবির URL বা আপলোড করুন..."
+                className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono text-slate-800 focus:outline-none focus:border-[#772B91]"
+              />
+            </div>
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">

@@ -1155,7 +1155,7 @@ export default function AdminSidebar({
         },
         {
           id: "questionBank",
-          label: "প্রশ্নব্যাংক (বাল্ক আপলোড)",
+          label: "প্রশ্নব্যাংক",
           shortLabel: "প্রশ্নব্যাংক",
           icon: FaBookOpen,
           badge: "Bulk",

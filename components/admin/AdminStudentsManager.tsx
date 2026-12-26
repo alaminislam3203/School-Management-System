@@ -85,7 +85,7 @@ export default function AdminStudentsManager() {
     password: "",
     fatherName: "",
     motherName: "",
-    schoolName: "",
+    schoolName: "নীলফামারী ক্যাডেট একাডেমি",
     dateOfBirth: "",
   });
 

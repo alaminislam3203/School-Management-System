@@ -85,13 +85,17 @@ const BENGALI_MOTHERS = [
   'মোসা: রাশেদা পারভীন',
 ];
 
-const DEFAULT_SCHOOLS = [
+const UNIFIED_INSTITUTE_NAME = 'নীলফামারী ক্যাডেট একাডেমি';
+
+const DEFAULT_SCHOOLS = [UNIFIED_INSTITUTE_NAME];
+
+const LEGACY_DEFAULT_SCHOOLS = new Set([
   'নীলফামারী সরকারি উচ্চ বিদ্যালয়',
   'নীলফামারী সরকারি বালিকা উচ্চ বিদ্যালয়',
   'নীলফামারী মডেল হাই স্কুল',
   'কালেক্টরেট পাবলিক স্কুল ও কলেজ, নীলফামারী',
   'ছমির উদ্দিন মেমোরিয়াল কলেজ ও স্কুল',
-];
+]);
 
 function readProfilesFile(): Record<string, StudentProfileExtra> {
   try {
@@ -133,13 +137,18 @@ export function getStudentProfile(
 
   const defaultFather = BENGALI_FATHERS[(rollNumber - 1) % BENGALI_FATHERS.length];
   const defaultMother = BENGALI_MOTHERS[(rollNumber - 1) % BENGALI_MOTHERS.length];
-  const defaultSchool = DEFAULT_SCHOOLS[(rollNumber + classGrade) % DEFAULT_SCHOOLS.length];
   const defaultFourthSubject = classGrade >= 9 ? 'উচ্চতর গণিত' : '';
+
+  const rawSchool = matched.schoolName?.trim() || '';
+  const resolvedSchool =
+    !rawSchool || LEGACY_DEFAULT_SCHOOLS.has(rawSchool)
+      ? UNIFIED_INSTITUTE_NAME
+      : rawSchool;
 
   return {
     fatherName: matched.fatherName?.trim() || defaultFather,
     motherName: matched.motherName?.trim() || defaultMother,
-    schoolName: matched.schoolName?.trim() || defaultSchool,
+    schoolName: resolvedSchool,
     dateOfBirth: matched.dateOfBirth?.trim() || defaultDob,
     religion: matched.religion?.trim() || 'ইসলাম',
     fourthSubject: matched.fourthSubject?.trim() || defaultFourthSubject,

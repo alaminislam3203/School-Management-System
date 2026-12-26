@@ -134,21 +134,30 @@ export default function ResultsPage() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="max-w-4xl mx-auto space-y-6">
       <SchoolResultLookup />
 
       {/* Search Header */}
-      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4 no-print">
+      <div className="bg-white p-5 sm:p-7 rounded-3xl border border-slate-200 shadow-sm space-y-4 no-print">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-amber-50 text-nova-600 flex items-center justify-center text-xl shadow-inner">
+          <div
+            className="w-10 h-10 rounded-2xl text-white flex items-center justify-center text-xl shadow-sm shrink-0"
+            style={{
+              background:
+                "linear-gradient(135deg, var(--sn-primary, #772B91), var(--sn-accent, #EC4899))",
+            }}
+          >
             <FaAward />
           </div>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-black text-brand-900">
+            <h1
+              className="text-xl sm:text-2xl font-black"
+              style={{ color: "var(--sn-primary, #772B91)" }}
+            >
               পূর্ববর্তী ও বোর্ড ফরম্যাট মার্কশিট (NCTB)
             </h1>
             <p className="text-xs sm:text-sm text-slate-500">
-              পরীক্ষা, শ্রেণি ও রোল নম্বর দিয়ে তাৎক্ষণিক অফিশিয়াল গ্রেডশিট অনুসন্ধান করুন
+              পরীক্ষা, শ্রেণি (প্লে–১০ম) ও রোল নম্বর দিয়ে তাৎক্ষণিক অফিশিয়াল গ্রেডশিট অনুসন্ধান করুন
             </p>
           </div>
         </div>
@@ -190,17 +199,21 @@ export default function ResultsPage() {
               <select
                 value={classGrade}
                 onChange={(e) => setClassGrade(parseInt(e.target.value))}
-                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-[#C8102E] focus:outline-none"
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-[var(--sn-primary,#772B91)] focus:outline-none"
               >
-                <option value={4}>৪র্থ শ্রেণি (Class 4 - NCTB)</option>
-                <option value={5}>৫ম শ্রেণি (Class 5 - NCTB)</option>
-                <option value={6}>৬ষ্ঠ শ্রেণি (Class 6 - NCTB)</option>
-                <option value={7}>৭ম শ্রেণি (Class 7 - NCTB)</option>
-                <option value={8}>৮ম শ্রেণি (Class 8 - NCTB)</option>
-                <option value={9}>৯ম শ্রেণি (Class 9 - NCTB)</option>
-                <option value={10}>১০ম শ্রেণি (Class 10 / SSC - NCTB)</option>
-                <option value={11}>একাদশ শ্রেণি (Class 11 / HSC 1st Year)</option>
-                <option value={12}>দ্বাদশ শ্রেণি (Class 12 / HSC 2nd Year)</option>
+                <option value={-2}>প্লে (Play)</option>
+                <option value={-1}>নার্সারি (Nursery)</option>
+                <option value={0}>কেজি (KG)</option>
+                <option value={1}>১ম শ্রেণি (Class 1)</option>
+                <option value={2}>২য় শ্রেণি (Class 2)</option>
+                <option value={3}>৩য় শ্রেণি (Class 3)</option>
+                <option value={4}>৪র্থ শ্রেণি (Class 4)</option>
+                <option value={5}>৫ম শ্রেণি (Class 5)</option>
+                <option value={6}>৬ষ্ঠ শ্রেণি (Class 6)</option>
+                <option value={7}>৭ম শ্রেণি (Class 7)</option>
+                <option value={8}>৮ম শ্রেণি (Class 8)</option>
+                <option value={9}>৯ম শ্রেণি (Class 9)</option>
+                <option value={10}>১০ম শ্রেণি (Class 10 / SSC)</option>
               </select>
             </div>
 
@@ -264,7 +277,11 @@ export default function ResultsPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full sm:w-auto bg-gradient-to-r from-[#772B91] to-[#C8102E] hover:from-[#050E1D] hover:to-[#A50D26] text-white font-black py-2.5 px-6 rounded-xl text-xs sm:text-sm shadow-brand transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                className="w-full sm:w-auto text-white font-black py-2.5 px-6 rounded-xl text-xs sm:text-sm shadow-sm hover:opacity-95 transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                style={{
+                  background:
+                    "linear-gradient(135deg, var(--sn-primary, #772B91), var(--sn-accent, #EC4899))",
+                }}
               >
                 <FaMagnifyingGlass className="w-3.5 h-3.5 text-amber-300" />
                 <span>{loading ? 'অনুসন্ধান হচ্ছে...' : 'রেজাল্ট দেখুন'}</span>
@@ -285,7 +302,7 @@ export default function ResultsPage() {
           <FaCircleExclamation className="w-12 h-12 text-rose-400 mx-auto" />
           <h4 className="text-base font-bold text-slate-800">{searchError}</h4>
           <p className="text-xs text-slate-500 max-w-md mx-auto">
-            ডাটাবেজে সংরক্ষিত ফলাফল দেখতে পারেন: <strong>১ম সাময়িক মূল্যায়ন পরীক্ষা ২০২৬</strong> নির্বাচন করে শ্রেণি ৫ থেকে ১০ এবং রোল ১ (A+), রোল ২ (A), বা রোল ৫ (F ফেল) সার্চ করুন।
+            পরীক্ষার নাম, শ্রেণি (প্লে থেকে ১০ম) ও রোল নম্বর সঠিকভাবে নির্বাচন করে আবার চেষ্টা করুন।
           </p>
         </div>
       )}

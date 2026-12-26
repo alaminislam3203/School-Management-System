@@ -3,6 +3,23 @@
 import React, { useState } from "react";
 import toast from "react-hot-toast";
 import { FaMagnifyingGlass, FaPrint, FaGraduationCap } from "react-icons/fa6";
+import { printPrintableArea } from "@/lib/printHelper";
+
+const SCHOOL_CLASS_OPTIONS = [
+  { value: -2, label: "প্লে" },
+  { value: -1, label: "নার্সারি" },
+  { value: 0, label: "কেজি" },
+  { value: 1, label: "১ম শ্রেণি" },
+  { value: 2, label: "২য় শ্রেণি" },
+  { value: 3, label: "৩য় শ্রেণি" },
+  { value: 4, label: "৪র্থ শ্রেণি" },
+  { value: 5, label: "৫ম শ্রেণি" },
+  { value: 6, label: "৬ষ্ঠ শ্রেণি" },
+  { value: 7, label: "৭ম শ্রেণি" },
+  { value: 8, label: "৮ম শ্রেণি" },
+  { value: 9, label: "৯ম শ্রেণি" },
+  { value: 10, label: "১০ম শ্রেণি" },
+];
 
 export default function SchoolResultLookup() {
   const [studentId, setStudentId] = useState("");
@@ -38,8 +55,11 @@ export default function SchoolResultLookup() {
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-5 mb-8">
-      <div className="flex items-center gap-2 text-lg font-extrabold text-[#772B91]">
+    <div className="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+      <div
+        className="flex items-center gap-2 text-base sm:text-lg font-extrabold"
+        style={{ color: "var(--sn-primary, #772B91)" }}
+      >
         <FaGraduationCap /> স্কুল পরীক্ষার ফলাফল ও মার্কশিট অনুসন্ধান (Nilphamari Cadet Academy)
       </div>
 
@@ -55,9 +75,9 @@ export default function SchoolResultLookup() {
           onChange={(e) => setClassGrade(e.target.value)}
           className="px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm"
         >
-          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((c) => (
-            <option key={c} value={c}>
-              শ্রেণি {c}
+          {SCHOOL_CLASS_OPTIONS.map((c) => (
+            <option key={c.value} value={c.value}>
+              {c.label}
             </option>
           ))}
         </select>
@@ -71,26 +91,29 @@ export default function SchoolResultLookup() {
         <button
           disabled={loading}
           type="submit"
-          className="px-5 py-2.5 rounded-xl bg-[#772B91] hover:bg-[#5e2173] text-white font-bold text-sm flex items-center justify-center gap-2"
+          className="px-5 py-2.5 rounded-xl text-white font-bold text-sm flex items-center justify-center gap-2 hover:opacity-95 transition-opacity cursor-pointer"
+          style={{ backgroundColor: "var(--sn-primary, #772B91)" }}
         >
           <FaMagnifyingGlass /> {loading ? "খোঁজা হচ্ছে..." : "ফলাফল দেখুন"}
         </button>
       </form>
 
       {resultData && (
-        <div className="space-y-4 pt-4 border-t border-slate-200">
+        <div id="school-result-print-area" className="space-y-4 pt-4 border-t border-slate-200">
           <div className="flex flex-wrap justify-between items-center gap-2 text-sm">
             <div>
               শিক্ষার্থী: <strong>{resultData.student.name}</strong> | আইডি:{" "}
               <strong>{resultData.student.studentId}</strong> | শ্রেণি:{" "}
               <strong>
-                {resultData.student.classGrade} ({resultData.student.section})
+                {SCHOOL_CLASS_OPTIONS.find((c) => c.value === Number(resultData.student.classGrade))?.label || resultData.student.classGrade} ({resultData.student.section})
               </strong>{" "}
               | রোল: <strong>{resultData.student.rollNumber}</strong>
             </div>
             <button
-              onClick={() => window.print()}
-              className="print:hidden px-4 py-1.5 rounded-lg bg-[#772B91] text-white text-xs font-bold flex items-center gap-1.5"
+              type="button"
+              onClick={() => printPrintableArea("school-result-print-area", "স্কুল পরীক্ষার মার্কশিট")}
+              className="print:hidden px-4 py-1.5 rounded-lg text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+              style={{ backgroundColor: "var(--sn-primary, #772B91)" }}
             >
               <FaPrint /> মার্কশিট প্রিন্ট
             </button>

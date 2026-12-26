@@ -116,7 +116,7 @@ const DEFAULT_SETTINGS: StudioSettings = {
   addressBn: "আনন্দবাবুর পুল, নীলফামারী সদর",
   addressEn: "Anandababur Pool, Nilphamari",
   eiin: "134567",
-  officePhone: "01700000000",
+  officePhone: "01723464173",
   validTill: "31 Dec 2026",
   shiftLabel: "Morning Shift",
   signerLabelBn: "প্রতিষ্ঠান প্রধান",

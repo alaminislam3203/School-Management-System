@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import toast from "react-hot-toast";
 import QRCode from "qrcode";
 import SchoolPrintHeader, { SchoolPrintSignature } from "@/components/common/SchoolPrintHeader";
+import { printPrintableArea } from "@/lib/printHelper";
 import {
   FaUserGraduate,
   FaPlus,
@@ -687,7 +688,10 @@ export default function AdminSchoolStudentsManager({
       {/* QR ID Card Modal */}
       {idCardStudent && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-          <div className="bg-white text-slate-900 rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-2xl border-2 border-[#772B91]">
+          <div
+            id="printableStudentIdCard"
+            className="bg-white text-slate-900 rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-2xl border-2 border-[#772B91]"
+          >
             <SchoolPrintHeader
               documentTitle={`STUDENT IDENTITY CARD (${idCardStudent.academicYear})`}
               compact
@@ -722,8 +726,14 @@ export default function AdminSchoolStudentsManager({
                 বন্ধ করুন
               </button>
               <button
-                onClick={() => window.print()}
-                className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center gap-1"
+                onClick={() =>
+                  printPrintableArea(
+                    "printableStudentIdCard",
+                    `ID Card - ${idCardStudent.name}`,
+                    "portrait"
+                  )
+                }
+                className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center gap-1 cursor-pointer"
               >
                 <FaPrint /> প্রিন্ট করুন
               </button>
@@ -735,7 +745,10 @@ export default function AdminSchoolStudentsManager({
       {/* Certificate (Testimonial / TC) Modal */}
       {certModal && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-          <div className="bg-white text-slate-900 rounded-2xl max-w-xl w-full p-8 space-y-5 shadow-2xl border-4 border-double border-[#772B91]">
+          <div
+            id="printableStudentCertModal"
+            className="bg-white text-slate-900 rounded-2xl max-w-xl w-full p-8 space-y-5 shadow-2xl border-4 border-double border-[#772B91]"
+          >
             <SchoolPrintHeader
               documentTitle={
                 certModal.type === "TC"
@@ -797,8 +810,14 @@ export default function AdminSchoolStudentsManager({
                     বন্ধ করুন
                   </button>
                   <button
-                    onClick={() => window.print()}
-                    className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center gap-1"
+                    onClick={() =>
+                      printPrintableArea(
+                        "printableStudentCertModal",
+                        `${certModal.type} - ${certModal.student.name}`,
+                        "portrait"
+                      )
+                    }
+                    className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center gap-1 cursor-pointer"
                   >
                     <FaPrint /> প্রিন্ট / PDF
                   </button>

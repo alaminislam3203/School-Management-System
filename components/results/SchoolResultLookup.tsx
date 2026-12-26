@@ -27,6 +27,16 @@ const SCHOOL_CLASS_OPTIONS = [
   { value: 10, label: "১০ম শ্রেণি" },
 ];
 
+export default function SchoolResultLookup() {
+  const [studentId, setStudentId] = useState("");
+  const [classGrade, setClassGrade] = useState("6");
+  const [roll, setRoll] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [resultData, setResultData] = useState<{
+    student: any;
+    exams: any[];
+  } | null>(null);
+
   // Server-generated CAPTCHA state (code is NEVER sent to client)
   const [captchaBust, setCaptchaBust] = useState<number>(() => Date.now());
   const [captchaInput, setCaptchaInput] = useState<string>("");

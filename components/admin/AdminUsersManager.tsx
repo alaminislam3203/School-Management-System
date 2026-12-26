@@ -239,7 +239,7 @@ export default function AdminUsersManager() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `shikkhanova_users_${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `ncasn_users_${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
     toast.success("CSV ফাইল ডাউনলোড হয়েছে");

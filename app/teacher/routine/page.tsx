@@ -975,7 +975,7 @@ export default function TeacherRoutineMakerPage() {
         body: JSON.stringify({
           html,
           paperSize: "A4",
-          fileName: routine.title || "shikkhanova-routine",
+          fileName: routine.title || "ncasn-routine",
         }),
       });
 

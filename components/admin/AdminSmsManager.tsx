@@ -1404,7 +1404,7 @@ export default function AdminSmsManager() {
                       BULKSMSBD_SENDER_ID
                     </span>
                     : আপনার অনুমোদিত Sender ID (যেমন: 8809617618999 বা
-                    shikkhanova)
+                    NCASN)
                   </p>
                   <p>
                     •{" "}

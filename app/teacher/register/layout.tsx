@@ -10,7 +10,7 @@ export const metadata = buildRouteMetadata({
   description: DESCRIPTION,
   path: "/teacher/register",
   keywords: [
-    "shikkhanova teacher register",
+    "nilphamari cadet academy teacher register",
     "টিচার রেজিস্ট্রেশন",
     "শিক্ষক পোর্টাল ফ্রি ট্রায়াল",
     "কোচিং রেজিস্ট্রেশন বাংলাদেশ",

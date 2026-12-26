@@ -1731,13 +1731,13 @@ function generateFullKnowledgeBuiltInReply(
   // Natural, friendly public fallback (never expose API key/quota/limit errors to visitors)
   if (llmFailureContext?.hasExternalKeys) {
     return isBn
-      ? `আপনার প্রশ্নটি পেয়েছি: **"${userMessage.trim()}"**।\n\nএই মুহূর্তে অনেক শিক্ষার্থী একসাথে প্রশ্ন করায় বিস্তারিত উত্তর প্রস্তুত হতে একটু সময় লাগছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন—অথবা নীলফামারী ক্যাডেট একাডেমির কোর্স, শ্রেণি ৪–১২ বিষয় ও অধ্যায়, PDF শিট, অনলাইন কুইজ, ফলাফল বা গাণিতিক হিসাব সম্পর্কে সরাসরি জিজ্ঞাসা করলে আমি সাথে সাথেই সাহায্য করতে পারব!`
-      : `I received your question: **"${userMessage.trim()}"**.\n\nOur assistant is currently handling high student traffic, so detailed AI analysis may take a moment. Please try again shortly, or ask me directly about Nilphamari Cadet Academy courses, Class 4–12 subjects, PDF sheets, online quizzes, or math calculations!`;
+      ? `আপনার প্রশ্নটি পেয়েছি: **"${userMessage.trim()}"**।\n\nএই মুহূর্তে অনেক শিক্ষার্থী একসাথে প্রশ্ন করায় বিস্তারিত উত্তর প্রস্তুত হতে একটু সময় লাগছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন—অথবা নীলফামারী ক্যাডেট একাডেমির কোর্স, প্লে–১০ম শ্রেণির বিষয় ও অধ্যায়, PDF শিট, অনলাইন কুইজ, ফলাফল বা গাণিতিক হিসাব সম্পর্কে সরাসরি জিজ্ঞাসা করলে আমি সাথে সাথেই সাহায্য করতে পারব!`
+      : `I received your question: **"${userMessage.trim()}"**.\n\nOur assistant is currently handling high student traffic, so detailed AI analysis may take a moment. Please try again shortly, or ask me directly about Nilphamari Cadet Academy courses, Play–Class 10 subjects, PDF sheets, online quizzes, or math calculations!`;
   }
 
   return isBn
-    ? `আপনার প্রশ্নটি পেয়েছি: **"${userMessage.trim()}"**।\n\nআমি এখন **নীলফামারী ক্যাডেট একাডেমির কোর্স, শ্রেণি ৪–১২ NCTB বিষয় ও অধ্যায়, PDF শিট, অনলাইন কুইজ, রেজাল্ট, ফি, টিচার OMR পোর্টাল এবং গাণিতিক হিসাব** সম্পর্কে সাথে সাথেই সাহায্য করতে পারি। অনুগ্রহ করে এই বিষয়গুলোর মধ্য থেকে যেকোনো প্রশ্ন লিখুন, অথবা সরাসরি আমাদের টিমের সাথে কথা বলতে **"লাইভ সাপোর্ট"** বাটনে ক্লিক করুন!`
-    : `I received your question: **"${userMessage.trim()}"**.\n\nI can immediately help you with **Nilphamari Cadet Academy courses, Class 4–12 NCTB subjects, PDF sheets, online quizzes, results, fees, Teacher OMR portal, and math calculations**. Feel free to ask about any of these topics or switch to Live Support!`;
+    ? `আপনার প্রশ্নটি পেয়েছি: **"${userMessage.trim()}"**।\n\nআমি এখন **নীলফামারী ক্যাডেট একাডেমির কোর্স, প্লে–১০ম শ্রেণির NCTB বিষয় ও অধ্যায়, PDF শিট, অনলাইন কুইজ, রেজাল্ট, ফি, টিচার OMR পোর্টাল এবং গাণিতিক হিসাব** সম্পর্কে সাথে সাথেই সাহায্য করতে পারি। অনুগ্রহ করে এই বিষয়গুলোর মধ্য থেকে যেকোনো প্রশ্ন লিখুন, অথবা সরাসরি আমাদের টিমের সাথে কথা বলতে **"লাইভ সাপোর্ট"** বাটনে ক্লিক করুন!`
+    : `I received your question: **"${userMessage.trim()}"**.\n\nI can immediately help you with **Nilphamari Cadet Academy courses, Play–Class 10 NCTB subjects, PDF sheets, online quizzes, results, fees, Teacher OMR portal, and math calculations**. Feel free to ask about any of these topics or switch to Live Support!`;
 }
 
 export async function generateAiResponse({
@@ -1767,7 +1767,7 @@ export async function generateAiResponse({
   );
 
   let rawReply: string | null = null;
-  let provider = "shikkhanova-built-in-ai";
+  let provider = "ncasn-built-in-ai";
   let providerErrors: string[] = [];
 
   if (hasExternalKeys) {

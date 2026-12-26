@@ -149,7 +149,7 @@ export default function MarksheetView({ result }: MarksheetViewProps) {
 
   // Premium English Dynamic Title for Marksheet PDF / Print filename
   const studentEnglishName = toEnglishStudentName(result.studentName);
-  const dynamicPdfTitle = `shikkhanova - Academic Transcript - ${studentEnglishName} - Class ${result.classGrade} (Roll ${result.rollNumber})`;
+  const dynamicPdfTitle = `NCASN - Academic Transcript - ${studentEnglishName} - Class ${result.classGrade} (Roll ${result.rollNumber})`;
 
   useEffect(() => {
     if (typeof document !== "undefined") {
@@ -345,7 +345,7 @@ export default function MarksheetView({ result }: MarksheetViewProps) {
           {/* Subtle Institute Watermark */}
           <div className="absolute inset-0 flex items-center justify-center opacity-[0.035] pointer-events-none select-none">
             <span className="text-8xl font-black text-brand-900 tracking-widest uppercase">
-              shikkhanova
+              NCASN
             </span>
           </div>
 

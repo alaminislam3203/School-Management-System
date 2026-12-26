@@ -1,6 +1,6 @@
-# 🎓 শিক্ষানোভা (Shikkha Nova) — "শিখবো, জিতবো"
+# 🎓 নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)
 
-> **চতুর্থ থেকে দ্বাদশ শ্রেণির আধুনিক শিক্ষা ব্যবস্থাপনা, রোল ভিত্তিক হাজিরা, কোচিং ফলাফল, ১-ক্লিকে প্রশ্ন তৈরি, প্রিমিয়াম পিডিএফ শিট, ইউটিউব ভিডিও ক্লাস ও ই-কমার্স শপ ইন্টিগ্রেশন প্ল্যাটফর্ম।**
+> **প্লে থেকে দশম শ্রেণির আধুনিক স্কুল ম্যানেজমেন্ট ও ডিজিটাল শিক্ষা ব্যবস্থাপনা প্ল্যাটফর্ম।**
 
 ---
 
@@ -8,15 +8,12 @@
 
 | ক্ষেত্র                | তথ্য                                                                 |
 | :--------------------- | :------------------------------------------------------------------- |
-| **প্ল্যাটফর্ম নাম**    | **শিক্ষানোভা (Shikkha Nova)**                                        |
-| **স্লোগান**            | **"শিখবো, জিতবো"**                                                   |
-| **মূল ডোমেইন**         | [`shikkhanova.com`](https://www.ncasn.com)                         |
-| **শপ ডোমেইন**          | [`shop.shikkhanova.com`](https://shop.shikkhanova.com)               |
+| **প্রতিষ্ঠানের নাম**   | **নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy)**              |
+| **মূল ডোমেইন**         | [`ncasn.com`](https://www.ncasn.com)                                 |
 | **সেন্টার লোকেশন**     | **আনন্দবাবুর পুল, নীলফামারী সদর, নীলফামারী**                            |
 | **মোবাইল / হেল্পলাইন** | **`01723464173`** (কল ও হোয়াটসঅ্যাপ)                                 |
-| **অফিশিয়াল ইমেইল**     | `ncasn2019@gmail.com`                                             |
-| **ইউটিউব চ্যানেল**     | [https://youtube.com/@shikkhanova](https://youtube.com/@shikkhanova) |
-| **ফেসবুক পেজ**         | [https://facebook.com/shikkhanova](https://facebook.com/shikkhanova) |
+| **অফিশিয়াল ইমেইল**     | `ncasn2019@gmail.com`                                                |
+| **ইউটিউব চ্যানেল**     | [https://youtube.com/@ncasn2019](https://youtube.com/@ncasn2019)     |
 
 ---
 
@@ -43,11 +40,11 @@
 
 - **অনলাইন কুইজ ও মডেল টেস্ট (`/quiz`)**: ফ্রি ও পেইড স্পেশাল মডেল টেস্ট + মেধাতালিকা লিডারবোর্ড।
 - **প্রিমিয়াম পিডিএফ হ্যান্ডনোট শপ (`/pdfs`)**: বিকাশ/নগদ TrxID ভেরিফিকেশনের মাধ্যমে নোট আনলক ও ডাউনলোড।
-- **ইউটিউব ভিডিও ক্লাস (`/videos`)**: `@shikkhanova` চ্যানেলের ক্লাস প্লেয়ার।
+- **ইউটিউব ভিডিও ক্লাস (`/videos`)**: `@ncasn2019` চ্যানেলের ক্লাস প্লেয়ার।
 
-### 🛒 Shikkha Nova Shop ইন্টিগ্রেশন (`shop.shikkhanova.com`)
+### 🛒 নীলফামারী ক্যাডেট একাডেমি ই-কমার্স / শপ ইন্টিগ্রেশন
 
-- **হোমপেজ ডাইনামিক শপ শোকেস (`HomeShopShowcase`)**: `Shikkha-Nova-Shop`-এর ট্রেন্ডিং বই ও শিক্ষা সামগ্রী সরাসরি লাইভ API থেকে অটো-স্লাইডার ও `অর্ডার করুন` অ্যানিমেশন সহ প্রদর্শন।
+- **হোমপেজ ডাইনামিক শপ শোকেস (`HomeShopShowcase`)**: ট্রেন্ডিং বই ও শিক্ষা সামগ্রী সরাসরি লাইভ API থেকে অটো-স্লাইডার ও `অর্ডার করুন` অ্যানিমেশন সহ প্রদর্শন।
 - **ন্যাভবার ও মোবাইল বটম ন্যাভ (`MobileBottomNav`)**: ডেস্কটপ ন্যাভবার এবং মোবাইল বটম ন্যাভবারের কেন্দ্রীয় বাটনে সরাসরি **শপ** (`NEXT_PUBLIC_SHOP_URL`) যুক্ত, এবং বটম ন্যাভ **মেনু** ড্রয়ারে **রেজাল্ট ও মার্কশিট** সংযুক্ত।
 - **উন্নত SEO ও ভয়েস সার্চ**: বাংলা/ইংরেজি কীওয়ার্ড, JSON-LD স্কিমা এবং ভয়েস নেভিগেশন সাপোর্ট।
 
@@ -76,10 +73,10 @@ npm install
 ### ধাপ ২: এনভায়রনমেন্ট ভেরিয়েবল (`.env`) সেটআপ করুন
 
 ```env
-DATABASE_URL="postgresql://user:password@host:5432/shikkhanova?sslmode=require"
+DATABASE_URL="postgresql://user:password@host:5432/ncasn?sslmode=require"
 NEXTAUTH_URL="http://localhost:3000"
 NEXTAUTH_SECRET="your-nextauth-secret"
-NEXT_PUBLIC_SHOP_URL="https://shop.shikkhanova.com"
+NEXT_PUBLIC_SHOP_URL="https://www.ncasn.com"
 CLOUDINARY_CLOUD_NAME="your_cloud_name"
 CLOUDINARY_API_KEY="your_api_key"
 CLOUDINARY_API_SECRET="your_api_secret"

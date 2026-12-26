@@ -63,7 +63,7 @@ export default function PdfUtilityPage() {
     setWorking(true);
     try {
       const blob = await imagesToPdf(imgFiles, pageMode);
-      downloadPdfBlob(blob, `shikkhanova-images-${Date.now()}.pdf`);
+      downloadPdfBlob(blob, `ncasn-images-${Date.now()}.pdf`);
       toast.success("ছবিগুলো থেকে সফলভাবে PDF তৈরি হয়েছে!");
     } catch (err: unknown) {
       toast.error(err instanceof Error ? err.message : "PDF তৈরি করা যায়নি");
@@ -80,7 +80,7 @@ export default function PdfUtilityPage() {
     setWorking(true);
     try {
       const blob = await mergePdfFiles(pdfFiles);
-      downloadPdfBlob(blob, `shikkhanova-merged-${Date.now()}.pdf`);
+      downloadPdfBlob(blob, `ncasn-merged-${Date.now()}.pdf`);
       toast.success("PDF ফাইলগুলো সফলভাবে একত্রিত হয়েছে!");
     } catch (err: unknown) {
       toast.error(err instanceof Error ? err.message : "PDF Merge ব্যর্থ হয়েছে");

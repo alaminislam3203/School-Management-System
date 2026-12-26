@@ -185,7 +185,7 @@ export default function TeacherStudentsPage() {
       showToast("error", "QR Code ডাউনলোড করা সম্ভব হয়নি।");
       return;
     }
-    const slug = (institutionName || "shikkhanova-institute")
+    const slug = (institutionName || "ncasn-institute")
       .replace(/[^a-zA-Z0-9\u0980-\u09FF]+/g, "-")
       .replace(/^-+|-+$/g, "")
       .slice(0, 32);

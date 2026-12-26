@@ -7,7 +7,7 @@ export const metadata = buildRouteMetadata({
   path: "/q",
   keywords: [
     "shared question paper pdf",
-    "shikkhanova question paper",
+    "nilphamari cadet academy question paper",
     "প্রশ্নপত্র ডাউনলোড PDF",
   ],
 });

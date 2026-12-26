@@ -19,9 +19,8 @@ export interface ShikkhaInboxEmail {
 }
 
 const SHIKKHA_KEYWORDS = [
-  "shikkha nova",
-  "shikkhanova",
-  "নীলফামারী ক্যাডেট একাডেমি",
+  "nilphamari cadet academy",
+  "ncasn",
   "নীলফামারী ক্যাডেট একাডেমি",
   "ইনকোয়ারি",
   "ইনকোয়ারি",

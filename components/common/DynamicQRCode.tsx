@@ -330,7 +330,7 @@ export function generateQRMatrix(text: string): boolean[][] {
 
 export function downloadQRCodeSvgAsPng(
   svgEl: SVGSVGElement | null,
-  fileName = "shikkhanova-qr.png",
+  fileName = "ncasn-qr.png",
   exportSize = 600,
 ) {
   if (!svgEl) return;

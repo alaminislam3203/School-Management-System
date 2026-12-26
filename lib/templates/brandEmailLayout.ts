@@ -45,7 +45,7 @@ export function getBrandEmailAttachments(): EmailAttachment[] {
       attachments.push({
         filename: "logo.png",
         path: logoPath,
-        cid: "shikkhanova_logo",
+        cid: "ncasn_logo",
         contentDisposition: "inline",
       });
     }
@@ -65,7 +65,7 @@ export function getBrandImageUrls(useCid = true) {
 
   return {
     logoSrc:
-      useCid && hasLogoFile ? "cid:shikkhanova_logo" : `${SITE_URL}/logo.png`,
+      useCid && hasLogoFile ? "cid:ncasn_logo" : `${SITE_URL}/logo.png`,
     siteUrl: SITE_URL,
   };
 }

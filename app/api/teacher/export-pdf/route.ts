@@ -42,10 +42,10 @@ export async function POST(req: Request) {
       ? body.paperSize
       : "A4";
     const fileName =
-      String(body?.fileName || "shikkhanova-question-paper")
+      String(body?.fileName || "ncasn-question-paper")
         .replace(/[\\/:*?"<>|]/g, "")
         .trim()
-        .slice(0, 90) || "shikkhanova-question-paper";
+        .slice(0, 90) || "ncasn-question-paper";
 
     const cleanHtml = sanitizePrintHtml(rawHtml);
     const pdfBuffer = await renderHtmlToPdf(cleanHtml, {

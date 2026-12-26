@@ -313,7 +313,7 @@ export default function TextToSpeechPage() {
             {audioUrl && (
               <a
                 href={audioUrl}
-                download={`shikkhanova-tts-${gender}-${Date.now()}.${audioExt}`}
+                download={`ncasn-tts-${gender}-${Date.now()}.${audioExt}`}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-bold"
               >
                 <FaDownload className="w-3.5 h-3.5" />

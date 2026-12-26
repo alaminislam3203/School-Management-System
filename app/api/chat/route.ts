@@ -344,7 +344,7 @@ export async function POST(req: Request) {
     return NextResponse.json({
       sessionId: "",
       mode: "ai",
-      provider: "shikkhanova-built-in-ai",
+      provider: "ncasn-built-in-ai",
       userMessage: null,
       replyMessage: {
         id: `ai_fallback_${Date.now()}`,

@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ShieldOff, PhoneCall, Mail } from "lucide-react";
 
-const VISITOR_ID_KEY = "shikkhanova_visitor_id";
-const CHAT_ID_KEY = "shikkhanova_chat_session_id";
+const VISITOR_ID_KEY = "ncasn_visitor_id";
+const CHAT_ID_KEY = "ncasn_chat_session_id";
 
 function getOrCreateVisitorId(): string {
   if (typeof window === "undefined") return "";
@@ -92,7 +92,7 @@ export default function VisitorTracker() {
             if (lastProactiveMsgRef.current !== sig) {
               lastProactiveMsgRef.current = sig;
               window.dispatchEvent(
-                new CustomEvent("shikkhanova:proactive-chat", { detail: pc }),
+                new CustomEvent("ncasn:proactive-chat", { detail: pc }),
               );
             }
           }

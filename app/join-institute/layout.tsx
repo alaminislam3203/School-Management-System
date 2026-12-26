@@ -10,10 +10,10 @@ export const metadata = buildRouteMetadata({
   description: DESCRIPTION,
   path: "/join-institute",
   keywords: [
-    "join institute shikkhanova",
+    "join institute nilphamari cadet academy",
     "প্রতিষ্ঠানে যুক্ত হোন",
     "student batch join",
-    "shikkhanova coaching join",
+    "nilphamari cadet academy join",
   ],
   ogAlt: "প্রতিষ্ঠানে যুক্ত হোন — নীলফামারী ক্যাডেট একাডেমি",
 });

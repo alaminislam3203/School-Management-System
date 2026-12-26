@@ -10,7 +10,7 @@ export const metadata = buildRouteMetadata({
   description: DESCRIPTION,
   path: "/leaderboard",
   keywords: [
-    "shikkhanova leaderboard",
+    "nilphamari cadet academy leaderboard",
     "quiz leaderboard bangladesh",
     "কুইজ লিডারবোর্ড",
     "মেধা তালিকা",

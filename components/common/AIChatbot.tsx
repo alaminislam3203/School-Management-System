@@ -40,12 +40,12 @@ import {
 } from "lucide-react";
 import { playVisitorMessageSound, unlockChatAudio } from "@/lib/chatSound";
 
-const SESSION_KEY = "shikkhanova_chat_session_id";
-const SESSION_CREATED_KEY = "shikkhanova_chat_session_created_at";
+const SESSION_KEY = "ncasn_chat_session_id";
+const SESSION_CREATED_KEY = "ncasn_chat_session_created_at";
 const CHAT_ONE_DAY_MS = 24 * 60 * 60 * 1000;
 const CHAT_ATTACHMENT_TTL_MS = 12 * 60 * 60 * 1000;
 const MAX_CHAT_ATTACHMENTS = 3;
-const SOUND_KEY = "shikkhanova_chat_sound";
+const SOUND_KEY = "ncasn_chat_sound";
 
 interface ActionChip {
   label: string;
@@ -545,9 +545,9 @@ export default function AIChatbot() {
         if (soundEnabled) playVisitorMessageSound();
       }
     };
-    window.addEventListener("shikkhanova:proactive-chat", handleProactive);
+    window.addEventListener("ncasn:proactive-chat", handleProactive);
     return () =>
-      window.removeEventListener("shikkhanova:proactive-chat", handleProactive);
+      window.removeEventListener("ncasn:proactive-chat", handleProactive);
   }, [isOpen, soundEnabled]);
 
   const scrollToBottom = useCallback(() => {
@@ -605,7 +605,7 @@ export default function AIChatbot() {
               senderName: "Nova AI",
               senderRole: "AI Academic Assistant",
               content:
-                "আসসালামু আলাইকুম! **নীলফামারী ক্যাডেট একাডেমি**-তে স্বাগতম। আমি আপনার ওয়েবসাইটের সকল কোর্স, ৪র্থ–১২শ শ্রেণির পিডিএফ শিট, অনলাইন কুইজ, পরীক্ষার রেজাল্ট, ফি পরিশোধ ও টিচার টুলস সম্পর্কে সবকিছু জানি—যেকোনো প্রশ্ন করুন অথবা নিচের বাটন ব্যবহার করুন:",
+                "আসসালামু আলাইকুম! **নীলফামারী ক্যাডেট একাডেমি**-তে স্বাগতম। আমি আপনার ওয়েবসাইটের সকল কোর্স, প্লে–১০ম শ্রেণির পিডিএফ শিট, অনলাইন কুইজ, পরীক্ষার রেজাল্ট, ফি পরিশোধ ও টিচার টুলস সম্পর্কে সবকিছু জানি—যেকোনো প্রশ্ন করুন অথবা নিচের বাটন ব্যবহার করুন:",
               metadata: { actions: WELCOME_ACTIONS },
               createdAt: new Date().toISOString(),
             },
@@ -4126,7 +4126,7 @@ export default function AIChatbot() {
 
             <a
               href={previewImage.url}
-              download={previewImage.name || "shikkhanova-image.jpg"}
+              download={previewImage.name || "ncasn-image.jpg"}
               onClick={(e) => e.stopPropagation()}
               aria-label="ডাউনলোড করুন"
               title="ছবিটি ডাউনলোড করুন"

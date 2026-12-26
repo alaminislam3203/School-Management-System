@@ -419,7 +419,7 @@ export default function QrGeneratorPage() {
       });
       const a = document.createElement("a");
       a.href = url;
-      a.download = `shikkhanova-qr-${size}px-${Date.now()}.png`;
+      a.download = `ncasn-qr-${size}px-${Date.now()}.png`;
       a.click();
       setDownloadMenuOpen(false);
       toast.success(`PNG (${size}px) ডাউনলোড হয়েছে!`);
@@ -444,7 +444,7 @@ export default function QrGeneratorPage() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `shikkhanova-qr-${Date.now()}.svg`;
+      a.download = `ncasn-qr-${Date.now()}.svg`;
       a.click();
       URL.revokeObjectURL(url);
       setDownloadMenuOpen(false);

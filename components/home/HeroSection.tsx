@@ -2,7 +2,13 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { DEFAULT_NOTICES, NoticeItem } from "@/lib/defaultNotices";
+import {
+  DEFAULT_NOTICES,
+  NoticeItem,
+  CATEGORY_LABELS,
+  formatNoticeDate,
+} from "@/lib/defaultNotices";
+import { FileText, Calendar, ChevronRight } from "lucide-react";
 import { DEFAULT_BANNERS, BannerItem } from "@/lib/defaultBanners";
 import {
   DEFAULT_LANDING_CONTENT,
@@ -328,104 +334,111 @@ export default function HeroSection() {
             </div>
           )}
 
-          <div className="flex-1 bg-slate-50/90 rounded-sm border-2 border-slate-300 shadow-sm px-4 sm:px-6 py-4 sm:py-5 relative overflow-hidden flex flex-col justify-between">
-            {/* Decorative Corner Globe / Crest Accent */}
-            <svg
-              viewBox="0 0 100 100"
-              className="w-24 h-24 sm:w-28 sm:h-28 text-[#772B91]/15 absolute -top-5 -left-5 pointer-events-none select-none"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <circle cx="50" cy="50" r="46" />
-              <ellipse
-                cx="50"
-                cy="50"
-                rx="24"
-                ry="46"
-                fill="none"
-                stroke="white"
-                strokeWidth="2.5"
-              />
-              <line
-                x1="4"
-                y1="50"
-                x2="96"
-                y2="50"
-                stroke="white"
-                strokeWidth="2.5"
-              />
-              <line
-                x1="12"
-                y1="28"
-                x2="88"
-                y2="28"
-                stroke="white"
-                strokeWidth="2"
-              />
-              <line
-                x1="12"
-                y1="72"
-                x2="88"
-                y2="72"
-                stroke="white"
-                strokeWidth="2"
-              />
-            </svg>
-
-            <div className="relative z-10 sm:pl-14 space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <h2 className="text-lg sm:text-xl font-black text-[#772B91] tracking-tight">
-                  বিজ্ঞপ্তি
+          <div className="flex-1 bg-white rounded-xl border-2 border-slate-200/90 shadow-sm px-4 sm:px-6 py-4 sm:py-5 flex flex-col justify-between">
+            <div>
+              {/* Header */}
+              <div className="flex items-center gap-2.5 pb-3.5 border-b border-slate-200">
+                <FileText
+                  className="w-6 h-6 shrink-0"
+                  style={{ color: "var(--sn-primary, #772B91)" }}
+                />
+                <h2 className="text-xl sm:text-2xl font-black text-slate-800 tracking-tight">
+                  নোটিশ বোর্ড
                 </h2>
               </div>
 
-              <ul className="space-y-2">
+              {/* Notice List */}
+              <div className="divide-y divide-slate-200 border-b border-slate-200">
                 {totalNotices === 0 ? (
-                  <li>
-                    <Link
-                      href="/notices"
-                      className="inline-flex items-start gap-2 text-sm sm:text-[15px] font-semibold text-slate-700 hover:text-[#772B91] transition"
-                    >
-                      <span className="text-[#772B91] text-base sm:text-lg leading-none mt-0.5 shrink-0">
-                        ▸
-                      </span>
-                      <span>
-                        নীলফামারী ক্যাডেট একাডেমির অফিসিয়াল নোটিশ বোর্ডে স্বাগতম
-                      </span>
-                    </Link>
-                  </li>
+                  <Link
+                    href="/notices"
+                    className="flex items-center justify-between gap-3 py-3.5 px-1 hover:bg-slate-50/80 transition-colors group"
+                  >
+                    <div className="min-w-0 space-y-1.5">
+                      <div className="flex items-center gap-2.5">
+                        <span
+                          className="w-2.5 h-2.5 rounded-full shrink-0"
+                          style={{ backgroundColor: "var(--sn-primary, #772B91)" }}
+                        />
+                        <span className="text-sm sm:text-[15px] font-semibold text-slate-700 group-hover:text-[var(--sn-primary,#772B91)] transition-colors truncate">
+                          নীলফামারী ক্যাডেট একাডেমির অফিসিয়াল নোটিশ বোর্ডে স্বাগতম
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 pl-5 text-xs text-slate-500">
+                        <span className="inline-flex items-center gap-1 font-medium">
+                          <Calendar className="w-3.5 h-3.5 text-slate-400" />
+                          <span>সাম্প্রতিক</span>
+                        </span>
+                        <span
+                          className="px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white"
+                          style={{ backgroundColor: "var(--sn-accent, #EC4899)" }}
+                        >
+                          নতুন
+                        </span>
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100/90 text-amber-900">
+                          সাধারণ
+                        </span>
+                      </div>
+                    </div>
+                    <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-[var(--sn-primary,#772B91)] group-hover:translate-x-0.5 transition-all shrink-0" />
+                  </Link>
                 ) : (
-                  pinnedNotices.slice(0, 4).map((notice) => (
-                    <li key={notice.id}>
-                      <Link
-                        href="/notices"
-                        className="inline-flex items-start gap-2 text-sm sm:text-[15px] font-semibold text-slate-700 hover:text-[#772B91] transition group/notice"
-                      >
-                        <span className="text-[#772B91] text-base sm:text-lg leading-none mt-0.5 shrink-0 group-hover/notice:translate-x-0.5 transition-transform">
-                          ▸
-                        </span>
-                        <span>
-                          {notice.title}
-                          {notice.date ? (
-                            <span className="ml-1.5 text-slate-500 font-medium">
-                              ( {notice.date} )
+                  pinnedNotices.slice(0, 3).map((notice, idx) => (
+                    <Link
+                      key={notice.id}
+                      href={`/notices?id=${notice.id}`}
+                      className="flex items-center justify-between gap-3 py-3.5 px-1 hover:bg-slate-50/80 transition-colors group"
+                    >
+                      <div className="min-w-0 space-y-1.5">
+                        <div className="flex items-center gap-2.5">
+                          <span
+                            className="w-2.5 h-2.5 rounded-full shrink-0"
+                            style={{
+                              backgroundColor: "var(--sn-primary, #772B91)",
+                            }}
+                          />
+                          <span className="text-sm sm:text-[15px] font-semibold text-slate-700 group-hover:text-[var(--sn-primary,#772B91)] transition-colors truncate">
+                            {notice.title}
+                          </span>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2 pl-5 text-xs text-slate-500">
+                          <span className="inline-flex items-center gap-1 font-medium">
+                            <Calendar className="w-3.5 h-3.5 text-slate-400" />
+                            <span>
+                              {formatNoticeDate(notice.date, notice.createdAt)}
                             </span>
-                          ) : null}
-                        </span>
-                      </Link>
-                    </li>
+                          </span>
+                          {(notice.isPinned || idx < 3) && (
+                            <span
+                              className="px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white"
+                              style={{
+                                backgroundColor: "var(--sn-accent, #EC4899)",
+                              }}
+                            >
+                              নতুন
+                            </span>
+                          )}
+                          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100/90 text-amber-900">
+                            {CATEGORY_LABELS[notice.category] || "সাধারণ"}
+                          </span>
+                        </div>
+                      </div>
+                      <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-[var(--sn-primary,#772B91)] group-hover:translate-x-0.5 transition-all shrink-0" />
+                    </Link>
                   ))
                 )}
-              </ul>
+              </div>
             </div>
 
-            <div className="relative z-10 flex justify-end pt-3">
+            {/* Bottom Centered Button */}
+            <div className="pt-4 flex justify-center">
               <Link
                 href="/notices"
-                className="inline-flex items-center gap-1.5 bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-extrabold px-4 py-2 rounded-lg shadow-xs transition"
+                className="inline-flex items-center gap-2 text-white text-xs sm:text-sm font-bold px-6 py-2.5 rounded-lg shadow-sm hover:opacity-95 transition-opacity"
+                style={{ backgroundColor: "var(--sn-primary, #772B91)" }}
               >
-                <span>আরও পড়ুন</span>
-                <FaArrowRight className="w-3 h-3" />
+                <span>সকল নোটিশ দেখুন</span>
+                <FaArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>

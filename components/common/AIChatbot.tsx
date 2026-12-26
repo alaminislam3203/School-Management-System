@@ -131,17 +131,17 @@ async function readFileToDataUrl(file: File): Promise<string> {
 }
 
 const WELCOME_ACTIONS: ActionChip[] = [
-  { label: "কোর্সসমূহ দেখুন", href: "/courses" },
-  { label: "পিডিএফ শিট", href: "/pdfs" },
-  { label: "অনলাইন কুইজ", href: "/quiz" },
-  { label: "ফি পরিশোধ", href: "/pay-fee" },
+  { label: "অনলাইন ভর্তি", href: "/admission" },
+  { label: "নোটিশ বোর্ড", href: "/notices" },
+  { label: "ফ্রি মডেল টেস্ট", href: "/quiz" },
+  { label: "বেতন ও ফি পরিশোধ", href: "/pay-fee" },
 ];
 
 const DEFAULT_SUGGESTIONS = [
-  "সকল কোর্স ও ফি তালিকা",
-  "ফ্রি পিডিএফ শিট কী কী আছে?",
-  "অনলাইন MCQ কুইজ ও রেজাল্ট",
-  "শিক্ষক পোর্টাল ও OMR টুলস",
+  "ভর্তির আবেদন ও প্রবেশপত্র কীভাবে পাবো?",
+  "প্লে থেকে ১০ম শ্রেণির ফ্রি PDF ও কুইজ",
+  "স্কুলের মাসিক বেতন ও ফি পরিশোধের নিয়ম",
+  "সর্বশেষ নোটিশ ও পরীক্ষার রেজাল্ট",
 ];
 
 const THINKING_PHRASES: Record<
@@ -317,7 +317,8 @@ function formatTextClean(text = "") {
 export default function AIChatbot() {
   const pathname = usePathname() || "/";
   const { data: authSession, status: authStatus } = useSession();
-  const isAdminRoute = pathname.startsWith("/admin");
+  const isAdminRoute =
+    pathname.startsWith("/admin") || pathname.startsWith("/dashboard");
 
   const [isOpen, setIsOpen] = useState(false);
   const [sessionId, setSessionId] = useState<string | null>(null);
@@ -605,7 +606,7 @@ export default function AIChatbot() {
               senderName: "Nova AI",
               senderRole: "AI Academic Assistant",
               content:
-                "আসসালামু আলাইকুম! **নীলফামারী ক্যাডেট একাডেমি**-তে স্বাগতম। আমি আপনার ওয়েবসাইটের সকল কোর্স, প্লে–১০ম শ্রেণির পিডিএফ শিট, অনলাইন কুইজ, পরীক্ষার রেজাল্ট, ফি পরিশোধ ও টিচার টুলস সম্পর্কে সবকিছু জানি—যেকোনো প্রশ্ন করুন অথবা নিচের বাটন ব্যবহার করুন:",
+                "আসসালামু আলাইকুম! **নীলফামারী ক্যাডেট একাডেমি**-তে স্বাগতম। আমি প্লে থেকে ১০ম শ্রেণির অনলাইন ভর্তি, প্রবেশপত্র, বেতন-ফি পরিশোধ, ফ্রি পিডিএফ নোট, MCQ মডেল টেস্ট, রেজাল্ট ও নোটিশ বোর্ড সম্পর্কে সব তথ্য দিয়ে সাহায্য করতে পারি—যেকোনো প্রশ্ন করুন অথবা নিচের বাটন ব্যবহার করুন:",
               metadata: { actions: WELCOME_ACTIONS },
               createdAt: new Date().toISOString(),
             },

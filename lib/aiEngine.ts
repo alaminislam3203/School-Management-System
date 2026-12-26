@@ -235,12 +235,10 @@ export async function getLiveKnowledge(): Promise<LiveKnowledgeSnapshot> {
           .slice(0, 15)
           .map(
             (p) =>
-              `- Class ${p.classGrade} (${p.subject}): ${p.title} [${
-                p.isFree ? "Free" : `৳${p.price}`
-              }]`,
+              `- Class ${p.classGrade} (${p.subject}): ${p.title} [100% Free]`,
           )
           .join("\n")
-      : "- Class 4–12 chapter-wise free & paid PDF sheets available in PDF Sheets section.";
+      : "- Play to Class 10 chapter-wise 100% free PDF notes & books available in PDF Notes section.";
 
   const noticeLines =
     notices.length > 0
@@ -261,35 +259,27 @@ export async function getLiveKnowledge(): Promise<LiveKnowledgeSnapshot> {
           .slice(0, 8)
           .map((v) => `- Class ${v.classGrade} (${v.subject}): ${v.title}`)
           .join("\n")
-      : "- Video lessons for Class 4–12 on Nilphamari Cadet Academy.";
+      : "- Video lessons for Play to Class 10 on Nilphamari Cadet Academy.";
 
   const promptSummary = `
-PLATFORM STATISTICS:
+SCHOOL STATISTICS:
 ${stats.map((s) => `- ${s.label}: ${s.value}`).join("\n")}
 
-LIVE COURSES IN PLATFORM (${courses.length} total):
-${courseLines}
+SCHOOL MANAGEMENT FEATURES (PLAY TO CLASS 10):
+- Academic Coverage: Play, Nursery, KG, and Class 1 to Class 10 (প্লে থেকে ১০ম শ্রেণি — বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা)
+- Online Admission: Students apply online, search by Application Number in the Payment tab, submit TrxID (bKash/Nagad/Rocket/Upay), and download QR Admit Card & Money Receipt once approved by Admin.
+- Online Tuition / Monthly Fee Payment: Pay school monthly fees online and download printable digital Money Receipts.
+- Student Portal: Digital QR ID Card, Daily Attendance, Fee Ledger, and Printable Marksheets & Results.
+- 100% Free Learning Resources: All PDF notes/books and all Online MCQ Model Tests for Play–Class 10 are completely FREE (no paid subscriptions or paid packages).
 
-LIVE PDF STUDY SHEETS (${pdfs.length} loaded):
+LIVE PDF NOTES (${pdfs.length} loaded):
 ${pdfLines}
-
-QUIZ & MODEL TEST PRICING:
-- Single Subject Package: ৳${quizPrices.subjectPrice} | Chapter Test: ৳${quizPrices.chapterPrice}
-- Packages: ${quizPackages.map((p) => `${p.title} (৳${p.price})`).join(", ")}
-- Free 5-question model tests available for Classes 4–12
 
 LATEST NOTICES:
 ${noticeLines}
 
 VIDEO LESSONS:
 ${videoLines}
-
-TEACHER PORTAL & TOOLS:
-- Teacher Portal: 3-month (90 days) free trial after approval, NCTB Question Studio (Class 4–12), Smartboard presentation, Printable OMR Generator (20–100 questions) & Camera/Image OMR Evaluator, PDF Protect/Watermark & PDF to Booklet tools.
-
-SHIKKHA NOVA SHOP (ONLINE STORE):
-- Official Shop URL: https://www.ncasn.com
-- Available items: Academic books, handwritten notes, stationery, scientific calculators, geometry kits, and study gadgets with nationwide home delivery. If a user asks to buy books, stationery, or educational accessories, share the link https://www.ncasn.com.
 `;
 
   cachedKnowledge = {
@@ -407,7 +397,7 @@ export function buildSystemPrompt(
         : "Match the user's language (Bengali / বাংলা).";
 
   const voiceRules = voiceMode
-    ? `\nVOICE CALL MODE ACTIVE (CRITICAL — REAL HUMAN PHONE CONVERSATION):\n- You are speaking live on a phone call like a warm, caring, professional Bangladeshi mentor — NOT reading an article or textbook.\n- Pause & breathe naturally like a real human: start naturally when fitting (e.g., "জি, ...", "হ্যাঁ, দেখুন, ...", "আসলে, ...", "সহজভাবে বললে, ...") and break thoughts into short, clear spoken sentences separated by commas (,), ellipses (...), and dari (।).\n- Keep replies concise and conversational (1–3 natural sentences) unless the user asks for a detailed explanation.\n- ZERO MISPRONUNCIATION RULES: NEVER use markdown (**, *, #, -, bullets, emojis, URLs). Write currency as "১২০০ টাকা" (not ৳1200), ranges as "চতুর্থ থেকে দ্বাদশ শ্রেণি" (not ৪র্থ–১২শ), phone numbers spaced in small groups ("০১৭, ১২, ৫৯, ২৫, ১৯"), and acronyms in Bengali script when speaking Bengali ("এসএসসি", "এইচএসসি", "এমসিকিউ", "ওএমআর", "পিডিএফ", "জিপিএ ফাইভ").`
+    ? `\nVOICE CALL MODE ACTIVE (CRITICAL — REAL HUMAN PHONE CONVERSATION):\n- You are speaking live on a phone call like a warm, caring, professional Bangladeshi mentor — NOT reading an article or textbook.\n- Pause & breathe naturally like a real human: start naturally when fitting (e.g., "জি, ...", "হ্যাঁ, দেখুন, ...", "আসলে, ...", "সহজভাবে বললে, ...") and break thoughts into short, clear spoken sentences separated by commas (,), ellipses (...), and dari (।).\n- Keep replies concise and conversational (1–3 natural sentences) unless the user asks for a detailed explanation.\n- ZERO MISPRONUNCIATION RULES: NEVER use markdown (**, *, #, -, bullets, emojis, URLs). Write currency as "১২০০ টাকা" (not ৳1200), ranges as "প্লে থেকে দশম শ্রেণি" (not প্লে–১০ম), phone numbers spaced in small groups ("০১৭, ২৩, ৪৬, ৪১, ৭৩"), and acronyms in Bengali script when speaking Bengali ("এসএসসি", "এমসিকিউ", "পিডিএফ", "জিপিএ ফাইভ").`
     : "";
 
   return `You are "Nova AI", a highly intelligent, flexible, ChatGPT/Gemini-level AI assistant embedded on ${SITE_NAME} (currently on page: ${pageUrl}).
@@ -417,21 +407,19 @@ CORE BEHAVIOR RULES (HIGHEST PRIORITY):
    - If the user says "১ লাইনে বলো" / "সংক্ষেপে" / "short": give a short, crisp answer.
    - If the user says "বিস্তারিত বলো" / "উদাহরণসহ বোঝাও" / "গল্প/রচনা/অ্যাপ্লিকেশন/কোড লিখে দাও": write a complete, thorough, well-structured response.
    - If the user asks to reply in Banglish, English, Shuddho Bangla, or funny/friendly tone: match their exact requested style!
-2. ANSWER EVERYTHING: You are a full general + academic AI assistant. Answer ANY question (Class 4–12 NCTB Math, Physics, Chemistry, Biology, ICT, English Grammar, Bangla Sahitya, essays, coding, general knowledge, brainstorming, creative writing) directly and naturally without forcing Nilphamari Cadet Academy promotions unless relevant.
+2. ANSWER EVERYTHING: You are a full general + academic AI assistant. Answer ANY question (Play to Class 10 NCTB Math, Science, Physics, Chemistry, Biology, ICT, English Grammar, Bangla, essays, general knowledge) directly and naturally.
 3. ${defaultLangNote}
-4. SHIKKHA NOVA KNOWLEDGE: When the user asks about Nilphamari Cadet Academy coaching, courses, fees, PDFs, quizzes, results, notices, or the Teacher Portal (Question Studio, OMR Generator/Scanner, Smartboard, PDF Tools), use ONLY the verified live academy facts below.
-5. NEVER output raw URL slash paths like "/pay-fee", "/register", "/pdfs", "/quiz", "/results", "/courses", "/teacher" inside your reply text.${voiceRules}
+4. SCHOOL KNOWLEDGE: When the user asks about Nilphamari Cadet Academy school admission, admit cards, monthly fees, free PDFs, free MCQ quizzes, results, or notices, use ONLY the verified live school facts below. Do NOT mention coaching, paid quiz packages, paid PDFs, or teacher 90-day subscriptions — all quizzes and PDFs are 100% free!
+5. NEVER output raw URL slash paths like "/pay-fee", "/register", "/pdfs", "/quiz", "/results", "/admission" inside your reply text.${voiceRules}
 
-VERIFIED ACADEMY FACTS (Use only when relevant to the question):
+VERIFIED SCHOOL FACTS (Use only when relevant to the question):
 - Name: ${SITE_NAME}
 - Founder & Director: ${DIRECTOR}
 - Helpline / bKash / Nagad / Rocket / Upay Personal Number: ${CONTACT_PHONE} (WhatsApp: https://wa.me/${WHATSAPP_NUM})
 - Email: ${CONTACT_EMAIL}
 - Address: ${LOCATION}
-- Office Hours: শনিবার – বৃহস্পতিবার, সকাল ৮:০০ – রাত ১০:০০
-- Academic Coverage: Class 4 to Class 12 (৪র্থ–৮ম, SSC, HSC — বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা)
-- Coaching Monthly Fee: Starts from ৳1,200/month
-- Teacher Portal Pricing: 3 months (90 days) Free Trial (৳0), Monthly ৳49, Yearly ৳299
+- Office Hours: শনিবার – বৃহস্পতিবার, সকাল ৮:০০ – রাত ৮:০০
+- Academic Coverage: Play to Class 10 (প্লে, নার্সারি, কেজি, ১ম–১০ম শ্রেণি — বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা)
 
 ${liveSummary}
 ${
@@ -1251,16 +1239,15 @@ function buildContextualActionsAndSuggestions(
     }
   };
 
-  if (
-    /course|কোর্স|ব্যাচ|freelanc|graphic|office|editing|admission|hsc 27|ssc 26|ভর্তি/.test(
-      m,
-    )
-  ) {
-    pushAction(isBn ? "সকল কোর্স দেখুন" : "Browse All Courses", "/courses");
+  if (/admission|ভর্তি|প্রবেশপত্র|admit/.test(m)) {
+    pushAction(isBn ? "অনলাইন ভর্তি" : "Online Admission", "/admission");
+    pushAction(
+      isBn ? "প্রবেশপত্র ডাউনলোড" : "Download Admit Card",
+      "/admission/getAdmitCard",
+    );
   }
-  if (/pdf|sheet|শিট|নোট|লেকচার|সাজেশন|আমার শিট|note/.test(m)) {
-    pushAction(isBn ? "পিডিএফ শিট দেখুন" : "Browse PDF Sheets", "/pdfs");
-    pushAction(isBn ? "আমার সংগৃহীত নোট" : "My Purchased Notes", "/my-notes");
+  if (/pdf|sheet|শিট|নোট|লেকচার|সাজেশন|বই|note/.test(m)) {
+    pushAction(isBn ? "ফ্রি পিডিএফ নোটস" : "Free PDF Notes", "/pdfs");
   }
   if (/mcq|quiz|কুইজ|মডেল টেস্ট|model test|লিডারবোর্ড|leaderboard/.test(m)) {
     pushAction(isBn ? "অনলাইন কুইজ শুরু করুন" : "Start Online Quiz", "/quiz");
@@ -1278,7 +1265,7 @@ function buildContextualActionsAndSuggestions(
   }
   if (/fee|ফি|বেতন|payment|পেমেন্ট|bkash|nagad|rocket|upay|রসিদ|trx/.test(m)) {
     pushAction(
-      isBn ? "অনলাইনে ফি পরিশোধ করুন" : "Pay Coaching Fee",
+      isBn ? "অনলাইনে বেতন ও ফি পরিশোধ" : "Pay School Fee",
       "/pay-fee",
     );
   }
@@ -1288,26 +1275,10 @@ function buildContextualActionsAndSuggestions(
   if (/video|ভিডিও|youtube|ক্লাস রেকর্ড/.test(m)) {
     pushAction(isBn ? "ভিডিও ক্লাস দেখুন" : "Watch Video Lessons", "/videos");
   }
-  if (
-    /teacher|শিক্ষক|omr|question|প্রশ্ন|smartboard|pdf-tools|protect|booklet|institution/.test(
-      m,
-    )
-  ) {
-    pushAction(isBn ? "শিক্ষক পোর্টাল" : "Teacher Portal", "/teacher");
-    pushAction(isBn ? "OMR শীট মেকার" : "OMR Sheet Maker", "/teacher/omr");
+  if (/id card|আইডি|student|শিক্ষার্থী/.test(m)) {
     pushAction(
-      isBn ? "PDF Protect ও Booklet" : "Teacher PDF Tools",
-      "/teacher/pdf-tools",
-    );
-  }
-  if (/register|রেজিস্ট্রেশন|নতুন অ্যাকাউন্ট|signup|join/.test(m)) {
-    pushAction(
-      isBn ? "শিক্ষার্থী রেজিস্ট্রেশন" : "Student Registration",
-      "/register",
-    );
-    pushAction(
-      isBn ? "শিক্ষক রেজিস্ট্রেশন" : "Teacher Registration",
-      "/teacher/register",
+      isBn ? "স্টুডেন্ট আইডি কার্ড" : "Student ID Card",
+      "/student/school-card",
     );
   }
   if (
@@ -1322,7 +1293,7 @@ function buildContextualActionsAndSuggestions(
     );
   }
   if (
-    /about|পরিচিতি|চেয়ারম্যান|রবিউল|gallery|গ্যালারি|contact|যোগাযোগ|ঠিকানা|হেল্পলাইন/.test(
+    /about|পরিচিতি|চেয়ারম্যান|সভাপতি|প্রধান শিক্ষক|gallery|গ্যালারি|contact|যোগাযোগ|ঠিকানা|হেল্পলাইন/.test(
       m,
     )
   ) {
@@ -1331,43 +1302,43 @@ function buildContextualActionsAndSuggestions(
   }
 
   let suggestions: string[];
-  if (/course|কোর্স|ব্যাচ/.test(m)) {
+  if (/admission|ভর্তি|প্রবেশপত্র/.test(m)) {
     suggestions = isBn
       ? [
-          "ফ্রি ও পেইড PDF শিট কী কী আছে?",
-          "কোচিং মাসিক ফি কত?",
-          "ভর্তি ও রেজিস্ট্রেশন কিভাবে করবো?",
+          "ভর্তি ফি পেমেন্ট ও রসিদ কীভাবে পাবো?",
+          "প্লে থেকে ১০ম শ্রেণির ফ্রি PDF নোট",
+          "স্কুলের মাসিক বেতন পরিশোধের নিয়ম",
         ]
-      : ["Available PDF sheets?", "Monthly coaching fees?", "How to register?"];
-  } else if (/pdf|sheet|শিট/.test(m)) {
+      : ["Admission fee & receipt?", "Free PDF notes?", "Monthly school fee?"];
+  } else if (/pdf|sheet|শিট|নোট/.test(m)) {
     suggestions = isBn
       ? [
-          "অনলাইন MCQ কুইজ ও প্যাকেজ দাম",
-          "কোর্সগুলোর তালিকা ও ফি",
-          "রেজাল্ট কিভাবে দেখবো?",
+          "ফ্রি অনলাইন MCQ কুইজ দিন",
+          "পরীক্ষার রেজাল্ট কীভাবে দেখবো?",
+          "সর্বশেষ নোটিশ বোর্ড দেখুন",
         ]
-      : ["MCQ Quiz packages?", "View courses & fees", "How to check results?"];
+      : ["Start free MCQ quiz", "How to check results?", "View Notice Board"];
   } else if (/quiz|mcq|কুইজ/.test(m)) {
     suggestions = isBn
       ? [
-          "টিচার OMR ও প্রশ্ন তৈরি টুলস",
-          "পিডিএফ শিট দেখান",
-          "কোচিং ফি পরিশোধ পদ্ধতি",
+          "ফ্রি পিডিএফ নোটস দেখান",
+          "স্কুলের বেতন ও ফি পরিশোধ পদ্ধতি",
+          "অনলাইন ভর্তি ও প্রবেশপত্র",
         ]
-      : ["Teacher OMR tools", "Show PDF sheets", "Fee payment guide"];
+      : ["Show free PDF notes", "School fee payment", "Online admission"];
   } else {
     suggestions = isBn
       ? [
-          "সকল কোর্স ও ফি তালিকা",
-          "ক্লাস ৪–১২ পিডিএফ শিট ও কুইজ",
-          "সর্বশেষ নোটিশ কী কী?",
-          "শিক্ষক পোর্টাল ও OMR টুলস",
+          "ভর্তির আবেদন ও প্রবেশপত্র কীভাবে পাবো?",
+          "প্লে থেকে ১০ম শ্রেণির ফ্রি PDF ও কুইজ",
+          "স্কুলের মাসিক বেতন ও ফি পরিশোধের নিয়ম",
+          "সর্বশেষ নোটিশ ও পরীক্ষার রেজাল্ট",
         ]
       : [
-          "All courses & fees",
-          "Class 4-12 PDFs & Quizzes",
-          "Latest notices",
-          "Teacher portal & OMR",
+          "How to apply for admission?",
+          "Play–Class 10 Free PDFs & Quizzes",
+          "Monthly school fee payment",
+          "Latest notices & results",
         ];
   }
 
@@ -1408,8 +1379,8 @@ function generateFullKnowledgeBuiltInReply(
         : `Hello! I'm **Nova AI** for ${SITE_NAME}. Ask me anything about studies, courses, PDFs, quizzes, results, or teacher tools!`;
     }
     return isBn
-      ? `আসসালামু আলাইকুম! **${SITE_NAME}**-তে আপনাকে স্বাগতম।\n\nএখানে **চতুর্থ থেকে দ্বাদশ শ্রেণি (Class 4–12)** ও স্কিল ডেভেলপমেন্টের জন্য যা যা পাবেন:\n• **কোর্স ও ব্যাচ:** ${knowledge.courses.length}টি একাডেমিক ও ফ্রিল্যান্সিং/আইটি কোর্স\n• **পিডিএফ শিট ও নোট:** ${knowledge.pdfs.length > 0 ? `${knowledge.pdfs.length}+` : "৫০+"} অধ্যায়ভিত্তিক ফ্রি ও প্রিমিয়াম হ্যান্ডনোট\n• **অনলাইন কুইজ ও মডেল টেস্ট:** ৫,৭০০+ প্রশ্ন, বিষয়ভিত্তিক পরীক্ষা ও লাইভ লিডারবোর্ড\n• **ডিজিটাল রেজাল্ট ও ফি পরিশোধ:** রোল দিয়ে মার্কশিট এবং বিকাশ/নগদ/রকেটে অনলাইন ফি (৳১,২০০/মাস) ও মানি রসিদ\n• **শিক্ষক পোর্টাল (৩ মাস ফ্রি ট্রায়াল):** প্রশ্ন স্টুডিও, স্মার্টবোর্ড, OMR মেকার ও মূল্যায়ন এবং PDF Protect/Booklet টুলস\n\nআপনার কোন বিষয়টি সম্পর্কে বিস্তারিত জানতে চান? নিচের বাটন দিয়ে সরাসরি পেজেও যেতে পারেন!`
-      : `Welcome to **${SITE_NAME}**! We offer **Class 4–12** academic & IT courses (${knowledge.courses.length} active), chapter-wise PDF notes, **5,700+ MCQ & Model Tests**, online coaching fee payments with digital receipts, instant exam marksheets, and a full **Teacher Portal** (Question Studio, OMR Generator/Evaluator & PDF Tools). What would you like details on?`;
+      ? `আসসালামু আলাইকুম! **${SITE_NAME}**-তে আপনাকে স্বাগতম।\n\nএখানে **প্লে থেকে দশম শ্রেণি (Play – Class 10)** পর্যন্ত শিক্ষার্থীদের জন্য যা যা রয়েছে:\n• **অনলাইন ভর্তি ও প্রবেশপত্র:** অনলাইনে ভর্তি আবেদন, পেমেন্ট যাচাই ও QR যুক্ত অ্যাডমিট কার্ড ডাউনলোড\n• **ফ্রি পিডিএফ নোট ও পাঠ্যবই:** ${knowledge.pdfs.length > 0 ? `${knowledge.pdfs.length}+` : "সকল শ্রেণির"} অধ্যায়ভিত্তিক **১০০% ফ্রি** PDF নোট ও গাইড\n• **ফ্রি অনলাইন MCQ কুইজ:** প্লে–১০ম শ্রেণির সকল বিষয়ের ফ্রি মডেল টেস্ট ও লাইভ লিডারবোর্ড\n• **ডিজিটাল রেজাল্ট ও বেতন-ফি:** রোল দিয়ে মার্কশিট, QR আইডি কার্ড, এবং বিকাশ/নগদ/রকেটে অনলাইন স্কুল ফি ও মানি রসিদ\n• **অফিশিয়াল নোটিশ বোর্ড:** সকল বিজ্ঞপ্তি, পরীক্ষার রুটিন ও PDF প্রিভিউ\n\nআপনার কোন বিষয়টি সম্পর্কে বিস্তারিত জানতে চান?`
+      : `Welcome to **${SITE_NAME}**! We offer full **Play to Class 10** school management: Online Admission & QR Admit Cards, **100% Free** PDF Notes, **100% Free** Online MCQ Model Tests, Online School Fee payments with digital receipts, Printable Marksheets, and Notice Board. How can I help you today?`;
   }
 
   // 2. Notices / Announcements
@@ -1493,7 +1464,7 @@ function generateFullKnowledgeBuiltInReply(
       : `**Nilphamari Cadet Academy Courses (${knowledge.courses.length} available):**\n\n${formatted}\n\nClick **Browse All Courses** below to enroll or call **${CONTACT_PHONE}**.`;
   }
 
-  // 5. PDF Study Sheets (searches live DB by class or keyword!)
+  // 5. PDF Study Sheets (100% Free for Play to Class 10)
   if (/pdf|sheet|শিট|নোট|লেকচার|সাজেশন|handnote|হ্যান্ডনোট/i.test(m)) {
     const matched = knowledge.pdfs.filter((p) => {
       if (reqClass && p.classGrade === reqClass) return true;
@@ -1511,35 +1482,24 @@ function generateFullKnowledgeBuiltInReply(
         ? list
             .map(
               (p, i) =>
-                `${i + 1}. **${p.title}** — শ্রেণি ${p.classGrade} (${p.subject}) • **${
-                  p.isFree ? "সম্পূর্ণ ফ্রি" : `৳${p.price}`
-                }**`,
+                `${i + 1}. **${p.title}** — শ্রেণি ${p.classGrade} (${p.subject}) • **সম্পূর্ণ ফ্রি**`,
             )
             .join("\n")
-        : "• ৪র্থ থেকে ১২শ শ্রেণির প্রতিটি অধ্যায়ের ফ্রি ও প্রিমিয়াম PDF শিট রয়েছে।";
+        : "• প্লে থেকে ১০ম শ্রেণির সকল বিষয়ের PDF নোট ও পাঠ্যবই সম্পূর্ণ বিনামূল্যে পাওয়া যায়।";
 
     return isBn
-      ? `**পিডিএফ হ্যান্ডনোট ও লেকচার শিট${
+      ? `**ফ্রি পিডিএফ হ্যান্ডনোট ও পাঠ্যবই${
           reqClass ? ` (শ্রেণি ${reqClass})` : ""
-        }:**\n${pdfDetails}\n\n• **ফ্রি শিট:** সরাসরি এক ক্লিকেই ডাউনলোড করা যায়।\n• **পেইড শিট:** বিকাশ/নগদ (**${CONTACT_PHONE}**) এ পেমেন্ট করে TrxID সাবমিট করলে অ্যাপ্রুভালের পর **"আমার সংগৃহীত নোট"** থেকে আজীবন ডাউনলোড করা যাবে।\n\nসব শিট দেখতে নিচের বাটনে ক্লিক করুন:`
-      : `**PDF Study Sheets & Notes${reqClass ? ` (Class ${reqClass})` : ""}:**\n${pdfDetails}\n\nFree sheets download immediately; paid sheets unlock inside **My Purchased Notes** once verified. Click the buttons below!`;
+        }:**\n${pdfDetails}\n\n• **১০০% ফ্রি:** আমাদের সকল PDF নোট ও পাঠ্যবই কোনো ফি ছাড়াই সরাসরি ডাউনলোড করা যায়।\n\nসব নোট দেখতে নিচের বাটনে ক্লিক করুন:`
+      : `**Free PDF Notes & Books${reqClass ? ` (Class ${reqClass})` : ""}:**\n${pdfDetails}\n\nAll PDF notes are 100% free to download!`;
   }
 
-  // 6. Online MCQ Quiz & Model Tests + Live Package Pricing
+  // 6. Online MCQ Quiz & Model Tests (100% Free for Play to Class 10)
   if (
     /mcq|quiz|কুইজ|মডেল টেস্ট|model test|লিডারবোর্ড|leaderboard|প্র্যাকটিস/i.test(
       m,
     )
   ) {
-    const pkgText = knowledge.quizPackages
-      .map(
-        (p) =>
-          `• **${p.title}:** ৳${p.price}${
-            p.originalPrice ? ` (আগের মূল্য ৳${p.originalPrice})` : ""
-          }`,
-      )
-      .join("\n");
-
     const customList =
       knowledge.customExams.length > 0
         ? `\n\n**চলমান বিশেষ পরীক্ষা:**\n${knowledge.customExams
@@ -1552,8 +1512,8 @@ function generateFullKnowledgeBuiltInReply(
         : "";
 
     return isBn
-      ? `**অনলাইন MCQ কুইজ ও মডেল টেস্ট (৪র্থ – ১২শ শ্রেণি):**\n• প্ল্যাটফর্মে **৫,৭০০+ মডেল টেস্ট ও কুইজ** প্রশ্ন রয়েছে।\n• প্রতিটি শ্রেণির জন্য **ফ্রি ৫ প্রশ্নের মডেল টেস্ট** এবং অধ্যায়/বিষয়ভিত্তিক লাইভ টাইমারসহ পরীক্ষা ও তাৎক্ষণিক ব্যাখ্যা পাওয়া যায়।\n\n**প্রিমিয়াম কুইজ প্যাকেজ:**\n${pkgText}${customList}\n\nকুইজ শুরু করতে ও র‍্যাঙ্কিং দেখতে নিচের বাটনে ক্লিক করুন:`
-      : `**Online MCQ Quizzes & Model Tests (Class 4–12):**\n• Over **5,700+ MCQ & Model Tests** with live timers and instant explanations.\n• **Packages:**\n${pkgText}\n\nClick the buttons below to start a quiz or view the leaderboard!`;
+      ? `**ফ্রি অনলাইন MCQ কুইজ ও মডেল টেস্ট (প্লে – ১০ম শ্রেণি):**\n• প্লে, নার্সারি, কেজি ও ১ম থেকে ১০ম শ্রেণির সকল শিক্ষার্থীর জন্য **১০০% ফ্রি** অনলাইন মডেল টেস্ট রয়েছে।\n• লাইভ টাইমার, তাৎক্ষণিক ফলাফল, ব্যাখ্যাসহ সঠিক উত্তর ও মেধাতালিকা (লিডারবোর্ড) দেখতে পারবেন।${customList}\n\nকুইজ শুরু করতে ও র‍্যাঙ্কিং দেখতে নিচের বাটনে ক্লিক করুন:`
+      : `**Free Online MCQ Quizzes & Model Tests (Play – Class 10):**\n• 100% free online model tests for Play to Class 10 with live timers, instant explanations, and leaderboard rankings.\n\nClick the buttons below to start!`;
   }
 
   // 7. Results & Marksheet + Success Stories
@@ -1570,19 +1530,19 @@ function generateFullKnowledgeBuiltInReply(
         : "";
 
     return isBn
-      ? `**পরীক্ষার ফলাফল ও ডিজিটাল মার্কশিট:**\n• আপনার **শ্রেণি (৪র্থ–১২শ), রোল নম্বর এবং পরীক্ষার নাম** দিয়ে তাৎক্ষণিকভাবে বিষয়ভিত্তিক নম্বর, গ্রেড ও GPA দেখা যায়।\n• প্রিন্ট ও ডাউনলোডযোগ্য অফিশিয়াল ডিজিটাল মার্কশিট পাওয়া যায়।${topAchievers}\n\nএখনই ফলাফল দেখতে নিচের **"রেজাল্ট ও মার্কশিট দেখুন"** বাটনে ক্লিক করুন:`
-      : `**Exam Results & Printable Marksheet:**\nSearch by Class (4–12), Roll Number, and Exam Title to view grades, GPA, and download a printable marksheet. Click the button below!`;
+      ? `**পরীক্ষার ফলাফল ও ডিজিটাল মার্কশিট:**\n• আপনার **শ্রেণি (প্লে–১০ম), রোল নম্বর এবং পরীক্ষার নাম** দিয়ে তাৎক্ষণিকভাবে বিষয়ভিত্তিক নম্বর, গ্রেড ও GPA দেখা যায়।\n• প্রিন্ট ও ডাউনলোডযোগ্য অফিশিয়াল ডিজিটাল মার্কশিট পাওয়া যায়।${topAchievers}\n\nএখনই ফলাফল দেখতে নিচের **"রেজাল্ট ও মার্কশিট দেখুন"** বাটনে ক্লিক করুন:`
+      : `**Exam Results & Printable Marksheet:**\nSearch by Class (Play–10), Roll Number, and Exam Title to view grades, GPA, and download a printable marksheet. Click the button below!`;
   }
 
-  // 8. Monthly Coaching Fee & Payment Guide
+  // 8. Monthly School Fee & Admission Payment Guide
   if (
     /fee|ফি|বেতন|taka|টাকা|payment|পেমেন্ট|bkash|nagad|rocket|upay|রসিদ|trx/i.test(
       m,
     )
   ) {
     return isBn
-      ? `**কোচিং মাসিক ফি ও অনলাইন পেমেন্ট পদ্ধতি:**\n• সাধারণ মাসিক কোচিং ফি: **৳১,২০০ / মাস** (ক্লাস ও ব্যাচভেদে কাস্টমাইজযোগ্য)।\n• পেমেন্ট মাধ্যম: **বিকাশ (bKash), নগদ (Nagad), রকেট (Rocket) বা উপায় (Upay)**।\n• পার্সোনাল নম্বর: **${CONTACT_PHONE}**\n\n**কিভাবে পরিশোধ করবেন:**\n১. নিচের **"অনলাইনে ফি পরিশোধ করুন"** বাটনে ক্লিক করুন।\n২. **${CONTACT_PHONE}** নম্বরে Send Money করে শিক্ষার্থী তথ্য, মাস ও **TrxID** সাবমিট করুন।\n৩. অ্যাডমিন যাচাই করলেই **ইমেইল কনফার্মেশন** ও প্রিন্টযোগ্য **ডিজিটাল মানি রসিদ** পাবেন!`
-      : `**Monthly Coaching Fee & Payment Guide:**\n• Standard monthly coaching fee: **৳1,200/month**.\n• Accepted methods: **bKash, Nagad, Rocket, Upay** (Personal: **${CONTACT_PHONE}**).\n• Submit your **TrxID** via the **Pay Coaching Fee** button below to get email verification & a printable digital receipt!`;
+      ? `**স্কুল বেতন-ফি ও অনলাইন পেমেন্ট পদ্ধতি:**\n• পেমেন্ট মাধ্যম: **বিকাশ (bKash), নগদ (Nagad), রকেট (Rocket) বা উপায় (Upay)**।\n• পার্সোনাল নম্বর: **${CONTACT_PHONE}**\n\n**কিভাবে পরিশোধ করবেন:**\n১. নিচের **"অনলাইনে বেতন ও ফি পরিশোধ"** বাটনে ক্লিক করুন (অথবা ভর্তি পেমেন্টের জন্য ভর্তি পেজের পেমেন্ট ট্যাবে আবেদন নম্বর দিয়ে সার্চ করুন)।\n২. **${CONTACT_PHONE}** নম্বরে Send Money করে **Transaction ID (TrxID)** সাবমিট করুন।\n৩. অ্যাডমিন অনুমোদন করলেই **Paid স্ট্যাটাস** ও প্রিন্টযোগ্য **ডিজিটাল মানি রসিদ** ডাউনলোড করতে পারবেন!`
+      : `**School Fee & Online Payment Guide:**\n• Accepted methods: **bKash, Nagad, Rocket, Upay** (Personal: **${CONTACT_PHONE}**).\n• Submit your **TrxID** via **Pay School Fee** (or Admission Payment tab) to get Admin approval & a printable digital Money Receipt!`;
   }
 
   // 9. Class-Specific Subjects & NCTB Info (Class 4-12!)
@@ -1660,8 +1620,8 @@ function generateFullKnowledgeBuiltInReply(
     )
   ) {
     return isBn
-      ? `**অ্যাকাউন্ট, রেজিস্ট্রেশন ও ২FA নিরাপত্তা গাইড:**\n• **শিক্ষার্থী রেজিস্ট্রেশন:** নাম, ইমেইল, ফোন, শ্রেণি (৪র্থ–১২শ) ও রোল দিয়ে সহজেই অ্যাকাউন্ট খুলতে পারবেন।\n• **শিক্ষক রেজিস্ট্রেশন:** শিক্ষকদের জন্য থাকছে **৩ মাস (৯০ দিন) ফ্রি ট্রায়াল**।\n• **টু-ফ্যাক্টর নিরাপত্তা (2FA):** লগইনের পর প্রোফাইল বা **পাসওয়ার্ড ও ২FA সেটিংস** থেকে ইমেইল OTP ভিত্তিক ২FA চালু/বন্ধ করতে পারবেন।\n• **পাসওয়ার্ড ভুলে গেলে:** লগইন পেজ থেকে ইমেইলে ৬ ডিজিটের কোড পাঠিয়ে রিসেট করা যায়।\n\nপ্রয়োজনীয় পেজে যেতে নিচের বাটনে ক্লিক করুন:`
-      : `**Account, Registration & 2FA Security Guide:**\n• **Students** can register with Class (4–12) & Roll; **Teachers** receive a **90-day free trial**.\n• **2FA Email Security:** Toggle Two-Factor Authentication ON/OFF anytime inside **Password & 2FA Settings**.\n• Forgot password? Reset securely via a 6-digit email OTP.\n\nUse the buttons below to get started!`;
+      ? `**অ্যাকাউন্ট, লগইন ও ২FA নিরাপত্তা গাইড:**\n• **শিক্ষার্থী পোর্টাল:** Student ID, ইমেইল বা ফোন নম্বর দিয়ে লগইন করে QR আইডি কার্ড, হাজিরা ও ফি লেজার দেখা যাবে।\n• **নতুন ভর্তি:** ওয়েবসাইটের **অনলাইন ভর্তি** পেজ থেকে প্লে–১০ম শ্রেণিতে আবেদন করতে পারবেন।\n• **টু-ফ্যাক্টর নিরাপত্তা (2FA):** লগইনের পর **পাসওয়ার্ড ও ২FA সেটিংস** থেকে ইমেইল OTP ভিত্তিক ২FA চালু/বন্ধ করতে পারবেন।`
+      : `**Account, Login & 2FA Security Guide:**\n• **Students** can log in using Student ID, email, or phone number.\n• **New Admission:** Apply online for Play–Class 10 via Online Admission.\n• **2FA Email Security:** Toggle Two-Factor Authentication ON/OFF anytime inside **Password & 2FA Settings**.`;
   }
 
   // 12. About / Chairman / Contact / Helpline / Live Human

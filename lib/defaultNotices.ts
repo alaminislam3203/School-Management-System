@@ -1,8 +1,13 @@
+export interface NoticeCategoryItem {
+  id: string;
+  label: string;
+}
+
 export interface NoticeItem {
   id: string;
   title: string;
   date: string;
-  category: 'exam' | 'routine' | 'admission' | 'general';
+  category: string;
   categoryLabel: string;
   targetClass: string;
   isPinned: boolean;
@@ -74,12 +79,19 @@ export function formatNoticeDate(dateStr?: string, createdAt?: string): string {
   });
 }
 
-export const CATEGORY_LABELS: Record<NoticeItem['category'], string> = {
+export const CATEGORY_LABELS: Record<string, string> = {
   exam: 'পরীক্ষা ও ফলাফল',
   admission: 'ভর্তি বিজ্ঞপ্তি',
   routine: 'ক্লাস রুটিন',
   general: 'হ্যান্ডনোট ও সাধারণ',
 };
+
+export const DEFAULT_NOTICE_CATEGORIES: NoticeCategoryItem[] = [
+  { id: 'exam', label: 'পরীক্ষা ও ফলাফল' },
+  { id: 'admission', label: 'ভর্তি বিজ্ঞপ্তি' },
+  { id: 'routine', label: 'ক্লাস রুটিন' },
+  { id: 'general', label: 'হ্যান্ডনোট ও সাধারণ' },
+];
 
 export const DEFAULT_NOTICES: NoticeItem[] = [
   {

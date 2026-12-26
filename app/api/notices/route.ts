@@ -177,6 +177,7 @@ export async function POST(req: Request) {
       title,
       date,
       category = 'general',
+      categoryLabel: bodyCategoryLabel,
       targetClass = 'সকল শ্রেণি',
       isPinned = false,
       summary,
@@ -192,7 +193,10 @@ export async function POST(req: Request) {
 
     const id = `notice-${Date.now()}`;
     const categoryLabel =
-      CATEGORY_LABELS[category as NoticeItem['category']] || 'হ্যান্ডনোট ও সাধারণ';
+      (typeof bodyCategoryLabel === 'string' && bodyCategoryLabel.trim()) ||
+      CATEGORY_LABELS[category] ||
+      category ||
+      'হ্যান্ডনোট ও সাধারণ';
     const formattedDate =
       date?.trim() ||
       new Date().toLocaleDateString('bn-BD', {
@@ -264,6 +268,7 @@ export async function PATCH(req: Request) {
       title,
       date,
       category,
+      categoryLabel: bodyCategoryLabel,
       targetClass,
       isPinned,
       summary,
@@ -277,9 +282,9 @@ export async function PATCH(req: Request) {
       return NextResponse.json({ error: 'নোটিশ আইডি প্রয়োজন' }, { status: 400 });
     }
 
-    const categoryLabel = category
-      ? CATEGORY_LABELS[category as NoticeItem['category']] || 'হ্যান্ডনোট ও সাধারণ'
-      : undefined;
+    const categoryLabel =
+      (typeof bodyCategoryLabel === 'string' && bodyCategoryLabel.trim()) ||
+      (category ? CATEGORY_LABELS[category] || category : undefined);
 
     const current = readLocalNotices();
     const existingIndex = current.findIndex((item) => item.id === id);

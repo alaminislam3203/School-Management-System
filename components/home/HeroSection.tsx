@@ -419,7 +419,7 @@ export default function HeroSection() {
                             </span>
                           )}
                           <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100/90 text-amber-900">
-                            {CATEGORY_LABELS[notice.category] || "সাধারণ"}
+                            {notice.categoryLabel || CATEGORY_LABELS[notice.category] || "সাধারণ"}
                           </span>
                         </div>
                       </div>

@@ -20,6 +20,8 @@ import {
 } from "lucide-react";
 import {
   NoticeItem,
+  NoticeCategoryItem,
+  DEFAULT_NOTICE_CATEGORIES,
   CATEGORY_LABELS,
   formatNoticeDate,
   getNoticePdfUrls,
@@ -42,6 +44,9 @@ function toBengaliNumber(num: number | string): string {
 
 export default function NoticesPage() {
   const [notices, setNotices] = useState<NoticeItem[]>([]);
+  const [categories, setCategories] = useState<NoticeCategoryItem[]>(
+    DEFAULT_NOTICE_CATEGORIES
+  );
   const [loading, setLoading] = useState(true);
 
   // Search & Filter states
@@ -67,6 +72,11 @@ export default function NoticesPage() {
         const data = await res.json();
         if (isMounted && data.notices) {
           setNotices(data.notices);
+        }
+        const catRes = await fetch("/api/notices/categories");
+        const catData = await catRes.json();
+        if (isMounted && Array.isArray(catData?.categories) && catData.categories.length > 0) {
+          setCategories(catData.categories);
         }
       } catch (err) {
         console.error("Failed to fetch notices:", err);
@@ -303,9 +313,9 @@ export default function NoticesPage() {
                   className="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white text-slate-700 focus:outline-none focus:border-[var(--sn-primary,#772B91)]"
                 >
                   <option value="all">সকল ক্যাটাগরি</option>
-                  {Object.entries(CATEGORY_LABELS).map(([key, label]) => (
-                    <option key={key} value={key}>
-                      {label}
+                  {categories.map((cat) => (
+                    <option key={cat.id} value={cat.id}>
+                      {cat.label}
                     </option>
                   ))}
                 </select>
@@ -575,7 +585,9 @@ export default function NoticesPage() {
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2 text-xs text-white/85 mb-1">
                   <span className="px-2 py-0.5 rounded-full bg-white/20 font-semibold">
-                    {CATEGORY_LABELS[activeNotice.category] ||
+                    {activeNotice.categoryLabel ||
+                      categories.find((c) => c.id === activeNotice.category)?.label ||
+                      CATEGORY_LABELS[activeNotice.category] ||
                       activeNotice.category}
                   </span>
                   <span className="inline-flex items-center gap-1">

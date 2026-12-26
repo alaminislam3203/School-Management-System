@@ -18,14 +18,22 @@ import {
 import toast from "react-hot-toast";
 import {
   DEFAULT_NOTICES,
+  DEFAULT_NOTICE_CATEGORIES,
   CATEGORY_LABELS,
   NoticeItem,
+  NoticeCategoryItem,
   formatNoticeDate,
   extractDriveIdFromUrl,
 } from "@/lib/defaultNotices";
 
 export default function AdminNoticesManager() {
   const [notices, setNotices] = useState<NoticeItem[]>([]);
+  const [categories, setCategories] = useState<NoticeCategoryItem[]>(
+    DEFAULT_NOTICE_CATEGORIES,
+  );
+  const [showCatManager, setShowCatManager] = useState<boolean>(false);
+  const [newCategoryLabel, setNewCategoryLabel] = useState<string>("");
+  const [catBusy, setCatBusy] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -52,7 +60,83 @@ export default function AdminNoticesManager() {
 
   useEffect(() => {
     fetchNotices();
+    fetchCategories();
   }, []);
+
+  const fetchCategories = async () => {
+    try {
+      const res = await fetch(`/api/notices/categories?_t=${Date.now()}`, {
+        cache: "no-store",
+      });
+      const data = await res.json();
+      if (Array.isArray(data?.categories) && data.categories.length > 0) {
+        setCategories(data.categories);
+      }
+    } catch {}
+  };
+
+  const handleCreateCategory = async () => {
+    const label = newCategoryLabel.trim();
+    if (!label) {
+      toast.error("নতুন ক্যাটাগরির নাম লিখুন");
+      return;
+    }
+    setCatBusy(true);
+    try {
+      const res = await fetch("/api/notices/categories", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ label }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        toast.error(data?.error || "ক্যাটাগরি তৈরি করা যায়নি");
+        return;
+      }
+      if (Array.isArray(data?.categories)) {
+        setCategories(data.categories);
+      }
+      if (data?.created?.id) {
+        setFormData((prev) => ({ ...prev, category: data.created.id }));
+      }
+      setNewCategoryLabel("");
+      toast.success("নতুন ক্যাটাগরি তৈরি হয়েছে!");
+    } catch {
+      toast.error("ক্যাটাগরি তৈরি করতে সমস্যা হয়েছে");
+    } finally {
+      setCatBusy(false);
+    }
+  };
+
+  const handleDeleteCategory = async (cat: NoticeCategoryItem) => {
+    if (categories.length <= 1) {
+      toast.error("অন্তত একটি ক্যাটাগরি থাকতে হবে");
+      return;
+    }
+    setCatBusy(true);
+    try {
+      const res = await fetch(
+        `/api/notices/categories?id=${encodeURIComponent(cat.id)}`,
+        { method: "DELETE" },
+      );
+      const data = await res.json();
+      if (!res.ok) {
+        toast.error(data?.error || "ক্যাটাগরি ডিলিট করা যায়নি");
+        return;
+      }
+      if (Array.isArray(data?.categories)) {
+        setCategories(data.categories);
+        if (formData.category === cat.id && data.categories[0]) {
+          setFormData((prev) => ({ ...prev, category: data.categories[0].id }));
+        }
+      }
+      toast.success(`"${cat.label}" ক্যাটাগরি ডিলিট হয়েছে!`);
+    } catch {
+      toast.error("ক্যাটাগরি ডিলিট করতে সমস্যা হয়েছে");
+    } finally {
+      setCatBusy(false);
+    }
+  };
 
   const fetchNotices = async () => {
     setLoading(true);
@@ -160,11 +244,19 @@ export default function AdminNoticesManager() {
 
     setSubmitting(true);
     try {
+      const selectedCat = categories.find((c) => c.id === formData.category);
+      const payload = {
+        ...formData,
+        categoryLabel:
+          selectedCat?.label ||
+          CATEGORY_LABELS[formData.category] ||
+          formData.category,
+      };
       const res = await fetch("/api/notices", {
         method: editingId ? "PATCH" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(
-          editingId ? { id: editingId, ...formData } : formData,
+          editingId ? { id: editingId, ...payload } : payload,
         ),
       });
 
@@ -330,23 +422,33 @@ export default function AdminNoticesManager() {
             </div>
 
             <div className="md:col-span-2">
-              <label className="block font-bold text-slate-700 mb-1">
-                ক্যাটাগরি
-              </label>
+              <div className="flex items-center justify-between mb-1">
+                <label className="block font-bold text-slate-700">
+                  ক্যাটাগরি
+                </label>
+                <button
+                  type="button"
+                  onClick={() => setShowCatManager((prev) => !prev)}
+                  className="text-[11px] font-bold text-[#772B91] hover:underline cursor-pointer"
+                >
+                  {showCatManager ? "বন্ধ করুন" : "+ তৈরি / ডিলিট"}
+                </button>
+              </div>
               <select
                 value={formData.category}
                 onChange={(e) =>
                   setFormData({
                     ...formData,
-                    category: e.target.value as NoticeItem["category"],
+                    category: e.target.value,
                   })
                 }
                 className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 font-semibold text-slate-800 focus:outline-none focus:border-[#C8102E] focus:bg-white"
               >
-                <option value="exam">{CATEGORY_LABELS.exam}</option>
-                <option value="admission">{CATEGORY_LABELS.admission}</option>
-                <option value="routine">{CATEGORY_LABELS.routine}</option>
-                <option value="general">{CATEGORY_LABELS.general}</option>
+                {categories.map((cat) => (
+                  <option key={cat.id} value={cat.id}>
+                    {cat.label}
+                  </option>
+                ))}
               </select>
             </div>
 
@@ -380,6 +482,62 @@ export default function AdminNoticesManager() {
               />
             </div>
           </div>
+
+          {showCatManager && (
+            <div className="bg-purple-50/70 border border-purple-200 rounded-2xl p-4 space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <p className="text-xs font-extrabold text-[#772B91]">
+                  নোটিশ ক্যাটাগরি তৈরি ও ডিলিট করুন
+                </p>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    value={newCategoryLabel}
+                    onChange={(e) => setNewCategoryLabel(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        handleCreateCategory();
+                      }
+                    }}
+                    placeholder="নতুন ক্যাটাগরির নাম লিখুন..."
+                    className="bg-white border border-purple-300 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#772B91] w-52 sm:w-60"
+                  />
+                  <button
+                    type="button"
+                    disabled={catBusy}
+                    onClick={handleCreateCategory}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#772B91] hover:bg-[#5e2173] text-white text-xs font-bold disabled:opacity-60 cursor-pointer"
+                  >
+                    <FaPlus className="w-3 h-3" />
+                    <span>যুক্ত করুন</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {categories.map((cat) => (
+                  <span
+                    key={cat.id}
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-purple-200 text-xs font-bold text-slate-700 shadow-2xs"
+                  >
+                    <span>{cat.label}</span>
+                    {categories.length > 1 && (
+                      <button
+                        type="button"
+                        disabled={catBusy}
+                        onClick={() => handleDeleteCategory(cat)}
+                        className="text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded-full p-0.5 transition-colors cursor-pointer disabled:opacity-50"
+                        title={`"${cat.label}" ডিলিট করুন`}
+                      >
+                        <FaXmark className="w-3 h-3" />
+                      </button>
+                    )}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div>
             <label className="block font-bold text-slate-700 mb-1">

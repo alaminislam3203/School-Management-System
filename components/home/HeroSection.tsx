@@ -312,7 +312,7 @@ export default function HeroSection() {
   };
 
   return (
-    <div className="pt-2 sm:pt-3 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch" suppressHydrationWarning>
+    <div className="pt-2 sm:pt-3 grid grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-4 items-stretch" suppressHydrationWarning>
       {/* Primary H1 Heading for Googlebot & AI Search Crawlers */}
       <h1 className="sr-only">
         নীলফামারী ক্যাডেট একাডেমি (Nilphamari Cadet Academy) — প্লে থেকে ১০ম শ্রেণি
@@ -320,7 +320,7 @@ export default function HeroSection() {
       </h1>
       {/* 2. Marquee + বিজ্ঞপ্তি (Mobile Order 2, Desktop Row 2 Left 9 Cols) */}
       <div className="contents">
-        <div className="order-2 lg:order-3 lg:col-span-9 space-y-3 flex flex-col justify-between">
+        <div className="order-2 col-span-2 lg:order-3 lg:col-span-9 space-y-3 flex flex-col justify-between">
           {marqueeEnabled && marqueeText.trim() && (
             <div className="bg-slate-100/95 border-2 border-slate-300 rounded-sm px-3 py-2 overflow-hidden flex items-center gap-2 shadow-2xs">
               <span className="text-[#C8102E] font-black text-base leading-none shrink-0">
@@ -444,17 +444,17 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Right Side Row 2: প্রধান শিক্ষক (Head Teacher) Card — Mobile Order 4 (below সভাপতি), Desktop Row 2 Right */}
-        <aside className="order-4 lg:order-4 lg:col-span-3 bg-white rounded-sm border-2 border-slate-300 shadow-md overflow-hidden flex flex-col justify-between">
-          <div className="bg-[#772B91] text-white px-3.5 py-2 text-xs sm:text-sm font-black tracking-wide text-center lg:text-left shrink-0">
+        {/* Right Side Row 2: প্রধান শিক্ষক (Head Teacher) Card — Mobile Order 4 (2-col with সভাপতি), Desktop Row 2 Right */}
+        <aside className="order-4 col-span-1 lg:order-4 lg:col-span-3 bg-white rounded-sm border-2 border-slate-300 shadow-md overflow-hidden flex flex-col justify-between">
+          <div className="bg-[#772B91] text-white px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-black tracking-wide text-center lg:text-left shrink-0">
             প্রধান শিক্ষক
           </div>
 
-          <div className="flex-1 bg-slate-50/70 p-2.5 flex items-center justify-center overflow-hidden min-h-[160px] lg:min-h-0">
+          <div className="flex-1 bg-slate-50/70 p-2 sm:p-2.5 flex items-center justify-center overflow-hidden min-h-[120px] sm:min-h-[160px] lg:min-h-0">
             <img
               src={director.image || "/chairman.webp"}
               alt={director.name || "প্রধান শিক্ষক"}
-              className="w-full h-full max-h-[200px] object-cover object-top rounded-sm border border-slate-200/80 shadow-xs"
+              className="w-full h-full max-h-[150px] sm:max-h-[200px] object-cover object-top rounded-sm border border-slate-200/80 shadow-xs"
             />
           </div>
 
@@ -483,7 +483,7 @@ export default function HeroSection() {
           onTouchEnd={(e) => handleTouchEnd(e.changedTouches[0].clientX)}
           onMouseDown={(e) => handleTouchStart(e.clientX)}
           onMouseUp={(e) => handleTouchEnd(e.clientX)}
-          className="order-1 lg:order-1 lg:col-span-9 rounded-sm overflow-hidden bg-[#061226] select-none shadow-md flex items-center"
+          className="order-1 col-span-2 lg:order-1 lg:col-span-9 rounded-sm overflow-hidden bg-[#061226] select-none shadow-md flex items-center"
         >
           <div
             style={{
@@ -538,17 +538,17 @@ export default function HeroSection() {
           </div>
         </section>
 
-        {/* Right Side Row 1: সভাপতি (Chairman) Card — Mobile Order 3 (right below Notice Board), Desktop Row 1 Right */}
-        <aside className="order-3 lg:order-2 lg:col-span-3 bg-white rounded-sm border-2 border-slate-300 shadow-md overflow-hidden flex flex-col justify-between">
-          <div className="bg-[#772B91] text-white px-3.5 py-2 text-xs sm:text-sm font-black tracking-wide text-center lg:text-left shrink-0">
+        {/* Right Side Row 1: সভাপতি (Chairman) Card — Mobile Order 3 (2-col with প্রধান শিক্ষক), Desktop Row 1 Right */}
+        <aside className="order-3 col-span-1 lg:order-2 lg:col-span-3 bg-white rounded-sm border-2 border-slate-300 shadow-md overflow-hidden flex flex-col justify-between">
+          <div className="bg-[#772B91] text-white px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-black tracking-wide text-center lg:text-left shrink-0">
             সভাপতি
           </div>
 
-          <div className="flex-1 bg-slate-50/70 p-2.5 flex items-center justify-center overflow-hidden min-h-[160px] lg:min-h-0">
+          <div className="flex-1 bg-slate-50/70 p-2 sm:p-2.5 flex items-center justify-center overflow-hidden min-h-[120px] sm:min-h-[160px] lg:min-h-0">
             <img
               src={chairman.image || "/chairman.webp"}
               alt={chairman.name || "সভাপতি"}
-              className="w-full h-full max-h-[210px] lg:max-h-[220px] object-cover object-top rounded-sm border border-slate-200/80 shadow-xs"
+              className="w-full h-full max-h-[150px] sm:max-h-[210px] lg:max-h-[220px] object-cover object-top rounded-sm border border-slate-200/80 shadow-xs"
             />
           </div>
 

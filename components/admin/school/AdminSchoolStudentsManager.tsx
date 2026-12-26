@@ -71,9 +71,10 @@ export default function AdminSchoolStudentsManager({
     scholarship: "0",
   });
 
-  const [promoteModal, setPromoteModal] = useState(initialPromote);
+  const [promoteModal, setPromoteModal] = useState(false);
+  const [promoteMode, setPromoteMode] = useState(initialPromote);
   useEffect(() => {
-    if (initialPromote) setPromoteModal(true);
+    setPromoteMode(initialPromote);
   }, [initialPromote]);
   const [promoteTarget, setPromoteTarget] = useState({
     targetClass: "7",
@@ -336,6 +337,46 @@ export default function AdminSchoolStudentsManager({
         </div>
       </div>
 
+      {/* Inline Promotion Mode Banner */}
+      {promoteMode && (
+        <div className="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div className="text-sm font-black text-indigo-900 flex items-center gap-2">
+              <FaArrowUpRightDots /> ক্লাস প্রমোশন ও অটো রোল মোড ({selectedIds.length} জন নির্বাচিত)
+            </div>
+            <p className="text-xs text-indigo-700 mt-0.5">
+              নিচের তালিকা থেকে যেসব শিক্ষার্থীকে পরবর্তী শ্রেণিতে উত্তীর্ণ করতে চান তাদের টিক চিহ্ন দিন, তারপর &ldquo;প্রমোশন দিন&rdquo; বাটনে ক্লিক করুন।
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setSelectedIds(students.map((s) => s.id))}
+              className="px-3 py-1.5 rounded-xl bg-white border border-indigo-300 text-indigo-800 text-xs font-bold hover:bg-indigo-100 cursor-pointer"
+            >
+              সবাইকে সিলেক্ট ({students.length})
+            </button>
+            {selectedIds.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setSelectedIds([])}
+                className="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-100 cursor-pointer"
+              >
+                সিলেকশন মুছুন
+              </button>
+            )}
+            <button
+              type="button"
+              disabled={selectedIds.length === 0}
+              onClick={() => setPromoteModal(true)}
+              className="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
+            >
+              প্রমোশন দিন ({selectedIds.length} জন)
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Filters */}
       <div className="grid grid-cols-1 md:grid-cols-5 gap-3 bg-white p-4 rounded-2xl border border-slate-200">
         <div className="relative">
@@ -527,8 +568,13 @@ export default function AdminSchoolStudentsManager({
                 onChange={(e) => setNewForm({ ...newForm, classGrade: e.target.value })}
                 className="px-3 py-2 rounded-xl border border-slate-200"
               >
-                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((c) => (
-                  <option key={c} value={c}>শ্রেণি {c}</option>
+                {[
+                  { g: -2, l: "প্লে (Play)" },
+                  { g: -1, l: "নার্সারি (Nursery)" },
+                  { g: 0, l: "কেজি (KG)" },
+                  ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((c) => ({ g: c, l: `শ্রেণি ${c}` })),
+                ].map((c) => (
+                  <option key={c.g} value={c.g}>{c.l}</option>
                 ))}
               </select>
               <div className="grid grid-cols-2 gap-2">
@@ -604,8 +650,12 @@ export default function AdminSchoolStudentsManager({
               }
               className="w-full px-3 py-2 rounded-xl border border-slate-200"
             >
-              {[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((c) => (
-                <option key={c} value={c}>উত্তীর্ণ শ্রেণি {c}</option>
+              {[
+                { g: -1, l: "উত্তীর্ণ শ্রেণি নার্সারি" },
+                { g: 0, l: "উত্তীর্ণ শ্রেণি কেজি" },
+                ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((c) => ({ g: c, l: `উত্তীর্ণ শ্রেণি ${c}` })),
+              ].map((c) => (
+                <option key={c.g} value={c.g}>{c.l}</option>
               ))}
             </select>
             <input

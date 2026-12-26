@@ -85,6 +85,7 @@ export type AdminTab =
   | "schoolTeachersLeaves"
   | "schoolTeachersRoutine"
   | "schoolTeachersSalary"
+  | "schoolTeachersPerformance"
   | "schoolExams"
   | "schoolExamsSeatPlan"
   | "schoolExamsAdmit"
@@ -861,10 +862,10 @@ export default function AdminSidebar({
         },
         {
           id: "schoolStudents",
-          label: "শিক্ষার্থী, ID ও সনদ (TC)",
-          shortLabel: "শিক্ষার্থী ও সনদ",
+          label: "শিক্ষার্থী তালিকা ও TC",
+          shortLabel: "শিক্ষার্থী ও TC",
           icon: FaGraduationCap,
-          keywords: "school students id card qr testimonial tc",
+          keywords: "school students list profile tc",
         },
         {
           id: "schoolStudentsPromote",
@@ -934,6 +935,13 @@ export default function AdminSidebar({
           shortLabel: "বেতন ও পে-স্লিপ",
           icon: TbCashBanknote,
           keywords: "teacher salary payslip payroll",
+        },
+        {
+          id: "schoolTeachersPerformance",
+          label: "শিক্ষক পারফরম্যান্স রিপোর্ট",
+          shortLabel: "পারফরম্যান্স",
+          icon: FaMagnifyingGlassChart,
+          keywords: "teacher performance report analytics",
         },
         {
           id: "teachers",
@@ -1944,7 +1952,31 @@ export default function AdminSidebar({
               কোনো মেন্যু পাওয়া যায়নি
             </p>
           ) : (
-            filteredGroups.map((group, groupIdx) => {
+            <>
+              {!isCollapsed && !menuQuery.trim() && (
+                <div className="flex items-center justify-between px-1 pb-1">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-blue-200/60">
+                    মেনু গ্রুপ ({filteredGroups.length})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const allOpen = filteredGroups.every((g) => openGroups[g.title]);
+                      const next: Record<string, boolean> = {};
+                      filteredGroups.forEach((g) => {
+                        next[g.title] = !allOpen;
+                      });
+                      setOpenGroups(next);
+                    }}
+                    className="text-[10px] font-bold text-blue-200/80 hover:text-white px-2 py-0.5 rounded bg-white/5 hover:bg-white/10 transition cursor-pointer"
+                  >
+                    {filteredGroups.every((g) => openGroups[g.title])
+                      ? "সব বন্ধ করুন"
+                      : "সব খুলুন"}
+                  </button>
+                </div>
+              )}
+              {filteredGroups.map((group, groupIdx) => {
               const hasActiveChild = group.items.some(
                 (it) => !it.href && it.id === activeTab,
               );
@@ -2082,7 +2114,8 @@ export default function AdminSidebar({
                   </div>
                 </div>
               );
-            })
+            })}
+            </>
           )}
         </nav>
 

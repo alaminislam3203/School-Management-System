@@ -1162,6 +1162,7 @@ export default function AdminPage() {
           {activeTab === "schoolTeachersLeaves" && <AdminSchoolTeachersManager initialSubTab="leaves" />}
           {activeTab === "schoolTeachersRoutine" && <AdminSchoolTeachersManager initialSubTab="assignments" />}
           {activeTab === "schoolTeachersSalary" && <AdminSchoolTeachersManager initialSubTab="salary" />}
+          {activeTab === "schoolTeachersPerformance" && <AdminSchoolTeachersManager initialSubTab="performance" />}
           {activeTab === "schoolExams" && <AdminSchoolExamsManager initialSubTab="setup" />}
           {activeTab === "schoolExamsSeatPlan" && <AdminSchoolExamsManager initialSubTab="seatplan" />}
           {activeTab === "schoolExamsAdmit" && <AdminSchoolExamsManager initialSubTab="admit" />}

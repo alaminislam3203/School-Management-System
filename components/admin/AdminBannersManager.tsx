@@ -97,7 +97,7 @@ export default function AdminBannersManager() {
     try {
       const uploadForm = new FormData();
       uploadForm.append("file", file);
-      uploadForm.append("folder", "shikkha_nova/banners");
+      uploadForm.append("folder", "nilphamari_cadet_academy/banners");
 
       const res = await fetch("/api/upload", {
         method: "POST",

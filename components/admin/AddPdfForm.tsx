@@ -158,7 +158,7 @@ export default function AddPdfForm({
     try {
       const uploadData = new FormData();
       uploadData.append('file', file);
-      uploadData.append('folder', 'shikkha_nova/pdfs');
+      uploadData.append('folder', 'nilphamari_cadet_academy/pdfs');
 
       const res = await fetch('/api/upload', {
         method: 'POST',

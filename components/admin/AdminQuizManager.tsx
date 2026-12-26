@@ -290,7 +290,7 @@ export default function AdminQuizManager({
     try {
       const formData = new FormData();
       formData.append("file", file);
-      formData.append("folder", "shikkha_nova/quiz_covers");
+      formData.append("folder", "nilphamari_cadet_academy/quiz_covers");
 
       const res = await fetch("/api/upload", {
         method: "POST",

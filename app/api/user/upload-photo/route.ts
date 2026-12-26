@@ -55,7 +55,7 @@ export async function POST(req: Request) {
       // Upload directly to Cloudinary
       finalImageUrl = await uploadToCloudinary(
         buffer,
-        "shikkha_nova/avatars",
+        "nilphamari_cadet_academy/avatars",
         `avatar-${safePrefix}`,
       );
     } else if (contentType.includes("application/json")) {
@@ -67,7 +67,7 @@ export async function POST(req: Request) {
       } else if (imageBase64) {
         finalImageUrl = await uploadToCloudinary(
           imageBase64,
-          "shikkha_nova/avatars",
+          "nilphamari_cadet_academy/avatars",
           `avatar-${safePrefix}`,
         );
       } else {

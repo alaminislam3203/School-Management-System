@@ -129,7 +129,7 @@ export default function AdminCoursesManager() {
     try {
       const formData = new FormData();
       formData.append("file", file);
-      formData.append("folder", "shikkha_nova/courses");
+      formData.append("folder", "nilphamari_cadet_academy/courses");
 
       const res = await fetch("/api/upload", {
         method: "POST",

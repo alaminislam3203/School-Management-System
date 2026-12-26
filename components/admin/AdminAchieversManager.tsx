@@ -106,7 +106,7 @@ export default function AdminAchieversManager() {
     try {
       const uploadForm = new FormData();
       uploadForm.append("file", file);
-      uploadForm.append("folder", "shikkha_nova/achievers");
+      uploadForm.append("folder", "nilphamari_cadet_academy/achievers");
 
       const res = await fetch("/api/upload", {
         method: "POST",

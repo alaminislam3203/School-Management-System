@@ -14,15 +14,19 @@ import { toBengaliClass } from "@/lib/defaultQuizData";
 
 const CLASS_TABS = [
   { label: "সকল সাফল্য", value: "all" },
-  { label: "দ্বাদশ শ্রেণি", value: "12" },
-  { label: "একাদশ শ্রেণি", value: "11" },
-  { label: "১০ম শ্রেণি", value: "10" },
-  { label: "৯ম শ্রেণি", value: "9" },
-  { label: "৮ম শ্রেণি", value: "8" },
-  { label: "৭ম শ্রেণি", value: "7" },
-  { label: "৬ষ্ঠ শ্রেণি", value: "6" },
-  { label: "৫ম শ্রেণি", value: "5" },
+  { label: "প্লে", value: "-2" },
+  { label: "নার্সারি", value: "-1" },
+  { label: "কেজি", value: "0" },
+  { label: "১ম শ্রেণি", value: "1" },
+  { label: "২য় শ্রেণি", value: "2" },
+  { label: "৩য় শ্রেণি", value: "3" },
   { label: "৪র্থ শ্রেণি", value: "4" },
+  { label: "৫ম শ্রেণি", value: "5" },
+  { label: "৬ষ্ঠ শ্রেণি", value: "6" },
+  { label: "৭ম শ্রেণি", value: "7" },
+  { label: "৮ম শ্রেণি", value: "8" },
+  { label: "৯ম শ্রেণি", value: "9" },
+  { label: "১০ম শ্রেণি", value: "10" },
 ];
 
 export default function SuccessStoriesSection() {
@@ -156,12 +160,12 @@ export default function SuccessStoriesSection() {
         </div>
 
         <p className="text-xs sm:text-sm text-slate-500 max-w-xl mx-auto pt-1 font-medium">
-          ৪র্থ থেকে দ্বাদশ শ্রেণির মেধাবী শিক্ষার্থীদের বোর্ড পরীক্ষা, মূল্যায়ন
+          প্লে থেকে ১০ম শ্রেণির মেধাবী শিক্ষার্থীদের বোর্ড পরীক্ষা, মূল্যায়ন
           ও মডেল টেস্টে ধারাবাহিক সাফল্য
         </p>
       </div>
 
-      {/* Class Selector Pills (Class 4 - 12) */}
+      {/* Class Selector Pills (Play - Class 10) */}
       <div className="flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap px-2">
         {CLASS_TABS.map((tab) => (
           <button

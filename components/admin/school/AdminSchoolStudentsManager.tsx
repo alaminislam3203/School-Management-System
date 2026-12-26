@@ -49,7 +49,7 @@ export default function AdminSchoolStudentsManager({
   const [classFilter, setClassFilter] = useState("ALL");
   const [sectionFilter, setSectionFilter] = useState("ALL");
   const [statusFilter, setStatusFilter] = useState("ACTIVE");
-  const [yearFilter, setYearFilter] = useState(String(new Date().getFullYear()));
+  const [yearFilter, setYearFilter] = useState("ALL");
   const [search, setSearch] = useState("");
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
 

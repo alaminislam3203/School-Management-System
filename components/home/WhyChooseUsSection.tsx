@@ -35,14 +35,14 @@ const TEACHER_WHY_US_ITEMS: LandingWhyUsItem[] = [
   },
   {
     id: 'why-teacher-3',
-    title: 'ক্লাসরুম স্মার্টবোর্ড ও ডেটাবেজ',
+    title: 'ক্লাসরুম স্মার্টবোর্ড ও প্রশ্নব্যাংক',
     description:
       'বড় স্ক্রিনে লাইভ MCQ স্লাইড, টাইমার, ড্রয়িং টুলস ব্যবহার করুন এবং নিজস্ব প্রতিষ্ঠানের প্রশ্নব্যাংক সংরক্ষণ করুন।',
     icon: 'tv',
   },
   {
     id: 'why-teacher-4',
-    title: 'অফিশিয়াল PDF টুলস ও ডকুমেন্টস',
+    title: 'অফিশিয়াল PDF ও ডকুমেন্টস টুলস',
     description:
       'প্রতিষ্ঠানের লোগো ওয়াটারমার্ক, পাসওয়ার্ড প্রোটেকশন, A4 বুকলেট মেকার এবং প্রশংসাপত্র ও টিসি প্রিন্ট সুবিধা।',
     icon: 'shield',
@@ -93,15 +93,22 @@ export default function WhyChooseUsSection() {
   return (
     <section className="space-y-6" suppressHydrationWarning>
       <div className="text-center space-y-2 max-w-2xl mx-auto">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-nova-50 text-[#772B91] text-xs font-black border border-nova-200">
-          <FaLightbulb className="w-3 h-3 text-[#772B91]" />
+        <div
+          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50/70 text-xs font-black border border-purple-200/70"
+          style={{ color: 'var(--sn-primary, #772B91)' }}
+        >
+          <FaLightbulb className="w-3 h-3" />
           <span>আমাদের স্বাতন্ত্র্য ও বিশেষত্ব</span>
         </div>
         <h2 className="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight">
-          কেন <span className="text-[#772B91]">নীলফামারী ক্যাডেট একাডেমি</span> শিক্ষার্থী, অভিভাবক ও শিক্ষকদের প্রথম পছন্দ?
+          কেন{' '}
+          <span style={{ color: 'var(--sn-primary, #772B91)' }}>
+            নীলফামারী ক্যাডেট একাডেমি
+          </span>{' '}
+          শিক্ষার্থী, অভিভাবক ও শিক্ষকদের প্রথম পছন্দ?
         </h2>
         <p className="text-xs sm:text-sm text-slate-500 font-medium">
-          আধুনিক স্কুল ম্যানেজমেন্ট, অনলাইন ভর্তি, ফলাফল ও শিক্ষকদের স্মার্ট ডিজিটাল টুলসের সমন্বয়ে গড়া এক পূর্ণাঙ্গ শিক্ষাপ্রতিষ্ঠান প্ল্যাটফর্ম।
+          প্লে থেকে ১০ম শ্রেণির আধুনিক স্কুল ম্যানেজমেন্ট, অনলাইন ভর্তি, QR আইডি/সনদপত্র, ফলাফল ও শিক্ষকদের স্মার্ট ডিজিটাল টুলসের পূর্ণাঙ্গ প্ল্যাটফর্ম।
         </p>
       </div>
 
@@ -117,7 +124,7 @@ export default function WhyChooseUsSection() {
               <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-center shadow-2xs group-hover:scale-110 transition-transform">
                 {getIcon(idx)}
               </div>
-              <h3 className="text-xs sm:text-base font-black text-slate-800 group-hover:text-[#772B91] transition-colors leading-tight sm:leading-snug">
+              <h3 className="text-xs sm:text-base font-black text-slate-800 group-hover:text-[var(--sn-primary,#772B91)] transition-colors leading-tight sm:leading-snug">
                 {item.title}
               </h3>
               <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed font-medium line-clamp-3 sm:line-clamp-none">

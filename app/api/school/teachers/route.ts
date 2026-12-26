@@ -127,6 +127,7 @@ async function seedSubjectTeachers(): Promise<number> {
 
   let count = 0;
   for (const f of subjectFaculty) {
+    const classStrs = f.assignedClasses.map(String);
     await prisma.schoolTeacher.upsert({
       where: { teacherId: f.teacherId },
       update: {
@@ -139,11 +140,12 @@ async function seedSubjectTeachers(): Promise<number> {
         email: f.email,
         basicSalary: f.basicSalary,
         subjects: f.subjects,
-        assignedClasses: f.assignedClasses,
+        assignedClasses: classStrs,
         isActive: true,
       },
       create: {
         ...f,
+        assignedClasses: classStrs,
         joiningDate: new Date().toISOString().split("T")[0],
         isActive: true,
       },

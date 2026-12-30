@@ -31,6 +31,15 @@ const runtimeImport = new Function("pkg", "return import(pkg)") as (
 ) => Promise<any>;
 
 async function resolveLaunchOptions(): Promise<any> {
+  const isCloudflareWorkers =
+    typeof navigator !== "undefined" &&
+    navigator.userAgent === "Cloudflare-Workers";
+  if (isCloudflareWorkers) {
+    throw new Error(
+      "Cloudflare Workers-এ সার্ভার-সাইড Chrome PDF রেন্ডারিং সাপোর্টেড নয়; অনুগ্রহ করে ব্রাউজার প্রিন্ট (Save as PDF) ব্যবহার করুন।"
+    );
+  }
+
   const isServerless =
     !!process.env.VERCEL ||
     !!process.env.AWS_LAMBDA_FUNCTION_NAME ||

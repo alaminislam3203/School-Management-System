@@ -87,3 +87,6 @@ data/quiz-questions/*
 .env*
 
 .vercel
+/dist/
+.vinext/
+.cloudflare/

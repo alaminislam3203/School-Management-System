@@ -443,17 +443,6 @@ export default function QuizPage() {
     }
   }, [session?.user]);
 
-  // Live polling: poll every 5 seconds so Admin status updates (Approve / Pending / Reject) reflect immediately in real time
-  useEffect(() => {
-    if (!session?.user) return;
-
-    const timer = setInterval(() => {
-      fetchUserQuizPurchases();
-    }, 5000);
-
-    return () => clearInterval(timer);
-  }, [session?.user]);
-
   const handleCopyNumber = (num: string, name: string) => {
     try {
       if (typeof navigator !== "undefined" && navigator.clipboard) {

@@ -640,15 +640,15 @@ export default function AIChatbot() {
   );
 
   useEffect(() => {
-    if (!sessionId || isAdminRoute) return;
-    syncSession(sessionId, isOpen);
+    if (!sessionId || isAdminRoute || !isOpen) return;
+    syncSession(sessionId, true);
 
-    const intervalMs = isOpen ? (mode === "live" ? 2500 : 5500) : 15000;
+    if (mode !== "live") return;
     const timer = setInterval(() => {
       if (document.visibilityState === "visible") {
-        syncSession(sessionId, isOpen);
+        syncSession(sessionId, true);
       }
-    }, intervalMs);
+    }, 5000);
     return () => clearInterval(timer);
   }, [sessionId, isOpen, mode, isAdminRoute, syncSession]);
 

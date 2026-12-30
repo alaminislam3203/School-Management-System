@@ -31,7 +31,7 @@ export default function VisitorTracker() {
   } | null>(null);
 
   useEffect(() => {
-    if (!pathname || pathname.startsWith("/admin")) return;
+    if (!pathname || pathname.startsWith("/admin") || pathname.startsWith("/dashboard")) return;
 
     const visitorId = getOrCreateVisitorId();
     if (!visitorId) return;
@@ -127,7 +127,7 @@ export default function VisitorTracker() {
       if (document.visibilityState === "visible") {
         sendEvent("heartbeat");
       }
-    }, 20000);
+    }, 120000);
 
     return () => {
       const w = window as unknown as {

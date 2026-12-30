@@ -107,23 +107,23 @@ export default function AppearanceLiveSync() {
       } catch {}
     }
 
+    let lastFetchAt = 0;
     const onVisibility = () => {
       if (document.visibilityState === "visible") {
-        fetchLatestAppearance();
+        const now = Date.now();
+        if (now - lastFetchAt > 5 * 60 * 1000) {
+          lastFetchAt = now;
+          fetchLatestAppearance();
+        }
       }
     };
 
     window.addEventListener("sn-appearance-updated", handler);
     document.addEventListener("visibilitychange", onVisibility);
 
-    // Initial sync + periodic background check so other users see updates without hard reload
-    fetchLatestAppearance();
-    const interval = setInterval(fetchLatestAppearance, 30000);
-
     return () => {
       window.removeEventListener("sn-appearance-updated", handler);
       document.removeEventListener("visibilitychange", onVisibility);
-      clearInterval(interval);
       if (bc) bc.close();
     };
   }, []);

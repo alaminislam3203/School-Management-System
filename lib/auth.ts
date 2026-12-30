@@ -1,6 +1,6 @@
 import { NextAuthOptions } from "next-auth";
-import CredentialsProvider from "next-auth/providers/credentials";
-import GoogleProvider from "next-auth/providers/google";
+import CredentialsProviderModule from "next-auth/providers/credentials";
+import GoogleProviderModule from "next-auth/providers/google";
 import bcrypt from "bcryptjs";
 import crypto from "crypto";
 import { cookies } from "next/headers";
@@ -10,6 +10,26 @@ import {
   getUserSecurityState,
   verifyAndConsumeTwoFactorToken,
 } from "./twoFactorStore";
+
+function resolveProvider<T>(mod: unknown): T {
+  let cur: unknown = mod;
+  for (let i = 0; i < 3; i++) {
+    if (typeof cur === "function") return cur as T;
+    if (cur && typeof cur === "object" && "default" in cur) {
+      cur = (cur as { default: unknown }).default;
+    } else {
+      break;
+    }
+  }
+  return cur as T;
+}
+
+const CredentialsProvider = resolveProvider<typeof CredentialsProviderModule>(
+  CredentialsProviderModule,
+);
+const GoogleProvider = resolveProvider<typeof GoogleProviderModule>(
+  GoogleProviderModule,
+);
 
 export const authOptions: NextAuthOptions = {
   secret: process.env.NEXTAUTH_SECRET || process.env.AUTH_SECRET,
